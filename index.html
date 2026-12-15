@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forgeduko</title>
+<meta name="claude:search" content="Forgeduko is a logic elimination puzzle for phones set in a blacksmith's forge. A square grid is split into flat coloured fields in a yellow and black look, and the player finds the hidden anvils: one in every row, column and field, never touching, even diagonally. Tap or drag to cross out cells, tap again to place an anvil, which a hammer forges with sparks. Three flame lives, undo, a two-step hint and a difficulty slider, with endless generated puzzles that have one solution. Similar in genre to queens or star battle puzzles.">
+<meta name="theme-color" content="#0F0F0F">
+<link rel="stylesheet" href="fonts.css">
+<style>
+:root{color-scheme:dark;--bg:#0F0F0F;--well:#000;--panel:#1A1A1A;--edge:#333;--ink:#F5F5F2;--mute:#A3A39C;--ember:#F9A800;--gold:#F9A800;--bad:#FF4D4D;
+--w:max(260px,min(calc(100vw - 20px),calc(100vh - 160px),620px))}
+@supports(height:100dvh){:root{--w:max(260px,min(calc(100vw - 20px),calc(100dvh - 160px),620px))}}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.4 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+main{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+main>*{width:var(--w)}
+header{display:flex;align-items:center;gap:12px;padding:0 4px}
+h1{display:flex;align-items:center;gap:10px;font:900 28px/1 Outfit,system-ui,sans-serif;margin:0;letter-spacing:-.01em;color:var(--ember)}
+h1 .mk{width:38px;height:38px;border-radius:9px;background:var(--ember);display:grid;place-items:center;flex:none}
+h1 .mk svg{width:78%}
+h1 b{font-weight:900;color:transparent;-webkit-text-stroke:1.6px var(--ember)}
+.t{color:var(--mute);font-size:14px;font-variant-numeric:tabular-nums;margin-left:auto}
+.lives{display:flex;gap:3px}
+.lives svg{width:22px;height:24px}
+button{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.board{position:relative;aspect-ratio:1;display:grid;gap:3px;padding:5px;background:var(--well);border-radius:16px;touch-action:none;box-shadow:0 0 0 1px #2a2a2a;flex:none}
+.cell{--c:#888;--t:none;position:relative;border-radius:calc(var(--w) / var(--n) * .2);background:var(--c);cursor:pointer;display:grid;place-items:center;transition:transform .1s}
+.cell svg{width:74%;height:74%;pointer-events:none;overflow:visible}
+.cell.x{background:color-mix(in srgb,var(--c) 26%,#0F0F0F)}
+.cell.x svg{width:56%;height:56%}
+.cell.a{background:var(--ember)}
+.cell.a svg{width:80%}
+.cell.bad{background:color-mix(in srgb,var(--c) 26%,#0F0F0F);box-shadow:inset 0 0 0 3px var(--bad)}
+.cell.hl{box-shadow:inset 0 0 0 3px #fff;z-index:2}
+.cell.dn{transform:scale(.9)}
+.bottom{min-height:60px;position:relative}
+.tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
+.tools button{height:56px;border:1px solid var(--edge);border-radius:16px;background:var(--panel);color:var(--ink);font-size:15px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.tools #hintBtn{background:transparent;border-color:var(--ember);color:var(--ember)}
+.tools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tools button:active{transform:scale(.96)}
+.hint{position:absolute;inset:0;display:flex;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-radius:16px;background:var(--panel);border:1px solid var(--ember);font-size:14px;line-height:1.3}
+.hint[hidden]{display:none}
+.hint p{margin:0;flex:1}
+.hint button{height:44px;border:1px solid var(--ember);border-radius:22px;padding:0 14px;font-size:14px;font-weight:600;flex:none;background:transparent;color:var(--ember)}
+.hint button.x{width:44px;padding:0;border:0;background:transparent;color:var(--mute);font-size:22px}
+.fx{position:absolute;pointer-events:none;z-index:3}
+.hammer{position:absolute;width:130%;height:130%;left:15%;top:-80%;transform-origin:88% 88%;animation:swing .3s ease-in forwards}
+@keyframes swing{0%{transform:rotate(-40deg);opacity:1}45%{transform:rotate(6deg);opacity:1}100%{transform:rotate(-14deg);opacity:0}}
+.spark{position:absolute;left:50%;top:55%;width:5px;height:5px;margin:-2px;border-radius:50%;background:#F9A800;opacity:0;animation:spark .35s ease-out forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5;width:auto}
+.ov[hidden]{display:none}
+.card{background:var(--panel);border-radius:18px;padding:24px;width:min(100%,380px);box-shadow:0 0 0 1px var(--edge)}
+.card h2{margin:0 0 6px;font:800 34px/1.05 "Big Shoulders Display",sans-serif}
+.card p{margin:0 0 16px;color:var(--mute);font-size:15px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.row button{flex:1 1 140px;height:48px;border-radius:24px;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:600}
+.row button.pri{background:var(--ember);border-color:var(--ember);color:#1a0d04}
+input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
+.ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;color:var(--mute);margin:-4px 0 14px}
+.ticks span{text-align:center}.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
+.ticks .on{color:var(--gold);font-weight:600}
+.big{display:flex;gap:18px;margin:4px 0 20px}
+.big div{font-size:13px;color:var(--mute)}
+.big b{display:block;font:700 32px/1.1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:no-preference){
+.cell.x svg path{stroke-dasharray:20;animation:draw .16s ease-out both}
+.cell.x svg path+path{animation-delay:.07s}
+@keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
+.cell.x{animation:press .2s ease-out}
+@keyframes press{0%{transform:scale(.86)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
+.cell.a svg{animation:forge .16s ease-out both}
+@keyframes forge{0%{transform:scale(1.25)}100%{transform:none}}
+.cell.bad{animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.cell.hl{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:inset 0 0 0 3px #ffffff80}}
+.board.still .cell,.board.still .cell svg,.board.still .cell svg path{animation:none}
+}
+@media(prefers-reduced-motion:reduce){.fx{display:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/favicon-64.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+</head>
+<body>
+<main>
+  <header>
+    <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>duko</b></span></h1>
+    <span class="t" id="time">0:00</span>
+    <div class="lives" id="lives" aria-label="Liv"></div>
+  </header>
+  <div class="board" id="board" role="grid" aria-label="Brett"></div>
+  <div class="bottom">
+    <div class="tools">
+      <button type="button" id="hintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7V16h8v-1.3A7 7 0 0 0 12 2Z"/></svg>Hint</button>
+      <button type="button" id="undoBtn"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Angre</button>
+      <button type="button" id="newBtn">Nytt</button>
+    </div>
+    <div class="hint" id="hint" hidden><p id="hintText"></p><button type="button" id="doHint">Gjør det</button><button type="button" class="x" id="closeHint" aria-label="Lukk hint">×</button></div>
+  </div>
+</main>
+
+<div class="ov" id="newOv" hidden>
+  <div class="card">
+    <h2>Nytt brett</h2>
+    <p id="lvlDesc"></p>
+    <input type="range" id="lvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="ticks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="cancelNew">Avbryt</button>
+      <button type="button" class="pri" id="startNew">Smi</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="endOv" hidden>
+  <div class="card">
+    <h2 id="endTitle">Smidd!</h2>
+    <p id="endText"></p>
+    <div class="big" id="endStats"></div>
+    <div class="row">
+      <button type="button" id="endAlt">Endre nivå</button>
+      <button type="button" class="pri" id="endMain">Nytt brett</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const Engine=(()=>{
+  const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+  const NAMES=['oransje','gule','blå','grønne','lilla','rosa','limegrønne','sølvfargede','kobberfargede','grå'];
+
+  function geo(N){
+    const cells=[...Array(N*N).keys()];
+    const R=i=>i/N|0,C=i=>i%N;
+    const nb=cells.map(i=>cells.filter(j=>j!=i&&Math.abs(R(j)-R(i))<=1&&Math.abs(C(j)-C(i))<=1));
+    return{N,cells,R,C,nb};
+  }
+
+  function solution(N){
+    const p=[];const used=Array(N).fill(false);
+    const rec=r=>{if(r==N)return true;for(const c of shuffle([...Array(N).keys()])){if(used[c]||(r&&Math.abs(c-p[r-1])<2))continue;used[c]=true;p[r]=c;if(rec(r+1))return true;used[c]=false}return false};
+    rec(0);return p;
+  }
+
+  function regions(N,p){
+    const reg=Array(N*N).fill(-1);
+    p.forEach((c,r)=>reg[r*N+c]=r);
+    let left=N*N-N;
+    while(left){
+      const i=Math.random()*N*N|0;if(reg[i]>=0)continue;
+      const r=i/N|0,c=i%N,o=[];
+      if(r>0&&reg[i-N]>=0)o.push(reg[i-N]);if(r<N-1&&reg[i+N]>=0)o.push(reg[i+N]);
+      if(c>0&&reg[i-1]>=0)o.push(reg[i-1]);if(c<N-1&&reg[i+1]>=0)o.push(reg[i+1]);
+      if(!o.length)continue;
+      reg[i]=o[Math.random()*o.length|0];left--;
+    }
+    return reg;
+  }
+
+  // units: rows 0..N-1, cols N..2N-1, regions 2N..3N-1
+  function units(G,reg){
+    const{N,cells,R,C}=G,U=[];
+    for(let k=0;k<N;k++)U.push({t:'row',k,c:cells.filter(i=>R(i)==k)});
+    for(let k=0;k<N;k++)U.push({t:'col',k,c:cells.filter(i=>C(i)==k)});
+    for(let k=0;k<N;k++)U.push({t:'reg',k,c:cells.filter(i=>reg[i]==k)});
+    return U;
+  }
+  const uname=u=>u.t=='row'?'denne raden':u.t=='col'?'denne kolonnen':'det '+NAMES[u.k]+' feltet';
+  const Uname=u=>{const s=uname(u);return s[0].toUpperCase()+s.slice(1)};
+
+  // One logical step. s: 0 unknown, 1 crossed, 2 piece. Returns {x:[cells to cross], place:i, show:[cells], tier, text} or null.
+  function step(P,s){
+    const{G,U,reg}=P,{N,cells,R,C,nb}=G;
+    const killed=i=>{const k=new Set(nb[i]);for(const j of cells)if(j!=i&&(R(j)==R(i)||C(j)==C(i)||reg[j]==reg[i]))k.add(j);return k};
+    // tier 0: clean up around placed pieces
+    for(const i of cells)if(s[i]==2){
+      const x=[...killed(i)].filter(j=>s[j]==0);
+      if(x.length)return{x,show:[i],tier:0,text:'Ingen andre brikker kan stå i samme rad, kolonne eller felt som en brikke, eller rett inntil den. De rutene kan krysses ut.'};
+    }
+    // tier 1: unit with one open cell
+    for(const u of U){
+      if(u.c.some(i=>s[i]==2))continue;
+      const o=u.c.filter(i=>s[i]==0);
+      if(o.length==1)return{place:o[0],show:u.c,tier:1,text:`${Uname(u)} har bare én åpen rute igjen. Brikken må stå der.`};
+    }
+    // tier 1: a unit confined to one line or region
+    const confine=(A,kinds)=>{
+      for(const u of A){
+        if(u.c.some(i=>s[i]==2))continue;
+        const o=u.c.filter(i=>s[i]==0);if(!o.length)continue;
+        for(const t of kinds){
+          const key=t=='row'?R:t=='col'?C:(i=>reg[i]);
+          const k=key(o[0]);if(!o.every(i=>key(i)==k))continue;
+          const v=U.find(w=>w.t==t&&w.k==k);
+          const x=v.c.filter(i=>s[i]==0&&!u.c.includes(i));
+          if(x.length){
+            const where=t=='row'?'én rad':t=='col'?'én kolonne':'det '+NAMES[k]+' feltet';
+            const rest=t=='reg'?'resten av det feltet':t=='row'?'resten av raden':'resten av kolonnen';
+            return{x,show:o,tier:1,text:`${Uname(u)} har alle sine åpne ruter i ${where}. Da kan ${rest} krysses ut.`};
+          }
+        }
+      }
+      return null;
+    };
+    let d=confine(U.filter(u=>u.t=='reg'),['row','col'])||confine(U.filter(u=>u.t!='reg'),['reg']);
+    if(d)return d;
+    // tier 2: a cell whose piece would leave some unit empty
+    for(const i of cells)if(s[i]==0){
+      const k=killed(i);
+      for(const u of U){
+        if(u.c.includes(i)||u.c.some(j=>s[j]==2))continue;
+        const o=u.c.filter(j=>s[j]==0);
+        if(o.length&&o.every(j=>k.has(j)))return{x:[i],show:[i,...o],tier:2,text:`Står brikken i den markerte ruten, har ${uname(u)} ingen plass igjen. Den ruten kan krysses ut.`};
+      }
+    }
+    // tier 3: k units of one kind confined to k lines of another
+    const groups=[['reg','row'],['reg','col'],['row','reg'],['col','reg']];
+    for(const[a,b]of groups){
+      const A=U.filter(u=>u.t==a&&!u.c.some(i=>s[i]==2));
+      const key=b=='row'?R:b=='col'?C:(i=>reg[i]);
+      const lines=A.map(u=>new Set(u.c.filter(i=>s[i]==0).map(key)));
+      const n=A.length;
+      for(let m=1;m<(1<<n);m++){
+        const ks=[];for(let j=0;j<n;j++)if(m&(1<<j))ks.push(j);
+        if(ks.length<2||ks.length>=n)continue;
+        const un=new Set();ks.forEach(j=>lines[j].forEach(v=>un.add(v)));
+        if(un.size!=ks.length)continue;
+        const mine=new Set(ks.flatMap(j=>A[j].c));
+        const x=cells.filter(i=>s[i]==0&&un.has(key(i))&&!mine.has(i));
+        if(x.length){
+          const what=a=='reg'?ks.length+' felt':ks.length+(a=='row'?' rader':' kolonner');
+          const into=b=='row'?ks.length+' rader':b=='col'?ks.length+' kolonner':ks.length+' felt';
+          return{x,show:ks.flatMap(j=>A[j].c.filter(i=>s[i]==0)),tier:3,text:`Disse ${what} får bare plass innenfor ${into}. Da kan resten av de ${into} krysses ut.`};
+        }
+      }
+    }
+    return null;
+  }
+
+  function apply(s,d){if(d.place!=null)s[d.place]=2;if(d.x)for(const i of d.x)s[i]=1}
+
+  function solve(P){
+    const s=Array(P.G.N**2).fill(0);let tier=0;
+    for(;;){const d=step(P,s);if(!d)break;tier=Math.max(tier,d.tier);apply(s,d)}
+    const ok=P.sol.every(i=>s[i]==2)&&s.filter(v=>v==2).length==P.G.N;
+    return{ok,tier};
+  }
+
+  function count(N,reg,limit,sol){
+    let n=0,alt=null;const cu=Array(N).fill(0),ru=Array(N).fill(0),p=[];
+    const rec=r=>{
+      if(r==N){n++;if(!alt&&p.some((c,k)=>k*N+c!=sol[k]))alt=p.map((c,k)=>k*N+c);return}
+      for(let c=0;c<N;c++){const g=reg[r*N+c];if(cu[c]||ru[g]||(r&&Math.abs(c-p[r-1])<2))continue;cu[c]=ru[g]=1;p[r]=c;rec(r+1);cu[c]=ru[g]=0;if(n>=limit)return}
+    };
+    rec(0);return{n,alt};
+  }
+  function connected(N,reg,k,skip){
+    const cs=[];for(let i=0;i<N*N;i++)if(reg[i]==k&&i!=skip)cs.push(i);
+    if(!cs.length)return false;
+    const seen=new Set([cs[0]]),q=[cs[0]];
+    while(q.length){const i=q.pop(),r=i/N|0,c=i%N;for(const j of[r>0?i-N:-1,r<N-1?i+N:-1,c>0?i-1:-1,c<N-1?i+1:-1])if(j>=0&&j!=skip&&reg[j]==k&&!seen.has(j)){seen.add(j);q.push(j)}}
+    return seen.size==cs.length;
+  }
+  // Make the regions give one solution: move cells that an other solution uses into a neighbouring region.
+  function repair(N,reg,sol){
+    const seed=new Set(sol);let cur=count(N,reg,60,sol);
+    for(let it=0;it<400&&cur.n>1;it++){
+      const opts=cur.alt.filter(i=>!seed.has(i));
+      const i=opts[Math.random()*opts.length|0];if(i==null)return false;
+      const r=i/N|0,c=i%N,ns=[r>0?i-N:-1,r<N-1?i+N:-1,c>0?i-1:-1,c<N-1?i+1:-1].filter(j=>j>=0&&reg[j]!=reg[i]);
+      if(!ns.length||!connected(N,reg,reg[i],i))continue;
+      const old=reg[i];reg[i]=reg[ns[Math.random()*ns.length|0]];
+      const nx=count(N,reg,60,sol);
+      if(nx.n>=1&&nx.n<=cur.n)cur=nx;else reg[i]=old;
+    }
+    return cur.n==1;
+  }
+
+  // level: 0 Lett, 1 Middels, 2 Vanskelig, 3 Ekspert
+  const SPEC=[{N:7,min:0,max:1},{N:8,min:1,max:2},{N:9,min:2,max:3},{N:10,min:3,max:3}];
+  function generate(level,maxTries){
+    const sp=SPEC[level],N=sp.N,G=geo(N);let best=null;
+    for(let t=0;t<(maxTries||200);t++){
+      const p=solution(N),reg=regions(N,p),sol=p.map((c,r)=>r*N+c);
+      if(!repair(N,reg,sol))continue;
+      const P={G,reg,sol};P.U=units(G,reg);
+      const r=solve(P);
+      if(!r.ok)continue;
+      const o={N,reg,sol,tier:r.tier,tries:t};
+      if(r.tier>=sp.min&&r.tier<=sp.max)return o;
+      if(!best||Math.abs(r.tier-sp.min)<Math.abs(best.tier-sp.min))best=o;
+    }
+    return best;
+  }
+  function puzzle(o){const G=geo(o.N);const P={G,reg:o.reg,sol:o.sol};P.U=units(G,o.reg);return P}
+
+  return{generate,puzzle,step,apply,solve,NAMES};
+})();
+</script>
+<script>
+{
+const $=id=>document.getElementById(id);
+// Muted forge metals of similar lightness, so fields read as one surface.
+const COLORS=['#D98C4A','#E3D58A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA','#B98E6E','#8E99A6'];
+const LV=[
+  {n:'Lett',d:'7 × 7. Løses med enkle trekk.'},
+  {n:'Middels',d:'8 × 8. Du må se hvilke ruter som ville sperret et helt felt.'},
+  {n:'Vanskelig',d:'9 × 9. Krever at du ser flere felt og rader under ett.'},
+  {n:'Ekspert',d:'10 × 10. De tyngste resonnementene hele veien.'}
+];
+const KEY='forgeduko.v1';
+
+const ANVIL='<svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg>';
+const CROSS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12" style="stroke:color-mix(in srgb,var(--c) 80%,#fff)" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M18 6L6 18" style="stroke:color-mix(in srgb,var(--c) 80%,#fff)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
+const HAMMER='<svg class="hammer" viewBox="0 0 100 100"><rect x="56" y="30" width="8" height="64" rx="3" transform="rotate(-45 60 62)" fill="#7a4a2a"/><rect x="57" y="32" width="3" height="60" rx="1.5" transform="rotate(-45 60 62)" fill="#a7693d"/><g transform="rotate(-45 30 30)"><rect x="8" y="20" width="44" height="20" rx="3" fill="#3a3f47"/><rect x="8" y="20" width="44" height="5" rx="2" fill="#8d96a1"/><rect x="4" y="18" width="8" height="24" rx="2" fill="#2b2f36"/></g></svg>';
+const FLAME=f=>`<svg viewBox="0 0 24 26"><path d="M12 2c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-4-1-6 1-9Z" fill="${f?'#F9A800':'none'}" stroke="${f?'#F9A800':'#555'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let S=null,P=null,undo=[],hint=null,bad=-1,busy=false,drag=null;
+const board=$('board');
+const fmt=s=>{const h=s/3600|0,m=(s/60|0)%60,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function valid(s){return s&&s.N>=5&&Array.isArray(s.reg)&&s.reg.length==s.N*s.N&&Array.isArray(s.sol)&&Array.isArray(s.m)}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}}
+
+function showHint(t){$('hintText').textContent=t;$('hint').hidden=false}
+function clearHint(){if(hint){hint=null;$('hint').hidden=true;render()}}
+
+function build(){
+  P=Engine.puzzle(S);
+  const N=S.N,rg=S.reg,same=(i,dr,dc)=>{const r=(i/N|0)+dr,c=i%N+dc;return r>=0&&r<N&&c>=0&&c<N&&rg[r*N+c]==rg[i]};
+  board.style.gridTemplate=`repeat(${N},minmax(0,1fr))/repeat(${N},minmax(0,1fr))`;board.style.setProperty('--n',N);
+  board.classList.add('still');
+  board.innerHTML=rg.map((r,i)=>`<div class="cell" role="gridcell" data-i="${i}" style="--c:${COLORS[r]}"></div>`).join('');
+  render();
+  requestAnimationFrame(()=>requestAnimationFrame(()=>board.classList.remove('still')));
+}
+function render(){
+  const hl=new Set(hint?hint.show:[]);
+  [...board.children].forEach((el,i)=>{
+    if(!el.classList.contains('cell'))return;
+    const m=S.m[i];let c='cell';
+    if(i==bad)c+=' bad';else if(m==1)c+=' x';else if(m==2)c+=' a';
+    if(hl.has(i))c+=' hl';
+    if(el.className!=c)el.className=c;
+    const k=i==bad?'b':m;
+    if(el.dataset.k!=k){el.dataset.k=k;el.innerHTML=m==2?ANVIL:i==bad||m==1?CROSS:''}
+  });
+  $('lives').innerHTML=[0,1,2].map(k=>FLAME(k<S.lives)).join('');
+  $('time').textContent=fmt(S.time);
+}
+function forgeFx(i){
+  if(!motion)return;
+  const el=board.children[i],fx=document.createElement('div');
+  fx.className='fx';
+  Object.assign(fx.style,{left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
+  let h=HAMMER;
+  for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2,d=el.offsetWidth*(.5+Math.random()*.5);h+=`<i class="spark" style="--dx:${Math.cos(a)*d|0}px;--dy:${Math.sin(a)*d-d*.3|0}px;animation-delay:.12s"></i>`}
+  fx.innerHTML=h;board.appendChild(fx);
+  buzz(20);
+  setTimeout(()=>fx.remove(),520);
+}
+function newGame(lvl){
+  if(busy)return;busy=true;closeOv();clearHint();
+  setTimeout(()=>{
+    const o=Engine.generate(lvl);
+    S={lvl,N:o.N,reg:o.reg,sol:o.sol,m:Array(o.N*o.N).fill(0),lives:3,miss:0,hints:0,time:0,over:0};
+    try{localStorage.setItem(KEY+'.lvl',lvl)}catch(e){}
+    undo=[];hint=null;bad=-1;busy=false;save();build();
+  },30);
+}
+function restart(){
+  S.m=S.m.fill(0);S.lives=3;S.miss=0;S.hints=0;S.time=0;S.over=0;undo=[];hint=null;$('hint').hidden=true;
+  closeOv();save();build();
+}
+const snap=()=>{undo.push(S.m.slice());if(undo.length>80)undo.shift()};
+
+function placeAnvil(i){
+  if(S.sol.includes(i)){
+    S.m[i]=2;forgeFx(i);
+    if(S.m.filter(v=>v==2).length==S.N){S.over=2;setTimeout(showEnd,600)}
+  }else{
+    S.lives--;S.miss++;bad=i;S.m[i]=1;buzz([40,50,40]);
+    setTimeout(()=>{bad=-1;render()},700);
+    if(S.lives<=0){S.over=1;setTimeout(showEnd,800)}
+  }
+}
+// One tap toggles a cross on and off. Two quick taps on the same cell place an anvil.
+let lastTap={i:-1,t:0};
+function tap(i){
+  if(S.m[i]==2)return;
+  const now=performance.now(),dbl=lastTap.i==i&&now-lastTap.t<340;
+  lastTap=dbl?{i:-1,t:0}:{i,t:now};
+  clearHint();
+  if(dbl)placeAnvil(i);
+  else{snap();S.m[i]=S.m[i]?0:1;buzz(8)}
+  save();render();
+}
+const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.cell');return c&&board.contains(c)?+c.dataset.i:-1};
+let down=-1;
+const press=i=>{if(down>=0&&board.children[down])board.children[down].classList.remove('dn');down=i;if(i>=0)board.children[i].classList.add('dn')};
+board.addEventListener('pointerdown',e=>{
+  if(!S||S.over||busy)return;
+  const i=cellAt(e);if(i<0)return;
+  e.preventDefault();
+  drag={start:i,mode:S.m[i]==1?0:1,moved:false};press(i);
+});
+board.addEventListener('pointermove',e=>{
+  if(!drag)return;
+  const i=cellAt(e);if(i<0)return;
+  if(!drag.moved){if(i==drag.start)return;drag.moved=true;snap();clearHint();paint(drag.start)}
+  press(i);paint(i);
+});
+function paint(i){if(S.m[i]!=2&&S.m[i]!=drag.mode){S.m[i]=drag.mode;buzz(drag.mode?6:4);render()}}
+addEventListener('pointerup',()=>{press(-1);if(!drag)return;const d=drag;drag=null;if(d.moved)save();else tap(d.start)});
+addEventListener('pointercancel',()=>{press(-1);if(drag&&drag.moved)save();drag=null});
+
+function doUndo(){if(!S||S.over||!undo.length)return;S.m=undo.pop();clearHint();save();render()}
+function doHint(){
+  if(!S||S.over||busy)return;
+  if(hint){applyHint();return}
+  const wrong=S.sol.filter(i=>S.m[i]==1);
+  if(wrong.length){hint={show:[wrong[0]],fix:wrong[0]};S.hints++;showHint('Denne ruten er krysset ut, men den skal ikke være det.');render();return}
+  let d=Engine.step(P,S.m.slice());
+  if(!d){const i=S.sol.find(j=>S.m[j]!=2);d={place:i,show:[i],text:'Ingen enkle trekk her. Det står en ambolt i den markerte ruten.'}}
+  hint=d;S.hints++;showHint(d.text);save();render();
+}
+function applyHint(){
+  const h=hint;if(!h)return;
+  snap();clearHint();
+  if(h.fix!=null)S.m[h.fix]=0;
+  else{if(h.x)for(const i of h.x)S.m[i]=1;if(h.place!=null)placeAnvil(h.place)}
+  save();render();
+}
+
+function showEnd(){
+  const won=S.over==2;
+  $('endTitle').textContent=won?'Smidd!':'Ilden slukket';
+  $('endText').textContent=won?`Alle ${S.N} amboltene funnet på ${LV[S.lvl].n.toLowerCase()}.`:'Tre feil på dette brettet. Prøv det igjen, eller ta et nytt.';
+  $('endStats').innerHTML=[['Tid',fmt(S.time)],['Feil',S.miss],['Hint',S.hints]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
+  $('endAlt').textContent=won?'Endre nivå':'Prøv igjen';
+  $('endOv').hidden=false;
+}
+function openNew(){$('lvlIn').value=S?S.lvl:2;syncLvl();$('endOv').hidden=true;$('newOv').hidden=false;$('lvlIn').focus()}
+function syncLvl(){const l=+$('lvlIn').value;[...$('ticks').children].forEach((s,k)=>s.classList.toggle('on',k==l));$('lvlDesc').textContent=LV[l].d}
+function closeOv(){$('newOv').hidden=true;$('endOv').hidden=true}
+const ovOpen=()=>!$('newOv').hidden||!$('endOv').hidden;
+
+$('undoBtn').onclick=doUndo;
+$('hintBtn').onclick=doHint;
+$('doHint').onclick=applyHint;
+$('closeHint').onclick=clearHint;
+$('newBtn').onclick=openNew;
+$('lvlIn').oninput=syncLvl;
+$('cancelNew').onclick=closeOv;
+$('startNew').onclick=()=>newGame(+$('lvlIn').value);
+$('endMain').onclick=()=>newGame(S.lvl);
+$('endAlt').onclick=()=>S.over==2?openNew():restart();
+addEventListener('keydown',e=>{
+  if(e.key=='Escape'&&!$('newOv').hidden){closeOv();return}
+  if(!ovOpen()&&(e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();doUndo()}
+});
+
+let tick=0;
+setInterval(()=>{
+  if(!S||S.over||busy||document.hidden||ovOpen())return;
+  S.time++;$('time').textContent=fmt(S.time);
+  if(++tick%5==0)save();
+},1000);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});
+
+window.claude?.hot?.snapshot?.(()=>({S}));
+const start=d=>{
+  const s=d&&valid(d.S)?d.S:load();
+  if(s){S=s;build();if(S.over)showEnd()}
+  else{let l=2;try{const x=localStorage.getItem(KEY+'.lvl');if(x!==null)l=Math.min(3,Math.max(0,+x||0))}catch(e){}newGame(l)}
+};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
