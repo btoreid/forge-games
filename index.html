@@ -50,10 +50,16 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .hint button{height:44px;border:1px solid var(--ember);border-radius:22px;padding:0 14px;font-size:14px;font-weight:600;flex:none;background:transparent;color:var(--ember)}
 .hint button.x{width:44px;padding:0;border:0;background:transparent;color:var(--mute);font-size:22px}
 .fx{position:absolute;pointer-events:none;z-index:3}
-.hammer{position:absolute;width:130%;height:130%;left:15%;top:-80%;transform-origin:88% 88%;animation:swing .3s ease-in forwards}
-@keyframes swing{0%{transform:rotate(-40deg);opacity:1}45%{transform:rotate(6deg);opacity:1}100%{transform:rotate(-14deg);opacity:0}}
-.spark{position:absolute;left:50%;top:55%;width:5px;height:5px;margin:-2px;border-radius:50%;background:#F9A800;opacity:0;animation:spark .35s ease-out forwards}
-@keyframes spark{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(var(--dx),var(--dy))}}
+.hammer{position:absolute;width:63%;height:63%;left:63.5%;top:-7.8%;transform-origin:50% 91.7%;animation:swing .3s ease-in forwards}
+@keyframes swing{0%{transform:rotate(-12deg);opacity:1}50%{transform:rotate(-52deg)}68%{transform:rotate(-38deg)}85%{transform:rotate(-42deg);opacity:1}100%{transform:rotate(-40deg);opacity:0}}
+.gear{width:44px;height:44px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;margin-right:-8px}
+.gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:16px;margin-bottom:12px}
+.sw{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:15px;background:#3a3a3a;position:relative;cursor:pointer;margin:0;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .15s}
+.sw:checked{background:var(--ember)}
+.sw:checked::after{transform:translateX(22px)}
+.note{font-size:13px;color:var(--mute);margin:-4px 0 18px}
 .ov{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:16px;z-index:5;width:auto}
 .ov[hidden]{display:none}
 .card{background:var(--panel);border-radius:18px;padding:24px;width:min(100%,380px);box-shadow:0 0 0 1px var(--edge)}
@@ -75,8 +81,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
 @keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
 .cell.x{animation:press .2s ease-out}
 @keyframes press{0%{transform:scale(.86)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-.cell.a svg{animation:forge .16s ease-out both}
-@keyframes forge{0%{transform:scale(1.25)}100%{transform:none}}
+.cell.a svg{animation:forge .3s ease-out both}
+@keyframes forge{0%,45%{transform:none}60%{transform:scale(.88,.82) translateY(6%)}100%{transform:none}}
 .cell.bad{animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .cell.hl{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:inset 0 0 0 3px #ffffff80}}
 .board.still .cell,.board.still .cell svg,.board.still .cell svg path{animation:none}
@@ -96,6 +102,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
     <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>duko</b></span></h1>
     <span class="t" id="time">0:00</span>
     <div class="lives" id="lives" aria-label="Liv"></div>
+    <button type="button" class="gear" id="setBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </header>
   <div class="board" id="board" role="grid" aria-label="Brett"></div>
   <div class="bottom">
@@ -118,6 +125,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
       <button type="button" id="cancelNew">Avbryt</button>
       <button type="button" class="pri" id="startNew">Smi</button>
     </div>
+  </div>
+</div>
+
+<div class="ov" id="setOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="vibIn">Vibrasjon<input type="checkbox" class="sw" id="vibIn" checked></label>
+    <p class="note">Kjennes når du krysser ut, setter en ambolt eller gjør feil. Virker på Android, ikke på iPhone.</p>
+    <div class="row"><button type="button" class="pri" id="closeSet">Ferdig</button></div>
   </div>
 </div>
 
@@ -321,10 +337,11 @@ const KEY='forgeduko.v1';
 
 const ANVIL='<svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg>';
 const CROSS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12" style="stroke:color-mix(in srgb,var(--c) 80%,#fff)" stroke-width="4" stroke-linecap="round" fill="none"/><path d="M18 6L6 18" style="stroke:color-mix(in srgb,var(--c) 80%,#fff)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
-const HAMMER='<svg class="hammer" viewBox="0 0 100 100"><rect x="56" y="30" width="8" height="64" rx="3" transform="rotate(-45 60 62)" fill="#7a4a2a"/><rect x="57" y="32" width="3" height="60" rx="1.5" transform="rotate(-45 60 62)" fill="#a7693d"/><g transform="rotate(-45 30 30)"><rect x="8" y="20" width="44" height="20" rx="3" fill="#3a3f47"/><rect x="8" y="20" width="44" height="5" rx="2" fill="#8d96a1"/><rect x="4" y="18" width="8" height="24" rx="2" fill="#2b2f36"/></g></svg>';
+const HAMMER='<svg class="hammer" viewBox="0 0 24 24"><g fill="#111" stroke="#F9A800" stroke-width=".9"><rect x="10.6" y="6" width="2.8" height="16" rx="1.4"/><path d="M5 2.2h12.5a1 1 0 0 1 1 1V7a1 1 0 0 1-1 1H5Z"/><rect x="2.5" y="1.6" width="3.4" height="7" rx=".9"/></g></svg>';
 const FLAME=f=>`<svg viewBox="0 0 24 26"><path d="M12 2c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-4-1-6 1-9Z" fill="${f?'#F9A800':'none'}" stroke="${f?'#F9A800':'#555'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const buzz=p=>{try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+let vib=true;try{vib=localStorage.getItem('forgeduko.vib')!=='0'}catch(e){}
+const buzz=p=>{if(!vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let S=null,P=null,undo=[],hint=null,bad=-1,busy=false,drag=null;
 const board=$('board');
 const fmt=s=>{const h=s/3600|0,m=(s/60|0)%60,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
@@ -359,15 +376,13 @@ function render(){
   $('time').textContent=fmt(S.time);
 }
 function forgeFx(i){
-  if(!motion)return;
+  if(!motion){buzz(22);return}
   const el=board.children[i],fx=document.createElement('div');
   fx.className='fx';
   Object.assign(fx.style,{left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
-  let h=HAMMER;
-  for(let k=0;k<7;k++){const a=Math.random()*Math.PI*2,d=el.offsetWidth*(.5+Math.random()*.5);h+=`<i class="spark" style="--dx:${Math.cos(a)*d|0}px;--dy:${Math.sin(a)*d-d*.3|0}px;animation-delay:.12s"></i>`}
-  fx.innerHTML=h;board.appendChild(fx);
-  buzz(20);
-  setTimeout(()=>fx.remove(),520);
+  fx.innerHTML=HAMMER;board.appendChild(fx);
+  setTimeout(()=>buzz(22),150);
+  setTimeout(()=>fx.remove(),340);
 }
 function newGame(lvl){
   if(busy)return;busy=true;closeOv();clearHint();
@@ -452,21 +467,25 @@ function showEnd(){
 }
 function openNew(){$('lvlIn').value=S?S.lvl:2;syncLvl();$('endOv').hidden=true;$('newOv').hidden=false;$('lvlIn').focus()}
 function syncLvl(){const l=+$('lvlIn').value;[...$('ticks').children].forEach((s,k)=>s.classList.toggle('on',k==l));$('lvlDesc').textContent=LV[l].d}
-function closeOv(){$('newOv').hidden=true;$('endOv').hidden=true}
-const ovOpen=()=>!$('newOv').hidden||!$('endOv').hidden;
+function closeOv(){$('newOv').hidden=true;$('endOv').hidden=true;$('setOv').hidden=true}
+const ovOpen=()=>!$('newOv').hidden||!$('endOv').hidden||!$('setOv').hidden;
 
 $('undoBtn').onclick=doUndo;
 $('hintBtn').onclick=doHint;
 $('doHint').onclick=applyHint;
 $('closeHint').onclick=clearHint;
 $('newBtn').onclick=openNew;
+$('vibIn').checked=vib;
+$('vibIn').onchange=()=>{vib=$('vibIn').checked;try{localStorage.setItem('forgeduko.vib',vib?'1':'0')}catch(e){}buzz(30)};
+$('setBtn').onclick=()=>{$('setOv').hidden=false};
+$('closeSet').onclick=closeOv;
 $('lvlIn').oninput=syncLvl;
 $('cancelNew').onclick=closeOv;
 $('startNew').onclick=()=>newGame(+$('lvlIn').value);
 $('endMain').onclick=()=>newGame(S.lvl);
 $('endAlt').onclick=()=>S.over==2?openNew():restart();
 addEventListener('keydown',e=>{
-  if(e.key=='Escape'&&!$('newOv').hidden){closeOv();return}
+  if(e.key=='Escape'&&(!$('newOv').hidden||!$('setOv').hidden)){closeOv();return}
   if(!ovOpen()&&(e.ctrlKey||e.metaKey)&&e.key=='z'){e.preventDefault();doUndo()}
 });
 
