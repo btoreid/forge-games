@@ -36,7 +36,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cell.a{background:var(--ember)}
 .cell.a svg{width:80%}
 .cell.bad{background:color-mix(in srgb,var(--c) 26%,#0F0F0F);box-shadow:inset 0 0 0 3px var(--bad)}
-.cell.hl{box-shadow:inset 0 0 0 3px #fff;z-index:2}
+.cell.hl{box-shadow:inset 0 0 0 3px #F9A800,inset 0 0 0 5px #000;z-index:2}
+.cell.hc{box-shadow:inset 0 0 0 2px #fff}
 .cell.dn{transform:scale(.9)}
 .bottom{min-height:60px;position:relative}
 .tools{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px}
@@ -84,7 +85,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
 .cell.a svg{animation:forge .12s ease-out both}
 @keyframes forge{0%{transform:scale(.88,.82) translateY(6%)}100%{transform:none}}
 .cell.bad{animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.cell.hl{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:inset 0 0 0 3px #ffffff80}}
+.cell.hl{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:inset 0 0 0 3px #F9A80066,inset 0 0 0 5px #0006}}
 .board.still .cell,.board.still .cell svg,.board.still .cell svg path{animation:none}
 }
 @media(prefers-reduced-motion:reduce){.fx{display:none}}
@@ -202,13 +203,13 @@ const Engine=(()=>{
     // tier 0: clean up around placed pieces
     for(const i of cells)if(s[i]==2){
       const x=[...killed(i)].filter(j=>s[j]==0);
-      if(x.length)return{x,show:[i],tier:0,text:'Ingen andre brikker kan stå i samme rad, kolonne eller felt som en brikke, eller rett inntil den. De rutene kan krysses ut.'};
+      if(x.length)return{x,t:x,show:[i],tier:0,text:'Rutene med gul ramme ligger i samme rad, kolonne eller felt som en ambolt, eller rett inntil den. Kryss dem ut.'};
     }
     // tier 1: unit with one open cell
     for(const u of U){
       if(u.c.some(i=>s[i]==2))continue;
       const o=u.c.filter(i=>s[i]==0);
-      if(o.length==1)return{place:o[0],show:u.c,tier:1,text:`${Uname(u)} har bare én åpen rute igjen. Brikken må stå der.`};
+      if(o.length==1)return{place:o[0],t:[o[0]],show:u.c,tier:1,text:`${Uname(u)} (hvit ramme) har bare én åpen rute igjen. Ambolten må stå i ruten med gul ramme.`};
     }
     // tier 1: a unit confined to one line or region
     const confine=(A,kinds)=>{
@@ -223,7 +224,7 @@ const Engine=(()=>{
           if(x.length){
             const where=t=='row'?'én rad':t=='col'?'én kolonne':'det '+NAMES[k]+' feltet';
             const rest=t=='reg'?'resten av det feltet':t=='row'?'resten av raden':'resten av kolonnen';
-            return{x,show:o,tier:1,text:`${Uname(u)} har alle sine åpne ruter i ${where}. Da kan ${rest} krysses ut.`};
+            return{x,t:x,show:o,tier:1,text:`${Uname(u)} har alle sine åpne ruter (hvit ramme) i ${where}. Da kan ${rest} krysses ut (gul ramme).`};
           }
         }
       }
@@ -237,7 +238,7 @@ const Engine=(()=>{
       for(const u of U){
         if(u.c.includes(i)||u.c.some(j=>s[j]==2))continue;
         const o=u.c.filter(j=>s[j]==0);
-        if(o.length&&o.every(j=>k.has(j)))return{x:[i],show:[i,...o],tier:2,text:`Står brikken i den markerte ruten, har ${uname(u)} ingen plass igjen. Den ruten kan krysses ut.`};
+        if(o.length&&o.every(j=>k.has(j)))return{x:[i],t:[i],show:[i,...o],tier:2,text:`Hvis ambolten stod i ruten med gul ramme, ville ${uname(u)} mistet alle sine åpne ruter (hvit ramme). Kryss ut ruten med gul ramme.`};
       }
     }
     // tier 3: k units of one kind confined to k lines of another
@@ -257,7 +258,7 @@ const Engine=(()=>{
         if(x.length){
           const what=a=='reg'?ks.length+' felt':ks.length+(a=='row'?' rader':' kolonner');
           const into=b=='row'?ks.length+' rader':b=='col'?ks.length+' kolonner':ks.length+' felt';
-          return{x,show:ks.flatMap(j=>A[j].c.filter(i=>s[i]==0)),tier:3,text:`Disse ${what} får bare plass innenfor ${into}. Da kan resten av de ${into} krysses ut.`};
+          return{x,t:x,show:ks.flatMap(j=>A[j].c.filter(i=>s[i]==0)),tier:3,text:`Disse ${what} (hvit ramme) får bare plass innenfor ${into}. Da kan resten av de ${into} krysses ut (gul ramme).`};
         }
       }
     }
@@ -365,12 +366,12 @@ function build(){
   requestAnimationFrame(()=>requestAnimationFrame(()=>board.classList.remove('still')));
 }
 function render(){
-  const hl=new Set(hint?hint.show:[]);
+  const hl=new Set(hint?hint.t||hint.show:[]),hc=new Set(hint?hint.show:[]);
   [...board.children].forEach((el,i)=>{
     if(!el.classList.contains('cell'))return;
     const m=S.m[i];let c='cell';
     if(i==bad)c+=' bad';else if(m==1)c+=' x';else if(m==2)c+=' a';
-    if(hl.has(i))c+=' hl';
+    if(hl.has(i))c+=' hl';else if(hc.has(i))c+=' hc';
     if(el.className!=c)el.className=c;
     const k=i==bad?'b':m;
     if(el.dataset.k!=k){el.dataset.k=k;el.innerHTML=m==2?ANVIL:i==bad||m==1?CROSS:''}
@@ -452,9 +453,9 @@ function doHint(){
   if(!S||S.over||busy)return;
   if(hint){applyHint();return}
   const wrong=S.sol.filter(i=>S.m[i]==1);
-  if(wrong.length){hint={show:[wrong[0]],fix:wrong[0]};S.hints++;showHint('Denne ruten er krysset ut, men den skal ikke være det.');render();return}
+  if(wrong.length){hint={show:[wrong[0]],fix:wrong[0]};S.hints++;showHint('Ruten med gul ramme er krysset ut, men den skal ikke være det.');render();return}
   let d=Engine.step(P,S.m.slice());
-  if(!d){const i=S.sol.find(j=>S.m[j]!=2);d={place:i,show:[i],text:'Ingen enkle trekk her. Det står en ambolt i den markerte ruten.'}}
+  if(!d){const i=S.sol.find(j=>S.m[j]!=2);d={place:i,show:[i],text:'Ingen enkle trekk her. Det står en ambolt i ruten med gul ramme.'}}
   hint=d;S.hints++;showHint(d.text);save();render();
 }
 function applyHint(){
