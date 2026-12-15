@@ -1,12 +1,12 @@
-# Forgeduko
+# Forge Games
 
-Logikkspill: finn de skjulte amboltene, én i hver rad, kolonne og farget felt, og de rører aldri hverandre.
+Forge Games: Forgeduko (finn de skjulte amboltene) og Forge Blast (blokkpuslespill).
 
-Spill: https://btoreid.github.io/forgeduko/ (installerbar web-app, virker offline).
+Spill: https://btoreid.github.io/forge-games/ (installerbar web-app, virker offline).
 
 ## Oppdatere spillet
 
-Spillet utvikles som én HTML-fil. Ny versjon inn:
+Spillene utvikles som én HTML-fil (spill/games/index.html i prosjektet).
 
 ```
 python3 tools/pwa.py sti/til/index.html
