@@ -50,8 +50,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .hint button{height:44px;border:1px solid var(--ember);border-radius:22px;padding:0 14px;font-size:14px;font-weight:600;flex:none;background:transparent;color:var(--ember)}
 .hint button.x{width:44px;padding:0;border:0;background:transparent;color:var(--mute);font-size:22px}
 .fx{position:absolute;pointer-events:none;z-index:3}
-.hammer{position:absolute;width:63%;height:63%;left:63.5%;top:-7.8%;transform-origin:50% 91.7%;animation:swing .3s ease-in forwards}
-@keyframes swing{0%{transform:rotate(-12deg);opacity:1}50%{transform:rotate(-52deg)}68%{transform:rotate(-38deg)}85%{transform:rotate(-42deg);opacity:1}100%{transform:rotate(-40deg);opacity:0}}
+.hammer{position:absolute;width:63%;height:63%;left:63.5%;top:-7.8%;transform-origin:50% 91.7%;animation:swing .18s ease-out forwards}
+@keyframes swing{0%{transform:rotate(-52deg);opacity:1}45%{transform:rotate(-36deg);opacity:1}100%{transform:rotate(-30deg);opacity:0}}
 .gear{width:44px;height:44px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;margin-right:-8px}
 .gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:16px;margin-bottom:12px}
@@ -81,8 +81,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
 @keyframes draw{from{stroke-dashoffset:20}to{stroke-dashoffset:0}}
 .cell.x{animation:press .2s ease-out}
 @keyframes press{0%{transform:scale(.86)}60%{transform:scale(1.04)}100%{transform:scale(1)}}
-.cell.a svg{animation:forge .3s ease-out both}
-@keyframes forge{0%,45%{transform:none}60%{transform:scale(.88,.82) translateY(6%)}100%{transform:none}}
+.cell.a svg{animation:forge .12s ease-out both}
+@keyframes forge{0%{transform:scale(.88,.82) translateY(6%)}100%{transform:none}}
 .cell.bad{animation:shake .3s}@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .cell.hl{animation:pulse 1.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:inset 0 0 0 3px #ffffff80}}
 .board.still .cell,.board.still .cell svg,.board.still .cell svg path{animation:none}
@@ -384,8 +384,8 @@ function forgeFx(i){
   fx.className='fx';
   Object.assign(fx.style,{left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
   fx.innerHTML=HAMMER;board.appendChild(fx);
-  setTimeout(()=>buzz(22),150);
-  setTimeout(()=>fx.remove(),340);
+  buzz(22);
+  setTimeout(()=>fx.remove(),200);
 }
 function newGame(lvl){
   if(busy)return;busy=true;closeOv();clearHint();
@@ -408,7 +408,7 @@ function placeAnvil(i){
     if(auto){
       const N=S.N,r=i/N|0,c=i%N,list=[];
       for(let j=0;j<N*N;j++){const rj=j/N|0,cj=j%N;if(S.m[j]==0&&(rj==r||cj==c||S.reg[j]==S.reg[i]||(Math.abs(rj-r)<2&&Math.abs(cj-c)<2))){S.m[j]=1;list.push([j,Math.max(Math.abs(rj-r),Math.abs(cj-c))])}}
-      if(list.length)requestAnimationFrame(()=>{for(const[j,d]of list){const el=board.children[j];el.style.animationDelay=(.12+d*.03)+'s';el.querySelectorAll('path').forEach((p,k)=>p.style.animationDelay=(.12+d*.03+k*.07)+'s')}});
+      if(list.length)requestAnimationFrame(()=>{for(const[j,d]of list){const el=board.children[j];el.style.animationDelay=(d*.015)+'s';el.querySelectorAll('path').forEach((p,k)=>p.style.animationDelay=(d*.015+k*.05)+'s')}});
     }
     if(S.m.filter(v=>v==2).length==S.N){S.over=2;setTimeout(showEnd,600)}
   }else{
