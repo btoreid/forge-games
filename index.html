@@ -157,6 +157,10 @@ html:not([data-bs]) .bk.gh{opacity:.5}
 [data-bs=pels] .bk::before{inset:calc(var(--ov,0) * -100%);z-index:1;box-shadow:none}
 [data-bs=pels] .bk::after{z-index:2}
 [data-bs=pels] .bk.gh{background-image:none!important}
+/* fur: brighter board lines, and the grid drawn once more on top of the hair so every cell stays readable */
+[data-bs=pels] .fbb{background-image:linear-gradient(#3d3d3d 1px,transparent 1px),linear-gradient(90deg,#3d3d3d 1px,transparent 1px);box-shadow:0 0 0 1px #3d3d3d}
+[data-bs=pels] .fbb.hot{box-shadow:0 0 0 2px var(--ember)}
+[data-bs=pels] .fbb::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(#303030 1.5px,transparent 1.5px) 0 -.75px/12.5% 12.5%,linear-gradient(90deg,#303030 1.5px,transparent 1.5px) -.75px 0/12.5% 12.5%}
 [data-bs=pels] .bk.gh::before{display:block;opacity:.3}
 [data-bs=glod] .bk::before,[data-bs=neon] .bk::before{inset:calc(var(--ov,0) * -100%);box-shadow:none}
 [data-bs=pels] .bk.will::after,[data-bs=glod] .bk.will::after,[data-bs=neon] .bk.will::after{box-shadow:none;filter:brightness(1.5)}
@@ -201,8 +205,6 @@ html:not([data-bs]) .bk.gh{opacity:.5}
 @keyframes flick{0%,46%,58%,100%{opacity:1}48%{opacity:.75}50%{opacity:.3}52%{opacity:.9}54%{opacity:.45}}
 [data-bs=gele] .bk::after{animation:wob 1.3s ease-in-out calc(var(--d,0) * -.23s) infinite alternate}
 @keyframes wob{from{transform:scale(1.035,.965)}to{transform:scale(.965,1.035)}}
-[data-bs=stal] .fbb::after,[data-bs=borstet] .fbb::after,[data-bs=barre] .fbb::after,[data-bs=edelsten] .fbb::after{content:"";position:absolute;inset:-10% -30%;z-index:2;pointer-events:none;background:linear-gradient(108deg,transparent 43%,#fff 50%,transparent 57%);mix-blend-mode:color-dodge;opacity:.5;animation:glint 6.5s linear infinite}
-@keyframes glint{0%,84%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
 .slot .pc{animation:deal .18s ease-out both}
 @keyframes deal{0%{transform:translateY(14px) scale(.8);opacity:0}100%{transform:none;opacity:1}}
 }
@@ -761,7 +763,10 @@ function facets(x,S,r,n,amp,ridge){
   }
   x.putImageData(d,p,p);
 }
-function fur(x,S,c,r,o){
+// fur is drawn once in grey per layer and variant, then tinted per colour (drawing every strand per colour was slow on phones)
+const FC={};
+const grey=l=>{const q=Math.max(0,Math.min(1,l<=0?.75*(1+l):.75+l/.42*.25))*255|0;return`rgb(${q},${q},${q})`};
+function fur(x,S,r,o){
   const a=[],f1=(4+r()*5)/S,f2=(4+r()*5)/S,p1=r()*6,p2=r()*6;
   for(let i=0;i<o.n;i++)a.push([r()*S,r()*S]);a.sort((p,q)=>p[1]-q[1]);
   x.lineCap='round';
@@ -769,10 +774,19 @@ function fur(x,S,c,r,o){
     let dx=(px/S-.5)*o.rx+(r()-.5)*.4,dy=(py/S-.5)*o.ry+o.dn+(r()-.5)*.25;const L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;
     const len=S*(o.a+r()*(o.b-o.a)),ex=px+dx*len,ey=py+dy*len,cu=(r()-.5)*.34*len;
     const sh=(r()-.5)*.14+(1-py/S)*.1+.1*Math.sin(px*f1+p1)*Math.sin(py*f2+p2);
-    x.strokeStyle=lin(x,px,py,ex,ey,[[0,css(lit(c,o.l0+sh))],[1,css(lit(c,o.l1+sh))]]);
+    x.strokeStyle=lin(x,px,py,ex,ey,[[0,grey(o.l0+sh)],[1,grey(o.l1+sh)]]);
     x.lineWidth=Math.max(.8,S*o.w*(.7+r()*.6));
     x.beginPath();x.moveTo(px,py);x.quadraticCurveTo((px+ex)/2-dy*cu,(py+ey)/2+dx*cu,ex,ey);x.stroke();
   }
+}
+function furTint(x,S,c,v,L,o){
+  const W=x.canvas.width,pad=Math.round((W-S)/2),key=L+v+'_'+S+'_'+pad;let g=FC[key];
+  if(!g){g=FC[key]=document.createElement('canvas');g.width=g.height=W;const y=g.getContext('2d');y.translate(pad,pad);
+    if(o.fill!=null){y.fillStyle=grey(o.fill);y.fillRect(0,0,S,S)}
+    fur(y,S,rng(L.charCodeAt(0)*31+v*977+5),o)}
+  x.save();x.setTransform(1,0,0,1,0,0);x.drawImage(g,0,0);
+  x.globalCompositeOperation='multiply';x.fillStyle=css(lit(c,.42));x.fillRect(0,0,W,W);
+  x.globalCompositeOperation='destination-in';x.drawImage(g,0,0);x.restore();
 }
 const base=k=>hex(P[k]);
 const METAL=[[232,180,60],[200,206,214],[204,114,74],[160,118,64],[228,152,142],[206,172,92],[108,132,174],[96,102,112]];
@@ -791,10 +805,10 @@ const ST=[
   x.fillStyle=rad(x,w,w,0,w,w,S*.1,[[0,wh(.95)],[1,wh(0)]]);x.fillRect(0,0,S*.3,S*.3);
   grain(x,S,4,r);edge(x,S,.75);
  }},
-{id:'pels',n:'Pels',ov:.16,pal:k=>sat(base(k),1.2),
- b(x,S,c,r){x.fillStyle=css(lit(c,-.62));x.fillRect(0,0,S,S);fur(x,S,c,r,{n:420,a:.1,b:.18,l0:-.62,l1:-.3,w:.02,rx:.5,ry:.4,dn:.7})},
- m(x,S,c,r){fur(x,S,c,r,{n:460,a:.16,b:.26,l0:-.5,l1:-.04,w:.014,rx:.6,ry:.5,dn:.7})},
- t(x,S,c,r){fur(x,S,c,r,{n:380,a:.18,b:.3,l0:-.26,l1:.4,w:.011,rx:1,ry:1.1,dn:.5})}},
+{id:'pels',n:'Pels',ov:.1,pal:k=>sat(base(k),1.2),
+ b(x,S,c,r,k,v){furTint(x,S,c,v,'b',{fill:-.62,n:420,a:.1,b:.18,l0:-.62,l1:-.3,w:.02,rx:.5,ry:.4,dn:.7})},
+ m(x,S,c,r,k,v){furTint(x,S,c,v,'m',{n:460,a:.1,b:.18,l0:-.5,l1:-.04,w:.014,rx:.6,ry:.5,dn:.7})},
+ t(x,S,c,r,k,v){furTint(x,S,c,v,'t',{n:400,a:.12,b:.21,l0:-.26,l1:.4,w:.011,rx:1,ry:1.1,dn:.5})}},
 {id:'glod',n:'Glødende jern',ov:.3,pal:k=>HEAT[k],
  m(x,S,c){x.fillStyle=rad(x,S/2,S/2,S*.2,S/2,S/2,S*.8,[[0,css(c,.6)],[.6,css(c,.22)],[1,css(c,0)]]);x.fillRect(-S,-S,3*S,3*S)},
  t(x,S,c,r){
@@ -931,19 +945,29 @@ function sheet(st,L,k,v,S){
   const x=cv.getContext('2d',{willReadFrequently:true});x.translate(pad,pad);
   st[L](x,S,st.pal(k),rng(ST.indexOf(st)*7919+k*131+v*17+L.charCodeAt(0)),k,v);return cv;
 }
-function build(){
-  const st=cur,S=px||96,my=++tok,jobs=[],sel={t:'::after',m:'::before',b:''};
-  for(let k=0;k<NK;k++)for(let v=0;v<NV;v++)for(const L of'bmt'){
-    if(!st[L]||(v&&L=='m'&&!st.b))continue; // glow layers are the same for every variant
-    const cv=sheet(st,L,k,v,S);
-    jobs.push(new Promise(res=>{const done=b=>res([L,k,v,b?URL.createObjectURL(b):cv.toDataURL()]);try{cv.toBlob(done)}catch(e){done(null)}}));
+// Builds the pictures for the current style. Variant 0 of every colour is shown as soon as it is ready;
+// the other variants follow in the background, with pauses so the page never freezes.
+async function build(){
+  const st=cur,S=px||96,my=++tok,sel={t:'::after',m:'::before',b:''},rules=[`:root{--ov:${Math.round(S*(st.ov||0))/S}}`],made=[];
+  const drop=l=>l.forEach(u=>{try{URL.revokeObjectURL(u)}catch(e){}});
+  for(let v=0;v<NV;v++){
+    const jobs=[];
+    for(let k=0;k<NK;k++){
+      for(const L of'bmt'){
+        if(!st[L]||(v&&L=='m'&&!st.b))continue; // glow layers are the same for every variant
+        const cv=sheet(st,L,k,v,S);
+        jobs.push(new Promise(res=>{const done=b=>res([L,k,v,b?URL.createObjectURL(b):cv.toDataURL()]);try{cv.toBlob(done)}catch(e){done(null)}}));
+      }
+      if(v)await new Promise(r=>setTimeout(r,12));
+      if(my!=tok)break;
+    }
+    const list=await Promise.all(jobs);
+    if(my!=tok){drop(list.map(a=>a[3]));if(!v)drop(made);return}
+    for(const a of list)made.push(a[3]);
+    rules.push(list.map(([L,k,v,u])=>`.bk.k${k}${v?'.v'+v:''}${sel[L]}{background-image:url(${u})}`).join(''));
+    tag.textContent=rules.join('');
+    if(!v){const old=urls;urls=made;root.dataset.bs=st.id;setTimeout(()=>drop(old),1000)}
   }
-  Promise.all(jobs).then(list=>{
-    if(my!=tok){list.forEach(a=>URL.revokeObjectURL(a[3]));return}
-    tag.textContent=`:root{--ov:${Math.round(S*(st.ov||0))/S}}`+list.map(([L,k,v,u])=>`.bk.k${k}${L=='m'&&!st.b?'':'.v'+v}${sel[L]}{background-image:url(${u})}`).join('');
-    urls.forEach(u=>URL.revokeObjectURL(u));urls=list.map(a=>a[3]);
-    root.dataset.bs=st.id;
-  });
 }
 Object.defineProperty(window,'forgeStyles',{value:{
   list:ST.map(s=>({id:s.id,name:s.n})),
@@ -951,7 +975,7 @@ Object.defineProperty(window,'forgeStyles',{value:{
   name:()=>cur.n,
   set(id){const s=ST.find(s=>s.id==id);if(!s||s==cur)return;cur=s;try{localStorage.setItem(SKEY,id)}catch(e){}build()},
   // call with the board's cell size in CSS px; textures are rebuilt when it changes noticeably
-  fit(cell){if(!(cell>0))return;const S=Math.max(48,Math.min(168,Math.round(cell*Math.min(devicePixelRatio||1,3))));if(!px||Math.abs(S-px)/px>.12){px=S;build()}},
+  fit(cell){if(!(cell>0))return;const S=Math.max(48,Math.min(168,Math.round(cell*Math.min(devicePixelRatio||1,3))));if(!px||Math.abs(S-px)/px>.12){px=S;for(const k in FC)delete FC[k];build()}},
   // draw a small sample of a style on a canvas
   thumb(id,cv){
     const st=ST.find(s=>s.id==id),S=Math.round(cv.height/1.3),pad=Math.round(S*.15),x=cv.getContext('2d');
