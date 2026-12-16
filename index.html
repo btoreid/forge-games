@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forge Games</title>
-<meta name="claude:search" content="Forge Games is a small yellow and black game collection for phones with four original puzzle games and no ads. Forgeduko is a logic puzzle where you find hidden anvils, one per row, column and coloured field, never touching. Forge Blast is a block placement puzzle: drag pieces onto an 8 by 8 grid, full rows and columns melt away, a heat combo multiplies points and a charged hammer smashes blocks. Forge Placement is a polyomino packing puzzle: turn and flip block pieces until they fill a yellow frame exactly. Forge Shapes is a tangram puzzle: fit the seven classic pieces into an organic figure. Similar in genre to queens puzzles, block puzzle games and pentomino puzzles.">
+<meta name="claude:search" content="Forge Games is a small yellow and black game collection for phones with four original puzzle games and no ads. ForgeDuko is a logic puzzle where you find hidden anvils, one per row, column and coloured field, never touching. Forge Blast is a block placement puzzle: drag pieces onto an 8 by 8 grid, full rows and columns melt away, a heat combo multiplies points and a charged hammer smashes blocks. Forge Placement is a polyomino packing puzzle: turn and flip block pieces until they fill a yellow frame exactly. Forge Shapes is a tangram puzzle: fit the seven classic pieces into an organic figure. Similar in genre to queens puzzles, block puzzle games and pentomino puzzles.">
 <meta name="theme-color" content="#0F0F0F">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -373,7 +373,7 @@ body:not([data-view=shapes])>#fs{display:none}
   <div class="tiles">
     <button type="button" class="tile" data-go="duko">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
-      <span><h2>Forge<b>duko</b></h2><p>Finn de skjulte amboltene. Én i hver rad, kolonne og farge, og de rører aldri hverandre.</p><span class="st" id="stDuko"></span></span>
+      <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene. Én i hver rad, kolonne og farge, og de rører aldri hverandre.</p><span class="st" id="stDuko"></span></span>
     </button>
     <button type="button" class="tile" data-go="blast">
       <span class="pic" id="picBlast" style="grid-template-columns:repeat(5,1fr)"></span>
@@ -552,7 +552,7 @@ body:not([data-view=shapes])>#fs{display:none}
 
 <main>
   <header>
-    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>duko</b></span></h1>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Duko</b></span></h1>
     <span class="t" id="time">0:00</span>
     <div class="lives" id="lives" aria-label="Liv"></div>
     <button type="button" class="gear" id="setBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
