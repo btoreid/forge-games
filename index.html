@@ -73,6 +73,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
 .ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;color:var(--mute);margin:-4px 0 14px}
 .ticks span{text-align:center}.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
 .ticks .on{color:var(--gold);font-weight:600}
+.endlvl{margin:-6px 0 6px}.endlvl[hidden]{display:none}.endlvl .set{min-height:28px;margin-bottom:0;font-size:14px;color:var(--mute)}
 .big{display:flex;gap:18px;margin:4px 0 20px}
 .big div{font-size:13px;color:var(--mute)}
 .big b{display:block;font:700 32px/1.1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -488,6 +489,11 @@ body:not([data-view=shapes])>#fs{display:none}
     <h2>Formen er fylt</h2>
     <p>Alle brikkene passet.</p>
     <div class="big" id="fpWinStats"></div>
+    <div class="endlvl" id="fpLvlBox">
+      <div class="set stl">Neste nivå</div>
+      <input type="range" id="fpEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="fpEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="fpNext">Neste</button>
@@ -532,6 +538,11 @@ body:not([data-view=shapes])>#fs{display:none}
     <h2>Figuren er fylt</h2>
     <p>Alle sju brikkene passet.</p>
     <div class="big" id="fsWinStats"></div>
+    <div class="endlvl" id="fsLvlBox">
+      <div class="set stl">Neste nivå</div>
+      <input type="range" id="fsEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="fsEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="fsNext">Neste</button>
@@ -584,6 +595,11 @@ body:not([data-view=shapes])>#fs{display:none}
     <h2 id="endTitle">Smidd!</h2>
     <p id="endText"></p>
     <div class="big" id="endStats"></div>
+    <div class="endlvl" id="dukoLvlBox">
+      <div class="set stl">Neste nivå</div>
+      <input type="range" id="dukoEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="dukoEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
     <div class="row">
       <button type="button" id="endAlt">Endre nivå</button>
       <button type="button" class="pri" id="endMain">Nytt brett</button>
@@ -932,8 +948,12 @@ function showEnd(){
   $('endText').textContent=won?`Alle ${S.N} amboltene funnet på ${LV[S.lvl].n.toLowerCase()}.`:'Tre feil på dette brettet. Prøv det igjen, eller ta et nytt.';
   $('endStats').innerHTML=[['Tid',fmt(S.time)],['Feil',S.miss],['Hint',S.hints]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
   $('endAlt').textContent=won?'Endre nivå':'Prøv igjen';
+  // Bjørn 2026-12-16: pick the next level right on the finish card, then Neste
+  $('dukoLvlBox').hidden=!won;$('endAlt').hidden=won;$('endMain').textContent=won?'Neste':'Nytt brett';
+  $('dukoEndLvl').value=S.lvl;syncEndLvl();
   $('endOv').hidden=false;
 }
+function syncEndLvl(){const l=+$('dukoEndLvl').value;[...$('dukoEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 function openNew(){$('lvlIn').value=S?S.lvl:2;syncLvl();$('endOv').hidden=true;$('newOv').hidden=false;$('lvlIn').focus()}
 function syncLvl(){const l=+$('lvlIn').value;[...$('ticks').children].forEach((s,k)=>s.classList.toggle('on',k==l));$('lvlDesc').textContent=LV[l].d}
 function closeOv(){$('newOv').hidden=true;$('endOv').hidden=true;$('setOv').hidden=true}
@@ -953,7 +973,8 @@ $('closeSet').onclick=closeOv;
 $('lvlIn').oninput=syncLvl;
 $('cancelNew').onclick=closeOv;
 $('startNew').onclick=()=>newGame(+$('lvlIn').value);
-$('endMain').onclick=()=>newGame(S.lvl);
+$('endMain').onclick=()=>newGame(S.over==2?+$('dukoEndLvl').value:S.lvl);
+$('dukoEndLvl').oninput=()=>{syncEndLvl();buzz(4)};
 $('endAlt').onclick=()=>S.over==2?openNew():restart();
 addEventListener('keydown',e=>{
   if(e.key=='Escape'&&(!$('newOv').hidden||!$('setOv').hidden)){closeOv();return}
@@ -1896,8 +1917,10 @@ function check(){
 function showWin(){
   if(document.body.dataset.view!='place')return;
   $('fpWinStats').innerHTML=`<div>Tid<b>${fmt(S.ms)}</b></div><div>Brikker<b>${S.pcs.length}</b></div><div>Løst (${FPE.LV[S.lv].name.toLowerCase()})<b>${solvedN[S.lv]||0}</b></div>`;
+  $('fpEndLvl').value=S.lv;syncEnd();
   $('fpWinOv').hidden=false;
 }
+function syncEnd(){const l=+$('fpEndLvl').value;[...$('fpEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 
 // ---- hint: one piece that leads to a solution from here, or the piece that blocks it ----
 function clearHint(){hint=null;closeHint()}
@@ -1988,7 +2011,8 @@ $('fpSetDone').onclick=()=>{const l=newLvl();$('fpSetOv').hidden=true;if(l!=S.lv
 $('fpNewBtn').onclick=()=>{newLvl();$('fpSetOv').hidden=true;fresh()};
 $('fpCancel').onclick=closeOv;
 $('fpStart').onclick=()=>{closeOv();fresh()};
-$('fpNext').onclick=()=>{closeOv();fresh()};
+$('fpEndLvl').oninput=()=>{syncEnd();buzz(4)};
+$('fpNext').onclick=()=>{const l=+$('fpEndLvl').value;try{localStorage.setItem(LVKEY,l)}catch(e){}closeOv();fresh(l)};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='place')return;
   if(e.key=='Escape'){if(!$('fpHint').hidden){clearHint();draw()}else closeOv()}
   else if((e.key=='r'||e.key=='R')&&sel>=0&&!ovOpen()&&!S.done)turn(sel,rot);
@@ -2285,7 +2309,8 @@ const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ovOpen=()=>!$('fsSetOv').hidden||!$('fsWinOv').hidden;
 const closeOv=()=>{$('fsSetOv').hidden=true;$('fsWinOv').hidden=true};
-function winCard(w){$('fsWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Brikker<b>${w.n}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fsWinOv').hidden=false}
+function winCard(w){$('fsWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Brikker<b>${w.n}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fsEndLvl').value=G.lv();syncEnd();$('fsWinOv').hidden=false}
+function syncEnd(){const l=+$('fsEndLvl').value;[...$('fsEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 const G=FPT.ui({buzz,motion,colors:COLORS,
   msg:t=>{$('fsMsg').textContent=t},lvl:t=>{$('fsLvl').textContent=t},
   hintShow:(t,b)=>{$('fsHintText').textContent=t;$('fsHintDo').textContent=b;$('fsHint').hidden=false},
@@ -2302,7 +2327,8 @@ $('fsVib').onchange=()=>{const on=$('fsVib').checked;try{localStorage.setItem('f
   const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
 $('fsSetDone').onclick=()=>{const l=+$('fsLvlIn').value;$('fsSetOv').hidden=true;if(l!=G.lv()){G.setLv(l);fresh()}};
 $('fsNewBtn').onclick=()=>{G.setLv(+$('fsLvlIn').value);$('fsSetOv').hidden=true;fresh()};
-$('fsNext').onclick=()=>{closeOv();fresh()};
+$('fsEndLvl').oninput=()=>{syncEnd();buzz(4)};
+$('fsNext').onclick=()=>{G.setLv(+$('fsEndLvl').value);closeOv();fresh()};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='shapes')return;
   if(e.key=='Escape'){if(!$('fsHint').hidden)G.hintX();else closeOv()}
   else if(!ovOpen()){if(e.key=='r'||e.key=='R')G.rot();else if(e.key=='f'||e.key=='F')G.flip()}});
