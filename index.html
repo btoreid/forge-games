@@ -1248,7 +1248,6 @@ function comps(g,N){
 }
 
 const root=document.documentElement,tag=document.createElement('style');document.head.appendChild(tag);
-let BB,BK='',GB,GK='';
 let cur=ST.find(s=>s.id=='ren'),px=0,tok=0,urls=[],onchange=null;
 try{cur=ST.find(s=>s.id==localStorage.getItem(SKEY))||cur}catch(e){}
 if(!cur.tile)root.dataset.bs=cur.id;
@@ -1295,34 +1294,35 @@ Object.defineProperty(window,'forgeStyles',{value:{
   // call with the board's cell size in CSS px; fur textures are rebuilt when it changes noticeably
   fit(cell){if(!(cell>0))return;const S=Math.max(48,Math.min(168,Math.round(cell*dpr())));if(!px||Math.abs(S-px)/px>.12){px=S;for(const k in FC)delete FC[k];if(cur.tile)build()}},
   // draw the whole board: g = colour per cell (-1 empty), ghost = {cells,k} for the piece being held over it
-  board(cv,gl,g,N,ghost,will,lt){
+  // gh is a small canvas that holds only the preview of the dragged piece. It is moved with a transform, so while a
+  // piece is dragged nothing is redrawn: blocks change only when the board does, the glow only when the lines do.
+  board(cv,gl,g,N,ghost,will,lt,gh){
     const W=cv.clientWidth;if(!W)return;const P=Math.round(W*dpr());
-    for(const c of[cv,gl,lt])if(c.width!=P){c.width=c.height=P}
-    const z=lt.getContext('2d');z.clearRect(0,0,P,P);
-    const x=cv.getContext('2d'),y=gl.getContext('2d'),u=P/N;x.clearRect(0,0,P,P);
-    if(cur.tile){y.clearRect(0,0,P,P);BK='';return}
-    // The blocks are drawn once per board state into a kept canvas. While a piece is dragged only the preview
-    // changes, so each move costs two image copies instead of a redraw of every block, and no new canvases.
+    for(const c of[cv,gl,lt])if(c.width!=P){c.width=c.height=P;c.__k=''}
+    const z=lt.getContext('2d'),x=cv.getContext('2d'),y=gl.getContext('2d'),u=P/N;
+    if(cur.tile){if(cv.__k!='t'){x.clearRect(0,0,P,P);y.clearRect(0,0,P,P);z.clearRect(0,0,P,P);cv.__k=lt.__k='t'}if(gh)gh.style.display='none';return}
     const key=cur.id+'|'+P+'|'+g.join();
-    if(key!=BK||gl.__k!=key){
-      if(!BB)BB=cvs(P,P);if(BB.width!=P)BB.width=BB.height=P;
-      const b=BB.getContext('2d');b.clearRect(0,0,P,P);y.clearRect(0,0,P,P);
+    if(cv.__k!=key){
+      x.clearRect(0,0,P,P);y.clearRect(0,0,P,P);
       const list=[];for(const o of comps(g,N))for(const cs of parts(cur,o.cells))list.push([geo(cs,u,0,0,0,0),cur.pal(o.k)]);
-      for(const[L,c]of list)cur.under?cur.under(y,L,u,c):shadow(b,L,u);
-      for(const[L,c]of list)cur.shape(b,L,u,c);
-      BK=gl.__k=key;
+      for(const[L,c]of list)cur.under?cur.under(y,L,u,c):shadow(x,L,u);
+      for(const[L,c]of list)cur.shape(x,L,u,c);
+      cv.__k=key;
     }
-    x.drawImage(BB,0,0);
-    if(ghost&&ghost.cells.length){
-      const rs=ghost.cells.map(a=>a[0]),cs=ghost.cells.map(a=>a[1]),r0=Math.min(...rs),c0=Math.min(...cs),w=Math.max(...cs)-c0+1,h=Math.max(...rs)-r0+1;
-      const gk=cur.id+'|'+P+'|'+ghost.k+'|'+ghost.cells.map(a=>(a[0]-r0)+'.'+(a[1]-c0)).join();
-      if(gk!=GK){
-        if(!GB)GB=cvs(1,1);GB.width=Math.ceil(w*u);GB.height=Math.ceil(h*u);
-        for(const cs of parts(cur,ghost.cells))cur.shape(GB.getContext('2d'),geo(cs,u,0,0,r0,c0),u,cur.pal(ghost.k));GK=gk;
-      }
-      x.globalAlpha=.5;x.drawImage(GB,c0*u,r0*u);x.globalAlpha=1;
+    if(gh){
+      if(ghost&&ghost.cells.length){
+        const rs=ghost.cells.map(a=>a[0]),cs=ghost.cells.map(a=>a[1]),r0=Math.min(...rs),c0=Math.min(...cs),w=Math.max(...cs)-c0+1,h=Math.max(...rs)-r0+1;
+        const gk=cur.id+'|'+P+'|'+ghost.k+'|'+ghost.cells.map(a=>(a[0]-r0)+'.'+(a[1]-c0)).join();
+        if(gh.__k!=gk){
+          gh.width=Math.ceil(w*u);gh.height=Math.ceil(h*u);gh.style.width=w*W/N+'px';gh.style.height=h*W/N+'px';
+          for(const cs of parts(cur,ghost.cells))cur.shape(gh.getContext('2d'),geo(cs,u,0,0,r0,c0),u,cur.pal(ghost.k));gh.__k=gk;
+        }
+        gh.style.transform=`translate(${c0*W/N}px,${r0*W/N}px)`;gh.style.display='';
+      }else gh.style.display='none';
     }
     // cells of a line about to clear light up in their own colour, the way the style itself glows
+    const wk=key+'|'+(will&&will.size?[...will].join()+'|'+(ghost?ghost.k+'|'+ghost.cells.join():''):'');
+    if(lt.__k==wk)return;lt.__k=wk;z.clearRect(0,0,P,P);
     if(will&&will.size){
       const gk=new Map((ghost?ghost.cells:[]).map(([r,c])=>[r*N+c,ghost.k]));
       z.globalCompositeOperation='lighter';
@@ -1396,6 +1396,8 @@ const cells=[...board.children];
 // shapes are drawn on two canvases under the cells: glow below, blocks above
 const mkcv=id=>{const c=document.createElement('canvas');c.id=id;c.className='fbcv';return c};
 const cvB=mkcv('fbCv'),cvG=mkcv('fbGlow'),cvL=mkcv('fbLit');board.prepend(cvL);board.prepend(cvB);board.prepend(cvG);
+// preview of the dragged piece: its own small layer, moved with a transform
+const cvP=document.createElement('canvas');cvP.id='fbGhost';cvP.style.cssText='position:absolute;left:0;top:0;opacity:.5;pointer-events:none;display:none;will-change:transform';cvB.after(cvP);
 const FS=window.forgeStyles;
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(BKEY,best)}catch(e){}}
@@ -1423,7 +1425,7 @@ function full(g){
 
 // the HUD is only rewritten when it changes: render() runs on every cell the dragged piece passes
 const setH=(el,h)=>{if(el.__h!==h){el.__h=h;el.innerHTML=h}};
-function render(){
+function render(light){
   let gh=new Set(),will=new Set(),pc=0;
   FS.fit(board.clientWidth/N);const tile=FS.tile();
   if(prev){
@@ -1438,7 +1440,8 @@ function render(){
     if(will.has(i))cl+=' will';
     if(el.classList.contains('put'))cl+=' put';if(el.className!=cl)el.className=cl;
   }
-  FS.board(cvB,cvG,S.g,N,prev?{cells:[...gh].map(j=>[j/N|0,j%N]),k:pc}:null,will,cvL);
+  FS.board(cvB,cvG,S.g,N,prev?{cells:[...gh].map(j=>[j/N|0,j%N]),k:pc}:null,will,cvL,cvP);
+  if(light)return; // while dragging only the preview moves; the HUD is untouched
   $('fbScore').textContent=S.score;
   $('fbBest').textContent='Rekord '+Math.max(best,S.score);
   setH($('fbHeat'),[0,1,2,3,4].map(k=>FLAME(k<S.heat)).join('')+`<em>${S.heat>1?'×'+S.heat:''}</em>`);
@@ -1548,7 +1551,7 @@ function startDrag(e){
   const wrap=document.createElement('div');wrap.innerHTML=pieceHTML(s,st,p.c,'fly');
   const el=wrap.firstChild;document.body.appendChild(el);paintPiece(el,s,st,p.c);
   sl.classList.add('lift');
-  drag={i,el,s,w:s.wd*st,h:s.h*st,lift:e.pointerType=='mouse'?0:Math.max(cs*1.1,46),id:e.pointerId,x0:e.clientX,y0:e.clientY};
+  drag={i,el,s,w:s.wd*st,h:s.h*st,lift:e.pointerType=='mouse'?0:Math.max(cs*1.1,46),id:e.pointerId,x0:e.clientX,y0:e.clientY,br:board.getBoundingClientRect(),bl:board.clientLeft,bt:board.clientTop,st};
   try{tray.setPointerCapture(e.pointerId)}catch(_){}
   buzz(5);moveDrag(e);
 }
@@ -1561,11 +1564,11 @@ function moveDrag(e){
   let x=drag.x0-drag.w/2+dx*gx,y=drag.y0-drag.h-drag.lift+(drag.lift?0:drag.h/2)+dy*gy;
   x=Math.max(-drag.w/2,Math.min(innerWidth-drag.w/2,x));y=Math.max(-drag.h/2,Math.min(innerHeight-drag.h/2,y));
   drag.el.style.transform=`translate(${x}px,${y}px)`;
-  const br=board.getBoundingClientRect(),{st}=step();
-  const c=Math.round((x-br.left-board.clientLeft)/st),r=Math.round((y-br.top-board.clientTop)/st);
+  const br=drag.br,st=drag.st; // measured once when the drag starts
+  const c=Math.round((x-br.left-drag.bl)/st),r=Math.round((y-br.top-drag.bt)/st);
   const np=fits(S.t[drag.i].s,r,c)?{i:drag.i,r,c}:null;
   // the board is redrawn at most once per frame, however many cells the piece crossed
-  if(JSON.stringify(np)!=JSON.stringify(prev)){prev=np;if(!drag.raf)drag.raf=requestAnimationFrame(()=>{if(drag)drag.raf=0;render()})}
+  if(JSON.stringify(np)!=JSON.stringify(prev)){prev=np;if(!drag.raf)drag.raf=requestAnimationFrame(()=>{if(drag){drag.raf=0;render(1)}})}
 }
 function endDrag(e){
   if(!drag||e.pointerId!==drag.id)return;
