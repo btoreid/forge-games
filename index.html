@@ -33,7 +33,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cell svg{width:74%;height:74%;pointer-events:none;overflow:visible}
 .cell.x{background:color-mix(in srgb,var(--c) 26%,#0F0F0F)}
 .cell.x svg{width:56%;height:56%}
-.cell.a{background:var(--ember)}
+.cell.a{background:var(--c)}
 .cell.a svg{width:80%}
 .cell.bad{background:color-mix(in srgb,var(--c) 26%,#0F0F0F);box-shadow:inset 0 0 0 3px var(--bad)}
 .cell.hl{box-shadow:inset 0 0 0 3px #F9A800,inset 0 0 0 5px #000;z-index:2}
@@ -73,7 +73,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
 .ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;color:var(--mute);margin:-4px 0 14px}
 .ticks span{text-align:center}.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
 .ticks .on{color:var(--gold);font-weight:600}
-.endlvl{margin:-6px 0 6px}.endlvl[hidden]{display:none}.endlvl .set{min-height:28px;margin-bottom:0;font-size:14px;color:var(--mute)}
+.endlvl{margin:-6px 0 6px}.endlvl[hidden]{display:none}.endlvl .set{min-height:28px;margin-bottom:0;font-size:14px;color:var(--mute);display:flex;align-items:center;justify-content:space-between}
+.rndb{height:30px;padding:0 12px;border-radius:15px;border:1px solid var(--ember);background:transparent;color:var(--ember);font-size:13px;font-weight:600}
+.endlvl.rnd .rndb{background:var(--ember);color:#0F0F0F}.endlvl.rnd input[type=range]{opacity:.3}.endlvl.rnd .ticks .on{color:var(--mute);font-weight:400}
 .big{display:flex;gap:18px;margin:4px 0 20px}
 .big div{font-size:13px;color:var(--mute)}
 .big b{display:block;font:700 32px/1.1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
@@ -115,7 +117,7 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .tile .pic.dk i{border-radius:4px;display:grid;place-items:center}
 .tile .pic.dk i.x{background:color-mix(in srgb,var(--c) 26%,#0F0F0F)}
 .tile .pic.dk i.x svg{width:60%;height:60%}
-.tile .pic i.a{background:var(--ember);display:grid;place-items:center}
+.tile .pic i.a{background:var(--c);display:grid;place-items:center}
 .tile .pic i.a svg{width:80%}
 .tile h2{margin:0 0 4px;font:900 24px/1 Outfit,system-ui,sans-serif;color:var(--ember)}
 .tile h2 b{font-weight:900;color:var(--bg);margin-left:.04em;text-shadow:1px 0 var(--ember),-1px 0 var(--ember),0 1px var(--ember),0 -1px var(--ember),.8px .8px var(--ember),-.8px -.8px var(--ember),.8px -.8px var(--ember),-.8px .8px var(--ember)}
@@ -135,7 +137,7 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .hbtn{height:44px;display:flex;align-items:center;gap:8px;padding:0 12px 0 10px;border-radius:22px;border:1px solid transparent;background:transparent;color:var(--mute);font-size:14px;font-weight:600}
 .hbtn svg{width:22px;height:22px}
 .hbtn .pips{display:flex;gap:3px}
-.hbtn .pips i{width:7px;height:14px;border-radius:2px;background:#333}
+.hbtn .pips i{width:5px;height:14px;border-radius:2px;background:#333}
 .hbtn .pips i.on{background:var(--ember)}
 .hbtn.ready{color:var(--ember)}
 .hbtn.armed{background:var(--ember);color:#111;border-color:var(--ember)}
@@ -334,6 +336,10 @@ body:not([data-view=place])>#fp{display:none}
 .ticks span:nth-child(2){left:calc(8px + (100% - 16px) / 3)}
 .ticks span:nth-child(3){left:calc(8px + (100% - 16px) * 2 / 3)}
 .ticks span:nth-child(4){left:calc(100% - 8px)}
+/* Speil is hidden when mirroring is off in settings (Bjørn 2026-12-16) */
+.fptools button[hidden]{display:none}
+.fptools:has(>button[hidden]){grid-template-columns:1.4fr 1fr}
+.big{flex-wrap:wrap;row-gap:8px}
 
 /* ---- Forge Shapes ---- */
 body:not([data-view=shapes])>#fs{display:none}
@@ -355,9 +361,15 @@ body:not([data-view=shapes])>#fs{display:none}
 .tp{stroke:#0F0F0F;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #000a);cursor:grab}
 .tp.sel{stroke:var(--ember);stroke-width:2.5}
 .tp.lift{pointer-events:none;filter:drop-shadow(0 6px 8px #000c)}
-#fsTan.won .tfo polygon{animation:fpwin2 .8s ease-out}
-@keyframes fpwin2{30%{stroke-width:12}}
 @media(prefers-reduced-motion:no-preference){.tfh{animation:tfdash 1s linear infinite}@keyframes tfdash{to{stroke-dashoffset:-22}}}
+/* finish (Bjørn 2026-12-16): pieces flash white-hot in turn, outline glows, sparks fly */
+#fsTan.won .tp{animation:tpwin .9s ease-out both;animation-delay:calc(var(--d,0) * 70ms)}
+@keyframes tpwin{0%{filter:drop-shadow(0 2px 2px #000a)}30%{filter:brightness(2.1) drop-shadow(0 0 10px #F9A800)}100%{filter:drop-shadow(0 2px 2px #000a)}}
+#fsTan.won .tfo polygon{animation:fswin 1.4s ease-out}
+@keyframes fswin{25%{stroke-width:14;filter:drop-shadow(0 0 12px #F9A800)}}
+.tsp{pointer-events:none}
+.tsp circle{animation:tspark .9s cubic-bezier(.2,.7,.4,1) both}
+@keyframes tspark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -388,7 +400,7 @@ body:not([data-view=shapes])>#fs{display:none}
       <span><h2>Forge<b>Shapes</b></h2><p>Sju klassiske brikker. Snu og legg dem så de fyller figuren helt.</p><span class="st" id="stShapes"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.1 · 16.12.2026 02:13</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.2 · 17.12.2026 00:12</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -464,6 +476,7 @@ body:not([data-view=shapes])>#fs{display:none}
   <div class="card">
     <h2>Innstillinger</h2>
     <label class="set" for="fpVib">Vibrasjon<input type="checkbox" class="sw" id="fpVib" checked></label>
+    <label class="set" for="fpMir">Speilvending<input type="checkbox" class="sw" id="fpMir"></label>
     <div class="set stl">Vanskelighetsgrad</div>
     <input type="range" id="fpLvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
     <div class="ticks" id="fpTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
@@ -491,7 +504,7 @@ body:not([data-view=shapes])>#fs{display:none}
     <p>Alle brikkene passet.</p>
     <div class="big" id="fpWinStats"></div>
     <div class="endlvl" id="fpLvlBox">
-      <div class="set stl">Neste nivå</div>
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
       <input type="range" id="fpEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
       <div class="ticks" id="fpEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
     </div>
@@ -524,6 +537,7 @@ body:not([data-view=shapes])>#fs{display:none}
   <div class="card">
     <h2>Innstillinger</h2>
     <label class="set" for="fsVib">Vibrasjon<input type="checkbox" class="sw" id="fsVib" checked></label>
+    <label class="set" for="fsMir">Speilvending<input type="checkbox" class="sw" id="fsMir"></label>
     <div class="set stl">Vanskelighetsgrad</div>
     <input type="range" id="fsLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
     <div class="ticks" id="fsTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
@@ -540,7 +554,7 @@ body:not([data-view=shapes])>#fs{display:none}
     <p>Alle sju brikkene passet.</p>
     <div class="big" id="fsWinStats"></div>
     <div class="endlvl" id="fsLvlBox">
-      <div class="set stl">Neste nivå</div>
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
       <input type="range" id="fsEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
       <div class="ticks" id="fsEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
     </div>
@@ -597,7 +611,7 @@ body:not([data-view=shapes])>#fs{display:none}
     <p id="endText"></p>
     <div class="big" id="endStats"></div>
     <div class="endlvl" id="dukoLvlBox">
-      <div class="set stl">Neste nivå</div>
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
       <input type="range" id="dukoEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
       <div class="ticks" id="dukoEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
     </div>
@@ -951,7 +965,7 @@ function showEnd(){
   $('endAlt').textContent=won?'Endre nivå':'Prøv igjen';
   // Bjørn 2026-12-16: pick the next level right on the finish card, then Neste
   $('dukoLvlBox').hidden=!won;$('endAlt').hidden=won;$('endMain').textContent=won?'Neste':'Nytt brett';
-  $('dukoEndLvl').value=S.lvl;syncEndLvl();
+  $('dukoEndLvl').value=S.lvl;$('dukoLvlBox').classList.add('rnd');syncEndLvl();
   $('endOv').hidden=false;
 }
 function syncEndLvl(){const l=+$('dukoEndLvl').value;[...$('dukoEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
@@ -974,8 +988,10 @@ $('closeSet').onclick=closeOv;
 $('lvlIn').oninput=syncLvl;
 $('cancelNew').onclick=closeOv;
 $('startNew').onclick=()=>newGame(+$('lvlIn').value);
-$('endMain').onclick=()=>newGame(S.over==2?+$('dukoEndLvl').value:S.lvl);
-$('dukoEndLvl').oninput=()=>{syncEndLvl();buzz(4)};
+// Bjørn 2026-12-16: Neste picks a random level unless one is chosen on the card (Tilfeldig turns random back on)
+$('endMain').onclick=()=>newGame(S.over!=2?S.lvl:$('dukoLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('dukoEndLvl').value);
+$('dukoEndLvl').oninput=()=>{$('dukoLvlBox').classList.remove('rnd');syncEndLvl();buzz(4)};
+$('dukoLvlBox').querySelector('[data-rnd]').onclick=()=>{$('dukoLvlBox').classList.add('rnd');buzz(4)};
 $('endAlt').onclick=()=>S.over==2?openNew():restart();
 addEventListener('keydown',e=>{
   if(e.key=='Escape'&&(!$('newOv').hidden||!$('setOv').hidden)){closeOv();return}
@@ -1446,7 +1462,7 @@ Object.defineProperty(window,'forgeStyles',{value:{
 <script>
 {
 const $=id=>document.getElementById(id);
-const N=8,MAXC=6,KEY='forgeblast.v1',BKEY='forgeblast.best';
+const N=8,MAXC=10,KEY='forgeblast.v1',BKEY='forgeblast.best';
 const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA','#B98E6E'];
 const FLAME=f=>`<svg viewBox="0 0 24 26"><path d="M12 2c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-4-1-6 1-9Z" fill="${f?'#F9A800':'none'}" stroke="${f?'#F9A800':'#444'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const HAMMER='<svg class="hammer" viewBox="0 0 24 24"><g fill="#111" stroke="#F9A800" stroke-width=".9"><rect x="10.6" y="6" width="2.8" height="16" rx="1.4"/><path d="M5 2.2h12.5a1 1 0 0 1 1 1V7a1 1 0 0 1-1 1H5Z"/><rect x="2.5" y="1.6" width="3.4" height="7" rx=".9"/></g></svg>';
@@ -1719,7 +1735,7 @@ const norm=cs=>{const mr=Math.min(...cs.map(a=>a[0])),mc=Math.min(...cs.map(a=>a
 const key=cs=>cs.map(a=>a.join(',')).join(';');
 const rot=cs=>norm(cs.map(([r,c])=>[c,-r]));
 const flip=cs=>norm(cs.map(([r,c])=>[r,-c]));
-function orients(cs){const out=[],seen=new Set();let a=norm(cs);for(let f=0;f<2;f++){for(let k=0;k<4;k++){const s=key(a);if(!seen.has(s)){seen.add(s);out.push(a)}a=rot(a)}a=flip(a)}return out}
+function orients(cs,noFlip){const out=[],seen=new Set();let a=norm(cs);for(let f=0;f<(noFlip?1:2);f++){for(let k=0;k<4;k++){const s=key(a);if(!seen.has(s)){seen.add(s);out.push(a)}a=rot(a)}a=flip(a)}return out}
 const freeId=cs=>orients(cs).map(key).sort()[0];
 // all free polyominoes of size 3..5, each with its fixed orientations
 const LIB=[];
@@ -1783,7 +1799,7 @@ function tile(t,H,W,L,cap){
   }
   return go()?out:null;
 }
-function generate(lv){
+function generate(lv,mirror){
   const L=LV[lv];
   for(let tries=0;tries<400;tries++){
     const[H,W]=L.box[Math.random()*L.box.length|0];
@@ -1793,16 +1809,16 @@ function generate(lv){
     const sol=tile(t,H,W,L,4000);
     if(!sol||sol.length<L.k[0]||sol.length>L.k[1])continue;
     if(L.min5&&sol.filter(p=>p.n==5).length<L.min5)continue;
-    // hand the pieces out turned (and on hard levels flipped) at random
-    const pcs=shuffle(sol.map(p=>{let o=norm(p.cells);const k=Math.random()*4|0;for(let i=0;i<k;i++)o=rot(o);if(lv>=2&&Math.random()<.5)o=flip(o);return{o,sol:p.cells}}));
+    // hand the pieces out turned (and flipped when mirroring is on, Bjørn 2026-12-16) at random
+    const pcs=shuffle(sol.map(p=>{let o=norm(p.cells);const k=Math.random()*4|0;for(let i=0;i<k;i++)o=rot(o);if(mirror&&Math.random()<.5)o=flip(o);return{o,sol:p.cells}}));
     return{lv,H,W,t,pcs};
   }
   return null;
 }
 // solver for hints: fill the empty frame cells with the free pieces (any turn or flip)
-function solve(t,H,W,occ,free,shapes,cap=150000){
+function solve(t,H,W,occ,free,shapes,cap=150000,noFlip=false){
   const own=occ.slice(),res={};let nodes=0;
-  const os=free.map(i=>orients(shapes[i]));
+  const os=free.map(i=>orients(shapes[i],noFlip));
   const left=new Set(free.map((_,k)=>k));
   function go(){
     if(++nodes>cap)return false;
@@ -1827,7 +1843,10 @@ if(typeof module!='undefined')module.exports=FPE;
 if(typeof document!='undefined'&&document.getElementById('fp')){
 // ---- UI ----
 const $=id=>document.getElementById(id);
-const KEY='forgeplacement.v1',LVKEY='forgeplacement.lvl',STKEY='forgeplacement.solved';
+const KEY='forgeplacement.v1',LVKEY='forgeplacement.lvl',STKEY='forgeplacement.solved',MKEY='forgeplacement.mirror';
+// mirroring (Speil) is a setting, off by default (Bjørn 2026-12-16: too hard on top of everything else)
+const mirrorOn=()=>{try{return localStorage.getItem(MKEY)==='1'}catch(e){return false}};
+const canFlip=()=>!!(S&&S.mirror);
 const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA','#B98E6E','#8A94A3'];
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
@@ -1837,11 +1856,11 @@ let S=null,cs=40,m=20,sel=-1,drag=null,ghost=null,hint=null,timer=0,solvedN={};
 function winCard(w){$('fpWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Brikker<b>${w.n}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fpWinOv').hidden=false}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.t)&&Array.isArray(s.pcs)&&s.pcs.length)return s}catch(e){}return null}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.t)&&Array.isArray(s.pcs)&&s.pcs.length){if(s.mirror===undefined)s.mirror=s.lv>=2;return s}}catch(e){}return null}
 const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 1};
 function fresh(lv=getLv()){
-  const P=FPE.generate(lv);if(!P)return;
-  S={lv,H:P.H,W:P.W,t:P.t,pcs:P.pcs.map((p,i)=>({o:p.o,sol:p.sol,at:null,c:i%COLORS.length})),ms:0,done:false};
+  const mirror=mirrorOn(),P=FPE.generate(lv,mirror);if(!P)return;
+  S={lv,H:P.H,W:P.W,t:P.t,pcs:P.pcs.map((p,i)=>({o:p.o,sol:p.sol,at:null,c:i%COLORS.length})),ms:0,done:false,hints:0,mirror};
   sel=-1;hint=null;closeHint();save();layout();draw();
 }
 // occupancy: index of piece on each cell, -1 empty
@@ -1886,7 +1905,8 @@ function draw(spin=-1){
     if(!p.at&&!(drag&&drag.i==i&&drag.live))sl.appendChild(pieceEl(i,m,'fpp'+(i==spin&&motion?' spin':'')))});
   const left=S.pcs.filter(p=>!p.at).length;
   $('fpMsg').textContent=S.done?'':left?`${left} ${left==1?'brikke':'brikker'} igjen`:'';
-  $('fpLvl').textContent=FPE.LV[S.lv].name;
+  $('fpLvl').textContent=FPE.LV[S.lv].name+(S.hints?` · ${S.hints} hint`:'');
+  $('fpFlip').hidden=!canFlip();
 }
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function tick(){if(document.body.dataset.view!='place'||document.hidden||ovOpen())return;if(S&&!S.done){S.ms+=1000;$('fpTime').textContent=fmt(S.ms)}}
@@ -1917,8 +1937,8 @@ function check(){
 }
 function showWin(){
   if(document.body.dataset.view!='place')return;
-  $('fpWinStats').innerHTML=`<div>Tid<b>${fmt(S.ms)}</b></div><div>Brikker<b>${S.pcs.length}</b></div><div>Løst (${FPE.LV[S.lv].name.toLowerCase()})<b>${solvedN[S.lv]||0}</b></div>`;
-  $('fpEndLvl').value=S.lv;syncEnd();
+  $('fpWinStats').innerHTML=`<div>Tid<b>${fmt(S.ms)}</b></div><div>Brikker<b>${S.pcs.length}</b></div><div>Hint<b>${S.hints||0}</b></div><div>Løst (${FPE.LV[S.lv].name.toLowerCase()})<b>${solvedN[S.lv]||0}</b></div>`;
+  $('fpEndLvl').value=S.lv;$('fpLvlBox').classList.add('rnd');syncEnd();
   $('fpWinOv').hidden=false;
 }
 function syncEnd(){const l=+$('fpEndLvl').value;[...$('fpEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
@@ -1931,20 +1951,21 @@ function findHint(){
   if(!free.length)return null;
   const shapes=S.pcs.map(p=>p.o);
   const occAll=occ();
-  let sol=FPE.solve(t,H,W,occAll,free,shapes);
+  const nf=!canFlip();
+  let sol=FPE.solve(t,H,W,occAll,free,shapes,150000,nf);
   if(sol){ // the piece that covers the first empty cell
     let e=occAll.findIndex((v,k)=>t[k]&&v<0);const er=e/W|0,ec=e%W;
     for(const i of free){const s=sol[i];if(s.o.some(([a,b])=>s.r+a==er&&s.c+b==ec))return{i,o:s.o,r:s.r,c:s.c,cells:s.o.map(([a,b])=>[s.r+a,s.c+b])}}
   }
   // a piece on the board is in the way
-  let bad=placed.find(j=>{const p=S.pcs[j];return FPE.solve(t,H,W,occ(j),[...free,j],shapes,40000)});
+  let bad=placed.find(j=>{const p=S.pcs[j];return FPE.solve(t,H,W,occ(j),[...free,j],shapes,40000,nf)});
   if(bad===undefined)bad=placed.find(j=>{const p=S.pcs[j],a=new Set(p.o.map(([x,y])=>(p.at[0]+x)*W+p.at[1]+y)),b=new Set(p.sol.map(([x,y])=>x*W+y));return[...a].some(k=>!b.has(k))});
   if(bad===undefined)bad=placed[0];
   const p=S.pcs[bad];return{i:bad,remove:true,cells:p.o.map(([a,b])=>[p.at[0]+a,p.at[1]+b])};
 }
 function showHint(){
   if(S.done)return;
-  hint=findHint();if(!hint)return;sel=hint.i;
+  hint=findHint();if(!hint)return;sel=hint.i;S.hints=(S.hints||0)+1;save();
   const mirror=!hint.remove&&![0,1,2,3].some(k=>{let o=S.pcs[hint.i].o;for(let j=0;j<k;j++)o=rot(o);return FPE.key(o)==FPE.key(hint.o)});
   $('fpHintText').textContent=hint.remove?'Denne brikken ligger i veien.':mirror?'Den markerte brikken passer her, speilvendt.':'Den markerte brikken passer her.';
   $('fpHintDo').textContent=hint.remove?'Ta den av':'Legg den';
@@ -1953,7 +1974,7 @@ function showHint(){
 $('fpHintBtn').onclick=showHint;
 $('fpHintX').onclick=()=>{clearHint();draw()};
 $('fpHintDo').onclick=()=>{if(!hint)return;const h=hint;if(h.remove)toTray(h.i);else placeAt(h.i,h.o,h.r,h.c);buzz(14);save();draw()};
-$('fpFlip').onclick=()=>{if(sel<0||S.done){$('fpMsg').textContent='Trykk på en brikke først.';return}turn(sel,flip)};
+$('fpFlip').onclick=()=>{if(!canFlip())return;if(sel<0||S.done){$('fpMsg').textContent='Trykk på en brikke først.';return}turn(sel,flip)};
 $('fpClear').onclick=()=>{if(S.done)return;S.pcs.forEach(p=>p.at=null);sel=-1;clearHint();buzz(10);save();draw()};
 
 // ---- pointer: tap turns a piece, drag moves it ----
@@ -2003,21 +2024,24 @@ const ovOpen=()=>!$('fpSetOv').hidden||!$('fpWinOv').hidden||!$('fpNewOv').hidde
 const closeOv=()=>{$('fpSetOv').hidden=true;$('fpWinOv').hidden=true;$('fpNewOv').hidden=true};
 const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
 function syncLvl(){const l=+$('fpLvlIn').value;[...$('fpTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
-$('fpSetBtn').onclick=()=>{$('fpVib').checked=vibOn();$('fpLvlIn').value=S.lv;syncLvl();$('fpSetOv').hidden=false};
+$('fpSetBtn').onclick=()=>{$('fpVib').checked=vibOn();$('fpMir').checked=mirrorOn();$('fpLvlIn').value=S.lv;syncLvl();$('fpSetOv').hidden=false};
 $('fpLvlIn').oninput=()=>{syncLvl();buzz(4)};
 $('fpVib').onchange=()=>{const on=$('fpVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}
   const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
 const newLvl=()=>{const l=+$('fpLvlIn').value;try{localStorage.setItem(LVKEY,l)}catch(e){}return l};
-$('fpSetDone').onclick=()=>{const l=newLvl();$('fpSetOv').hidden=true;if(l!=S.lv)fresh(l)};
-$('fpNewBtn').onclick=()=>{newLvl();$('fpSetOv').hidden=true;fresh()};
+const newMir=()=>{const on=$('fpMir').checked;try{localStorage.setItem(MKEY,on?'1':'0')}catch(e){}return on};
+$('fpSetDone').onclick=()=>{const l=newLvl(),mi=newMir();$('fpSetOv').hidden=true;if(l!=S.lv||mi!=!!S.mirror)fresh(l)};
+$('fpNewBtn').onclick=()=>{newLvl();newMir();$('fpSetOv').hidden=true;fresh()};
 $('fpCancel').onclick=closeOv;
 $('fpStart').onclick=()=>{closeOv();fresh()};
-$('fpEndLvl').oninput=()=>{syncEnd();buzz(4)};
-$('fpNext').onclick=()=>{const l=+$('fpEndLvl').value;try{localStorage.setItem(LVKEY,l)}catch(e){}closeOv();fresh(l)};
+$('fpEndLvl').oninput=()=>{$('fpLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
+$('fpLvlBox').querySelector('[data-rnd]').onclick=()=>{$('fpLvlBox').classList.add('rnd');buzz(4)};
+// Neste: a random level unless the player picked one on the card (Bjørn 2026-12-16)
+$('fpNext').onclick=()=>{const l=$('fpLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('fpEndLvl').value;try{localStorage.setItem(LVKEY,l)}catch(e){}closeOv();fresh(l)};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='place')return;
   if(e.key=='Escape'){if(!$('fpHint').hidden){clearHint();draw()}else closeOv()}
   else if((e.key=='r'||e.key=='R')&&sel>=0&&!ovOpen()&&!S.done)turn(sel,rot);
-  else if((e.key=='f'||e.key=='F')&&sel>=0&&!ovOpen()&&!S.done)turn(sel,flip)});
+  else if((e.key=='f'||e.key=='F')&&canFlip()&&sel>=0&&!ovOpen()&&!S.done)turn(sel,flip)});
 addEventListener('resize',()=>{if(document.body.dataset.view!='place')return;if(S){layout();draw()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});
 
@@ -2141,18 +2165,22 @@ return{TANS,LV,poly,overlap,contact,inside,bbox,generate,cover,same,cen};
 if(typeof module!='undefined')module.exports=FPT;
 // ---- UI (browser only). env: {buzz,motion,colors,win(stats),msg(text),lvl(name),hintShow(text,doLabel),hintHide()} ----
 if(typeof document!='undefined')FPT.ui=function(env){
-const KEY='forgeshapes.v1',LVKEY='forgeshapes.lvl',STKEY='forgeshapes.solved';
+const KEY='forgeshapes.v1',LVKEY='forgeshapes.lvl',STKEY='forgeshapes.solved',MKEY='forgeshapes.mirror';
+// mirroring is a setting, off by default (Bjørn 2026-12-16): then the parallelogram starts with the figure's handedness and Speil is hidden
+const mirrorOn=()=>{try{return localStorage.getItem(MKEY)==='1'}catch(e){return false}};
+const canFlip=()=>!!(T&&T.mirror);
 const svg=document.getElementById('fsTan'),NS='http://www.w3.org/2000/svg';
 let T=null,sel=-1,drag=null,hint=null,solvedN={},G={};
 try{solvedN=JSON.parse(localStorage.getItem(STKEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.sol)&&s.sol.length==7)return s}catch(e){}return null};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.sol)&&s.sol.length==7){if(s.mirror===undefined)s.mirror=true;return s}}catch(e){}return null};
 const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 1};
 function fresh(lv=getLv()){
   const P=FPT.generate(lv);if(!P)return;
   const lines=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5).slice(0,FPT.LV[lv].lines);
   // pieces start in the tray, turned at random
-  T={lv,W:P.W,H:P.H,sol:P.sol,lines,pcs:FPT.TANS.map((t,k)=>({k,rot:Math.random()*8|0,flip:0,x:0,y:0,at:false})),ms:0,done:false};
+  const mirror=mirrorOn(),pf=P.sol.find(s=>FPT.TANS[s.k].id=='P').flip;
+  T={lv,W:P.W,H:P.H,sol:P.sol,lines,pcs:FPT.TANS.map((t,k)=>({k,rot:Math.random()*8|0,flip:!mirror&&t.id=='P'?pf:0,x:0,y:0,at:false})),ms:0,done:false,hints:0,mirror};
   sel=-1;sKeep=0;clearHint();save();draw();
 }
 // geometry of the view. The tray shows the pieces at the same size as the figure (Bjørn 01:05),
@@ -2204,8 +2232,8 @@ function draw(){
   if(drag&&drag.live)h+=`<polygon class="tp lift" fill="url(#tg${drag.i})" points="${piecePts(drag.i,drag.pos)}"/>`;
   svg.innerHTML=h;
   const left=T.pcs.filter(q=>!q.at).length;
-  env.msg(T.done?'':left?`${left} ${left==1?'brikke':'brikker'} igjen`:'Noe stemmer ikke helt ennå');
-  env.lvl(FPT.LV[T.lv].name);
+  env.msg(T.done?'Figuren er fylt!':left?`${left} ${left==1?'brikke':'brikker'} igjen`:'Noe stemmer ikke helt ennå');
+  env.lvl(FPT.LV[T.lv].name+(T.hints?` · ${T.hints} hint`:''),canFlip());
 }
 // magnet: move the piece so its nearest corner lands on a corner of the figure or another piece
 function snap(i){
@@ -2214,17 +2242,39 @@ function snap(i){
   for(const v of p)for(const t of targets){const d=Math.hypot(v[0]-t[0],v[1]-t[1]);if(d<bd){bd=d;best=[t[0]-v[0],t[1]-v[1]]}}
   if(best){q.x+=best[0];q.y+=best[1]}
 }
+// each piece of the figure paired with a player piece of its kind lying roughly in its place (corners within .3)
+function roughFit(){
+  const used=new Set(),as=[];
+  for(const s of T.sol){const A=P(s);let best=-1,bd=.3;
+    T.pcs.forEach((q,i)=>{if(used.has(i)||typ(q.k)!=typ(s.k))return;const B=P(q);
+      const d=Math.max(...A.map(a=>Math.min(...B.map(b=>Math.hypot(a[0]-b[0],a[1]-b[1])))));if(d<bd){bd=d;best=i}});
+    if(best<0)return null;used.add(best);as.push([best,s])}
+  return as;
+}
+// Bjørn 2026-12-16: when the last piece goes down roughly right, the game says so at once, lays the pieces exactly and plays a finish
 function check(){
-  if(T.pcs.some(q=>!q.at))return;
-  const c=FPT.cover(T.sol,T.pcs);if(c.miss>.012||c.out>.012)return;
+  if(T.done||T.pcs.some(q=>!q.at))return;
+  const fit=roughFit();
+  if(!fit){const c=FPT.cover(T.sol,T.pcs);if(c.miss>.03||c.out>.03)return}
   T.done=true;sel=-1;solvedN[T.lv]=(solvedN[T.lv]||0)+1;try{localStorage.setItem(STKEY,JSON.stringify(solvedN))}catch(e){}
-  // lay the pieces exactly on the figure
-  for(const q of T.pcs){const m=T.sol.find(s=>s.k!=null&&FPT.TANS[s.k].id==FPT.TANS[q.k].id&&FPT.same(s,{...q,k:s.k}));if(m){q.x=m.x;q.y=m.y}}
+  if(fit)for(const[i,s]of fit)Object.assign(T.pcs[i],{rot:s.rot,flip:s.flip,x:s.x,y:s.y});
+  else for(const q of T.pcs){const m=T.sol.find(s=>typ(s.k)==typ(q.k)&&FPT.same(s,{...q,k:s.k}));if(m){q.x=m.x;q.y=m.y}}
   save();draw();env.buzz([20,50,30,50,60]);
-  svg.classList.add('won');setTimeout(()=>svg.classList.remove('won'),900);
-  setTimeout(()=>env.win({ms:T.ms,n:7,solved:solvedN[T.lv],lvl:FPT.LV[T.lv].name}),env.motion?520:0);
+  if(env.motion)celebrate();
+  setTimeout(()=>env.win({ms:T.ms,n:7,solved:solvedN[T.lv],hints:T.hints||0,lvl:FPT.LV[T.lv].name}),env.motion?1500:0);
+}
+// finish: the pieces flash white-hot one after another, the outline glows and sparks fly off the figure
+function celebrate(){
+  [...svg.querySelectorAll('.tp')].forEach((el,n)=>el.style.setProperty('--d',n));
+  const cx=G.ox+T.W*G.s/2,cy=G.oy+T.H*G.s/2,vs=T.sol.flatMap(s=>P(s).map(toPx));
+  let g='';
+  for(let n=0;n<46;n++){const[x,y]=vs[Math.random()*vs.length|0],a=Math.atan2(y-cy,x-cx)+(Math.random()-.5)*1.2,L=G.s*(.8+Math.random()*1.8);
+    g+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(1.5+Math.random()*2.5).toFixed(1)}" fill="${Math.random()<.3?'#fff':'#F9A800'}" style="--dx:${(Math.cos(a)*L).toFixed(1)}px;--dy:${(Math.sin(a)*L).toFixed(1)}px;animation-delay:${(Math.random()*.45).toFixed(2)}s"/>`}
+  const sp=document.createElementNS(NS,'g');sp.setAttribute('class','tsp');sp.innerHTML=g;svg.appendChild(sp);
+  svg.classList.add('won');setTimeout(()=>{svg.classList.remove('won');sp.remove()},1600);
 }
 function turn(i,flip){
+  if(flip&&!canFlip())return;
   const q=T.pcs[i];
   if(flip)q.flip^=1,q.rot=(8-q.rot)%8;else q.rot=(q.rot+1)%8;
   sel=i;clearHint();if(q.at)snap(i);env.buzz(6);save();draw();check();
@@ -2242,8 +2292,8 @@ function showHint(){
   // the player's piece of that kind that is not already in a right place, tray first
   const cand=T.pcs.map((q,i)=>i).filter(i=>typ(T.pcs[i].k)==typ(T.sol[j].k)&&!T.sol.some((s,jj)=>typ(s.k)==typ(T.pcs[i].k)&&T.pcs[i].at&&FPT.same(s,{...T.pcs[i],k:s.k})));
   cand.sort((a,b)=>T.pcs[a].at-T.pcs[b].at);
-  hint={j,i:cand[0]};sel=hint.i;
-  env.hintShow(typ(T.sol[j].k)=='P'?'Den markerte brikken hører hjemme her. Den kan måtte speiles.':'Den markerte brikken hører hjemme her.','Legg den');
+  hint={j,i:cand[0]};sel=hint.i;T.hints=(T.hints||0)+1;save();
+  env.hintShow(canFlip()&&typ(T.sol[j].k)=='P'?'Den markerte brikken hører hjemme her. Den kan måtte speiles.':'Den markerte brikken hører hjemme her.','Legg den');
   env.buzz(8);draw();
 }
 function doHint(){
@@ -2291,13 +2341,14 @@ return{
   show(){if(!T)fresh();draw()},
   hide(){if(drag){drag=null;draw()}},
   hint:showHint,doHint,hintX(){clearHint();draw()},
-  flip(){if(sel<0||T.done){env.msg('Trykk på en brikke først.');return}turn(sel,true)},
+  flip(){if(!canFlip())return;if(sel<0||T.done){env.msg('Trykk på en brikke først.');return}turn(sel,true)},
   rot(){if(sel>=0&&!T.done)turn(sel,false)},
   clear(){if(T.done)return;T.pcs.forEach(q=>q.at=false);sel=-1;clearHint();env.buzz(10);save();draw()},
   tick(){if(T&&!T.done){T.ms+=1000;return T.ms}return null},
   ms:()=>T?T.ms:0,done:()=>T&&T.done,lv:()=>T?T.lv:getLv(),setLv(l){try{localStorage.setItem(LVKEY,l)}catch(e){}},
   solved:()=>Object.values(solvedN).reduce((a,b)=>a+b,0),
-  winStats:()=>({ms:T.ms,n:7,solved:solvedN[T.lv]||0,lvl:FPT.LV[T.lv].name})
+  winStats:()=>({ms:T.ms,n:7,solved:solvedN[T.lv]||0,hints:T.hints||0,lvl:FPT.LV[T.lv].name}),
+  mirror:()=>!!(T&&T.mirror),mirrorOn,setMirror(on){try{localStorage.setItem(MKEY,on?'1':'0')}catch(e){}}
 };
 };
 
@@ -2310,10 +2361,10 @@ const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ovOpen=()=>!$('fsSetOv').hidden||!$('fsWinOv').hidden;
 const closeOv=()=>{$('fsSetOv').hidden=true;$('fsWinOv').hidden=true};
-function winCard(w){$('fsWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Brikker<b>${w.n}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fsEndLvl').value=G.lv();syncEnd();$('fsWinOv').hidden=false}
+function winCard(w){$('fsWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Hint<b>${w.hints||0}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fsEndLvl').value=G.lv();$('fsLvlBox').classList.add('rnd');syncEnd();$('fsWinOv').hidden=false}
 function syncEnd(){const l=+$('fsEndLvl').value;[...$('fsEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 const G=FPT.ui({buzz,motion,colors:COLORS,
-  msg:t=>{$('fsMsg').textContent=t},lvl:t=>{$('fsLvl').textContent=t},
+  msg:t=>{$('fsMsg').textContent=t},lvl:(t,fl)=>{$('fsLvl').textContent=t;$('fsFlip').hidden=!fl},
   hintShow:(t,b)=>{$('fsHintText').textContent=t;$('fsHintDo').textContent=b;$('fsHint').hidden=false},
   hintHide:()=>{$('fsHint').hidden=true},
   win:w=>{if(document.body.dataset.view=='shapes')winCard(w)}});
@@ -2322,14 +2373,16 @@ $('fsHintBtn').onclick=G.hint;$('fsHintX').onclick=G.hintX;$('fsHintDo').onclick
 $('fsFlip').onclick=G.flip;$('fsClear').onclick=G.clear;
 const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
 function syncLvl(){const l=+$('fsLvlIn').value;[...$('fsTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
-$('fsSetBtn').onclick=()=>{$('fsVib').checked=vibOn();$('fsLvlIn').value=G.lv();syncLvl();$('fsSetOv').hidden=false};
+$('fsSetBtn').onclick=()=>{$('fsVib').checked=vibOn();$('fsMir').checked=G.mirrorOn();$('fsLvlIn').value=G.lv();syncLvl();$('fsSetOv').hidden=false};
 $('fsLvlIn').oninput=()=>{syncLvl();buzz(4)};
 $('fsVib').onchange=()=>{const on=$('fsVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}
   const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
-$('fsSetDone').onclick=()=>{const l=+$('fsLvlIn').value;$('fsSetOv').hidden=true;if(l!=G.lv()){G.setLv(l);fresh()}};
-$('fsNewBtn').onclick=()=>{G.setLv(+$('fsLvlIn').value);$('fsSetOv').hidden=true;fresh()};
-$('fsEndLvl').oninput=()=>{syncEnd();buzz(4)};
-$('fsNext').onclick=()=>{G.setLv(+$('fsEndLvl').value);closeOv();fresh()};
+$('fsSetDone').onclick=()=>{const l=+$('fsLvlIn').value,mi=$('fsMir').checked;G.setMirror(mi);$('fsSetOv').hidden=true;if(l!=G.lv()||mi!=G.mirror()){G.setLv(l);fresh()}};
+$('fsNewBtn').onclick=()=>{G.setLv(+$('fsLvlIn').value);G.setMirror($('fsMir').checked);$('fsSetOv').hidden=true;fresh()};
+$('fsEndLvl').oninput=()=>{$('fsLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
+$('fsLvlBox').querySelector('[data-rnd]').onclick=()=>{$('fsLvlBox').classList.add('rnd');buzz(4)};
+// Neste: a random level unless the player picked one on the card (Bjørn 2026-12-16)
+$('fsNext').onclick=()=>{G.setLv($('fsLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('fsEndLvl').value);closeOv();fresh()};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='shapes')return;
   if(e.key=='Escape'){if(!$('fsHint').hidden)G.hintX();else closeOv()}
   else if(!ovOpen()){if(e.key=='r'||e.key=='R')G.rot();else if(e.key=='f'||e.key=='F')G.flip()}});
@@ -2386,7 +2439,7 @@ const C=['#D98C4A','#E3D58A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','
 const reg=[0,0,1,1,0,2,2,1,3,2,2,1,3,3,2,1];
 const XS='<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" style="stroke:color-mix(in srgb,var(--c) 80%,#fff)" stroke-width="4" stroke-linecap="round" fill="none"/></svg>';
 // anvil at row 1, col 2: its row, column and neighbours are crossed out
-$('picDuko').innerHTML=reg.map((r,i)=>{const R=i>>2,c=i&3;if(i==6)return`<i class="a">${ANV}</i>`;const x=R==1||c==2||(Math.abs(R-1)<2&&Math.abs(c-2)<2);return`<i class="${x?'x':''}" style="--c:${C[r]}">${x?XS:''}</i>`}).join('');
+$('picDuko').innerHTML=reg.map((r,i)=>{const R=i>>2,c=i&3;if(i==6)return`<i class="a" style="--c:${C[r]}">${ANV}</i>`;const x=R==1||c==2||(Math.abs(R-1)<2&&Math.abs(c-2)<2);return`<i class="${x?'x':''}" style="--c:${C[r]}">${x?XS:''}</i>`}).join('');
 const bl=[-1,-1,-1,4,4, 2,-1,-1,-1,4, 2,2,-1,6,6, 'y','y','y','y','y', 5,-1,0,0,-1];
 {const cv=document.createElement('canvas'),P=Math.round(88*Math.min(devicePixelRatio||1,3));cv.width=cv.height=P;
   $('picBlast').style.display='block';$('picBlast').appendChild(cv);window.forgeStyles.picture(cv,bl.map(v=>v=='y'?0:v),5)}
