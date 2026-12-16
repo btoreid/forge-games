@@ -371,6 +371,68 @@ body:not([data-view=shapes])>#fs{display:none}
 .tsp circle{animation:tspark .9s cubic-bezier(.2,.7,.4,1) both}
 @keyframes tspark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
 
+/* ---- Forge Yatzy ---- */
+body:not([data-view=yatzy])>#fy{display:none}
+#fy{--pw:min(calc(100vw - 16px),560px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fy>*{width:var(--pw)}
+#fy header{gap:8px}
+#fy h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px;margin-right:auto}
+#fy h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.fyscore{text-align:right}
+.fybar{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);min-height:18px}
+#fyMode{color:var(--ember);font-weight:600;white-space:nowrap}
+#fyMsg{text-align:right}
+.fysheet{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:0 10px}
+.fycol{display:flex;flex-direction:column;min-height:0}
+.fyr,.fysum{flex:1 1 0;min-height:26px;max-height:46px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 10px;border:0;border-bottom:1px solid #262626;background:transparent;color:var(--ink);font:500 clamp(13px,3.7vw,15px)/1.1 Inter,system-ui,sans-serif;text-align:left}
+.fyr .n{display:flex;align-items:baseline;gap:5px;min-width:0;white-space:nowrap;overflow:hidden}
+.fyr small,.fysum small{font-size:11px;color:var(--mute);font-weight:500}
+.fyr b,.fysum b{font:700 clamp(17px,5vw,21px)/1 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums;min-width:1.6em;text-align:right}
+.fyr:disabled{opacity:1;cursor:default}
+.fyr.done{color:var(--mute)}
+.fyr.done b{color:var(--ink)}
+.fyr.can b{color:var(--ember)}
+.fyr.can.zero b{color:#6b6b66}
+.fyr.must{box-shadow:inset 3px 0 var(--ember)}
+.fyr.sel{background:var(--ember);color:#111;border-radius:8px;border-bottom-color:transparent}
+.fyr.sel b,.fyr.sel small{color:#111}
+.fysum{background:#161616;border-bottom-color:#0F0F0F;color:var(--mute)}
+.fysum:first-of-type{border-top:1px solid #333}
+.fysum b{color:var(--ember)}
+.fysum b small{margin-left:4px;font:600 12px Inter,sans-serif;color:var(--mute)}
+.fydice{flex:none;display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(6px,2vw,12px);padding:6px 2px 0}
+.die{aspect-ratio:1;max-height:72px;width:100%;padding:0;border:0;border-radius:18%;background:var(--ember);display:grid;place-items:center;box-shadow:inset 0 -3px 0 #0003,0 2px 4px #0008;transition:transform .12s}
+.die svg{width:100%;height:100%;fill:#111}
+.die.blank{background:#1c1c1c;box-shadow:inset 0 0 0 2px #2c2c2c}
+.die.held{background:#111;box-shadow:inset 0 0 0 3px var(--ember);transform:translateY(-6px)}
+.die.held svg{fill:var(--ember)}
+.die:disabled{cursor:default}
+.die:not(:disabled):active{transform:scale(.94)}
+.die.held:not(:disabled):active{transform:translateY(-6px) scale(.94)}
+@media(prefers-reduced-motion:no-preference){.die.spin{animation:fyspin .09s linear}@keyframes fyspin{50%{transform:rotate(14deg) scale(.92)}}}
+.fyact{flex:none;display:flex;gap:8px}
+.fyroll{flex:1;height:60px;border:0;border-radius:16px;background:var(--ember);color:#111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font:800 22px/1 "Big Shoulders Display",sans-serif;letter-spacing:.03em}
+.fyroll small{font:600 12px/1.2 Inter,sans-serif}
+.fyroll:disabled{background:#2a2a2a;color:#777}
+.fyroll:not(:disabled):active{transform:scale(.97)}
+.fyundo{height:60px;padding:0 16px;border:1px solid var(--edge);border-radius:16px;background:var(--panel);color:var(--ink);font-size:15px;font-weight:600;display:flex;align-items:center;gap:8px}
+.fyundo[hidden]{display:none}
+.fyundo svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fyseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}
+.fyseg button{height:44px;border:1px solid var(--edge);border-radius:12px;background:transparent;color:var(--ink);font-size:14px;font-weight:600}
+.fyseg button[aria-checked=true]{border-color:var(--ember);background:#F9A80014;color:var(--ember)}
+.fynote{margin:-6px 0 12px;color:var(--ember);font-size:13px}
+.fynote[hidden]{display:none}
+.fylink{display:block;margin:0 0 16px;padding:0;height:36px;border:0;background:transparent;color:var(--ember);font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.fyhelp{max-height:100%;overflow:auto}
+.fyhelp p{font-size:14px;margin-bottom:10px}
+.fyhelp p b{color:var(--ink)}
+#fyEndOv .row button{flex:1 1 80px}
+#fyEndOv .endlvl .set{margin-bottom:6px}
+.tile .pic.fypic{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:12px 6px;background:#0c0c0c;align-content:center}
+.tile .pic.fypic .die{max-height:none;background:var(--ember);border-radius:20%;box-shadow:none}
+.tile .pic.fypic .die.held{transform:none;background:#111;box-shadow:inset 0 0 0 2px var(--ember)}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -399,8 +461,12 @@ body:not([data-view=shapes])>#fs{display:none}
       <span class="pic fspic" id="picShapes"></span>
       <span><h2>Forge<b>Shapes</b></h2><p>Sju klassiske brikker. Snu og legg dem så de fyller figuren helt.</p><span class="st" id="stShapes"></span></span>
     </button>
+    <button type="button" class="tile" data-go="yatzy">
+      <span class="pic fypic" id="picYatzy"></span>
+      <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger. Spar ubrukte kast, eller spill rett ned.</p><span class="st" id="stYatzy"></span></span>
+    </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.2 · 17.12.2026 00:12</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.3 · 17.12.2026 00:14</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -561,6 +627,79 @@ body:not([data-view=shapes])>#fs{display:none}
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="fsNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<section id="fy" aria-label="Forge Yatzy">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Yatzy</b></span></h1>
+    <div class="fbscore fyscore"><b id="fyTotal">0</b><span id="fyBest">Rekord 0</span></div>
+    <button type="button" class="gear" id="fySetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fybar"><span id="fyMode"></span><span id="fyMsg"></span></div>
+  <div class="fysheet" id="fySheet"></div>
+  <div class="fydice" id="fyDice"></div>
+  <div class="fyact">
+    <button type="button" class="fyundo" id="fyUndo" hidden><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Angre</button>
+    <button type="button" class="fyroll" id="fyRoll"><span id="fyRollT">Kast</span><small id="fyRollN"></small></button>
+  </div>
+</section>
+
+<div class="ov" id="fySetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="fyVib">Vibrasjon<input type="checkbox" class="sw" id="fyVib" checked></label>
+    <div class="set stl">Spillemåte</div>
+    <div class="fyseg" id="fySetModes" role="radiogroup" aria-label="Spillemåte"></div>
+    <label class="set" for="fySetSave">Spar ubrukte kast<input type="checkbox" class="sw" id="fySetSave" checked></label>
+    <p class="note fynote" id="fySetNote" hidden>Endringen gjelder fra neste ark.</p>
+    <button type="button" class="fylink" id="fyHelpBtn">Slik spiller du</button>
+    <div class="row">
+      <button type="button" id="fyNewBtn">Nytt ark</button>
+      <button type="button" class="pri" id="fySetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="fyNewOv" hidden>
+  <div class="card">
+    <h2>Nytt ark?</h2>
+    <p>Poengene på dette arket går tapt. Rekorden står.</p>
+    <div class="row">
+      <button type="button" id="fyCancel">Avbryt</button>
+      <button type="button" class="pri" id="fyStart">Start på nytt</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="fyHelpOv" hidden>
+  <div class="card fyhelp">
+    <h2>Slik spiller du</h2>
+    <p>Kast seks terninger opptil tre ganger. Trykk på terninger for å holde dem. Trykk på en rad to ganger for å føre poengene der.</p>
+    <p><b>Spar ubrukte kast:</b> kast du ikke bruker, blir spart til senere runder.</p>
+    <p><b>Fri:</b> før i hvilken rad du vil. <b>Rett ned:</b> radene fylles ovenfra og ned. <b>Rett opp:</b> nedenfra og opp.</p>
+    <p><b>Angre</b> tar tilbake siste føring, helt til du kaster igjen.</p>
+    <p>Bonus 100 ved 84 eller mer på enere til seksere (fire av hver). Tallet ved summen viser om du ligger over eller under det.</p>
+    <p>Liten straight 15, stor 20, full 21. Hytte, hus og tårn gir summen av terningene. Maxi Yatzy, seks like, gir 100.</p>
+    <div class="row"><button type="button" class="pri" id="fyHelpDone">Ferdig</button></div>
+  </div>
+</div>
+
+<div class="ov" id="fyEndOv" hidden>
+  <div class="card">
+    <h2 id="fyEndTitle">Arket er fullt</h2>
+    <p id="fyEndText"></p>
+    <div class="big" id="fyEndStats"></div>
+    <div class="endlvl">
+      <div class="set stl">Neste ark</div>
+      <div class="fyseg" id="fyEndModes" role="radiogroup" aria-label="Spillemåte for neste"></div>
+      <label class="set" for="fyEndSave">Spar ubrukte kast<input type="checkbox" class="sw" id="fyEndSave" checked></label>
+    </div>
+    <div class="row">
+      <button type="button" id="fyEndUndo">Angre</button>
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="fyNext">Neste</button>
     </div>
   </div>
 </div>
@@ -2402,23 +2541,242 @@ Object.defineProperty(window,'forgeShapes',{value:{
 
 </script>
 <script>
+// ---- Forge Yatzy: Maxi Yatzy with six dice, saved rolls, free / straight down / straight up order ----
+// Scoring engine (also runs under node for tests)
+const FYE=(()=>{
+// 20 rows: 6 upper + 14 lower, in sheet order
+const CATS=[
+ {id:'n1',name:'Enere'},{id:'n2',name:'Toere'},{id:'n3',name:'Treere'},{id:'n4',name:'Firere'},{id:'n5',name:'Femmere'},{id:'n6',name:'Seksere'},
+ {id:'p1',name:'Ett par'},{id:'p2',name:'To par'},{id:'p3',name:'Tre par'},
+ {id:'k3',name:'Tre like'},{id:'k4',name:'Fire like'},{id:'k5',name:'Fem like'},
+ {id:'s1',name:'Liten straight',sub:'1-5'},{id:'s2',name:'Stor straight',sub:'2-6'},{id:'s3',name:'Full straight',sub:'1-6'},
+ {id:'h1',name:'Hytte',sub:'3+2'},{id:'h2',name:'Hus',sub:'3+3'},{id:'h3',name:'Tårn',sub:'4+2'},
+ {id:'ch',name:'Sjanse'},{id:'mx',name:'Maxi Yatzy',sub:'6 like'}
+];
+const BONUS_AT=84,BONUS=100,MAXI=100;
+const cnt=d=>{const c=[0,0,0,0,0,0,0];for(const v of d)c[v]++;return c};
+// values with at least n dice, highest first
+const atl=(c,n)=>{const r=[];for(let v=6;v>=1;v--)if(c[v]>=n)r.push(v);return r};
+function score(id,d){
+  const c=cnt(d),sum=d.reduce((a,b)=>a+b,0);
+  if(id[0]=='n'){const v=+id[1];return c[v]*v}
+  switch(id){
+    case'p1':{const p=atl(c,2);return p.length?p[0]*2:0}
+    case'p2':{const p=atl(c,2);return p.length>=2?(p[0]+p[1])*2:0}
+    case'p3':{const p=atl(c,2);return p.length>=3?(p[0]+p[1]+p[2])*2:0}
+    case'k3':case'k4':case'k5':{const n=+id[1],p=atl(c,n);return p.length?p[0]*n:0}
+    case's1':return[1,2,3,4,5].every(v=>c[v])?15:0;
+    case's2':return[2,3,4,5,6].every(v=>c[v])?20:0;
+    case's3':return[1,2,3,4,5,6].every(v=>c[v])?21:0;
+    case'h1':{let b=0;for(const a of atl(c,3))for(const p of atl(c,2))if(p!=a)b=Math.max(b,a*3+p*2);return b}
+    case'h2':{const p=atl(c,3);return p.length>=2?(p[0]+p[1])*3:0}
+    case'h3':{let b=0;for(const a of atl(c,4))for(const p of atl(c,2))if(p!=a)b=Math.max(b,a*4+p*2);return b}
+    case'ch':return sum;
+    case'mx':return atl(c,6).length?MAXI:0;
+  }
+  return 0;
+}
+const MODES=[{id:'fri',name:'Fri'},{id:'ned',name:'Rett ned'},{id:'opp',name:'Rett opp'}];
+// which row may be filled now (null = any open)
+function forced(mode,sc){
+  if(mode=='ned'){const i=sc.findIndex(v=>v==null);return i<0?null:i}
+  if(mode=='opp'){for(let i=sc.length-1;i>=0;i--)if(sc[i]==null)return i;return null}
+  return null;
+}
+function totals(sc){
+  let up=0,lo=0,upN=0;
+  sc.forEach((v,i)=>{if(v==null)return;if(i<6){up+=v;upN++}else lo+=v});
+  // par = four of each value filled so far
+  let par=0;sc.forEach((v,i)=>{if(i<6&&v!=null)par+=(i+1)*4});
+  const bonus=up>=BONUS_AT?BONUS:0;
+  return{up,lo,bonus,total:up+lo+bonus,diff:up-par,upDone:upN==6};
+}
+return{CATS,MODES,BONUS_AT,BONUS,score,forced,totals};
+})();
+if(typeof module!='undefined')module.exports=FYE;
+
+// ---- Forge Yatzy view ----
+if(typeof document!='undefined'&&document.getElementById('fy')){
+const $=id=>document.getElementById(id);
+const KEY='forgeyatzy.v1',MKEY='forgeyatzy.mode',SKEY='forgeyatzy.save',BKEY='forgeyatzy.best',GKEY='forgeyatzy.games';
+const N=FYE.CATS.length;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const getMode=()=>{const m=ls.get(MKEY,'fri');return FYE.MODES.some(x=>x.id==m)?m:'fri'};
+const getSave=()=>ls.get(SKEY,'1')!=='0';
+const best=m=>+ls.get(BKEY+'.'+m,0)||0;
+// S: d dice (0 = not rolled), h held, r rolls used this turn, bank saved rolls, sc scores, mode, save, undo snapshot
+let S=null,sel=-1,rolling=false;
+function blank(){return{d:[0,0,0,0,0,0],h:[0,0,0,0,0,0],r:0,bank:0,sc:Array(N).fill(null),mode:getMode(),save:getSave(),undo:null,done:false}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.sc&&s.sc.length==N&&s.d.length==6)return s}catch(e){}return null}
+const store=()=>ls.set(KEY,JSON.stringify(S));
+const left=()=>Math.max(0,3-S.r)+S.bank;
+const rolled=()=>S.r>0;
+
+// --- dice drawing: yellow die, black pips; held = black die, yellow pips ---
+const PIPS={1:[[50,50]],2:[[28,28],[72,72]],3:[[28,28],[50,50],[72,72]],4:[[28,28],[72,28],[28,72],[72,72]],5:[[28,28],[72,28],[50,50],[28,72],[72,72]],6:[[28,26],[72,26],[28,50],[72,50],[28,74],[72,74]]};
+const dieSvg=v=>`<svg viewBox="0 0 100 100" aria-hidden="true">${(PIPS[v]||[]).map(([x,y])=>`<circle cx="${x}" cy="${y}" r="9.5"/>`).join('')}</svg>`;
+
+function render(){
+  const t=FYE.totals(S.sc),f=FYE.forced(S.mode,S.sc);
+  // dice
+  $('fyDice').innerHTML=S.d.map((v,i)=>`<button type="button" class="die${S.h[i]?' held':''}${v?'':' blank'}" data-i="${i}" aria-label="${v?'Terning '+v+(S.h[i]?', holdt':''):'Ikke kastet'}" ${rolled()&&!S.done?'':'disabled'}>${v?dieSvg(v):''}</button>`).join('');
+  // sheet
+  const rows=FYE.CATS.map((c,i)=>{
+    const v=S.sc[i],open=v==null,ok=open&&rolled()&&!S.done&&(f==null||f==i);
+    const p=ok?FYE.score(c.id,S.d):null;
+    return `<button type="button" class="fyr${open?'':' done'}${ok?' can':''}${f==i&&!S.done?' must':''}${sel==i?' sel':''}${p===0?' zero':''}" data-c="${i}" ${ok?'':'disabled'}>
+      <span class="n">${c.name}${c.sub?`<small>${c.sub}</small>`:''}</span><b>${open?(p==null?'':p):v}</b></button>`;
+  });
+  const up=`<div class="fysum"><span>Sum</span><b>${t.up}<small>${t.diff>0?'+'+t.diff:t.diff<0?t.diff:''}</small></b></div><div class="fysum"><span>Bonus <small>${FYE.BONUS_AT}+</small></span><b>${t.bonus?t.bonus:(t.upDone?0:'')}</b></div>`;
+  $('fySheet').innerHTML=`<div class="fycol">${rows.slice(0,6).join('')}${up}${rows.slice(6,9).join('')}</div><div class="fycol">${rows.slice(9).join('')}</div>`;
+  $('fyTotal').textContent=t.total;
+  $('fyBest').textContent='Rekord '+best(S.mode);
+  // roll button
+  const l=left(),b=$('fyRoll');
+  b.disabled=S.done||l==0||rolling;
+  $('fyRollN').textContent=S.done?'':(S.r>=3&&S.bank?'Sparte kast: '+S.bank:Math.max(0,3-S.r)+' igjen'+(S.bank?' + '+S.bank+' spart':''));
+  $('fyRollT').textContent=rolled()?'Kast igjen':'Kast';
+  $('fyUndo').hidden=!S.undo||rolled();
+  $('fyMode').textContent=FYE.MODES.find(m=>m.id==S.mode).name+(S.save?' · sparer kast':'');
+  msg();
+}
+function msg(){
+  let t='';
+  if(S.done)t='Arket er fullt.';
+  else if(sel>=0)t=`Trykk igjen for å føre ${FYE.score(FYE.CATS[sel].id,S.d)} på ${FYE.CATS[sel].name.toLowerCase()}.`;
+  else if(!rolled())t=S.undo?'Angre siste føring, eller kast.':'Kast terningene.';
+  else if(left()==0)t='Ingen kast igjen. Velg en rad.';
+  else t='Trykk på terninger for å holde dem.';
+  $('fyMsg').textContent=t;
+}
+
+function roll(){
+  if(S.done||rolling||left()==0)return;
+  if(S.h.every(x=>x)&&rolled()){$('fyMsg').textContent='Alle terningene er holdt.';buzz(20);return}
+  if(S.r>=3)S.bank--;
+  S.r++;sel=-1;S.undo=null;
+  const nd=S.d.map((v,i)=>S.h[i]&&v?v:1+Math.floor(Math.random()*6));
+  buzz(15);
+  if(!motion){S.d=nd;store();render();return}
+  rolling=true;let k=0;const free=S.d.map((v,i)=>!(S.h[i]&&v));
+  const tick=()=>{
+    k++;
+    if(k<7){S.d=S.d.map((v,i)=>free[i]?1+Math.floor(Math.random()*6):v);render();
+      document.querySelectorAll('#fyDice .die').forEach((e,i)=>{if(free[i])e.classList.add('spin')});setTimeout(tick,45);return}
+    S.d=nd;rolling=false;store();render();
+  };
+  tick();
+}
+function place(i){
+  const f=FYE.forced(S.mode,S.sc);
+  if(S.done||!rolled()||S.sc[i]!=null||(f!=null&&f!=i))return;
+  const snap=JSON.stringify({...S,undo:null});
+  S.sc[i]=FYE.score(FYE.CATS[i].id,S.d);
+  if(S.save&&S.r<3)S.bank+=3-S.r;
+  S.r=0;S.h=S.h.fill(0);S.d=S.d.fill(0);sel=-1;S.undo=snap;
+  buzz(S.sc[i]?25:[10,40,10]);
+  if(S.sc.every(v=>v!=null))finish();
+  store();render();
+}
+function undo(){
+  if(!S.undo||rolled())return;
+  const was=S.done;S=JSON.parse(S.undo);sel=-1;
+  if(was){ls.set(GKEY,Math.max(0,+ls.get(GKEY,0)-1));const p=ls.get(BKEY+'.prev.'+S.mode,null);if(p!==null)ls.set(BKEY+'.'+S.mode,p)}
+  buzz(10);store();render();closeOv();
+}
+function finish(){
+  S.done=true;S.bank=0;
+  const t=FYE.totals(S.sc),m=S.mode,b=best(m);
+  ls.set(BKEY+'.prev.'+m,b);
+  const rec=t.total>b;if(rec)ls.set(BKEY+'.'+m,t.total);
+  ls.set(GKEY,+ls.get(GKEY,0)+1);
+  endCard(rec);
+}
+function endCard(rec){
+  const t=FYE.totals(S.sc);
+  $('fyEndTitle').textContent=rec?'Ny rekord':'Arket er fullt';
+  $('fyEndText').textContent=FYE.MODES.find(x=>x.id==S.mode).name+(S.save?', med sparte kast.':', uten sparte kast.')+(t.bonus?' Bonus i boks.':'');
+  $('fyEndStats').innerHTML=`<div>Poeng<b>${t.total}</b></div><div>Bonus<b>${t.bonus}</b></div><div>Rekord<b>${best(S.mode)}</b></div>`;
+  syncModes('fyEndModes',S.mode);$('fyEndSave').checked=getSave();
+  $('fyEndOv').hidden=false;
+}
+function fresh(){S=blank();sel=-1;store();render()}
+
+// --- mode pickers (segmented, in settings and on the end card) ---
+function modeBtns(id){$(id).innerHTML=FYE.MODES.map(m=>`<button type="button" role="radio" data-m="${m.id}" aria-checked="false">${m.name}</button>`).join('')}
+function syncModes(id,m){[...$(id).children].forEach(b=>b.setAttribute('aria-checked',b.dataset.m==m))}
+const pickedMode=id=>$(id).querySelector('[aria-checked=true]')?.dataset.m||'fri';
+modeBtns('fySetModes');modeBtns('fyEndModes');
+for(const id of['fySetModes','fyEndModes'])$(id).onclick=e=>{const b=e.target.closest('[data-m]');if(!b)return;syncModes(id,b.dataset.m);buzz(4);if(id=='fySetModes')setNote()};
+const started=()=>S.sc.some(v=>v!=null)||rolled();
+function setNote(){const ch=pickedMode('fySetModes')!=S.mode||$('fySetSave').checked!=S.save;$('fySetNote').hidden=!(ch&&started()&&!S.done)}
+
+const ovOpen=()=>!$('fySetOv').hidden||!$('fyEndOv').hidden||!$('fyNewOv').hidden||!$('fyHelpOv').hidden;
+const closeOv=()=>{for(const o of['fySetOv','fyEndOv','fyNewOv','fyHelpOv'])$(o).hidden=true};
+const vibOn=()=>ls.get('forgeduko.vib','1')!=='0';
+
+$('fyDice').onclick=e=>{const b=e.target.closest('.die');if(!b||b.disabled||rolling)return;const i=+b.dataset.i;S.h[i]^=1;sel=-1;buzz(6);store();render()};
+$('fySheet').onclick=e=>{const b=e.target.closest('.fyr');if(!b||b.disabled||rolling)return;const i=+b.dataset.c;
+  if(sel==i){place(i);return}
+  sel=i;buzz(5);render()};
+$('fyRoll').onclick=roll;
+$('fyUndo').onclick=undo;
+$('fySetBtn').onclick=()=>{$('fyVib').checked=vibOn();syncModes('fySetModes',getMode());$('fySetSave').checked=getSave();setNote();$('fySetOv').hidden=false};
+$('fySetSave').onchange=setNote;
+$('fyVib').onchange=()=>{const on=$('fyVib').checked;ls.set('forgeduko.vib',on?'1':'0');
+  const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
+// settings: mode and saved rolls are stored at once; they change the current sheet only if nothing is played yet
+function applyPrefs(m,sv){ls.set(MKEY,m);ls.set(SKEY,sv?'1':'0');if(!started()||S.done){S.mode=m;S.save=sv;store()}}
+$('fySetDone').onclick=()=>{applyPrefs(pickedMode('fySetModes'),$('fySetSave').checked);$('fySetOv').hidden=true;render()};
+$('fyNewBtn').onclick=()=>{applyPrefs(pickedMode('fySetModes'),$('fySetSave').checked);$('fySetOv').hidden=true;if(started()&&!S.done)$('fyNewOv').hidden=false;else fresh()};
+$('fyCancel').onclick=()=>{$('fyNewOv').hidden=true};
+$('fyStart').onclick=()=>{$('fyNewOv').hidden=true;fresh()};
+$('fyHelpBtn').onclick=()=>{$('fySetOv').hidden=true;$('fyHelpOv').hidden=false};
+$('fyHelpDone').onclick=()=>{$('fyHelpOv').hidden=true};
+$('fyEndUndo').onclick=undo;
+$('fyNext').onclick=()=>{ls.set(MKEY,pickedMode('fyEndModes'));ls.set(SKEY,$('fyEndSave').checked?'1':'0');closeOv();fresh()};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='yatzy')return;
+  if(e.key=='Escape'){if(ovOpen())closeOv();else if(sel>=0){sel=-1;render()}return}
+  if(ovOpen())return;
+  if(e.key==' '||e.key=='Enter'){if(e.target.closest&&e.target.closest('button'))return;e.preventDefault();roll()}
+  else if(e.key>='1'&&e.key<='6'&&rolled()&&!S.done){S.h[+e.key-1]^=1;render()}});
+
+// hub picture: six dice, the held ones black
+{const pic=$('picYatzy');if(pic){const v=[6,6,6,6,2,5],h=[1,1,1,1,0,0];
+  pic.innerHTML=v.map((x,i)=>`<i class="die${h[i]?' held':''}">${dieSvg(x)}</i>`).join('')}}
+
+S=load()||blank();
+Object.defineProperty(window,'forgeYatzy',{value:{
+  show(){render();if(S.done&&$('fyEndOv').hidden)endCard(false)},
+  hide(){closeOv();sel=-1},
+  stat(){const b=Math.max(...FYE.MODES.map(m=>best(m.id))),g=+ls.get(GKEY,0);return b?'Rekord: '+b+(g?' · Spilt: '+g:''):''}
+}});
+}
+
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
-const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes'};
+const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes','#forge-yatzy':'yatzy'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes',yatzy:'#forge-yatzy'};
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
 function show(v){
   if(v=='place'&&!document.getElementById('fp'))v='hub'; // Placement not built in yet
   if(v=='shapes'&&!document.getElementById('fs'))v='hub';
+  if(v=='yatzy'&&!document.getElementById('fy'))v='hub';
   const was=document.body.dataset.view;
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
   if(was=='place'&&v!='place')window.forgePlacement?.hide();
   if(was=='shapes'&&v!='shapes')window.forgeShapes?.hide();
+  if(was=='yatzy'&&v!='yatzy')window.forgeYatzy?.hide();
   document.body.dataset.view=v;
   try{localStorage.setItem('forgegames.view',v)}catch(e){}
   if(v=='blast')window.forgeBlast?.show();
   if(v=='place')window.forgePlacement?.show();
   if(v=='shapes')window.forgeShapes?.show();
+  if(v=='yatzy')window.forgeYatzy?.show();
   if(v=='hub')stats();
 }
 function go(v){
@@ -2450,11 +2808,12 @@ function stats(){
   const b=window.forgeBlast?.best()||0;$('stBlast').textContent=b?'Rekord: '+b:'';
   if($('stPlace'))$('stPlace').textContent=window.forgePlacement?.stat()||'';
   if($('stShapes'))$('stShapes').textContent=window.forgeShapes?.stat()||'';
+  if($('stYatzy'))$('stYatzy').textContent=window.forgeYatzy?.stat()||'';
 }
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='duko'||s=='blast'||s=='place'||s=='shapes'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
