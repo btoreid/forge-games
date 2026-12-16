@@ -96,7 +96,6 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .home{gap:8px}
 .home .chev{width:10px;height:20px;flex:none;margin-right:-3px;fill:none;stroke:var(--mute);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .home:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:10px}
-body[data-view=blast] label[for=autoIn],body[data-view=blast] label[for=autoIn]+.note{display:none}
 /* hub */
 #hub{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #hub>*{width:min(100%,520px)}
@@ -119,7 +118,6 @@ body[data-view=blast] label[for=autoIn],body[data-view=blast] label[for=autoIn]+
 .tile h2 b{font-weight:900;color:var(--bg);margin-left:.04em;text-shadow:1px 0 var(--ember),-1px 0 var(--ember),0 1px var(--ember),0 -1px var(--ember),.8px .8px var(--ember),-.8px -.8px var(--ember),.8px -.8px var(--ember),-.8px .8px var(--ember)}
 .tile p{margin:0;color:var(--mute);font-size:14px;line-height:1.35}
 .tile .st{display:block;margin-top:8px;color:var(--ink);font-weight:600;font-size:13px}
-.hubset{margin-top:auto}
 /* Forge Blast */
 #fb{--bw:max(240px,min(calc(100vw - 20px),calc((100vh - 190px) / 1.4),560px));height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 @supports(height:100dvh){#fb{--bw:max(240px,min(calc(100vw - 20px),calc((100dvh - 190px) / 1.4),560px))}}
@@ -200,16 +198,13 @@ main .lives svg{width:clamp(17px,5vw,22px)}
       <span><h2>Forge<b>Blast</b></h2><p>Dra brikker inn på brettet. Fulle rader og kolonner smelter bort. Lad hammeren og slå deg fri.</p><span class="st" id="stBlast"></span></span>
     </button>
   </div>
-  <div class="hubset">
-    <label class="set" for="hubVib">Vibrasjon<input type="checkbox" class="sw" id="hubVib" checked></label>
-  </div>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Blast</b></span></h1>
     <div class="fbscore"><b id="fbScore">0</b><span id="fbBest">Rekord 0</span></div>
-    <button type="button" class="ibtn" id="fbNewBtn" aria-label="Ny runde"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg></button>
+    <button type="button" class="gear" id="fbSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </header>
   <div class="fbbar">
     <div class="heat" id="fbHeat" aria-label="Glød"></div>
@@ -228,6 +223,19 @@ main .lives svg{width:clamp(17px,5vw,22px)}
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="fbAgain">Ny runde</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="fbSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="fbVib">Vibrasjon<input type="checkbox" class="sw" id="fbVib" checked></label>
+    <p class="note">Kjennes når du setter en brikke, fjerner linjer eller bruker hammeren. Virker på Android, ikke på iPhone.</p>
+    <div id="fbStyleSlot"></div>
+    <div class="row">
+      <button type="button" id="fbNewBtn">Ny runde</button>
+      <button type="button" class="pri" id="fbSetDone">Ferdig</button>
     </div>
   </div>
 </div>
@@ -853,12 +861,18 @@ board.addEventListener('pointerdown',e=>{
 });
 $('fbHam').onclick=()=>{if(S.over)return;if(S.ch<MAXC){$('fbMsg').textContent='Hammeren lades når du fjerner linjer ('+S.ch+' av '+MAXC+').';return}armed=!armed;buzz(10);render()};
 
-const closeOv=()=>{$('fbEndOv').hidden=true;$('fbNewOv').hidden=true};
-$('fbNewBtn').onclick=()=>{if(S.over||S.score==0){fresh();return}$('fbNewOv').hidden=false};
+const closeOv=()=>{$('fbEndOv').hidden=true;$('fbNewOv').hidden=true;$('fbSetOv').hidden=true};
+$('fbNewBtn').onclick=()=>{$('fbSetOv').hidden=true;if(S.over||S.score==0){fresh();return}$('fbNewOv').hidden=false};
+// settings: vibration is shared with Forgeduko (key forgeduko.vib)
+const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
+$('fbSetBtn').onclick=()=>{if(armed){armed=false;render()}$('fbVib').checked=vibOn();$('fbSetOv').hidden=false};
+$('fbSetDone').onclick=()=>{$('fbSetOv').hidden=true};
+$('fbVib').onchange=()=>{const on=$('fbVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}
+  const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
 $('fbCancel').onclick=closeOv;
 $('fbStart').onclick=fresh;
 $('fbAgain').onclick=fresh;
-addEventListener('keydown',e=>{if(document.body.dataset.view!='blast')return;if(e.key=='Escape'){if(armed){armed=false;render()}else if(!$('fbNewOv').hidden)closeOv()}});
+addEventListener('keydown',e=>{if(document.body.dataset.view!='blast')return;if(e.key=='Escape'){if(armed){armed=false;render()}else if(!$('fbNewOv').hidden||!$('fbSetOv').hidden)closeOv()}});
 addEventListener('resize',()=>{if(S)renderTray()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});
 
@@ -915,11 +929,6 @@ function stats(){
   $('stDuko').textContent=l?'Nivå: '+l:'';
   const b=window.forgeBlast?.best()||0;$('stBlast').textContent=b?'Rekord: '+b:'';
 }
-// shared vibration setting
-let vib=true;try{vib=localStorage.getItem('forgeduko.vib')!=='0'}catch(e){}
-$('hubVib').checked=vib;
-$('hubVib').onchange=()=>{const on=$('hubVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else if(on){try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}}};
-$('vibIn')?.addEventListener('change',()=>{$('hubVib').checked=$('vibIn').checked});
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
