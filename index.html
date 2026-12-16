@@ -194,7 +194,7 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .slot.lift .pc{visibility:hidden}
 .pc,.fly{position:relative;pointer-events:none}
 .pc i,.fly i{position:absolute}
-.fly{position:fixed;left:0;top:0;z-index:20;will-change:transform;filter:drop-shadow(0 4px 8px #000a)}
+.fly{position:fixed;left:0;top:0;z-index:20;will-change:transform}
 .fbx{position:absolute;width:12.5%;height:12.5%;z-index:3;pointer-events:none;display:none}
 .toast{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);z-index:4;pointer-events:none;font:800 clamp(28px,9vw,44px)/1 "Big Shoulders Display",sans-serif;color:var(--ember);text-shadow:0 2px 0 #000,0 0 12px #000;white-space:nowrap;text-align:center}
 .toast small{display:block;font:600 15px/1.3 Inter,sans-serif;color:var(--ink)}
@@ -1564,7 +1564,8 @@ function moveDrag(e){
   const br=board.getBoundingClientRect(),{st}=step();
   const c=Math.round((x-br.left-board.clientLeft)/st),r=Math.round((y-br.top-board.clientTop)/st);
   const np=fits(S.t[drag.i].s,r,c)?{i:drag.i,r,c}:null;
-  if(JSON.stringify(np)!=JSON.stringify(prev)){prev=np;render()}
+  // the board is redrawn at most once per frame, however many cells the piece crossed
+  if(JSON.stringify(np)!=JSON.stringify(prev)){prev=np;if(!drag.raf)drag.raf=requestAnimationFrame(()=>{if(drag)drag.raf=0;render()})}
 }
 function endDrag(e){
   if(!drag||e.pointerId!==drag.id)return;
