@@ -163,8 +163,8 @@ html:not([data-bs]) .bk.gh{opacity:.5}
 [data-bs=pels] .fbb::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(#303030 1.5px,transparent 1.5px) 0 -.75px/12.5% 12.5%,linear-gradient(90deg,#303030 1.5px,transparent 1.5px) -.75px 0/12.5% 12.5%}
 [data-bs=pels] .bk.gh::before{display:block;opacity:.3}
 [data-bs=glod] .bk::before,[data-bs=neon] .bk::before{inset:calc(var(--ov,0) * -100%);box-shadow:none}
-[data-bs=pels] .bk.will::after,[data-bs=glod] .bk.will::after,[data-bs=neon] .bk.will::after{box-shadow:none;filter:brightness(1.5)}
-[data-bs=gele] .bk::before{inset:8%;border-radius:24%}
+[data-bs=pels] .bk.will::after,[data-bs=glod] .bk.will::after,[data-bs=neon] .bk.will::after,[data-bs=gele] .bk.will::after,[data-bs=edelsten] .bk.will::after{box-shadow:none;filter:brightness(1.5)}
+[data-bs=gele] .bk::before,[data-bs=edelsten] .bk::before{inset:8%;border-radius:24%}
 /* style picker */
 .set.stl{margin-bottom:4px}
 .set.stl span{color:var(--mute);font-size:14px}
@@ -750,17 +750,30 @@ function grain(x,S,a,r,streak){
   }
   x.putImageData(d,p,p);
 }
-// hammered surface: flat facets around random blows, each catching the light differently, with a bright ridge between them
-function facets(x,S,r,n,amp,ridge){
-  const p=Math.round((x.canvas.width-S)/2),d=x.getImageData(p,p,S,S),q=d.data,sd=[];
-  for(let i=0;i<n;i++)sd.push([r()*S,r()*S,(r()-.5)*2*amp,(r()-.5)*1.6,(r()-.5)*1.6]);
-  for(let y=0,i=0;y<S;y++)for(let X=0;X<S;X++,i+=4){
-    let a=1e9,b=1e9,f=null;
-    for(const s of sd){const e=(X-s[0])**2+(y-s[1])**2;if(e<a){b=a;a=e;f=s}else if(e<b)b=e}
-    const g=Math.sqrt(b)-Math.sqrt(a),rd=Math.max(0,1-g/(S*.09));
-    const n=f[2]+((X-f[0])*(.7+f[3]*.2)+(y-f[1])*(.7+f[4]*.2))/S*amp*7+rd*rd*ridge;
-    q[i]+=n;q[i+1]+=n;q[i+2]+=n;
+// Metal is shaded per pixel: a height map of the block gives surface normals, and each normal reflects a small
+// studio (bright sky above a horizon, dark floor below, one soft lamp). Shading is computed once per variant and tinted per colour.
+const MC={};
+function metal(x,S,c,key,o){
+  const p=Math.round((x.canvas.width-S)/2),id=key+'_'+S;let m=MC[id];
+  if(!m){
+    const r=rng(key.length*7907+key.charCodeAt(0)*131+key.charCodeAt(key.length-1)*17),n=S+2,H=new Float32Array(n*n),hf=o.h(r);
+    for(let j=0;j<n;j++)for(let i=0;i<n;i++){const u=(i-.5)/S,v=(j-.5)/S;H[j*n+i]=hf(u,v,Math.min(u,v,1-u,1-v))}
+    const E=new Float32Array(S*S),P=new Float32Array(S*S),hz=o.hz??-.08,[sx,sy,vx,vy]=o.lamp||[-.45,.55,.035,.035];
+    for(let j=0;j<S;j++){
+      const row=o.brush?(r()-.5)*o.brush:0;let run=0;
+      for(let i=0;i<S;i++){
+        const a=(j+1)*n+i+1;let nx=-(H[a+1]-H[a-1])*S/2,ny=-(H[a+n]-H[a-n])*S/2;
+        if(o.brush){run=run*.9+(r()-.5)*o.brush*.5;ny+=row+run}
+        const l=1/(nx*nx+ny*ny+1),rx=2*l*nx,el=-2*l*ny,t=Math.max(-1,Math.min(1,(el-hz)/.05));
+        const e=.37+.07*t+(el>hz?.62*Math.min(1,(el-hz)/.9):-.26*Math.min(1,(hz-el)/.7))-.13*rx;
+        E[j*S+i]=e+(r()-.5)*.016;
+        P[j*S+i]=Math.exp(-((rx-sx)**2/vx+(el-sy)**2/vy))+.2*Math.exp(-((rx-.6)**2+(el+.5)**2)/.05);
+      }
+    }
+    m=MC[id]={E,P};
   }
+  const d=x.createImageData(S,S),q=d.data,g=o.gain||1.4,sp=200*(o.spec??1);
+  for(let i=0,k=0;i<S*S;i++,k+=4){const e=m.E[i]*g,w=m.P[i]*sp;q[k]=c[0]*e+w;q[k+1]=c[1]*e+w;q[k+2]=c[2]*e+w;q[k+3]=255}
   x.putImageData(d,p,p);
 }
 // fur is drawn once in grey per layer and variant, then tinted per colour (drawing every strand per colour was slow on phones)
@@ -791,19 +804,17 @@ function furTint(x,S,c,v,L,o){
 const base=k=>hex(P[k]);
 const METAL=[[232,180,60],[200,206,214],[204,114,74],[160,118,64],[228,152,142],[206,172,92],[108,132,174],[96,102,112]];
 const HEAT=['#FF5A1F','#FFB300','#FF7A00','#FFD54A','#FF3D1A','#FFA000','#FFE08A','#E8480C'].map(hex);
-const GEM=[[240,150,30],[40,96,220],[18,164,100],[152,82,214],[216,38,74],[150,206,40],[214,226,238],[70,200,214]];
+const GEM=[[238,138,24],[30,92,224],[10,160,96],[146,70,216],[220,28,70],[134,196,30],[196,214,232],[40,190,210]];
 const NEON=['#FF8A1F','#27B8FF','#2DFFB3','#B26BFF','#FF4D6D','#B6FF3C','#F4F4FF','#FFD21F'].map(hex);
 
 const ST=[
-{id:'stal',n:'Smidd stål',pal:k=>lit(mix(base(k),[112,122,138],.42),-.1),
- t(x,S,c,r){
-  x.fillStyle=lin(x,0,0,S*.35,S,[[0,css(lit(c,.5))],[.22,css(lit(c,.12))],[.47,css(lit(c,-.34))],[.5,css(lit(c,.3))],[.72,css(lit(c,-.02))],[1,css(lit(c,-.5))]]);x.fillRect(0,0,S,S);
-  facets(x,S,r,12,13,12);
-  x.fillStyle=rad(x,S*.3,S*.24,0,S*.3,S*.24,S*.5,[[0,wh(.26)],[.4,wh(.07)],[1,wh(0)]]);x.fillRect(0,0,S,S);
-  x.fillStyle=rad(x,S/2,S/2,S*.3,S/2,S/2,S*.8,[[0,bk(0)],[1,bk(.42)]]);x.fillRect(0,0,S,S);
-  const w=S*.09;bevel(x,S,w,.5,.6);innerEdge(x,S,w,.75,.55);
-  x.fillStyle=rad(x,w,w,0,w,w,S*.1,[[0,wh(.95)],[1,wh(0)]]);x.fillRect(0,0,S*.3,S*.3);
-  grain(x,S,4,r);edge(x,S,.75);
+{id:'stal',n:'Smidd stål',pal:k=>mix(sat(base(k),1.25),[120,130,146],.5),
+ t(x,S,c,r,k,v){
+  metal(x,S,c,'stal'+v,{gain:1.55,spec:.9,h:r=>{
+    const dn=[];for(let i=0;i<13;i++)dn.push([.08+r()*.84,.08+r()*.84,.011+r()*.012,(.06+r()*.06)**2]);
+    return(u,v,e)=>{let h=.075*Math.sin(Math.PI/2*Math.max(-1,Math.min(1,e/.12)))-.2*((u-.5)**2+(v-.5)**2);
+      for(const d of dn)h-=d[2]*Math.exp(-((u-d[0])**2+(v-d[1])**2)/d[3]);return h}}});
+  edge(x,S,.8);
  }},
 {id:'pels',n:'Pels',ov:.1,pal:k=>sat(base(k),1.2),
  b(x,S,c,r,k,v){furTint(x,S,c,v,'b',{fill:-.62,n:420,a:.1,b:.18,l0:-.62,l1:-.3,w:.02,rx:.5,ry:.4,dn:.7})},
@@ -820,55 +831,48 @@ const ST=[
   }
   bevel(x,S,S*.07,.14,.55);grain(x,S,7,r);edge(x,S,.8);
  }},
-{id:'borstet',n:'Børstet metall',pal:k=>sat(lit(base(k),-.06),1.35),
- t(x,S,c,r){
-  x.fillStyle=lin(x,0,0,S,0,[[0,css(lit(c,-.3))],[.2,css(lit(c,.32))],[.42,css(lit(c,-.14))],[.68,css(lit(c,.2))],[1,css(lit(c,-.34))]]);x.fillRect(0,0,S,S);
-  x.fillStyle=lin(x,0,0,0,S,[[0,wh(.12)],[.5,wh(0)],[1,bk(.2)]]);x.fillRect(0,0,S,S);
-  grain(x,S,5,r,26);
-  const w=S*.055,g=S*.17;
-  bevel(x,S,w,.55,.5);innerEdge(x,S,w,.55,.4);
-  x.lineWidth=Math.max(1,S*.014);x.strokeStyle=bk(.38);x.strokeRect(g,g,S-2*g,S-2*g);
-  x.strokeStyle=wh(.3);x.strokeRect(g+x.lineWidth,g+x.lineWidth,S-2*g,S-2*g);
-  edge(x,S,.6);
+{id:'borstet',n:'Børstet metall',pal:k=>sat(lit(base(k),-.1),1.5),
+ t(x,S,c,r,k,v){
+  metal(x,S,c,'borstet'+v,{gain:1.5,spec:.75,brush:.09,hz:-.3,lamp:[-.16,0,.012,2],h:r=>(u,v,e)=>
+    .05*Math.max(-1,Math.min(1,e/.055))-.32*(u-.5)**2-.05*(v-.5)**2-.007*Math.exp(-(((e-.17)/.014)**2))});
+  edge(x,S,.8);
  }},
 {id:'barre',n:'Edelmetall',pal:k=>METAL[k],
- t(x,S,c,r){
-  const w=S*.2,a=[0,0],b=[S,0],d=[S,S],e=[0,S],A=[w,w],B=[S-w,w],D=[S-w,S-w],E=[w,S-w];
-  poly(x,[a,b,B,A],lin(x,0,0,S,0,[[0,css(lit(c,.62))],[.45,css(lit(c,.3))],[.6,css(lit(c,.7))],[1,css(lit(c,.36))]]));
-  poly(x,[a,A,E,e],lin(x,0,0,0,S,[[0,css(lit(c,.3))],[.5,css(lit(c,.02))],[1,css(lit(c,-.12))]]));
-  poly(x,[b,d,D,B],lin(x,0,0,0,S,[[0,css(lit(c,-.2))],[.6,css(lit(c,-.42))],[1,css(lit(c,-.3))]]));
-  poly(x,[e,E,D,d],lin(x,0,0,S,0,[[0,css(lit(c,-.5))],[.3,css(lit(c,-.62))],[.5,css(lit(c,-.3))],[.62,css(lit(c,-.58))],[1,css(lit(c,-.46))]]));
-  x.save();x.beginPath();x.rect(w,w,S-2*w,S-2*w);x.clip();
-  x.fillStyle=lin(x,w,w,S-w,S-w,[[0,css(lit(c,.42))],[.5,css(c)],[1,css(lit(c,-.22))]]);x.fillRect(0,0,S,S);
-  poly(x,[[S*.2,S*.62],[S*.62,S*.2],[S*.74,S*.2],[S*.2,S*.74]],wh(.34));
-  poly(x,[[S*.2,S*.8],[S*.8,S*.2],[S*.84,S*.2],[S*.2,S*.84]],wh(.2));
-  const cx=S*.6,cy=S*.62,R=S*.085; // stamp
-  x.lineWidth=Math.max(1,S*.016);x.strokeStyle=bk(.34);x.beginPath();x.arc(cx,cy,R,0,7);x.stroke();
-  x.strokeStyle=wh(.4);x.beginPath();x.arc(cx+x.lineWidth*.8,cy+x.lineWidth*.8,R,0,7);x.stroke();
-  x.restore();
-  x.lineWidth=Math.max(1,S*.012);x.strokeStyle=wh(.6);x.beginPath();x.moveTo(w,S-w);x.lineTo(w,w);x.lineTo(S-w,w);x.stroke();
-  x.strokeStyle=bk(.3);for(const[p,q]of[[a,A],[b,B],[d,D],[e,E]]){x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(q[0],q[1]);x.stroke()}
-  grain(x,S,3,r);edge(x,S,.65);
+ t(x,S,c,r,k,v){
+  metal(x,S,c,'barre'+v,{gain:1.3,spec:.8,hz:-.04,h:r=>{const a=r()*6,b=r()*6,sx=.56+r()*.1,sy=.58+r()*.08;
+    return(u,v,e)=>.13*Math.max(-1,Math.min(1,e/.19))-.13*((u-.5)**2+(v-.5)**2)+.0025*Math.sin(u*8+a)*Math.sin(v*6+b)
+      -.004*Math.exp(-(((Math.hypot(u-sx,v-sy)-.085)/.013)**2))}});
+  const w=S*.19;x.lineWidth=Math.max(1,S*.01);x.strokeStyle=wh(.45);x.beginPath();x.moveTo(w,S-w);x.lineTo(w,w);x.lineTo(S-w,w);x.stroke();
+  edge(x,S,.8);
  }},
 {id:'edelsten',n:'Edelsten',pal:k=>GEM[k],
  t(x,S,c,r){
-  x.fillStyle=css(lit(sat(c,.6),-.8));x.fillRect(0,0,S,S);
-  const m=S*.04,q=S*.2,ti=S*.3,M=S-m,T=S-ti;
-  const O=[[m+q,m],[M-q,m],[M,m+q],[M,M-q],[M-q,M],[m+q,M],[m,M-q],[m,m+q]],I=[[ti,ti],[T,ti],[T,T],[ti,T]];
-  const side=(A,B,C,D,l)=>{for(let j=0;j<3;j++)poly(x,[lerp(A,B,j/3),lerp(A,B,(j+1)/3),lerp(D,C,(j+1)/3),lerp(D,C,j/3)],css(lit(c,l[j])))};
-  side(O[0],O[1],I[1],I[0],[.55,.3,.62]);side(O[2],O[3],I[2],I[1],[-.05,-.28,-.14]);
-  side(O[4],O[5],I[3],I[2],[-.5,-.32,-.55]);side(O[6],O[7],I[0],I[3],[.2,.04,.28]);
-  poly(x,[O[1],O[2],I[1]],css(lit(c,.16)));poly(x,[O[3],O[4],I[2]],css(lit(c,-.44)));
-  poly(x,[O[5],O[6],I[3]],css(lit(c,-.2)));poly(x,[O[7],O[0],I[0]],css(lit(c,.78)));
-  poly(x,I,lin(x,ti,ti,T,T,[[0,css(lit(c,.4))],[.5,css(c)],[1,css(lit(c,-.3))]]));
-  poly(x,[I[0],lerp(I[0],I[1],.62),lerp(I[0],I[3],.62)],wh(.3));
-  poly(x,[I[2],lerp(I[2],I[1],.5),lerp(I[2],I[3],.5)],bk(.2));
-  poly(x,[lerp(I[0],I[1],.8),I[1],lerp(I[1],I[2],.3)],wh(.16));
-  x.strokeStyle=wh(.26);x.lineWidth=1;
-  poly(x,O);x.stroke();poly(x,I);x.stroke();
-  for(let j=0;j<4;j++){x.beginPath();x.moveTo(O[j*2][0],O[j*2][1]);x.lineTo(I[j][0],I[j][1]);x.moveTo(O[(j*2+7)%8][0],O[(j*2+7)%8][1]);x.lineTo(I[j][0],I[j][1]);x.stroke()}
-  const sx=ti+S*.04,sy=ti+S*.04,R=S*(.09+r()*.03); // sparkle
-  poly(x,[[sx-R,sy],[sx-R*.14,sy-R*.14],[sx,sy-R],[sx+R*.14,sy-R*.14],[sx+R,sy],[sx+R*.14,sy+R*.14],[sx,sy+R],[sx-R*.14,sy+R*.14]],wh(.95));
+  const cx=S/2,cy=S/2,R=S*.475,q=Math.PI/8,LA=-Math.PI*.75;
+  const out=a=>{const co=Math.abs(Math.cos(a)),si=Math.abs(Math.sin(a));return R/Math.max(co,si,(co+si)/1.5)};
+  const pt=(a,f)=>[cx+Math.cos(a)*out(a)*f,cy+Math.sin(a)*out(a)*f],O=[],M=[],T=[],F=[];
+  for(let i=0;i<16;i++)O.push(pt(i*q,1));
+  for(let i=0;i<8;i++){T.push(pt(i*2*q,.5));M.push(pt((2*i+1)*q,.75))}
+  // one facet: its brightness follows how squarely it faces the light, with a gradient across it
+  const facet=(pts,tilt,alt)=>{
+    const gx=pts.reduce((a,p)=>a+p[0],0)/pts.length,gy=pts.reduce((a,p)=>a+p[1],0)/pts.length,an=Math.atan2(gy-cy,gx-cx);
+    const b=Math.cos(an-LA)*tilt+alt+(r()-.5)*.16,dx=Math.cos(LA)*S*.16,dy=Math.sin(LA)*S*.16;
+    poly(x,pts,lin(x,gx+dx,gy+dy,gx-dx,gy-dy,[[0,css(lit(c,b+.2))],[1,css(lit(c,b-.2))]]));F.push(pts);
+  };
+  for(let i=0;i<8;i++){const j=(i+1)%8,h=(i+7)%8;
+    facet([M[h],O[2*i],M[i],T[i]],.5,.02);                       // bezel
+    facet([M[i],O[2*i],O[2*i+1]],.55,-.12);facet([M[i],O[2*i+1],O[(2*i+2)%16]],.55,.1); // girdle
+    facet([T[i],M[i],T[j]],.42,.24);                             // star
+  }
+  for(let i=0;i<8;i++){const j=(i+1)%8,mid=lerp(T[i],T[j],.5),C=[cx,cy]; // pavilion seen through the table: strong light and dark
+    facet([C,T[i],mid],-.5,i%2?.3:-.34);facet([C,mid,T[j]],-.5,i%2?-.42:.38)}
+  x.save();poly(x,T);x.clip();
+  x.fillStyle=rad(x,cx,cy,0,cx,cy,S*.26,[[0,css(lit(c,.75),.5)],[1,css(lit(c,.4),0)]]);x.fillRect(0,0,S,S);
+  poly(x,[[0,0],[S*.78,0],[0,S*.78]],lin(x,S*.2,S*.2,S*.42,S*.42,[[0,wh(.5)],[1,wh(.04)]]));x.restore();
+  x.lineJoin='round';x.strokeStyle=wh(.3);x.lineWidth=Math.max(.75,S*.007);for(const f of F){poly(x,f);x.stroke()}
+  poly(x,T);x.strokeStyle=wh(.55);x.lineWidth=Math.max(1,S*.011);x.stroke();
+  poly(x,O);x.strokeStyle=css(lit(sat(c,1.2),-.72));x.lineWidth=S*.022;x.stroke();
+  const star=(sx,sy,R)=>poly(x,[[sx-R,sy],[sx-R*.13,sy-R*.13],[sx,sy-R],[sx+R*.13,sy-R*.13],[sx+R,sy],[sx+R*.13,sy+R*.13],[sx,sy+R],[sx-R*.13,sy+R*.13]],wh(.96));
+  star(T[5][0],T[5][1],S*.11);star(M[4][0],M[4][1],S*.05);
  }},
 {id:'gele',n:'Gelé',pal:k=>sat(lit(base(k),.04),1.6),
  t(x,S,c,r){
@@ -975,7 +979,7 @@ Object.defineProperty(window,'forgeStyles',{value:{
   name:()=>cur.n,
   set(id){const s=ST.find(s=>s.id==id);if(!s||s==cur)return;cur=s;try{localStorage.setItem(SKEY,id)}catch(e){}build()},
   // call with the board's cell size in CSS px; textures are rebuilt when it changes noticeably
-  fit(cell){if(!(cell>0))return;const S=Math.max(48,Math.min(168,Math.round(cell*Math.min(devicePixelRatio||1,3))));if(!px||Math.abs(S-px)/px>.12){px=S;for(const k in FC)delete FC[k];build()}},
+  fit(cell){if(!(cell>0))return;const S=Math.max(48,Math.min(168,Math.round(cell*Math.min(devicePixelRatio||1,3))));if(!px||Math.abs(S-px)/px>.12){px=S;for(const k in FC)delete FC[k];for(const k in MC)delete MC[k];build()}},
   // draw a small sample of a style on a canvas
   thumb(id,cv){
     const st=ST.find(s=>s.id==id),S=Math.round(cv.height/1.3),pad=Math.round(S*.15),x=cv.getContext('2d');
@@ -1152,13 +1156,18 @@ function startDrag(e){
   const wrap=document.createElement('div');wrap.innerHTML=pieceHTML(s,st,p.c,'fly');
   const el=wrap.firstChild;document.body.appendChild(el);
   sl.classList.add('lift');
-  drag={i,el,s,w:s.wd*st,h:s.h*st,lift:e.pointerType=='mouse'?0:Math.max(cs*1.1,46),id:e.pointerId};
+  drag={i,el,s,w:s.wd*st,h:s.h*st,lift:e.pointerType=='mouse'?0:Math.max(cs*1.1,46),id:e.pointerId,x0:e.clientX,y0:e.clientY};
   try{tray.setPointerCapture(e.pointerId)}catch(_){}
   buzz(5);moveDrag(e);
 }
 function moveDrag(e){
   if(!drag||e.pointerId!==drag.id)return;
-  const x=e.clientX-drag.w/2,y=e.clientY-drag.h-drag.lift+(drag.lift?0:drag.h/2);
+  // Touch: the piece moves faster than the finger (most when moving up towards the board),
+  // so short swipes reach every cell and the finger never covers the piece. Mouse: 1:1.
+  const t=drag.lift?1:0,dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+  const gx=1+.4*t,gy=dy<0?1+.7*t:1+.2*t;
+  let x=drag.x0-drag.w/2+dx*gx,y=drag.y0-drag.h-drag.lift+(drag.lift?0:drag.h/2)+dy*gy;
+  x=Math.max(-drag.w/2,Math.min(innerWidth-drag.w/2,x));y=Math.max(-drag.h/2,Math.min(innerHeight-drag.h/2,y));
   drag.el.style.transform=`translate(${x}px,${y}px)`;
   const br=board.getBoundingClientRect(),{st}=step();
   const c=Math.round((x-br.left-board.clientLeft)/st),r=Math.round((y-br.top-board.clientTop)/st);
