@@ -314,6 +314,13 @@ body:not([data-view=place])>#fp{display:none}
 .tile .pic.fpic i{border-radius:3px;background:transparent}
 .tile .pic.fpic i.w{background:#262626;box-shadow:inset 0 0 0 1px #F9A80080}
 .tile .pic.fpic i.p{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c) 45%,color-mix(in srgb,var(--c) 88%,#000));box-shadow:inset 0 2px 0 #ffffff4d,inset 0 -2px 0 #0000004d}
+/* slider labels sit right under the four stops, evenly spaced (Bjørn 00:46); applies to Forgeduko's slider too */
+.ticks{display:block;position:relative;height:18px}
+.ticks span{position:absolute;top:0;white-space:nowrap;transform:translateX(-50%);text-align:center}
+.ticks span:nth-child(1){left:8px}
+.ticks span:nth-child(2){left:calc(8px + (100% - 16px) / 3)}
+.ticks span:nth-child(3){left:calc(8px + (100% - 16px) * 2 / 3)}
+.ticks span:nth-child(4){left:calc(100% - 8px)}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
