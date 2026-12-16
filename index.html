@@ -137,7 +137,7 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .hbtn.ready{color:var(--ember)}
 .hbtn.armed{background:var(--ember);color:#111;border-color:var(--ember)}
 .hbtn.armed .pips i{background:#111}
-.fbb{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:0;overflow:hidden;background:#141414 linear-gradient(#262626 1px,transparent 1px) 0 0/12.5% 12.5%,#141414;background-image:linear-gradient(#262626 1px,transparent 1px),linear-gradient(90deg,#262626 1px,transparent 1px);background-size:12.5% 12.5%;border-radius:14px;box-shadow:0 0 0 1px #262626;touch-action:none;flex:none;transition:box-shadow .2s}
+.fbb{position:relative;aspect-ratio:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:0;padding:0;overflow:hidden;background:#1d1d1d;background-image:linear-gradient(#0c0c0c 2px,transparent 2px),linear-gradient(90deg,#0c0c0c 2px,transparent 2px);background-position:0 -1px,-1px 0;background-size:12.5% 12.5%;border-radius:14px;box-shadow:0 0 0 1px #262626;touch-action:none;flex:none;transition:box-shadow .2s}
 .fbb.hot{box-shadow:0 0 0 2px var(--ember)}
 .fbb.arm .bc:not(.e){cursor:crosshair}
 /* blocks: styles.js draws every shape on the two canvases; only fur uses pictures on the cells (.bk, ::before, ::after) */
@@ -831,6 +831,7 @@ function mitres(x,L,w0,w1,col,lw){
   x.strokeStyle=col;x.lineWidth=lw;
   for(const lp of L.loops){const A=inset(lp,w0),B=inset(lp,w1);A.forEach((p,i)=>{x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(B[i][0],B[i][1]);x.stroke()})}
 }
+const G=u=>Math.max(.5,u*.006); // hairline seam between neighbouring shapes
 const box=(x,L)=>x.fillRect(L.x0,L.y0,L.x1-L.x0,L.y1-L.y0);
 function shadow(x,L,u){x.save();x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=u*.14;x.shadowOffsetY=u*.07;path(x,L,u*.03,u*.05);x.fillStyle='#000';x.fill();x.restore()}
 function glowUnder(x,L,u,c,a,blur){x.save();x.shadowColor=css(c);x.shadowBlur=u*blur;path(x,L,u*.08,u*.1);x.fillStyle=css(c,a);x.fill();x.fill();x.restore()}
@@ -900,9 +901,21 @@ function flakes(c,u){
 const star=(x,sx,sy,R)=>poly(x,[[sx-R,sy],[sx-R*.13,sy-R*.13],[sx,sy-R],[sx+R*.13,sy-R*.13],[sx+R,sy],[sx+R*.13,sy+R*.13],[sx,sy+R],[sx-R*.13,sy+R*.13]],wh(.96));
 
 const ST=[
+{id:'ren',n:'Ren',pal:k=>sat(lit(base(k),.02),1.5),
+ shape(x,L,u,c){
+  const g=G(u),R=u*.07,lip=u*.09;
+  path(x,L,g,R);x.fillStyle=css(lit(c,-.42));x.fill();               // the side of the block, seen as a lip along every lower edge
+  x.save();path(x,L,g,R);x.clip();
+  x.translate(0,-lip);path(x,L,g,R);x.fillStyle=lin(x,0,L.y0,0,L.y1,[[0,css(lit(c,.12))],[1,css(lit(c,-.04))]]);x.fill();
+  x.save();path(x,L,g,R);x.clip();
+  x.lineWidth=u*.1;x.strokeStyle=css(lit(c,-.2),.55);path(x,L,g,R);x.stroke();   // soft darker rim: the cushion falls away at the edges
+  x.translate(0,u*.035);x.lineWidth=u*.05;x.strokeStyle=wh(.5);path(x,L,g,R);
+  x.restore();x.restore();
+  x.save();path(x,L,g,R);x.clip();ring(x,L,g,g+u*.035,d=>[wh(.5),bk(0),bk(0),wh(.14)][d]);x.restore();
+ }},
 {id:'stal',n:'Smidd stål',pal:k=>mix(sat(base(k),1.25),[120,130,146],.5),
  shape(x,L,u,c){
-  const g=u*.015,w=u*.12,sh=[.6,-.3,-.66,.2];
+  const g=G(u),w=u*.12,sh=[.6,-.3,-.66,.2];
   path(x,L,g,u*.04);x.fillStyle=css(lit(c,-.8));x.fill();
   x.save();path(x,L,g+.75,u*.04);x.clip();
   ring(x,L,g,g+w,(d,q)=>across(x,q,css(lit(c,sh[d]+.18)),css(lit(c,sh[d]-.12))));
@@ -913,14 +926,14 @@ const ST=[
   crease(x,L,g+w,[wh(.8),bk(.4),bk(.5),wh(.45)],Math.max(1,u*.012));
   mitres(x,L,g,g+w,bk(.25),Math.max(.75,u*.008));
  }},
-{id:'pels',n:'Pels',tile:1,ov:.1,pal:k=>sat(base(k),1.2),
+{id:'pels',n:'Pels',tile:1,ov:.05,pal:k=>sat(base(k),1.2),
  b(x,S,c,r,k,v){furTint(x,S,c,v,'b',{fill:-.62,n:420,a:.1,b:.18,l0:-.62,l1:-.3,w:.02,rx:.5,ry:.4,dn:.7})},
  m(x,S,c,r,k,v){furTint(x,S,c,v,'m',{n:460,a:.1,b:.18,l0:-.5,l1:-.04,w:.014,rx:.6,ry:.5,dn:.7})},
  t(x,S,c,r,k,v){furTint(x,S,c,v,'t',{n:400,a:.12,b:.21,l0:-.26,l1:.4,w:.011,rx:1,ry:1.1,dn:.5})}},
 {id:'glod',n:'Glødende jern',glow:1,pal:k=>HEAT[k],
- under(x,L,u,c){glowUnder(x,L,u,c,.5,.5)},
+ under(x,L,u,c){glowUnder(x,L,u,c,.35,.26)},
  shape(x,L,u,c){
-  const g=u*.015;
+  const g=G(u);
   path(x,L,g,u*.05);x.fillStyle=css([40,9,4]);x.fill();
   x.save();path(x,L,g,u*.05);x.clip();
   for(const[w,col,b]of[[.045,mix(c,[120,16,0],.62),.1],[.15,c,.16],[.29,lit(c,.58),.16]]){x.shadowColor=css(col);x.shadowBlur=u*b;path(x,L,g+u*w,u*.1);x.fillStyle=css(col);x.fill()}
@@ -931,7 +944,7 @@ const ST=[
  }},
 {id:'borstet',n:'Børstet metall',pal:k=>sat(lit(base(k),-.1),1.5),
  shape(x,L,u,c){
-  const g=u*.015,w=u*.055,R=u*.06;
+  const g=G(u),w=u*.055,R=u*.06;
   path(x,L,g,R);x.fillStyle=css(lit(c,-.8));x.fill();
   x.save();path(x,L,g+.75,R);x.clip();
   x.fillStyle=pat(x,'br',c,u,()=>brushed(c,u));box(x,L);
@@ -943,7 +956,7 @@ const ST=[
  }},
 {id:'barre',n:'Edelmetall',pal:k=>METAL[k],
  shape(x,L,u,c){
-  const g=u*.015,w=u*.18,D=(L.x1-L.x0+L.y1-L.y0)/2;
+  const g=G(u),w=u*.18,D=(L.x1-L.x0+L.y1-L.y0)/2;
   path(x,L,g,0);x.fillStyle=css(lit(c,-.82));x.fill();
   const sh=[[.78,.3],[-.14,-.4],[-.72,-.4],[.34,-.02]];
   ring(x,L,g+.75,g+w,(d,q)=>across(x,q,css(lit(c,sh[d][0])),css(lit(c,sh[d][1]))));
@@ -956,7 +969,7 @@ const ST=[
  }},
 {id:'edelsten',n:'Edelsten',pal:k=>GEM[k],
  shape(x,L,u,c){
-  const g=u*.015,w1=u*.12,w2=u*.24,D=(L.x1-L.x0+L.y1-L.y0)/2,lw=Math.max(.75,u*.008);
+  const g=G(u),w1=u*.12,w2=u*.24,D=(L.x1-L.x0+L.y1-L.y0)/2,lw=Math.max(.75,u*.008);
   path(x,L,g,0);x.fillStyle=css(lit(sat(c,1.2),-.82));x.fill();
   const along=(q,a)=>lin(x,q[0][0],q[0][1],q[1][0],q[1][1],[[0,css(lit(c,a+.14))],[.5,css(lit(c,a-.06))],[1,css(lit(c,a+.08))]]);
   ring(x,L,g+.75,g+w1,(d,q)=>along(q,[.62,-.2,-.6,.24][d]));
@@ -972,8 +985,8 @@ const ST=[
  }},
 {id:'gele',n:'Gelé',pal:k=>sat(lit(base(k),.04),1.6),
  shape(x,L,u,c){
-  const g=u*.02,R=u*.1,W=Math.ceil(L.x1-L.x0),H=Math.ceil(L.y1-L.y0);
-  x.save();x.globalAlpha=.94;path(x,L,g,R);x.fillStyle=lin(x,0,L.y0,0,L.y1,[[0,css(lit(c,.06))],[.6,css(c)],[1,css(lit(c,.16))]]);x.fill();x.restore();
+  const g=G(u),R=u*.1,W=Math.ceil(L.x1-L.x0),H=Math.ceil(L.y1-L.y0);
+  x.save();path(x,L,g,R);x.fillStyle=lin(x,0,L.y0,0,L.y1,[[0,css(lit(c,.06))],[.6,css(c)],[1,css(lit(c,.16))]]);x.fill();x.restore();
   x.save();path(x,L,g,R);x.clip();
   x.strokeStyle=css(lit(c,-.42),.5);x.lineWidth=u*.2;x.stroke();x.strokeStyle=css(lit(c,-.55),.75);x.lineWidth=u*.07;x.stroke();
   // light caught along every upper edge, and a softer rim along every lower edge
@@ -985,7 +998,7 @@ const ST=[
  }},
 {id:'tre',n:'Tre',pal:k=>mix(base(k),[150,98,58],.5),
  shape(x,L,u,c){
-  const g=u*.015,w=u*.075,R=u*.05;
+  const g=G(u),w=u*.075,R=u*.05;
   path(x,L,g,R);x.fillStyle=css(lit(c,-.75));x.fill();
   x.save();path(x,L,g+.75,R);x.clip();
   x.fillStyle=pat(x,'wd',c,u,()=>wood(c,u));box(x,L);
@@ -994,25 +1007,16 @@ const ST=[
   x.restore();
   crease(x,L,g+w,[wh(.3),bk(.2),bk(.25),wh(.16)],Math.max(1,u*.01));
  }},
-{id:'neon',n:'Neon',glow:1,pal:k=>NEON[k],
- under(x,L,u,c){glowUnder(x,L,u,c,.3,.42)},
+{id:'neon',n:'Neon',glow:1,merge:1,pal:k=>NEON[k],
+ under(x,L,u,c){glowUnder(x,L,u,c,.22,.22)},
  shape(x,L,u,c){
-  const g=u*.015,R=u*.07,t=u*.1,r=u*.07;
-  path(x,L,g,R);x.fillStyle=lin(x,L.x0,L.y0,L.x1,L.y1,[[0,'#18181f'],[1,'#09090c']]);x.fill();x.fillStyle=css(c,.1);x.fill();
+  const g=G(u),R=u*.07,t=u*.1,r=u*.07;
+  path(x,L,g,R);x.fillStyle=lin(x,0,L.y0,0,L.y1,[[0,css(lit(c,-.6))],[1,css(lit(c,-.76))]]);x.fill();
   x.save();path(x,L,g,R);x.clip();
   x.shadowColor=css(c);x.shadowBlur=u*.24;x.strokeStyle=css(c);x.lineWidth=u*.07;x.lineJoin='round';path(x,L,t,r);x.stroke();x.stroke();
   x.shadowBlur=0;x.shadowColor='transparent';x.strokeStyle=css(lit(c,.85));x.lineWidth=u*.03;x.stroke();
   x.restore();
   path(x,L,g,R);x.strokeStyle=wh(.1);x.lineWidth=1;x.stroke();
- }},
-{id:'ren',n:'Ren',pal:k=>sat(base(k),1.25),
- shape(x,L,u,c){
-  const g=u*.015,R=u*.06,w=u*.085;
-  path(x,L,g,R);x.fillStyle=lin(x,0,L.y0,0,L.y1,[[0,css(lit(c,.1))],[1,css(lit(c,-.1))]]);x.fill();
-  x.save();path(x,L,g,R);x.clip();
-  ring(x,L,g,g+w,d=>[wh(.34),bk(.1),bk(.3),wh(.12)][d]);
-  x.restore();
-  path(x,L,g+w,0);x.strokeStyle=wh(.14);x.lineWidth=Math.max(1,u*.01);x.stroke();
  }}
 ];
 
@@ -1023,7 +1027,9 @@ function geo(cells,u,ox,oy,r0,c0){
   for(const[r,c]of cells)seed=seed*31+r*8+c|0;
   return{loops,cells,x0,y0,x1,y1,seed,ox,oy,r0,c0};
 }
-// touching cells of one colour form one shape
+// each cell is its own block; only styles marked merge draw a whole piece as one outline
+const parts=(st,cells)=>st.merge?[cells]:cells.map(c=>[c]);
+// touching cells of one colour
 function comps(g,N){
   const seen=new Uint8Array(N*N),out=[];
   for(let i=0;i<N*N;i++){
@@ -1036,8 +1042,8 @@ function comps(g,N){
 }
 
 const root=document.documentElement,tag=document.createElement('style');document.head.appendChild(tag);
-let cur=ST[0],px=0,tok=0,urls=[],onchange=null;
-try{cur=ST.find(s=>s.id==localStorage.getItem(SKEY))||ST[0]}catch(e){}
+let cur=ST.find(s=>s.id=='ren'),px=0,tok=0,urls=[],onchange=null;
+try{cur=ST.find(s=>s.id==localStorage.getItem(SKEY))||cur}catch(e){}
 if(!cur.tile)root.dataset.bs=cur.id;
 function sheet(st,L,k,v,S){
   const pad=L=='b'?0:Math.round(S*(st.ov||0)),cv=document.createElement('canvas');cv.width=cv.height=S+2*pad;
@@ -1086,12 +1092,12 @@ Object.defineProperty(window,'forgeStyles',{value:{
     for(const c of[cv,gl])if(c.width!=P){c.width=c.height=P}
     const x=cv.getContext('2d'),y=gl.getContext('2d'),u=P/N;x.clearRect(0,0,P,P);y.clearRect(0,0,P,P);
     if(cur.tile)return;
-    const list=comps(g,N).map(o=>[geo(o.cells,u,0,0,0,0),cur.pal(o.k)]);
+    const list=[];for(const o of comps(g,N))for(const cs of parts(cur,o.cells))list.push([geo(cs,u,0,0,0,0),cur.pal(o.k)]);
     for(const[L,c]of list)cur.under?cur.under(y,L,u,c):shadow(x,L,u);
     for(const[L,c]of list)cur.shape(x,L,u,c);
     if(ghost&&ghost.cells.length){
       const rs=ghost.cells.map(a=>a[0]),cs=ghost.cells.map(a=>a[1]),r0=Math.min(...rs),c0=Math.min(...cs),w=Math.max(...cs)-c0+1,h=Math.max(...rs)-r0+1;
-      const o=cvs(Math.ceil(w*u),Math.ceil(h*u));cur.shape(o.getContext('2d'),geo(ghost.cells,u,0,0,r0,c0),u,cur.pal(ghost.k));
+      const o=cvs(Math.ceil(w*u),Math.ceil(h*u));for(const cs of parts(cur,ghost.cells))cur.shape(o.getContext('2d'),geo(cs,u,0,0,r0,c0),u,cur.pal(ghost.k));
       x.globalAlpha=.5;x.drawImage(o,c0*u,r0*u);x.globalAlpha=1;
     }
   },
@@ -1100,8 +1106,8 @@ Object.defineProperty(window,'forgeStyles',{value:{
     const u=m*dpr(),w=Math.max(...cells.map(a=>a[1]))+1,h=Math.max(...cells.map(a=>a[0]))+1,p=pad*u;
     cv.width=Math.ceil(w*u+2*p);cv.height=Math.ceil(h*u+2*p);cv.style.width=w*m+2*pad*m+'px';cv.style.height=h*m+2*pad*m+'px';
     if(cur.tile)return;
-    const x=cv.getContext('2d'),L=geo(cells,u,p,p,0,0),c=cur.pal(k);
-    cur.under?cur.under(x,L,u,c):shadow(x,L,u);cur.shape(x,L,u,c);
+    const x=cv.getContext('2d'),c=cur.pal(k),Ls=parts(cur,cells).map(cs=>geo(cs,u,p,p,0,0));
+    for(const L of Ls)cur.under?cur.under(x,L,u,c):shadow(x,L,u);for(const L of Ls)cur.shape(x,L,u,c);
   },
   // draw a small sample of a style on a canvas
   thumb(id,cv){
@@ -1110,9 +1116,9 @@ Object.defineProperty(window,'forgeStyles',{value:{
       for(const L of'bmt'){if(!st[L])continue;[0,1].forEach(i=>{const s=sheet(st,L,i,0,S),o=(s.width-S)/2;x.drawImage(s,(cv.width-2*S)/2+i*S-o,pad-o)})}
       return}
     const p=cv.height*.1,u=Math.min((cv.width-2*p)/4,(cv.height-2*p)/2),ox=(cv.width-4*u)/2,oy=(cv.height-2*u)/2;
-    const A=[geo([[0,0],[1,0],[1,1]],u,ox,oy,0,0),st.pal(0)],B=[geo([[0,2],[0,3],[1,3]],u,ox+2*u,oy,0,2),st.pal(1)];
-    for(const[L,c]of[A,B])st.under?st.under(x,L,u,c):shadow(x,L,u);
-    for(const[L,c]of[A,B])st.shape(x,L,u,c);
+    const all=[];for(const[cells,k]of[[[[0,0],[1,0],[1,1]],0],[[[0,2],[0,3],[1,3]],1]])for(const cs of parts(st,cells))all.push([geo(cs,u,ox,oy,0,0),st.pal(k)]);
+    for(const[L,c]of all)st.under?st.under(x,L,u,c):shadow(x,L,u);
+    for(const[L,c]of all)st.shape(x,L,u,c);
   }
 }});
 }
