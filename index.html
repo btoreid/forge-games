@@ -400,8 +400,6 @@ body:not([data-view=yatzy])>#fy{display:none}
 .fyr.can b{color:var(--ember)}
 .fyr.can.zero b{color:#6b6b66}
 .fyr.must{box-shadow:inset 3px 0 var(--ember)}
-.fyr.sel{background:var(--ember);color:#111;border-radius:8px;border-bottom-color:transparent}
-.fyr.sel b,.fyr.sel small{color:#111}
 .fysum{background:#161616;border-bottom-color:#0F0F0F;color:var(--mute)}
 .fysum:first-of-type{border-top:1px solid #333}
 .fysum b{color:var(--ember)}
@@ -438,6 +436,17 @@ body:not([data-view=yatzy])>#fy{display:none}
 .tile .pic.fypic{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;padding:12px 6px;background:#0c0c0c;align-content:center}
 .tile .pic.fypic .die{max-height:none;background:var(--ember);border-radius:20%;box-shadow:none}
 .tile .pic.fypic .die.held{transform:none;background:#111;box-shadow:inset 0 0 0 2px var(--ember)}
+.fyup{background:#161616;border-radius:12px;box-shadow:inset 0 0 0 1px #F9A80055;overflow:hidden}
+.fyup .fyr{border-bottom-color:#232323}
+.fyuph{flex:none;padding:8px 10px 7px;border-bottom:1px solid #F9A80055;display:flex;flex-direction:column;gap:2px}
+.fyuph b{color:var(--ember);font:700 13px/1.2 Inter,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.fyuph span{color:var(--mute);font-size:11.5px;line-height:1.3}
+.fyup .fyr .n{flex-direction:column;align-items:flex-start;gap:1px}
+.fyr i{font:600 11px/1 Inter,sans-serif;font-style:normal;margin-left:auto;margin-right:-2px}
+.fyr i.pos,.fysum small.pos{color:#79B39E}.fyr i.neg,.fysum small.neg{color:#D98A8A}.fyr i.par{color:var(--mute)}
+.fyup .fysum{background:#1e1e1e;border-bottom-color:#161616}
+.fyup .fysum:first-of-type{border-top:1px solid #F9A80055}
+.fyup .fyr,.fyup .fysum{max-height:none}
 
 /* ---- Forge Solitaire ---- */
 body:not([data-view=sol])>#so{display:none}
@@ -461,7 +470,7 @@ body:not([data-view=sol])>#so{display:none}
 .ss.hl{box-shadow:inset 0 0 0 3px var(--ember)}
 /* cards */
 .sc{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border-radius:var(--cr);will-change:transform;cursor:grab}
-#so.anim .sc{transition:transform .13s ease-out}
+#so.anim .sc{transition:transform 200ms cubic-bezier(.2,0,0,1)}
 #so.anim .sc.drag{transition:none}
 .sc>i{position:absolute;inset:0;border-radius:inherit;display:block;font-style:normal}
 .sc .fc{background:#F3F0E8;box-shadow:inset 0 0 0 1px #0000002e,0 1px 2px #000a;color:#151515}
@@ -474,10 +483,9 @@ body:not([data-view=sol])>#so{display:none}
 .sc .s2{position:absolute;left:50%;bottom:9%;width:58%;height:auto;aspect-ratio:1;transform:translateX(-50%)}
 .sc svg{fill:currentColor;display:block}
 .sc.fk .s2{width:50%;bottom:11%;border-radius:50%;background:#F9A800;padding:9%;box-sizing:content-box;transform:translateX(-50%) translateY(6%)}
-.sc.drag{cursor:grabbing}
+.sc.drag{cursor:grabbing;scale:1.02}
 .sc.drag .fc{box-shadow:inset 0 0 0 1px #0000002e,0 8px 14px #000c}
 .sc.hl .fc{box-shadow:inset 0 0 0 3px var(--ember),inset 0 0 0 4px #0F0F0F,0 1px 2px #000a}
-@media(prefers-reduced-motion:no-preference){.sc.no{animation:sono .25s}@keyframes sono{25%{translate:-4px 0}75%{translate:4px 0}}}
 .soseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 16px}
 .soseg button{height:44px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:600}
 .soseg button.on{background:var(--ember);border-color:var(--ember);color:#111}
@@ -503,45 +511,45 @@ body:not([data-view=rummy])>#fr{display:none}
 .frpl .bk{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:3px}
 .frpl .bk::before{content:"";width:10px;height:14px;border-radius:2px;background:var(--ember)}
 /* playing cards */
-.pc{position:relative;width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.11);background:#F3F1EA;color:#111;flex:none;box-shadow:0 1px 3px #000c,inset 0 0 0 1px #0002;font:800 calc(var(--w)*.34)/1 Outfit,system-ui,sans-serif;overflow:hidden}
-.pc.r{color:#C8281C}
-.pc .ix{position:absolute;left:calc(var(--w)*.09);top:calc(var(--w)*.08);display:flex;flex-direction:column;align-items:center;gap:1px;letter-spacing:-.04em}
-.pc .ix span{font-size:.92em;line-height:.95}
-.pc .bg{position:absolute;right:calc(var(--w)*.06);bottom:calc(var(--w)*.02);font-size:calc(var(--w)*.62);line-height:1}
-.pc.back{background:var(--ember);box-shadow:0 1px 3px #000c,inset 0 0 0 calc(var(--w)*.07) var(--ember),inset 0 0 0 calc(var(--w)*.1) #0F0F0F;display:grid;place-items:center}
-.pc.back svg{width:62%}
+.frc{position:relative;width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.11);background:#F3F1EA;color:#111;flex:none;box-shadow:0 1px 3px #000c,inset 0 0 0 1px #0002;font:800 calc(var(--w)*.34)/1 Outfit,system-ui,sans-serif;overflow:hidden}
+.frc.r{color:#C8281C}
+.frc .ix{position:absolute;left:calc(var(--w)*.09);top:calc(var(--w)*.08);display:flex;flex-direction:column;align-items:center;gap:1px;letter-spacing:-.04em}
+.frc .ix span{font-size:.92em;line-height:.95}
+.frc .bg{position:absolute;right:calc(var(--w)*.06);bottom:calc(var(--w)*.02);font-size:calc(var(--w)*.62);line-height:1}
+.frc.back{background:var(--ember);box-shadow:0 1px 3px #000c,inset 0 0 0 calc(var(--w)*.07) var(--ember),inset 0 0 0 calc(var(--w)*.1) #0F0F0F;display:grid;place-items:center}
+.frc.back svg{width:62%}
 /* table */
 .frtable{flex:1 1 auto;min-height:60px;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px 14px;padding:8px 6px;border-radius:14px;background:#141414;box-shadow:inset 0 0 0 1px #222}
 .frtable:empty::after{content:"Bordet er tomt";color:#555;font-size:13px;margin:auto}
 .frm{display:flex;padding:3px;border-radius:9px;--w:var(--tw);cursor:pointer;transition:box-shadow .15s}
-.frm .pc+.pc{margin-left:calc(var(--w)*-.48)}
-.frm .pc{box-shadow:0 1px 2px #000c,inset 0 calc(var(--w)*-.09) 0 var(--oc)}
+.frm .frc+.frc{margin-left:calc(var(--w)*-.48)}
+.frm .frc{box-shadow:0 1px 2px #000c,inset 0 calc(var(--w)*-.09) 0 var(--oc)}
 .frm.fit{box-shadow:0 0 0 2px var(--ember);background:#F9A8001c}
-.frm .pc.nw,.frdisc .pc.nw{animation:frnew 1.2s ease-out}
+.frm .frc.nw,.frdisc .frc.nw{animation:frnew 1.2s ease-out}
 @keyframes frnew{0%{transform:translateY(-10px);box-shadow:0 0 0 3px var(--ember)}100%{transform:none}}
 /* stock + discard */
 .frpiles{display:flex;gap:12px;align-items:center;flex:none;--w:var(--tw)}
 .frstock{border:0;padding:0;background:transparent;position:relative;flex:none;color:#0F0F0F;font:700 13px/1 Inter,sans-serif}
-.frstock .pc{box-shadow:2px 2px 0 #b57a00,4px 4px 0 #6b4900,0 1px 3px #000c,inset 0 0 0 calc(var(--w)*.07) var(--ember),inset 0 0 0 calc(var(--w)*.1) #0F0F0F}
+.frstock .frc{box-shadow:2px 2px 0 #b57a00,4px 4px 0 #6b4900,0 1px 3px #000c,inset 0 0 0 calc(var(--w)*.07) var(--ember),inset 0 0 0 calc(var(--w)*.1) #0F0F0F}
 .frstock b{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);color:var(--mute);font-weight:600;font-size:11px;white-space:nowrap}
-.frstock.go .pc{outline:2px solid var(--ember);outline-offset:3px}
-.frstock.empty .pc{background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
-.frstock.empty .pc svg{display:none}
+.frstock.go .frc{outline:2px solid var(--ember);outline-offset:3px}
+.frstock.empty .frc{background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
+.frstock.empty .frc svg{display:none}
 .frdisc{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;padding:12px 4px 4px;scrollbar-width:none}
 .frdisc::-webkit-scrollbar{display:none}
-.frdisc .pc{cursor:pointer;transition:transform .12s}
-.frdisc .pc+.pc{margin-left:calc(var(--w)*-.5)}
-.frdisc .pc.up{transform:translateY(-9px);box-shadow:0 0 0 2px var(--ember),0 2px 4px #000c}
-.frdisc.go .pc:last-child{box-shadow:0 0 0 2px var(--ember)}
+.frdisc .frc{cursor:pointer;transition:transform .12s}
+.frdisc .frc+.frc{margin-left:calc(var(--w)*-.5)}
+.frdisc .frc.up{transform:translateY(-9px);box-shadow:0 0 0 2px var(--ember),0 2px 4px #000c}
+.frdisc.go .frc:last-child{box-shadow:0 0 0 2px var(--ember)}
 .frmsg{min-height:20px;font-size:14px;color:var(--mute);text-align:center;flex:none}
 .frmsg b{color:var(--ember);font-weight:600}
 /* hand */
-.frhand{position:relative;flex:none;--w:var(--hw);height:calc(var(--hw)*1.42 + 14px);margin-top:6px}
+.frhand{position:relative;isolation:isolate;flex:none;--w:var(--hw);height:calc(var(--hw)*1.42 + 14px);margin-top:6px}
 .frhand.two{height:calc(var(--hw)*1.42*1.5 + 14px)}
-.frhand .pc{position:absolute;top:14px;cursor:pointer;transition:transform .12s,left .2s,top .2s;touch-action:manipulation}
-.frhand .pc.sel{transform:translateY(-14px);box-shadow:0 0 0 2.5px var(--ember),0 4px 8px #000c}
-.frhand .pc.must::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--ember)}
-.frhand .pc.nw{animation:frnew .9s ease-out}
+.frhand .frc{position:absolute;top:14px;cursor:pointer;transition:transform .12s,left .2s,top .2s;touch-action:manipulation}
+.frhand .frc.sel{transform:translateY(-14px);box-shadow:0 0 0 2.5px var(--ember),0 4px 8px #000c}
+.frhand .frc.must::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--ember)}
+.frhand .frc.nw{animation:frnew .9s ease-out}
 #fr .bottom{flex:none}
 .frtools{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .frtools button:disabled{opacity:.35}
@@ -563,8 +571,8 @@ body:not([data-view=rummy])>#fr{display:none}
 .frsc td:last-child{font-weight:700;color:var(--ink)}
 .frsc tr.me td:first-child{color:var(--ember);font-weight:600}
 /* hub tile picture */
-.tile .pic.frpic{position:relative;display:block;background:#0c0c0c;--w:34px}
-.tile .pic.frpic .pc{position:absolute;top:22px}
+.tile .pic.frpic{position:relative;display:block;background:#0c0c0c;--w:27px}
+.tile .pic.frpic .frc{position:absolute}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -607,7 +615,7 @@ body:not([data-view=rummy])>#fr{display:none}
       <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Legg ut serier og like kort, legg på hos andre, først til 500.</p><span class="st" id="stRummy"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.10 · 17.12.2026 00:18</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.18 · 17.12.2026 00:21</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -817,11 +825,11 @@ body:not([data-view=rummy])>#fr{display:none}
 <div class="ov" id="fyHelpOv" hidden>
   <div class="card fyhelp">
     <h2>Slik spiller du</h2>
-    <p>Kast seks terninger opptil tre ganger. Trykk på terninger for å holde dem. Trykk på en rad to ganger for å føre poengene der.</p>
+    <p>Kast seks terninger opptil tre ganger. Trykk på terninger for å holde dem. Trykk på en rad for å føre poengene der. Bommet du, trykk Angre.</p>
     <p><b>Spar ubrukte kast:</b> kast du ikke bruker, blir spart til senere runder.</p>
     <p><b>Fri:</b> før i hvilken rad du vil. <b>Rett ned:</b> radene fylles ovenfra og ned. <b>Rett opp:</b> nedenfra og opp.</p>
     <p><b>Angre</b> tar tilbake siste føring, helt til du kaster igjen.</p>
-    <p>Bonus 100 ved 84 eller mer på enere til seksere (fire av hver). Tallet ved summen viser om du ligger over eller under det.</p>
+    <p>Enere til seksere: målet er fire av hver (4 enere = 4, 4 toere = 8 og så videre, til sammen 84). Har du 84 eller mer, får du 100 i bonus. Grønt tall betyr at du ligger over målet, rødt at du ligger under.</p>
     <p>Liten straight 15, stor 20, full 21. Hytte, hus og tårn gir summen av terningene. Maxi Yatzy, seks like, gir 100.</p>
     <div class="row"><button type="button" class="pri" id="fyHelpDone">Ferdig</button></div>
   </div>
@@ -2920,11 +2928,17 @@ function render(){
   const rows=FYE.CATS.map((c,i)=>{
     const v=S.sc[i],open=v==null,ok=open&&rolled()&&!S.done&&(f==null||f==i);
     const p=ok?FYE.score(c.id,S.d):null;
-    return `<button type="button" class="fyr${open?'':' done'}${ok?' can':''}${f==i&&!S.done?' must':''}${sel==i?' sel':''}${p===0?' zero':''}" data-c="${i}" ${ok?'':'disabled'}>
-      <span class="n">${c.name}${c.sub?`<small>${c.sub}</small>`:''}</span><b>${open?(p==null?'':p):v}</b></button>`;
+    // upper rows: the target (four of that value) under the name, and how far over or under it a filled row ended
+    const goal=i<6?(i+1)*4:0,d=i<6&&!open?v-goal:null;
+    const sub=i<6?`<small>mål ${goal}</small>`:c.sub?`<small>${c.sub}</small>`:'';
+    const tag=d==null?'':`<i class="${d>0?'pos':d<0?'neg':'par'}">${d>0?'+'+d:d<0?'−'+(-d):'±0'}</i>`;
+    return `<button type="button" class="fyr${open?'':' done'}${ok?' can':''}${f==i&&!S.done?' must':''}${p===0?' zero':''}" data-c="${i}" ${ok?'':'disabled'}>
+      <span class="n">${c.name}${sub}</span>${tag}<b>${open?(p==null?'':p):v}</b></button>`;
   });
-  const up=`<div class="fysum"><span>Sum</span><b>${t.up}<small>${t.diff>0?'+'+t.diff:t.diff<0?t.diff:''}</small></b></div><div class="fysum"><span>Bonus <small>${FYE.BONUS_AT}+</small></span><b>${t.bonus?t.bonus:(t.upDone?0:'')}</b></div>`;
-  $('fySheet').innerHTML=`<div class="fycol">${rows.slice(0,6).join('')}${up}${rows.slice(6,9).join('')}</div><div class="fycol">${rows.slice(9).join('')}</div>`;
+  const dt=t.diff>0?'+'+t.diff:t.diff<0?'−'+(-t.diff):'';
+  const head=`<div class="fyuph"><b>Enere til seksere</b><span>Mål: fire av hver. ${FYE.BONUS_AT} eller mer gir ${FYE.BONUS} i bonus.</span></div>`;
+  const up=`<div class="fysum"><span>Sum${dt?` <small class="${t.diff>0?'pos':'neg'}">${dt} mot målet</small>`:''}</span><b>${t.up}<small>/${FYE.BONUS_AT}</small></b></div><div class="fysum"><span>Bonus</span><b>${t.bonus?t.bonus:(t.upDone?0:'')}</b></div>`;
+  $('fySheet').innerHTML=`<div class="fycol fyup">${head}${rows.slice(0,6).join('')}${up}</div><div class="fycol">${rows.slice(6).join('')}</div>`;
   $('fyTotal').textContent=t.total;
   $('fyBest').textContent='Rekord '+best(S.mode);
   // roll button
@@ -2939,10 +2953,9 @@ function render(){
 function msg(){
   let t='';
   if(S.done)t='Arket er fullt.';
-  else if(sel>=0)t=`Trykk igjen for å føre ${FYE.score(FYE.CATS[sel].id,S.d)} på ${FYE.CATS[sel].name.toLowerCase()}.`;
   else if(!rolled())t=S.undo?'Angre siste føring, eller kast.':'Kast terningene.';
   else if(left()==0)t='Ingen kast igjen. Velg en rad.';
-  else t='Trykk på terninger for å holde dem.';
+  else t='Hold terninger, eller trykk på en rad.';
   $('fyMsg').textContent=t;
 }
 
@@ -3013,8 +3026,7 @@ const vibOn=()=>ls.get('forgeduko.vib','1')!=='0';
 
 $('fyDice').onclick=e=>{const b=e.target.closest('.die');if(!b||b.disabled||rolling)return;const i=+b.dataset.i;S.h[i]^=1;sel=-1;buzz(6);store();render()};
 $('fySheet').onclick=e=>{const b=e.target.closest('.fyr');if(!b||b.disabled||rolling)return;const i=+b.dataset.c;
-  if(sel==i){place(i);return}
-  sel=i;buzz(5);render()};
+  place(i)};
 $('fyRoll').onclick=roll;
 $('fyUndo').onclick=undo;
 $('fySetBtn').onclick=()=>{$('fyVib').checked=vibOn();syncModes('fySetModes',getMode());$('fySetSave').checked=getSave();setNote();$('fySetOv').hidden=false};
@@ -3138,7 +3150,7 @@ function after(){
 // everything is face up and the stock is used: play the rest home by itself
 function startAuto(){if(auto)return;auto=setTimeout(()=>{auto=null;
   for(let r=1;r<=13;r++)for(let i=0;i<7;i++){const T=S.t[i];if(!T.length||rank(T.at(-1).id)!=r)continue;
-    for(let j=0;j<4;j++)if(doMove({p:'t',i,k:T.length-1},{p:'f',i:j}))return}},motion?90:0)}
+    for(let j=0;j<4;j++)if(doMove({p:'t',i,k:T.length-1},{p:'f',i:j}))return}},motion?200:0)}
 function stopAuto(){if(auto){clearTimeout(auto);auto=null}}
 
 /* ---------- hints ---------- */
@@ -3269,12 +3281,11 @@ function tap(s){
   if(s.stock){drawCard();return}
   const d=bestDest(s);
   if(d){doMove(s,d);return}
-  const e=els[run(s)[0]];if(e){e.classList.remove('no');void e.offsetWidth;e.classList.add('no')}buzz(20);
+  buzz(20);
 }
 table.addEventListener('pointerup',e=>{if(!P||e.pointerId!=P.id)return;const p=P;
   if(p.drag)drop();else tap(p.src);P=null});
 table.addEventListener('pointercancel',()=>{if(P){P=null;render()}});
-table.addEventListener('animationend',e=>e.target.classList.remove('no'));
 
 /* ---------- buttons and dialogs ---------- */
 const closeOv=()=>['soSetOv','soNewOv','soWinOv'].forEach(i=>$(i).hidden=true);
@@ -3307,11 +3318,11 @@ addEventListener('pagehide',()=>{if(S)save()});
 
 // hub picture: three fanned cards, a yellow back with the anvil, an ace and a king
 {const pic=$('picSol');if(pic){
-  const card=(x,r,inner)=>`<g transform="rotate(${r} 44 80) translate(${x} 18)">${inner}</g>`;
+  const card=(x,r,inner)=>`<g transform="rotate(${r} 44 96) translate(${x} 16)">${inner}</g>`;
   const face=(t,s,col)=>`<rect width="38" height="54" rx="4" fill="#F3F0E8"/><text x="4" y="15" font-family="Big Shoulders Display,sans-serif" font-weight="800" font-size="15" fill="${col}">${t}</text><use href="#soS${s}" x="11" y="25" width="17" height="17" fill="${col}"/>`;
-  pic.innerHTML=`<svg viewBox="0 0 88 88" width="88" height="88">`+
-    card(10,-16,`<rect width="38" height="54" rx="4" fill="#F9A800" stroke="#0F0F0F" stroke-width="1.5"/><svg x="6" y="17" width="26" height="20" viewBox="6 22 84 56">${ANV.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`)+
-    card(25,0,face('A',0,'#151515'))+card(40,16,face('K',1,'#C9301C'))+`</svg>`;
+  pic.innerHTML=`<svg viewBox="0 0 88 88" width="88" height="88"><g transform="translate(7 4) scale(.84)">`+
+    card(7,-13,`<rect width="38" height="54" rx="4" fill="#F9A800" stroke="#0F0F0F" stroke-width="1.5"/><svg x="6" y="17" width="26" height="20" viewBox="6 22 84 56">${ANV.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`)+
+    card(25,0,face('A',0,'#151515'))+card(43,13,face('K',1,'#C9301C'))+`</g></svg>`;
 }}
 
 /* ---------- view glue ---------- */
@@ -3525,10 +3536,10 @@ const lvl=()=>+ls(LVKEY,'2');
 const nOpp=()=>+ls(OPPKEY,'1');
 function cardEl(id,extra){
   const s=FRE.suit(id),e=document.createElement('div');
-  e.className='pc'+(s%2?' r':'')+(extra?' '+extra:'');e.dataset.id=id;
+  e.className='frc'+(s%2?' r':'')+(extra?' '+extra:'');e.dataset.id=id;
   e.innerHTML=`<span class="ix">${RL[FRE.rank(id)]}<span>${SU[s]}</span></span><span class="bg">${SU[s]}</span>`;return e;
 }
-const backEl=()=>{const e=document.createElement('div');e.className='pc back';e.innerHTML=ANV;return e};
+const backEl=()=>{const e=document.createElement('div');e.className='frc back';e.innerHTML=ANV;return e};
 function sorted(h){
   const bySuit=ls(SORTKEY,'1')!=='0',hi=id=>FRE.rank(id)==1?14:FRE.rank(id);
   return h.slice().sort((a,b)=>bySuit?FRE.suit(a)-FRE.suit(b)||hi(a)-hi(b):hi(a)-hi(b)||FRE.suit(a)-FRE.suit(b));
@@ -3599,7 +3610,7 @@ $('frStock').onclick=()=>{
   lastAI='';const id=FRE.draw(S,0);sel.clear();flash([id]);buzz(8);snap=JSON.stringify(S);afterMine();
 };
 $('frDisc').onclick=e=>{
-  const c=e.target.closest('.pc');if(!c||busy||S.turn!=0||S.phase!='draw'||S.roundOver)return;
+  const c=e.target.closest('.frc');if(!c||busy||S.turn!=0||S.phase!='draw'||S.roundOver)return;
   const i=+c.dataset.i,top=i==S.disc.length-1;
   if(top){doTake(i);return}
   if(!FRE.canTake(S,0,i)){pend=-1;$('frAsk').hidden=true;msg(`Du kan bare ta <b>${name(S.disc[i])}</b> hvis du kan legge den ut med en gang. Det går ikke nå.`);buzz([15,40,15]);render();return}
@@ -3609,7 +3620,7 @@ function doTake(i){lastAI='';const t=FRE.take(S,0,i);if(!t)return;pend=-1;$('frA
 $('frAskDo').onclick=()=>{if(pend>=0)doTake(pend)};
 $('frAskX').onclick=()=>{pend=-1;$('frAsk').hidden=true;render()};
 $('frHand').onclick=e=>{
-  const c=e.target.closest('.pc');if(!c||busy||S.roundOver)return;
+  const c=e.target.closest('.frc');if(!c||busy||S.roundOver)return;
   const id=+c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);buzz(4);render();
 };
 $('frTable').onclick=e=>{
@@ -3672,7 +3683,7 @@ function roundCard(){
     if(won&&!S.counted){lsSet(WINKEY,+ls(WINKEY,'0')+1)}
     if(!S.counted){S.counted=true;save()}
     $('frWinTitle').textContent=won?'Du vant':S.players[w].name+' vant';
-    $('frWinText').textContent=(won?'Du nådde 500 først':S.players[w].name+' nådde 500 først')+` etter ${S.round} runder. Seire totalt: ${ls(WINKEY,'0')}.`;
+    $('frWinText').textContent=(won?'Du nådde 500 først':S.players[w].name+' nådde 500 først')+` etter ${S.round} ${S.round==1?"runde":"runder"}. Seire totalt: ${ls(WINKEY,'0')}.`;
     table($('frWinTab'));$('frEndLvl').value=S.lv;syncEnd();$('frWinOv').hidden=false;buzz(won?[30,60,30,60,80]:40);return;
   }
   $('frRoundTitle').textContent=r.why=='out'?(r.p==0?'Du gikk ut':S.players[r.p].name+' gikk ut'):'Bunken er tom';
@@ -3702,7 +3713,7 @@ addEventListener('keydown',e=>{if(document.body.dataset.view!='rummy')return;
   if(e.key=='Escape'){if(!$('frSetOv').hidden)closeOv();else if(!$('frAsk').hidden){pend=-1;$('frAsk').hidden=true;render()}else if(sel.size){sel.clear();render()}}});
 addEventListener('resize',()=>{if(document.body.dataset.view=='rummy')render()});
 // hub tile picture: a small fan of cards
-{const pic=$('picRummy');if(pic)[[38,4,-14],[24,22,-4],[10,40,8]].forEach(([id,x,a],k)=>{const e=cardEl(id);e.style.left=x+'px';e.style.transform=`rotate(${a}deg)`;e.style.zIndex=k;pic.appendChild(e)})}
+{const pic=$('picRummy');if(pic)[[7,20,46],[16,17,18]].forEach((row,ri)=>row.forEach((id,k)=>{const e=cardEl(id);e.style.left=(14+k*17)+'px';e.style.top=(8+ri*40)+'px';e.style.zIndex=k;pic.appendChild(e)}))}
 Object.defineProperty(window,'forgeRummy',{value:{
   show(){if(!S)S=load();if(!S){newGame(lvl(),nOpp());return}render();if(S.roundOver)roundCard();else if(S.turn!=0)runAI()},
   hide(){token++;busy=false;closeOv();$('frRoundOv').hidden=true;$('frWinOv').hidden=true},
