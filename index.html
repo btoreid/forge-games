@@ -328,7 +328,7 @@ body:not([data-view=place])>#fp{display:none}
 #fp[data-mode=former] .fpb,#fp[data-mode=former] .fptray{display:none}
 .tfo polygon{fill:none;stroke:var(--ember);stroke-width:6;stroke-linejoin:round}
 .tff polygon{fill:#1c1c1c;stroke:#1c1c1c;stroke-width:1;stroke-linejoin:round}
-.tfl polygon{fill:none;stroke:#3a3a3a;stroke-width:1.5;stroke-linejoin:round}
+.tfl polygon{fill:none;stroke:#4a4a4a;stroke-width:2;stroke-linejoin:round}
 .tfh{fill:#F9A80026;stroke:var(--ember);stroke-width:3;stroke-dasharray:6 5;stroke-linejoin:round;pointer-events:none}
 .tp{stroke:#0F0F0F;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #000a);cursor:grab}
 .tp.sel{stroke:var(--ember);stroke-width:2.5}
@@ -1303,11 +1303,18 @@ Object.defineProperty(window,'forgeStyles',{value:{
     if(cur.tile){if(cv.__k!='t'){x.clearRect(0,0,P,P);y.clearRect(0,0,P,P);z.clearRect(0,0,P,P);cv.__k=lt.__k='t'}if(gh)gh.style.display='none';return}
     const key=cur.id+'|'+P+'|'+g.join();
     if(cv.__k!=key){
+      // A drop or a clear changes a few cells. Only those cells and the ring around them (where shadows and glow
+      // reach) are cleared and redrawn, inside a clip, from the blocks that can touch that area.
+      const sk=cur.id+'|'+P;let ch=null;
+      if(cv.__s==sk&&cv.__g){ch=[];for(let i=0;i<g.length;i++)if(g[i]!=cv.__g[i])ch.push(i);if(ch.length>N*N/2)ch=null}
+      const near=cs=>!ch||cs.some(([r,c])=>ch.some(i=>Math.abs((i/N|0)-r)<=2&&Math.abs(i%N-c)<=2));
+      if(ch)for(const q of[x,y]){q.save();q.beginPath();for(const i of ch){const X=Math.round((i%N-1)*u),Y=Math.round(((i/N|0)-1)*u);q.rect(X,Y,Math.round((i%N+2)*u)-X,Math.round(((i/N|0)+2)*u)-Y)}q.clip()}
       x.clearRect(0,0,P,P);y.clearRect(0,0,P,P);
-      const list=[];for(const o of comps(g,N))for(const cs of parts(cur,o.cells))list.push([geo(cs,u,0,0,0,0),cur.pal(o.k)]);
+      const list=[];for(const o of comps(g,N))for(const cs of parts(cur,o.cells))if(near(cs))list.push([geo(cs,u,0,0,0,0),cur.pal(o.k)]);
       for(const[L,c]of list)cur.under?cur.under(y,L,u,c):shadow(x,L,u);
       for(const[L,c]of list)cur.shape(x,L,u,c);
-      cv.__k=key;
+      if(ch){x.restore();y.restore()}
+      cv.__k=key;cv.__s=sk;cv.__g=g.slice();
     }
     if(gh){
       if(ghost&&ghost.cells.length){
@@ -1458,9 +1465,11 @@ function renderTray(){
   const bc=board.clientWidth/8||30;
   [...tray.children].forEach((sl,i)=>{
     const p=S.t[i];sl.classList.remove('lift');
-    if(!p){sl.innerHTML='';sl.classList.remove('off');return}
+    if(!p){sl.innerHTML='';sl.__k='';sl.classList.remove('off');return}
     const s=SH[p.s],m=Math.min(bc*.56,(sw-16)/Math.max(s.wd,3),(sh-16)/Math.max(s.h,3));
-    sl.innerHTML=pieceHTML(s,m,p.c,'pc');paintPiece(sl,s,m,p.c);
+    // a piece that is already drawn in this slot is left alone, so a drop does not repaint the other two
+    const key=p.s+'|'+p.c+'|'+m+'|'+FS.get();
+    if(sl.__k!=key||!sl.firstChild){sl.innerHTML=pieceHTML(s,m,p.c,'pc');paintPiece(sl,s,m,p.c);sl.__k=key}
     sl.classList.toggle('off',!anyFit(p.s));
   });
 }
@@ -1678,7 +1687,7 @@ function hasHole(ps){
 }
 const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 // levels: how compact the figure is, and how many piece lines are drawn inside it
-const LV=[{name:'Lett',spread:.2,lines:7,fill:[.6,1]},{name:'Middels',spread:.6,lines:3,fill:[.5,.68]},{name:'Vanskelig',spread:1,lines:0,fill:[.42,.58]},{name:'Ekspert',spread:1.6,lines:0,fill:[0,.48]}];
+const LV=[{name:'Lett',spread:.2,lines:7,fill:[.6,1]},{name:'Middels',spread:.6,lines:0,fill:[.5,.68]},{name:'Vanskelig',spread:1,lines:0,fill:[.42,.58]},{name:'Ekspert',spread:1.6,lines:0,fill:[0,.48]}];
 function generate(lv){
   const L=LV[lv];
   for(let tries=0;tries<200;tries++){
@@ -1741,14 +1750,18 @@ function fresh(lv=getLv()){
   sel=-1;clearHint();save();draw();
 }
 // geometry of the view
+// the tray shows the pieces at the same size as the figure (Bjørn 01:05): two rows of fixed slots, in units
+const ROWS=[[[0,2.9],[1,2.9],[2,2.1]],[[3,1.5],[4,1.5],[5,1.5],[6,2.2]]],RH=[2.9,2.2],TW=7.9,TH=5.1;
 function geo(){
-  const w=svg.clientWidth,h=svg.clientHeight,th=Math.min(h*.36,w*.5),fh=h-th;
-  const s=Math.min((w-24)/T.W,(fh-24)/T.H,80),ox=(w-T.W*s)/2,oy=(fh-T.H*s)/2;
-  const sw=w/4,sh=th/2,ts=Math.min(s*.55,(sh-6)/2.9,(sw-6)/2.9);
-  G={w,h,th,fh,s,ox,oy,sw,sh,ts};return G;
+  const w=svg.clientWidth,h=svg.clientHeight;
+  const s=Math.min((w-16)/Math.max(TW,T.W),(h-28)/(T.H+TH+.6),80),th=TH*s+10,fh=h-th;
+  const ox=(w-T.W*s)/2,oy=Math.max(10,(fh-T.H*s)/2);
+  G={w,h,th,fh,s,ox,oy,ts:s};return G;
 }
-// slot centres: 4 on the first row, 3 on the second
-const slot=k=>k<4?[G.sw*(k+.5),G.fh+G.sh*.5]:[G.w/2+G.sw*(k-5),G.fh+G.sh*1.5];
+function slot(k){
+  for(let r=0;r<2;r++){const row=ROWS[r],tot=row.reduce((a,x)=>a+x[1],0);let x=(G.w-tot*G.s)/2;
+    for(const[i,wd]of row){if(i==k)return[x+wd*G.s/2,G.fh+(r?RH[0]:0)*G.s+RH[r]*G.s/2];x+=wd*G.s}}
+}
 const P=q=>FPT.poly(q.k,q.rot,q.flip,q.x,q.y);
 const pts=(poly,f)=>poly.map(v=>f(v).map(n=>n.toFixed(1)).join(',')).join(' ');
 const toPx=([x,y])=>[G.ox+x*G.s,G.oy+y*G.s];
@@ -1764,7 +1777,7 @@ function draw(){
   let h=`<defs>${C.map((c,i)=>`<linearGradient id="tg${i}" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="color-mix(in srgb,${c} 80%,#fff)"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="color-mix(in srgb,${c} 78%,#000)"/></linearGradient>`).join('')}</defs>`;
   // the figure: yellow outline only on its outer edge (thick yellow under, dark fill over)
   h+=`<g class="tfo">${sol.map(p=>`<polygon points="${pts(p,toPx)}"/>`).join('')}</g><g class="tff">${sol.map(p=>`<polygon points="${pts(p,toPx)}"/>`).join('')}</g>`;
-  if(T.lines.length)h+=`<g class="tfl">${T.lines.map(j=>`<polygon points="${pts(sol[j],toPx)}"/>`).join('')}</g>`;
+  if(T.lines.length&&T.lv==0)h+=`<g class="tfl">${T.lines.map(j=>`<polygon points="${pts(sol[j],toPx)}"/>`).join('')}</g>`;
   if(hint)h+=`<polygon class="tfh" points="${pts(P(T.sol[hint.j]),toPx)}"/>`;
   // pieces: tray first, then board, the dragged one on top
   const order=[...T.pcs.keys()].sort((a,b)=>(T.pcs[a].at-T.pcs[b].at)||(a==sel)-(b==sel));
