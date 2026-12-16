@@ -170,9 +170,12 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 [data-bs=gele] .fbline{--l1:#fff;--l2:#ff8fd8}
 [data-bs=tre] .fbline{--l1:#f6dfae;--l2:#9a6630}
 [data-bs=neon] .fbline{--l1:#fff;--l2:#27b8ff}
-[data-bs=stein] .fbline{--l1:#eeeeea;--l2:#8a8a86}
+[data-bs=ren] .fbline{--l1:#fff;--l2:#F9A800}
+.fbsp{position:absolute;z-index:3;pointer-events:none;display:none;border-radius:1px;background:var(--l1,#fff3c4);box-shadow:0 0 6px 1px var(--l2,#ff8a1f)}
+.fbsp{--l1:#fff3c4;--l2:#ff8a1f}[data-bs=glod] .fbsp{--l2:#ff3d1a}[data-bs=edelsten] .fbsp{--l1:#fff;--l2:#8fd0ff}[data-bs=gele] .fbsp{--l1:#fff;--l2:#ff8fd8}[data-bs=neon] .fbsp{--l1:#fff;--l2:#27b8ff}[data-bs=pels] .fbsp{--l1:#fff;--l2:#fff8}[data-bs=ren] .fbsp{--l1:#fff;--l2:#F9A800}
 /* style picker */
 .set.stl{margin-bottom:4px}
+#fbStyleSlot .stgrid{margin-bottom:6px}
 .set.stl span{color:var(--mute);font-size:14px}
 .stgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:18px}
 .stgrid button{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0;padding:5px 2px 7px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);font-size:12.5px;font-weight:600;text-align:center;line-height:1.15}
@@ -201,6 +204,10 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .fbline.v{transform-origin:50% 0;animation:swv .44s cubic-bezier(.2,.7,.3,1) both}
 @keyframes swh{0%{transform:scaleX(0)}45%{transform:none;opacity:1}100%{transform:scaleY(.06);opacity:0}}
 @keyframes swv{0%{transform:scaleY(0)}45%{transform:none;opacity:1}100%{transform:scaleX(.06);opacity:0}}
+.fbsp{display:block;animation:spark .5s cubic-bezier(.1,.6,.3,1) both}
+@keyframes spark{0%{transform:none;opacity:0}15%{opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(140deg) scale(.2);opacity:0}}
+.fbb.swap .fbcv,.fbb.swap .bc{animation:swap .45s ease-out}
+@keyframes swap{0%{opacity:0;transform:scale(.92)}100%{opacity:1;transform:none}}
 html:not([data-bs=pels]) .bc.put{animation:flash .24s ease-out}
 @keyframes flash{from{background:#ffffff8c}to{background:#fff0}}
 [data-bs=pels] .bc.put::after{animation:put .22s cubic-bezier(.3,1.7,.5,1)}
@@ -277,7 +284,7 @@ main .lives svg{width:clamp(17px,5vw,22px)}
   <div class="card">
     <h2>Innstillinger</h2>
     <label class="set" for="fbVib">Vibrasjon<input type="checkbox" class="sw" id="fbVib" checked></label>
-    <div id="fbStyleSlot"><div class="set stl">Blokkstil<span id="fbStyleName"></span></div><div class="stgrid" id="fbStyles" role="radiogroup" aria-label="Blokkstil"></div></div>
+    <div id="fbStyleSlot"><div class="set stl">Blokkstil<span id="fbStyleName"></span></div><div class="stgrid" id="fbStyles" role="radiogroup" aria-label="Blokkstil"></div><label class="set" for="fbAuto">Auto: ny stil ved tomt brett<input type="checkbox" class="sw" id="fbAuto" checked></label></div>
     <div class="row">
       <button type="button" id="fbNewBtn">Ny runde</button>
       <button type="button" class="pri" id="fbSetDone">Ferdig</button>
@@ -825,7 +832,7 @@ function mitres(x,L,w0,w1,col,lw){
   for(const lp of L.loops){const A=inset(lp,w0),B=inset(lp,w1);A.forEach((p,i)=>{x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(B[i][0],B[i][1]);x.stroke()})}
 }
 const box=(x,L)=>x.fillRect(L.x0,L.y0,L.x1-L.x0,L.y1-L.y0);
-function shadow(x,L,u){x.save();x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=u*.14;x.shadowOffsetY=u*.07;path(x,L,u*.05,u*.05);x.fillStyle='#000';x.fill();x.restore()}
+function shadow(x,L,u){x.save();x.shadowColor='rgba(0,0,0,.85)';x.shadowBlur=u*.14;x.shadowOffsetY=u*.07;path(x,L,u*.03,u*.05);x.fillStyle='#000';x.fill();x.restore()}
 function glowUnder(x,L,u,c,a,blur){x.save();x.shadowColor=css(c);x.shadowBlur=u*blur;path(x,L,u*.08,u*.1);x.fillStyle=css(c,a);x.fill();x.fill();x.restore()}
 
 // ---------- surface patterns, made once per colour and cell size ----------
@@ -895,7 +902,7 @@ const star=(x,sx,sy,R)=>poly(x,[[sx-R,sy],[sx-R*.13,sy-R*.13],[sx,sy-R],[sx+R*.1
 const ST=[
 {id:'stal',n:'Smidd stål',pal:k=>mix(sat(base(k),1.25),[120,130,146],.5),
  shape(x,L,u,c){
-  const g=u*.03,w=u*.12,sh=[.6,-.3,-.66,.2];
+  const g=u*.015,w=u*.12,sh=[.6,-.3,-.66,.2];
   path(x,L,g,u*.04);x.fillStyle=css(lit(c,-.8));x.fill();
   x.save();path(x,L,g+.75,u*.04);x.clip();
   ring(x,L,g,g+w,(d,q)=>across(x,q,css(lit(c,sh[d]+.18)),css(lit(c,sh[d]-.12))));
@@ -913,9 +920,9 @@ const ST=[
 {id:'glod',n:'Glødende jern',glow:1,pal:k=>HEAT[k],
  under(x,L,u,c){glowUnder(x,L,u,c,.5,.5)},
  shape(x,L,u,c){
-  const g=u*.03;
-  path(x,L,g,u*.06);x.fillStyle=css([40,9,4]);x.fill();
-  x.save();path(x,L,g,u*.06);x.clip();
+  const g=u*.015;
+  path(x,L,g,u*.05);x.fillStyle=css([40,9,4]);x.fill();
+  x.save();path(x,L,g,u*.05);x.clip();
   for(const[w,col,b]of[[.045,mix(c,[120,16,0],.62),.1],[.15,c,.16],[.29,lit(c,.58),.16]]){x.shadowColor=css(col);x.shadowBlur=u*b;path(x,L,g+u*w,u*.1);x.fillStyle=css(col);x.fill()}
   x.shadowBlur=0;x.shadowColor='transparent';
   x.fillStyle=pat(x,'fl',null,u,()=>flakes(c,u));box(x,L);
@@ -924,7 +931,7 @@ const ST=[
  }},
 {id:'borstet',n:'Børstet metall',pal:k=>sat(lit(base(k),-.1),1.5),
  shape(x,L,u,c){
-  const g=u*.03,w=u*.055,R=u*.1,bw=L.x1-L.x0;
+  const g=u*.015,w=u*.055,R=u*.06;
   path(x,L,g,R);x.fillStyle=css(lit(c,-.8));x.fill();
   x.save();path(x,L,g+.75,R);x.clip();
   x.fillStyle=pat(x,'br',c,u,()=>brushed(c,u));box(x,L);
@@ -933,13 +940,10 @@ const ST=[
   ring(x,L,g,g+w,d=>[wh(.55),bk(.3),bk(.55),wh(.3)][d]);
   x.restore();
   crease(x,L,g+w,[wh(.6),bk(.3),bk(.4),wh(.35)],Math.max(1,u*.01));
-  const lw=Math.max(1,u*.014);x.lineWidth=lw;
-  x.save();x.translate(lw*.8,lw*.8);path(x,L,g+u*.17,u*.05);x.strokeStyle=wh(.3);x.stroke();x.restore();
-  path(x,L,g+u*.17,u*.05);x.strokeStyle=bk(.45);x.stroke();
  }},
 {id:'barre',n:'Edelmetall',pal:k=>METAL[k],
  shape(x,L,u,c){
-  const g=u*.03,w=u*.2,D=(L.x1-L.x0+L.y1-L.y0)/2;
+  const g=u*.015,w=u*.18,D=(L.x1-L.x0+L.y1-L.y0)/2;
   path(x,L,g,0);x.fillStyle=css(lit(c,-.82));x.fill();
   const sh=[[.78,.3],[-.14,-.4],[-.72,-.4],[.34,-.02]];
   ring(x,L,g+.75,g+w,(d,q)=>across(x,q,css(lit(c,sh[d][0])),css(lit(c,sh[d][1]))));
@@ -952,7 +956,7 @@ const ST=[
  }},
 {id:'edelsten',n:'Edelsten',pal:k=>GEM[k],
  shape(x,L,u,c){
-  const g=u*.04,w1=u*.13,w2=u*.26,D=(L.x1-L.x0+L.y1-L.y0)/2,lw=Math.max(.75,u*.008);
+  const g=u*.015,w1=u*.12,w2=u*.24,D=(L.x1-L.x0+L.y1-L.y0)/2,lw=Math.max(.75,u*.008);
   path(x,L,g,0);x.fillStyle=css(lit(sat(c,1.2),-.82));x.fill();
   const along=(q,a)=>lin(x,q[0][0],q[0][1],q[1][0],q[1][1],[[0,css(lit(c,a+.14))],[.5,css(lit(c,a-.06))],[1,css(lit(c,a+.08))]]);
   ring(x,L,g+.75,g+w1,(d,q)=>along(q,[.62,-.2,-.6,.24][d]));
@@ -968,20 +972,20 @@ const ST=[
  }},
 {id:'gele',n:'Gelé',pal:k=>sat(lit(base(k),.04),1.6),
  shape(x,L,u,c){
-  const g=u*.045,R=u*.3,W=Math.ceil(L.x1-L.x0),H=Math.ceil(L.y1-L.y0);
+  const g=u*.02,R=u*.1,W=Math.ceil(L.x1-L.x0),H=Math.ceil(L.y1-L.y0);
   x.save();x.globalAlpha=.94;path(x,L,g,R);x.fillStyle=lin(x,0,L.y0,0,L.y1,[[0,css(lit(c,.06))],[.6,css(c)],[1,css(lit(c,.16))]]);x.fill();x.restore();
   x.save();path(x,L,g,R);x.clip();
   x.strokeStyle=css(lit(c,-.42),.5);x.lineWidth=u*.2;x.stroke();x.strokeStyle=css(lit(c,-.55),.75);x.lineWidth=u*.07;x.stroke();
   // light caught along every upper edge, and a softer rim along every lower edge
   const cres=(w,r,dy,a)=>{const o=cvs(W,H),y=o.getContext('2d');y.translate(-L.x0,-L.y0);path(y,L,w,r);y.fillStyle='#fff';y.fill();
     y.globalCompositeOperation='destination-out';y.translate(0,dy);path(y,L,w,r);y.fill();x.globalAlpha=a;x.drawImage(o,L.x0,L.y0);x.globalAlpha=1};
-  cres(g+u*.11,u*.2,u*.17,.72);cres(g+u*.1,u*.2,-u*.1,.26);
+  cres(g+u*.08,u*.06,u*.15,.7);cres(g+u*.08,u*.06,-u*.09,.26);
   x.restore();
-  const p=L.loops[0][0];x.fillStyle=wh(.9);x.beginPath();x.ellipse(p[0]+u*.2,p[1]+u*.34,u*.03,u*.05,.5,0,7);x.fill();
+  const p=L.loops[0][0];x.fillStyle=wh(.9);x.beginPath();x.ellipse(p[0]+u*.15,p[1]+u*.32,u*.025,u*.045,.3,0,7);x.fill();
  }},
 {id:'tre',n:'Tre',pal:k=>mix(base(k),[150,98,58],.5),
  shape(x,L,u,c){
-  const g=u*.03,w=u*.075,R=u*.07;
+  const g=u*.015,w=u*.075,R=u*.05;
   path(x,L,g,R);x.fillStyle=css(lit(c,-.75));x.fill();
   x.save();path(x,L,g+.75,R);x.clip();
   x.fillStyle=pat(x,'wd',c,u,()=>wood(c,u));box(x,L);
@@ -993,30 +997,22 @@ const ST=[
 {id:'neon',n:'Neon',glow:1,pal:k=>NEON[k],
  under(x,L,u,c){glowUnder(x,L,u,c,.3,.42)},
  shape(x,L,u,c){
-  const g=u*.035,R=u*.2,t=u*.2,r=u*.13;
+  const g=u*.015,R=u*.07,t=u*.1,r=u*.07;
   path(x,L,g,R);x.fillStyle=lin(x,L.x0,L.y0,L.x1,L.y1,[[0,'#18181f'],[1,'#09090c']]);x.fill();x.fillStyle=css(c,.1);x.fill();
   x.save();path(x,L,g,R);x.clip();
-  x.shadowColor=css(c);x.shadowBlur=u*.2;x.strokeStyle=css(c);x.lineWidth=u*.085;x.lineJoin='round';path(x,L,t,r);x.stroke();x.stroke();
+  x.shadowColor=css(c);x.shadowBlur=u*.24;x.strokeStyle=css(c);x.lineWidth=u*.07;x.lineJoin='round';path(x,L,t,r);x.stroke();x.stroke();
   x.shadowBlur=0;x.shadowColor='transparent';x.strokeStyle=css(lit(c,.85));x.lineWidth=u*.03;x.stroke();
   x.restore();
   path(x,L,g,R);x.strokeStyle=wh(.1);x.lineWidth=1;x.stroke();
  }},
-{id:'stein',n:'Stein',pal:k=>mix(base(k),[126,126,122],.58),
+{id:'ren',n:'Ren',pal:k=>sat(base(k),1.25),
  shape(x,L,u,c){
-  const g=u*.03,w=u*.09,R=u*.05,r=rng(L.seed);
-  path(x,L,g,R);x.fillStyle=css(lit(c,-.75));x.fill();
-  x.save();path(x,L,g+.75,R);x.clip();
-  x.fillStyle=pat(x,'gr',c,u,()=>granite(c,u));box(x,L);
-  x.fillStyle=lin(x,L.x0,L.y0,L.x1,L.y1,[[0,wh(.14)],[.5,wh(0)],[1,bk(.22)]]);box(x,L);
-  x.lineJoin='round';x.lineWidth=Math.max(1,u*.014);
-  for(let i=0;i<Math.ceil(L.cells.length/2);i++){ // cracks
-    const cl=L.cells[r()*L.cells.length|0];let px=(cl[1]-L.c0+r())*u+L.ox,py=(cl[0]-L.r0+r())*u+L.oy;const pts=[[px,py]];
-    for(let j=0;j<5;j++){px+=u*(r()-.3)*.22;py+=u*(r()-.3)*.24;pts.push([px,py])}
-    x.strokeStyle=wh(.16);x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0]+1.2,p[1]+1.2):x.moveTo(p[0]+1.2,p[1]+1.2));x.stroke();
-    x.strokeStyle=bk(.5);x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.stroke();
-  }
-  ring(x,L,g,g+w,d=>[wh(.3),bk(.2),bk(.44),wh(.15)][d]);
+  const g=u*.015,R=u*.06,w=u*.085;
+  path(x,L,g,R);x.fillStyle=lin(x,0,L.y0,0,L.y1,[[0,css(lit(c,.1))],[1,css(lit(c,-.1))]]);x.fill();
+  x.save();path(x,L,g,R);x.clip();
+  ring(x,L,g,g+w,d=>[wh(.34),bk(.1),bk(.3),wh(.12)][d]);
   x.restore();
+  path(x,L,g+w,0);x.strokeStyle=wh(.14);x.lineWidth=Math.max(1,u*.01);x.stroke();
  }}
 ];
 
@@ -1242,8 +1238,11 @@ function burst(list){
 // one sweep across each cleared row and column, coloured by the block style
 function sweep(rows,cols){
   if(!motion)return;
-  const mk=(cls,css)=>{const f=document.createElement('div');f.className='fbline '+cls;f.style.cssText=css;board.appendChild(f);setTimeout(()=>f.remove(),460)};
+  const mk=(cls,css)=>{const f=document.createElement('div');f.className=cls=='fbsp'?cls:'fbline '+cls;f.style.cssText=css;board.appendChild(f);setTimeout(()=>f.remove(),660)};
   rows.forEach(r=>mk('h',`top:${r*12.5}%`));cols.forEach(c=>mk('v',`left:${c*12.5}%`));
+  // sparks thrown off along each line
+  const sp=(x,y)=>{const a=Math.random()*6.28,d=20+Math.random()*46,z=3+Math.random()*4;mk('fbsp',`left:${x}%;top:${y}%;width:${z}px;height:${z}px;--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d-14}px;animation-delay:${Math.random()*120}ms`)};
+  rows.forEach(r=>{for(let i=0;i<12;i++)sp(Math.random()*100,r*12.5+6.25)});cols.forEach(c=>{for(let i=0;i<12;i++)sp(c*12.5+6.25,Math.random()*100)});
 }
 
 function place(i,r,c){
@@ -1259,7 +1258,9 @@ function place(i,r,c){
     sweep(f.rows,f.cols);if(!motion)burst([...f.set]);
     for(const j of f.set)S.g[j]=-1;
     const clean=S.g.every(v=>v<0);
-    if(clean)pts+=300;
+    if(clean){pts+=300;if(autoStyle())setTimeout(()=>{ // an empty board earns the next block style
+      const l=FS.list,n=l[(l.findIndex(s=>s.id==FS.get())+1)%l.length];FS.set(n.id);
+      if(motion){board.classList.remove('swap');void board.offsetWidth;board.classList.add('swap')}},motion?380:0)}
     toast('+'+(gain+(clean?300:0)),clean?'Blankt brett!':f.n>1?f.n+' linjer'+(S.heat>1?' · glød ×'+S.heat:''):S.heat>1?'Glød ×'+S.heat:'');
     buzz(f.n>1?[18,40,26]:22);
   }else{S.heat=Math.max(0,S.heat-1);buzz(8)}
@@ -1338,7 +1339,10 @@ $('fbNewBtn').onclick=()=>{$('fbSetOv').hidden=true;if(S.over||S.score==0){fresh
 const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
 $('fbSetBtn').onclick=()=>{if(armed){armed=false;render()}$('fbVib').checked=vibOn();stylePick();$('fbSetOv').hidden=false};
 // block style picker (styles.js draws the blocks)
+const autoStyle=()=>{try{return localStorage.getItem('forgeblast.autostyle')!=='0'}catch(e){return true}};
+$('fbAuto').onchange=()=>{try{localStorage.setItem('forgeblast.autostyle',$('fbAuto').checked?'1':'0')}catch(e){}};
 function stylePick(){
+  $('fbAuto').checked=autoStyle();
   const F=FS,box=$('fbStyles');if(!box)return;
   if(!box.children.length){
     box.innerHTML=F.list.map(s=>`<button type="button" role="radio" data-s="${s.id}"><canvas width="174" height="78"></canvas><span>${s.name}</span></button>`).join('');
