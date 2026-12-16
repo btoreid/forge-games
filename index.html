@@ -157,9 +157,7 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 [data-bs=pels] .bk.will::after{filter:brightness(1.5)}
 [data-bs=pels] .bk.gh.will::after{opacity:.8}
 /* fur: brighter board lines, and the grid drawn once more on top of the hair so every cell stays readable */
-[data-bs=pels] .fbb{background-image:linear-gradient(#3d3d3d 1px,transparent 1px),linear-gradient(90deg,#3d3d3d 1px,transparent 1px);box-shadow:0 0 0 1px #3d3d3d}
 [data-bs=pels] .fbb.hot{box-shadow:0 0 0 2px var(--ember)}
-[data-bs=pels] .fbb::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(rgba(10,10,10,.34) 1px,transparent 1px) 0 -.5px/12.5% 12.5%,linear-gradient(90deg,rgba(10,10,10,.34) 1px,transparent 1px) -.5px 0/12.5% 12.5%}
 /* line clear sweep: --l1 core, --l2 glow */
 /* line clear: a bar across the line (--l1 core, --l2 glow) and pieces flying off each block (--c its colour). Each style has its own. */
 .fblw{position:absolute;inset:0;z-index:3;pointer-events:none}
