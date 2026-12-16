@@ -50,7 +50,10 @@ assert not leftover, f'external resources would break offline: {leftover}'
 # Service worker
 files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
         sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())
-ver = hashlib.sha256((html + ''.join(files)).encode()).hexdigest()[:10]
+h = hashlib.sha256(html.encode())
+for f in files[2:]:
+    h.update(f.encode()); h.update((root / f).read_bytes())
+ver = h.hexdigest()[:10]
 tpl = (root / 'tools' / 'sw.template.js').read_text()
 (root / 'sw.js').write_text(tpl.replace('__VERSION__', ver).replace('__FILES__', ',\n  '.join(f"'{f}'" for f in files)), encoding='utf-8')
 print('built; cache version', ver, '; fonts', len(names))
