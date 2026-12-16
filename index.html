@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forge Games</title>
-<meta name="claude:search" content="Forge Games is a small yellow and black game collection for phones with three original puzzle games and no ads. Forgeduko is a logic puzzle where you find hidden anvils, one per row, column and coloured field, never touching. Forge Blast is a block placement puzzle: drag pieces onto an 8 by 8 grid, full rows and columns melt away, a heat combo multiplies points and a charged hammer smashes blocks. Forge Placement is a polyomino packing puzzle: turn and flip block pieces until they fill a yellow frame exactly. Similar in genre to queens puzzles, block puzzle games and pentomino puzzles.">
+<meta name="claude:search" content="Forge Games is a small yellow and black game collection for phones with four original puzzle games and no ads. Forgeduko is a logic puzzle where you find hidden anvils, one per row, column and coloured field, never touching. Forge Blast is a block placement puzzle: drag pieces onto an 8 by 8 grid, full rows and columns melt away, a heat combo multiplies points and a charged hammer smashes blocks. Forge Placement is a polyomino packing puzzle: turn and flip block pieces until they fill a yellow frame exactly. Forge Shapes is a tangram puzzle: fit the seven classic pieces into an organic figure. Similar in genre to queens puzzles, block puzzle games and pentomino puzzles.">
 <meta name="theme-color" content="#0F0F0F">
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -321,25 +321,6 @@ body:not([data-view=place])>#fp{display:none}
 .fpb.won .ft{animation:fppop .5s ease-out both}
 @keyframes fppop{0%{filter:none}35%{filter:brightness(1.6)}100%{filter:none}}
 }
-/* mode Former (tangram) */
-#fpTan{display:none;position:absolute;inset:0;width:100%;height:100%;touch-action:none;overflow:visible}
-.fpstage{position:relative;width:100%}
-#fp[data-mode=former] #fpTan{display:block}
-#fp[data-mode=former] .fpb,#fp[data-mode=former] .fptray{display:none}
-.tfo polygon{fill:none;stroke:var(--ember);stroke-width:6;stroke-linejoin:round}
-.tff polygon{fill:#1c1c1c;stroke:#1c1c1c;stroke-width:1;stroke-linejoin:round}
-.tfl polygon{fill:none;stroke:#4a4a4a;stroke-width:2;stroke-linejoin:round}
-.tfh{fill:#F9A80026;stroke:var(--ember);stroke-width:3;stroke-dasharray:6 5;stroke-linejoin:round;pointer-events:none}
-.tp{stroke:#0F0F0F;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #000a);cursor:grab}
-.tp.sel{stroke:var(--ember);stroke-width:2.5}
-.tp.lift{pointer-events:none;filter:drop-shadow(0 6px 8px #000c)}
-#fpTan.won .tfo polygon{animation:fpwin2 .8s ease-out}
-@keyframes fpwin2{30%{stroke-width:12}}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
-.seg button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
-.seg small{font-size:12px;font-weight:400;color:var(--mute)}
-.seg button[aria-checked=true]{border-color:var(--ember);background:#F9A80014;color:var(--ember)}
-@media(prefers-reduced-motion:no-preference){.tfh{animation:tfdash 1s linear infinite}@keyframes tfdash{to{stroke-dashoffset:-22}}}
 /* hub tile picture */
 .tile .pic.fpic{gap:2px;padding:6px;background:#0c0c0c}
 .tile .pic.fpic i{border-radius:3px;background:transparent}
@@ -352,6 +333,30 @@ body:not([data-view=place])>#fp{display:none}
 .ticks span:nth-child(2){left:calc(8px + (100% - 16px) / 3)}
 .ticks span:nth-child(3){left:calc(8px + (100% - 16px) * 2 / 3)}
 .ticks span:nth-child(4){left:calc(100% - 8px)}
+
+/* ---- Forge Shapes ---- */
+body:not([data-view=shapes])>#fs{display:none}
+#fs{--pw:min(calc(100vw - 16px),560px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fs>*{width:var(--pw)}
+#fs header{gap:8px}
+#fs h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#fs h1.home b{letter-spacing:.04em}
+#fs h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+#fsLvl{color:var(--ember);font-weight:600}
+.fsstage{flex:1 1 auto;min-height:200px;position:relative}
+#fsTan{position:absolute;inset:0;width:100%;height:100%;touch-action:none;overflow:visible}
+#fs .bottom{flex:none}
+.tile .pic.fspic{background:#0c0c0c}
+.tfo polygon{fill:none;stroke:var(--ember);stroke-width:6;stroke-linejoin:round}
+.tff polygon{fill:#1c1c1c;stroke:#1c1c1c;stroke-width:1;stroke-linejoin:round}
+.tfl polygon{fill:none;stroke:#4a4a4a;stroke-width:2;stroke-linejoin:round}
+.tfh{fill:#F9A80026;stroke:var(--ember);stroke-width:3;stroke-dasharray:6 5;stroke-linejoin:round;pointer-events:none}
+.tp{stroke:#0F0F0F;stroke-width:2;stroke-linejoin:round;filter:drop-shadow(0 2px 2px #000a);cursor:grab}
+.tp.sel{stroke:var(--ember);stroke-width:2.5}
+.tp.lift{pointer-events:none;filter:drop-shadow(0 6px 8px #000c)}
+#fsTan.won .tfo polygon{animation:fpwin2 .8s ease-out}
+@keyframes fpwin2{30%{stroke-width:12}}
+@media(prefers-reduced-motion:no-preference){.tfh{animation:tfdash 1s linear infinite}@keyframes tfdash{to{stroke-dashoffset:-22}}}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -376,6 +381,10 @@ body:not([data-view=place])>#fp{display:none}
         <button type="button" class="tile" data-go="place">
       <span class="pic fpic" id="picPlace" style="grid-template-columns:repeat(5,1fr)"></span>
       <span><h2>Forge<b>Placement</b></h2><p>Snu og speil brikkene til de fyller rammen helt. Hver oppgave har en løsning.</p><span class="st" id="stPlace"></span></span>
+    </button>
+    <button type="button" class="tile" data-go="shapes">
+      <span class="pic fspic" id="picShapes"></span>
+      <span><h2>Forge<b>Shapes</b></h2><p>Sju klassiske brikker. Snu og legg dem så de fyller figuren helt.</p><span class="st" id="stShapes"></span></span>
     </button>
   </div>
 </section>
@@ -437,7 +446,7 @@ body:not([data-view=place])>#fp{display:none}
     <button type="button" class="gear" id="fpSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </header>
   <div class="fpbar"><span id="fpLvl"></span><span id="fpMsg"></span></div>
-  <div class="fpstage" id="fpStage"><div class="fpb" id="fpBoard" aria-label="Ramme"></div><svg id="fpTan" aria-label="Figur og brikker"></svg></div>
+  <div class="fpstage" id="fpStage"><div class="fpb" id="fpBoard" aria-label="Ramme"></div></div>
   <div class="fptray" id="fpTray" aria-label="Brikker"></div>
   <div class="bottom">
     <div class="tools fptools">
@@ -453,8 +462,6 @@ body:not([data-view=place])>#fp{display:none}
   <div class="card">
     <h2>Innstillinger</h2>
     <label class="set" for="fpVib">Vibrasjon<input type="checkbox" class="sw" id="fpVib" checked></label>
-    <div class="set stl">Type</div>
-    <div class="seg" id="fpMode" role="radiogroup" aria-label="Type"><button type="button" role="radio" data-m="ruter">Ruter<small>Fyll en rute-ramme</small></button><button type="button" role="radio" data-m="former">Former<small>Tangram-figurer</small></button></div>
     <div class="set stl">Vanskelighetsgrad</div>
     <input type="range" id="fpLvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
     <div class="ticks" id="fpTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
@@ -484,6 +491,50 @@ body:not([data-view=place])>#fp{display:none}
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="fpNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<section id="fs" aria-label="Forge Shapes">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Shapes</b></span></h1>
+    <span class="t" id="fsTime">0:00</span>
+    <button type="button" class="gear" id="fsSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar"><span id="fsLvl"></span><span id="fsMsg"></span></div>
+  <div class="fsstage"><svg id="fsTan" aria-label="Figur og brikker"></svg></div>
+  <div class="bottom">
+    <div class="tools fptools">
+      <button type="button" id="fsHintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+      <button type="button" id="fsFlip"><svg viewBox="0 0 24 24"><path d="M12 3v18M8 7 3 12l5 5V7ZM16 7l5 5-5 5V7Z"/></svg>Speil</button>
+      <button type="button" id="fsClear"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Tøm</button>
+    </div>
+    <div class="hint" id="fsHint" hidden><p id="fsHintText"></p><button type="button" id="fsHintDo">Legg den</button><button type="button" class="x" id="fsHintX" aria-label="Lukk">×</button></div>
+  </div>
+</section>
+
+<div class="ov" id="fsSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="fsVib">Vibrasjon<input type="checkbox" class="sw" id="fsVib" checked></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="fsLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="fsTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="fsNewBtn">Ny figur</button>
+      <button type="button" class="pri" id="fsSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="fsWinOv" hidden>
+  <div class="card">
+    <h2>Figuren er fylt</h2>
+    <p>Alle sju brikkene passet.</p>
+    <div class="big" id="fsWinStats"></div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="fsNext">Neste</button>
     </div>
   </div>
 </div>
@@ -1303,14 +1354,16 @@ Object.defineProperty(window,'forgeStyles',{value:{
     if(cur.tile){if(cv.__k!='t'){x.clearRect(0,0,P,P);y.clearRect(0,0,P,P);z.clearRect(0,0,P,P);cv.__k=lt.__k='t'}if(gh)gh.style.display='none';return}
     const key=cur.id+'|'+P+'|'+g.join();
     if(cv.__k!=key){
-      // A drop or a clear changes a few cells. Only those cells and the ring around them (where shadows and glow
-      // reach) are cleared and redrawn, inside a clip, from the blocks that can touch that area.
+      // A drop or a clear changes a few cells. Only those cells and a band of .45 cell around them (further than any
+      // shadow or glow reaches) are cleared and redrawn, inside a clip, from those cells and their neighbours.
       const sk=cur.id+'|'+P;let ch=null;
       if(cv.__s==sk&&cv.__g){ch=[];for(let i=0;i<g.length;i++)if(g[i]!=cv.__g[i])ch.push(i);if(ch.length>N*N/2)ch=null}
-      const near=cs=>!ch||cs.some(([r,c])=>ch.some(i=>Math.abs((i/N|0)-r)<=2&&Math.abs(i%N-c)<=2));
-      if(ch)for(const q of[x,y]){q.save();q.beginPath();for(const i of ch){const X=Math.round((i%N-1)*u),Y=Math.round(((i/N|0)-1)*u);q.rect(X,Y,Math.round((i%N+2)*u)-X,Math.round(((i/N|0)+2)*u)-Y)}q.clip()}
+      if(cur.merge)ch=null; // a merged outline changes along the whole piece
+      const near=cs=>!ch||cs.some(([r,c])=>ch.some(i=>Math.abs((i/N|0)-r)<=1&&Math.abs(i%N-c)<=1));
+      if(ch)for(const q of[x,y]){q.save();q.beginPath();for(const i of ch){const X=Math.round((i%N-.45)*u),Y=Math.round(((i/N|0)-.45)*u);q.rect(X,Y,Math.round((i%N+1.45)*u)-X,Math.round(((i/N|0)+1.45)*u)-Y)}q.clip()}
       x.clearRect(0,0,P,P);y.clearRect(0,0,P,P);
-      const list=[];for(const o of comps(g,N))for(const cs of parts(cur,o.cells))if(near(cs))list.push([geo(cs,u,0,0,0,0),cur.pal(o.k)]);
+      const list=[];for(const o of comps(g,N))for(const cs of parts(cur,o.cells))if(near(cs))list.push([geo(cs,u,0,0,0,0),cur.pal(o.k),cs[0][0]*N+cs[0][1]]);
+      list.sort((a,b)=>a[2]-b[2]); // fixed drawing order, so a partial redraw gives the same pixels as a full one
       for(const[L,c]of list)cur.under?cur.under(y,L,u,c):shadow(x,L,u);
       for(const[L,c]of list)cur.shape(x,L,u,c);
       if(ch){x.restore();y.restore()}
@@ -1636,247 +1689,6 @@ render();
 
 </script>
 <script>
-// ---- Forge Placement, mode "Former": the seven classic tangram pieces fill an organic silhouette ----
-// Geometry engine (also runs under node for tests). Units: small triangle legs = 1, whole set = area 8.
-const FPT=(()=>{
-const R2=Math.SQRT1_2,EPS=1e-6;
-// type, base polygon, colour index
-const TANS=[
- {id:'L',p:[[0,0],[2,0],[0,2]]},{id:'L',p:[[0,0],[2,0],[0,2]]},
- {id:'M',p:[[0,0],[2,0],[1,1]]},
- {id:'S',p:[[0,0],[1,0],[0,1]]},{id:'S',p:[[0,0],[1,0],[0,1]]},
- {id:'Q',p:[[0,0],[1,0],[1,1],[0,1]]},
- {id:'P',p:[[0,0],[1,0],[2,1],[1,1]]}
-];
-const cen=p=>{let x=0,y=0;for(const v of p){x+=v[0];y+=v[1]}return[x/p.length,y/p.length]};
-// piece in place: rot in 45° steps, flip mirrors x, x/y = where its centroid goes
-function poly(k,rot,flip,x,y){
-  const b=TANS[k].p,c=cen(b),a=rot*Math.PI/4,ca=Math.cos(a),sa=Math.sin(a);
-  return b.map(([px,py])=>{let dx=px-c[0],dy=py-c[1];if(flip)dx=-dx;return[x+dx*ca-dy*sa,y+dx*sa+dy*ca]});
-}
-// strict overlap of two convex polygons (touching is fine)
-function overlap(A,B){
-  for(const P of[A,B])for(let i=0;i<P.length;i++){
-    const[x1,y1]=P[i],[x2,y2]=P[(i+1)%P.length],nx=y1-y2,ny=x2-x1;
-    let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
-    for(const[x,y]of A){const d=x*nx+y*ny;a0=Math.min(a0,d);a1=Math.max(a1,d)}
-    for(const[x,y]of B){const d=x*nx+y*ny;b0=Math.min(b0,d);b1=Math.max(b1,d)}
-    const L=Math.hypot(nx,ny);if(a1<=b0+EPS*L||b1<=a0+EPS*L)return false;
-  }
-  return true;
-}
-// length of shared boundary between two polygons
-function contact(A,B){
-  let s=0;
-  for(let i=0;i<A.length;i++){const p=A[i],q=A[(i+1)%A.length],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
-    for(let j=0;j<B.length;j++){const r=B[j],t=B[(j+1)%B.length];
-      const c1=(r[0]-p[0])*uy-(r[1]-p[1])*ux,c2=(t[0]-p[0])*uy-(t[1]-p[1])*ux;if(Math.abs(c1)>1e-4||Math.abs(c2)>1e-4)continue;
-      const u1=(r[0]-p[0])*ux+(r[1]-p[1])*uy,u2=(t[0]-p[0])*ux+(t[1]-p[1])*uy;
-      s+=Math.max(0,Math.min(L,Math.max(u1,u2))-Math.max(0,Math.min(u1,u2)));}}
-  return s;
-}
-function inside(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
-const bbox=ps=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of ps)for(const[x,y]of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return[x0,y0,x1,y1]};
-// sample grid used for holes and the win check
-function samples(ps,step=.125){const[x0,y0,x1,y1]=bbox(ps),out=[];for(let y=y0-step*2.37;y<y1+step*2;y+=step)for(let x=x0-step*2.61;x<x1+step*2;x+=step)out.push([x,y]);return out}
-function hasHole(ps){
-  const[x0,y0,x1,y1]=bbox(ps),st=.125,W=Math.ceil((x1-x0)/st)+4,H=Math.ceil((y1-y0)/st)+4,g=new Uint8Array(W*H);
-  for(let r=0;r<H;r++)for(let c=0;c<W;c++){const x=x0+(c-2+.41)*st,y=y0+(r-2+.43)*st;if(ps.some(p=>inside(p,x,y)))g[r*W+c]=1}
-  const st2=[0];g[0]=2;while(st2.length){const i=st2.pop(),r=i/W|0,c=i%W;for(const[a,b]of[[r+1,c],[r-1,c],[r,c+1],[r,c-1]])if(a>=0&&a<H&&b>=0&&b<W&&!g[a*W+b]){g[a*W+b]=2;st2.push(a*W+b)}}
-  let holes=0;for(let i=0;i<W*H;i++)if(!g[i])holes++;return holes>2;
-}
-const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-// levels: how compact the figure is, and how many piece lines are drawn inside it
-const LV=[{name:'Lett',spread:.2,lines:7,fill:[.6,1]},{name:'Middels',spread:.6,lines:0,fill:[.5,.68]},{name:'Vanskelig',spread:1,lines:0,fill:[.42,.58]},{name:'Ekspert',spread:1.6,lines:0,fill:[0,.48]}];
-function generate(lv){
-  const L=LV[lv];
-  for(let tries=0;tries<200;tries++){
-    const order=shuffle([0,1,2,3,4,5,6]),pl=[];
-    const first=order[0],r0=Math.random()*8|0;pl.push({k:first,rot:r0,flip:0,x:0,y:0,p:poly(first,r0,0,0,0)});
-    let ok=true;
-    for(const k of order.slice(1)){
-      let best=null,bs=-1e9;
-      const verts=pl.flatMap(q=>q.p);
-      for(let n=0;n<120;n++){
-        const rot=Math.random()*8|0,flip=TANS[k].id=='P'&&Math.random()<.5?1:0;
-        const base=poly(k,rot,flip,0,0),vi=base[Math.random()*base.length|0],t=verts[Math.random()*verts.length|0];
-        const x=t[0]-vi[0],y=t[1]-vi[1],p=base.map(([a,b])=>[a+x,b+y]);
-        if(pl.some(q=>overlap(p,q.p)))continue;
-        let ct=0;for(const q of pl)ct+=contact(p,q.p);if(ct<.9)continue;
-        const all=[...pl.map(q=>q.p),p],[x0,y0,x1,y1]=bbox(all),w=x1-x0,h=y1-y0;
-        if(Math.max(w,h)/Math.min(w,h)>1.7)continue;
-        // compact figures for easy levels, limbs and bumps for hard ones
-        const sc=ct*(1.6-L.spread)-(w*h)*(.25/(L.spread+.2))*.1+Math.random()*1.2*L.spread;
-        if(sc>bs){bs=sc;best={k,rot,flip,x:x,y:y,p}}
-      }
-      if(!best){ok=false;break}
-      const c=cen(best.p);best.x=c[0];best.y=c[1];pl.push(best);
-    }
-    if(!ok)continue;
-    const ps=pl.map(q=>q.p);if(hasHole(ps))continue;
-    // the figure must not just be the full square/rectangle on hard levels
-    const[x0,y0,x1,y1]=bbox(ps);if(lv>=2&&Math.abs((x1-x0)*(y1-y0)-8)<.01)continue;
-    const fill=8/((x1-x0)*(y1-y0));if(tries<150&&(fill<L.fill[0]||fill>L.fill[1]))continue;
-    for(const q of pl){q.x-=x0;q.y-=y0;q.p=q.p.map(([a,b])=>[a-x0,b-y0])}
-    return{lv,W:x1-x0,H:y1-y0,sol:pl.map(({k,rot,flip,x,y})=>({k,rot,flip,x,y}))};
-  }
-  return null;
-}
-// share of the figure covered, and area outside it, by the player's pieces
-function cover(sol,placed){
-  const S=sol.map(q=>poly(q.k,q.rot,q.flip,q.x,q.y)),P=placed.map(q=>poly(q.k,q.rot,q.flip,q.x,q.y));
-  let n=0,miss=0,out=0;
-  for(const[x,y]of samples(S.concat(P),.1)){const a=S.some(p=>inside(p,x,y)),b=P.some(p=>inside(p,x,y));if(a){n++;if(!b)miss++}else if(b)out++}
-  return{miss:miss/n,out:out/n};
-}
-const same=(a,b)=>{const A=poly(a.k,a.rot,a.flip,a.x,a.y),B=poly(b.k,b.rot,b.flip,b.x,b.y);return A.every(p=>B.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-3))};
-return{TANS,LV,poly,overlap,contact,inside,bbox,generate,cover,same,cen};
-})();
-if(typeof module!='undefined')module.exports=FPT;
-// ---- UI for mode "Former" (browser only). env: {buzz,motion,colors,win(stats),msg(text),lvl(name),hintShow(text,doLabel),hintHide()} ----
-if(typeof document!='undefined')FPT.ui=function(env){
-const KEY='forgeplacement.tan.v1',LVKEY='forgeplacement.tan.lvl',STKEY='forgeplacement.tan.solved';
-const svg=document.getElementById('fpTan'),NS='http://www.w3.org/2000/svg';
-let T=null,sel=-1,drag=null,hint=null,solvedN={},G={};
-try{solvedN=JSON.parse(localStorage.getItem(STKEY))||{}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
-const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.sol)&&s.sol.length==7)return s}catch(e){}return null};
-const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 1};
-function fresh(lv=getLv()){
-  const P=FPT.generate(lv);if(!P)return;
-  const lines=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5).slice(0,FPT.LV[lv].lines);
-  // pieces start in the tray, turned at random
-  T={lv,W:P.W,H:P.H,sol:P.sol,lines,pcs:FPT.TANS.map((t,k)=>({k,rot:Math.random()*8|0,flip:0,x:0,y:0,at:false})),ms:0,done:false};
-  sel=-1;clearHint();save();draw();
-}
-// geometry of the view
-// the tray shows the pieces at the same size as the figure (Bjørn 01:05): two rows of fixed slots, in units
-const ROWS=[[[0,2.9],[1,2.9],[2,2.1]],[[3,1.5],[4,1.5],[5,1.5],[6,2.2]]],RH=[2.9,2.2],TW=7.9,TH=5.1;
-function geo(){
-  const w=svg.clientWidth,h=svg.clientHeight;
-  const s=Math.min((w-16)/Math.max(TW,T.W),(h-28)/(T.H+TH+.6),80),th=TH*s+10,fh=h-th;
-  const ox=(w-T.W*s)/2,oy=Math.max(10,(fh-T.H*s)/2);
-  G={w,h,th,fh,s,ox,oy,ts:s};return G;
-}
-function slot(k){
-  for(let r=0;r<2;r++){const row=ROWS[r],tot=row.reduce((a,x)=>a+x[1],0);let x=(G.w-tot*G.s)/2;
-    for(const[i,wd]of row){if(i==k)return[x+wd*G.s/2,G.fh+(r?RH[0]:0)*G.s+RH[r]*G.s/2];x+=wd*G.s}}
-}
-const P=q=>FPT.poly(q.k,q.rot,q.flip,q.x,q.y);
-const pts=(poly,f)=>poly.map(v=>f(v).map(n=>n.toFixed(1)).join(',')).join(' ');
-const toPx=([x,y])=>[G.ox+x*G.s,G.oy+y*G.s];
-function piecePts(i,over){ // over: drag position in px for the centroid
-  const q=T.pcs[i];
-  if(over){const p=FPT.poly(q.k,q.rot,q.flip,0,0);return pts(p,([x,y])=>[over[0]+x*G.s,over[1]+y*G.s])}
-  if(q.at)return pts(P(q),toPx);
-  const[cx,cy]=slot(i),p=FPT.poly(q.k,q.rot,q.flip,0,0);return pts(p,([x,y])=>[cx+x*G.ts,cy+y*G.ts]);
-}
-function draw(){
-  if(!T)return;geo();
-  const C=env.colors,sol=T.sol.map(P);
-  let h=`<defs>${C.map((c,i)=>`<linearGradient id="tg${i}" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="color-mix(in srgb,${c} 80%,#fff)"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="color-mix(in srgb,${c} 78%,#000)"/></linearGradient>`).join('')}</defs>`;
-  // the figure: yellow outline only on its outer edge (thick yellow under, dark fill over)
-  h+=`<g class="tfo">${sol.map(p=>`<polygon points="${pts(p,toPx)}"/>`).join('')}</g><g class="tff">${sol.map(p=>`<polygon points="${pts(p,toPx)}"/>`).join('')}</g>`;
-  if(T.lines.length&&T.lv==0)h+=`<g class="tfl">${T.lines.map(j=>`<polygon points="${pts(sol[j],toPx)}"/>`).join('')}</g>`;
-  if(hint)h+=`<polygon class="tfh" points="${pts(P(T.sol[hint.j]),toPx)}"/>`;
-  // pieces: tray first, then board, the dragged one on top
-  const order=[...T.pcs.keys()].sort((a,b)=>(T.pcs[a].at-T.pcs[b].at)||(a==sel)-(b==sel));
-  for(const i of order){if(drag&&drag.live&&drag.i==i)continue;
-    h+=`<polygon class="tp${i==sel?' sel':''}${T.pcs[i].at?'':' tray'}" data-i="${i}" fill="url(#tg${i})" points="${piecePts(i)}"/>`}
-  if(drag&&drag.live)h+=`<polygon class="tp lift" fill="url(#tg${drag.i})" points="${piecePts(drag.i,drag.pos)}"/>`;
-  svg.innerHTML=h;
-  const left=T.pcs.filter(q=>!q.at).length;
-  env.msg(T.done?'':left?`${left} ${left==1?'brikke':'brikker'} igjen`:'Noe stemmer ikke helt ennå');
-  env.lvl(FPT.LV[T.lv].name);
-}
-// magnet: move the piece so its nearest corner lands on a corner of the figure or another piece
-function snap(i){
-  const q=T.pcs[i],p=P(q),R=.42;let best=null,bd=R;
-  const targets=T.sol.flatMap(P).concat(T.pcs.filter((o,j)=>o.at&&j!=i).flatMap(P));
-  for(const v of p)for(const t of targets){const d=Math.hypot(v[0]-t[0],v[1]-t[1]);if(d<bd){bd=d;best=[t[0]-v[0],t[1]-v[1]]}}
-  if(best){q.x+=best[0];q.y+=best[1]}
-}
-function check(){
-  if(T.pcs.some(q=>!q.at))return;
-  const c=FPT.cover(T.sol,T.pcs);if(c.miss>.012||c.out>.012)return;
-  T.done=true;sel=-1;solvedN[T.lv]=(solvedN[T.lv]||0)+1;try{localStorage.setItem(STKEY,JSON.stringify(solvedN))}catch(e){}
-  // lay the pieces exactly on the figure
-  for(const q of T.pcs){const m=T.sol.find(s=>s.k!=null&&FPT.TANS[s.k].id==FPT.TANS[q.k].id&&FPT.same(s,{...q,k:s.k}));if(m){q.x=m.x;q.y=m.y}}
-  save();draw();env.buzz([20,50,30,50,60]);
-  svg.classList.add('won');setTimeout(()=>svg.classList.remove('won'),900);
-  setTimeout(()=>env.win({ms:T.ms,n:7,solved:solvedN[T.lv],lvl:FPT.LV[T.lv].name}),env.motion?520:0);
-}
-function turn(i,flip){
-  const q=T.pcs[i];
-  if(flip)q.flip^=1,q.rot=(8-q.rot)%8;else q.rot=(q.rot+1)%8;
-  sel=i;clearHint();if(q.at)snap(i);env.buzz(6);save();draw();check();
-}
-// ---- hint: a piece of the figure nobody has put right yet ----
-const typ=k=>FPT.TANS[k].id;
-function matched(j){const s=T.sol[j];return T.pcs.some(q=>q.at&&typ(q.k)==typ(s.k)&&FPT.same(s,{...q,k:s.k}))}
-function clearHint(){if(hint){hint=null;env.hintHide()}}
-function showHint(){
-  if(T.done)return;
-  const open=T.sol.map((_,j)=>j).filter(j=>!matched(j));if(!open.length)return;
-  // biggest pieces first: they decide the most
-  const rank={L:0,M:1,P:2,Q:3,S:4};open.sort((a,b)=>rank[typ(T.sol[a].k)]-rank[typ(T.sol[b].k)]);
-  const j=open[0];
-  // the player's piece of that kind that is not already in a right place, tray first
-  const cand=T.pcs.map((q,i)=>i).filter(i=>typ(T.pcs[i].k)==typ(T.sol[j].k)&&!T.sol.some((s,jj)=>typ(s.k)==typ(T.pcs[i].k)&&T.pcs[i].at&&FPT.same(s,{...T.pcs[i],k:s.k})));
-  cand.sort((a,b)=>T.pcs[a].at-T.pcs[b].at);
-  hint={j,i:cand[0]};sel=hint.i;
-  env.hintShow(typ(T.sol[j].k)=='P'?'Den markerte brikken hører hjemme her. Den kan måtte speiles.':'Den markerte brikken hører hjemme her.','Legg den');
-  env.buzz(8);draw();
-}
-function doHint(){
-  if(!hint)return;const s=T.sol[hint.j],q=T.pcs[hint.i],tgt=P(s);
-  Object.assign(q,{rot:s.rot,flip:s.flip,x:s.x,y:s.y,at:true});
-  // pieces lying wrongly on that spot go back to the tray
-  T.pcs.forEach((o,i)=>{if(i!=hint.i&&o.at&&FPT.overlap(P(o),tgt)&&!T.sol.some(t=>typ(t.k)==typ(o.k)&&FPT.same(t,{...o,k:t.k})))o.at=false});
-  sel=hint.i;clearHint();env.buzz(14);save();draw();check();
-}
-// ---- pointer ----
-function down(e){
-  if(!T||T.done||drag)return;const el=e.target.closest('.tp');if(!el||el.classList.contains('lift'))return;
-  e.preventDefault();const i=+el.dataset.i,q=T.pcs[i];
-  const r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
-  const c=q.at?toPx([q.x,q.y]):slot(i),sc=q.at?1:G.s/G.ts;
-  drag={i,id:e.pointerId,x0:e.clientX,y0:e.clientY,gx:(px-c[0])*sc,gy:(py-c[1])*sc,live:false,touch:e.pointerType!='mouse'};
-  try{svg.setPointerCapture(e.pointerId)}catch(_){}
-}
-function move(e){
-  if(!drag||e.pointerId!==drag.id)return;
-  const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
-  if(!drag.live){if(dx*dx+dy*dy<64)return;drag.live=true;sel=drag.i;clearHint();env.buzz(5)}
-  const r=svg.getBoundingClientRect(),lift=drag.touch?G.s*1.3:0;
-  drag.pos=[e.clientX-r.left-drag.gx,e.clientY-r.top-drag.gy-lift];draw();
-}
-function up(e){
-  if(!drag||e.pointerId!==drag.id)return;
-  const d=drag;drag=null;
-  if(!d.live){if(e.type=='pointerup')turn(d.i,false);return}
-  const q=T.pcs[d.i];
-  if(e.type!='pointerup'||d.pos[1]>G.fh-G.s*.2){q.at=false;env.buzz(6)}
-  else{q.at=true;q.x=(Math.min(Math.max(d.pos[0],8),G.w-8)-G.ox)/G.s;q.y=(Math.max(d.pos[1],8)-G.oy)/G.s;snap(d.i);env.buzz(12)}
-  save();draw();check();
-}
-svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
-T=load();
-return{
-  fresh,draw,
-  show(){if(!T)fresh();draw()},
-  hide(){if(drag){drag=null;draw()}},
-  hint:showHint,doHint,hintX(){clearHint();draw()},
-  flip(){if(sel<0||T.done){env.msg('Trykk på en brikke først.');return}turn(sel,true)},
-  rot(){if(sel>=0&&!T.done)turn(sel,false)},
-  clear(){if(T.done)return;T.pcs.forEach(q=>q.at=false);sel=-1;clearHint();env.buzz(10);save();draw()},
-  tick(){if(T&&!T.done){T.ms+=1000;return T.ms}return null},
-  ms:()=>T?T.ms:0,done:()=>T&&T.done,lv:()=>T?T.lv:getLv(),setLv(l){try{localStorage.setItem(LVKEY,l)}catch(e){}},
-  solved:()=>Object.values(solvedN).reduce((a,b)=>a+b,0),
-  winStats:()=>({ms:T.ms,n:7,solved:solvedN[T.lv]||0,lvl:FPT.LV[T.lv].name})
-};
-};
-
 {
 // ---- Forge Placement: fill the yellow frame with all the pieces ----
 // Engine: polyomino library, generator (the frame is tiled while it is made, so a solution always exists), solver for hints.
@@ -2000,15 +1812,6 @@ const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e
 const{norm,rot,flip}=FPE;
 const stage=$('fpStage'),board=$('fpBoard'),tray=$('fpTray');
 let S=null,cs=40,m=20,sel=-1,drag=null,ghost=null,hint=null,timer=0,solvedN={};
-// mode: 'ruter' = fill a grid frame (this file), 'former' = tangram figures (placement-tangram.js)
-let mode='ruter';try{if(localStorage.getItem('forgeplacement.mode')=='former')mode='former'}catch(e){}
-const former=()=>mode=='former';
-const TAN=FPT.ui({buzz,motion,colors:COLORS.slice(0,7),
-  msg:t=>{$('fpMsg').textContent=t},lvl:t=>{$('fpLvl').textContent=t},
-  hintShow:(t,b)=>{$('fpHintText').textContent=t;$('fpHintDo').textContent=b;$('fpHint').hidden=false},
-  hintHide:()=>{$('fpHint').hidden=true},
-  win:w=>{if(document.body.dataset.view=='place')winCard(w)}});
-function applyMode(){$('fp').dataset.mode=mode;closeHint()}
 function winCard(w){$('fpWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Brikker<b>${w.n}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fpWinOv').hidden=false}
 
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
@@ -2064,7 +1867,7 @@ function draw(spin=-1){
   $('fpLvl').textContent=FPE.LV[S.lv].name;
 }
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function tick(){if(document.body.dataset.view!='place'||document.hidden||ovOpen())return;if(former()){const t=TAN.tick();if(t!=null)$('fpTime').textContent=fmt(t);return}if(S&&!S.done){S.ms+=1000;$('fpTime').textContent=fmt(S.ms)}}
+function tick(){if(document.body.dataset.view!='place'||document.hidden||ovOpen())return;if(S&&!S.done){S.ms+=1000;$('fpTime').textContent=fmt(S.ms)}}
 
 // ---- moves ----
 function placeAt(i,o,r,c){const p=S.pcs[i];p.o=o;p.at=[r,c];sel=i;clearHint();check()}
@@ -2123,11 +1926,11 @@ function showHint(){
   $('fpHintDo').textContent=hint.remove?'Ta den av':'Legg den';
   $('fpHint').hidden=false;buzz(8);draw();
 }
-$('fpHintBtn').onclick=()=>former()?TAN.hint():showHint();
-$('fpHintX').onclick=()=>{if(former())return TAN.hintX();clearHint();draw()};
-$('fpHintDo').onclick=()=>{if(former())return TAN.doHint();if(!hint)return;const h=hint;if(h.remove)toTray(h.i);else placeAt(h.i,h.o,h.r,h.c);buzz(14);save();draw()};
-$('fpFlip').onclick=()=>{if(former())return TAN.flip();if(sel<0||S.done){$('fpMsg').textContent='Trykk på en brikke først.';return}turn(sel,flip)};
-$('fpClear').onclick=()=>{if(former())return TAN.clear();if(S.done)return;S.pcs.forEach(p=>p.at=null);sel=-1;clearHint();buzz(10);save();draw()};
+$('fpHintBtn').onclick=showHint;
+$('fpHintX').onclick=()=>{clearHint();draw()};
+$('fpHintDo').onclick=()=>{if(!hint)return;const h=hint;if(h.remove)toTray(h.i);else placeAt(h.i,h.o,h.r,h.c);buzz(14);save();draw()};
+$('fpFlip').onclick=()=>{if(sel<0||S.done){$('fpMsg').textContent='Trykk på en brikke først.';return}turn(sel,flip)};
+$('fpClear').onclick=()=>{if(S.done)return;S.pcs.forEach(p=>p.at=null);sel=-1;clearHint();buzz(10);save();draw()};
 
 // ---- pointer: tap turns a piece, drag moves it ----
 function hitPiece(e){
@@ -2176,27 +1979,21 @@ const ovOpen=()=>!$('fpSetOv').hidden||!$('fpWinOv').hidden||!$('fpNewOv').hidde
 const closeOv=()=>{$('fpSetOv').hidden=true;$('fpWinOv').hidden=true;$('fpNewOv').hidden=true};
 const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
 function syncLvl(){const l=+$('fpLvlIn').value;[...$('fpTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
-let pend=mode;
-function syncMode(){[...$('fpMode').children].forEach(b=>b.setAttribute('aria-checked',b.dataset.m==pend))}
-$('fpMode').onclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.m==pend)return;pend=b.dataset.m;syncMode();$('fpLvlIn').value=pend=='former'?TAN.lv():(S?S.lv:getLv());syncLvl();buzz(8)};
-$('fpSetBtn').onclick=()=>{pend=mode;syncMode();$('fpVib').checked=vibOn();$('fpLvlIn').value=former()?TAN.lv():S.lv;syncLvl();$('fpSetOv').hidden=false};
+$('fpSetBtn').onclick=()=>{$('fpVib').checked=vibOn();$('fpLvlIn').value=S.lv;syncLvl();$('fpSetOv').hidden=false};
 $('fpLvlIn').oninput=()=>{syncLvl();buzz(4)};
 $('fpVib').onchange=()=>{const on=$('fpVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}
   const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
-const newLvl=()=>{const l=+$('fpLvlIn').value;if(pend=='former')TAN.setLv(l);else try{localStorage.setItem(LVKEY,l)}catch(e){}return l};
-function setMode(){const ch=pend!=mode;mode=pend;try{localStorage.setItem('forgeplacement.mode',mode)}catch(e){}if(ch){applyMode();show()}return ch}
-$('fpSetDone').onclick=()=>{const l=newLvl();setMode();$('fpSetOv').hidden=true;if(former()){if(l!=TAN.lv())newGame()}else if(l!=S.lv)fresh(l)};
-$('fpNewBtn').onclick=()=>{newLvl();setMode();$('fpSetOv').hidden=true;newGame()};
-function newGame(){if(former()){TAN.fresh();$('fpTime').textContent='0:00';return}fresh()}
+const newLvl=()=>{const l=+$('fpLvlIn').value;try{localStorage.setItem(LVKEY,l)}catch(e){}return l};
+$('fpSetDone').onclick=()=>{const l=newLvl();$('fpSetOv').hidden=true;if(l!=S.lv)fresh(l)};
+$('fpNewBtn').onclick=()=>{newLvl();$('fpSetOv').hidden=true;fresh()};
 $('fpCancel').onclick=closeOv;
 $('fpStart').onclick=()=>{closeOv();fresh()};
-$('fpNext').onclick=()=>{closeOv();newGame()};
+$('fpNext').onclick=()=>{closeOv();fresh()};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='place')return;
   if(e.key=='Escape'){if(!$('fpHint').hidden){clearHint();draw()}else closeOv()}
-  else if(former()){if(ovOpen())return;if(e.key=='r'||e.key=='R')TAN.rot();else if(e.key=='f'||e.key=='F')TAN.flip()}
   else if((e.key=='r'||e.key=='R')&&sel>=0&&!ovOpen()&&!S.done)turn(sel,rot);
   else if((e.key=='f'||e.key=='F')&&sel>=0&&!ovOpen()&&!S.done)turn(sel,flip)});
-addEventListener('resize',()=>{if(document.body.dataset.view!='place')return;if(former())TAN.draw();else if(S){layout();draw()}});
+addEventListener('resize',()=>{if(document.body.dataset.view!='place')return;if(S){layout();draw()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()});
 
 // hub picture: a frame half filled with pieces
@@ -2206,14 +2003,13 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&S)save()})
 }}
 
 try{solvedN=JSON.parse(localStorage.getItem(STKEY))||{}}catch(e){}
-function show(){applyMode();
-  if(former()){requestAnimationFrame(()=>{TAN.show();$('fpTime').textContent=fmt(TAN.ms());if(TAN.done())winCard(TAN.winStats())});return}
+function show(){
   if(!S)fresh();requestAnimationFrame(()=>{layout();draw();$('fpTime').textContent=fmt(S.ms);if(S.done)showWin()})}
 S=load();
 Object.defineProperty(window,'forgePlacement',{value:{
   show,
   hide(){if(drag){drag.el?.remove();drag=null;ghost=null}closeOv()},
-  stat(){const n=Object.values(solvedN).reduce((a,b)=>a+b,0)+TAN.solved();return(former()?'Former · ':'Ruter · ')+'Nivå: '+(former()?FPT.LV[TAN.lv()].name:S?FPE.LV[S.lv].name:FPE.LV[getLv()].name)+(n?' · Løst: '+n:'')}
+  stat(){const n=Object.values(solvedN).reduce((a,b)=>a+b,0);return'Nivå: '+(S?FPE.LV[S.lv].name:FPE.LV[getLv()].name)+(n?' · Løst: '+n:'')}
 }});
 setInterval(tick,1000);
 }
@@ -2221,20 +2017,328 @@ setInterval(tick,1000);
 
 </script>
 <script>
+// ---- Forge Shapes: the seven classic tangram pieces fill an organic silhouette (was mode "Former" in Forge Placement) ----
+// Geometry engine (also runs under node for tests). Units: small triangle legs = 1, whole set = area 8.
+const FPT=(()=>{
+const R2=Math.SQRT1_2,EPS=1e-6;
+// type, base polygon, colour index
+const TANS=[
+ {id:'L',p:[[0,0],[2,0],[0,2]]},{id:'L',p:[[0,0],[2,0],[0,2]]},
+ {id:'M',p:[[0,0],[2,0],[1,1]]},
+ {id:'S',p:[[0,0],[1,0],[0,1]]},{id:'S',p:[[0,0],[1,0],[0,1]]},
+ {id:'Q',p:[[0,0],[1,0],[1,1],[0,1]]},
+ {id:'P',p:[[0,0],[1,0],[2,1],[1,1]]}
+];
+const cen=p=>{let x=0,y=0;for(const v of p){x+=v[0];y+=v[1]}return[x/p.length,y/p.length]};
+// piece in place: rot in 45° steps, flip mirrors x, x/y = where its centroid goes
+function poly(k,rot,flip,x,y){
+  const b=TANS[k].p,c=cen(b),a=rot*Math.PI/4,ca=Math.cos(a),sa=Math.sin(a);
+  return b.map(([px,py])=>{let dx=px-c[0],dy=py-c[1];if(flip)dx=-dx;return[x+dx*ca-dy*sa,y+dx*sa+dy*ca]});
+}
+// strict overlap of two convex polygons (touching is fine)
+function overlap(A,B){
+  for(const P of[A,B])for(let i=0;i<P.length;i++){
+    const[x1,y1]=P[i],[x2,y2]=P[(i+1)%P.length],nx=y1-y2,ny=x2-x1;
+    let a0=1e9,a1=-1e9,b0=1e9,b1=-1e9;
+    for(const[x,y]of A){const d=x*nx+y*ny;a0=Math.min(a0,d);a1=Math.max(a1,d)}
+    for(const[x,y]of B){const d=x*nx+y*ny;b0=Math.min(b0,d);b1=Math.max(b1,d)}
+    const L=Math.hypot(nx,ny);if(a1<=b0+EPS*L||b1<=a0+EPS*L)return false;
+  }
+  return true;
+}
+// length of shared boundary between two polygons
+function contact(A,B){
+  let s=0;
+  for(let i=0;i<A.length;i++){const p=A[i],q=A[(i+1)%A.length],dx=q[0]-p[0],dy=q[1]-p[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    for(let j=0;j<B.length;j++){const r=B[j],t=B[(j+1)%B.length];
+      const c1=(r[0]-p[0])*uy-(r[1]-p[1])*ux,c2=(t[0]-p[0])*uy-(t[1]-p[1])*ux;if(Math.abs(c1)>1e-4||Math.abs(c2)>1e-4)continue;
+      const u1=(r[0]-p[0])*ux+(r[1]-p[1])*uy,u2=(t[0]-p[0])*ux+(t[1]-p[1])*uy;
+      s+=Math.max(0,Math.min(L,Math.max(u1,u2))-Math.max(0,Math.min(u1,u2)));}}
+  return s;
+}
+function inside(P,x,y){let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>y)!=(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)c=!c}return c}
+const bbox=ps=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const p of ps)for(const[x,y]of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return[x0,y0,x1,y1]};
+// sample grid used for holes and the win check
+function samples(ps,step=.125){const[x0,y0,x1,y1]=bbox(ps),out=[];for(let y=y0-step*2.37;y<y1+step*2;y+=step)for(let x=x0-step*2.61;x<x1+step*2;x+=step)out.push([x,y]);return out}
+function hasHole(ps){
+  const[x0,y0,x1,y1]=bbox(ps),st=.125,W=Math.ceil((x1-x0)/st)+4,H=Math.ceil((y1-y0)/st)+4,g=new Uint8Array(W*H);
+  for(let r=0;r<H;r++)for(let c=0;c<W;c++){const x=x0+(c-2+.41)*st,y=y0+(r-2+.43)*st;if(ps.some(p=>inside(p,x,y)))g[r*W+c]=1}
+  const st2=[0];g[0]=2;while(st2.length){const i=st2.pop(),r=i/W|0,c=i%W;for(const[a,b]of[[r+1,c],[r-1,c],[r,c+1],[r,c-1]])if(a>=0&&a<H&&b>=0&&b<W&&!g[a*W+b]){g[a*W+b]=2;st2.push(a*W+b)}}
+  let holes=0;for(let i=0;i<W*H;i++)if(!g[i])holes++;return holes>2;
+}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// levels: how compact the figure is, and how many piece lines are drawn inside it
+const LV=[{name:'Lett',spread:.2,lines:7,fill:[.6,1]},{name:'Middels',spread:.6,lines:0,fill:[.5,.68]},{name:'Vanskelig',spread:1,lines:0,fill:[.42,.58]},{name:'Ekspert',spread:1.6,lines:0,fill:[0,.48]}];
+function generate(lv){
+  const L=LV[lv];
+  for(let tries=0;tries<200;tries++){
+    const order=shuffle([0,1,2,3,4,5,6]),pl=[];
+    const first=order[0],r0=Math.random()*8|0;pl.push({k:first,rot:r0,flip:0,x:0,y:0,p:poly(first,r0,0,0,0)});
+    let ok=true;
+    for(const k of order.slice(1)){
+      let best=null,bs=-1e9;
+      const verts=pl.flatMap(q=>q.p);
+      for(let n=0;n<120;n++){
+        const rot=Math.random()*8|0,flip=TANS[k].id=='P'&&Math.random()<.5?1:0;
+        const base=poly(k,rot,flip,0,0),vi=base[Math.random()*base.length|0],t=verts[Math.random()*verts.length|0];
+        const x=t[0]-vi[0],y=t[1]-vi[1],p=base.map(([a,b])=>[a+x,b+y]);
+        if(pl.some(q=>overlap(p,q.p)))continue;
+        let ct=0;for(const q of pl)ct+=contact(p,q.p);if(ct<.9)continue;
+        const all=[...pl.map(q=>q.p),p],[x0,y0,x1,y1]=bbox(all),w=x1-x0,h=y1-y0;
+        if(Math.max(w,h)/Math.min(w,h)>1.7)continue;
+        // compact figures for easy levels, limbs and bumps for hard ones
+        const sc=ct*(1.6-L.spread)-(w*h)*(.25/(L.spread+.2))*.1+Math.random()*1.2*L.spread;
+        if(sc>bs){bs=sc;best={k,rot,flip,x:x,y:y,p}}
+      }
+      if(!best){ok=false;break}
+      const c=cen(best.p);best.x=c[0];best.y=c[1];pl.push(best);
+    }
+    if(!ok)continue;
+    const ps=pl.map(q=>q.p);if(hasHole(ps))continue;
+    // the figure must not just be the full square/rectangle on hard levels
+    const[x0,y0,x1,y1]=bbox(ps);if(lv>=2&&Math.abs((x1-x0)*(y1-y0)-8)<.01)continue;
+    const fill=8/((x1-x0)*(y1-y0));if(tries<150&&(fill<L.fill[0]||fill>L.fill[1]))continue;
+    for(const q of pl){q.x-=x0;q.y-=y0;q.p=q.p.map(([a,b])=>[a-x0,b-y0])}
+    return{lv,W:x1-x0,H:y1-y0,sol:pl.map(({k,rot,flip,x,y})=>({k,rot,flip,x,y}))};
+  }
+  return null;
+}
+// share of the figure covered, and area outside it, by the player's pieces
+function cover(sol,placed){
+  const S=sol.map(q=>poly(q.k,q.rot,q.flip,q.x,q.y)),P=placed.map(q=>poly(q.k,q.rot,q.flip,q.x,q.y));
+  let n=0,miss=0,out=0;
+  for(const[x,y]of samples(S.concat(P),.1)){const a=S.some(p=>inside(p,x,y)),b=P.some(p=>inside(p,x,y));if(a){n++;if(!b)miss++}else if(b)out++}
+  return{miss:miss/n,out:out/n};
+}
+const same=(a,b)=>{const A=poly(a.k,a.rot,a.flip,a.x,a.y),B=poly(b.k,b.rot,b.flip,b.x,b.y);return A.every(p=>B.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-3))};
+return{TANS,LV,poly,overlap,contact,inside,bbox,generate,cover,same,cen};
+})();
+if(typeof module!='undefined')module.exports=FPT;
+// ---- UI (browser only). env: {buzz,motion,colors,win(stats),msg(text),lvl(name),hintShow(text,doLabel),hintHide()} ----
+if(typeof document!='undefined')FPT.ui=function(env){
+const KEY='forgeshapes.v1',LVKEY='forgeshapes.lvl',STKEY='forgeshapes.solved';
+const svg=document.getElementById('fsTan'),NS='http://www.w3.org/2000/svg';
+let T=null,sel=-1,drag=null,hint=null,solvedN={},G={};
+try{solvedN=JSON.parse(localStorage.getItem(STKEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.sol)&&s.sol.length==7)return s}catch(e){}return null};
+const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 1};
+function fresh(lv=getLv()){
+  const P=FPT.generate(lv);if(!P)return;
+  const lines=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5).slice(0,FPT.LV[lv].lines);
+  // pieces start in the tray, turned at random
+  T={lv,W:P.W,H:P.H,sol:P.sol,lines,pcs:FPT.TANS.map((t,k)=>({k,rot:Math.random()*8|0,flip:0,x:0,y:0,at:false})),ms:0,done:false};
+  sel=-1;sKeep=0;clearHint();save();draw();
+}
+// geometry of the view. The tray shows the pieces at the same size as the figure (Bjørn 01:05),
+// packed in rows by their real outline so the figure gets as big as the screen allows (Bjørn 01:07).
+// The scale only shrinks during a puzzle (when a turned piece no longer fits), so nothing jumps around.
+let sKeep=0,wh='';
+const pb=i=>{const q=T.pcs[i];return FPT.bbox([FPT.poly(q.k,q.rot,q.flip,0,0)])};
+function pack(s,w){ // rows of tray pieces: returns {h, at:{i:[cx,cy] of the outline's centre, relative to tray top]}}
+  const gap=Math.max(10,s*.28),rows=[];let row=null;
+  for(let i=0;i<7;i++){if(T.pcs[i].at)continue;const[x0,y0,x1,y1]=pb(i),bw=(x1-x0)*s,bh=(y1-y0)*s;
+    if(!row||row.w+gap+bw>w){row={w:0,h:0,it:[]};rows.push(row)}else row.w+=gap;
+    row.it.push([i,row.w,bw,bh]);row.w+=bw;row.h=Math.max(row.h,bh)}
+  const at={};let y=0;
+  for(const r of rows){const x0=(w-r.w)/2;for(const[i,x,bw]of r.it)at[i]=[x0+x+bw/2,y+r.h/2];y+=r.h+gap}
+  return{h:Math.max(0,y-gap),at};
+}
+function fits(s,w,h){return T.W*s<=w-12&&T.H*s+pack(s,w-12).h+s*.5+18<=h&&[...Array(7).keys()].every(i=>{const[x0,,x1]=pb(i);return(x1-x0)*s<=w-12})}
+function geo(){
+  const w=svg.clientWidth,h=svg.clientHeight,k=w+'x'+h;
+  if(k!=wh){wh=k;sKeep=0}
+  let s=sKeep;
+  if(!s||!fits(s,w,h)){s=110;while(s>18&&!fits(s,w,h))s-=1;sKeep=s}
+  const tr=pack(s,w-12),th=tr.h+8,fh=h-th,ox=(w-T.W*s)/2,oy=Math.max(4,(fh-T.H*s)/2);
+  G={w,h,th,fh,s,ox,oy,ts:s,tr};return G;
+}
+// where a tray piece's centroid goes so that its outline sits centred in its place
+function trayC(i){const[x0,y0,x1,y1]=pb(i),c=G.tr.at[i]||[G.w/2,0];return[6+c[0]-(x0+x1)/2*G.s,G.fh+4+c[1]-(y0+y1)/2*G.s]}
+const P=q=>FPT.poly(q.k,q.rot,q.flip,q.x,q.y);
+const pts=(poly,f)=>poly.map(v=>f(v).map(n=>n.toFixed(1)).join(',')).join(' ');
+const toPx=([x,y])=>[G.ox+x*G.s,G.oy+y*G.s];
+function piecePts(i,over){ // over: drag position in px for the centroid
+  const q=T.pcs[i];
+  if(over){const p=FPT.poly(q.k,q.rot,q.flip,0,0);return pts(p,([x,y])=>[over[0]+x*G.s,over[1]+y*G.s])}
+  if(q.at)return pts(P(q),toPx);
+  const[cx,cy]=trayC(i),p=FPT.poly(q.k,q.rot,q.flip,0,0);return pts(p,([x,y])=>[cx+x*G.ts,cy+y*G.ts]);
+}
+function draw(){
+  if(!T)return;geo();
+  const C=env.colors,sol=T.sol.map(P);
+  let h=`<defs>${C.map((c,i)=>`<linearGradient id="tg${i}" x1="0" y1="0" x2=".8" y2="1"><stop offset="0" stop-color="color-mix(in srgb,${c} 80%,#fff)"/><stop offset=".45" stop-color="${c}"/><stop offset="1" stop-color="color-mix(in srgb,${c} 78%,#000)"/></linearGradient>`).join('')}</defs>`;
+  // the figure: yellow outline only on its outer edge (thick yellow under, dark fill over)
+  h+=`<g class="tfo">${sol.map(p=>`<polygon points="${pts(p,toPx)}"/>`).join('')}</g><g class="tff">${sol.map(p=>`<polygon points="${pts(p,toPx)}"/>`).join('')}</g>`;
+  if(T.lines.length&&T.lv==0)h+=`<g class="tfl">${T.lines.map(j=>`<polygon points="${pts(sol[j],toPx)}"/>`).join('')}</g>`;
+  if(hint)h+=`<polygon class="tfh" points="${pts(P(T.sol[hint.j]),toPx)}"/>`;
+  // pieces: tray first, then board, the dragged one on top
+  const order=[...T.pcs.keys()].sort((a,b)=>(T.pcs[a].at-T.pcs[b].at)||(a==sel)-(b==sel));
+  for(const i of order){if(drag&&drag.live&&drag.i==i)continue;
+    h+=`<polygon class="tp${i==sel?' sel':''}${T.pcs[i].at?'':' tray'}" data-i="${i}" fill="url(#tg${i})" points="${piecePts(i)}"/>`}
+  if(drag&&drag.live)h+=`<polygon class="tp lift" fill="url(#tg${drag.i})" points="${piecePts(drag.i,drag.pos)}"/>`;
+  svg.innerHTML=h;
+  const left=T.pcs.filter(q=>!q.at).length;
+  env.msg(T.done?'':left?`${left} ${left==1?'brikke':'brikker'} igjen`:'Noe stemmer ikke helt ennå');
+  env.lvl(FPT.LV[T.lv].name);
+}
+// magnet: move the piece so its nearest corner lands on a corner of the figure or another piece
+function snap(i){
+  const q=T.pcs[i],p=P(q),R=.42;let best=null,bd=R;
+  const targets=T.sol.flatMap(P).concat(T.pcs.filter((o,j)=>o.at&&j!=i).flatMap(P));
+  for(const v of p)for(const t of targets){const d=Math.hypot(v[0]-t[0],v[1]-t[1]);if(d<bd){bd=d;best=[t[0]-v[0],t[1]-v[1]]}}
+  if(best){q.x+=best[0];q.y+=best[1]}
+}
+function check(){
+  if(T.pcs.some(q=>!q.at))return;
+  const c=FPT.cover(T.sol,T.pcs);if(c.miss>.012||c.out>.012)return;
+  T.done=true;sel=-1;solvedN[T.lv]=(solvedN[T.lv]||0)+1;try{localStorage.setItem(STKEY,JSON.stringify(solvedN))}catch(e){}
+  // lay the pieces exactly on the figure
+  for(const q of T.pcs){const m=T.sol.find(s=>s.k!=null&&FPT.TANS[s.k].id==FPT.TANS[q.k].id&&FPT.same(s,{...q,k:s.k}));if(m){q.x=m.x;q.y=m.y}}
+  save();draw();env.buzz([20,50,30,50,60]);
+  svg.classList.add('won');setTimeout(()=>svg.classList.remove('won'),900);
+  setTimeout(()=>env.win({ms:T.ms,n:7,solved:solvedN[T.lv],lvl:FPT.LV[T.lv].name}),env.motion?520:0);
+}
+function turn(i,flip){
+  const q=T.pcs[i];
+  if(flip)q.flip^=1,q.rot=(8-q.rot)%8;else q.rot=(q.rot+1)%8;
+  sel=i;clearHint();if(q.at)snap(i);env.buzz(6);save();draw();check();
+}
+// ---- hint: a piece of the figure nobody has put right yet ----
+const typ=k=>FPT.TANS[k].id;
+function matched(j){const s=T.sol[j];return T.pcs.some(q=>q.at&&typ(q.k)==typ(s.k)&&FPT.same(s,{...q,k:s.k}))}
+function clearHint(){if(hint){hint=null;env.hintHide()}}
+function showHint(){
+  if(T.done)return;
+  const open=T.sol.map((_,j)=>j).filter(j=>!matched(j));if(!open.length)return;
+  // biggest pieces first: they decide the most
+  const rank={L:0,M:1,P:2,Q:3,S:4};open.sort((a,b)=>rank[typ(T.sol[a].k)]-rank[typ(T.sol[b].k)]);
+  const j=open[0];
+  // the player's piece of that kind that is not already in a right place, tray first
+  const cand=T.pcs.map((q,i)=>i).filter(i=>typ(T.pcs[i].k)==typ(T.sol[j].k)&&!T.sol.some((s,jj)=>typ(s.k)==typ(T.pcs[i].k)&&T.pcs[i].at&&FPT.same(s,{...T.pcs[i],k:s.k})));
+  cand.sort((a,b)=>T.pcs[a].at-T.pcs[b].at);
+  hint={j,i:cand[0]};sel=hint.i;
+  env.hintShow(typ(T.sol[j].k)=='P'?'Den markerte brikken hører hjemme her. Den kan måtte speiles.':'Den markerte brikken hører hjemme her.','Legg den');
+  env.buzz(8);draw();
+}
+function doHint(){
+  if(!hint)return;const s=T.sol[hint.j],q=T.pcs[hint.i],tgt=P(s);
+  Object.assign(q,{rot:s.rot,flip:s.flip,x:s.x,y:s.y,at:true});
+  // pieces lying wrongly on that spot go back to the tray
+  T.pcs.forEach((o,i)=>{if(i!=hint.i&&o.at&&FPT.overlap(P(o),tgt)&&!T.sol.some(t=>typ(t.k)==typ(o.k)&&FPT.same(t,{...o,k:t.k})))o.at=false});
+  sel=hint.i;clearHint();env.buzz(14);save();draw();check();
+}
+// ---- pointer ----
+// pieces can be grabbed a little outside their edge (Bjørn 01:07), but only close to them (01:08)
+function shown(i){const q=T.pcs[i];if(q.at)return P(q).map(toPx);const[cx,cy]=trayC(i);return FPT.poly(q.k,q.rot,q.flip,0,0).map(([x,y])=>[cx+x*G.s,cy+y*G.s])}
+function dist(p,x,y){if(FPT.inside(p,x,y))return 0;let d=1e9;for(let k=0;k<p.length;k++){const[ax,ay]=p[k],[bx,by]=p[(k+1)%p.length],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(ax+t*dx-x,ay+t*dy-y))}return d}
+function near(x,y){const R=Math.max(16,G.s*.3);let b=-1,bd=R;for(let i=0;i<7;i++){const d=dist(shown(i),x,y);if(d<bd||(d==0&&i==sel)){bd=d;b=i}}return b}
+function down(e){
+  if(!T||T.done||drag)return;
+  const r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
+  const el=e.target.closest('.tp:not(.lift)');let i=el?+el.dataset.i:near(px,py);
+  if(i<0){if(sel>=0||hint){sel=-1;clearHint();draw()}return} // a tap on the empty black selects nothing
+  e.preventDefault();const q=T.pcs[i];
+  const c=q.at?toPx([q.x,q.y]):trayC(i),sc=q.at?1:G.s/G.ts;
+  drag={i,id:e.pointerId,x0:e.clientX,y0:e.clientY,gx:(px-c[0])*sc,gy:(py-c[1])*sc,live:false,touch:e.pointerType!='mouse'};
+  try{svg.setPointerCapture(e.pointerId)}catch(_){}
+}
+function move(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+  if(!drag.live){if(dx*dx+dy*dy<64)return;drag.live=true;sel=drag.i;clearHint();env.buzz(5)}
+  const r=svg.getBoundingClientRect(),lift=drag.touch?G.s*1.3:0;
+  drag.pos=[e.clientX-r.left-drag.gx,e.clientY-r.top-drag.gy-lift];draw();
+}
+function up(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  const d=drag;drag=null;
+  if(!d.live){if(e.type=='pointerup')turn(d.i,false);return}
+  const q=T.pcs[d.i];
+  if(e.type!='pointerup'||d.pos[1]>G.fh-G.s*.2){q.at=false;env.buzz(6)}
+  else{q.at=true;q.x=(Math.min(Math.max(d.pos[0],8),G.w-8)-G.ox)/G.s;q.y=(Math.max(d.pos[1],8)-G.oy)/G.s;snap(d.i);env.buzz(12)}
+  save();draw();check();
+}
+svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+T=load();
+return{
+  fresh,draw,
+  show(){if(!T)fresh();draw()},
+  hide(){if(drag){drag=null;draw()}},
+  hint:showHint,doHint,hintX(){clearHint();draw()},
+  flip(){if(sel<0||T.done){env.msg('Trykk på en brikke først.');return}turn(sel,true)},
+  rot(){if(sel>=0&&!T.done)turn(sel,false)},
+  clear(){if(T.done)return;T.pcs.forEach(q=>q.at=false);sel=-1;clearHint();env.buzz(10);save();draw()},
+  tick(){if(T&&!T.done){T.ms+=1000;return T.ms}return null},
+  ms:()=>T?T.ms:0,done:()=>T&&T.done,lv:()=>T?T.lv:getLv(),setLv(l){try{localStorage.setItem(LVKEY,l)}catch(e){}},
+  solved:()=>Object.values(solvedN).reduce((a,b)=>a+b,0),
+  winStats:()=>({ms:T.ms,n:7,solved:solvedN[T.lv]||0,lvl:FPT.LV[T.lv].name})
+};
+};
+
+// ---- Forge Shapes view: header, tools, settings, win card ----
+if(typeof document!='undefined'&&document.getElementById('fs')){
+const $=id=>document.getElementById(id);
+const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA'];
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const ovOpen=()=>!$('fsSetOv').hidden||!$('fsWinOv').hidden;
+const closeOv=()=>{$('fsSetOv').hidden=true;$('fsWinOv').hidden=true};
+function winCard(w){$('fsWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Brikker<b>${w.n}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fsWinOv').hidden=false}
+const G=FPT.ui({buzz,motion,colors:COLORS,
+  msg:t=>{$('fsMsg').textContent=t},lvl:t=>{$('fsLvl').textContent=t},
+  hintShow:(t,b)=>{$('fsHintText').textContent=t;$('fsHintDo').textContent=b;$('fsHint').hidden=false},
+  hintHide:()=>{$('fsHint').hidden=true},
+  win:w=>{if(document.body.dataset.view=='shapes')winCard(w)}});
+const fresh=()=>{G.fresh();$('fsTime').textContent='0:00'};
+$('fsHintBtn').onclick=G.hint;$('fsHintX').onclick=G.hintX;$('fsHintDo').onclick=G.doHint;
+$('fsFlip').onclick=G.flip;$('fsClear').onclick=G.clear;
+const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
+function syncLvl(){const l=+$('fsLvlIn').value;[...$('fsTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
+$('fsSetBtn').onclick=()=>{$('fsVib').checked=vibOn();$('fsLvlIn').value=G.lv();syncLvl();$('fsSetOv').hidden=false};
+$('fsLvlIn').oninput=()=>{syncLvl();buzz(4)};
+$('fsVib').onchange=()=>{const on=$('fsVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}
+  const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('fsSetDone').onclick=()=>{const l=+$('fsLvlIn').value;$('fsSetOv').hidden=true;if(l!=G.lv()){G.setLv(l);fresh()}};
+$('fsNewBtn').onclick=()=>{G.setLv(+$('fsLvlIn').value);$('fsSetOv').hidden=true;fresh()};
+$('fsNext').onclick=()=>{closeOv();fresh()};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='shapes')return;
+  if(e.key=='Escape'){if(!$('fsHint').hidden)G.hintX();else closeOv()}
+  else if(!ovOpen()){if(e.key=='r'||e.key=='R')G.rot();else if(e.key=='f'||e.key=='F')G.flip()}});
+addEventListener('resize',()=>{if(document.body.dataset.view=='shapes')G.draw()});
+setInterval(()=>{if(document.body.dataset.view!='shapes'||document.hidden||ovOpen())return;const t=G.tick();if(t!=null)$('fsTime').textContent=fmt(t)},1000);
+// hub picture: a small figure made of the seven pieces
+{const pic=$('picShapes');if(pic){
+  const P=FPT.generate(0),sc=76/Math.max(P.W,P.H),dx=(88-P.W*sc)/2,dy=(88-P.H*sc)/2;
+  pic.innerHTML=`<svg viewBox="0 0 88 88" width="88" height="88">${P.sol.map((q,i)=>`<polygon points="${FPT.poly(q.k,q.rot,q.flip,q.x,q.y).map(([x,y])=>(dx+x*sc).toFixed(1)+','+(dy+y*sc).toFixed(1)).join(' ')}" fill="${COLORS[i]}" stroke="#0c0c0c" stroke-width="1.5" stroke-linejoin="round"/>`).join('')}</svg>`;
+}}
+Object.defineProperty(window,'forgeShapes',{value:{
+  show(){requestAnimationFrame(()=>{G.show();$('fsTime').textContent=fmt(G.ms());if(G.done())winCard(G.winStats())})},
+  hide(){G.hide();closeOv()},
+  stat(){const n=G.solved();return'Nivå: '+FPT.LV[G.lv()].name+(n?' · Løst: '+n:'')}
+}});
+}
+
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
-const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement'};
+const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes'};
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
 function show(v){
   if(v=='place'&&!document.getElementById('fp'))v='hub'; // Placement not built in yet
+  if(v=='shapes'&&!document.getElementById('fs'))v='hub';
   const was=document.body.dataset.view;
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
   if(was=='place'&&v!='place')window.forgePlacement?.hide();
+  if(was=='shapes'&&v!='shapes')window.forgeShapes?.hide();
   document.body.dataset.view=v;
   try{localStorage.setItem('forgegames.view',v)}catch(e){}
   if(v=='blast')window.forgeBlast?.show();
   if(v=='place')window.forgePlacement?.show();
+  if(v=='shapes')window.forgeShapes?.show();
   if(v=='hub')stats();
 }
 function go(v){
@@ -2265,11 +2369,12 @@ function stats(){
   $('stDuko').textContent=l?'Nivå: '+l:'';
   const b=window.forgeBlast?.best()||0;$('stBlast').textContent=b?'Rekord: '+b:'';
   if($('stPlace'))$('stPlace').textContent=window.forgePlacement?.stat()||'';
+  if($('stShapes'))$('stShapes').textContent=window.forgeShapes?.stat()||'';
 }
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='duko'||s=='blast'||s=='place'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='duko'||s=='blast'||s=='place'||s=='shapes'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
