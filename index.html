@@ -579,6 +579,95 @@ body:not([data-view=rummy])>#fr{display:none}
 .tile .pic.frpic .frc{position:absolute}
 .frstock{transition:scale var(--motion-fast) var(--ease)}.frstock:active{scale:.97}
 
+/* ---- Forge Assembly ---- */
+body:not([data-view=assembly])>#fa{display:none}
+#fa{--pw:min(calc(100vw - 16px),620px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fa>*{width:var(--pw)}
+#fa header{gap:4px}
+#fa h1.home{font-size:clamp(17px,5.2vw,26px);gap:7px;margin-right:auto;min-width:0}
+#fa h1.home b{letter-spacing:.03em}
+#fa h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.fapickb{width:44px;height:44px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;flex:none}
+.fapickb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.fabar{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--mute);min-height:18px}
+#faName{color:var(--ember);font-weight:600}
+.fastage{flex:1 1 auto;min-height:180px;position:relative;border-radius:16px;overflow:hidden;background:#121212;box-shadow:0 0 0 1px #222}
+#faSvg{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.fazoom{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:22px;border:1px solid var(--edge);background:#1a1a1acc;color:var(--ink);display:grid;place-items:center}
+.fazoom[hidden]{display:none}
+.fazoom svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.fazoom:not(.out) .pl{display:none}
+.famsg{position:absolute;left:50%;bottom:10px;translate:-50% 0;max-width:calc(100% - 20px);padding:8px 14px;border-radius:18px;background:#1a1a1aee;border:1px solid var(--edge);font-size:14px;text-align:center;animation:m-fade var(--motion-base) var(--ease);pointer-events:none}
+.famsg[hidden]{display:none}
+.famsg.bad{border-color:#D98A8A}
+.facap{flex:none;display:flex;gap:6px;align-items:flex-start;min-height:62px}
+.facap>div{flex:1;min-width:0}
+.facap p{margin:0}
+.facap .ask{font-size:clamp(16px,4.6vw,19px);font-weight:600;line-height:1.3;color:var(--ink)}
+.facap .fact{margin-top:4px;font-size:14px;line-height:1.35;color:var(--mute)}
+.facap .fact b{color:var(--ember);font-weight:600}
+.fasay{width:44px;height:44px;flex:none;border:0;border-radius:22px;background:transparent;color:var(--mute);display:grid;place-items:center;margin:-6px -6px 0 0}
+.fasay[hidden]{display:none}
+.fasay svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* tray */
+.fatray{flex:none;min-height:96px;display:flex;gap:8px;align-items:stretch}
+.fat{touch-action:none;cursor:grab;border:1px solid var(--edge);border-radius:14px;background:var(--panel);color:var(--ink);padding:6px;display:flex;align-items:center;gap:12px;transition:opacity var(--motion-base) var(--ease),border-color var(--motion-fast) var(--ease),scale var(--motion-fast) var(--ease)}
+.fat .th{display:grid;place-items:center;width:84px;height:84px;flex:none;border-radius:10px;background:#121212}
+.fat .th svg{width:76px;height:76px;overflow:visible}
+.fat.out{opacity:.25}
+.fat.one{flex:1;text-align:left;padding-right:14px}
+.fat .nm{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fat .nm b{font-size:17px;font-weight:700}
+.fat .nm small{font-size:13px;color:var(--mute)}
+.fat.tapc{flex:1;cursor:default}
+.fat.tapc>svg{width:84px;height:60px;fill:var(--ember);flex:none}
+.faroll{flex:1;min-width:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;padding:1px;align-content:start}
+.faroll .fat{padding:3px;border-radius:12px}
+.faroll .fat .th{width:100%;height:auto;aspect-ratio:1;border-radius:9px}
+.faroll .fat .th svg{width:88%;height:88%}
+.fat.hl{border-color:var(--ember);box-shadow:0 0 0 1px var(--ember)}
+.fahint{flex:none;width:58px;border:1px solid var(--ember);border-radius:14px;background:transparent;color:var(--ember);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.fahint[hidden]{display:none}
+.fahint svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* the part under the finger */
+#faDrag{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:6;overflow:visible}
+#faDrag[hidden]{display:none}
+#faDT{filter:drop-shadow(0 6px 8px #000c)}
+/* stage pieces */
+#faSvg .fa-p{transition:opacity var(--motion-base) var(--ease)}
+#faSvg .fa-p:not(.in){opacity:0;pointer-events:none}
+#faSvg .fa-p.in.just{animation:fajust var(--motion-slow) var(--ease)}
+@keyframes fajust{0%{filter:brightness(1.7)}100%{filter:none}}
+.fa-lit,.fa-unlit,.fa-rot,.fa-hand{transition:opacity var(--motion-slow) var(--ease),transform var(--motion-slow) var(--ease)}
+.fa-lit:not(.on),.fa-unlit.on{opacity:0}
+#faSvg .fa-p.fa-lit.in:not(.on){opacity:0}
+.fa-rot.on{transform:rotate(var(--r))}
+.fa-hand{transform:rotate(var(--a))}
+.fa-ring{fill:#F9A80022;stroke:var(--ember);stroke-width:2.5;stroke-dasharray:6 5;vector-effect:non-scaling-stroke}
+.fa-tap{fill:var(--ember);stroke:#111;stroke-width:.8;pointer-events:none}
+/* picker */
+.card.fapick{width:min(100%,560px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
+.fagrid{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:0 0 14px;padding:1px}
+.fapk{border:1px solid var(--edge);border-radius:14px;background:#121212;color:var(--ink);padding:8px;display:flex;flex-direction:column;align-items:stretch;gap:6px;text-align:left}
+.fapk.big{grid-column:1/-1}
+.fapk.cur{border-color:var(--ember)}
+.fapk .pv{display:block;height:88px}
+.fapk.big .pv{height:120px}
+.fapk .pv svg{width:100%;height:100%}
+.fapk .nm{font-weight:600;font-size:15px;display:flex;gap:6px;align-items:center}
+.fapk .nm i{font-style:normal;color:var(--ember);font-size:14px}
+.fapk small{color:var(--mute);font-size:12px;margin-top:-4px}
+.faseg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:0 0 14px}
+.faseg button{min-height:48px;border:1px solid var(--edge);border-radius:12px;background:transparent;color:var(--ink);font-size:15px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.15}
+.faseg button small{font-size:12px;font-weight:500;color:var(--mute)}
+.faseg button.on{border-color:var(--ember);background:#F9A80014;color:var(--ember)}
+.faparts{display:flex;flex-wrap:wrap;gap:6px;margin:-6px 0 16px}
+.faparts span{padding:4px 10px;border-radius:12px;background:#262626;font-size:13px}
+#faEndStats[hidden]{display:none}
+#faEndOv .card{max-height:calc(100dvh - 32px);overflow:auto}
+.tile .pic.fapic{background:#121212}
+.tile .pic.fapic svg{width:100%;height:100%}
+
 /* ---- Forge Puzzle (jigsaw) ---- */
 body:not([data-view=puzzle])>#pz{display:none}
 #pz{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -662,12 +751,16 @@ body:not([data-view=puzzle])>#pz{display:none}
       <span class="pic frpic" id="picRummy"></span>
       <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Legg ut serier og like kort, legg på hos andre, først til 500.</p><span class="st" id="stRummy"></span></span>
     </button>
+    <button type="button" class="tile" data-go="assembly">
+      <span class="pic fapic" id="picAssembly"></span>
+      <span><h2>Forge<b>Assembly</b></h2><p>Bygg en bil, en TV, en PC og mye mer, del for del. Lær hva delene heter og hva de gjør.</p><span class="st" id="stAssembly"></span></span>
+    </button>
     <button type="button" class="tile" data-go="puzzle">
       <span class="pic pzpic" id="picPuzzle"></span>
       <span><h2>Forge<b>Puzzle</b></h2><p>Puslespill med maskiner. Dra brikkene på plass til bildet er helt.</p><span class="st" id="stPuzzle"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.23 · 17.12.2026 00:34</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.24 · 17.12.2026 00:45</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1041,6 +1134,67 @@ body:not([data-view=puzzle])>#pz{display:none}
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="frNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<section id="fa" aria-label="Forge Assembly">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Assembly</b></span></h1>
+    <button type="button" class="fapickb" id="faPickBtn" aria-label="Velg hva du vil bygge"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+    <button type="button" class="gear" id="faSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fabar"><span id="faName"></span><span id="faStep"></span></div>
+  <div class="fastage">
+    <svg id="faSvg" preserveAspectRatio="xMidYMid meet" aria-label="Arbeidsbenk"></svg>
+    <button type="button" class="fazoom" id="faZoom" aria-label="Zoom inn og ut" hidden><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M7.5 10.5h6"/><path class="pl" d="M10.5 7.5v6"/></svg></button>
+    <div class="famsg" id="faMsg" hidden></div>
+  </div>
+  <div class="facap">
+    <div><p class="ask" id="faAsk"></p><p class="fact" id="faFact" hidden></p></div>
+    <button type="button" class="fasay" id="faSay" aria-label="Les opp"><svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg></button>
+  </div>
+  <div class="fatray" id="faTray"></div>
+</section>
+<svg id="faDrag" aria-hidden="true" hidden></svg>
+
+<div class="ov" id="faNewOv" hidden>
+  <div class="card fapick">
+    <h2>Hva vil du bygge?</h2>
+    <div class="faseg" id="faModes" role="radiogroup" aria-label="Spillemåte"></div>
+    <div class="fagrid" id="faGrid"></div>
+    <div class="row"><button type="button" id="faPickClose">Lukk</button></div>
+  </div>
+</div>
+
+<div class="ov" id="faSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="faVib">Vibrasjon<input type="checkbox" class="sw" id="faVib" checked></label>
+    <label class="set" for="faSpeak" id="faSpeakRow">Les opp teksten<input type="checkbox" class="sw" id="faSpeak"></label>
+    <div class="set stl">Spillemåte</div>
+    <div class="faseg" id="faSetModes" role="radiogroup" aria-label="Spillemåte"></div>
+    <p class="note">Lær: én del om gangen, og en gul skygge viser hvor den skal. Mester: alle delene ligger klare uten navn. Finn den riktige og sett den på plass.</p>
+    <div class="row">
+      <button type="button" id="faRestart">Start på nytt</button>
+      <button type="button" class="pri" id="faSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="faEndOv" hidden>
+  <div class="card">
+    <h2 class="won" id="faEndTitle">Ferdig!</h2>
+    <p id="faEndText"></p>
+    <div class="faparts" id="faEndParts"></div>
+    <div class="big" id="faEndStats"></div>
+    <div class="endlvl">
+      <div class="set stl">Neste gang</div>
+      <div class="faseg" id="faEndModes" role="radiogroup" aria-label="Spillemåte for neste"></div>
+    </div>
+    <div class="row">
+      <button type="button" id="faEndPick">Velg ting</button>
+      <button type="button" class="pri" id="faNext">Neste</button>
     </div>
   </div>
 </div>
@@ -3824,6 +3978,550 @@ Object.defineProperty(window,'forgeRummy',{value:{
 
 </script>
 <script>
+// ---- Forge Assembly: the things to build, all drawn here as SVG (no images, no CDN) ----
+// Each thing: vb = whole view [x,y,w,h]; under/over = fixed drawing below/above the parts;
+// steps in build order. t:'p' = a part to drag in place, t:'t' = tap on the ring (hit) to do something.
+// svg = the part drawn where it belongs. cam = zoomed view for the step (else vb).
+// Elements with data-f="flag" get class "on" while that flag is set: .rot turns by --r, .lit fades in, .unlit fades out, .xr goes see-through.
+// hide:'flag' on a part = only visible while that flag is set (engine bay parts while the bonnet is open).
+const FA_ITEMS=(()=>{
+const f=n=>+n.toFixed(2);
+const R=(x,y,w,h,fill,rx=0,ex='')=>`<rect x="${f(x)}" y="${f(y)}" width="${f(w)}" height="${f(h)}"${rx?` rx="${rx}"`:''} fill="${fill}" ${ex}/>`;
+const C=(cx,cy,r,fill,ex='')=>`<circle cx="${f(cx)}" cy="${f(cy)}" r="${f(r)}" fill="${fill}" ${ex}/>`;
+const P=(d,fill,ex='')=>`<path d="${d}" fill="${fill}" ${ex}/>`;
+const L=(x1,y1,x2,y2,st,w=1,ex='')=>`<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${st}" stroke-width="${w}" stroke-linecap="round" ${ex}/>`;
+const T=(x,y,s,size,fill,ex='')=>`<text x="${x}" y="${y}" font-size="${size}" fill="${fill}" font-family="Inter,system-ui,sans-serif" font-weight="700" text-anchor="middle" ${ex}>${s}</text>`;
+const OL='stroke="#0d0d0d" stroke-width="1"';
+const pt=(cx,cy,r,a)=>[cx+r*Math.cos(a*Math.PI/180),cy+r*Math.sin(a*Math.PI/180)];
+// ring segment between radii r1<r2 from angle a1 to a2 (degrees, clockwise on screen)
+const arcBlock=(cx,cy,r1,r2,a1,a2)=>{const[a,b]=pt(cx,cy,r2,a1),[c,d]=pt(cx,cy,r2,a2),[e,g]=pt(cx,cy,r1,a2),[h,i]=pt(cx,cy,r1,a1),lg=a2-a1>180?1:0;
+  return`M${f(a)},${f(b)} A${r2},${r2} 0 ${lg} 1 ${f(c)},${f(d)} L${f(e)},${f(g)} A${r1},${r1} 0 ${lg} 0 ${f(h)},${f(i)} Z`};
+const zig=(x,y1,y2,w,n)=>{let d=`M${x},${y1}`;const s=(y2-y1)/n;for(let k=0;k<n;k++)d+=` L${f(x+(k%2?-w:w))},${f(y1+s*(k+.5))}`;return d+` L${x},${y2}`};
+const Y='#F9A800',YD='#B67B00',K='#1c1c1c',M1='#C9CDD1',M2='#8E949A',M3='#5E646A',PCB='#3E6B57',PCB2='#4F8069',GL='#22303B',RED='#C94F3D',BL='#7FA3C4',GR='#79B39E';
+
+// ---------- BIL ----------
+const car=(()=>{
+  const FR=[300,165],RR=[110,165];
+  const arch=([x])=>`M${x-30},168 A30,30 0 0 1 ${x+30},168 Z`;
+  const body='M52,168 L52,138 Q53,124 68,121 L128,116 L163,86 Q170,80 182,80 L248,80 Q260,80 268,88 L294,113 L336,119 Q352,122 353,138 L353,160 Q353,168 345,168 L331,168 A31,31 0 0 0 269,168 L141,168 A31,31 0 0 0 79,168 Z';
+  const hub=([x,y])=>C(x,y,5,M3)+C(x,y,2,'#333');
+  const shock=([x,y])=>`<g transform="rotate(-10 ${x-6} ${y-2})">${R(x-9,y-15,6,14,M3,1.5,OL)}${R(x-7,y-25,2,11,M1)}${P(zig(x-6,y-24,y-8,5,7),'none',`stroke="#D98C4A" stroke-width="2" stroke-linejoin="round"`)}${R(x-11,y-27,10,3,M2,1,OL)}${R(x-10,y-3,8,3,M2,1,OL)}</g>`;
+  const disc=([x,y])=>C(x,y,15,'#B7BCC1','stroke="#6d7379" stroke-width="1"')+C(x,y,12.2,'none','stroke="#9aa0a6" stroke-width=".7" stroke-dasharray="1.2 2.2"')+C(x,y,7,'#7c8288')+[0,72,144,216,288].map(a=>{const[p,q]=pt(x,y,4.3,a-90);return C(p,q,1.1,'#dfe2e4')}).join('');
+  const caliper=([x,y])=>P(arcBlock(x,y,10.5,17.8,198,252),RED,'stroke="#6e2318" stroke-width="1" stroke-linejoin="round"')+(()=>{const[p,q]=pt(x,y,14,212),[r,s]=pt(x,y,14,238);return C(p,q,1.2,'#e9e9e9')+C(r,s,1.2,'#e9e9e9')})();
+  const wheel=([x,y])=>C(x,y,21.8,'none','stroke="#202020" stroke-width="8.6"')+C(x,y,25.4,'none','stroke="#2c2c2c" stroke-width="1.2" stroke-dasharray="2 1.6"')+C(x,y,18.2,'none','stroke="#333" stroke-width=".8"')
+    +C(x,y,16.4,'none',`stroke="${M1}" stroke-width="2.2"`)+[0,72,144,216,288].map(a=>{const[p,q]=pt(x,y,15.5,a-90);return L(x,y,p,q,M1,3.4)}).join('')+C(x,y,5.4,M1,'stroke="#9aa0a6" stroke-width=".8"');
+  const bolts=([x,y])=>`<g class="fa-lit" data-f="bolts${x}">${[0,72,144,216,288].map(a=>{const[p,q]=pt(x,y,3.3,a-90);return C(p,q,.95,Y,'stroke="#5a3d00" stroke-width=".4"')}).join('')}</g>`;
+  const corner=(W,pre,cam,full)=>[
+    ...(full?[{t:'p',name:'Støtdemper',def:'støtdemperen',ask:'Sett støtdemperen inn i hjulbuen.',fact:'Støtdemperen og fjæra tar imot humpene i veien, så bilen ikke hopper.',svg:shock(W),cam}]:[]),
+    {t:'p',name:'Bremseskive',def:'bremseskiva',ask:'Sett bremseskiva på hjulnavet.',fact:'Bremseskiva sitter fast på hjulnavet og snurrer rundt sammen med hjulet.',svg:disc(W),cam},
+    {t:'p',name:'Bremsekaliper',def:'bremsekaliperen',ask:'Sett bremsekaliperen over kanten på skiva.',fact:'Når du bremser, klemmer kaliperen to klosser mot skiva. Da stopper hjulet.',svg:caliper(W),cam},
+    {t:'p',name:'Hjul',def:'hjulet',ask:'Sett hjulet på.',fact:'Dekket er av gummi og fylt med luft. Felgen er metallet i midten. Gjennom hullene i felgen ser du bremsen.',svg:wheel(W),cam},
+    {t:'t',name:'Hjulbolter',ask:'Trykk på midten av hjulet for å skru fast boltene.',fact:'Fem bolter holder hjulet fast. De må skrus godt til, ellers kan hjulet løsne.',hit:[[W[0],W[1],14]],set:{['bolts'+W[0]]:1},cam,show:bolts(W)}
+  ];
+  const camF=[248,118,104,76],camR=[58,118,104,76],camE=[256,74,104,84];
+  const bay='M276,117 L336,122 Q347,125 347,136 L347,146 L331,146 Q320,135 300,135 Q281,135 272,146 L272,120 Z';
+  const under=L(18,191,382,191,'#2a2a2a',1.5)+P(arch(FR),'#0b0b0b')+P(arch(RR),'#0b0b0b')+hub(FR)+hub(RR)
+    +`<g class="fa-unlit" data-f="down">${[150,255].map(x=>P(`M${x-11},190 L${x-6},172 L${x+6},172 L${x+11},190 Z`,Y,'stroke="#0d0d0d" stroke-width="1"')+L(x-8.5,183,x+8.5,183,'#111',2.2)+R(x-8,168.5,16,4,'#333',1)).join('')}</g>`
+    +P(body,Y,`stroke="${YD}" stroke-width="1.2" stroke-linejoin="round"`)
+    +P('M134,114 L166,89 Q171,85 180,85 L212,85 L212,114 Z',GL)+P('M218,85 L247,85 Q257,85 264,92 L287,114 L218,114 Z',GL)
+    +P('M140,110 L164,91',`none`,'stroke="#3a4b58" stroke-width="2.5" stroke-linecap="round"')
+    +L(215,84,215,166,YD,1.2)+L(131,118,131,150,YD,1)+L(270,116,270,150,YD,1)+R(196,123,12,3,'#3a3a3a',1.5)+R(252,123,12,3,'#3a3a3a',1.5)
+    +R(48,148,10,14,K,3)+R(344,146,11,14,K,3)+R(142,160,126,8,'#2a2a2a',2)
+    +R(51,126,5,12,'#7a2a22',1.5)+R(40,162,10,3.5,M3,1.5)+R(342,125,10,8,'#2b2b2b',2.5)
+    +`<g class="fa-lit" data-f="bonnet">${P(bay,'#0b0b0b','stroke="#2b2b2b" stroke-width="1"')}</g>`;
+  const over=`<g class="fa-rot" data-f="bonnet" style="--r:-36deg;transform-origin:292px 112px">${P('M291,110 L337,116.5 Q350,119 352,126 L348,127.5 Q345,122.5 335,121.5 L291,115.5 Z',Y,`stroke="${YD}" stroke-width="1.1" stroke-linejoin="round"`)}</g>`
+    +`<g class="fa-lit" data-f="on">${P('M352,126 L398,108 L398,156 L352,134 Z',Y,'opacity=".28"')}${R(51,126,5,12,'#ff6a55',1.5)}${C(51,132,9,'#ff6a55','opacity=".25"')}${C(30,160,5,'#8a8a8a','opacity=".45"')}${C(22,154,7,'#8a8a8a','opacity=".3"')}${C(12,146,9,'#8a8a8a','opacity=".18"')}</g>`;
+  const engine=R(288,124,36,12,'#7d838a',2,OL)+R(290,118,31,8,'#2a2a2a',2.5,OL)+[296,302,308,314].map(x=>L(x,120,x,124,'#4a4a4a',1.4)).join('')+T(305.5,124.6,'V6',4.2,Y)+C(327,130,4.2,M1,OL)+C(327,130,1.5,M3)+P('M323,127 L314,127',`none`,'stroke="#111" stroke-width="1.6"')+R(292,136,26,4,M3,1);
+  const radiator=R(335,121,8,23,M3,1.5,OL)+[125,129,133,137,141].map(y=>L(336.5,y,341.5,y,M2,1)).join('');
+  const battery=R(275,123,12,10,'#202020',1.5,OL)+R(277,120.5,3,2.5,RED,.6)+R(282,120.5,3,2.5,M2,.6)+L(279,127.5,283,127.5,Y,1)+L(281,125.5,281,129.5,Y,1);
+  const light=P('M342,125 L351,125.5 Q353.5,129 352,133 L342,133 Z','#E9EEF2','stroke="#2b2b2b" stroke-width="1"')+C(346.5,129,2.2,'#fff','opacity=".9"');
+  const steer=`<g transform="rotate(-18 258 103)">${`<ellipse cx="258" cy="103" rx="5" ry="9" fill="none" stroke="${M1}" stroke-width="2"/>`}${L(258,95,258,111,M1,1.2)}${L(253,103,263,103,M1,1.2)}</g>`+L(260,105,272,112,M2,2);
+  return{id:'bil',name:'Bil',big:true,vb:[0,40,400,170],under,over,
+    intro:'Bilen står på bukker. Vi starter med hjulet foran.',
+    end:'Bilen er ferdig og motoren går!',
+    steps:[
+      ...corner(FR,'f',camF,true),
+      ...corner(RR,'r',camR,false),
+      {t:'t',name:'Bukker',ask:'Trykk på en bukk for å ta den bort.',fact:'Bukkene holdt bilen oppe mens vi skrudde. Nå står den på egne hjul.',hit:[[150,181,16],[255,181,16]],set:{down:1},cam:null},
+      {t:'t',name:'Panser',ask:'Trykk på panseret for å åpne det.',fact:'Under panseret foran er motorrommet.',hit:[[322,118,13]],set:{bonnet:1},cam:camE},
+      {t:'p',name:'Motor',def:'motoren',ask:'Sett motoren ned i motorrommet.',fact:'Motoren lager kraften som får hjulene til å gå rundt.',svg:engine,cam:camE,hide:'bonnet'},
+      {t:'p',name:'Kjøler',def:'kjøleren',ask:'Sett kjøleren helt foran.',fact:'Motoren blir varm. Kjøleren foran bruker vinden til å kjøle den ned.',svg:radiator,cam:camE,hide:'bonnet'},
+      {t:'p',name:'Batteri',def:'batteriet',ask:'Sett batteriet bak motoren.',fact:'Batteriet gir strøm til å starte motoren og til lysene og radioen.',svg:battery,cam:camE,hide:'bonnet'},
+      {t:'t',name:'Lukk panseret',ask:'Trykk på panseret for å lukke det.',fact:'Panseret beskytter motoren mot regn og skitt.',hit:[[338,90,14]],set:{bonnet:0},cam:camE},
+      {t:'p',name:'Frontlykt',def:'frontlykta',ask:'Sett frontlykta foran på bilen.',fact:'Lyktene lyser opp veien, og andre ser deg i mørket.',svg:light,cam:null},
+      {t:'p',name:'Ratt',def:'rattet',ask:'Sett rattet inn foran førersetet.',fact:'Når du vrir på rattet, svinger forhjulene.',svg:steer,cam:null},
+      {t:'t',name:'Start',ask:'Trykk på bilen for å starte den.',fact:'',hit:[[200,128,22]],set:{on:1},cam:null}
+    ]};
+})();
+
+// ---------- TV ----------
+const tv=(()=>{
+  const X=40,Yt=24,W=220,H=136;
+  const back=R(X,Yt,W,H,'#2a2d31',6,'stroke="#3a3e43" stroke-width="1.2"')+[0,1,2,3,4,5,6].map(k=>R(X+70+k*12,Yt+10,6,18,'#1d1f22',2)).join('')+C(X+20,Yt+20,3,'#1d1f22')+C(X+W-20,Yt+20,3,'#1d1f22')+C(X+20,Yt+H-20,3,'#1d1f22')+C(X+W-20,Yt+H-20,3,'#1d1f22');
+  const chips=(x,y)=>R(x,y,14,14,'#1a1a1a',1.5)+R(x+3,y+3,8,8,'#2b2b2b',1);
+  const main=R(70,90,74,52,PCB,3,OL)+chips(80,100)+chips(100,100)+R(122,98,14,26,'#1a1a1a',1.5)+[0,1,2,3,4,5].map(k=>L(80+k*5,124,80+k*5,134,Y,1.4)).join('')+R(70,130,8,10,M2,1);
+  const psu=R(156,90,74,52,PCB2,3,OL)+C(172,106,7,'#2a4a8a','stroke="#111" stroke-width="1"')+C(172,106,4,'#3a5a9a')+C(190,106,5,'#2a4a8a','stroke="#111"')+R(200,98,20,18,'#ddd',2,OL)+R(203,101,14,12,'#c48a3a',1)+R(166,122,50,12,'#222',2)+L(168,128,214,128,M2,1,'stroke-dasharray="2 2"');
+  const leds=[0,1,2,3].map(k=>R(X+10,Yt+18+k*30,W-20,8,'#e6e6e6',2,OL)+Array.from({length:13},(_,j)=>C(X+22+j*15.5,Yt+22+k*30,2.2,Y)).join('')).join('');
+  const diff=R(X+4,Yt+4,W-8,H-8,'#E9EEF2',4,'opacity=".93"')+R(X+4,Yt+4,W-8,H-8,'none',4,'stroke="#c7ccd1" stroke-width="1.5"');
+  const lcd=R(X+4,Yt+4,W-8,H-8,'#0f1418',4)+P(`M${X+4},${Yt+4} L${X+110},${Yt+4} L${X+60},${Yt+H-4} L${X+4},${Yt+H-4} Z`,'#ffffff','opacity=".05"');
+  const frame=P(`M${X-4},${Yt-4} h${W+8} v${H+10} h${-W-8} Z M${X+4},${Yt+4} v${H-8} h${W-8} v${-H+8} Z`,'#191919','fill-rule="evenodd" stroke="#333" stroke-width="1"')+C(X+W/2,Yt+H+1.5,1.6,'#c33');
+  const foot=R(141,Yt+H+6,18,24,'#222',2,OL)+R(110,Yt+H+28,80,7,'#2a2a2a',3.5,OL);
+  const cable=P(`M175,${Yt+H+6} C180,${Yt+H+30} 220,${Yt+H+30} 236,${Yt+H+24}`,'none','stroke="#111" stroke-width="3" stroke-linecap="round"')+R(234,Yt+H+18,12,10,'#e6e6e6',2,OL)+L(246,Yt+H+21,251,Yt+H+21,M2,1.6)+L(246,Yt+H+25,251,Yt+H+25,M2,1.6);
+  const pic=`<g class="fa-lit" data-f="on"><clipPath id="faTvC"><rect x="${X+4}" y="${Yt+4}" width="${W-8}" height="${H-8}" rx="4"/></clipPath><g clip-path="url(#faTvC)">${R(X+4,Yt+4,W-8,H-8,'#7FA3C4')}${C(X+170,Yt+40,14,Y)}${P(`M${X},${Yt+H} L${X+60},${Yt+60} L${X+100},${Yt+100} L${X+140},${Yt+70} L${X+W},${Yt+H} Z`,'#4f7a66')}${P(`M${X+48},${Yt+73} L${X+60},${Yt+60} L${X+72},${Yt+73} Z`,'#e8eef2')}${R(X+4,Yt+H-26,W-8,22,'#3e6b57')}</g></g>`;
+  return{id:'tv',name:'TV',vb:[20,10,260,200],under:L(20,196,280,196,'#2a2a2a',1.5),over:pic,intro:'Vi bygger en TV fra baksiden og fram.',end:'TV-en er ferdig og viser bilde!',
+    steps:[
+      {t:'p',name:'Bakdeksel',def:'bakdekselet',ask:'Legg bakdekselet på plass.',fact:'Bakdekselet er baksiden av TV-en. Hullene slipper ut varme.',svg:back},
+      {t:'p',name:'Hovedkort',def:'hovedkortet',ask:'Sett hovedkortet til venstre.',fact:'Hovedkortet er TV-ens hjerne. Det tar imot bildet fra antenne, internett eller spillkonsoll.',svg:main},
+      {t:'p',name:'Strømkort',def:'strømkortet',ask:'Sett strømkortet til høyre.',fact:'Strømkortet gjør strømmen fra veggen om til den strømmen TV-en trenger.',svg:psu},
+      {t:'p',name:'Baklys',def:'baklyset',ask:'Legg baklyset over kortene.',fact:'Bak skjermen sitter rader med små lys, LED. De lyser opp bildet bakfra.',svg:leds},
+      {t:'p',name:'Lysplate',def:'lysplata',ask:'Legg lysplata over lysene.',fact:'Lysplata sprer lyset jevnt, så hele skjermen blir like lys.',svg:diff},
+      {t:'p',name:'Skjerm',def:'skjermen',ask:'Legg skjermen øverst.',fact:'Skjermen har millioner av små prikker, piksler. Hver prikk kan bli rød, grønn eller blå. Sammen blir de et bilde.',svg:lcd},
+      {t:'p',name:'Ramme',def:'rammen',ask:'Sett rammen rundt.',fact:'Rammen holder alt sammen og beskytter kantene.',svg:frame},
+      {t:'p',name:'Fot',def:'foten',ask:'Sett foten under.',fact:'Foten gjør at TV-en står støtt.',svg:foot},
+      {t:'p',name:'Strømledning',def:'strømledningen',ask:'Koble til strømledningen.',fact:'Ledningen henter strøm fra stikkontakten i veggen.',svg:cable},
+      {t:'t',name:'Skru på',ask:'Trykk på skjermen for å skru på TV-en.',fact:'',hit:[[150,92,20]],set:{on:1}}
+    ]};
+})();
+
+// ---------- PC ----------
+const pc=(()=>{
+  const caseS=R(46,16,168,228,'#24272b',6,'stroke="#3a3e43" stroke-width="1.5"')+R(54,24,152,212,'#15181b',3)+[0,1,2,3,4,5,6].map(k=>R(58,140+k*6,10,3,'#2c3035',1)).join('')+R(198,30,6,40,'#2c3035',2)+C(201,24,0,'none');
+  const board=R(66,34,104,140,PCB,3,OL)+R(98,58,30,30,'none',2,'stroke="#b9c7bf" stroke-width="1" stroke-dasharray="2 2"')+R(142,46,4,58,'#1e2a24',1)+R(150,46,4,58,'#1e2a24',1)+R(76,120,86,5,'#1e2a24',1.5)+R(76,152,46,4,'#1e2a24',1)+R(66,40,10,36,M2,1)+[0,1,2,3].map(k=>C(80+k*10,108,2.5,'#2b2b2b')).join('');
+  const cpu=R(100,60,26,26,M1,2,OL)+R(104,64,18,18,'#b5bac0',1)+P('M101,85 L101,79 L107,85 Z','#d8a92b')+T(113,76,'CPU',5.5,'#6b7177');
+  const cooler=R(92,52,42,42,'#2b2f34',4,OL)+C(113,73,18,'#1b1e21')+[0,60,120,180,240,300].map(a=>{const[p,q]=pt(113,73,15,a),[r,s]=pt(113,73,15,a+38);return P(`M113,73 L${f(p)},${f(q)} Q${f((p+r)/2+2)},${f((q+s)/2+2)} ${f(r)},${f(s)} Z`,'#4a5057')}).join('')+C(113,73,5,Y)+C(113,73,2,'#222');
+  const ram=[141,149].map(x=>R(x,44,6,62,'#202020',1,OL)+R(x+1,48,4,54,Y,0,'opacity=".85"')+[0,1,2,3].map(k=>R(x+1.5,52+k*13,3,8,'#111',.5)).join('')).join('');
+  const gpu=R(70,114,104,24,'#2a2a2a',3,OL)+C(96,126,9,'#1a1a1a','stroke="#3a3a3a"')+C(96,126,3,M3)+C(132,126,9,'#1a1a1a','stroke="#3a3a3a"')+C(132,126,3,M3)+R(152,117,18,4,Y,1)+R(66,116,6,20,M2,1);
+  const ssd=R(78,150,40,8,'#1d1d1d',1.5,OL)+R(84,151.5,14,5,Y,.5)+R(101,151.5,8,5,'#3a3a3a',.5);
+  const psu=R(60,188,84,42,'#2f3338',3,OL)+C(102,209,15,'#1b1e21','stroke="#444"')+[0,1,2,3].map(k=>L(90,201+k*5,114,201+k*5,'#3a3f45',1.2)).join('')+P('M144,196 C160,196 160,170 168,166','none','stroke="#111" stroke-width="3" stroke-linecap="round"');
+  const on=`<g class="fa-lit" data-f="on">${C(201,24,0,'none')}${R(198,30,6,40,Y,2,'opacity=".9"')}${C(113,73,7,Y,'opacity=".45"')}${C(96,126,11,Y,'opacity=".18"')}${C(132,126,11,Y,'opacity=".18"')}${C(102,209,17,Y,'opacity=".12"')}</g>`;
+  return{id:'pc',name:'PC',vb:[30,6,200,248],under:'',over:on,intro:'Vi bygger en PC i et åpent kabinett.',end:'PC-en er ferdig og starter!',
+    steps:[
+      {t:'p',name:'Kabinett',def:'kabinettet',ask:'Sett kabinettet på plass.',fact:'Kabinettet er boksen alt bygges inn i. Det har hull for luft og kabler.',svg:caseS},
+      {t:'p',name:'Hovedkort',def:'hovedkortet',ask:'Skru hovedkortet fast i kabinettet.',fact:'Hovedkortet kobler alle delene sammen, nesten som veiene i en by.',svg:board},
+      {t:'p',name:'Prosessor',def:'prosessoren',ask:'Sett prosessoren i den firkantede sokkelen.',fact:'Prosessoren er PC-ens hjerne. Den regner milliarder av ganger i sekundet.',svg:cpu},
+      {t:'p',name:'Kjøler',def:'kjøleren',ask:'Sett kjøleren oppå prosessoren.',fact:'Prosessoren blir varm når den jobber. Viften blåser varmen bort.',svg:cooler},
+      {t:'p',name:'Minne',def:'minnet',ask:'Sett minnebrikkene i de lange sporene.',fact:'Minnet, RAM, husker det PC-en holder på med akkurat nå. Det blir tømt når du slår av.',svg:ram},
+      {t:'p',name:'Skjermkort',def:'skjermkortet',ask:'Sett skjermkortet i det lange sporet.',fact:'Skjermkortet lager bildene du ser på skjermen. Spill trenger et kraftig skjermkort.',svg:gpu},
+      {t:'p',name:'Lagring',def:'lagringen',ask:'Sett lagringen (SSD) under skjermkortet.',fact:'Lagringen husker alle filer, bilder og spill, også når PC-en er av.',svg:ssd},
+      {t:'p',name:'Strømforsyning',def:'strømforsyningen',ask:'Sett strømforsyningen nederst.',fact:'Strømforsyningen henter strøm fra veggen og deler den ut til alle delene.',svg:psu},
+      {t:'t',name:'Skru på',ask:'Trykk på av/på-knappen øverst til høyre.',fact:'',hit:[[201,50,14]],set:{on:1}}
+    ]};
+})();
+
+// ---------- TELEFON ----------
+const phone=(()=>{
+  const frame=R(55,20,90,200,'#2a2e33',14,'stroke="#454a50" stroke-width="1.5"')+R(61,26,78,188,'#101418',10);
+  const board=R(64,30,72,58,PCB,4,OL)+R(102,36,18,18,M1,2,OL)+R(105,39,12,12,'#a9afb5',1)+R(102,60,26,10,'#1a1a1a',1.5)+R(72,66,20,14,'#1a1a1a',1.5)+[0,1,2,3].map(k=>C(124+(k%2)*6,78+(k>>1)*5,1.4,Y)).join('');
+  const bat=R(66,94,68,92,'#1d1d1d',4,OL)+R(66,94,68,14,Y,4)+R(66,104,68,4,Y)+T(100,148,'Li-ion',9,'#6a6a6a')+T(100,104,'+',10,'#1d1d1d');
+  const cam=R(68,34,28,28,'#26292d',6,OL)+C(76,42,5.5,'#0e1114','stroke="#555" stroke-width="1"')+C(76,42,2.4,'#2a4a6a')+C(88,54,5.5,'#0e1114','stroke="#555" stroke-width="1"')+C(88,54,2.4,'#2a4a6a')+C(88,42,2,'#ddd');
+  const spk=R(66,192,44,16,M3,3,OL)+Array.from({length:10},(_,k)=>C(71+k*4,197,.9,'#222')).join('')+Array.from({length:10},(_,k)=>C(71+k*4,203,.9,'#222')).join('');
+  const vib=R(116,192,18,16,M2,3,OL)+C(125,200,4,M1)+P('M125,200 L129,197 L129,203 Z','#444');
+  const cover=R(55,20,90,200,'#3a4048',14,'stroke="#50565e" stroke-width="1.5"')+R(62,27,36,36,'#2e3339',8,'stroke="#50565e" stroke-width="1"')+C(72,37,6,'#0e1114','stroke="#666" stroke-width="1.2"')+C(88,53,6,'#0e1114','stroke="#666" stroke-width="1.2"')+C(88,37,2,'#ddd')+`<g transform="translate(100 130)">${P('M-10,-6 L0,-12 L10,-6 L10,6 L0,12 L-10,6 Z','none',`stroke="${Y}" stroke-width="1.5" opacity=".6"`)}</g>`;
+  const front=`<g class="fa-lit" data-f="on">${R(53,18,94,204,'#111',15,'stroke="#333" stroke-width="1.5"')}${R(58,23,84,194,'#1a2230',11)}${C(100,30,2.5,'#000')}${T(100,72,'12:00',20,'#fff','font-family="Outfit,system-ui,sans-serif"')}${T(100,86,'Forge',7,Y)}${[0,1,2,3,4,5,6,7].map(k=>R(68+(k%4)*17,120+(k>>2)*20,12,12,['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B',Y,'#C9C4BA'][k],3)).join('')}${R(85,206,30,3,'#ddd',1.5)}</g>`;
+  return{id:'telefon',name:'Telefon',vb:[30,10,140,220],under:'',over:front,intro:'Vi bygger en mobiltelefon fra baksiden.',end:'Telefonen er ferdig og slår seg på!',
+    steps:[
+      {t:'p',name:'Ramme med skjerm',def:'rammen',ask:'Legg rammen på plass. Skjermen sitter på undersiden.',fact:'Alt i telefonen bygges inn i en ramme av metall. Skjermen sitter på forsiden.',svg:frame},
+      {t:'p',name:'Hovedkort',def:'hovedkortet',ask:'Sett hovedkortet øverst.',fact:'Det lille hovedkortet har prosessor, minne og radio for mobilnett, wifi og Bluetooth.',svg:board},
+      {t:'p',name:'Batteri',def:'batteriet',ask:'Legg batteriet i midten.',fact:'Batteriet lagrer strøm. Det er den største delen i hele telefonen.',svg:bat},
+      {t:'p',name:'Kamera',def:'kameraet',ask:'Sett kameraet oppe til venstre.',fact:'Kameraet har en linse som samler lyset, og en brikke som gjør lyset om til et bilde.',svg:cam},
+      {t:'p',name:'Høyttaler',def:'høyttaleren',ask:'Sett høyttaleren nederst.',fact:'Høyttaleren lager lyd ved å riste lufta veldig fort.',svg:spk},
+      {t:'p',name:'Vibrasjonsmotor',def:'vibrasjonsmotoren',ask:'Sett vibrasjonsmotoren ved siden av høyttaleren.',fact:'En bitte liten motor med en skjev vekt rister telefonen når den vibrerer.',svg:vib},
+      {t:'p',name:'Bakdeksel',def:'bakdekselet',ask:'Legg bakdekselet over alt sammen.',fact:'Bakdekselet av glass beskytter alt inni.',svg:cover},
+      {t:'t',name:'Slå på',ask:'Trykk på telefonen for å slå den på.',fact:'',hit:[[100,120,22]],set:{on:1}}
+    ]};
+})();
+
+// ---------- SYKKEL ----------
+const bike=(()=>{
+  const RW=[78,140],FW=[232,140],BB=[140,146],ST=[124,66],HT=[206,70],HB=[212,90];
+  const wheelS=([x,y],rear)=>C(x,y,33,'none','stroke="#1f1f1f" stroke-width="5"')+C(x,y,30,'none',`stroke="${M2}" stroke-width="1.6"`)+Array.from({length:16},(_,k)=>{const[p,q]=pt(x,y,29.5,k*22.5);return L(x,y,p,q,'#b5bac0',.5)}).join('')+C(x,y,3.5,M1,OL)+(rear?C(x,y,7,'none',`stroke="${M3}" stroke-width="2.4" stroke-dasharray="1.4 1"`):'');
+  const frame=P(`M${RW[0]},${RW[1]} L${BB[0]},${BB[1]} L${ST[0]},${ST[1]+4} Z M${ST[0]},${ST[1]+4} L${HT[0]},${HT[1]+6} L${HB[0]-2},${HB[1]} L${BB[0]},${BB[1]}`,'none',`stroke="${Y}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"`)+L(HT[0],HT[1],HB[0],HB[1],YD,6)+C(BB[0],BB[1],4,M3);
+  const fork=L(HB[0]-1,HB[1]-4,FW[0],FW[1],M1,3.5)+L(HT[0]-1,HT[1]-6,HT[0]+1,HT[1]+2,M1,3);
+  const crank=C(BB[0],BB[1],11,'none',`stroke="${M2}" stroke-width="2.6" stroke-dasharray="1.6 1.1"`)+C(BB[0],BB[1],9,'#2a2a2a')+L(BB[0],BB[1],BB[0]+10,BB[1]+15,M1,3)+R(BB[0]+4,BB[1]+14,13,3.5,'#222',1.5)+C(BB[0],BB[1],3,M1);
+  const chain=P(`M${RW[0]},${RW[1]-7} L${BB[0]},${BB[1]-11} A11,11 0 0 1 ${BB[0]},${BB[1]+11} L${RW[0]},${RW[1]+7}`,'none','stroke="#555" stroke-width="2" stroke-dasharray="1.6 1" stroke-linecap="round"');
+  const seat=L(ST[0],ST[1]+4,ST[0]-2,ST[1]-8,M1,3)+P(`M${ST[0]-18},${ST[1]-12} Q${ST[0]-4},${ST[1]-17} ${ST[0]+12},${ST[1]-12} Q${ST[0]+6},${ST[1]-6} ${ST[0]-14},${ST[1]-7} Z`,'#222',OL);
+  const bar=L(HT[0]-1,HT[1]-5,HT[0]-3,HT[1]-16,M1,3)+P(`M${HT[0]-3},${HT[1]-16} L${HT[0]-16},${HT[1]-20}`,'none',`stroke="${M1}" stroke-width="3" stroke-linecap="round"`)+L(HT[0]-14,HT[1]-20,HT[0]-22,HT[1]-21,'#222',4.5)+C(HT[0]+3,HT[1]-15,3.2,Y,OL);
+  const brake=L(HT[0]-15,HT[1]-18,HT[0]-8,HT[1]-11,'#333',1.8)+P(`M${HT[0]-8},${HT[1]-11} Q${FW[0]+4},${HT[1]-6} ${FW[0]},${FW[1]-36}`,'none','stroke="#222" stroke-width="1.2"')+R(FW[0]-5,FW[1]-38,10,6,M3,1.5,OL)+R(FW[0]-6,FW[1]-34,3,5,'#111',.8)+R(FW[0]+3,FW[1]-34,3,5,'#111',.8);
+  const ring=`<g class="fa-lit" data-f="on">${[8,13,18].map(r=>P(`M${HT[0]+3+r*.7},${HT[1]-15-r*.7} A${r},${r} 0 0 1 ${HT[0]+3+r*.7},${HT[1]-15+r*.7}`,'none',`stroke="${Y}" stroke-width="1.6" stroke-linecap="round" opacity="${1-r/30}"`)).join('')}</g>`;
+  return{id:'sykkel',name:'Sykkel',vb:[30,30,240,155],under:L(30,175,270,175,'#2a2a2a',1.5),over:ring,intro:'Vi bygger en sykkel. Den starter med rammen.',end:'Sykkelen er klar. Pling pling!',
+    steps:[
+      {t:'p',name:'Ramme',def:'rammen',ask:'Legg rammen på plass.',fact:'Rammen er skjelettet til sykkelen. Den er laget av rør, så den er lett og sterk.',svg:frame},
+      {t:'p',name:'Forgaffel',def:'forgaffelen',ask:'Sett forgaffelen foran.',fact:'Forgaffelen holder forhjulet og kan svinge.',svg:fork},
+      {t:'p',name:'Bakhjul',def:'bakhjulet',ask:'Sett på bakhjulet.',fact:'Bakhjulet har tannhjul i midten. Det er bakhjulet som skyver sykkelen fram.',svg:wheelS(RW,1)},
+      {t:'p',name:'Forhjul',def:'forhjulet',ask:'Sett på forhjulet.',fact:'De tynne eikene holder felgen rund og sterk.',svg:wheelS(FW,0)},
+      {t:'p',name:'Krank og pedaler',def:'kranken',ask:'Sett kranken med pedalene nederst på rammen.',fact:'Når du tråkker på pedalene, snurrer kranken rundt.',svg:crank},
+      {t:'p',name:'Kjede',def:'kjedet',ask:'Legg kjedet rundt tannhjulene.',fact:'Kjedet tar kraften fra pedalene bak til bakhjulet.',svg:chain},
+      {t:'p',name:'Sete',def:'setet',ask:'Sett setet på toppen.',fact:'Setet kan skrus opp og ned, så sykkelen passer deg.',svg:seat},
+      {t:'p',name:'Styre og bjelle',def:'styret',ask:'Sett styret øverst foran.',fact:'Med styret svinger du forhjulet.',svg:bar},
+      {t:'p',name:'Brems',def:'bremsen',ask:'Sett bremsen over forhjulet.',fact:'Når du klemmer på bremsehåndtaket, trekker en wire klossene inn mot hjulet.',svg:brake},
+      {t:'t',name:'Bjelle',ask:'Trykk på bjella.',fact:'',hit:[[HT[0]+3,HT[1]-15,10]],set:{on:1}}
+    ]};
+})();
+
+// ---------- LOMMELYKT ----------
+const torch=(()=>{
+  const tube=P('M50,48 L214,48 L252,34 L252,40 L216,54 L50,54 Z M50,92 L214,92 L252,106 L252,100 L216,86 L50,86 Z',M2,'stroke="#3a3e43" stroke-width="1"')+R(50,54,164,32,'#141414');
+  const spring=P((()=>{let d='M56,70';for(let k=0;k<8;k++)d+=` L${58+k*2},${k%2?83:57}`;return d+' L72,70'})(),'none','stroke="#C9CDD1" stroke-width="1.8" stroke-linejoin="round"');
+
+  const bat=(x)=>R(x,57,56,26,'#1d1d1d',3,OL)+R(x,57,16,26,Y,3)+R(x+12,57,4,26,Y)+R(x+56,64,4,12,M1,1.5)+T(x+36,74,'+',12,'#888')+T(x+7,74,'–',12,'#1d1d1d');
+  const sw=R(140,38,22,10,'#222',3,OL)+R(144,35,14,5,Y,2)+R(148,48,6,6,M3);
+  const led=R(196,62,8,16,'#ddd',1.5,OL)+P('M204,64 Q214,70 204,76 Z','#f4f4f4','stroke="#999" stroke-width=".8"')+L(192,66,196,66,M2,1)+L(192,74,196,74,M2,1);
+  const refl=P('M210,60 L248,42 L248,98 L210,80 Z','#d9dde0','stroke="#8e949a" stroke-width="1"')+P('M214,63 L244,48 L244,56 L216,66 Z','#fff','opacity=".6"');
+  const lens=R(250,40,5,60,'#bfe3ff',1.5,'opacity=".8" stroke="#7FA3C4" stroke-width="1"');
+  const cap=R(38,44,14,52,M3,4,OL)+L(42,50,42,90,M2,1)+L(46,50,46,90,M2,1);
+  const on=`<g class="fa-lit" data-f="on">${P('M62,70 L196,70 M200,70 L210,70','none',`stroke="${Y}" stroke-width="1.5" stroke-dasharray="4 3"`)}${P('M151,48 L151,56','none',`stroke="${Y}" stroke-width="2"`)}${C(206,70,7,Y,'opacity=".6"')}${P('M256,42 L298,18 L298,122 L256,98 Z',Y,'opacity=".3"')}</g>`;
+  return{id:'lommelykt',name:'Lommelykt',vb:[28,8,272,124],under:'',over:on,intro:'Vi bygger en lommelykt. Her ser du den kuttet i to, så du ser inni.',end:'Lykta lyser! Strømmen går i ring: fra batteriene, gjennom bryteren og pæra, og tilbake.',
+    steps:[
+      {t:'p',name:'Hylse',def:'hylsen',ask:'Legg hylsen på plass.',fact:'Hylsen er røret som alt ligger inni. Vi ser den kuttet i to.',svg:tube},
+      {t:'p',name:'Fjær',def:'fjæra',ask:'Sett fjæra helt bak.',fact:'Fjæra presser batteriene sammen, så strømmen kommer fram.',svg:spring},
+      {t:'p',name:'Batteri',def:'det første batteriet',ask:'Legg inn det første batteriet.',fact:'Et batteri har pluss (+) og minus (–). Pluss skal peke framover.',svg:bat(72)},
+      {t:'p',name:'Batteri 2',def:'det andre batteriet',ask:'Legg inn det andre batteriet foran det første.',fact:'To batterier etter hverandre gir dobbelt så mye kraft.',svg:bat(132)},
+      {t:'p',name:'Bryter',def:'bryteren',ask:'Sett bryteren oppå lykta.',fact:'Bryteren åpner og lukker strømmen. Når den er lukket, kan strømmen gå i ring.',svg:sw},
+      {t:'p',name:'LED-pære',def:'pæra',ask:'Sett LED-pæra foran batteriene.',fact:'En LED gjør strøm om til lys og blir nesten ikke varm.',svg:led},
+      {t:'p',name:'Reflektor',def:'reflektoren',ask:'Sett reflektoren rundt pæra.',fact:'Reflektoren er et speil som samler lyset til en stråle.',svg:refl},
+      {t:'p',name:'Glass',def:'glasset',ask:'Sett glasset helt foran.',fact:'Glasset slipper lyset ut og holder støv og vann ute.',svg:lens},
+      {t:'p',name:'Lokk',def:'lokket',ask:'Skru på lokket bak.',fact:'Lokket lukker lykta og presser på fjæra.',svg:cap},
+      {t:'t',name:'Skru på',ask:'Trykk på bryteren.',fact:'',hit:[[151,42,11]],set:{on:1}}
+    ]};
+})();
+
+// ---------- BORDLAMPE ----------
+const lamp=(()=>{
+  const base=P('M60,222 Q100,206 140,222 L140,226 L60,226 Z','#2a2d31','stroke="#45494e" stroke-width="1"')+R(94,210,12,6,M3,2);
+  const stem=R(97,118,6,94,M1,3,OL)+R(95,206,10,6,M2,2);
+  const cord=P('M106,218 C130,222 150,214 160,220 C170,226 176,226 186,224','none','stroke="#e6e6e6" stroke-width="2.2" stroke-linecap="round"')+R(184,219,12,10,'#e6e6e6',2,OL)+L(196,222,201,222,M2,1.6)+L(196,226,201,226,M2,1.6);
+  const sw=R(150,212,14,9,'#f2f2f2',3,OL)+R(154,214,6,5,Y,1);
+  const sock=R(92,104,16,16,'#2a2a2a',3,OL)+L(94,108,106,108,'#444',1)+L(94,112,106,112,'#444',1)+L(94,116,106,116,'#444',1);
+  const bulb=C(100,88,15,'#f7f4ea','stroke="#b9b4a5" stroke-width="1"')+R(94,98,12,8,M2,1.5)+P('M95,92 L98,84 L102,92 L105,84','none','stroke="#c79a3a" stroke-width="1"');
+  const shade=P('M66,104 L82,46 L118,46 L134,104 Z',Y,`stroke="${YD}" stroke-width="1.4" stroke-linejoin="round" opacity=".92"`)+L(82,46,118,46,YD,2);
+  const on=`<g class="fa-lit" data-f="on">${C(100,90,30,Y,'opacity=".18"')}${C(100,88,13,'#fff7d6')}${P('M66,104 L134,104 L164,200 L36,200 Z',Y,'opacity=".12"')}</g>`;
+  return{id:'lampe',name:'Bordlampe',vb:[20,30,190,204],under:'',over:on,intro:'Vi bygger en bordlampe.',end:'Lampa lyser!',
+    steps:[
+      {t:'p',name:'Fot',def:'foten',ask:'Sett foten nederst.',fact:'Foten er tung, så lampa ikke velter.',svg:base},
+      {t:'p',name:'Stang',def:'stanga',ask:'Sett stanga i foten.',fact:'Stanga er hul. Ledningen går inni den, opp til pæra.',svg:stem},
+      {t:'p',name:'Ledning',def:'ledningen',ask:'Koble ledningen til foten.',fact:'I ledningen er det to tynne kobbertråder. Strømmen går opp den ene og tilbake i den andre.',svg:cord},
+      {t:'p',name:'Bryter',def:'bryteren',ask:'Sett bryteren på ledningen.',fact:'Bryteren bryter strømmen. Av betyr at strømmen ikke kommer fram.',svg:sw},
+      {t:'p',name:'Fatning',def:'fatningen',ask:'Sett fatningen på toppen av stanga.',fact:'Fatningen er der pæra skrus inn. Den har kontakter som gir pæra strøm.',svg:sock},
+      {t:'p',name:'Lyspære',def:'lyspæra',ask:'Skru lyspæra i fatningen.',fact:'Pæra gjør strøm om til lys.',svg:bulb},
+      {t:'p',name:'Lampeskjerm',def:'lampeskjermen',ask:'Sett lampeskjermen over pæra.',fact:'Skjermen tar bort blendingen og sender lyset ned der du trenger det.',svg:shade},
+      {t:'t',name:'Skru på',ask:'Trykk på bryteren.',fact:'',hit:[[157,216,10]],set:{on:1}}
+    ]};
+})();
+
+// ---------- KLOKKE ----------
+const clock=(()=>{
+  const c=[110,110];
+  const ring=C(110,110,88,'none','stroke="#2a2d31" stroke-width="12"')+C(110,110,94,'none','stroke="#45494e" stroke-width="1"')+C(110,110,82,'none','stroke="#45494e" stroke-width="1"');
+  const move=R(86,86,48,48,'#2b2f34',4,OL)+C(110,110,6,M2)+T(110,128,'QUARTZ',6,'#777');
+  const bat=R(91,92,38,12,'#1d1d1d',2,OL)+R(91,92,10,12,Y,2)+R(129,95,2,6,M1);
+  const face=C(110,110,81,'#ECE8DE')+Array.from({length:60},(_,k)=>{const[a,b]=pt(110,110,77,k*6),[p,q]=pt(110,110,k%5?74:68,k*6);return L(a,b,p,q,'#333',k%5?.8:2.4)}).join('')+[12,1,2,3,4,5,6,7,8,9,10,11].map((n,k)=>{const[x,y]=pt(110,110,56,k*30-90);return T(x,y+5,n,14,'#222','font-family="Outfit,system-ui,sans-serif"')}).join('')+T(110,150,'FORGE',7,YD);
+  const hand=(len,w,col,ang,cl)=>`<g class="fa-hand ${cl}" style="--a:${ang}deg;transform-origin:110px 110px">${P(`M${110-w/2},118 L${110-w/3},${110-len} L${110+w/3},${110-len} L${110+w/2},118 Z`,col)}</g>`;
+  const hh=hand(40,6,'#1d1d1d',300,'hh'),mh=hand(60,4,'#1d1d1d',60,'mh'),sh=`<g class="fa-hand sh" style="--a:180deg;transform-origin:110px 110px">${L(110,124,110,40,RED,1.4)}${C(110,110,3.2,RED)}</g>`;
+  const glass=C(110,110,82,'#ffffff','opacity=".07"')+P('M60,60 A70,70 0 0 1 120,36','none','stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".25"');
+  return{id:'klokke',name:'Klokke',vb:[8,8,204,204],under:'',over:'',intro:'Vi bygger en veggklokke. Vi starter med urkassen.',end:'Klokka går og viser riktig tid!',clock:true,
+    steps:[
+      {t:'p',name:'Urkasse',def:'urkassen',ask:'Legg urkassen på plass.',fact:'Urkassen er den runde kanten som holder alt.',svg:ring},
+      {t:'p',name:'Urverk',def:'urverket',ask:'Sett urverket i midten.',fact:'Urverket er en liten motor. Den gjør ett lite hopp hvert sekund.',svg:move},
+      {t:'p',name:'Batteri',def:'batteriet',ask:'Sett batteriet i urverket.',fact:'Inni urverket svinger en liten krystall 32 768 ganger i sekundet. Batteriet gir den strøm.',svg:bat},
+      {t:'p',name:'Urskive',def:'urskiva',ask:'Legg urskiva over urverket.',fact:'Urskiva har tall fra 1 til 12 og små streker for minuttene.',svg:face},
+      {t:'p',name:'Timeviser',def:'timeviseren',ask:'Sett på timeviseren. Den er kort og tykk.',fact:'Timeviseren er kortest. Den går én runde på 12 timer.',svg:hh},
+      {t:'p',name:'Minuttviser',def:'minuttviseren',ask:'Sett på minuttviseren. Den er lang.',fact:'Minuttviseren går én runde hver time.',svg:mh},
+      {t:'p',name:'Sekundviser',def:'sekundviseren',ask:'Sett på den tynne, røde sekundviseren.',fact:'Sekundviseren går én runde hvert minutt.',svg:sh},
+      {t:'p',name:'Glass',def:'glasset',ask:'Legg glasset over.',fact:'Glasset beskytter viserne mot støv og fingre.',svg:glass},
+      {t:'t',name:'Start',ask:'Trykk på klokka for å stille den.',fact:'',hit:[[110,110,24]],set:{on:1}}
+    ]};
+})();
+
+// ---------- ELSPARKESYKKEL ----------
+const scooter=(()=>{
+  const RW=[66,150],FW=[226,150];
+  const wh=([x,y],motor)=>C(x,y,17,'none','stroke="#1f1f1f" stroke-width="7"')+C(x,y,11.5,'#2b2b2b')+(motor?C(x,y,9,M3,OL)+C(x,y,5.5,Y)+T(x,y+2.6,'M',7,'#1d1d1d'):C(x,y,4,M1)+[0,90,180,270].map(a=>{const[p,q]=pt(x,y,10,a+45);return L(x,y,p,q,M2,2)}).join(''));
+  const deck=P('M60,132 L200,132 Q210,132 212,140 L212,144 L70,144 Q60,144 58,138 Z','#2a2d31','stroke="#45494e" stroke-width="1"')+R(74,135,118,7,'#0e0e0e',2)+L(66,132,66,150,M3,4);
+  const bat=R(76,136,92,5,'#1d1d1d',1.5)+R(76,136,28,5,Y,1.5)+T(130,140.6,'36V',4.5,'#888');
+  const ctl=R(172,135.5,18,6,PCB,1.5,OL)+R(176,136.5,5,4,'#111',.5)+R(183,136.5,5,4,'#111',.5);
+  const grip=R(60,131,142,2.5,'#151515',1);
+  const stemS=L(208,140,FW[0],FW[1],M1,4)+L(208,140,196,44,M1,5)+R(194,46,8,8,'#2a2a2a',2);
+  const bar=L(178,42,214,40,'#2a2a2a',4.5)+R(180,38,10,8,'#222',2)+R(206,36,10,8,'#222',2)+L(200,44,212,52,'#333',1.6)+R(190,36,12,8,'#151515',2)+R(192,38,8,4,BL,1);
+  const lightS=R(197,58,9,8,'#e6e6e6',2,OL)+C(205,62,2.4,'#fff');
+  const on=`<g class="fa-lit" data-f="on">${P('M206,60 L262,48 L262,90 L206,64 Z',Y,'opacity=".28"')}${R(192,38,8,4,GR,1)}${R(58,138,4,4,'#ff6a55',1)}</g>`;
+  return{id:'sparkesykkel',name:'Elsparkesykkel',vb:[34,20,236,160],under:L(34,168,270,168,'#2a2a2a',1.5),over:on,intro:'Vi bygger en elsparkesykkel med batteri og motor.',end:'Sparkesykkelen er klar til å kjøre!',
+    steps:[
+      {t:'p',name:'Plattform',def:'plattformen',ask:'Legg plattformen på plass.',fact:'Plattformen er der du står. Den er hul inni.',svg:deck},
+      {t:'p',name:'Batteri',def:'batteriet',ask:'Legg batteriet inn i plattformen.',fact:'Det store batteriet ligger trygt inni plattformen. Det lades fra stikkontakten.',svg:bat},
+      {t:'p',name:'Kontroller',def:'kontrolleren',ask:'Sett kontrolleren foran batteriet.',fact:'Kontrolleren er en liten datamaskin. Den bestemmer hvor mye strøm motoren skal få.',svg:ctl},
+      {t:'p',name:'Fotmatte',def:'fotmatta',ask:'Legg fotmatta oppå.',fact:'Gummimatta gjør at du ikke sklir.',svg:grip},
+      {t:'p',name:'Bakhjul',def:'bakhjulet',ask:'Sett på bakhjulet.',fact:'Bakhjulet har en brems du kan tråkke på.',svg:wh(RW,0)},
+      {t:'p',name:'Styrestang',def:'styrestanga',ask:'Sett styrestanga foran.',fact:'Styrestanga kan ofte brettes ned, så sparkesykkelen blir liten.',svg:stemS},
+      {t:'p',name:'Forhjul med motor',def:'forhjulet',ask:'Sett forhjulet med motoren på.',fact:'Motoren sitter inne i selve hjulet. Den kalles en navmotor.',svg:wh(FW,1)},
+      {t:'p',name:'Styre',def:'styret',ask:'Sett styret øverst.',fact:'På styret har du gass, brems og en liten skjerm som viser fart og batteri.',svg:bar},
+      {t:'p',name:'Lys',def:'lyset',ask:'Sett lyset foran på stanga.',fact:'Lyset gjør at andre ser deg.',svg:lightS},
+      {t:'t',name:'Start',ask:'Trykk på skjermen på styret.',fact:'',hit:[[196,40,10]],set:{on:1}}
+    ]};
+})();
+
+// ---------- VASKEMASKIN ----------
+const washer=(()=>{
+  const box=R(40,20,160,210,'#e3e5e7',8,'stroke="#9aa0a6" stroke-width="1.5"')+R(48,64,144,158,'#cfd3d6',5);
+  const drum=C(120,132,52,M1,OL)+C(120,132,46,'#a9afb5')+Array.from({length:24},(_,k)=>{const[x,y]=pt(120,132,38-(k%3)*12,k*45+(k%3)*22);return C(x,y,1.8,'#7d838a')}).join('')+C(120,132,5,M3);
+  const motor=R(96,198,48,18,M3,4,OL)+R(100,201,40,3,M2,1)+R(100,207,40,3,M2,1)+C(150,207,5,M2,OL);
+  const belt=P('M120,127 L150,202 M126,132 L155,207','none','stroke="#1d1d1d" stroke-width="2.2" stroke-linecap="round"')+C(120,132,6,'none','stroke="#1d1d1d" stroke-width="2"');
+  const pump=R(58,200,24,16,'#2a2d31',4,OL)+P('M70,200 Q70,190 60,186','none','stroke="#4a4f55" stroke-width="3" stroke-linecap="round"')+C(70,208,4,BL);
+  const door=C(120,132,44,'#bfe3ff','opacity=".55"')+C(120,132,48,'none','stroke="#4a4f55" stroke-width="7"')+C(120,132,44,'none','stroke="#e3e5e7" stroke-width="1.5"')+R(164,126,8,12,'#4a4f55',3);
+  const panel=R(44,24,152,36,'#d7dadd',5,OL)+R(52,32,40,20,'#1d1d1d',3)+T(72,46.5,'40°',10,Y)+C(150,42,12,'#f2f2f2','stroke="#9aa0a6" stroke-width="1.5"')+L(150,42,150,33,'#555',2)+C(178,42,6,Y,OL);
+  const on=`<g class="fa-lit" data-f="on"><clipPath id="faWaC"><circle cx="120" cy="132" r="44"/></clipPath><g clip-path="url(#faWaC)">${P('M70,140 Q95,130 120,140 T170,140 L170,180 L70,180 Z','#4a8ac8','opacity=".55"')}${C(104,150,4,'#fff','opacity=".6"')}${C(132,156,3,'#fff','opacity=".6"')}${C(118,162,5,'#fff','opacity=".5"')}</g>${C(178,42,4,'#fff','opacity=".8"')}</g>`;
+  return{id:'vaskemaskin',name:'Vaskemaskin',vb:[24,10,192,228],under:'',over:on,intro:'Vi bygger en vaskemaskin. Vi ser rett inn i den.',end:'Vaskemaskinen vasker! Vannet fylles og trommelen går rundt.',
+    steps:[
+      {t:'p',name:'Kasse',def:'kassen',ask:'Sett kassen på plass.',fact:'Kassen er laget av stål og holder alt på plass.',svg:box},
+      {t:'p',name:'Motor',def:'motoren',ask:'Sett motoren nederst.',fact:'Motoren får trommelen til å snurre.',svg:motor},
+      {t:'p',name:'Trommel',def:'trommelen',ask:'Heng trommelen i midten.',fact:'Klærne ligger i trommelen. Hullene slipper vannet inn og ut.',svg:drum},
+      {t:'p',name:'Reim',def:'reima',ask:'Legg reima fra motoren til trommelen.',fact:'Reima sitter bak trommelen. Den er en gummistrikk som overfører kraften fra motoren til trommelen.',svg:belt,z:1.5},
+      {t:'p',name:'Pumpe',def:'pumpa',ask:'Sett pumpa nede til venstre.',fact:'Pumpa suger det skitne vannet ut av maskinen.',svg:pump},
+      {t:'p',name:'Dør',def:'døra',ask:'Sett døra foran trommelen.',fact:'Døra har en gummiring som tetter, så vannet ikke renner ut.',svg:door},
+      {t:'p',name:'Panel',def:'panelet',ask:'Sett panelet øverst.',fact:'På panelet velger du program og temperatur.',svg:panel},
+      {t:'t',name:'Start',ask:'Trykk på startknappen.',fact:'',hit:[[178,42,9]],set:{on:1}}
+    ]};
+})();
+
+// ---------- DRONE ----------
+const drone=(()=>{
+  const A=[[62,62],[178,62],[62,178],[178,178]];
+  const frame=A.map(([x,y])=>L(120,120,x,y,'#2a2d31',9)).join('')+C(120,120,26,'#2a2d31','stroke="#45494e" stroke-width="1"')+A.map(([x,y])=>L(120,120,x,y,'#3a3e43',2)).join('');
+  const motors=A.map(([x,y])=>C(x,y,9,M3,OL)+C(x,y,5,M2)+C(x,y,2,'#222')).join('');
+  const props=A.map(([x,y],k)=>`<g transform="rotate(${k%3?30:-30} ${x} ${y})">${R(x-26,y-3.5,52,7,k%3?M1:Y,3.5,OL)}${C(x,y,3,M1)}</g>`).join('');
+  const bat=R(106,96,28,48,'#1d1d1d',4,OL)+R(106,96,28,10,Y,4)+R(106,102,28,4,Y)+[0,1,2,3].map(k=>C(113+k*5,136,1.3,k<3?GR:'#333')).join('');
+  const fc=R(100,104,40,32,PCB,3,OL)+R(114,112,12,12,'#1a1a1a',1.5)+P('M120,107 L124,111 L116,111 Z',Y);
+  const camD=R(110,146,20,14,'#222',4,OL)+C(120,153,5,'#0e1114','stroke="#555" stroke-width="1"')+C(120,153,2,'#2a4a6a');
+  const gps=C(120,120,10,'#e6e6e6',OL)+T(120,123.5,'GPS',6,'#777');
+  const on=`<g class="fa-lit" data-f="on">${A.map(([x,y])=>C(x,y,27,'#cfd3d6','opacity=".16"')+C(x,y,27,'none','stroke="#cfd3d6" stroke-width=".8" opacity=".35"')).join('')}${C(62,62,3,GR)}${C(178,62,3,GR)}${C(62,178,3,RED)}${C(178,178,3,RED)}</g>`;
+  return{id:'drone',name:'Drone',vb:[26,26,188,188],under:'',over:on,intro:'Vi bygger en drone. Vi ser den ovenfra.',end:'Dronen letter!',
+    steps:[
+      {t:'p',name:'Ramme',def:'rammen',ask:'Legg rammen på plass.',fact:'Rammen har fire armer, én til hver motor.',svg:frame},
+      {t:'p',name:'Motorer',def:'motorene',ask:'Sett motorene ytterst på armene.',fact:'Hver motor snurrer veldig fort, mange tusen ganger i minuttet.',svg:motors},
+      {t:'p',name:'Batteri',def:'batteriet',ask:'Legg batteriet i midten.',fact:'Batteriet må være lett, ellers orker ikke dronen å fly.',svg:bat},
+      {t:'p',name:'Flykontroller',def:'flykontrolleren',ask:'Legg flykontrolleren over batteriet.',fact:'Flykontrolleren merker om dronen heller og justerer motorene mange ganger i sekundet.',svg:fc},
+      {t:'p',name:'GPS',def:'GPS-en',ask:'Sett GPS-en på toppen.',fact:'GPS-en tar imot signaler fra satellitter og vet hvor dronen er.',svg:gps},
+      {t:'p',name:'Kamera',def:'kameraet',ask:'Sett kameraet foran.',fact:'Kameraet filmer mens dronen flyr.',svg:camD},
+      {t:'p',name:'Propeller',def:'propellene',ask:'Sett propellene på motorene.',fact:'To propeller snurrer den ene veien og to den andre. Da snurrer ikke dronen rundt seg selv.',svg:props},
+      {t:'t',name:'Fly',ask:'Trykk på dronen for å fly.',fact:'',hit:[[120,120,20]],set:{on:1}}
+    ]};
+})();
+
+return[car,tv,pc,phone,bike,torch,lamp,clock,scooter,washer,drone];
+})();
+if(typeof module!='undefined')module.exports=FA_ITEMS;
+
+</script>
+<script>
+// ---- Forge Assembly: build everyday things part by part (Bjørn's idea, 2026-12-16) ----
+// Two ways to play: "Lær" (6-8 år): one part at a time, yellow shadow shows where it goes.
+// "Mester" (10 år): all parts in the tray without names; find the one the text asks for, no shadow until you miss twice.
+if(typeof document!='undefined'&&document.getElementById('fa')){
+const $=id=>document.getElementById(id);
+const ITEMS=FA_ITEMS,byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const MS=window.MOTION||{fast:120,base:200,slow:300};
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+// the one curve: cubic-bezier(.2,0,0,1)
+const ease=(()=>{const x1=.2,y1=0,x2=0,y2=1,bx=t=>3*(1-t)*(1-t)*t*x1+3*(1-t)*t*t*x2+t*t*t,by=t=>3*(1-t)*(1-t)*t*y1+3*(1-t)*t*t*y2+t*t*t;
+  return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=x;for(let k=0;k<24;k++){t=(lo+hi)/2;if(bx(t)<x)lo=t;else hi=t}return by(t)}})();
+const tween=(ms,fn,done)=>{if(reduce||ms<=0){fn(1);done&&done();return}const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/ms);fn(ease(k));if(k<1)requestAnimationFrame(f);else done&&done()};requestAnimationFrame(f)};
+
+// ---- saved state ----
+let store;try{store=JSON.parse(ls.get('forgeassembly.v1','null'))}catch(e){}
+if(!store||typeof store!='object')store={cur:null,runs:{}};
+let done;try{done=JSON.parse(ls.get('forgeassembly.done','{}'))||{}}catch(e){done={}}
+const save=()=>{ls.set('forgeassembly.v1',JSON.stringify(store));ls.set('forgeassembly.done',JSON.stringify(done))};
+let mode=ls.get('forgeassembly.mode','l')=='m'?'m':'l';
+const speakOn=()=>ls.get('forgeassembly.speak','0')=='1';
+
+// ---- speech (Norwegian voice if the phone has one) ----
+const canSay='speechSynthesis' in window;
+function say(t){if(!canSay||!t)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='nb-NO';const v=speechSynthesis.getVoices().find(v=>/^(nb|no|nn)\b/i.test(v.lang));if(v)u.voice=v;u.rate=.95;speechSynthesis.speak(u)}catch(e){}}
+
+// ---- drawing ----
+const svg=$('faSvg'),drag=$('faDrag');
+const DEFS='<defs><pattern id="faGridP" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" fill="none" stroke="#1e1e1e" stroke-width=".6"/></pattern><filter id="faGhF" x="-5%" y="-5%" width="110%" height="110%"><feFlood flood-color="#F9A800"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>';
+const partG=(it,k,cls='')=>{const s=it.steps[k];return s.t=='p'?`<g class="fa-p${s.hide?' fa-lit':''}${cls}" data-k="${k}"${s.hide?` data-f="${s.hide}"`:''}>${s.svg}</g>`:(s.show?`<g data-k="${k}">${s.show}</g>`:'')};
+// everything finished, for pictures (picker, hub)
+function finalFlags(it){const fl={};it.steps.forEach(s=>{if(s.set)Object.assign(fl,s.set)});return fl}
+function applyFlags(root,fl){root.querySelectorAll('[data-f]').forEach(e=>e.classList.toggle('on',!!fl[e.dataset.f]))}
+function picture(it,el,vb){
+  el.innerHTML=`<svg viewBox="${(vb||it.vb).join(' ')}" preserveAspectRatio="xMidYMid meet">${it.under}${it.steps.map((s,k)=>partG(it,k,' in')).join('')}${it.over}</svg>`;
+  applyFlags(el,finalFlags(it));
+  if(it.clock)setClock(el.querySelector('svg'),false);
+}
+function setClock(root,anim){const d=new Date(),s=d.getSeconds(),m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
+  const set=(c,a)=>{const e=root.querySelector('.fa-hand.'+c);if(!e)return;if(!anim)e.style.transition='none';e.style.setProperty('--a',a+'deg');if(!anim){e.getBoundingClientRect();e.style.transition=''}};
+  set('hh',h*30);set('mh',m*6);set('sh',s*6)}
+
+// ---- run ----
+let it=null,R=null,bbox=[],cam=[0,0,1,1],zoomOut=false,dragging=null,finTimer=0,tick=0,hintOn=false;
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+function run(id,fresh){
+  it=byId[id]||ITEMS[0];store.cur=it.id;
+  let r=store.runs[it.id];
+  if(fresh||!r||r.step>=it.steps.length)r=store.runs[it.id]={step:0,miss:0,hints:0,order:shuffle(it.steps.map((s,k)=>k).filter(k=>it.steps[k].t=='p'))};
+  R=r;save();build();
+}
+function build(){
+  clearTimeout(finTimer);clearInterval(tick);hintOn=false;zoomOut=false;
+  const parts=it.steps.map((s,k)=>({k,z:s.z??k}));parts.sort((a,b)=>a.z-b.z);
+  svg.innerHTML=DEFS+`<rect x="-2000" y="-2000" width="4400" height="4400" fill="url(#faGridP)"/><g>${it.under}</g><g id="faParts">${parts.map(p=>partG(it,p.k)).join('')}</g><g>${it.over}</g><g id="faGhost" opacity=".55"></g><g id="faHit"></g>`;
+  bbox=it.steps.map((s,k)=>{const g=svg.querySelector(`.fa-p[data-k="${k}"]`);if(!g)return null;const b=g.getBBox();return[b.x,b.y,b.width,b.height]});
+  $('faName').textContent=it.name;
+  const c=camOf(R.step);cam=c.slice();setVB(cam);
+  sync(false);
+}
+const flagsAt=n=>{const fl={};for(let k=0;k<n;k++){const s=it.steps[k];if(s.set)Object.assign(fl,s.set)}return fl};
+const camOf=n=>{const s=it.steps[Math.min(n,it.steps.length-1)];return(n<it.steps.length&&s.cam)||it.vb};
+function setVB(c){svg.setAttribute('viewBox',c.map(v=>+v.toFixed(2)).join(' '))}
+function camTo(c){const a=cam.slice();if(a.every((v,i)=>Math.abs(v-c[i])<.01))return;tween(MS.slow,e=>{cam=a.map((v,i)=>v+(c[i]-v)*e);setVB(cam)})}
+function sync(anim){
+  const n=R.step,fin=n>=it.steps.length,s=it.steps[n];
+  svg.querySelectorAll('.fa-p').forEach(g=>g.classList.toggle('in',+g.dataset.k<n));
+  applyFlags(svg,flagsAt(n));
+  // camera
+  const c=zoomOut?it.vb:camOf(n);if(anim)camTo(c);else{cam=c.slice();setVB(cam)}
+  $('faZoom').hidden=fin||camOf(n)===it.vb;$('faZoom').classList.toggle('out',zoomOut);
+  // shadow + ring
+  const gh=$('faGhost');gh.innerHTML='';$('faHit').innerHTML='';
+  if(!fin&&s.t=='p'&&(mode=='l'||hintOn||R.miss>=2))gh.innerHTML=`<g filter="url(#faGhF)">${s.svg}</g>`;
+  if(!fin&&s.t=='t')$('faHit').innerHTML=s.hit.map(([x,y,r])=>`<circle class="fa-ring" cx="${x}" cy="${y}" r="${r}"/><g class="fa-tap" transform="translate(${x} ${y}) scale(${r/14})"><path d="M-2.5,6 L-2.5,-4 Q-2.5,-6.5 0,-6.5 Q2.5,-6.5 2.5,-4 L2.5,-0.5 L6.5,0.5 Q8.5,1 8.2,3.5 L7.5,9 L-1,9 L-6,4 Q-7,2.6 -5.5,1.8 Q-4.2,1.2 -2.5,3 Z"/></g>`).join('');
+  // text
+  const parts=it.steps.filter(x=>x.t=='p').length,placed=it.steps.slice(0,n).filter(x=>x.t=='p').length;
+  $('faStep').dataset.n=n;$('faStep').textContent=fin?'Ferdig':`Del ${Math.min(placed+(s.t=='p'?1:0),parts)} av ${parts}`;
+  const prev=n>0?it.steps[n-1]:null;
+  $('faAsk').textContent=fin?it.end:n==0?it.intro+' '+s.ask:s.ask;
+  $('faFact').innerHTML=prev&&prev.fact?`<b>${prev.name}:</b> ${prev.fact}`:'';
+  $('faFact').hidden=!(prev&&prev.fact);
+  tray();
+}
+function tray(){
+  const n=R.step,s=it.steps[n],t=$('faTray');t.className='fatray '+(mode=='m'?'m':'l');
+  if(n>=it.steps.length){t.innerHTML='';return}
+  const thumb=k=>{const b=bbox[k],p=Math.max(b[2],b[3])*.08+2;return`<svg viewBox="${b[0]-p} ${b[1]-p} ${b[2]+2*p} ${b[3]+2*p}">${it.steps[k].svg}</svg>`};
+  if(mode=='l'){
+    t.innerHTML=s.t=='p'?`<button type="button" class="fat one" data-k="${n}"><span class="th">${thumb(n)}</span><span class="nm"><b>${s.name}</b><small>Dra den til det gule feltet</small></span></button>`
+      :`<div class="fat tapc"><svg viewBox="-9 -9 18 20"><path d="M-2.5,6 L-2.5,-4 Q-2.5,-6.5 0,-6.5 Q2.5,-6.5 2.5,-4 L2.5,-0.5 L6.5,0.5 Q8.5,1 8.2,3.5 L7.5,9 L-1,9 L-6,4 Q-7,2.6 -5.5,1.8 Q-4.2,1.2 -2.5,3 Z"/></svg><span class="nm"><b>${s.name}</b><small>Trykk på den gule ringen</small></span></div>`;
+  }else{
+    const left=R.order.filter(k=>k>=n);
+    t.innerHTML=`<div class="faroll">${left.map(k=>`<button type="button" class="fat" data-k="${k}" aria-label="Del"><span class="th">${thumb(k)}</span></button>`).join('')}</div><button type="button" class="fahint" id="faHintBtn"${s.t=='p'?'':' hidden'}><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>`;
+    if(hintOn)t.querySelector(`.fat[data-k="${n}"]`)?.classList.add('hl');
+  }
+}
+let msgT=0;
+function msg(t,bad){const e=$('faMsg');e.textContent=t;e.classList.toggle('bad',!!bad);e.hidden=false;clearTimeout(msgT);msgT=setTimeout(()=>{e.hidden=true},2600)}
+function advance(){
+  const s=it.steps[R.step];R.step++;R.miss=0;hintOn=false;save();
+  if(R.step>=it.steps.length)finish();
+  sync(true);
+  const g=s.t=='p'&&svg.querySelector(`.fa-p[data-k="${R.step-1}"]`);if(g&&!reduce){g.classList.remove('just');g.getBoundingClientRect();g.classList.add('just')}
+  if(speakOn())say((s.fact?s.fact+' ':'')+(R.step<it.steps.length?it.steps[R.step].ask:it.end));
+}
+function finish(){
+  const d=done[it.id]||(done[it.id]={});d[mode]=1;save();buzz([20,60,30]);
+  if(it.clock){setClock(svg,true);tick=setInterval(()=>{if(document.body.dataset.view=='assembly')setClock(svg,true)},1000)}
+  finTimer=setTimeout(endCard,1400);
+}
+function endCard(){
+  if(document.body.dataset.view!='assembly'||!it||R.step<it.steps.length)return;
+  $('faEndTitle').textContent=it.end.split(/[.!]/)[0]+'!';
+  const names=it.steps.filter(s=>s.t=='p').map(s=>s.name);
+  $('faEndText').textContent=`Du satte sammen ${names.length} deler:`;
+  const cnt={};names.forEach(n=>cnt[n]=(cnt[n]||0)+1);$('faEndParts').innerHTML=Object.keys(cnt).map(n=>`<span>${n}${cnt[n]>1?' ×'+cnt[n]:''}</span>`).join('');
+  $('faEndStats').innerHTML=mode=='m'?`<div>Bom<b>${R.missT||0}</b></div><div>Hint<b>${R.hints||0}</b></div>`:'';
+  $('faEndStats').hidden=mode!='m';
+  segs('faEndModes');$('faEndOv').hidden=false;
+}
+// ---- dragging a part from the tray ----
+const ctm=()=>svg.getScreenCTM();
+function toUser(x,y){const m=ctm(),p=new DOMPoint(x,y).matrixTransform(m.inverse());return[p.x,p.y]}
+$('faTray').addEventListener('pointerdown',e=>{
+  const b=e.target.closest('.fat[data-k]');if(!b||dragging||R.step>=it.steps.length)return;
+  e.preventDefault();const k=+b.dataset.k,bb=bbox[k],m=ctm(),sc=Math.hypot(m.a,m.b);
+  const lift=e.pointerType=='mouse'?0:Math.min(60,bb[3]*sc/2+24)/sc;
+  dragging={k,b,id:e.pointerId,cx:bb[0]+bb[2]/2,cy:bb[1]+bb[3]/2,lift,dx:0,dy:0,x0:e.clientX,y0:e.clientY,moved:false};
+  b.classList.add('out');
+  drag.innerHTML=`<g id="faDM"><g id="faDT" class="lift">${it.steps[k].svg}</g></g>`;drag.hidden=false;drag.style.opacity=1;
+  try{b.setPointerCapture(e.pointerId)}catch(x){}
+  move(e);buzz(6);
+});
+function place(){const m=ctm();$('faDM').setAttribute('transform',`matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);$('faDT').setAttribute('transform',`translate(${dragging.dx} ${dragging.dy})`)}
+function move(e){if(!dragging||e.pointerId!=dragging.id)return;const[x,y]=toUser(e.clientX,e.clientY);dragging.dx=x-dragging.cx;dragging.dy=y-dragging.cy-dragging.lift;if(Math.hypot(e.clientX-dragging.x0,e.clientY-dragging.y0)>8)dragging.moved=true;place()}
+addEventListener('pointermove',move);
+addEventListener('pointerup',up);addEventListener('pointercancel',e=>up(e,true));
+function up(e,cancel){
+  if(!dragging||e.pointerId!=dragging.id)return;const D=dragging,k=D.k,n=R.step,s=it.steps[n];
+  const m=ctm(),sc=Math.hypot(m.a,m.b),bb=bbox[k],dist=Math.hypot(D.dx,D.dy)*sc,tol=Math.max(44,Math.min(90,.3*Math.max(bb[2],bb[3])*sc));
+  const back=()=>{tween(MS.base,v=>{drag.style.opacity=1-v},()=>{drag.hidden=true;drag.innerHTML='';D.b.classList.remove('out');dragging=null})};
+  if(cancel){back();return}
+  if(!D.moved){back();msg(mode=='l'?'Dra delen opp til det gule feltet.':'Dra delen dit den skal.');return}
+  // two parts that are the same (front and rear brake disc) count as the same part
+  const twin=k!=n&&s.t=='p'&&it.steps[k].name==s.name&&bbox[n];
+  const ex=twin?bbox[n][0]+bbox[n][2]/2-D.cx:0,ey=twin?bbox[n][1]+bbox[n][3]/2-D.cy:0;
+  const dist2=Math.hypot(D.dx-ex,D.dy-ey)*sc;
+  if((k==n||twin)&&dist2<tol){
+    const x0=D.dx,y0=D.dy;buzz(14);
+    tween(MS.base,v=>{D.dx=x0+(ex-x0)*v;D.dy=y0+(ey-y0)*v;place()},()=>{drag.hidden=true;drag.innerHTML='';dragging=null;if(twin){const i=R.order.indexOf(k),j=R.order.indexOf(n);R.order[i]=n;R.order[j]=k}advance()});
+    return;
+  }
+  if(twin){back();buzz([18,40,18]);R.miss++;R.missT=(R.missT||0)+1;save();msg('Riktig del! Men den skal et annet sted.',true);if(R.miss==2)sync(false);return}
+  back();buzz([18,40,18]);
+  if(mode=='l'){msg('Nesten! Prøv å treffe det gule feltet.');return}
+  R.miss++;R.missT=(R.missT||0)+1;save();
+  if(s.t!='p')msg('Først: '+s.ask.charAt(0).toLowerCase()+s.ask.slice(1),true);
+  else if(k==n)msg('Riktig del! Men den skal et annet sted.',true);
+  else if(dist<tol)msg(`${it.steps[k].name} skal dit, men ikke ennå. Først ${s.def}.`,true);
+  else msg(`Det var ${it.steps[k].name.toLowerCase()}. Nå trenger vi ${s.def}.`,true);
+  if(R.miss==2)sync(false);
+}
+// tap steps: tap inside the ring
+svg.addEventListener('pointerdown',e=>{
+  if(dragging||!it||R.step>=it.steps.length)return;const s=it.steps[R.step];if(s.t!='t')return;
+  const[x,y]=toUser(e.clientX,e.clientY),m=ctm(),sc=Math.hypot(m.a,m.b);
+  if(s.hit.some(([hx,hy,r])=>Math.hypot(x-hx,y-hy)*sc<Math.max(r*sc*1.3,30))){buzz(12);advance()}
+});
+// ---- buttons ----
+$('faZoom').onclick=()=>{zoomOut=!zoomOut;buzz(6);sync(true)};
+$('faTray').addEventListener('click',e=>{if(e.target.closest('#faHintBtn')){hintOn=true;R.hints=(R.hints||0)+1;save();sync(false);buzz(6);$('faTray').querySelector('.fat.hl')?.scrollIntoView({block:'nearest',inline:'nearest'})}});
+$('faSay').hidden=!canSay;
+$('faSay').onclick=()=>say($('faAsk').textContent+' '+($('faFact').hidden?'':$('faFact').textContent));
+const MODES=[['l','Lær','6–8 år'],['m','Mester','10 år +']];
+function segs(id){$(id).innerHTML=MODES.map(([v,t,a])=>`<button type="button" role="radio" data-m="${v}" aria-checked="${v==mode}" class="${v==mode?'on':''}">${t}<small>${a}</small></button>`).join('')}
+['faModes','faSetModes','faEndModes'].forEach(id=>$(id).addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(!b)return;mode=b.dataset.m;ls.set('forgeassembly.mode',mode);segs(id);buzz(4);if(id=='faModes')grid();if(id=='faSetModes'&&it)sync(false)}));
+const ovOpen=()=>!$('faNewOv').hidden||!$('faSetOv').hidden||!$('faEndOv').hidden;
+const closeOv=()=>{$('faNewOv').hidden=true;$('faSetOv').hidden=true;$('faEndOv').hidden=true};
+function grid(){
+  $('faGrid').innerHTML=ITEMS.map(i=>{const d=done[i.id]||{},r=store.runs[i.id],prog=r&&r.step>0&&r.step<i.steps.length;
+    return`<button type="button" class="fapk${i.big?' big':''}${store.cur==i.id&&prog?' cur':''}" data-id="${i.id}"><span class="pv" data-pic="${i.id}"></span><span class="nm">${i.name}${d.l?'<i class="ok" title="Bygd i Lær">✓</i>':''}${d.m?'<i class="st" title="Bygd i Mester">★</i>':''}</span>${prog?`<small>${Math.round(r.step/i.steps.length*100)} %</small>`:''}</button>`}).join('');
+  $('faGrid').querySelectorAll('[data-pic]').forEach(el=>picture(byId[el.dataset.pic],el,byId[el.dataset.pic].pick));
+}
+function openPick(){segs('faModes');grid();$('faNewOv').hidden=false}
+$('faPickBtn').onclick=()=>{buzz(4);openPick()};
+$('faGrid').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;closeOv();buzz(6);run(b.dataset.id,false);if(speakOn())say($('faAsk').textContent)});
+$('faPickClose').onclick=()=>{closeOv();if(!it)run(ITEMS[0].id,false)};
+const vibOn=()=>ls.get('forgeduko.vib','1')!=='0';
+$('faSetBtn').onclick=()=>{$('faVib').checked=vibOn();$('faSpeak').checked=speakOn();$('faSpeakRow').hidden=!canSay;segs('faSetModes');$('faSetOv').hidden=false};
+$('faVib').onchange=()=>{const on=$('faVib').checked;ls.set('forgeduko.vib',on?'1':'0');const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('faSpeak').onchange=()=>{ls.set('forgeassembly.speak',$('faSpeak').checked?'1':'0');if($('faSpeak').checked)say('Jeg leser opp.')};
+$('faSetDone').onclick=()=>{$('faSetOv').hidden=true};
+$('faRestart').onclick=()=>{closeOv();run(it.id,true)};
+$('faEndPick').onclick=()=>{closeOv();openPick()};
+$('faNext').onclick=()=>{closeOv();const i=ITEMS.indexOf(it);let nx=null;for(let k=1;k<=ITEMS.length;k++){const c=ITEMS[(i+k)%ITEMS.length];if(!(done[c.id]||{})[mode]){nx=c;break}}run((nx||ITEMS[(i+1)%ITEMS.length]).id,true)};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='assembly')return;if(e.key=='Escape'){if(ovOpen()){const np=!$('faNewOv').hidden;closeOv();if(np&&!it)run(ITEMS[0].id,false)}}});
+addEventListener('resize',()=>{if(dragging)place()});
+// hub picture: the finished car
+{const pic=$('picAssembly');if(pic)picture(ITEMS[0],pic,[200,50,172,172])}
+Object.defineProperty(window,'forgeAssembly',{value:{
+  show(){if(!it){if(store.cur&&byId[store.cur])run(store.cur,false);else{run(ITEMS[0].id,false);openPick()}}else{build();if(R.step>=it.steps.length&&$('faEndOv').hidden)endCard()}},
+  hide(){closeOv();clearInterval(tick);clearTimeout(finTimer);if(canSay)try{speechSynthesis.cancel()}catch(e){}if(dragging){drag.hidden=true;drag.innerHTML='';dragging=null}},
+  stat(){const n=ITEMS.filter(i=>(done[i.id]||{}).l||(done[i.id]||{}).m).length,m=ITEMS.filter(i=>(done[i.id]||{}).m).length;return n?`Bygd: ${n} av ${ITEMS.length}`+(m?` · Mester: ${m}`:''):`${ITEMS.length} ting å bygge`}
+}});
+}
+
+</script>
+<script>
 // ---- Forge Puzzle pictures (thread "Lag Forge Puzzle", 2026-12-16) ----
 // Every picture is drawn here on a canvas, nothing is fetched: no photos, no outside licences.
 // Each picture takes a seed, so sky, time of day and colours change from puzzle to puzzle.
@@ -4501,6 +5199,7 @@ const $=id=>document.getElementById(id);
 const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes','#forge-yatzy':'yatzy'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes',yatzy:'#forge-yatzy'};
 VIEWS['#forge-solitaire']='sol';HASH.sol='#forge-solitaire';
 VIEWS['#forge-rummy']='rummy';HASH.rummy='#forge-rummy';
+VIEWS['#forge-assembly']='assembly';HASH.assembly='#forge-assembly';
 VIEWS['#forge-puzzle']='puzzle';HASH.puzzle='#forge-puzzle';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
@@ -4510,9 +5209,11 @@ function show(v){
   if(v=='yatzy'&&!document.getElementById('fy'))v='hub';
   if(v=='sol'&&!document.getElementById('so'))v='hub';
   if(v=='rummy'&&!document.getElementById('fr'))v='hub';
+  if(v=='assembly'&&!document.getElementById('fa'))v='hub';
   if(v=='puzzle'&&!document.getElementById('pz'))v='hub';
   const was=document.body.dataset.view;
   if(was=='rummy'&&v!='rummy')window.forgeRummy?.hide();
+  if(was=='assembly'&&v!='assembly')window.forgeAssembly?.hide();
   if(was=='puzzle'&&v!='puzzle')window.forgePuzzle?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
@@ -4527,6 +5228,7 @@ function show(v){
   if(v=='yatzy')window.forgeYatzy?.show();
   if(v=='sol')window.forgeSolitaire?.show();
   if(v=='rummy')window.forgeRummy?.show();
+  if(v=='assembly')window.forgeAssembly?.show();
   if(v=='puzzle')window.forgePuzzle?.show();
   if(v=='hub')stats();
 }
@@ -4562,6 +5264,7 @@ function stats(){
   if($('stPlace'))$('stPlace').textContent=window.forgePlacement?.stat()||'';
   if($('stShapes'))$('stShapes').textContent=window.forgeShapes?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
+  if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
   if($('stRummy'))$('stRummy').textContent=window.forgeRummy?.stat()||'';
   if($('stSol'))$('stSol').textContent=window.forgeSolitaire?.stat()||'';
   if($('stYatzy'))$('stYatzy').textContent=window.forgeYatzy?.stat()||'';
@@ -4569,7 +5272,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='puzzle'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
