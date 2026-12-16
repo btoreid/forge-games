@@ -503,7 +503,7 @@ body:not([data-view=rummy])>#fr{display:none}
 .frgoal{margin-left:auto;color:var(--mute);font-size:13px}
 /* players */
 .frpl{display:flex;gap:6px;flex:none}
-.frpl>div{flex:1 1 0;min-width:0;border:1px solid var(--edge);border-radius:12px;padding:5px 8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);transition:border-color .2s}
+.frpl>div{flex:1 1 0;min-width:0;border:1px solid var(--edge);border-radius:12px;padding:5px 8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);transition:border-color 200ms cubic-bezier(0.2,0,0,1)}
 .frpl>div.on{border-color:var(--ember);color:var(--ink)}
 .frpl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
 .frpl .nm i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px;background:var(--oc)}
@@ -521,12 +521,13 @@ body:not([data-view=rummy])>#fr{display:none}
 /* table */
 .frtable{flex:1 1 auto;min-height:60px;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px 14px;padding:8px 6px;border-radius:14px;background:#141414;box-shadow:inset 0 0 0 1px #222}
 .frtable:empty::after{content:"Bordet er tomt";color:#555;font-size:13px;margin:auto}
-.frm{display:flex;padding:3px;border-radius:9px;--w:var(--tw);cursor:pointer;transition:box-shadow .15s}
+.frm{display:flex;padding:3px;border-radius:9px;--w:var(--tw);cursor:pointer;transition:box-shadow 120ms cubic-bezier(0.2,0,0,1)}
 .frm .frc+.frc{margin-left:calc(var(--w)*-.48)}
 .frm .frc{box-shadow:0 1px 2px #000c,inset 0 calc(var(--w)*-.09) 0 var(--oc)}
 .frm.fit{box-shadow:0 0 0 2px var(--ember);background:#F9A8001c}
-.frm .frc.nw,.frdisc .frc.nw{animation:frnew 1.2s ease-out}
-@keyframes frnew{0%{transform:translateY(-10px);box-shadow:0 0 0 3px var(--ember)}100%{transform:none}}
+.frm .frc.nw,.frdisc .frc.nw,.frhand .frc.nw{animation:frnew 300ms cubic-bezier(0.2,0,0,1)}
+@keyframes frnew{from{transform:translateY(-8px);opacity:.3}to{transform:none;opacity:1}}
+@media(prefers-reduced-motion:reduce){#fr .frc{animation:none!important;transition:none!important}}
 /* stock + discard */
 .frpiles{display:flex;gap:12px;align-items:center;flex:none;--w:var(--tw)}
 .frstock{border:0;padding:0;background:transparent;position:relative;flex:none;color:#0F0F0F;font:700 13px/1 Inter,sans-serif}
@@ -537,7 +538,7 @@ body:not([data-view=rummy])>#fr{display:none}
 .frstock.empty .frc svg{display:none}
 .frdisc{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;padding:12px 4px 4px;scrollbar-width:none}
 .frdisc::-webkit-scrollbar{display:none}
-.frdisc .frc{cursor:pointer;transition:transform .12s}
+.frdisc .frc{cursor:pointer;transition:transform 120ms cubic-bezier(0.2,0,0,1)}
 .frdisc .frc+.frc{margin-left:calc(var(--w)*-.5)}
 .frdisc .frc.up{transform:translateY(-9px);box-shadow:0 0 0 2px var(--ember),0 2px 4px #000c}
 .frdisc.go .frc:last-child{box-shadow:0 0 0 2px var(--ember)}
@@ -546,10 +547,9 @@ body:not([data-view=rummy])>#fr{display:none}
 /* hand */
 .frhand{position:relative;isolation:isolate;flex:none;--w:var(--hw);height:calc(var(--hw)*1.42 + 14px);margin-top:6px}
 .frhand.two{height:calc(var(--hw)*1.42*1.5 + 14px)}
-.frhand .frc{position:absolute;top:14px;cursor:pointer;transition:transform .12s,left .2s,top .2s;touch-action:manipulation}
+.frhand .frc{position:absolute;top:14px;cursor:pointer;transition:transform 120ms cubic-bezier(0.2,0,0,1),left 200ms cubic-bezier(0.2,0,0,1),top 200ms cubic-bezier(0.2,0,0,1);touch-action:manipulation}
 .frhand .frc.sel{transform:translateY(-14px);box-shadow:0 0 0 2.5px var(--ember),0 4px 8px #000c}
 .frhand .frc.must::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--ember)}
-.frhand .frc.nw{animation:frnew .9s ease-out}
 #fr .bottom{flex:none}
 .frtools{grid-template-columns:repeat(4,minmax(0,1fr))!important}
 .frtools button:disabled{opacity:.35}
@@ -573,6 +573,7 @@ body:not([data-view=rummy])>#fr{display:none}
 /* hub tile picture */
 .tile .pic.frpic{position:relative;display:block;background:#0c0c0c;--w:27px}
 .tile .pic.frpic .frc{position:absolute}
+.frtools button:active:not(:disabled),.frstock:active{transform:scale(.97);transition:transform 120ms cubic-bezier(0.2,0,0,1)}
 
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -604,7 +605,7 @@ body:not([data-view=rummy])>#fr{display:none}
     </button>
     <button type="button" class="tile" data-go="yatzy">
       <span class="pic fypic" id="picYatzy"></span>
-      <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger. Spar ubrukte kast, eller spill rett ned.</p><span class="st" id="stYatzy"></span></span>
+      <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger. Ta brikker for ubrukte kast, eller spill rett ned.</p><span class="st" id="stYatzy"></span></span>
     </button>
     <button type="button" class="tile" data-go="sol">
       <span class="pic sopic" id="picSol"></span>
@@ -615,7 +616,7 @@ body:not([data-view=rummy])>#fr{display:none}
       <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Legg ut serier og like kort, legg på hos andre, først til 500.</p><span class="st" id="stRummy"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.18 · 17.12.2026 00:21</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.21 · 17.12.2026 00:22</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -801,7 +802,7 @@ body:not([data-view=rummy])>#fr{display:none}
     <label class="set" for="fyVib">Vibrasjon<input type="checkbox" class="sw" id="fyVib" checked></label>
     <div class="set stl">Spillemåte</div>
     <div class="fyseg" id="fySetModes" role="radiogroup" aria-label="Spillemåte"></div>
-    <label class="set" for="fySetSave">Spar ubrukte kast<input type="checkbox" class="sw" id="fySetSave" checked></label>
+    <label class="set" for="fySetSave">Ekstra brikke<input type="checkbox" class="sw" id="fySetSave" checked></label>
     <p class="note fynote" id="fySetNote" hidden>Endringen gjelder fra neste ark.</p>
     <button type="button" class="fylink" id="fyHelpBtn">Slik spiller du</button>
     <div class="row">
@@ -826,8 +827,8 @@ body:not([data-view=rummy])>#fr{display:none}
   <div class="card fyhelp">
     <h2>Slik spiller du</h2>
     <p>Kast seks terninger opptil tre ganger. Trykk på terninger for å holde dem. Trykk på en rad for å føre poengene der. Bommet du, trykk Angre.</p>
-    <p><b>Spar ubrukte kast:</b> kast du ikke bruker, blir spart til senere runder.</p>
-    <p><b>Fri:</b> før i hvilken rad du vil. <b>Rett ned:</b> radene fylles ovenfra og ned. <b>Rett opp:</b> nedenfra og opp.</p>
+    <p><b>Ekstra brikke:</b> for hvert kast du ikke bruker, får du en brikke. En brikke er et ekstra kast i en senere runde.</p>
+    <p><b>Om en annen:</b> før i hvilken rad du vil. <b>Rett ned:</b> radene fylles ovenfra og ned. <b>Rett opp:</b> nedenfra og opp.</p>
     <p><b>Angre</b> tar tilbake siste føring, helt til du kaster igjen.</p>
     <p>Enere til seksere: målet er fire av hver (4 enere = 4, 4 toere = 8 og så videre, til sammen 84). Har du 84 eller mer, får du 100 i bonus. Grønt tall betyr at du ligger over målet, rødt at du ligger under.</p>
     <p>Liten straight 15, stor 20, full 21. Hytte, hus og tårn gir summen av terningene. Maxi Yatzy, seks like, gir 100.</p>
@@ -843,7 +844,7 @@ body:not([data-view=rummy])>#fr{display:none}
     <div class="endlvl">
       <div class="set stl">Neste ark</div>
       <div class="fyseg" id="fyEndModes" role="radiogroup" aria-label="Spillemåte for neste"></div>
-      <label class="set" for="fyEndSave">Spar ubrukte kast<input type="checkbox" class="sw" id="fyEndSave" checked></label>
+      <label class="set" for="fyEndSave">Ekstra brikke<input type="checkbox" class="sw" id="fyEndSave" checked></label>
     </div>
     <div class="row">
       <button type="button" id="fyEndUndo">Angre</button>
@@ -2878,7 +2879,7 @@ function score(id,d){
   }
   return 0;
 }
-const MODES=[{id:'fri',name:'Fri'},{id:'ned',name:'Rett ned'},{id:'opp',name:'Rett opp'}];
+const MODES=[{id:'fri',name:'Om en annen'},{id:'ned',name:'Rett ned'},{id:'opp',name:'Rett opp'}];
 // which row may be filled now (null = any open)
 function forced(mode,sc){
   if(mode=='ned'){const i=sc.findIndex(v=>v==null);return i<0?null:i}
@@ -2944,10 +2945,10 @@ function render(){
   // roll button
   const l=left(),b=$('fyRoll');
   b.disabled=S.done||l==0||rolling;
-  $('fyRollN').textContent=S.done?'':(S.r>=3&&S.bank?'Sparte kast: '+S.bank:Math.max(0,3-S.r)+' igjen'+(S.bank?' + '+S.bank+' spart':''));
+  $('fyRollN').textContent=S.done?'':(S.r>=3&&S.bank?'Brikker: '+S.bank:Math.max(0,3-S.r)+' igjen'+(S.bank?' + '+S.bank+(S.bank==1?' brikke':' brikker'):''));
   $('fyRollT').textContent=rolled()?'Kast igjen':'Kast';
   $('fyUndo').hidden=!S.undo||rolled();
-  $('fyMode').textContent=FYE.MODES.find(m=>m.id==S.mode).name+(S.save?' · sparer kast':'');
+  $('fyMode').textContent=FYE.MODES.find(m=>m.id==S.mode).name+(S.save?' · ekstra brikke':'');
   msg();
 }
 function msg(){
@@ -2955,7 +2956,7 @@ function msg(){
   if(S.done)t='Arket er fullt.';
   else if(!rolled())t=S.undo?'Angre siste føring, eller kast.':'Kast terningene.';
   else if(left()==0)t='Ingen kast igjen. Velg en rad.';
-  else t='Hold terninger, eller trykk på en rad.';
+  else t='Hold terninger eller velg rad.';
   $('fyMsg').textContent=t;
 }
 
@@ -3004,7 +3005,7 @@ function finish(){
 function endCard(rec){
   const t=FYE.totals(S.sc);
   $('fyEndTitle').textContent=rec?'Ny rekord':'Arket er fullt';
-  $('fyEndText').textContent=FYE.MODES.find(x=>x.id==S.mode).name+(S.save?', med sparte kast.':', uten sparte kast.')+(t.bonus?' Bonus i boks.':'');
+  $('fyEndText').textContent=FYE.MODES.find(x=>x.id==S.mode).name+(S.save?', med ekstra brikke.':', uten ekstra brikke.')+(t.bonus?' Bonus i boks.':'');
   $('fyEndStats').innerHTML=`<div>Poeng<b>${t.total}</b></div><div>Bonus<b>${t.bonus}</b></div><div>Rekord<b>${best(S.mode)}</b></div>`;
   syncModes('fyEndModes',S.mode);$('fyEndSave').checked=getSave();
   $('fyEndOv').hidden=false;
@@ -3598,7 +3599,7 @@ function prompt(){
     else if(ids.length==1&&ids[0]===S.noDisc&&S.players[0].hand.length>1)msg('Du kan ikke kaste kortet du nettopp tok.');
     else msg(ids.length==1?'Trykk <b>Kast</b>, eller velg flere kort.':'Velg kort som blir en serie eller like kort.')}
 }
-function flash(ids){fresh={};if(motion)ids.forEach(i=>fresh[i]=1);clearTimeout(flash.t);flash.t=setTimeout(()=>{fresh={}},1300)}
+function flash(ids){fresh={};if(motion)ids.forEach(i=>fresh[i]=1);clearTimeout(flash.t);flash.t=setTimeout(()=>{fresh={}},400)}
 const ovOpen=()=>['frSetOv','frRoundOv','frWinOv'].some(i=>!$(i).hidden);
 const closeOv=()=>{$('frSetOv').hidden=true};
 // ---- your moves ----
