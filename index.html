@@ -278,6 +278,11 @@ main h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
 main .lives svg{width:clamp(17px,5vw,22px)}
 #fb h1.home{font-size:clamp(20px,6.2vw,28px)}
 #fb h1.home .mk{width:clamp(32px,9.5vw,38px);height:clamp(32px,9.5vw,38px)}
+/* hub: hold and drag to reorder the games (src/order.js) */
+.tiles .tile{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative}
+.tiles .tile.lift{z-index:5;padding-inline:10px;margin-inline:-10px;background:#1b1b1b;box-shadow:0 10px 28px #000c,0 0 0 1px var(--ember);transition:none}
+.tiles.sorting .tile:not(.lift){transition:transform .15s}
+.ordtip{margin:-10px 0 0;text-align:center;color:var(--mute);font-size:13px}
 
 /* ---- Forge Placement ---- */
 body:not([data-view=place])>#fp{display:none}
@@ -370,6 +375,7 @@ body:not([data-view=shapes])>#fs{display:none}
 .tsp{pointer-events:none}
 .tsp circle{animation:tspark .9s cubic-bezier(.2,.7,.4,1) both}
 @keyframes tspark{0%{transform:translate(0,0);opacity:1}100%{transform:translate(var(--dx),var(--dy));opacity:0}}
+.tfg{fill:#F9A80033;stroke:var(--ember);stroke-width:2.5;stroke-linejoin:round;pointer-events:none}
 
 /* ---- Forge Yatzy ---- */
 body:not([data-view=yatzy])>#fy{display:none}
@@ -433,6 +439,133 @@ body:not([data-view=yatzy])>#fy{display:none}
 .tile .pic.fypic .die{max-height:none;background:var(--ember);border-radius:20%;box-shadow:none}
 .tile .pic.fypic .die.held{transform:none;background:#111;box-shadow:inset 0 0 0 2px var(--ember)}
 
+/* ---- Forge Solitaire ---- */
+body:not([data-view=sol])>#so{display:none}
+#so{--pw:min(calc(100vw - 12px),600px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left))}
+#so>*{width:var(--pw)}
+#so header{gap:8px}
+#so h1.home{font-size:clamp(17px,5.2vw,26px);gap:7px}
+#so h1.home b{letter-spacing:.04em}
+#so h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+#soLvl{color:var(--ember);font-weight:600}
+#so .bottom{flex:none}
+.sotable{flex:1 1 auto;min-height:260px;position:relative;touch-action:none;user-select:none;-webkit-user-select:none;margin-top:4px}
+.sotools{grid-template-columns:1.4fr 1fr 1fr}
+.sotools #soHintBtn{background:transparent;border-color:var(--ember);color:var(--ember)}
+.sotools button:disabled{opacity:.35}
+/* empty places */
+.ss{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border-radius:var(--cr);box-shadow:inset 0 0 0 2px #2c2c2c;display:grid;place-items:center;color:#3a3a3a;font:800 calc(var(--cw) * .42)/1 "Big Shoulders Display",sans-serif}
+.ss.f{box-shadow:inset 0 0 0 2px #F9A80055;color:#F9A80055}
+.ss.s svg{width:46%;height:46%;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ss.s.re{color:var(--ember);box-shadow:inset 0 0 0 2px #F9A80099}
+.ss.hl{box-shadow:inset 0 0 0 3px var(--ember)}
+/* cards */
+.sc{position:absolute;left:0;top:0;width:var(--cw);height:var(--ch);border-radius:var(--cr);will-change:transform;cursor:grab}
+#so.anim .sc{transition:transform .13s ease-out}
+#so.anim .sc.drag{transition:none}
+.sc>i{position:absolute;inset:0;border-radius:inherit;display:block;font-style:normal}
+.sc .fc{background:#F3F0E8;box-shadow:inset 0 0 0 1px #0000002e,0 1px 2px #000a;color:#151515}
+.sc.rd .fc{color:#C9301C}
+.sc .bk{background:var(--ember);box-shadow:inset 0 0 0 calc(var(--cw) * .07) #F9A800,inset 0 0 0 calc(var(--cw) * .09) #0F0F0F,0 1px 2px #000a;display:grid;place-items:center}
+.sc .bk svg{width:62%}
+.sc.dn .fc,.sc:not(.dn) .bk{display:none}
+.sc .r{position:absolute;left:7%;top:3%;font:800 calc(var(--cw) * .4)/1 "Big Shoulders Display",sans-serif;letter-spacing:-.02em}
+.sc .s1{position:absolute;right:6%;top:6%;width:30%;height:auto;aspect-ratio:1}
+.sc .s2{position:absolute;left:50%;bottom:9%;width:58%;height:auto;aspect-ratio:1;transform:translateX(-50%)}
+.sc svg{fill:currentColor;display:block}
+.sc.fk .s2{width:50%;bottom:11%;border-radius:50%;background:#F9A800;padding:9%;box-sizing:content-box;transform:translateX(-50%) translateY(6%)}
+.sc.drag{cursor:grabbing}
+.sc.drag .fc{box-shadow:inset 0 0 0 1px #0000002e,0 8px 14px #000c}
+.sc.hl .fc{box-shadow:inset 0 0 0 3px var(--ember),inset 0 0 0 4px #0F0F0F,0 1px 2px #000a}
+@media(prefers-reduced-motion:no-preference){.sc.no{animation:sono .25s}@keyframes sono{25%{translate:-4px 0}75%{translate:4px 0}}}
+.soseg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:2px 0 16px}
+.soseg button{height:44px;border-radius:12px;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:600}
+.soseg button.on{background:var(--ember);border-color:var(--ember);color:#111}
+#soWinOv .endlvl .soseg{margin-top:6px}
+.tile .pic.sopic{background:#0c0c0c}
+
+/* ---- Forge Rummy ---- */
+body:not([data-view=rummy])>#fr{display:none}
+#fr{--pw:min(calc(100vw - 16px),560px);--tw:clamp(32px,10vw,48px);--hw:clamp(46px,14.5vw,70px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fr>*{width:var(--pw)}
+#fr header{gap:8px}
+#fr h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#fr h1.home b{letter-spacing:.04em}
+#fr h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.frgoal{margin-left:auto;color:var(--mute);font-size:13px}
+/* players */
+.frpl{display:flex;gap:6px;flex:none}
+.frpl>div{flex:1 1 0;min-width:0;border:1px solid var(--edge);border-radius:12px;padding:5px 8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);transition:border-color .2s}
+.frpl>div.on{border-color:var(--ember);color:var(--ink)}
+.frpl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
+.frpl .nm i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px;background:var(--oc)}
+.frpl .frs{font:700 18px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.frpl .bk{font-variant-numeric:tabular-nums;display:flex;align-items:center;gap:3px}
+.frpl .bk::before{content:"";width:10px;height:14px;border-radius:2px;background:var(--ember)}
+/* playing cards */
+.pc{position:relative;width:var(--w);height:calc(var(--w)*1.42);border-radius:calc(var(--w)*.11);background:#F3F1EA;color:#111;flex:none;box-shadow:0 1px 3px #000c,inset 0 0 0 1px #0002;font:800 calc(var(--w)*.34)/1 Outfit,system-ui,sans-serif;overflow:hidden}
+.pc.r{color:#C8281C}
+.pc .ix{position:absolute;left:calc(var(--w)*.09);top:calc(var(--w)*.08);display:flex;flex-direction:column;align-items:center;gap:1px;letter-spacing:-.04em}
+.pc .ix span{font-size:.92em;line-height:.95}
+.pc .bg{position:absolute;right:calc(var(--w)*.06);bottom:calc(var(--w)*.02);font-size:calc(var(--w)*.62);line-height:1}
+.pc.back{background:var(--ember);box-shadow:0 1px 3px #000c,inset 0 0 0 calc(var(--w)*.07) var(--ember),inset 0 0 0 calc(var(--w)*.1) #0F0F0F;display:grid;place-items:center}
+.pc.back svg{width:62%}
+/* table */
+.frtable{flex:1 1 auto;min-height:60px;overflow-y:auto;display:flex;flex-wrap:wrap;align-content:flex-start;gap:10px 14px;padding:8px 6px;border-radius:14px;background:#141414;box-shadow:inset 0 0 0 1px #222}
+.frtable:empty::after{content:"Bordet er tomt";color:#555;font-size:13px;margin:auto}
+.frm{display:flex;padding:3px;border-radius:9px;--w:var(--tw);cursor:pointer;transition:box-shadow .15s}
+.frm .pc+.pc{margin-left:calc(var(--w)*-.48)}
+.frm .pc{box-shadow:0 1px 2px #000c,inset 0 calc(var(--w)*-.09) 0 var(--oc)}
+.frm.fit{box-shadow:0 0 0 2px var(--ember);background:#F9A8001c}
+.frm .pc.nw,.frdisc .pc.nw{animation:frnew 1.2s ease-out}
+@keyframes frnew{0%{transform:translateY(-10px);box-shadow:0 0 0 3px var(--ember)}100%{transform:none}}
+/* stock + discard */
+.frpiles{display:flex;gap:12px;align-items:center;flex:none;--w:var(--tw)}
+.frstock{border:0;padding:0;background:transparent;position:relative;flex:none;color:#0F0F0F;font:700 13px/1 Inter,sans-serif}
+.frstock .pc{box-shadow:2px 2px 0 #b57a00,4px 4px 0 #6b4900,0 1px 3px #000c,inset 0 0 0 calc(var(--w)*.07) var(--ember),inset 0 0 0 calc(var(--w)*.1) #0F0F0F}
+.frstock b{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);color:var(--mute);font-weight:600;font-size:11px;white-space:nowrap}
+.frstock.go .pc{outline:2px solid var(--ember);outline-offset:3px}
+.frstock.empty .pc{background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
+.frstock.empty .pc svg{display:none}
+.frdisc{flex:1 1 auto;min-width:0;display:flex;overflow-x:auto;padding:12px 4px 4px;scrollbar-width:none}
+.frdisc::-webkit-scrollbar{display:none}
+.frdisc .pc{cursor:pointer;transition:transform .12s}
+.frdisc .pc+.pc{margin-left:calc(var(--w)*-.5)}
+.frdisc .pc.up{transform:translateY(-9px);box-shadow:0 0 0 2px var(--ember),0 2px 4px #000c}
+.frdisc.go .pc:last-child{box-shadow:0 0 0 2px var(--ember)}
+.frmsg{min-height:20px;font-size:14px;color:var(--mute);text-align:center;flex:none}
+.frmsg b{color:var(--ember);font-weight:600}
+/* hand */
+.frhand{position:relative;flex:none;--w:var(--hw);height:calc(var(--hw)*1.42 + 14px);margin-top:6px}
+.frhand.two{height:calc(var(--hw)*1.42*1.5 + 14px)}
+.frhand .pc{position:absolute;top:14px;cursor:pointer;transition:transform .12s,left .2s,top .2s;touch-action:manipulation}
+.frhand .pc.sel{transform:translateY(-14px);box-shadow:0 0 0 2.5px var(--ember),0 4px 8px #000c}
+.frhand .pc.must::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 3px var(--ember)}
+.frhand .pc.nw{animation:frnew .9s ease-out}
+#fr .bottom{flex:none}
+.frtools{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.frtools button:disabled{opacity:.35}
+.frtools button.pri{background:var(--ember);border-color:var(--ember);color:#0F0F0F}
+.frtools #frHintBtn{background:transparent;border-color:var(--ember);color:var(--ember)}
+.frtools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* dialogs */
+.frseg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 14px}
+.frseg button{height:42px;border-radius:21px;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:16px;font-weight:600}
+.frseg button.on{background:var(--ember);border-color:var(--ember);color:#0F0F0F}
+.frrules{margin:0 0 14px;color:var(--mute);font-size:14px}
+.frrules summary{color:var(--ember);font-weight:600;cursor:pointer;padding:6px 0}
+.frrules p{margin:6px 0;font-size:13.5px}
+#frSetOv .card{max-height:100%;overflow:auto}
+.frsc{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px;font-variant-numeric:tabular-nums}
+.frsc th{font-weight:500;color:var(--mute);text-align:right;padding:4px 6px;font-size:12px}
+.frsc td{text-align:right;padding:6px;border-top:1px solid var(--edge)}
+.frsc td:first-child,.frsc th:first-child{text-align:left}
+.frsc td:last-child{font-weight:700;color:var(--ink)}
+.frsc tr.me td:first-child{color:var(--ember);font-weight:600}
+/* hub tile picture */
+.tile .pic.frpic{position:relative;display:block;background:#0c0c0c;--w:34px}
+.tile .pic.frpic .pc{position:absolute;top:22px}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -465,8 +598,16 @@ body:not([data-view=yatzy])>#fy{display:none}
       <span class="pic fypic" id="picYatzy"></span>
       <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger. Spar ubrukte kast, eller spill rett ned.</p><span class="st" id="stYatzy"></span></span>
     </button>
+    <button type="button" class="tile" data-go="sol">
+      <span class="pic sopic" id="picSol"></span>
+      <span><h2>Forge<b>Solitaire</b></h2><p>Klassisk kabal. Bygg fire bunker fra ess til konge.</p><span class="st" id="stSol"></span></span>
+    </button>
+    <button type="button" class="tile" data-go="rummy">
+      <span class="pic frpic" id="picRummy"></span>
+      <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Legg ut serier og like kort, legg på hos andre, først til 500.</p><span class="st" id="stRummy"></span></span>
+    </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.3 · 17.12.2026 00:14</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.10 · 17.12.2026 00:18</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -700,6 +841,146 @@ body:not([data-view=yatzy])>#fy{display:none}
       <button type="button" id="fyEndUndo">Angre</button>
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="fyNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<section id="so" aria-label="Forge Solitaire">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="soS0" viewBox="0 0 24 24"><path d="M12 1.5C8.6 6 3 9.4 3 14a4.6 4.6 0 0 0 7.6 3.5L9.4 22.5h5.2l-1.2-5A4.6 4.6 0 0 0 21 14c0-4.6-5.6-8-9-12.5Z"/></symbol>
+    <symbol id="soS1" viewBox="0 0 24 24"><path d="M12 21.5C5.2 16 2 12.2 2 8.3A5.3 5.3 0 0 1 12 5.6a5.3 5.3 0 0 1 10 2.7c0 3.9-3.2 7.7-10 13.2Z"/></symbol>
+    <symbol id="soS2" viewBox="0 0 24 24"><path d="M12 1.5 20.5 12 12 22.5 3.5 12Z"/></symbol>
+    <symbol id="soS3" viewBox="0 0 24 24"><circle cx="12" cy="6.4" r="4.6"/><circle cx="6.4" cy="13.6" r="4.6"/><circle cx="17.6" cy="13.6" r="4.6"/><path d="M10.6 11h2.8l1.4 11.5H9.2Z"/></symbol>
+  </svg>
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Solitaire</b></span></h1>
+    <span class="t" id="soTime">0:00</span>
+    <button type="button" class="gear" id="soSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar"><span id="soLvl"></span><span id="soMsg"></span></div>
+  <div class="sotable" id="soTable" aria-label="Kabalbord"></div>
+  <div class="bottom">
+    <div class="tools sotools">
+      <button type="button" id="soHintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+      <button type="button" id="soUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
+      <button type="button" id="soNew"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Ny</button>
+    </div>
+    <div class="hint" id="soHint" hidden><p id="soHintText"></p><button type="button" id="soHintDo">Gjør det</button><button type="button" class="x" id="soHintX" aria-label="Lukk">×</button></div>
+  </div>
+</section>
+
+<div class="ov" id="soSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="soVib">Vibrasjon<input type="checkbox" class="sw" id="soVib" checked></label>
+    <div class="set stl">Kort fra bunken</div>
+    <div class="soseg" id="soDrawSet"><button type="button" data-d="1">1 kort</button><button type="button" data-d="3">3 kort</button></div>
+    <div class="row">
+      <button type="button" id="soNewBtn">Ny runde</button>
+      <button type="button" class="pri" id="soSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="soNewOv" hidden>
+  <div class="card">
+    <h2>Nytt spill?</h2>
+    <p>Kortene i dette spillet blir lagt bort.</p>
+    <div class="row">
+      <button type="button" id="soNewNo">Avbryt</button>
+      <button type="button" class="pri" id="soNewYes">Nytt spill</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="soWinOv" hidden>
+  <div class="card">
+    <h2>Kabalen gikk opp</h2>
+    <p>Alle fire bunkene er bygd fra ess til konge.</p>
+    <div class="big" id="soWinStats"></div>
+    <div class="endlvl">
+      <div class="set stl">Neste spill</div>
+      <div class="soseg" id="soDrawEnd"><button type="button" data-d="1">1 kort</button><button type="button" data-d="3">3 kort</button></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="soNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<section id="fr" aria-label="Forge Rummy">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Rummy</b></span></h1>
+    <span class="frgoal">Mål 500</span>
+    <button type="button" class="gear" id="frSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="frpl" id="frPl"></div>
+  <div class="frtable" id="frTable" aria-label="Bordet"></div>
+  <div class="frpiles">
+    <button type="button" class="frstock" id="frStock" aria-label="Trekk fra bunken"></button>
+    <div class="frdisc" id="frDisc" aria-label="Kastebunken"></div>
+  </div>
+  <div class="frmsg" id="frMsg"></div>
+  <div class="frhand" id="frHand" aria-label="Dine kort"></div>
+  <div class="bottom">
+    <div class="tools frtools">
+      <button type="button" id="frHintBtn"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+      <button type="button" id="frUndo"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5"/></svg>Angre</button>
+      <button type="button" id="frMeld">Legg ut</button>
+      <button type="button" class="pri" id="frDiscBtn">Kast</button>
+    </div>
+    <div class="hint" id="frAsk" hidden><p id="frAskText"></p><button type="button" id="frAskDo">Ta dem</button><button type="button" class="x" id="frAskX" aria-label="Lukk">×</button></div>
+  </div>
+</section>
+
+<div class="ov" id="frSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="frVib">Vibrasjon<input type="checkbox" class="sw" id="frVib" checked></label>
+    <label class="set" for="frSortIn">Sorter etter farge<input type="checkbox" class="sw" id="frSortIn" checked></label>
+    <div class="set stl">Motstandere <span id="frOppNote"></span></div>
+    <div class="frseg" id="frOpp"><button type="button" data-n="1">1</button><button type="button" data-n="2">2</button><button type="button" data-n="3">3</button></div>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="frLvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="frTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <details class="frrules"><summary>Regler</summary>
+      <p>Trekk ett kort fra bunken, eller ta et kort fra kastebunken sammen med alle kortene over det. Tar du mer enn det øverste kortet, må du legge ut det dypeste med en gang.</p>
+      <p>Legg ut tre eller fire like (7 7 7) eller tre eller flere på rad i samme farge (5 6 7 ♥). Ess kan ligge lavt (A 2 3) eller høyt (Q K A). Velg kort og trykk på en kombinasjon på bordet for å legge på.</p>
+      <p>Avslutt turen ved å kaste ett kort. Runden slutter når noen er tom for kort eller bunken er tom. Du får poeng for alt du har lagt ut og trekk for det du har på hånden: ess 15 (1 i A 2 3), bildekort 10, resten pålydende. Først til 500 vinner.</p>
+    </details>
+    <div class="row">
+      <button type="button" id="frNewBtn">Nytt spill</button>
+      <button type="button" class="pri" id="frSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="frRoundOv" hidden>
+  <div class="card">
+    <h2 id="frRoundTitle">Runden er over</h2>
+    <p id="frRoundText"></p>
+    <table class="frsc" id="frRoundTab"></table>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="frNextRound">Neste runde</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="frWinOv" hidden>
+  <div class="card">
+    <h2 id="frWinTitle">Du vant</h2>
+    <p id="frWinText"></p>
+    <table class="frsc" id="frWinTab"></table>
+    <div class="endlvl" id="frLvlBox">
+      <div class="set stl">Neste spill</div>
+      <input type="range" id="frEndLvl" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad for neste spill">
+      <div class="ticks" id="frEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="frNext">Neste</button>
     </div>
   </div>
 </div>
@@ -2368,6 +2649,7 @@ function draw(){
   const order=[...T.pcs.keys()].sort((a,b)=>(T.pcs[a].at-T.pcs[b].at)||(a==sel)-(b==sel));
   for(const i of order){if(drag&&drag.live&&drag.i==i)continue;
     h+=`<polygon class="tp${i==sel?' sel':''}${T.pcs[i].at?'':' tray'}" data-i="${i}" fill="url(#tg${i})" points="${piecePts(i)}"/>`}
+  if(drag&&drag.live&&drag.slot)h+=`<polygon class="tfg" points="${pts(P(drag.slot),toPx)}"/>`;
   if(drag&&drag.live)h+=`<polygon class="tp lift" fill="url(#tg${drag.i})" points="${piecePts(drag.i,drag.pos)}"/>`;
   svg.innerHTML=h;
   const left=T.pcs.filter(q=>!q.at).length;
@@ -2375,6 +2657,15 @@ function draw(){
   env.lvl(FPT.LV[T.lv].name+(T.hints?` · ${T.hints} hint`:''),canFlip());
 }
 // magnet: move the piece so its nearest corner lands on a corner of the figure or another piece
+// Bjørn 2026-12-16 (hard to place): a piece dropped near a free place of the figure where it fits as turned goes straight into it
+function slotFor(i,x,y){
+  const q=T.pcs[i];let best=null,bd=.8;
+  for(const s of T.sol){if(typ(s.k)!=typ(q.k))continue;
+    if(!FPT.same(s,{...q,k:s.k,x:s.x,y:s.y}))continue;
+    if(T.pcs.some((o,j)=>j!=i&&o.at&&typ(o.k)==typ(s.k)&&FPT.same(s,{...o,k:s.k})))continue;
+    const dd=Math.hypot(s.x-x,s.y-y);if(dd<bd){bd=dd;best=s}}
+  return best;
+}
 function snap(i){
   const q=T.pcs[i],p=P(q),R=.42;let best=null,bd=R;
   const targets=T.sol.flatMap(P).concat(T.pcs.filter((o,j)=>o.at&&j!=i).flatMap(P));
@@ -2446,7 +2737,7 @@ function doHint(){
 // pieces can be grabbed a little outside their edge (Bjørn 01:07), but only close to them (01:08)
 function shown(i){const q=T.pcs[i];if(q.at)return P(q).map(toPx);const[cx,cy]=trayC(i);return FPT.poly(q.k,q.rot,q.flip,0,0).map(([x,y])=>[cx+x*G.s,cy+y*G.s])}
 function dist(p,x,y){if(FPT.inside(p,x,y))return 0;let d=1e9;for(let k=0;k<p.length;k++){const[ax,ay]=p[k],[bx,by]=p[(k+1)%p.length],dx=bx-ax,dy=by-ay,t=Math.max(0,Math.min(1,((x-ax)*dx+(y-ay)*dy)/(dx*dx+dy*dy)));d=Math.min(d,Math.hypot(ax+t*dx-x,ay+t*dy-y))}return d}
-function near(x,y){const R=Math.max(16,G.s*.3);let b=-1,bd=R;for(let i=0;i<7;i++){const d=dist(shown(i),x,y);if(d<bd||(d==0&&i==sel)){bd=d;b=i}}return b}
+function near(x,y){const R=Math.max(22,G.s*.4);let b=-1,bd=R;for(let i=0;i<7;i++){const d=dist(shown(i),x,y);if(d<bd||(d==0&&i==sel)){bd=d;b=i}}return b}
 function down(e){
   if(!T||T.done||drag)return;
   const r=svg.getBoundingClientRect(),px=e.clientX-r.left,py=e.clientY-r.top;
@@ -2461,8 +2752,10 @@ function move(e){
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
   if(!drag.live){if(dx*dx+dy*dy<64)return;drag.live=true;sel=drag.i;clearHint();env.buzz(5)}
-  const r=svg.getBoundingClientRect(),lift=drag.touch?G.s*1.3:0;
-  drag.pos=[e.clientX-r.left-drag.gx,e.clientY-r.top-drag.gy-lift];draw();
+  // on touch the piece rises above the finger gradually, so it never jumps away from it
+  const r=svg.getBoundingClientRect(),lift=drag.touch?Math.min(G.s*1.1,Math.max(0,Math.hypot(dx,dy)-8)*.7):0;
+  drag.pos=[e.clientX-r.left-drag.gx,e.clientY-r.top-drag.gy-lift];
+  drag.slot=drag.pos[1]<=G.fh-G.s*.2?slotFor(drag.i,(drag.pos[0]-G.ox)/G.s,(drag.pos[1]-G.oy)/G.s):null;draw();
 }
 function up(e){
   if(!drag||e.pointerId!==drag.id)return;
@@ -2470,6 +2763,7 @@ function up(e){
   if(!d.live){if(e.type=='pointerup')turn(d.i,false);return}
   const q=T.pcs[d.i];
   if(e.type!='pointerup'||d.pos[1]>G.fh-G.s*.2){q.at=false;env.buzz(6)}
+  else if(d.slot){q.at=true;q.x=d.slot.x;q.y=d.slot.y;env.buzz(14)}
   else{q.at=true;q.x=(Math.min(Math.max(d.pos[0],8),G.w-8)-G.ox)/G.s;q.y=(Math.max(d.pos[1],8)-G.oy)/G.s;snap(d.i);env.buzz(12)}
   save();draw();check();
 }
@@ -2757,16 +3051,683 @@ Object.defineProperty(window,'forgeYatzy',{value:{
 
 </script>
 <script>
+/* ---- Forge Solitaire: classic Klondike patience in the Forge look ---- */
+{
+const $=id=>document.getElementById(id);
+const KEY='forgesolitaire.v1',KD='forgesolitaire.draw',KW='forgesolitaire.won';
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const buzz=p=>{if(ls('forgeduko.vib')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],SY=['♠','♥','♦','♣'];
+const suit=c=>c/13|0,rank=c=>c%13+1,red=c=>suit(c)==1||suit(c)==2,nm=c=>RK[rank(c)]+SY[suit(c)];
+const ANV=document.querySelector('.mk')?.innerHTML||'';
+const so=$('so'),table=$('soTable');
+
+/* ---------- state ---------- */
+// stock/waste: card ids, last = top. f: four foundations of ids. t: seven columns of {id,up}.
+let S=null,undo=[],drawPref=ls(KD)==='3'?3:1,won=+(ls(KW)||0),auto=null;
+function deal(){
+  const d=[...Array(52).keys()];
+  for(let i=51;i>0;i--){const j=Math.random()*(i+1)|0;[d[i],d[j]]=[d[j],d[i]]}
+  const t=[];for(let i=0;i<7;i++){t.push([]);for(let k=0;k<=i;k++)t[i].push({id:d.pop(),up:k==i})}
+  S={stock:d,waste:[],f:[[],[],[],[]],t,draw:drawPref,moves:0,ms:0,done:false};
+  undo=[];clearHint();save();
+}
+function load(){
+  try{const x=JSON.parse(ls(KEY));if(x&&x.t&&x.t.length==7&&x.f&&x.stock){S=x;return true}}catch(e){}
+  return false;
+}
+const save=()=>ls(KEY,JSON.stringify(S));
+const snap=()=>{undo.push(JSON.stringify(S));if(undo.length>400)undo.shift()};
+
+/* ---------- rules ---------- */
+function legal(id,d){
+  if(d.p=='f'){const F=S.f[d.i];return F.length?suit(F.at(-1))==suit(id)&&rank(id)==rank(F.at(-1))+1:rank(id)==1}
+  const T=S.t[d.i];if(!T.length)return rank(id)==13;
+  const o=T.at(-1);return o.up&&red(o.id)!=red(id)&&rank(o.id)==rank(id)+1;
+}
+// cards a source hands over: {p:'w'} waste top, {p:'f',i} foundation top, {p:'t',i,k} column from k
+function run(s){
+  if(s.p=='w')return S.waste.length?[S.waste.at(-1)]:[];
+  if(s.p=='f')return S.f[s.i].length?[S.f[s.i].at(-1)]:[];
+  const T=S.t[s.i];if(s.k<0||s.k>=T.length||!T[s.k].up)return[];
+  return T.slice(s.k).map(o=>o.id);
+}
+function canMove(s,d){
+  const c=run(s);if(!c.length)return false;
+  if(d.p=='f'&&c.length>1)return false;
+  if(d.p==s.p&&d.i==s.i)return false;
+  return legal(c[0],d);
+}
+function doMove(s,d){
+  if(!canMove(s,d))return false;
+  stopAuto();snap();
+  const c=run(s);
+  if(s.p=='w')S.waste.pop();else if(s.p=='f')S.f[s.i].pop();
+  else{const T=S.t[s.i];T.splice(s.k);if(T.length&&!T.at(-1).up)T.at(-1).up=true}
+  if(d.p=='f')S.f[d.i].push(c[0]);else S.t[d.i].push(...c.map(id=>({id,up:true})));
+  S.moves++;buzz(d.p=='f'?14:8);after();return true;
+}
+function drawCard(){
+  stopAuto();
+  if(S.stock.length){snap();const n=Math.min(S.draw,S.stock.length);for(let k=0;k<n;k++)S.waste.push(S.stock.pop())}
+  else if(S.waste.length){snap();S.stock=S.waste.reverse();S.waste=[]}
+  else return false;
+  S.moves++;buzz(6);after();return true;
+}
+// best place for a tapped card: foundation first (single card), then a column, never king-to-empty-column shuffles
+function bestDest(s){
+  const c=run(s);if(!c.length)return null;
+  if(c.length==1&&s.p!='f'){
+    for(let i=0;i<4;i++)if(S.f[i].length&&canMove(s,{p:'f',i}))return{p:'f',i};
+    for(let i=0;i<4;i++)if(canMove(s,{p:'f',i}))return{p:'f',i};
+  }
+  let empty=null;
+  for(let i=0;i<7;i++){if(!canMove(s,{p:'t',i}))continue;
+    if(S.t[i].length)return{p:'t',i};
+    if(!(s.p=='t'&&s.k==0)&&empty==null)empty={p:'t',i};}
+  return empty;
+}
+function after(){
+  if(!S.done&&S.f.every(F=>F.length==13)){S.done=true;won++;ls(KW,won);clearHint();save();render();
+    buzz([20,40,20,40,60]);setTimeout(()=>{if(document.body.dataset.view=='sol')winCard()},motion?450:0);return}
+  clearHint();save();render();
+  if(!S.done&&!S.stock.length&&!S.waste.length&&S.t.every(T=>T.every(o=>o.up)))startAuto();
+}
+// everything is face up and the stock is used: play the rest home by itself
+function startAuto(){if(auto)return;auto=setTimeout(()=>{auto=null;
+  for(let r=1;r<=13;r++)for(let i=0;i<7;i++){const T=S.t[i];if(!T.length||rank(T.at(-1).id)!=r)continue;
+    for(let j=0;j<4;j++)if(doMove({p:'t',i,k:T.length-1},{p:'f',i:j}))return}},motion?90:0)}
+function stopAuto(){if(auto){clearTimeout(auto);auto=null}}
+
+/* ---------- hints ---------- */
+function moves(){
+  const L=[],fu=i=>S.t[i].findIndex(o=>o.up);
+  const tops=[{p:'w'}];for(let i=0;i<7;i++)if(S.t[i].length)tops.push({p:'t',i,k:S.t[i].length-1});
+  for(const s of tops)for(let i=0;i<4;i++)if(canMove(s,{p:'f',i})){L.push({s,d:{p:'f',i},w:s.p=='t'&&s.k>0&&!S.t[s.i][s.k-1].up?100:90});break}
+  for(let a=0;a<7;a++){const k=fu(a);if(k<0)continue;
+    for(let b=0;b<7;b++){if(b==a)continue;const s={p:'t',i:a,k},d={p:'t',i:b};if(!canMove(s,d))continue;
+      if(k>0)L.push({s,d,w:80+k});
+      else if(rank(S.t[a][0].id)!=13&&!S.t[b].length)continue;
+      else if(k==0&&S.t[b].length&&rank(S.t[a][0].id)!=13)L.push({s,d,w:40})}}
+  for(let i=0;i<7;i++){const d={p:'t',i};if(canMove({p:'w'},d)&&(S.t[i].length||rank(S.waste.at(-1))==13)){L.push({s:{p:'w'},d,w:60});break}}
+  // a card in the middle of a run moves away so the one above it can go home
+  for(let a=0;a<7;a++){const T=S.t[a],k0=fu(a);if(k0<0)continue;
+    for(let k=k0+1;k<T.length;k++){const under=T[k-1].id;if(![0,1,2,3].some(j=>legal(under,{p:'f',i:j})))continue;
+      for(let b=0;b<7;b++)if(b!=a&&S.t[b].length&&canMove({p:'t',i:a,k},{p:'t',i:b}))L.push({s:{p:'t',i:a,k},d:{p:'t',i:b},w:70})}}
+  L.sort((x,y)=>y.w-x.w);return L;
+}
+// could any card still waiting in the stock or waste be played right now?
+function stockLive(){
+  const c=[...S.stock,...S.waste];
+  return c.some(id=>[0,1,2,3].some(i=>legal(id,{p:'f',i}))||[0,1,2,3,4,5,6].some(i=>legal(id,{p:'t',i})&&(S.t[i].length||rank(id)==13)));
+}
+let H=null;
+function hint(){
+  if(!S||S.done)return;
+  stopAuto();clearHint();
+  const L=moves();
+  if(L.length){const m=L[0];H={act:()=>doMove(m.s,m.d),hl:[...run(m.s).slice(0,1).map(id=>els[id])]};
+    const c=run(m.s)[0];let to;
+    if(m.d.p=='f')to='opp i bunken';else{const T=S.t[m.d.i];to=T.length?'på '+nm(T.at(-1).id):'i den tomme plassen'}
+    if(m.d.p=='t'&&S.t[m.d.i].length)H.hl.push(els[S.t[m.d.i].at(-1).id]);else H.hl.push(slots[m.d.p=='f'?'f'+m.d.i:'t'+m.d.i]);
+    showHint('Flytt '+nm(c)+' '+to+'.','Gjør det');
+  }else if((S.stock.length||S.waste.length)&&stockLive()){
+    H={act:drawCard,hl:[S.stock.length?els[S.stock.at(-1)]:slots.s]};
+    showHint(S.stock.length?'Trekk fra bunken.':'Snu bunken og trekk på nytt.','Gjør det');
+  }else{H={act:()=>{deal();render();$('soTime').textContent='0:00'},hl:[]};showHint('Ingen flere trekk hjelper. Prøv et nytt spill.','Nytt spill')}
+  H.hl.forEach(e=>e&&e.classList.add('hl'));buzz(10);
+}
+function showHint(t,b){$('soHintText').textContent=t;$('soHintDo').textContent=b;$('soHint').hidden=false}
+function clearHint(){if(H)H.hl.forEach(e=>e&&e.classList.remove('hl'));H=null;$('soHint').hidden=true}
+
+/* ---------- drawing ---------- */
+const els=[],slots={},loc=[];
+const use=s=>`<svg viewBox="0 0 24 24"><use href="#soS${s}"/></svg>`;
+for(let id=0;id<52;id++){const e=document.createElement('div');
+  e.className='sc'+(red(id)?' rd':'')+(rank(id)>10?' fk':'');e.dataset.id=id;
+  e.innerHTML=`<i class="fc"><b class="r">${RK[rank(id)]}</b><span class="s1">${use(suit(id))}</span><span class="s2">${use(suit(id))}</span></i><i class="bk">${ANV}</i>`;
+  e.querySelectorAll('.s1 svg,.s2 svg').forEach(v=>{v.style.width=v.style.height='100%'});
+  els[id]=e}
+const RE='<svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.4-5.7M20 4v4.5h-4.5"/></svg>';
+{const mk=(k,c,h)=>{const e=document.createElement('div');e.className='ss '+c;e.innerHTML=h;slots[k]=e;table.appendChild(e)};
+  mk('s','s','');for(let i=0;i<4;i++)mk('f'+i,'f','A');for(let i=0;i<7;i++)mk('t'+i,'t','K');
+  els.forEach(e=>table.appendChild(e))}
+let G={};
+function geo(){
+  const W=table.clientWidth,Hh=table.clientHeight;
+  let g=Math.max(4,Math.round(W*.012)),cw=Math.floor((W-6*g)/7);
+  const need=1.4*5.6;if(cw*need+2*g>Hh)cw=Math.max(24,Math.floor((Hh-2*g)/need));
+  const ch=Math.round(cw*1.4),x0=Math.round((W-(7*cw+6*g))/2);
+  G={W,H:Hh,g,cw,ch,x0,ty:ch+Math.round(g*2.5),col:i=>x0+i*(cw+g)};
+  so.style.setProperty('--cw',cw+'px');so.style.setProperty('--ch',ch+'px');so.style.setProperty('--cr',Math.max(4,Math.round(cw*.1))+'px');
+}
+const put=(e,x,y,z)=>{e.style.transform=`translate(${x}px,${y}px)`;e.style.zIndex=z};
+function colOffsets(T){
+  let dd=G.ch*.14,du=G.ch*.3;const d=T.filter(o=>!o.up).length,u=T.length-d;
+  const tot=d*dd+Math.max(0,u-1)*du,av=G.H-G.ty-G.ch-2;
+  if(tot>av&&tot>0){const f=av/tot;dd*=f;du*=f}
+  return{dd,du};
+}
+function render(){
+  if(!S)return;geo();
+  const {col,ch,ty}=G;
+  put(slots.s,col(0),0,0);for(let i=0;i<4;i++)put(slots['f'+i],col(3+i),0,0);for(let i=0;i<7;i++)put(slots['t'+i],col(i),ty,0);
+  slots.s.innerHTML=!S.stock.length&&S.waste.length?RE:'';slots.s.classList.toggle('re',!S.stock.length&&S.waste.length>0);
+  S.stock.forEach((id,k)=>{loc[id]={p:'s',k};set(id,col(0),0,10+k,false)});
+  const vis=S.draw==3?Math.min(3,S.waste.length):1,wf=Math.round(G.cw*.3);
+  S.waste.forEach((id,k)=>{const j=k-(S.waste.length-vis);loc[id]={p:'w',k};set(id,col(1)+(j>0?j*wf:0),0,70+k,true)});
+  S.f.forEach((F,i)=>F.forEach((id,k)=>{loc[id]={p:'f',i,k};set(id,col(3+i),0,140+k,true)}));
+  S.t.forEach((T,i)=>{const{dd,du}=colOffsets(T);let y=ty;
+    T.forEach((o,k)=>{loc[o.id]={p:'t',i,k};set(o.id,col(i),Math.round(y),200+k,o.up);y+=o.up?du:dd})});
+  $('soLvl').textContent=S.draw==3?'3 kort fra bunken':'1 kort fra bunken';
+  $('soMsg').textContent=S.moves?'Flytt: '+S.moves:'';
+  $('soUndo').disabled=!undo.length;
+}
+function set(id,x,y,z,up){const e=els[id];e.classList.toggle('dn',!up);e.classList.remove('drag');put(e,x,y,z);e._x=x;e._y=y}
+
+/* ---------- touch and mouse ---------- */
+let P=null;
+const ovOpen=()=>['soSetOv','soNewOv','soWinOv'].some(i=>!$(i).hidden);
+table.addEventListener('pointerdown',e=>{
+  if(!S||ovOpen()||P)return;
+  const el=e.target.closest('.sc'),sl=e.target.closest('.ss');
+  const r=table.getBoundingClientRect();
+  let src=null;
+  if(el){const l=loc[+el.dataset.id];
+    if(l.p=='s')src={stock:1};
+    else if(l.p=='w'&&l.k==S.waste.length-1)src={p:'w'};
+    else if(l.p=='f'&&l.k==S.f[l.i].length-1)src={p:'f',i:l.i};
+    else if(l.p=='t'&&S.t[l.i][l.k].up)src={p:'t',i:l.i,k:l.k};
+  }else if(sl==slots.s)src={stock:1};
+  if(!src)return;
+  e.preventDefault();
+  P={src,id:e.pointerId,x0:e.clientX,y0:e.clientY,rx:r.left,ry:r.top,drag:false,ids:src.stock?[]:run(src)};
+  try{table.setPointerCapture(e.pointerId)}catch(_){}
+});
+table.addEventListener('pointermove',e=>{
+  if(!P||e.pointerId!=P.id)return;
+  const dx=e.clientX-P.x0,dy=e.clientY-P.y0;
+  if(!P.drag){if(P.src.stock||Math.hypot(dx,dy)<7)return;P.drag=true;stopAuto();clearHint();
+    P.ids.forEach((id,k)=>{els[id].classList.add('drag');els[id].style.zIndex=1000+k})}
+  const lift=e.pointerType=='touch'?-G.ch*.25:0;
+  P.ids.forEach(id=>{const c=els[id];c.style.transform=`translate(${c._x+dx}px,${c._y+dy+lift}px)`});
+  P.dx=dx;P.dy=dy+lift;
+});
+function drop(){
+  const c=els[P.ids[0]],x=c._x+P.dx,y=c._y+P.dy,{cw,ch}=G;
+  let best=null,ba=0;
+  const tryD=(d,tx,ty)=>{if(!canMove(P.src,d))return;
+    const a=Math.max(0,Math.min(x+cw,tx+cw)-Math.max(x,tx))*Math.max(0,Math.min(y+ch,ty+ch)-Math.max(y,ty));if(a>ba){ba=a;best=d}};
+  for(let i=0;i<4;i++)tryD({p:'f',i},G.col(3+i),0);
+  for(let i=0;i<7;i++){const T=S.t[i];if(T.length){const o=els[T.at(-1).id];tryD({p:'t',i},o._x,o._y)}else tryD({p:'t',i},G.col(i),G.ty)}
+  if(best&&doMove(P.src,best))return;
+  render();
+}
+function tap(s){
+  if(s.stock){drawCard();return}
+  const d=bestDest(s);
+  if(d){doMove(s,d);return}
+  const e=els[run(s)[0]];if(e){e.classList.remove('no');void e.offsetWidth;e.classList.add('no')}buzz(20);
+}
+table.addEventListener('pointerup',e=>{if(!P||e.pointerId!=P.id)return;const p=P;
+  if(p.drag)drop();else tap(p.src);P=null});
+table.addEventListener('pointercancel',()=>{if(P){P=null;render()}});
+table.addEventListener('animationend',e=>e.target.classList.remove('no'));
+
+/* ---------- buttons and dialogs ---------- */
+const closeOv=()=>['soSetOv','soNewOv','soWinOv'].forEach(i=>$(i).hidden=true);
+const fresh=()=>{stopAuto();deal();render();$('soTime').textContent='0:00'};
+const seg=(box,v)=>[...$(box).children].forEach(b=>b.classList.toggle('on',+b.dataset.d==v));
+let setDraw=1,endDraw=1;
+$('soSetBtn').onclick=()=>{$('soVib').checked=ls('forgeduko.vib')!=='0';setDraw=S.draw;seg('soDrawSet',setDraw);clearHint();$('soSetOv').hidden=false};
+$('soDrawSet').onclick=e=>{const b=e.target.closest('button');if(!b)return;setDraw=+b.dataset.d;seg('soDrawSet',setDraw);buzz(4)};
+$('soVib').onchange=()=>{const on=$('soVib').checked;ls('forgeduko.vib',on?'1':'0');
+  const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
+// changing the draw count applies to the game on the table at once
+$('soSetDone').onclick=()=>{drawPref=setDraw;ls(KD,setDraw);if(S.draw!=setDraw){S.draw=setDraw;save();render()}$('soSetOv').hidden=true};
+$('soNewBtn').onclick=()=>{drawPref=setDraw;ls(KD,setDraw);$('soSetOv').hidden=true;fresh()};
+$('soNew').onclick=()=>{if(S.done||!S.moves){fresh();return}clearHint();$('soNewOv').hidden=false};
+$('soNewNo').onclick=()=>{$('soNewOv').hidden=true};
+$('soNewYes').onclick=()=>{$('soNewOv').hidden=true;fresh()};
+$('soUndo').onclick=()=>{if(!undo.length)return;stopAuto();clearHint();const d=S.draw,ms=S.ms;S=JSON.parse(undo.pop());S.draw=d;S.ms=ms;save();render();buzz(6)};
+$('soHintBtn').onclick=hint;$('soHintX').onclick=clearHint;$('soHintDo').onclick=()=>{const h=H;clearHint();h&&h.act()};
+function winCard(){
+  $('soWinStats').innerHTML=`<div>Tid<b>${fmt(S.ms)}</b></div><div>Flytt<b>${S.moves}</b></div><div>Vunnet<b>${won}</b></div>`;
+  endDraw=drawPref;seg('soDrawEnd',endDraw);$('soWinOv').hidden=false}
+$('soDrawEnd').onclick=e=>{const b=e.target.closest('button');if(!b)return;endDraw=+b.dataset.d;seg('soDrawEnd',endDraw);buzz(4)};
+$('soNext').onclick=()=>{drawPref=endDraw;ls(KD,endDraw);closeOv();fresh()};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='sol')return;
+  if(e.key=='Escape'){if(!$('soHint').hidden)clearHint();else closeOv()}
+  else if(!ovOpen()&&(e.key=='u'||e.key=='U'))$('soUndo').click()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='sol')render()});
+setInterval(()=>{if(document.body.dataset.view!='sol'||document.hidden||ovOpen()||!S||S.done||!S.moves)return;S.ms+=1000;$('soTime').textContent=fmt(S.ms);if(S.ms%10000==0)save()},1000);
+addEventListener('pagehide',()=>{if(S)save()});
+
+// hub picture: three fanned cards, a yellow back with the anvil, an ace and a king
+{const pic=$('picSol');if(pic){
+  const card=(x,r,inner)=>`<g transform="rotate(${r} 44 80) translate(${x} 18)">${inner}</g>`;
+  const face=(t,s,col)=>`<rect width="38" height="54" rx="4" fill="#F3F0E8"/><text x="4" y="15" font-family="Big Shoulders Display,sans-serif" font-weight="800" font-size="15" fill="${col}">${t}</text><use href="#soS${s}" x="11" y="25" width="17" height="17" fill="${col}"/>`;
+  pic.innerHTML=`<svg viewBox="0 0 88 88" width="88" height="88">`+
+    card(10,-16,`<rect width="38" height="54" rx="4" fill="#F9A800" stroke="#0F0F0F" stroke-width="1.5"/><svg x="6" y="17" width="26" height="20" viewBox="6 22 84 56">${ANV.replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`)+
+    card(25,0,face('A',0,'#151515'))+card(40,16,face('K',1,'#C9301C'))+`</svg>`;
+}}
+
+/* ---------- view glue ---------- */
+if(!load())deal();
+Object.defineProperty(window,'forgeSolitaire',{value:{
+  show(){requestAnimationFrame(()=>{so.classList.remove('anim');render();$('soTime').textContent=fmt(S.ms);
+    requestAnimationFrame(()=>{if(motion)so.classList.add('anim')});if(S.done)winCard()})},
+  hide(){stopAuto();clearHint();closeOv();if(P){P=null}save()},
+  stat(){return(S&&S.draw==3?'3 kort':'1 kort')+(won?' · Vunnet: '+won:'')}
+}});
+}
+
+</script>
+<script>
+// ---- Forge Rummy: Rummy 500 against computer smiths ----
+// Engine FRE is pure (no DOM) so it can be tested in node. Card id 0..51: suit = id/13|0 (0 spar, 1 hjerter, 2 kløver, 3 ruter), rank = id%13+1 (1 = ess).
+const FRE=(()=>{
+const suit=id=>id/13|0,rank=id=>id%13+1;
+const idOf=(s,r)=>s*13+(r==14?1:r)-1;
+// points: 2-10 face value, J Q K 10, ace 15 (1 when melded low in A-2-3)
+const pts=(id,low)=>{const r=rank(id);return r==1?(low?1:15):r>10?10:r};
+const cardPts=(m,c)=>pts(c.id,m.t=='r'&&c.r==1);
+// build a meld from ids, or null. Sets: 3-4 of one rank. Runs: 3+ in a row in one suit, ace low or high.
+function make(ids){
+  if(ids.length<3)return null;
+  const r0=rank(ids[0]);
+  if(ids.every(i=>rank(i)==r0))return ids.length<=4?{t:'s',c:ids.slice().sort((a,b)=>suit(a)-suit(b)).map(id=>({id,r:r0}))}:null;
+  const s0=suit(ids[0]);if(!ids.every(i=>suit(i)==s0))return null;
+  for(const hi of[false,true]){
+    const rs=ids.map(i=>{const r=rank(i);return r==1&&hi?14:r}).sort((a,b)=>a-b);
+    if(rs.every((r,k)=>!k||r==rs[k-1]+1))return{t:'r',c:rs.map(r=>({id:idOf(s0,r),r}))};
+  }
+  return null;
+}
+// meld m plus ids -> new meld keeping the owners, or null
+function extend(m,ids,by){
+  const nm=make(m.c.map(x=>x.id).concat(ids));if(!nm||nm.t!=m.t)return null;
+  const own={};m.c.forEach(x=>own[x.id]=x.by);
+  nm.c.forEach(x=>x.by=x.id in own?own[x.id]:by);return nm;
+}
+const meldPts=m=>m.c.reduce((a,c)=>a+cardPts(m,c),0);
+// every set and run that can be made from these cards
+function cands(ids){
+  const out=[],have=new Set(ids),byR={};
+  ids.forEach(i=>(byR[rank(i)]=byR[rank(i)]||[]).push(i));
+  for(const r in byR){const g=byR[r];if(g.length<3)continue;
+    if(g.length==4)out.push(g.slice());
+    for(let a=0;a<g.length;a++)for(let b=a+1;b<g.length;b++)for(let c=b+1;c<g.length;c++)out.push([g[a],g[b],g[c]]);}
+  for(let s=0;s<4;s++)for(let a=1;a<=12;a++){
+    if(!have.has(idOf(s,a)))continue;
+    const run=[idOf(s,a)];
+    for(let b=a+1;b<=14;b++){const id=idOf(s,b);if(!have.has(id)||run.includes(id))break;run.push(id);if(run.length>=3)out.push(run.slice())}
+  }
+  return out.map(ids=>{const m=make(ids);return{ids,p:meldPts(m)}}).sort((a,b)=>b.p-a.p||b.ids.length-a.ids.length);
+}
+// lay off single cards greedily onto melds (copies), repeated until nothing more fits
+function layoffs(rest,melds){
+  const ms=melds.map(m=>({t:m.t,c:m.c.map(x=>({...x}))})),list=[];let p=0,left=rest.slice(),ch=true;
+  while(ch){ch=false;
+    for(const id of left.slice())for(let k=0;k<ms.length;k++){const nm=extend(ms[k],[id],-1);if(nm){ms[k]=nm;list.push({id,mi:k});p+=cardPts(nm,nm.c.find(x=>x.id==id));left.splice(left.indexOf(id),1);ch=true;break}}
+  }
+  return{list,p,left};
+}
+// best way to put down cards from hand: melds + layoffs. must = card that has to be used this turn
+function plan(hand,table,must){
+  const cs=cands(hand);let best=null,bestM=null,nodes=0;const used=new Set(),chosen=[];
+  const better=(a,b)=>!b||a.pts>b.pts||(a.pts==b.pts&&a.left<b.left);
+  function leaf(mp){
+    const rest=hand.filter(i=>!used.has(i));
+    const lay=layoffs(rest,table.concat(chosen.map(c=>make(c.ids))));
+    const r={melds:chosen.map(c=>c.ids),lays:lay.list,pts:mp+lay.p,left:lay.left.length};
+    if(better(r,best))best=r;
+    if((must==null||used.has(must)||lay.list.some(x=>x.id==must))&&better(r,bestM))bestM=r;
+  }
+  (function dfs(k,mp){
+    if(++nodes>3000)return;leaf(mp);
+    for(let j=k;j<cs.length;j++){const c=cs[j];if(c.ids.some(i=>used.has(i)))continue;
+      c.ids.forEach(i=>used.add(i));chosen.push(c);dfs(j+1,mp+c.p);chosen.pop();c.ids.forEach(i=>used.delete(i))}
+  })(0,0);
+  return{best,bestM};
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+const NAMES=['Smeden','Svennen','Lærlingen'];
+function newGame(nOpp,lv){
+  const S={v:1,lv,players:[{name:'Du',score:0}].concat(NAMES.slice(0,nOpp).map(n=>({name:n,score:0}))),dealer:0,round:0,over:false};
+  deal(S);return S;
+}
+function deal(S){
+  const n=S.players.length,deck=shuffle([...Array(52).keys()]),k=n==2?13:7;
+  S.players.forEach(p=>{p.hand=[];p.got=0;p.picks=[]});
+  for(let i=0;i<k;i++)for(let j=1;j<=n;j++)S.players[(S.dealer+j)%n].hand.push(deck.pop());
+  S.disc=[deck.pop()];S.stock=deck;S.melds=[];S.turn=(S.dealer+1)%n;S.phase='draw';S.must=null;S.noDisc=null;S.round++;S.roundOver=false;S.res=null;S.last=null;
+}
+const handPts=h=>h.reduce((a,id)=>a+pts(id,false),0);
+// ---- moves (all validate, return false when not allowed) ----
+function draw(S,p){if(S.turn!=p||S.phase!='draw'||!S.stock.length)return false;const id=S.stock.pop();S.players[p].hand.push(id);S.phase='play';S.must=null;S.noDisc=null;S.last={p,a:'stock',id};return id}
+function canTake(S,p,i){
+  if(S.turn!=p||S.phase!='draw'||i<0||i>=S.disc.length)return false;
+  if(i==S.disc.length-1)return true;
+  return !!plan(S.players[p].hand.concat(S.disc.slice(i)),S.melds,S.disc[i]).bestM;
+}
+function take(S,p,i){
+  if(!canTake(S,p,i))return false;
+  const t=S.disc.splice(i),P=S.players[p];P.hand.push(...t);P.picks.push(...t);
+  S.phase='play';S.must=t.length>1?t[0]:null;S.noDisc=t.length==1?t[0]:null;S.last={p,a:'take',ids:t};return t;
+}
+function meld(S,p,ids){
+  const P=S.players[p];if(S.turn!=p||S.phase!='play'||!ids.every(i=>P.hand.includes(i)))return false;
+  const m=make(ids);if(!m)return false;m.c.forEach(c=>c.by=p);
+  S.melds.push(m);P.got+=meldPts(m);P.hand=P.hand.filter(i=>!ids.includes(i));
+  if(ids.includes(S.must))S.must=null;
+  S.last={p,a:'meld',ids,mi:S.melds.length-1};endCheck(S,p);return m;
+}
+function layoff(S,p,ids,mi){
+  const P=S.players[p];if(S.turn!=p||S.phase!='play'||!S.melds[mi]||!ids.every(i=>P.hand.includes(i)))return false;
+  const nm=extend(S.melds[mi],ids,p);if(!nm)return false;
+  S.melds[mi]=nm;P.got+=nm.c.filter(c=>ids.includes(c.id)).reduce((a,c)=>a+cardPts(nm,c),0);
+  P.hand=P.hand.filter(i=>!ids.includes(i));if(ids.includes(S.must))S.must=null;
+  S.last={p,a:'lay',ids,mi};endCheck(S,p);return nm;
+}
+// you may not throw back the single top card you just took, unless it is your last card
+const canDiscard=(S,p,id)=>S.turn==p&&S.phase=='play'&&S.must==null&&S.players[p].hand.includes(id)&&(id!==S.noDisc||S.players[p].hand.length==1);
+function discard(S,p,id){
+  if(!canDiscard(S,p,id))return false;
+  const P=S.players[p];P.hand.splice(P.hand.indexOf(id),1);S.disc.push(id);S.last={p,a:'disc',id};
+  if(!endCheck(S,p)){S.turn=(p+1)%S.players.length;S.phase='draw';S.must=null;S.noDisc=null;
+    if(!S.stock.length&&!S.players[S.turn].hand.length)endRound(S,'stock')}
+  return true;
+}
+function endCheck(S,p){if(!S.players[p].hand.length){endRound(S,'out',p);return true}return false}
+function endRound(S,why,p){
+  if(S.roundOver)return;
+  S.roundOver=true;S.phase='done';
+  S.res={why,p,rows:S.players.map(P=>{const h=handPts(P.hand),d=P.got-h;P.score+=d;return{got:P.got,hand:h,d,tot:P.score}})};
+  const top=Math.max(...S.players.map(P=>P.score));
+  if(top>=500&&S.players.filter(P=>P.score==top).length==1){S.over=true;S.winner=S.players.findIndex(P=>P.score==top)}
+}
+function nextRound(S){if(S.over||!S.roundOver)return false;S.dealer=(S.dealer+1)%S.players.length;deal(S);return true}
+// stock empty: the player whose turn it is ends the round instead of drawing
+function stockOut(S,p){if(S.turn!=p||S.phase!='draw'||S.stock.length)return false;endRound(S,'stock');return true}
+
+// ---- computer player. lv 0 Lett, 1 Middels, 2 Vanskelig, 3 Ekspert ----
+function partial(hand,id){
+  let k=0;const r=rank(id),s=suit(id);
+  for(const h of hand){if(h==id)continue;if(rank(h)==r)k+=10;else if(suit(h)==s){const d=Math.min(Math.abs(rank(h)-r),r==1?14-rank(h):99,rank(h)==1?14-r:99);if(d==1)k+=9;else if(d==2)k+=4}}
+  return k;
+}
+function aiDraw(S,p,lv){
+  const P=S.players[p],n=S.disc.length,base=plan(P.hand,S.melds,null).best.pts;
+  const depth=[1,3,8,99][lv],pen=[1,.7,.45,.35][lv],bon=[0,.6,1,1.4][lv];let best=null;
+  for(let i=n-1;i>=Math.max(0,n-depth);i--){
+    const t=S.disc.slice(i),must=t.length>1?t[0]:null,pl=plan(P.hand.concat(t),S.melds,must),r=must==null?pl.best:pl.bestM;
+    if(!r)continue;
+    const used=new Set(r.melds.flat().concat(r.lays.map(x=>x.id))),left=t.filter(id=>!used.has(id));
+    let g=r.pts-base-left.reduce((a,id)=>a+pts(id),0)*pen+left.reduce((a,id)=>a+Math.min(partial(P.hand,id),12),0)*bon*.25;
+    if(t.length==1&&lv>=1&&!used.has(t[0])&&partial(P.hand,t[0])>=9&&pts(t[0])<=8)g+=2+lv;
+    if(g>(best?best.g:.5))best={i,g};
+  }
+  return best;
+}
+function aiPlay(S,p,lv){
+  const P=S.players[p],pl=plan(P.hand,S.melds,S.must),r=S.must!=null?pl.bestM||pl.best:pl.best,acts=[];
+  if(!r)return acts;
+  const base=S.melds.length;
+  r.melds.forEach(ids=>acts.push({a:'meld',ids}));
+  r.lays.forEach(x=>acts.push({a:'lay',ids:[x.id],mi:x.mi}));
+  // Lett forgets to lay off now and then
+  return lv==0?acts.filter(a=>a.a=='meld'||Math.random()<.6):acts;
+}
+function aiDiscard(S,p,lv){
+  const P=S.players[p],nx=S.players[(p+1)%S.players.length];let best=null;
+  for(const id of P.hand){
+    if(!canDiscard(S,p,id))continue;
+    let keep=partial(P.hand,id);
+    if(lv>=2&&S.melds.some(m=>extend(m,[id],-1)))keep+=22;
+    if(lv>=3&&nx.picks.some(q=>rank(q)==rank(id)||(suit(q)==suit(id)&&Math.abs(rank(q)-rank(id))<=2)))keep+=10;
+    let v=keep-pts(id)*.8+(lv==0?Math.random()*18:lv==1?Math.random()*6:0);
+    if(!best||v<best.v)best={id,v};
+  }
+  return best?best.id:P.hand[0];
+}
+// hint for the human: same brain as Vanskelig
+function hint(S){
+  if(S.phase=='draw'){const d=aiDraw(S,0,2);return d?{a:'take',i:d.i}:{a:S.stock.length?'stock':'end'}}
+  const acts=aiPlay(S,0,2);if(acts.length)return acts[0];
+  if(S.must!=null)return{a:'stuck'};
+  return{a:'disc',id:aiDiscard(S,0,2)};
+}
+return{suit,rank,pts,make,extend,cands,plan,newGame,deal,draw,canTake,take,meld,layoff,canDiscard,discard,nextRound,stockOut,aiDraw,aiPlay,aiDiscard,hint,handPts,meldPts,NAMES};
+})();
+if(typeof module!='undefined')module.exports=FRE;
+
+// ---- Forge Rummy view ----
+if(typeof document!='undefined'&&document.getElementById('fr')){
+const $=id=>document.getElementById(id);
+const KEY='forgerummy.v1',LVKEY='forgerummy.lvl',OPPKEY='forgerummy.opp',SORTKEY='forgerummy.sort',WINKEY='forgerummy.wins';
+const LV=['Lett','Middels','Vanskelig','Ekspert'],SU=['♠','♥','♣','♦'],RL=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'];
+const OC=['#F9A800','#7FA3C4','#79B39E','#D98A8A'];
+const ANV=document.querySelector('#fr .mk').innerHTML;
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const vibOn=()=>ls('forgeduko.vib','1')!=='0';
+const buzz=p=>{if(!vibOn())return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const name=id=>RL[FRE.rank(id)]+SU[FRE.suit(id)];
+const nm=ids=>ids.map(name).join(' ');
+let S=null,sel=new Set(),pend=-1,snap=null,busy=false,token=0,fresh={},lastAI='';
+const save=()=>{lsSet(KEY,JSON.stringify(S))};
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.v==1&&x.players)return x}catch(e){}return null}
+const lvl=()=>+ls(LVKEY,'2');
+const nOpp=()=>+ls(OPPKEY,'1');
+function cardEl(id,extra){
+  const s=FRE.suit(id),e=document.createElement('div');
+  e.className='pc'+(s%2?' r':'')+(extra?' '+extra:'');e.dataset.id=id;
+  e.innerHTML=`<span class="ix">${RL[FRE.rank(id)]}<span>${SU[s]}</span></span><span class="bg">${SU[s]}</span>`;return e;
+}
+const backEl=()=>{const e=document.createElement('div');e.className='pc back';e.innerHTML=ANV;return e};
+function sorted(h){
+  const bySuit=ls(SORTKEY,'1')!=='0',hi=id=>FRE.rank(id)==1?14:FRE.rank(id);
+  return h.slice().sort((a,b)=>bySuit?FRE.suit(a)-FRE.suit(b)||hi(a)-hi(b):hi(a)-hi(b)||FRE.suit(a)-FRE.suit(b));
+}
+const msg=h=>{$('frMsg').innerHTML=h};
+function render(){
+  if(!S)return;
+  // players
+  $('frPl').innerHTML=S.players.map((P,i)=>`<div class="${S.turn==i&&!S.roundOver?'on':''}" style="--oc:${OC[i]}"><span class="nm"><i></i>${P.name}</span>${i?`<span class="bk">${P.hand.length}</span>`:''}<span class="frs">${P.score}</span></div>`).join('');
+  // table
+  const tb=$('frTable');tb.innerHTML='';
+  const my=S.turn==0&&S.phase=='play'&&!busy,ids=[...sel];
+  S.melds.forEach((m,k)=>{
+    const g=document.createElement('div');g.className='frm';g.dataset.mi=k;
+    if(my&&ids.length&&FRE.extend(m,ids,0))g.classList.add('fit');
+    m.c.forEach(c=>{const e=cardEl(c.id,fresh[c.id]?'nw':'');e.style.setProperty('--oc',OC[c.by]);g.appendChild(e)});
+    tb.appendChild(g);
+  });
+  // stock
+  const st=$('frStock');st.innerHTML='';const b=backEl();st.appendChild(b);
+  st.insertAdjacentHTML('beforeend',`<b>${S.stock.length?S.stock.length+' kort':'Tom'}</b>`);
+  st.classList.toggle('empty',!S.stock.length);
+  const myDraw=S.turn==0&&S.phase=='draw'&&!busy&&!S.roundOver;
+  st.classList.toggle('go',myDraw);
+  st.setAttribute('aria-label',S.stock.length?'Trekk fra bunken':'Bunken er tom: avslutt runden');
+  // discard pile
+  const dc=$('frDisc');dc.innerHTML='';dc.classList.toggle('go',myDraw);
+  S.disc.forEach((id,i)=>{const e=cardEl(id,(pend>=0&&i>=pend?'up ':'')+(fresh[id]?'nw':''));e.dataset.i=i;dc.appendChild(e)});
+  dc.scrollLeft=dc.scrollWidth;
+  // hand
+  const hd=$('frHand'),h=sorted(S.players[0].hand);hd.innerHTML='';
+  const W=hd.clientWidth||360;
+  const cwPx=(()=>{const t=cardEl(0);t.style.visibility='hidden';hd.appendChild(t);const w=t.offsetWidth;t.remove();return w||60})();
+  const n=h.length,fit=k=>k<=1?cwPx:(W-cwPx)/(k-1),two=n>1&&fit(n)<cwPx*.42;
+  hd.classList.toggle('two',two);
+  const rows=two?[h.slice(0,Math.ceil(n/2)),h.slice(Math.ceil(n/2))]:[h];
+  rows.forEach((row,ri)=>{const step=Math.min(cwPx*1.06,fit(row.length)),w=cwPx+step*(row.length-1),x0=(W-w)/2;
+    row.forEach((id,k)=>{const e=cardEl(id,(sel.has(id)?'sel ':'')+(S.must==id?'must ':'')+(fresh[id]?'nw':''));
+      e.style.left=(x0+k*step)+'px';e.style.top=(14+ri*cwPx*1.42*.5)+'px';e.style.zIndex=ri*40+k;hd.appendChild(e)})});
+  // buttons
+  const play=S.turn==0&&S.phase=='play'&&!busy&&!S.roundOver;
+  $('frMeld').disabled=!(play&&ids.length>=3&&FRE.make(ids));
+  $('frDiscBtn').disabled=!(play&&ids.length==1&&FRE.canDiscard(S,0,ids[0]));
+  $('frUndo').disabled=!(play&&snap);
+  $('frHintBtn').disabled=!(S.turn==0&&!busy&&!S.roundOver);
+  if(!busy&&!S.roundOver&&S.turn==0)prompt();
+}
+function prompt(){
+  if(pend>=0)return;
+  if(S.phase=='draw')msg((lastAI?lastAI+' ':'')+(S.stock.length?'Din tur: <b>trekk</b> fra bunken eller ta fra kastebunken.':'Bunken er tom. Ta fra kastebunken eller trykk på bunken for å avslutte runden.'));
+  else if(S.must!=null)msg(`Du må legge ut <b>${name(S.must)}</b> før du kaster.`);
+  else{const ids=[...sel];
+    if(!ids.length)msg('Legg ut eller legg på, og <b>kast</b> ett kort for å avslutte.');
+    else if(ids.length>=3&&FRE.make(ids))msg('Trykk <b>Legg ut</b>.');
+    else if(S.melds.some(m=>FRE.extend(m,ids,0)))msg('Trykk på en <b>gul</b> kombinasjon for å legge på.');
+    else if(ids.length==1&&ids[0]===S.noDisc&&S.players[0].hand.length>1)msg('Du kan ikke kaste kortet du nettopp tok.');
+    else msg(ids.length==1?'Trykk <b>Kast</b>, eller velg flere kort.':'Velg kort som blir en serie eller like kort.')}
+}
+function flash(ids){fresh={};if(motion)ids.forEach(i=>fresh[i]=1);clearTimeout(flash.t);flash.t=setTimeout(()=>{fresh={}},1300)}
+const ovOpen=()=>['frSetOv','frRoundOv','frWinOv'].some(i=>!$(i).hidden);
+const closeOv=()=>{$('frSetOv').hidden=true};
+// ---- your moves ----
+function afterMine(){save();if(S.roundOver){render();roundCard();return}if(S.turn!=0){snap=null;render();runAI()}else render()}
+$('frStock').onclick=()=>{
+  if(busy||S.turn!=0||S.phase!='draw'||S.roundOver)return;
+  pend=-1;$('frAsk').hidden=true;
+  if(!S.stock.length){FRE.stockOut(S,0);buzz(20);afterMine();return}
+  lastAI='';const id=FRE.draw(S,0);sel.clear();flash([id]);buzz(8);snap=JSON.stringify(S);afterMine();
+};
+$('frDisc').onclick=e=>{
+  const c=e.target.closest('.pc');if(!c||busy||S.turn!=0||S.phase!='draw'||S.roundOver)return;
+  const i=+c.dataset.i,top=i==S.disc.length-1;
+  if(top){doTake(i);return}
+  if(!FRE.canTake(S,0,i)){pend=-1;$('frAsk').hidden=true;msg(`Du kan bare ta <b>${name(S.disc[i])}</b> hvis du kan legge den ut med en gang. Det går ikke nå.`);buzz([15,40,15]);render();return}
+  pend=i;const n=S.disc.length-i;$('frAskText').innerHTML=`Ta ${n} kort fra ${name(S.disc[i])} og oppover? ${name(S.disc[i])} må legges ut nå.`;$('frAskDo').textContent='Ta '+n;$('frAsk').hidden=false;render();
+};
+function doTake(i){lastAI='';const t=FRE.take(S,0,i);if(!t)return;pend=-1;$('frAsk').hidden=true;sel.clear();if(t.length>1)sel.add(t[0]);flash(t);buzz(10);snap=JSON.stringify(S);afterMine()}
+$('frAskDo').onclick=()=>{if(pend>=0)doTake(pend)};
+$('frAskX').onclick=()=>{pend=-1;$('frAsk').hidden=true;render()};
+$('frHand').onclick=e=>{
+  const c=e.target.closest('.pc');if(!c||busy||S.roundOver)return;
+  const id=+c.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);buzz(4);render();
+};
+$('frTable').onclick=e=>{
+  const g=e.target.closest('.frm');if(!g||busy||S.turn!=0||S.phase!='play'||S.roundOver)return;
+  const ids=[...sel];if(!ids.length){msg('Velg kort fra hånden først, så trykker du på kombinasjonen.');return}
+  if(!FRE.layoff(S,0,ids,+g.dataset.mi)){msg('De kortene passer ikke der.');buzz([15,40,15]);return}
+  sel.clear();flash(ids);buzz(12);afterMine();
+};
+$('frMeld').onclick=()=>{const ids=[...sel];if(!FRE.meld(S,0,ids))return;sel.clear();flash(ids);buzz(14);afterMine()};
+$('frDiscBtn').onclick=()=>{const ids=[...sel];if(ids.length!=1||!FRE.discard(S,0,ids[0]))return;sel.clear();flash(ids);buzz(8);afterMine()};
+$('frUndo').onclick=()=>{if(!snap||busy||S.turn!=0||S.phase!='play')return;S=JSON.parse(snap);sel.clear();if(S.must!=null)sel.add(S.must);save();render()};
+let hints=0;
+$('frHintBtn').onclick=()=>{
+  if(busy||S.turn!=0||S.roundOver)return;const h=FRE.hint(S);hints++;sel.clear();pend=-1;$('frAsk').hidden=true;
+  if(h.a=='stock')msg('Hint: <b>trekk fra bunken</b>. Ingenting i kastebunken lønner seg.');
+  else if(h.a=='end')msg('Hint: ingenting å hente. Trykk på bunken for å avslutte runden.');
+  else if(h.a=='take'){pend=h.i;const n=S.disc.length-h.i;$('frAskText').innerHTML=`Hint: ta ${n==1?name(S.disc[h.i]):n+' kort fra '+name(S.disc[h.i])}.`;$('frAskDo').textContent='Ta '+(n==1?'den':n);$('frAsk').hidden=false;render();return}
+  else if(h.a=='meld'){h.ids.forEach(i=>sel.add(i));render();msg(`Hint: legg ut <b>${nm(sorted(h.ids))}</b>.`);return}
+  else if(h.a=='lay'){h.ids.forEach(i=>sel.add(i));render();msg(`Hint: legg <b>${nm(h.ids)}</b> på den gule kombinasjonen.`);return}
+  else if(h.a=='disc'){sel.add(h.id);render();msg(`Hint: kast <b>${name(h.id)}</b>.`);return}
+  else msg('Hint: trykk <b>Angre</b> og prøv en annen rekkefølge.');
+  render();
+};
+// ---- computer turns ----
+const wait=ms=>new Promise(r=>setTimeout(r,motion?ms:Math.min(ms,250)));
+async function runAI(){
+  if(busy)return;busy=true;const my=++token;
+  try{
+    while(S&&!S.roundOver&&S.turn!=0){
+      if(document.body.dataset.view!='rummy'||my!=token)return;
+      const p=S.turn,P=S.players[p],lv=S.lv;render();
+      await wait(650);if(my!=token||document.body.dataset.view!='rummy')return;
+      if(S.phase=='draw'){
+        const d=FRE.aiDraw(S,p,lv);
+        if(d){const t=FRE.take(S,p,d.i);flash(t);msg(`<b>${P.name}</b> tok ${t.length==1?name(t[0]):t.length+' kort fra '+name(t[0])} fra kastebunken.`)}
+        else if(S.stock.length){FRE.draw(S,p);msg(`<b>${P.name}</b> trakk fra bunken.`)}
+        else{FRE.stockOut(S,p);break}
+        save();render();await wait(700);if(my!=token)return;
+      }
+      for(const a of FRE.aiPlay(S,p,lv)){
+        if(S.roundOver)break;
+        const ok=a.a=='meld'?FRE.meld(S,p,a.ids):FRE.layoff(S,p,a.ids,a.mi);if(!ok)continue;
+        flash(a.ids);msg(`<b>${P.name}</b> ${a.a=='meld'?'la ut':'la på'} ${nm(a.ids)}.`);buzz(6);save();render();await wait(800);if(my!=token)return;
+      }
+      if(S.roundOver)break;
+      if(S.must!=null){S.must=null}// safety: never stall on a card the plan could not use
+      const id=FRE.aiDiscard(S,p,lv);FRE.discard(S,p,id);flash([id]);lastAI=`${P.name} kastet ${name(id)}.`;msg(`<b>${P.name}</b> kastet ${name(id)}.`);save();
+    }
+  }finally{if(my==token){busy=false;if(S){save();render();if(S.roundOver)roundCard();else if(S.turn==0){snap=null;}}}}
+}
+// ---- round and game end ----
+function table(el){
+  el.innerHTML='<tr><th></th><th>Lagt ut</th><th>Hånd</th><th>Runde</th><th>Totalt</th></tr>'+S.players.map((P,i)=>{const r=S.res.rows[i];return`<tr class="${i?'':'me'}"><td>${P.name}</td><td>${r.got}</td><td>${r.hand?'−'+r.hand:0}</td><td>${r.d>0?'+':''}${r.d}</td><td>${r.tot}</td></tr>`}).join('');
+}
+function roundCard(){
+  if(!S.res||document.body.dataset.view!='rummy')return;
+  const r=S.res;
+  if(S.over){
+    const w=S.winner,won=w==0;
+    if(won&&!S.counted){lsSet(WINKEY,+ls(WINKEY,'0')+1)}
+    if(!S.counted){S.counted=true;save()}
+    $('frWinTitle').textContent=won?'Du vant':S.players[w].name+' vant';
+    $('frWinText').textContent=(won?'Du nådde 500 først':S.players[w].name+' nådde 500 først')+` etter ${S.round} runder. Seire totalt: ${ls(WINKEY,'0')}.`;
+    table($('frWinTab'));$('frEndLvl').value=S.lv;syncEnd();$('frWinOv').hidden=false;buzz(won?[30,60,30,60,80]:40);return;
+  }
+  $('frRoundTitle').textContent=r.why=='out'?(r.p==0?'Du gikk ut':S.players[r.p].name+' gikk ut'):'Bunken er tom';
+  $('frRoundText').textContent=`Runde ${S.round}. Først til 500 vinner.`;
+  table($('frRoundTab'));$('frRoundOv').hidden=false;
+}
+$('frNextRound').onclick=()=>{$('frRoundOv').hidden=true;FRE.nextRound(S);sel.clear();pend=-1;snap=null;msg('');save();render();if(S.turn!=0)runAI()};
+function newGame(lv,n){token++;busy=false;S=FRE.newGame(n,lv);sel.clear();pend=-1;snap=null;hints=0;$('frAsk').hidden=true;save();render();if(S.turn!=0)runAI()}
+function syncEnd(){const l=+$('frEndLvl').value;[...$('frEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
+$('frEndLvl').oninput=()=>{syncEnd();buzz(4)};
+$('frNext').onclick=()=>{const l=+$('frEndLvl').value;lsSet(LVKEY,l);$('frWinOv').hidden=true;newGame(l,nOpp())};
+// ---- settings ----
+function syncLvl(){const l=+$('frLvlIn').value;[...$('frTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
+function syncOpp(){const n=nOpp();[...$('frOpp').children].forEach(b=>b.classList.toggle('on',+b.dataset.n==n));
+  $('frOppNote').textContent=S&&S.players.length-1!=n?'(gjelder fra nytt spill)':''}
+$('frSetBtn').onclick=()=>{$('frVib').checked=vibOn();$('frSortIn').checked=ls(SORTKEY,'1')!=='0';$('frLvlIn').value=S?S.lv:lvl();syncLvl();syncOpp();$('frSetOv').hidden=false};
+$('frLvlIn').oninput=()=>{syncLvl();buzz(4)};
+$('frLvlIn').onchange=()=>{const l=+$('frLvlIn').value;lsSet(LVKEY,l);if(S){S.lv=l;save()}};
+$('frOpp').onclick=e=>{const b=e.target.closest('button');if(!b)return;lsSet(OPPKEY,b.dataset.n);syncOpp();buzz(4)};
+$('frSortIn').onchange=()=>{lsSet(SORTKEY,$('frSortIn').checked?'1':'0');render()};
+$('frVib').onchange=()=>{const on=$('frVib').checked;lsSet('forgeduko.vib',on?'1':'0');
+  const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('frSetDone').onclick=closeOv;
+$('frNewBtn').onclick=()=>{closeOv();newGame(+$('frLvlIn').value,nOpp())};
+$('frSetOv').onclick=e=>{if(e.target==$('frSetOv'))closeOv()};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='rummy')return;
+  if(e.key=='Escape'){if(!$('frSetOv').hidden)closeOv();else if(!$('frAsk').hidden){pend=-1;$('frAsk').hidden=true;render()}else if(sel.size){sel.clear();render()}}});
+addEventListener('resize',()=>{if(document.body.dataset.view=='rummy')render()});
+// hub tile picture: a small fan of cards
+{const pic=$('picRummy');if(pic)[[38,4,-14],[24,22,-4],[10,40,8]].forEach(([id,x,a],k)=>{const e=cardEl(id);e.style.left=x+'px';e.style.transform=`rotate(${a}deg)`;e.style.zIndex=k;pic.appendChild(e)})}
+Object.defineProperty(window,'forgeRummy',{value:{
+  show(){if(!S)S=load();if(!S){newGame(lvl(),nOpp());return}render();if(S.roundOver)roundCard();else if(S.turn!=0)runAI()},
+  hide(){token++;busy=false;closeOv();$('frRoundOv').hidden=true;$('frWinOv').hidden=true},
+  stat(){const w=+ls(WINKEY,'0');return'Nivå: '+LV[S?S.lv:lvl()]+(w?' · Seire: '+w:'')}
+}});
+}
+
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
 const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes','#forge-yatzy':'yatzy'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes',yatzy:'#forge-yatzy'};
+VIEWS['#forge-solitaire']='sol';HASH.sol='#forge-solitaire';
+VIEWS['#forge-rummy']='rummy';HASH.rummy='#forge-rummy';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
 function show(v){
   if(v=='place'&&!document.getElementById('fp'))v='hub'; // Placement not built in yet
   if(v=='shapes'&&!document.getElementById('fs'))v='hub';
   if(v=='yatzy'&&!document.getElementById('fy'))v='hub';
+  if(v=='sol'&&!document.getElementById('so'))v='hub';
+  if(v=='rummy'&&!document.getElementById('fr'))v='hub';
   const was=document.body.dataset.view;
+  if(was=='rummy'&&v!='rummy')window.forgeRummy?.hide();
+  if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
   if(was=='place'&&v!='place')window.forgePlacement?.hide();
   if(was=='shapes'&&v!='shapes')window.forgeShapes?.hide();
@@ -2777,6 +3738,8 @@ function show(v){
   if(v=='place')window.forgePlacement?.show();
   if(v=='shapes')window.forgeShapes?.show();
   if(v=='yatzy')window.forgeYatzy?.show();
+  if(v=='sol')window.forgeSolitaire?.show();
+  if(v=='rummy')window.forgeRummy?.show();
   if(v=='hub')stats();
 }
 function go(v){
@@ -2808,13 +3771,76 @@ function stats(){
   const b=window.forgeBlast?.best()||0;$('stBlast').textContent=b?'Rekord: '+b:'';
   if($('stPlace'))$('stPlace').textContent=window.forgePlacement?.stat()||'';
   if($('stShapes'))$('stShapes').textContent=window.forgeShapes?.stat()||'';
+  if($('stRummy'))$('stRummy').textContent=window.forgeRummy?.stat()||'';
+  if($('stSol'))$('stSol').textContent=window.forgeSolitaire?.stat()||'';
   if($('stYatzy'))$('stYatzy').textContent=window.forgeYatzy?.stat()||'';
 }
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
+}
+
+</script>
+<script>
+// ---- hub: players put the games in their own order (Bjørn 2026-12-16) ----
+// Hold a tile (~0.4 s), then drag it up or down. Order is kept in localStorage forgegames.order as data-go ids.
+// Works for any tile in .tiles, also games added later: tiles not in the saved order keep their place after the saved ones.
+{
+const box=document.querySelector('#hub .tiles');
+if(box){
+const KEY='forgegames.order';
+const tiles=()=>[...box.querySelectorAll(':scope>.tile[data-go]')];
+const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+// apply saved order
+try{const o=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(o)){
+  const all=tiles(),by=Object.fromEntries(all.map(t=>[t.dataset.go,t]));
+  const known=o.filter(id=>by[id]).map(id=>by[id]),rest=all.filter(t=>!o.includes(t.dataset.go));
+  [...known,...rest].forEach(t=>box.appendChild(t));
+}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tiles().map(t=>t.dataset.go)))}catch(e){}};
+// a quiet tip until the first move
+const tip=document.createElement('p');tip.className='ordtip';tip.textContent='Hold inne et spill og dra for å flytte det.';
+try{if(!localStorage.getItem(KEY))box.after(tip)}catch(e){}
+
+let d=null,eat=false;
+function down(e){
+  eat=false;const t=e.target.closest('.tile[data-go]');if(!t||d||e.button>0)return;
+  d={t,id:e.pointerId,x0:e.clientX,y0:e.clientY,y:e.clientY,live:false};
+  d.timer=setTimeout(()=>{if(!d)return;d.live=true;eat=true;
+    const r=t.getBoundingClientRect();d.dy=d.y-r.top;t.classList.add('lift');box.classList.add('sorting');buzz(12);
+    try{t.setPointerCapture(d.id)}catch(_){}},e.pointerType=='mouse'?300:420);
+}
+function move(e){
+  if(!d||e.pointerId!==d.id)return;d.y=e.clientY;
+  if(!d.live){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>10)cancel();return}
+  e.preventDefault();
+  const t=d.t,list=tiles(),i=list.indexOf(t);
+  // swap with a neighbour when the finger passes its middle
+  const prev=list[i-1],next=list[i+1];
+  if(prev){const r=prev.getBoundingClientRect();if(d.y-d.dy<r.top+r.height/2){box.insertBefore(t,prev);buzz(4)}}
+  if(next){const r=next.getBoundingClientRect();if(d.y-d.dy+t.offsetHeight>r.top+r.height/2){box.insertBefore(next,t);buzz(4)}}
+  t.style.transform='';const r=t.getBoundingClientRect();
+  t.style.transform=`translateY(${d.y-d.dy-r.top}px) scale(1.02)`;
+}
+function cancel(){if(d){clearTimeout(d.timer);d=null}}
+function up(e){
+  if(!d||e.pointerId!==d.id)return;
+  const t=d.t,live=d.live;cancel();
+  if(!live)return;
+  t.style.transform='';t.classList.remove('lift');box.classList.remove('sorting');
+  save();tip.remove();buzz(8);
+}
+box.addEventListener('pointerdown',down);
+addEventListener('pointermove',move,{passive:false});
+addEventListener('pointerup',up);addEventListener('pointercancel',e=>{if(d&&d.live)up(e);else cancel()});
+// while a tile is held the page must not scroll
+box.addEventListener('touchmove',e=>{if(d&&d.live)e.preventDefault()},{passive:false});
+// the tap that ends a move must not open the game; a long press must not open the browser menu
+box.addEventListener('click',e=>{if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
+box.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
+}
 }
 
 </script>
