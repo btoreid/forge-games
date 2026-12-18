@@ -865,7 +865,7 @@ body:not([data-view=search])>#sr{display:none}
       <span><h2>Forge<b>Search</b></h2><p>Et travelt bilde fullt av ting. Finn alt som står nederst. Nye bilder hver gang.</p><span class="st" id="stSearch"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.31 · 18.12.2026 20:23</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.33 · 18.12.2026 20:24</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -5460,6 +5460,73 @@ P.push({id:'sommerfugl',name:'Sommerfugler',draw(){
   butterfly(rnd(160,300),rnd(660,780),.42,ks[4],rnd(-.4,.4),1);
 }});
 
+// 17. ice cream cones on a summer day
+P.push({id:'is',name:'Iskrem',draw(){
+  const bg=pick([['#ffd6e4','#ffeef4'],['#cdeefa','#effaff'],['#fff0bf','#fffaf0'],['#dcd2fa','#f4f0ff']]);
+  rect(0,0,VW,VH,lg(0,0,0,VH,bg));
+  for(let y=150;y<760;y+=70)for(let x=(y/70%2)*45;x<VW;x+=90)circ(x,y,14,pick(['#ffffff99',shade(bg[0],-.08),shade(bg[0],.3)]));
+  // awning stripes at the top
+  const aw=pick(['#e8463c','#3a8fe8','#3fae6a','#e85a9a']);
+  for(let i=0;i<13;i++){X.beginPath();X.moveTo(i*100,0);X.lineTo(i*100+100,0);X.lineTo(i*100+100,90);X.arc(i*100+50,90,50,0,Math.PI);fill(i%2?'#ffffff':aw)}
+  // table
+  rect(0,760,VW,VH,lg(0,760,0,VH,['#c98a52','#9a6438']));rect(0,760,VW,10,'#7a4a28');
+  const scoops=[['#f7a8c4','#e07aa0'],['#fff3d6','#e8d2a0'],['#6b3e26','#4a2a18'],['#a8e0a0','#78b870'],['#ffd23d','#e0a820'],['#b8a0f0','#8a70d0'],['#ff8a5c','#e06038']];
+  function cone(x,y,s,n){
+    X.save();X.translate(x,y);X.scale(s,s);
+    poly([[-80,0],[80,0],[0,330]],lg(-80,0,80,0,['#e8b468','#d09040','#b87828']));
+    X.save();X.beginPath();X.moveTo(-80,0);X.lineTo(80,0);X.lineTo(0,330);X.closePath();X.clip();X.strokeStyle='#a86a28';X.lineWidth=5;X.beginPath();
+    for(let k=-6;k<8;k++){X.moveTo(k*40-120,0);X.lineTo(k*40+120,330);X.moveTo(k*40+120,0);X.lineTo(k*40-120,330)}X.stroke();X.restore();
+    const used=[...scoops].sort(()=>R()-.5);
+    for(let i=0;i<n;i++){const[c,d]=used[i],yy=-i*110;
+      X.beginPath();X.moveTo(-96,yy+6);for(let k=0;k<=8;k++)X.quadraticCurveTo(-96+k*24-12,yy+30+(k%2)*14,-96+k*24,yy+6);X.arc(0,yy-30,96,0,Math.PI,true);fill(lg(0,yy-120,0,yy+30,[shade(c,.25),c,d]));
+      circ(-36,yy-70,18,'#ffffff66')}
+    const top=-(n-1)*110-110;
+    // whipped cream, sprinkles, cherry
+    for(let i=0;i<30;i++){const a=rnd(Math.PI*1.1,Math.PI*1.9),r=rnd(30,90);X.save();X.translate(Math.cos(a)*r,top+60+Math.sin(a)*r*.8);X.rotate(rnd(0,3));rr(-7,-2.5,14,5,2.5);fill(pick(['#e8463c','#3a8fe8','#ffd23d','#3fae6a','#ffffff','#e85a9a']));X.restore()}
+    circ(10,top-8,28,'#d0182c');circ(2,top-16,8,'#ff8a96');X.beginPath();X.moveTo(14,top-34);X.quadraticCurveTo(30,top-80,60,top-90);strk('#3f7d2a',5);
+    X.restore();
+  }
+  cone(rnd(560,640),560,1,3);
+  cone(rnd(180,260),600,.7,2);
+  cone(rnd(960,1040),600,.7,2);
+  // a wooden holder the cones stand in
+  rr(80,740,1040,160,14);fill(lg(0,740,0,900,['#d8a86a','#a8743a']));rect(80,740,1040,8,'#f0c890');
+  for(let x=120;x<1100;x+=70)circ(x,860,6,'#8a5a28');
+  X.fillStyle='#7a4a20';X.font='900 48px system-ui,sans-serif';X.textAlign='center';X.fillText(pick(['IS','ISBAR']),600,830);X.textAlign='left';
+}});
+// 18. fly agaric mushrooms on the forest floor
+P.push({id:'fluesopp',name:'Fluesopp',draw(){
+  rect(0,0,VW,VH,lg(0,0,0,VH,[lit('#2f4a2a'),lit('#4f6e34'),lit('#3a2a1a')]));
+  if(!S.night)for(let i=0;i<5;i++){X.beginPath();const x=rnd(100,1100);X.moveTo(x,0);X.lineTo(x+60,0);X.lineTo(x+260,700);X.lineTo(x+120,700);fill('#fff6c411')}
+  // tree trunks behind
+  for(let i=0;i<7;i++){const x=rnd(-40,1180),w=rnd(40,120),c=lit(pick(['#3a2a1e','#4a3626','#2e241a']));rect(x,0,w,620,c);for(let y=20;y<600;y+=rnd(30,60))rect(x+rnd(4,w-20),y,rnd(8,20),3,shade(c,-.3))}
+  // moss ground
+  X.beginPath();X.moveTo(0,VH);X.lineTo(0,560);for(let x=0;x<=VW;x+=40)X.lineTo(x,560+Math.sin(x/90)*24+rnd(-6,6));X.lineTo(VW,VH);fill(lg(0,540,0,VH,[lit('#6f9a3a'),lit('#3f6a22')]));
+  for(let i=0;i<180;i++)circ(rnd(0,VW),rnd(570,VH),rnd(3,8),lit(pick(['#7fae44','#5a8a2e','#8ab84e','#4a7a26'])));
+  // ferns
+  for(const fx of[rnd(40,200),rnd(1000,1160)]){for(let f=0;f<5;f++){const a=-Math.PI/2+(f-2)*.4;X.save();X.translate(fx,700);X.rotate(a+Math.PI/2);X.beginPath();X.moveTo(0,0);X.lineTo(0,-260);strk(lit('#3f7d2a'),4);
+    for(let k=1;k<12;k++){const y=-k*22,l=(12-k)*6;X.beginPath();X.ellipse(-l/2-2,y,l/2,6,-.3,0,7);X.ellipse(l/2+2,y,l/2,6,.3,0,7);fill(lit('#4f9a32'))}X.restore()}}
+  function shroom(x,y,s,tilt){
+    X.save();X.translate(x,y);X.rotate(tilt);X.scale(s,s);
+    // stem with ring
+    X.beginPath();X.moveTo(-26,0);X.quadraticCurveTo(-34,-120,-22,-200);X.lineTo(22,-200);X.quadraticCurveTo(34,-120,30,0);X.quadraticCurveTo(0,14,-26,0);fill(lg(-30,0,30,0,['#e8e0cc','#fffaf0','#d8cfb8']));
+    X.beginPath();X.moveTo(-30,-140);X.quadraticCurveTo(0,-118,30,-140);X.lineTo(36,-124);X.quadraticCurveTo(0,-98,-36,-124);fill('#f4eedc');
+    X.beginPath();X.ellipse(0,4,44,14,0,0,7);fill('#efe6d0');
+    // cap
+    X.beginPath();X.ellipse(0,-200,130,26,0,0,7);fill('#efe4cc');
+    X.beginPath();X.moveTo(-132,-200);X.bezierCurveTo(-130,-330,130,-330,132,-200);X.quadraticCurveTo(0,-180,-132,-200);fill(lg(-60,-320,60,-190,['#ff5a3c','#e0281c','#a8140e']));
+    for(let i=0;i<11;i++){const a=rnd(-2.6,-.5),r=rnd(30,110);X.beginPath();X.ellipse(Math.cos(a)*r*1.05,-210+Math.sin(a)*r*.85,rnd(7,13),rnd(5,9),rnd(0,3),0,7);fill('#fff8ea')}
+    X.beginPath();X.ellipse(-50,-280,40,14,-.4,0,7);fill('#ffffff33');
+    X.restore();
+  }
+  const n=pick([3,4]);const xs=[rnd(330,430),rnd(620,720),rnd(840,940),rnd(500,560)];
+  shroom(xs[0],790,1.1,rnd(-.1,.05));shroom(xs[1],820,1.35,rnd(-.05,.1));shroom(xs[2],760,.75,rnd(-.1,.15));if(n==4)shroom(xs[3],860,.45,rnd(-.2,.2));
+  // a snail or a few leaves
+  for(let i=0;i<6;i++){X.save();X.translate(rnd(0,VW),rnd(820,890));X.rotate(rnd(0,6));X.beginPath();X.ellipse(0,0,26,12,0,0,7);fill(lit(pick(['#d08a2a','#b8561c','#e0b040'])));X.restore()}
+  const sx=rnd(140,260);X.beginPath();X.ellipse(sx,850,50,14,0,0,7);fill('#c8b49a');circ(sx+10,822,30,lg(0,792,0,852,['#d8a060','#9a6430']));X.beginPath();X.arc(sx+10,822,16,0,5);strk('#7a4a20',4);
+  X.beginPath();X.moveTo(sx-36,846);X.lineTo(sx-50,812);X.moveTo(sx-30,846);X.lineTo(sx-34,814);strk('#c8b49a',4);
+}});
+
 function draw(ctx,w,h,i,seed){
   X=ctx;R=mul(seed*7919+i*104729+13);S=SKIES[R()*SKIES.length|0];
   X.save();X.scale(w/VW,h/VH);X.lineJoin='round';
@@ -6232,7 +6299,7 @@ Object.defineProperty(window,'forgeArt',{value:{
 // ---- ForgeSearch things and places (thread "Lag ForgeSearch", 2026-12-18) ----
 // Every thing is drawn flat with a dark outline in a 100x100 box, standing on y~94.
 // FSI.items[i] = {id, name, th (place letters), cols (colour choices), svg(c)}
-// FSI.places[k] = {id, name, bg(W,H) -> svg string, zones(W,H) -> [{t:'shelf'|'area', x,y,w,h, only?:[ids]}]}
+// FSI.places[k] = {id, name, bg(W,H) -> svg string, zones(W,H) -> [{t:'shelf'|'area', x,y,w,h, only?:[ids], not?:[ids]}]}
 // Places: V verksted, H hage, K kjøkken, S strand, L lekerom, R verdensrommet. Node-loadable.
 const FSI=(()=>{
 const O='#1d1a17';
@@ -6319,7 +6386,7 @@ const IT=items.map(([id,name,th,cols,svg])=>({id,name,th,cols,svg}));
 const R=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
 function shelfArt(x,y,w,c){return R(x,y,w,18,c,`stroke="${O}" stroke-width="4" rx="3"`)+R(x+20,y+18,14,26,sh(c,-.25),`stroke="${O}" stroke-width="3"`)+R(x+w-34,y+18,14,26,sh(c,-.25),`stroke="${O}" stroke-width="3"`)}
 const places=[
-{id:'V',name:'Verkstedet',bg(W,H){
+{id:'V',name:'Verkstedet',short:'Verksted',bg(W,H){
   const fl=H*.78;let s=R(0,0,W,H,'#6B5442');
   for(let y=0;y<fl;y+=70)s+=R(0,y,W,70,(y/70)%2?'#715A47':'#6B5442')+`<path d="M0 ${y}H${W}" stroke="#4f3d30" stroke-width="3"/>`;
   // pegboard
@@ -6332,7 +6399,7 @@ const places=[
   s+=R(W*.03,H*.7,W*.94,22,'#B5813F',`stroke="${O}" stroke-width="5" rx="4"`)+R(W*.06,H*.7+22,24,H*.3,'#8a5e2c',`stroke="${O}" stroke-width="4"`)+R(W*.91,H*.7+22,24,H*.3,'#8a5e2c',`stroke="${O}" stroke-width="4"`);
   return s},
  zones:(W,H)=>[{t:'area',x:W*.1,y:H*.06,w:W*.8,h:H*.2},{t:'shelf',x:W*.06,y:H*.42,w:W*.38,h:H*.09},{t:'shelf',x:W*.56,y:H*.42,w:W*.38,h:H*.09},{t:'shelf',x:W*.06,y:H*.57,w:W*.88,h:H*.1},{t:'shelf',x:W*.05,y:H*.7,w:W*.9,h:H*.1},{t:'area',x:W*.02,y:H*.79,w:W*.96,h:H*.2}]},
-{id:'H',name:'Hagen',bg(W,H){
+{id:'H',name:'Hagen',short:'Hage',bg(W,H){
   const gy=H*.36;let s=`<defs><linearGradient id="srSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC3E8"/><stop offset="1" stop-color="#CBEAF5"/></linearGradient></defs>`+R(0,0,W,gy+10,'url(#srSky)');
   s+=`<path d="M0 ${gy}C${W*.25} ${gy-120} ${W*.5} ${gy-40} ${W*.7} ${gy-90}S${W} ${gy-60} ${W} ${gy}z" fill="#7FB55A" stroke="${O}" stroke-width="4"/>`;
   for(const[x,y,k]of[[.18,.07,1],[.7,.12,.8],[.45,.04,.6]])s+=`<g fill="#fff" stroke="${O}" stroke-width="3"><ellipse cx="${W*x}" cy="${H*y}" rx="${70*k}" ry="${26*k}"/><ellipse cx="${W*x+30*k}" cy="${H*y-16*k}" rx="${40*k}" ry="${24*k}"/></g>`;
@@ -6344,7 +6411,7 @@ const places=[
   s+=`<path d="M${W*.3} ${H}C${W*.35} ${H*.75} ${W*.6} ${H*.65} ${W*.55} ${gy+150}" fill="none" stroke="#C9AE7E" stroke-width="80" stroke-linecap="round"/>`;
   return s},
  zones:(W,H)=>[{t:'area',x:W*.04,y:H*.03,w:W*.92,h:H*.24,only:['bird','butterfly','balloon','kite','leaf']},{t:'shelf',x:W*.02,y:H*.38+12,w:W*.96,h:H*.07},{t:'area',x:W*.02,y:H*.47,w:W*.96,h:H*.52}]},
-{id:'K',name:'Kjøkkenet',bg(W,H){
+{id:'K',name:'Kjøkkenet',short:'Kjøkken',bg(W,H){
   let s=R(0,0,W,H,'#F3E9D2');
   for(let y=H*.3;y<H*.62;y+=50)for(let x=0;x<W;x+=50)s+=R(x,y,50,50,((x+y)/50)%2?'#D9EDF0':'#EAF5F6',`stroke="#b9cdd0" stroke-width="2"`);
   s+=R(W*.04,H*.02,W*.92,H*.26,'#B9824A',`stroke="${O}" stroke-width="5" rx="8"`)+R(W*.07,H*.04,W*.86,H*.22,'#8a5a2b',`stroke="${O}" stroke-width="3"`);
@@ -6356,15 +6423,15 @@ const places=[
   s+=`<path d="M0 ${H*.8}H${W}" stroke="${O}" stroke-width="5"/>`;
   return s},
  zones:(W,H)=>[{t:'shelf',x:W*.09,y:H*.13,w:W*.82,h:H*.08},{t:'shelf',x:W*.09,y:H*.25,w:W*.82,h:H*.1},{t:'area',x:W*.03,y:H*.3,w:W*.56,h:H*.28},{t:'shelf',x:W*.04,y:H*.6,w:W*.92,h:H*.12},{t:'area',x:W*.02,y:H*.81,w:W*.96,h:H*.18}]},
-{id:'S',name:'Stranden',bg(W,H){
+{id:'S',name:'Stranden',short:'Strand',bg(W,H){
   const sy=H*.42;let s=R(0,0,W,H*.2,'#8FD3F0')+R(0,H*.2,W,sy-H*.2,'#2E8FC4');
   for(let y=H*.22;y<sy;y+=46)for(let x=(y/46%2)*40;x<W;x+=80)s+=`<path d="M${x} ${y}q20-10 40 0" fill="none" stroke="#7cc4e6" stroke-width="4"/>`;
   s+=`<path d="M0 ${sy}C${W*.3} ${sy-40} ${W*.6} ${sy+30} ${W} ${sy-20}V${H}H0z" fill="#F1D79A" stroke="${O}" stroke-width="5"/><path d="M0 ${sy+20}C${W*.3} ${sy-20} ${W*.6} ${sy+50} ${W} ${sy}" fill="none" stroke="#fff" stroke-width="10" opacity=".7"/>`;
   for(let i=0;i<70;i++)s+=`<circle cx="${(i*211)%W}" cy="${sy+60+((i*337)%(H-sy-60))}" r="3" fill="#d8b96f"/>`;
   s+=`<ellipse cx="${W*.75}" cy="${H*.7}" rx="${W*.2}" ry="${H*.05}" fill="#E4C27A" stroke="${O}" stroke-width="4"/>`;
   return s},
- zones:(W,H)=>[{t:'area',x:W*.03,y:H*.02,w:W*.94,h:H*.15,only:['bird','balloon','kite']},{t:'area',x:W*.02,y:H*.2,w:W*.96,h:H*.2,only:['fish','boat','duck','ball','crab','starfish','shell','bucket']},{t:'area',x:W*.02,y:H*.46,w:W*.96,h:H*.53}]},
-{id:'L',name:'Lekerommet',bg(W,H){
+ zones:(W,H)=>[{t:'area',x:W*.03,y:H*.02,w:W*.94,h:H*.15,only:['bird','balloon','kite']},{t:'area',x:W*.02,y:H*.2,w:W*.96,h:H*.2,only:['fish','boat','duck','ball','crab','starfish','shell','bucket']},{t:'area',x:W*.02,y:H*.46,w:W*.96,h:H*.53,not:['fish','boat']}]},
+{id:'L',name:'Lekerommet',short:'Lekerom',bg(W,H){
   const fl=H*.66;let s=R(0,0,W,fl,'#7E6BB5');
   for(let x=0;x<W;x+=60)s+=R(x,0,30,fl,'#8A78C0');
   s+=`<rect x="${W*.58}" y="${H*.04}" width="${W*.34}" height="${H*.14}" rx="10" fill="#BFE3F5" stroke="${O}" stroke-width="5"/><path d="M${W*.75} ${H*.04}v${H*.14}M${W*.58} ${H*.11}h${W*.34}" stroke="${O}" stroke-width="4"/>`;
@@ -6374,7 +6441,7 @@ const places=[
   s+=`<path d="M0 ${fl}H${W}" stroke="${O}" stroke-width="6"/>`;
   return s},
  zones:(W,H)=>[{t:'shelf',x:W*.07,y:H*.18,w:W*.42,h:H*.1},{t:'shelf',x:W*.07,y:H*.33,w:W*.86,h:H*.11},{t:'shelf',x:W*.07,y:H*.48,w:W*.86,h:H*.11},{t:'area',x:W*.02,y:H*.67,w:W*.96,h:H*.32}]},
-{id:'R',name:'Verdensrommet',bg(W,H){
+{id:'R',name:'Verdensrommet',short:'Rommet',bg(W,H){
   let s=`<defs><radialGradient id="srNeb" cx=".3" cy=".4" r=".7"><stop offset="0" stop-color="#3a2a6e"/><stop offset="1" stop-color="#0c0f24"/></radialGradient></defs>`+R(0,0,W,H,'url(#srNeb)');
   for(let i=0;i<160;i++)s+=`<circle cx="${(i*397)%W}" cy="${(i*613)%H}" r="${1+(i%3)}" fill="#fff" opacity="${.4+(i%5)/10}"/>`;
   s+=`<circle cx="${W*.85}" cy="${H*.12}" r="${W*.2}" fill="#E07A4A" stroke="${O}" stroke-width="5"/><path d="M${W*.68} ${H*.1}q${W*.17} ${H*.03} ${W*.34} 0" stroke="#c45f32" stroke-width="12" fill="none"/>`;
@@ -6426,13 +6493,13 @@ function gen(){
   for(let i=pool.length-1;i>0;i--){const j=rnd()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
   const goal=pool.slice(0,L.types).map(t=>({t,c:pick(FSI.byId[t].cols),n:L.cnt[0]+(rnd()*(L.cnt[1]-L.cnt[0]+1)|0)}));
   const rest=pool.slice(L.types),isGoal=new Set(goal.map(q=>q.t));
-  const fits=(z,t)=>!z.only||z.only.includes(t);
-  const zw=zones.map(z=>z.w*z.h),zsum=zw.reduce((a,b)=>a+b,0);
-  const zoneFor=t=>{for(let k=0;k<30;k++){let u=rnd()*zsum,i=0;while(u>zw[i]&&i<zw.length-1)u-=zw[i++];if(fits(zones[i],t))return zones[i]}return zones.find(z=>!z.only)};
+  const fits=(z,t)=>(!z.only||z.only.includes(t))&&!(z.not&&z.not.includes(t));
+  const zw=zones.map(z=>z.w*z.h*(z.t=='shelf'?1.8:1)),zsum=zw.reduce((a,b)=>a+b,0);
+  const zoneFor=t=>{for(let k=0;k<30;k++){let u=rnd()*zsum,i=0;while(u>zw[i]&&i<zw.length-1)u-=zw[i++];if(fits(zones[i],t))return zones[i]}return zones.find(z=>fits(z,t))||zones.find(z=>!z.only)};
   const list=[];goal.forEach(q=>{for(let i=0;i<q.n;i++)list.push({t:q.t,c:q.c,tg:1})});
   const N=Math.max(list.length+8,Math.round(L.dens*W*H/1e6))-list.length;
   for(let i=0;i<N;i++){let u=rnd()*zsum,k=0;while(u>zw[k]&&k<zw.length-1)u-=zw[k++];
-    const z=zones[k],can=rest.filter(t=>fits(z,t)),t=can.length?pick(can):pick(rest.filter(t=>fits(zones.find(z=>!z.only),t)));
+    const z=zones[k],can=rest.filter(t=>fits(z,t));if(!can.length)continue;const t=pick(can);
     list.push({t,c:pick(FSI.byId[t].cols),tg:0,z})}
   const things=[];
   for(const it of list){
@@ -6609,7 +6676,7 @@ let plSel='';
 function places(){
   const box=$('srPlaces');
   if(!box.childElementCount){
-    box.innerHTML=[['','Tilfeldig'],...PL.map(p=>[p.id,p.name.replace(/et$|en$/,'').replace('Verdensromm','Rommet')])].map(([id,n])=>`<button type="button" role="radio" data-p="${id}">${n}</button>`).join('');
+    box.innerHTML=[['','Tilfeldig'],...PL.map(p=>[p.id,p.short])].map(([id,n])=>`<button type="button" role="radio" data-p="${id}">${n}</button>`).join('');
     box.onclick=e=>{const b=e.target.closest('button');if(!b)return;plSel=b.dataset.p;mark();buzz(4)};
   }
   mark();
