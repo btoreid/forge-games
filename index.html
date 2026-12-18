@@ -903,7 +903,7 @@ body:not([data-view=willy])>#fw{display:none}
       <span><h2>Forge<b>Willy</b></h2><p>Finn Willy, den lille smeden, i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.35 · 18.12.2026 20:25</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.36 · 18.12.2026 20:26</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -7203,7 +7203,7 @@ function build(fit){
   cacheK=Math.min(2.2,2800/Math.max(S.W,S.H));
   cache=document.createElement('canvas');cache.width=Math.round(S.W*cacheK);cache.height=Math.round(S.H*cacheK);
   const c=cache.getContext('2d');c.scale(cacheK,cacheK);FWA.draw(c,S,null);
-  size();if(fit||!V.s)toFit(false,true);tray();bar();draw();
+  tray();bar();size();if(fit||!V.s)toFit(false,true);draw();
 }
 
 // ---- view: V.s = css px per world unit, V.x/V.y = world point at the top-left corner ----
@@ -7368,7 +7368,9 @@ $('wiWhoBtn').onclick=()=>{$('wiSetOv').hidden=true;who()};
 function start(l){fresh(l);$('wiTime').textContent='0:00'}
 
 addEventListener('keydown',e=>{if(document.body.dataset.view!='willy')return;if(e.key=='Escape')closeOv()});
-let rt=0;addEventListener('resize',()=>{if(document.body.dataset.view!='willy'||!S)return;clearTimeout(rt);rt=setTimeout(()=>{const cx=V.x+CW/V.s/2,cy=V.y+CH/V.s/2,was=V.s<=sMin()*1.01;size();if(was)V.s=sMin();V.x=cx-CW/V.s/2;V.y=cy-CH/V.s/2;clamp(V);draw()},120)});
+// the stage changes size with the window and the tray: keep the same middle in view
+function refit(){if(!S||!stage.clientWidth)return;if(Math.abs(stage.clientWidth-CW)<1&&Math.abs(stage.clientHeight-CH)<1)return;{const cx=V.x+CW/V.s/2,cy=V.y+CH/V.s/2,was=V.s<=sMin()*1.01;size();if(was)V.s=sMin();V.x=cx-CW/V.s/2;V.y=cy-CH/V.s/2;clamp(V);draw()}}
+if(window.ResizeObserver)new ResizeObserver(refit).observe(stage);else addEventListener('resize',refit);
 setInterval(()=>{if(document.body.dataset.view!='willy'||document.hidden||ovOpen()||!T||T.done)return;T.ms+=1000;$('wiTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
 
 // hub picture: a corner of the market with Willy in the middle, ringed in yellow
