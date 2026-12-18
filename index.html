@@ -712,6 +712,50 @@ body:not([data-view=puzzle])>#pz{display:none}
 .pzpics button[aria-checked=true]{box-shadow:0 0 0 3px var(--ember)}
 .tile .pic.pzpic{background:#0c0c0c}
 
+/* ---- ForgeArt (colour by number) ---- */
+body:not([data-view=art])>#ar{display:none}
+#ar{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#ar>*{width:var(--pw)}
+#ar header{gap:4px}
+#ar h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#ar h1.home b{letter-spacing:.04em}
+#ar h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+#arPct{margin-right:2px}
+.arpickb{width:44px;height:44px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;flex:none}
+.arpickb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2}
+.arprog{height:4px;border-radius:2px;background:#262626;overflow:hidden;flex:none}
+.arprog i{display:block;height:100%;width:0;background:var(--ember);transition:width var(--motion-base) var(--ease)}
+.arstage{flex:1 1 auto;min-height:220px;position:relative;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;border-radius:10px;background:#161616}
+.arstage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.armsg{position:absolute;left:50%;bottom:10px;translate:-50% 0;background:#0F0F0Fe6;color:var(--ink);font-size:14px;font-weight:600;padding:8px 14px;border-radius:10px;box-shadow:0 0 0 1px var(--edge);pointer-events:none;white-space:nowrap;animation:m-fade var(--motion-base) var(--ease)}
+.armsg[hidden]{display:none}
+/* palette: round colour buttons with their number, a ring that fills as the colour gets done */
+.arpal{flex:none;display:grid;grid-template-columns:repeat(var(--cols,7),minmax(0,1fr));gap:16px 8px;padding:6px 0 4px!important;justify-items:center;padding:2px 0}
+.arpal button{--sz:min(48px,calc((var(--pw) - 6 * 8px) / var(--cols,7)));width:var(--sz);height:var(--sz);border-radius:50%;border:0;padding:0;position:relative;display:grid;place-items:center;
+  background:var(--c);color:var(--fg);font:700 calc(var(--sz) * .4)/1 Inter,system-ui,sans-serif;
+  box-shadow:0 0 0 2px #0F0F0F;transition:opacity var(--motion-base) var(--ease)}
+.arpal button::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(var(--ember) var(--p,0%),#333 0);
+  -webkit-mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 3px));mask:radial-gradient(closest-side,transparent calc(100% - 3px),#000 calc(100% - 3px))}
+.arpal button[aria-checked=true]{outline:3px solid var(--ink);outline-offset:6px}
+.arpal button svg{display:none;width:60%;height:60%;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.arpal button.ok span{display:none}.arpal button.ok svg{display:block}
+.arpal button.ok:not([aria-checked=true]){opacity:.45}
+#ar .bottom{flex:none}
+.artools{grid-template-columns:1fr 1fr 1fr}
+#arFind{background:transparent;border-color:var(--ember);color:var(--ember)}
+#arFill[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#0F0F0F}
+.artools svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* picker */
+#arNewOv .card{max-height:100%;display:flex;flex-direction:column;width:min(100%,520px)}
+.argrid{flex:1 1 auto;min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin:0 0 14px;padding:3px}
+.argrid button{padding:0 0 6px;border:0;border-radius:10px;background:#111;color:var(--ink);font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:6px;overflow:hidden;box-shadow:0 0 0 1px var(--edge);position:relative}
+.argrid button canvas{display:block;width:100%;aspect-ratio:1;image-rendering:pixelated}
+.argrid button.cur{box-shadow:0 0 0 3px var(--ember)}
+.argrid button.ok::after{content:"";position:absolute;top:6px;right:6px;width:22px;height:22px;border-radius:50%;background:var(--ember) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='%230F0F0F' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/70% no-repeat}
+.arwinpic{display:block;width:min(100%,200px);aspect-ratio:1;margin:4px auto 10px;border-radius:10px;image-rendering:pixelated}
+.tile .pic.arpic{background:#F4F1EA}
+.tile .pic.arpic canvas{image-rendering:pixelated}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -760,8 +804,12 @@ body:not([data-view=puzzle])>#pz{display:none}
       <span class="pic pzpic" id="picPuzzle"></span>
       <span><h2>Forge<b>Puzzle</b></h2><p>Puslespill med maskiner. Dra brikkene på plass til bildet er helt.</p><span class="st" id="stPuzzle"></span></span>
     </button>
+    <button type="button" class="tile" data-go="art">
+      <span class="pic arpic" id="picArt"></span>
+      <span><h2>Forge<b>Art</b></h2><p>Mal etter tall. Velg en farge og fyll rutene med samme tall til tegningen er ferdig.</p><span class="st" id="stArt"></span></span>
+    </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.25 · 18.12.2026 20:05</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.26 · 18.12.2026 20:18</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1247,6 +1295,66 @@ body:not([data-view=puzzle])>#pz{display:none}
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="pzNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<section id="ar" aria-label="ForgeArt">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Art</b></span></h1>
+    <span class="t" id="arPct">0 %</span>
+    <button type="button" class="arpickb" id="arPickBtn" aria-label="Velg tegning"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/></svg></button>
+    <button type="button" class="gear" id="arSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="arprog" aria-hidden="true"><i id="arProg"></i></div>
+  <div class="arstage" id="arStage" aria-label="Tegning. Velg en farge og mal rutene med samme tall. To fingre flytter og zoomer."><canvas id="arCv"></canvas><div class="armsg" id="arMsg" hidden></div></div>
+  <div class="arpal" id="arPal" role="radiogroup" aria-label="Farger"></div>
+  <div class="bottom">
+    <div class="tools artools">
+      <button type="button" id="arFind"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>Finn</button>
+      <button type="button" id="arFill" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M5 11 12 4l7 7-7 7z"/><path d="M5 11h14"/><path d="M20 15s2 2.4 2 3.6a2 2 0 0 1-4 0c0-1.2 2-3.6 2-3.6Z"/></svg>Bøtte</button>
+      <button type="button" id="arFit"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Hele</button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="arNewOv" hidden>
+  <div class="card arpick">
+    <h2>Velg tegning</h2>
+    <div class="argrid" id="arGrid"></div>
+    <div class="row"><button type="button" id="arPickClose">Lukk</button></div>
+  </div>
+</div>
+
+<div class="ov" id="arSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="arVib">Vibrasjon<input type="checkbox" class="sw" id="arVib" checked></label>
+    <label class="set" for="arNext">Neste farge av seg selv<input type="checkbox" class="sw" id="arNext" checked></label>
+    <div class="set stl">Størrelse</div>
+    <input type="range" id="arLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="arTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="arNewBtn">Ny tegning</button>
+      <button type="button" class="pri" id="arSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="arWinOv" hidden>
+  <div class="card">
+    <h2 class="won">Ferdig malt</h2>
+    <canvas class="arwinpic" id="arWinPic" width="360" height="360"></canvas>
+    <p id="arWinText"></p>
+    <div class="big" id="arWinStats"></div>
+    <div class="endlvl" id="arLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="arEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="arEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="arNext2">Neste</button>
     </div>
   </div>
 </div>
@@ -5203,6 +5311,489 @@ Object.defineProperty(window,'forgePuzzle',{value:{
 
 </script>
 <script>
+// ---- ForgeArt pictures (thread "Lag fargelegg-etter-tall-spill", 2026-12-18) ----
+// Every picture is drawn with flat shapes in a 100x100 space, then cut into an n x n grid:
+// each cell takes the colour most of its area has, so one drawing gives all four sizes.
+// FAP.list[i] = {name, draw(d)}; FAP.grid(i,n) -> {n, pal:[hex], c:Int8Array (palette index or -1 = empty)}
+const FAP=(()=>{
+function helpers(g,used){
+  const col=c=>{used&&used.add(c);g.fillStyle=c};
+  return{
+    bg(c){col(c);g.fillRect(-1,-1,102,102)},
+    r(x,y,w,h,c,rad=0){col(c);g.beginPath();if(rad)g.roundRect(x,y,w,h,rad);else g.rect(x,y,w,h);g.fill()},
+    c(x,y,r,c){col(c);g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fill()},
+    e(x,y,rx,ry,c,rot=0){col(c);g.beginPath();g.ellipse(x,y,rx,ry,rot,0,Math.PI*2);g.fill()},
+    p(pts,c){col(c);g.beginPath();g.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath();g.fill()},
+    l(x1,y1,x2,y2,w,c){used&&used.add(c);g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()},
+    clip(x,y,w,h,fn){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();fn();g.restore()},
+    clipP(pts,fn){g.save();g.beginPath();g.moveTo(pts[0],pts[1]);for(let i=2;i<pts.length;i+=2)g.lineTo(pts[i],pts[i+1]);g.closePath();g.clip();fn();g.restore()},
+    clipE(x,y,rx,ry,fn){g.save();g.beginPath();g.ellipse(x,y,rx,ry,0,0,Math.PI*2);g.clip();fn();g.restore()},
+  }
+}
+const list=[
+{name:'Rev',draw(d){
+  d.p([20,42,28,6,46,32],'#E8742A');d.p([80,42,72,6,54,32],'#E8742A');
+  d.p([27,36,30,16,40,31],'#5A2E1A');d.p([73,36,70,16,60,31],'#5A2E1A');
+  d.p([10,40,50,27,90,40,80,62,50,90,20,62],'#E8742A');
+  d.p([12,50,40,62,50,90,26,72],'#FFF4E4');d.p([88,50,60,62,50,90,74,72],'#FFF4E4');
+  d.e(36,52,4.5,6,'#2B1B14');d.e(64,52,4.5,6,'#2B1B14');d.c(50,85,5,'#2B1B14');
+}},
+{name:'Katt',draw(d){
+  d.p([16,48,20,10,44,32],'#8C8C99');d.p([84,48,80,10,56,32],'#8C8C99');
+  d.p([23,40,24,20,37,32],'#F2A7B5');d.p([77,40,76,20,63,32],'#F2A7B5');
+  d.e(50,58,36,31,'#8C8C99');
+  d.r(47,28,6,12,'#5E5E6B',3);d.r(37,30,5,9,'#5E5E6B',3);d.r(58,30,5,9,'#5E5E6B',3);
+  d.e(36,55,7,9,'#7BC043');d.e(64,55,7,9,'#7BC043');d.e(36,55,2.6,7,'#1C1C1C');d.e(64,55,2.6,7,'#1C1C1C');
+  d.e(50,75,14,9,'#F4F4F4');d.p([45,67,55,67,50,73],'#F2A7B5');
+}},
+{name:'Rakett',draw(d){
+  d.bg('#1E2A5A');
+  for(const[x,y]of[[14,14],[86,18],[18,84],[84,82],[10,50],[90,52],[30,30],[72,62]])d.c(x,y,2.6,'#FFE14D');
+  d.p([40,70,60,70,50,96],'#F7A41D');d.p([45,70,55,70,50,86],'#FFE14D');
+  d.p([36,50,22,76,36,72],'#D8342C');d.p([64,50,78,76,64,72],'#D8342C');
+  d.p([50,6,64,28,64,72,36,72,36,28],'#EDEFF2');d.p([50,6,62,26,38,26],'#D8342C');
+  d.c(50,44,10,'#7A8794');d.c(50,44,7,'#2F8FD8');
+  d.r(36,64,28,8,'#D8342C');
+}},
+{name:'Hus',draw(d){
+  d.bg('#9ED4F0');d.c(85,15,10,'#FFD23F');d.r(0,80,100,20,'#5DAA3A');
+  d.r(64,20,9,18,'#7A4B2A');
+  d.r(22,46,56,36,'#F2E2B8');d.p([12,50,50,16,88,50],'#C0392B');
+  d.r(44,60,13,22,'#7A4B2A');d.c(54,72,1.5,'#FFD23F');
+  d.r(27,54,12,12,'#4FA3D9');d.r(62,54,12,12,'#4FA3D9');
+  d.p([44,82,57,82,64,100,37,100],'#C9B48A');
+}},
+{name:'Bil',draw(d){
+  d.r(0,82,100,18,'#5A5F66');d.r(8,89,16,3,'#F2F2F2');d.r(42,89,16,3,'#F2F2F2');d.r(76,89,16,3,'#F2F2F2');
+  d.p([22,50,32,28,66,28,80,50],'#D8342C');
+  d.r(6,46,88,26,'#D8342C',9);
+  d.p([28,46,36,33,48,33,48,46],'#BFE3F5');d.p([52,46,52,33,63,33,72,46],'#BFE3F5');
+  d.c(28,72,12,'#222');d.c(72,72,12,'#222');d.c(28,72,5,'#B8BEC6');d.c(72,72,5,'#B8BEC6');
+  d.r(88,52,6,6,'#FFE14D',2);d.r(6,52,5,7,'#F7A41D',2);
+}},
+{name:'Fisk',draw(d){
+  d.bg('#2E86C1');d.c(80,20,4.5,'#AED6F1');d.c(87,32,3,'#AED6F1');d.c(73,10,3,'#AED6F1');
+  d.p([6,100,12,66,20,100],'#27AE60');d.p([82,100,88,74,95,100],'#27AE60');
+  d.p([72,52,96,30,96,74],'#F39C12');d.p([42,32,56,16,62,34],'#D35400');
+  d.e(46,52,32,22,'#F39C12');
+  d.clipE(46,52,32,22,()=>{d.r(34,28,8,50,'#FFFFFF');d.r(54,28,8,50,'#FFFFFF')});
+  d.c(25,47,5.5,'#FFFFFF');d.c(24,47,3,'#1C1C1C');
+}},
+{name:'Fluesopp',draw(d){
+  d.r(0,80,100,20,'#6AB04C');
+  d.r(38,46,24,40,'#F5F0E1',8);
+  d.e(50,50,32,5,'#D9C79E');
+  d.clip(0,0,100,48,()=>{d.e(50,50,42,38,'#D63031');
+    for(const[x,y,r]of[[34,28,5.5],[56,22,5],[68,38,5.5],[22,42,4],[46,40,4.5],[80,30,3.5]])d.c(x,y,r,'#FFFFFF')});
+}},
+{name:'Is',draw(d){
+  d.p([31,52,69,52,50,96],'#E0A458');
+  d.clipP([31,52,69,52,50,96],()=>{for(let i=-3;i<4;i++){d.l(40+i*11,50,60+i*11,98,3,'#B07A35');d.l(60-i*11,50,40-i*11,98,3,'#B07A35')}});
+  d.c(38,48,14,'#F8B7CD');d.c(62,48,14,'#F9F3DC');d.c(50,30,15,'#7B4B2A');
+  d.c(45,25,2,'#FFE14D');d.c(56,32,2,'#4FA3D9');d.c(44,36,2,'#6AB04C');d.c(57,22,2,'#F8B7CD');
+  d.l(50,10,57,3,2,'#3D7A2A');d.c(50,13,5.5,'#D63031');
+}},
+{name:'Ugle',draw(d){
+  d.r(2,82,96,8,'#7A4B2A',4);
+  d.p([20,32,24,10,40,26],'#8E5B3A');d.p([80,32,76,10,60,26],'#8E5B3A');
+  d.e(50,56,31,32,'#8E5B3A');d.e(50,66,18,19,'#E8C99B');
+  d.c(37,43,12,'#F5F5F5');d.c(63,43,12,'#F5F5F5');d.c(37,43,6.5,'#F5B700');d.c(63,43,6.5,'#F5B700');d.c(37,43,3.2,'#1C1C1C');d.c(63,43,3.2,'#1C1C1C');
+  d.p([45,51,55,51,50,60],'#F39C12');
+  d.e(41,86,4,3,'#F39C12');d.e(59,86,4,3,'#F39C12');
+}},
+{name:'Robot',draw(d){
+  d.l(50,6,50,16,3,'#7F8C8D');d.c(50,6,4.5,'#E74C3C');
+  d.r(26,15,48,31,'#95A5A6',6);d.c(39,29,7,'#2C3E50');d.c(61,29,7,'#2C3E50');d.c(39,29,3.5,'#5DADE2');d.c(61,29,3.5,'#5DADE2');
+  d.r(38,38,24,4,'#2C3E50',2);
+  d.r(43,46,14,5,'#7F8C8D');
+  d.r(8,52,12,28,'#95A5A6',5);d.r(80,52,12,28,'#95A5A6',5);
+  d.r(22,50,56,34,'#5D6D7E',6);d.r(33,58,34,18,'#2C3E50',3);
+  d.c(41,67,3.8,'#E74C3C');d.c(50,67,3.8,'#F1C40F');d.c(59,67,3.8,'#2ECC71');
+  d.r(30,84,13,13,'#7F8C8D',2);d.r(57,84,13,13,'#7F8C8D',2);
+}},
+{name:'Pingvin',draw(d){
+  d.r(0,88,100,12,'#D6EAF8');
+  d.p([24,48,30,42,32,80,16,74],'#22313F');d.p([76,48,70,42,68,80,84,74],'#22313F');
+  d.e(50,56,28,38,'#22313F');d.e(50,63,19,29,'#FFFFFF');
+  d.c(43,31,8.5,'#FFFFFF');d.c(57,31,8.5,'#FFFFFF');d.c(44,31,3.2,'#111111');d.c(56,31,3.2,'#111111');
+  d.p([45,37,55,37,50,45],'#F39C12');
+  d.r(28,44,44,8,'#E74C3C',4);d.r(55,48,9,16,'#E74C3C',3);
+  d.e(41,93,9,4.5,'#F39C12');d.e(59,93,9,4.5,'#F39C12');
+}},
+{name:'Ambolt',draw(d){
+  d.bg('#2B2B2B');d.r(0,78,100,22,'#4A3B30');
+  d.p([6,32,30,32,30,46,18,44],'#5F6B76');
+  d.r(28,30,58,15,'#5F6B76',2);d.r(28,30,58,3.5,'#8C99A6');
+  d.p([40,45,74,45,67,63,47,63],'#4B555F');
+  d.p([33,62,81,62,88,78,26,78],'#5F6B76');
+  d.r(42,23,26,7,'#F39C12',3);d.r(47,24,15,4,'#FFE14D',2);
+  for(const[x,y,c]of[[40,15,'#FFE14D'],[54,9,'#FFE14D'],[69,13,'#F39C12'],[78,22,'#F39C12'],[32,22,'#F39C12'],[61,17,'#FFE14D']])d.c(x,y,2.3,c);
+}},
+{name:'Jordbær',draw(d){
+  d.e(50,56,31,30,'#E8333A');d.p([21,56,79,56,50,95],'#E8333A');
+  for(const[x,y]of[[38,46],[52,44],[64,50],[32,60],[46,58],[60,62],[40,72],[54,74],[48,86],[70,40],[30,44]])d.e(x,y,1.6,2.4,'#FFE680');
+  d.r(48,10,4,16,'#2E7D32');
+  d.p([28,30,44,34,50,22,56,34,72,30,62,42,38,42],'#3FA34D');
+}},
+{name:'Sommerfugl',draw(d){
+  d.e(30,36,22,20,'#9B59B6',-.3);d.e(70,36,22,20,'#9B59B6',.3);
+  d.e(34,66,16,16,'#F39C12');d.e(66,66,16,16,'#F39C12');
+  d.c(28,34,7,'#F1C40F');d.c(72,34,7,'#F1C40F');d.c(33,68,5,'#FFFFFF');d.c(67,68,5,'#FFFFFF');
+  d.l(48,28,40,12,2,'#2C2C2C');d.l(52,28,60,12,2,'#2C2C2C');d.c(40,12,3,'#2C2C2C');d.c(60,12,3,'#2C2C2C');
+  d.e(50,52,5.5,27,'#2C2C2C');
+}},
+{name:'Dino',draw(d){
+  d.r(0,84,100,16,'#C9A66B');
+  d.r(36,66,11,20,'#3E8E41',3);d.r(66,66,11,20,'#3E8E41',3);
+  d.p([78,56,99,74,78,70],'#4CAF50');
+  d.e(57,62,28,18,'#4CAF50');d.p([30,60,21,26,35,22,45,56],'#4CAF50');d.e(28,24,13,9,'#4CAF50');
+  d.e(57,70,20,7,'#A5D6A7');
+  d.c(58,52,4.5,'#2E7D32');d.c(70,57,3.5,'#2E7D32');d.c(46,55,3.5,'#2E7D32');
+  d.c(25,21,2.6,'#111111');
+}},
+{name:'Seilbåt',draw(d){
+  d.bg('#AED6F1');d.r(0,70,100,30,'#2471A3');d.c(18,18,9,'#F7DC6F');
+  d.c(70,20,6,'#FFFFFF');d.c(78,17,8,'#FFFFFF');d.c(87,21,6,'#FFFFFF');
+  d.r(48,14,3.5,54,'#4A2C0F');
+  d.p([53,16,53,62,82,62],'#FDFEFE');d.p([46,22,46,62,22,62],'#E74C3C');
+  d.p([16,64,84,64,73,80,27,80],'#784212');
+  d.r(8,86,14,3,'#AED6F1',1.5);d.r(60,90,18,3,'#AED6F1',1.5);
+}},
+{name:'Regnbue',draw(d){
+  d.bg('#D6F0FF');
+  d.clip(0,0,100,80,()=>{const R=['#E74C3C','#F39C12','#F1C40F','#2ECC71','#3498DB','#8E44AD'];R.forEach((c,i)=>d.c(50,80,46-i*6.5,c));d.c(50,80,46-6*6.5,'#D6F0FF')});
+  d.r(0,84,100,16,'#7DC36B');d.c(12,80,11,'#FFFFFF');d.c(25,79,8,'#FFFFFF');d.c(4,74,7,'#FFFFFF');
+  d.c(88,80,11,'#FFFFFF');d.c(75,79,8,'#FFFFFF');d.c(96,74,7,'#FFFFFF');
+}},
+{name:'Traktor',draw(d){
+  d.bg('#BEE3F8');d.r(0,82,100,18,'#6AB04C');
+  d.r(63,26,4.5,18,'#555555');
+  d.r(18,15,38,6,'#1E5E3A',2);d.r(21,20,30,30,'#2E8B57');d.r(25,24,22,18,'#6FB7DE');
+  d.r(30,44,52,22,'#2E8B57',3);d.r(76,46,6,18,'#1E5E3A');
+  d.c(32,68,19,'#222222');d.c(32,68,8,'#F1C40F');
+  d.c(76,74,11,'#222222');d.c(76,74,5,'#F1C40F');
+}},
+{name:'Hund',draw(d){
+  d.e(50,54,31,31,'#C68642');
+  d.e(20,52,10,23,'#7B4B2A',.25);d.e(80,52,10,23,'#7B4B2A',-.25);
+  d.e(62,46,9,10,'#8B5A2B');
+  d.c(38,48,4.5,'#1C1C1C');d.c(62,48,4.5,'#1C1C1C');
+  d.e(50,82,5.5,7,'#E86A7A');
+  d.e(50,70,17,12,'#F3E0C4');d.e(50,63,6.5,4.5,'#1C1C1C');
+}},
+{name:'Blomst',draw(d){
+  d.r(48,34,4,36,'#3FA34D');
+  d.e(39,56,11,5,'#3FA34D',-.5);d.e(61,50,11,5,'#3FA34D',.5);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;d.c(50+Math.cos(a)*13,28+Math.sin(a)*13,10,'#FF6FA8')}
+  d.c(50,28,8.5,'#FFD23F');
+  d.p([34,72,66,72,62,96,38,96],'#C0663B');d.r(30,66,40,9,'#A0522D',2);
+}},
+];
+const cache=new Map();
+// palette match: squared RGB distance
+const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
+function grid(i,n,mk){
+  const k=i+':'+n;if(cache.has(k))return cache.get(k);
+  mk=mk||((w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c});
+  const used=new Set(),Q=4,S=n*Q,cv=mk(S,S),g=cv.getContext('2d');
+  g.scale(S/100,S/100);list[i].draw(helpers(g,used));
+  const pal=[...used],P=pal.map(hex),px=g.getImageData(0,0,S,S).data;
+  const cnt=new Int32Array(pal.length+1),c=new Int8Array(n*n);
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+    cnt.fill(0);
+    for(let v=0;v<Q;v++)for(let u=0;u<Q;u++){
+      const o=((y*Q+v)*S+x*Q+u)*4;
+      if(px[o+3]<128){cnt[pal.length]++;continue}
+      let b=0,bd=1e9;for(let j=0;j<P.length;j++){const dr=px[o]-P[j][0],dg=px[o+1]-P[j][1],db=px[o+2]-P[j][2],dd=dr*dr+dg*dg+db*db;if(dd<bd){bd=dd;b=j}}
+      cnt[b]++;
+    }
+    let b=pal.length,bc=-1;for(let j=0;j<=pal.length;j++)if(cnt[j]>bc){bc=cnt[j];b=j}
+    c[y*n+x]=b==pal.length?-1:b;
+  }
+  // drop colours that vanished at this size and renumber in order of first use
+  const map=new Int8Array(pal.length).fill(-1),out=[];
+  for(let j=0;j<c.length;j++)if(c[j]>=0&&map[c[j]]<0){map[c[j]]=1}
+  pal.forEach((h,j)=>{if(map[j]>0){map[j]=out.length;out.push(h)}});
+  for(let j=0;j<c.length;j++)if(c[j]>=0)c[j]=map[c[j]];
+  const r={n,pal:out,c};cache.set(k,r);return r;
+}
+// the finished picture drawn as flat cells into a canvas context (for thumbnails and the win card)
+function paint(g,i,n,w){const G=grid(i,n),s=w/n;for(let j=0;j<G.c.length;j++)if(G.c[j]>=0){g.fillStyle=G.pal[G.c[j]];g.fillRect((j%n)*s,(j/n|0)*s,Math.ceil(s),Math.ceil(s))}}
+return{list,grid,paint};
+})();
+if(typeof module!='undefined')module.exports=FAP;
+
+// ---- ForgeArt: colour by number (thread "Lag fargelegg-etter-tall-spill", 2026-12-18) ----
+// Genre mechanic only (colour by number on a pixel grid); own pictures from FAP (art-pics.js), own name and look.
+// Pick a colour at the bottom, then tap or drag over cells with the same number. Two fingers move and zoom.
+// Tools: Finn (zoom to a cell still missing for the chosen colour), Bøtte (tap fills the whole connected patch), Hele (fit picture).
+// View glue: window.forgeArt {show,hide,stat}; keys forgeart.cur (pic,lv,sel,ms,fills), forgeart.p.<pic>.<lv> (painted 0/1),
+// forgeart.done ({pic:[lv,...]}), forgeart.lvl, forgeart.next (auto next colour); vibration forgeduko.vib.
+if(typeof document!='undefined'&&document.getElementById('ar')){
+const $=id=>document.getElementById(id);
+const LV=[{name:'Lett',n:20},{name:'Middels',n:30},{name:'Vanskelig',n:44},{name:'Ekspert',n:60}];
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const ease=t=>{// cubic-bezier(.2,0,0,1), solved numerically
+  let lo=0,hi=1;for(let i=0;i<20;i++){const m=(lo+hi)/2,x=3*(1-m)*(1-m)*m*.2+3*(1-m)*m*m*0+m*m*m;if(x<t)lo=m;else hi=m}
+  const m=(lo+hi)/2;return 3*(1-m)*m*m+m*m*m};
+const getLv=()=>{const l=+ls.get('forgeart.lvl',1);return l>=0&&l<4?l:1};
+const autoNext=()=>ls.get('forgeart.next','1')!=='0';
+let done={};try{done=JSON.parse(ls.get('forgeart.done','{}'))||{}}catch(e){}
+const isDone=(p,l)=>(done[p]||[]).includes(l);
+const stage=$('arStage'),cv=$('arCv'),g=cv.getContext('2d');
+const PAPER=[244,241,234];
+const lum=h=>{const r=parseInt(h.slice(1,3),16),G=parseInt(h.slice(3,5),16),b=parseInt(h.slice(5,7),16);return(.299*r+.587*G+.114*b)/255};
+
+// ---- state ----
+// T={pic,lv,sel,ms,fills,done}; G = grid from FAP; P = painted flags; left[k] = cells left per colour
+let T=null,G=null,P=null,left=[],total=0,painted=0,img=null,idata=null,greys=[];
+const pkey=()=>'forgeart.p.'+T.pic+'.'+T.lv;
+function saveCur(){if(!T)return;ls.set('forgeart.cur',JSON.stringify(T))}
+function savePaint(){if(!T)return;let s='';for(let j=0;j<P.length;j++)s+=P[j];ls.set(pkey(),s)}
+function open(pic,lv,keepMs){
+  lv=lv??getLv();
+  T={pic,lv,sel:0,ms:0,fills:0,done:false};
+  G=FAP.grid(pic,LV[lv].n);P=new Uint8Array(G.c.length);
+  const s=ls.get(pkey(),'');if(s.length==P.length)for(let j=0;j<P.length;j++)P[j]=s.charCodeAt(j)==49?1:0;
+  try{const c=JSON.parse(ls.get('forgeart.cur','null'));if(keepMs&&c&&c.pic==pic&&c.lv==lv){T.ms=c.ms||0;T.fills=c.fills||0;T.sel=c.sel||0}}catch(e){}
+  count();
+  if(painted==total){// a finished picture opened again starts over
+    P.fill(0);count();savePaint();T.ms=0;T.fills=0}
+  if(T.sel>=G.pal.length||!left[T.sel])T.sel=Math.max(0,left.findIndex(v=>v>0));
+  greys=G.pal.map(h=>Math.round(186+lum(h)*46));
+  img=document.createElement('canvas');img.width=img.height=G.n;const ig=img.getContext('2d');idata=ig.createImageData(G.n,G.n);
+  for(let j=0;j<P.length;j++)cell(j);ig.putImageData(idata,0,0);
+  ls.set('forgeart.lvl',lv);saveCur();palette();fit(false);bar();draw();
+  $('arPct').textContent=pct()+' %';
+}
+function count(){left=G.pal.map(()=>0);total=0;painted=0;for(let j=0;j<G.c.length;j++){const k=G.c[j];if(k<0)continue;total++;if(P[j])painted++;else left[k]++}}
+const pct=()=>total?Math.floor(painted*100/total):0;
+// colour of one cell in the 1px-per-cell image: paper, its own colour when painted, grey otherwise (darker for the chosen number)
+function cell(j){
+  const k=G.c[j],o=j*4;let r,gg,b;
+  if(k<0)[r,gg,b]=PAPER;
+  else if(P[j]){const h=G.pal[k];r=parseInt(h.slice(1,3),16);gg=parseInt(h.slice(3,5),16);b=parseInt(h.slice(5,7),16)}
+  else{const v=k==T.sel?150:greys[k];r=gg=b=v}
+  idata.data[o]=r;idata.data[o+1]=gg;idata.data[o+2]=b;idata.data[o+3]=255;
+}
+function refreshSel(){for(let j=0;j<P.length;j++)if(!P[j]&&G.c[j]>=0)cell(j);img.getContext('2d').putImageData(idata,0,0)}
+
+// ---- view: cell size s and origin tx,ty in CSS px ----
+let V={s:10,tx:0,ty:0},W=0,H=0,dpr=1,fitS=10;
+function size(){W=stage.clientWidth;H=stage.clientHeight;dpr=Math.min(devicePixelRatio||1,3);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);fitS=Math.min(W,H)*.96/G.n}
+function fit(anim){size();to({s:fitS,tx:(W-fitS*G.n)/2,ty:(H-fitS*G.n)/2},anim)}
+function clamp(){V.s=Math.min(Math.max(V.s,fitS*.85),Math.max(56,fitS));
+  const S2=V.s*G.n;V.tx=Math.min(Math.max(V.tx,W*.5-S2),W*.5);V.ty=Math.min(Math.max(V.ty,H*.5-S2),H*.5)}
+let anim=null;
+function to(v,a){if(!a||!motion){V=v;anim=null;draw();return}const f={...V},t0=performance.now();anim={f,v,t0};loop()}
+let flash=null,raf=0;
+function loop(){if(raf)return;raf=requestAnimationFrame(t=>{raf=0;let more=false;
+  if(anim){const k=Math.min(1,(t-anim.t0)/M.slow),e=ease(k);V={s:anim.f.s+(anim.v.s-anim.f.s)*e,tx:anim.f.tx+(anim.v.tx-anim.f.tx)*e,ty:anim.f.ty+(anim.v.ty-anim.f.ty)*e};if(k<1)more=true;else anim=null}
+  if(flash){if(t-flash.t0<1400)more=true;else flash=null}
+  draw(t);if(more)loop()})}
+function draw(t){
+  if(!G)return;const n=G.n,s=V.s;
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
+  g.imageSmoothingEnabled=false;
+  g.fillStyle='#F4F1EA';g.fillRect(V.tx-s*.5,V.ty-s*.5,s*(n+1),s*(n+1));
+  g.drawImage(img,V.tx,V.ty,s*n,s*n);
+  const c0=Math.max(0,Math.floor(-V.tx/s)),c1=Math.min(n-1,Math.floor((W-V.tx)/s)),r0=Math.max(0,Math.floor(-V.ty/s)),r1=Math.min(n-1,Math.floor((H-V.ty)/s));
+  if(s>=6&&!T.done){
+    g.beginPath();for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const j=r*n+c;if(G.c[j]>=0&&!P[j])g.rect(V.tx+c*s,V.ty+r*s,s,s)}
+    g.lineWidth=1/dpr;g.strokeStyle=s>=13?'#00000030':'#0000001c';g.stroke();
+  }
+  if(s>=13&&!T.done){
+    g.font=`600 ${Math.round(s*.52)}px Inter,system-ui,sans-serif`;g.textAlign='center';g.textBaseline='middle';
+    for(let r=r0;r<=r1;r++)for(let c=c0;c<=c1;c++){const j=r*n+c,k=G.c[j];if(k<0||P[j])continue;
+      g.fillStyle=k==T.sel?'#0b0b0b':'#45453f';g.fillText(k+1,V.tx+(c+.5)*s,V.ty+(r+.56)*s)}
+  }
+  if(flash){const k=((t||performance.now())-flash.t0)/1400,a=Math.max(0,1-k),c=flash.j%n,r=flash.j/n|0,R=s*(1.2+k*1.4);
+    g.globalAlpha=a;g.strokeStyle='#F9A800';g.lineWidth=Math.max(3,s*.18);g.beginPath();g.arc(V.tx+(c+.5)*s,V.ty+(r+.5)*s,R,0,7);g.stroke();g.globalAlpha=1}
+}
+
+// ---- painting ----
+function cellAt(x,y){const c=Math.floor((x-V.tx)/V.s),r=Math.floor((y-V.ty)/V.s);if(c<0||r<0||c>=G.n||r>=G.n)return-1;return r*G.n+c}
+let dirty=false;
+function paintCell(j){if(j<0||P[j]||G.c[j]!=T.sel)return false;P[j]=1;painted++;left[T.sel]--;cell(j);dirty=true;return true}
+function flood(j){
+  const k=G.c[j];if(j<0||P[j]||k!=T.sel)return 0;const n=G.n,st=[j];let m=0;
+  while(st.length){const i=st.pop();if(P[i]||G.c[i]!=k)continue;paintCell(i);m++;const c=i%n;
+    if(c>0)st.push(i-1);if(c<n-1)st.push(i+1);if(i>=n)st.push(i-n);if(i<n*(n-1))st.push(i+n)}
+  return m}
+function commit(){if(!dirty)return;dirty=false;img.getContext('2d').putImageData(idata,0,0);draw();palUpdate();bar()}
+let lastJ=-1;
+function strokeTo(x,y){// fill the gaps between finger samples
+  const j=cellAt(x,y);if(lastJ>=0&&j>=0&&j!=lastJ){const n=G.n,a=[lastJ%n,lastJ/n|0],b=[j%n,j/n|0],steps=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]));
+    for(let i=1;i<=steps;i++){const c=Math.round(a[0]+(b[0]-a[0])*i/steps),r=Math.round(a[1]+(b[1]-a[1])*i/steps);paintCell(r*n+c)}}
+  else paintCell(j);
+  if(j>=0)lastJ=j;commit()}
+function tapAt(x,y){
+  const j=cellAt(x,y);if(j<0)return;const k=G.c[j];
+  if(k<0||P[j])return;
+  if(k!=T.sel){msg('Den ruta har tallet '+(k+1));buzz(8);return}
+  if(fillOn){const m=flood(j);if(m){T.fills++;buzz(12)}commit()}else{paintCell(j);commit()}
+}
+let mt=0;function msg(s){const m=$('arMsg');m.textContent=s;m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,1300)}
+
+// ---- pointers: one finger paints (after a short wait, so a second finger can turn it into a pinch), two fingers pan and zoom ----
+const pts=new Map();let mode=null,pend=null,pinch=null;
+function endStroke(){if(mode=='paint'){commit();savePaint();saveCur();afterPaint()}mode=null;lastJ=-1}
+stage.addEventListener('pointerdown',e=>{
+  if(!T||T.done)return;stage.setPointerCapture?.(e.pointerId);pts.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(e.pointerType=='mouse'&&(e.button==1||e.button==2||e.shiftKey)){mode='pan';pinch={x:e.offsetX,y:e.offsetY,d:0};return}
+  if(pts.size==1){clearTimeout(pend?.t);
+    pend={x:e.offsetX,y:e.offsetY,t:setTimeout(()=>{if(!pend)return;const p=pend;pend=null;begin(p.x,p.y)},e.pointerType=='mouse'?0:90)}}
+  else if(pts.size==2){clearTimeout(pend?.t);pend=null;endStroke();startPinch()}
+});
+function begin(x,y){if(fillOn){tapAt(x,y);savePaint();saveCur();afterPaint();mode='done';return}mode='paint';lastJ=-1;strokeTo(x,y)}
+function startPinch(){const[a,b]=[...pts.values()];mode='pinch';pinch={x:(a.x+b.x)/2,y:(a.y+b.y)/2,d:Math.hypot(a.x-b.x,a.y-b.y)||1}}
+stage.addEventListener('pointermove',e=>{
+  if(!pts.has(e.pointerId))return;pts.set(e.pointerId,{x:e.offsetX,y:e.offsetY});
+  if(pend&&Math.hypot(e.offsetX-pend.x,e.offsetY-pend.y)>6){clearTimeout(pend.t);const p=pend;pend=null;begin(p.x,p.y)}
+  if(mode=='paint')strokeTo(e.offsetX,e.offsetY);
+  else if(mode=='pan'){V.tx+=e.offsetX-pinch.x;V.ty+=e.offsetY-pinch.y;pinch.x=e.offsetX;pinch.y=e.offsetY;clamp();draw()}
+  else if(mode=='pinch'&&pts.size>=2){const[a,b]=[...pts.values()],x=(a.x+b.x)/2,y=(a.y+b.y)/2,d=Math.hypot(a.x-b.x,a.y-b.y)||1;
+    zoomAt(pinch.x,pinch.y,V.s*d/pinch.d);V.tx+=x-pinch.x;V.ty+=y-pinch.y;clamp();pinch={x,y,d};draw()}
+});
+function up(e){
+  if(!pts.has(e.pointerId))return;pts.delete(e.pointerId);
+  if(pend){clearTimeout(pend.t);const p=pend;pend=null;if(fillOn)begin(p.x,p.y);else{tapAt(p.x,p.y);savePaint();saveCur();afterPaint()}}
+  if(mode=='pinch'){if(pts.size<2)mode=pts.size?'wait':null}
+  else if(mode=='paint'||mode=='pan'||mode=='done')endStroke();
+  if(!pts.size&&mode=='wait')mode=null;
+}
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+stage.addEventListener('contextmenu',e=>e.preventDefault());
+stage.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+stage.addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+function zoomAt(x,y,s){const s0=V.s;V.s=Math.min(Math.max(s,fitS*.85),Math.max(56,fitS));const k=V.s/s0;V.tx=x-(x-V.tx)*k;V.ty=y-(y-V.ty)*k}
+stage.addEventListener('wheel',e=>{if(!T)return;e.preventDefault();zoomAt(e.offsetX,e.offsetY,V.s*Math.exp(-e.deltaY*.0015));clamp();draw()},{passive:false});
+
+// ---- after each stroke: colour finished? picture finished? ----
+function afterPaint(){
+  $('arPct').textContent=pct()+' %';
+  if(left[T.sel]==0&&painted<total){buzz(20);msg('Fargen '+(T.sel+1)+' er ferdig');
+    if(autoNext()){let k=T.sel;for(let i=1;i<=G.pal.length;i++){const q=(T.sel+i)%G.pal.length;if(left[q]){k=q;break}}select(k)}}
+  if(painted==total&&!T.done)win();
+}
+function bar(){$('arProg').style.width=(total?painted*100/total:0)+'%'}
+
+// ---- palette ----
+const CHECK='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+function palette(){
+  const box=$('arPal');box.innerHTML='';
+  box.style.setProperty('--cols',Math.min(G.pal.length,G.pal.length>7?Math.ceil(G.pal.length/2):7));
+  G.pal.forEach((h,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('role','radio');b.dataset.k=k;
+    b.style.setProperty('--c',h);b.style.setProperty('--fg',lum(h)>.6?'#141414':'#ffffff');
+    b.innerHTML=`<span>${k+1}</span>${CHECK}`;b.setAttribute('aria-label','Farge '+(k+1));box.appendChild(b)});
+  palUpdate();
+}
+function palUpdate(){
+  const tot=G.pal.map(()=>0);for(let j=0;j<G.c.length;j++)if(G.c[j]>=0)tot[G.c[j]]++;
+  [...$('arPal').children].forEach((b,k)=>{b.style.setProperty('--p',((tot[k]-left[k])/tot[k]*100).toFixed(1)+'%');b.classList.toggle('ok',!left[k]);b.setAttribute('aria-checked',k==T.sel)});
+}
+function select(k){if(k==T.sel)return;T.sel=k;refreshSel();palUpdate();draw();saveCur()}
+$('arPal').onclick=e=>{const b=e.target.closest('button');if(!b||!T||T.done)return;select(+b.dataset.k);buzz(4)};
+
+// ---- tools ----
+let fillOn=false;
+$('arFill').onclick=()=>{fillOn=!fillOn;$('arFill').setAttribute('aria-pressed',fillOn);buzz(4);if(fillOn)msg('Trykk på en flekk for å fylle den')};
+$('arFit').onclick=()=>{if(T)fit(true)};
+$('arFind').onclick=()=>{
+  if(!T||T.done)return;
+  if(!left[T.sel]){const k=left.findIndex(v=>v>0);if(k<0)return;select(k)}
+  // the missing cell of this colour nearest the middle of the screen
+  const n=G.n,cx=(W/2-V.tx)/V.s,cy=(H/2-V.ty)/V.s;let best=-1,bd=1e9;
+  for(let j=0;j<G.c.length;j++)if(!P[j]&&G.c[j]==T.sel){const d=(j%n+.5-cx)**2+((j/n|0)+.5-cy)**2;if(d<bd){bd=d;best=j}}
+  if(best<0)return;const s=Math.max(V.s,30),c=best%n,r=best/n|0;
+  to({s,tx:W/2-(c+.5)*s,ty:H/2-(r+.5)*s},true);flash={j:best,t0:performance.now()};loop();buzz(8);
+};
+
+// ---- finish ----
+function win(){
+  T.done=true;const d=done[T.pic]||(done[T.pic]=[]);if(!d.includes(T.lv))d.push(T.lv);ls.set('forgeart.done',JSON.stringify(done));saveCur();
+  fillOn=false;$('arFill').setAttribute('aria-pressed','false');
+  buzz([20,60,30]);fit(true);
+  setTimeout(()=>{if(document.body.dataset.view=='art')winCard()},motion?1100:200);
+}
+function winCard(){
+  const c=$('arWinPic'),w=c.width,x=c.getContext('2d');x.fillStyle='#F4F1EA';x.fillRect(0,0,w,w);FAP.paint(x,T.pic,G.n,w);
+  $('arWinText').textContent=FAP.list[T.pic].name+' · '+total+' ruter';
+  const nd=Object.keys(done).length;
+  $('arWinStats').innerHTML=`<div>Tid<b>${fmt(T.ms)}</b></div><div>Farger<b>${G.pal.length}</b></div><div>Malt<b>${nd} av ${FAP.list.length}</b></div>`;
+  $('arEndLvl').value=T.lv;$('arLvlBox').classList.add('rnd');syncEnd();$('arWinOv').hidden=false;
+}
+const ticks=(inp,box)=>{const l=+$(inp).value;[...$(box).children].forEach((s,k)=>s.classList.toggle('on',k==l))};
+const syncEnd=()=>ticks('arEndLvl','arEndTicks');
+$('arEndLvl').oninput=()=>{$('arLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
+$('arLvlBox').querySelector('[data-rnd]').onclick=()=>{$('arLvlBox').classList.add('rnd');buzz(4)};
+// a picture not painted yet at that level if there is one
+function pickPic(l){const not=FAP.list.map((_,i)=>i).filter(i=>i!=T?.pic&&!isDone(i,l)),all=FAP.list.map((_,i)=>i).filter(i=>i!=T?.pic),a=not.length?not:all;return a[Math.random()*a.length|0]}
+// Neste: a random level unless the player picked one on the card (Bjørn 2026-12-16), and a new picture
+$('arNext2').onclick=()=>{const l=$('arLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('arEndLvl').value;closeOv();open(pickPic(l),l)};
+
+// ---- picture picker ----
+function thumb(i,l){
+  const c=document.createElement('canvas'),w=120;c.width=c.height=w;const x=c.getContext('2d'),Gr=FAP.grid(i,LV[l].n),n=Gr.n,s=w/n;
+  x.fillStyle='#F4F1EA';x.fillRect(0,0,w,w);
+  const fin=isDone(i,l),ps=ls.get('forgeart.p.'+i+'.'+l,'');
+  for(let j=0;j<Gr.c.length;j++){const k=Gr.c[j];if(k<0)continue;
+    if(fin||ps.charCodeAt(j)==49)x.fillStyle=Gr.pal[k];else{const v=Math.round(186+lum(Gr.pal[k])*46);x.fillStyle=`rgb(${v},${v},${v})`}
+    x.fillRect((j%n)*s,(j/n|0)*s,Math.ceil(s),Math.ceil(s))}
+  return c}
+function picker(){
+  const box=$('arGrid'),l=T?T.lv:getLv();box.innerHTML='';
+  FAP.list.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.dataset.p=i;b.setAttribute('aria-label',p.name);
+    b.appendChild(thumb(i,l));const s=document.createElement('span');s.textContent=p.name;b.appendChild(s);
+    if(isDone(i,l))b.classList.add('ok');if(T&&T.pic==i)b.classList.add('cur');box.appendChild(b)});
+  $('arNewOv').hidden=false;
+}
+$('arPickBtn').onclick=picker;
+$('arPickClose').onclick=()=>$('arNewOv').hidden=true;
+$('arGrid').onclick=e=>{const b=e.target.closest('button');if(!b)return;$('arNewOv').hidden=true;buzz(4);const i=+b.dataset.p;if(T&&i==T.pic&&!T.done)return;open(i,T?T.lv:getLv(),false)};
+
+// ---- settings ----
+const ovOpen=()=>!$('arSetOv').hidden||!$('arWinOv').hidden||!$('arNewOv').hidden;
+const closeOv=()=>{$('arSetOv').hidden=true;$('arWinOv').hidden=true;$('arNewOv').hidden=true};
+$('arSetBtn').onclick=()=>{$('arVib').checked=ls.get('forgeduko.vib','1')!=='0';$('arNext').checked=autoNext();$('arLvlIn').value=T?T.lv:getLv();ticks('arLvlIn','arTicks');$('arSetOv').hidden=false};
+$('arLvlIn').oninput=()=>{ticks('arLvlIn','arTicks');buzz(4)};
+$('arVib').onchange=()=>{const on=$('arVib').checked;ls.set('forgeduko.vib',on?'1':'0');
+  const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('arNext').onchange=()=>ls.set('forgeart.next',$('arNext').checked?'1':'0');
+// a new size keeps the same picture
+$('arSetDone').onclick=()=>{const l=+$('arLvlIn').value;ls.set('forgeart.lvl',l);$('arSetOv').hidden=true;if(T&&l!=T.lv){saveCur();open(T.pic,l,false)}};
+$('arNewBtn').onclick=()=>{const l=+$('arLvlIn').value;ls.set('forgeart.lvl',l);$('arSetOv').hidden=true;open(pickPic(l),l)};
+
+addEventListener('keydown',e=>{if(document.body.dataset.view!='art')return;if(e.key=='Escape')closeOv()});
+let rt=0;addEventListener('resize',()=>{if(document.body.dataset.view!='art'||!T)return;clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(stage.clientWidth-W)>1||Math.abs(stage.clientHeight-H)>1)fit(false)},120)});
+setInterval(()=>{if(document.body.dataset.view!='art'||document.hidden||ovOpen()||!T||T.done)return;T.ms+=1000;if(T.ms%10000==0)saveCur()},1000);
+
+// hub picture: the fox, top half painted, the rest grey cells with grid lines
+{const host=$('picArt');if(host){
+  const D=Math.min(devicePixelRatio||1,3),Px=Math.round(88*D),c=document.createElement('canvas');c.width=c.height=Px;host.style.display='block';host.appendChild(c);
+  const x=c.getContext('2d'),Gr=FAP.grid(0,20),n=20,s=Px/n;x.fillStyle='#F4F1EA';x.fillRect(0,0,Px,Px);
+  for(let j=0;j<Gr.c.length;j++){const k=Gr.c[j];if(k<0)continue;const r=j/n|0,col=j%n,pt=r<11||(r==11&&col<9);
+    if(pt)x.fillStyle=Gr.pal[k];else{const v=k==0?150:Math.round(186+lum(Gr.pal[k])*46);x.fillStyle=`rgb(${v},${v},${v})`}
+    x.fillRect(col*s,r*s,Math.ceil(s),Math.ceil(s));if(!pt){x.strokeStyle='#0000002a';x.lineWidth=1;x.strokeRect(col*s+.5,r*s+.5,s-1,s-1)}}
+}}
+
+Object.defineProperty(window,'forgeArt',{value:{
+  show(){requestAnimationFrame(()=>{
+    if(!T){let c=null;try{c=JSON.parse(ls.get('forgeart.cur','null'))}catch(e){}
+      if(c&&FAP.list[c.pic]&&LV[c.lv]&&!c.done)open(c.pic,c.lv,true);else open(pickPic(getLv()),getLv())}
+    else{const w=stage.clientWidth,h=stage.clientHeight;if(Math.abs(w-W)>1||Math.abs(h-H)>1)fit(false);else draw()}
+    if(T.done)winCard()})},
+  hide(){pts.clear();clearTimeout(pend?.t);pend=null;if(mode=='paint')endStroke();mode=null;closeOv();if(T){saveCur();savePaint()}},
+  stat(){const n=Object.keys(done).length;return'Nivå: '+LV[T?T.lv:getLv()].name+(n?' · Malt: '+n+' av '+FAP.list.length:'')}
+}});
+}
+
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
 const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes','#forge-yatzy':'yatzy'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes',yatzy:'#forge-yatzy'};
@@ -5210,6 +5801,7 @@ VIEWS['#forge-solitaire']='sol';HASH.sol='#forge-solitaire';
 VIEWS['#forge-rummy']='rummy';HASH.rummy='#forge-rummy';
 VIEWS['#forge-assembly']='assembly';HASH.assembly='#forge-assembly';
 VIEWS['#forge-puzzle']='puzzle';HASH.puzzle='#forge-puzzle';
+VIEWS['#forge-art']='art';HASH.art='#forge-art';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
 function show(v){
@@ -5220,10 +5812,12 @@ function show(v){
   if(v=='rummy'&&!document.getElementById('fr'))v='hub';
   if(v=='assembly'&&!document.getElementById('fa'))v='hub';
   if(v=='puzzle'&&!document.getElementById('pz'))v='hub';
+  if(v=='art'&&!document.getElementById('ar'))v='hub';
   const was=document.body.dataset.view;
   if(was=='rummy'&&v!='rummy')window.forgeRummy?.hide();
   if(was=='assembly'&&v!='assembly')window.forgeAssembly?.hide();
   if(was=='puzzle'&&v!='puzzle')window.forgePuzzle?.hide();
+  if(was=='art'&&v!='art')window.forgeArt?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
   if(was=='place'&&v!='place')window.forgePlacement?.hide();
@@ -5239,6 +5833,7 @@ function show(v){
   if(v=='rummy')window.forgeRummy?.show();
   if(v=='assembly')window.forgeAssembly?.show();
   if(v=='puzzle')window.forgePuzzle?.show();
+  if(v=='art')window.forgeArt?.show();
   if(v=='hub')stats();
 }
 // views crossfade into each other (Bjørn 2026-12-16): the browser's view transition, timed by --motion-slow in CSS
@@ -5272,6 +5867,7 @@ function stats(){
   const b=window.forgeBlast?.best()||0;$('stBlast').textContent=b?'Rekord: '+b:'';
   if($('stPlace'))$('stPlace').textContent=window.forgePlacement?.stat()||'';
   if($('stShapes'))$('stShapes').textContent=window.forgeShapes?.stat()||'';
+  if($('stArt'))$('stArt').textContent=window.forgeArt?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
   if($('stRummy'))$('stRummy').textContent=window.forgeRummy?.stat()||'';
@@ -5281,7 +5877,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
