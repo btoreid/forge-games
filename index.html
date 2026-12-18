@@ -85,6 +85,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row button{flex:1 1 140px;height:48px;border-radius:24px;border:1px solid var(--edge);background:transparent;color:var(--ink);font-size:15px;font-weight:600}
 .row button.pri{background:var(--ember);border-color:var(--ember);color:#1a0d04}
+/* home button on every finish card (Bjørn 2026-12-18): house icon, compact, so the game's own buttons keep their room */
+.row button[data-home]{flex:0 1 auto;padding:0 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.row button[data-home]::before{content:"";width:20px;height:20px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 11 12 3l9 8'/%3E%3Cpath d='M5.5 9.5V21h13V9.5'/%3E%3Cpath d='M10 21v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'%3E%3Cpath d='M3 11 12 3l9 8'/%3E%3Cpath d='M5.5 9.5V21h13V9.5'/%3E%3Cpath d='M10 21v-6h4v6'/%3E%3C/svg%3E") center/contain no-repeat}
+.row:has(>button[data-home]) button{flex-basis:80px}
+body:not([data-view]) .row button[data-home]{display:none}
 input[type=range]{width:100%;height:44px;accent-color:var(--ember);margin:0}
 .ticks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));font-size:13px;color:var(--mute);margin:-4px 0 14px}
 .ticks span{text-align:center}.ticks span:first-child{text-align:left}.ticks span:last-child{text-align:right}
@@ -809,7 +814,7 @@ body:not([data-view=art])>#ar{display:none}
       <span><h2>Forge<b>Art</b></h2><p>Mal etter tall. Velg en farge og fyll rutene med samme tall til tegningen er ferdig.</p><span class="st" id="stArt"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.26 · 18.12.2026 20:18</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.28 · 18.12.2026 20:20</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1242,6 +1247,7 @@ body:not([data-view=art])>#ar{display:none}
       <div class="faseg" id="faEndModes" role="radiogroup" aria-label="Spillemåte for neste"></div>
     </div>
     <div class="row">
+      <button type="button" data-home>Meny</button>
       <button type="button" id="faEndPick">Velg ting</button>
       <button type="button" class="pri" id="faNext">Neste</button>
     </div>
@@ -1410,6 +1416,7 @@ body:not([data-view=art])>#ar{display:none}
       <div class="ticks" id="dukoEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
     </div>
     <div class="row">
+      <button type="button" data-home>Meny</button>
       <button type="button" id="endAlt">Endre nivå</button>
       <button type="button" class="pri" id="endMain">Nytt brett</button>
     </div>
@@ -1767,6 +1774,8 @@ function showEnd(){
   $('dukoEndLvl').value=S.lvl;$('dukoLvlBox').classList.add('rnd');syncEndLvl();
   $('endOv').hidden=false;
 }
+// Forge Games: coming back to a finished board shows its finish card again (it has the home button)
+window.dukoShow=()=>{if(S&&S.over&&$('endOv').hidden)showEnd()};
 function syncEndLvl(){const l=+$('dukoEndLvl').value;[...$('dukoEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 function openNew(){$('lvlIn').value=S?S.lvl:2;syncLvl();$('endOv').hidden=true;$('newOv').hidden=false;$('lvlIn').focus()}
 function syncLvl(){const l=+$('lvlIn').value;[...$('ticks').children].forEach((s,k)=>s.classList.toggle('on',k==l));$('lvlDesc').textContent=LV[l].d}
@@ -4415,7 +4424,87 @@ const drone=(()=>{
     ]};
 })();
 
-return[car,tv,pc,phone,bike,torch,lamp,clock,scooter,washer,drone];
+// ---------- ANLEGG: helpers ----------
+const tyre=(x,y,r,rim,lug)=>C(x,y,r-r*.14,'none',`stroke="#1f1f1f" stroke-width="${f(r*.28)}"`)+(lug?C(x,y,r-r*.04,'none',`stroke="#151515" stroke-width="${f(r*.12)}" stroke-dasharray="${f(r*.16)} ${f(r*.14)}"`):'')+C(x,y,r*.68,rim,OL)+C(x,y,r*.5,'none',`stroke="#0004" stroke-width="${f(r*.06)}"`)+C(x,y,r*.2,M3,OL)+[0,60,120,180,240,300].map(a=>{const[p,q]=pt(x,y,r*.34,a);return C(p,q,r*.045,'#222')}).join('');
+const puffs=(x,y)=>C(x,y-6,5,'#8a8a8a','opacity=".5"')+C(x+5,y-16,7,'#8a8a8a','opacity=".35"')+C(x+12,y-28,9,'#8a8a8a','opacity=".2"');
+
+// ---------- TRAKTOR ----------
+const tractor=(()=>{
+  const RW=[92,136],FW=[236,152];
+  const frame=R(80,120,180,12,'#2a2d31',3,OL)+R(250,118,14,16,M3,2,OL)+R(70,124,14,6,M3,1);
+  const engine=R(172,94,70,28,M3,4,OL)+[182,192,202,212,222].map(x=>R(x,98,6,8,M2,1)).join('')+C(234,112,5,M1,OL)+R(176,110,40,8,'#4a4f55',2);
+  const hood=P('M166,118 L166,92 Q166,84 176,84 L246,86 Q258,87 258,98 L258,118 Z',RED,`stroke="#6e2318" stroke-width="1.2"`)+R(248,92,8,24,'#2a2a2a',2)+[96,101,106,111].map(y=>L(249,y,255,y,'#555',1)).join('')+C(252,90,3,'#E9EEF2',OL);
+  const cab=P('M64,120 L70,40 L152,40 L162,120',GL,'opacity=".75"')+R(62,34,96,8,RED,3,`stroke="#6e2318" stroke-width="1"`)+L(70,42,66,120,'#2a2a2a',4)+L(150,42,160,120,'#2a2a2a',4)+L(110,42,112,120,'#2a2a2a',2.4)+P('M80,50 L100,46','none','stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".3"');
+  const seat=R(84,92,22,8,'#222',3,OL)+R(80,64,8,32,'#222',3,OL)+L(95,100,95,118,M3,3)+L(134,82,142,116,M2,2.4)+`<ellipse cx="132" cy="80" rx="8" ry="3" fill="none" stroke="${M1}" stroke-width="2.2"/>`;
+  const fender=P(`M${RW[0]-50},${RW[1]-2} A50,50 0 0 1 ${RW[0]+50},${RW[1]-2} L${RW[0]+44},${RW[1]-2} A44,44 0 0 0 ${RW[0]-44},${RW[1]-2} Z`,RED,`stroke="#6e2318" stroke-width="1"`);
+  const pipe=R(198,52,6,34,'#1d1d1d',2,OL)+R(196,50,10,5,'#333',1.5);
+  const light=`<g class="fa-lit" data-f="on">${puffs(201,50)}${P('M256,90 L298,78 L298,110 Z',Y,'opacity=".28"')}</g>`;
+  return{id:'traktor',name:'Traktor',vb:[30,20,280,168],under:L(30,180,310,180,'#2a2a2a',1.5),over:light,intro:'Vi bygger en traktor. Først rammen som alt festes på.',end:'Traktoren er ferdig og klar for åkeren!',
+    steps:[
+      {t:'p',name:'Ramme',def:'rammen',ask:'Legg rammen på plass.',fact:'Rammen er traktorens sterke ryggrad. Foran og bak kan den trekke tunge redskaper som plog og tilhenger.',svg:frame},
+      {t:'p',name:'Motor',def:'motoren',ask:'Sett motoren foran på rammen.',fact:'Traktormotoren går på diesel. Den er ikke rask, men utrolig sterk.',svg:engine},
+      {t:'p',name:'Panser',def:'panseret',ask:'Legg panseret over motoren.',fact:'Panseret beskytter motoren. Foran sitter kjølergrillen og lyset.',svg:hood},
+      {t:'p',name:'Eksosrør',def:'eksosrøret',ask:'Sett eksosrøret opp av panseret.',fact:'Eksosrøret peker rett opp, så røyken ikke blåser på føreren.',svg:pipe},
+      {t:'p',name:'Førerhus',def:'førerhuset',ask:'Sett førerhuset bak motoren.',fact:'Førerhuset har vinduer hele veien rundt, så bonden ser alt rundt traktoren.',svg:cab},
+      {t:'p',name:'Sete og ratt',def:'setet',ask:'Sett setet og rattet inn i førerhuset.',fact:'Setet har fjæring, for det humper mye på en åker.',svg:seat},
+      {t:'p',name:'Bakhjul',def:'bakhjulet',ask:'Sett på det store bakhjulet.',fact:'De store bakhjulene har grove knaster, så traktoren får tak i gjørme og jord.',svg:tyre(RW[0],RW[1],44,Y,1)},
+      {t:'p',name:'Forhjul',def:'forhjulet',ask:'Sett på forhjulet.',fact:'De små forhjulene svinger traktoren.',svg:tyre(FW[0],FW[1],28,Y,1)},
+      {t:'p',name:'Skjerm',def:'skjermen',ask:'Sett skjermen over bakhjulet.',fact:'Skjermen stopper gjørme som hjulet kaster opp.',svg:fender},
+      {t:'t',name:'Start',ask:'Trykk på panseret for å starte traktoren.',fact:'',hit:[[212,100,18]],set:{on:1}}
+    ]};
+})();
+
+// ---------- GRAVEMASKIN ----------
+const digger=(()=>{
+  const PV='transform-origin:168px 112px';
+  const tracks=R(46,148,168,30,'#2a2a2a',15,OL)+R(46,148,168,30,'none',15,'stroke="#111" stroke-width="3" stroke-dasharray="4 3"')+[64,90,116,142,168,196].map(x=>C(x,163,8,M3,OL)+C(x,163,3,M2)).join('');
+  const upper=R(60,108,130,40,Y,5,`stroke="${YD}" stroke-width="1.2"`)+R(84,144,92,6,'#2a2a2a',2)+[0,1,2,3].map(k=>R(68+k*8,116,4,14,YD,1)).join('');
+  const weight=P('M50,104 L82,104 L82,146 L58,146 Q48,146 48,136 L48,112 Q48,104 56,104 Z','#2a2d31',OL)+T(64,130,'FORGE',6,Y);
+  const cab=P('M118,108 L120,60 Q121,54 128,54 L156,54 Q164,54 166,62 L172,108 Z',Y,`stroke="${YD}" stroke-width="1.2"`)+P('M126,62 L156,62 Q160,62 161,66 L165,100 L126,100 Z',GL)+P('M131,66 L146,66','none','stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".3"');
+  const boom=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}">${P('M164,116 L222,48 Q228,42 236,46 L244,52 L236,60 L178,124 Z',Y,`stroke="${YD}" stroke-width="1.2" stroke-linejoin="round"`)}${C(168,116,4,M3)}</g>`;
+  const stick=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}">${P('M232,46 L246,48 L274,122 L264,126 Z','#2a2d31',OL)}${C(239,50,3.5,M2)}</g>`;
+  const bucket=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}"><g class="fa-rot" data-f="dig" style="--r:-50deg;transform-origin:268px 122px">${P('M262,118 L280,120 Q290,136 282,152 L272,158 L266,150 L276,146 Q280,134 272,126 L262,126 Z','#4a4f55',OL)}${[0,1,2].map(k=>P(`M${266+k*3},156 l1.5,6 l2,-6.5`,M1)).join('')}${C(268,122,3,M2)}<g class="fa-lit" data-f="dig">${P('M266,128 Q276,124 280,134 Q282,146 274,148 Z','#7a5a3a')}</g></g></g>`;
+  const hyd=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}">${L(150,110,194,78,M1,3)}${L(150,110,178,90,M3,5.5)}${L(212,60,250,84,M1,2.4)}${L(212,60,230,71,M3,4.5)}</g>`;
+  const dirt=`<g class="fa-lit" data-f="dig">${P('M240,180 Q262,166 290,180 Z','#7a5a3a')}</g>`;
+  return{id:'gravemaskin',name:'Gravemaskin',vb:[34,24,270,164],under:L(30,180,310,180,'#2a2a2a',1.5),over:dirt,intro:'Vi bygger en gravemaskin. Den kjører på belter.',end:'Gravemaskinen graver!',
+    steps:[
+      {t:'p',name:'Belter',def:'beltene',ask:'Legg beltene nederst.',fact:'Belter fordeler tyngden, så den tunge maskinen ikke synker ned i gjørma.',svg:tracks},
+      {t:'p',name:'Overdel',def:'overdelen',ask:'Sett overdelen oppå beltene.',fact:'Overdelen kan snurre helt rundt, så maskinen kan grave på alle sider uten å kjøre.',svg:upper},
+      {t:'p',name:'Motvekt',def:'motvekta',ask:'Sett motvekta bakerst.',fact:'Motvekta er en tung kloss bak. Den gjør at maskinen ikke tipper forover når skuffa er full.',svg:weight},
+      {t:'p',name:'Førerhus',def:'førerhuset',ask:'Sett førerhuset på overdelen.',fact:'Fra førerhuset styrer føreren alt med to spaker.',svg:cab},
+      {t:'p',name:'Bom',def:'bommen',ask:'Fest bommen foran førerhuset.',fact:'Bommen er den store armen som løfter.',svg:boom},
+      {t:'p',name:'Arm',def:'armen',ask:'Fest armen ytterst på bommen.',fact:'Armen strekker skuffa ut og trekker den inn igjen.',svg:stick},
+      {t:'p',name:'Skuffe',def:'skuffa',ask:'Fest skuffa ytterst på armen.',fact:'Skuffa har tenner av stål som biter seg ned i jorda.',svg:bucket},
+      {t:'p',name:'Hydraulikk',def:'hydraulikken',ask:'Sett på de blanke sylinderne.',fact:'Sylinderne er fylt med olje. Når pumpa presser inn olje, skyves stempelet ut og armen beveger seg.',svg:hyd},
+      {t:'t',name:'Grav',ask:'Trykk på skuffa for å grave.',fact:'',hit:[[272,140,16]],set:{dig:1}}
+    ]};
+})();
+
+// ---------- DUMPER ----------
+const dumper=(()=>{
+  const W1=[86,152],W2=[136,152],W3=[236,152],HG='transform-origin:52px 124px';
+  const frame=R(50,124,200,10,'#2a2d31',3,OL)+R(246,126,16,14,M3,2,OL);
+  const engine=R(206,104,48,22,M3,4,OL)+[214,222,230,238].map(x=>R(x,108,5,7,M2,1)).join('');
+  const cab=P('M200,126 L200,70 Q200,62 208,62 L240,62 Q250,62 254,72 L262,98 L262,126 Z',Y,`stroke="${YD}" stroke-width="1.2" stroke-linejoin="round"`)+P('M208,70 L238,70 Q244,70 246,76 L253,96 L208,96 Z',GL)+R(256,104,6,12,'#2a2a2a',2)+C(258,100,3,'#E9EEF2',OL)+L(220,106,232,106,YD,2);
+  const bedShape=P('M50,122 L46,70 L196,70 L192,122 Z',Y,`stroke="${YD}" stroke-width="1.4" stroke-linejoin="round"`)+[80,110,140,170].map(x=>L(x,74,x-1,118,YD,1.4)).join('')+P('M196,70 L206,58 L210,62 L200,78 Z',Y,`stroke="${YD}" stroke-width="1"`);
+  const bed=`<g class="fa-rot" data-f="tip" style="--r:-28deg;${HG}">${bedShape}</g>`;
+  const cyl=`<g class="fa-unlit" data-f="tip">${L(176,124,176,108,M3,6)}${L(176,110,176,104,M1,3)}</g><g class="fa-lit" data-f="tip">${L(178,124,154,30,M3,6)}${L(168,70,152,22,M1,3)}</g>`;
+  const load=`<g class="fa-rot" data-f="tip" style="--r:-28deg;${HG}"><g class="fa-unlit" data-f="tip">${P('M52,72 Q80,40 120,46 Q160,40 192,72 Z','#8a7a64',OL)}${C(84,58,4,'#6f604c')}${C(128,52,5,'#a08e74')}${C(160,60,4,'#6f604c')}</g></g><g class="fa-lit" data-f="tip">${P('M10,180 Q30,140 58,150 Q70,160 66,180 Z','#8a7a64')}${C(30,166,4,'#6f604c')}${C(48,156,5,'#a08e74')}</g>`;
+  return{id:'dumper',name:'Dumper',vb:[8,20,288,166],under:L(4,180,300,180,'#2a2a2a',1.5),over:'',intro:'Vi bygger en dumper som kan tippe lasset.',end:'Dumperen tipper lasset!',
+    steps:[
+      {t:'p',name:'Ramme',def:'rammen',ask:'Legg rammen på plass.',fact:'Rammen må være ekstra sterk, for en dumper kan bære like mye som mange biler veier.',svg:frame},
+      {t:'p',name:'Motor',def:'motoren',ask:'Sett motoren foran.',fact:'Den store dieselmotoren gir kraft til alle hjulene.',svg:engine},
+      {t:'p',name:'Førerhus',def:'førerhuset',ask:'Sett førerhuset over motoren.',fact:'Føreren sitter høyt, så hun eller han ser godt rundt seg på anleggsplassen.',svg:cab},
+      {t:'p',name:'Forhjul',def:'forhjulet',ask:'Sett på forhjulet.',fact:'Forhjulet svinger dumperen.',svg:tyre(W3[0],W3[1],24,M1,1)},
+      {t:'p',name:'Bakhjul',def:'bakhjulene',ask:'Sett på de to bakhjulene.',fact:'Bak er det to hjulaksler, for det er der lasset er tyngst.',svg:tyre(W1[0],W1[1],24,M1,1)+tyre(W2[0],W2[1],24,M1,1)},
+      {t:'p',name:'Tippsylinder',def:'tippsylinderen',ask:'Sett tippsylinderen foran på rammen.',fact:'Tippsylinderen er en kraftig stempelpumpe med olje. Den skyver lasteplanet opp.',svg:cyl},
+      {t:'p',name:'Lasteplan',def:'lasteplanet',ask:'Legg lasteplanet på rammen.',fact:'Lasteplanet er festet med et hengsel bakerst, så det kan vippe.',svg:bed},
+      {t:'p',name:'Grus',def:'grusen',ask:'Fyll grus i lasteplanet.',fact:'Grus og stein er tungt. Det er derfor dumperen har så store hjul.',svg:load},
+      {t:'t',name:'Tipp',ask:'Trykk på lasteplanet for å tippe lasset.',fact:'',hit:[[120,96,18]],set:{tip:1}}
+    ]};
+})();
+
+return[car,tractor,digger,dumper,tv,pc,phone,bike,torch,lamp,clock,scooter,washer,drone];
 })();
 if(typeof module!='undefined')module.exports=FA_ITEMS;
 
@@ -5030,12 +5119,205 @@ P.push({id:'motor',name:'V8-motor',draw(){
   rect(0,0,VW,VH,rg(600,450,350,850,['#00000000','#00000077']));
 }});
 
+// ================= animals and nature (Hedda's wishes, 2026-12-18) =================
+function eye(x,y,rx,ry,iris){
+  X.beginPath();X.ellipse(x,y,rx,ry,0,0,7);fill('#1a1410');
+  X.beginPath();X.ellipse(x,y+ry*.1,rx*.82,ry*.82,0,0,7);fill(iris);
+  X.beginPath();X.ellipse(x,y+ry*.1,rx*.42,ry*.7,0,0,7);fill('#0d0a08');
+  circ(x-rx*.32,y-ry*.38,rx*.3,'#ffffff');circ(x+rx*.3,y+ry*.3,rx*.13,'#ffffffcc');
+}
+function puppyEye(x,y,r){circ(x,y,r,'#2a1a10');circ(x-r*.3,y-r*.35,r*.38,'#ffffff');circ(x+r*.35,y+r*.3,r*.15,'#ffffffbb')}
+// a sitting kitten seen from the front; c = fur, k = stripes or null, iris = eye colour
+function cat(x,y,s,c,k,iris,tail){
+  X.save();X.translate(x,y);X.scale(s,s);X.lineCap='round';
+  const dk=shade(c,-.25),lt=shade(c,.35);
+  // tail
+  X.beginPath();X.moveTo(70*tail,120);X.bezierCurveTo(180*tail,130,170*tail,10,130*tail,-10);strk(dk,30);
+  X.beginPath();X.moveTo(70*tail,120);X.bezierCurveTo(180*tail,130,170*tail,10,130*tail,-10);strk(c,22);
+  // body
+  X.beginPath();X.ellipse(0,70,95,105,0,0,7);fill(lg(0,-30,0,180,[lt,c,dk]));
+  X.beginPath();X.ellipse(0,60,45,70,0,0,7);fill(mix(c,'#ffffff',.55));
+  if(k)for(const sd of[-1,1])for(let i=0;i<3;i++){X.beginPath();X.moveTo(sd*92,40+i*34);X.quadraticCurveTo(sd*70,50+i*34,sd*60,38+i*34);strk(k,9)}
+  // paws
+  for(const sd of[-1,1]){X.beginPath();X.ellipse(sd*34,168,30,20,0,0,7);fill(lt);for(let t=-1;t<2;t++){X.beginPath();X.moveTo(sd*34+t*10,160);X.lineTo(sd*34+t*10,172);strk(dk,2.5)}}
+  // ears
+  for(const sd of[-1,1]){poly([[sd*30,-130],[sd*82,-190],[sd*88,-100]],c);poly([[sd*42,-128],[sd*78,-172],[sd*80,-112]],'#f3a3a8')}
+  // head
+  X.beginPath();X.ellipse(0,-80,100,86,0,0,7);fill(lg(0,-170,0,0,[lt,c,shade(c,-.1)]));
+  if(k){for(let i=-1;i<2;i++){X.beginPath();X.moveTo(i*18,-160);X.lineTo(i*14,-128);strk(k,8)}for(const sd of[-1,1]){X.beginPath();X.moveTo(sd*98,-78);X.lineTo(sd*72,-74);X.moveTo(sd*96,-56);X.lineTo(sd*74,-58);strk(k,7)}}
+  X.beginPath();X.ellipse(0,-42,48,32,0,0,7);fill(mix(c,'#ffffff',.6));
+  eye(-40,-88,22,26,iris);eye(40,-88,22,26,iris);
+  circ(-62,-50,14,'#f08a9a55');circ(62,-50,14,'#f08a9a55');
+  poly([[-11,-58],[11,-58],[0,-46]],'#f07c8e');
+  X.beginPath();X.moveTo(0,-46);X.lineTo(0,-38);X.moveTo(-16,-32);X.quadraticCurveTo(-8,-26,0,-38);X.quadraticCurveTo(8,-26,16,-32);strk('#3a2a24',3);
+  for(const sd of[-1,1])for(let i=-1;i<2;i++){X.beginPath();X.moveTo(sd*30,-44+i*7);X.lineTo(sd*112,-52+i*16);strk('#ffffffcc',2)}
+  X.restore();
+}
+// a sitting puppy; c = fur, e = ears and patch colour
+function puppy(x,y,s,c,e,patch,spots){
+  X.save();X.translate(x,y);X.scale(s,s);X.lineCap='round';
+  const dk=shade(c,-.2),lt=shade(c,.3);
+  X.beginPath();X.moveTo(70,130);X.quadraticCurveTo(150,110,140,50);strk(dk,24);
+  X.beginPath();X.ellipse(0,80,100,100,0,0,7);fill(lg(0,-20,0,180,[lt,c,dk]));
+  X.beginPath();X.ellipse(0,70,48,64,0,0,7);fill(mix(c,'#ffffff',.6));
+  if(spots)for(let i=0;i<7;i++)circ(rnd(-80,80),rnd(30,150),rnd(7,14),'#222');
+  for(const sd of[-1,1]){X.beginPath();X.ellipse(sd*40,172,34,22,0,0,7);fill(lt)}
+  // head
+  X.beginPath();X.ellipse(0,-70,96,88,0,0,7);fill(lg(0,-160,0,10,[lt,c,shade(c,-.08)]));
+  if(patch){X.beginPath();X.ellipse(-38,-84,34,30,-.3,0,7);fill(e)}
+  if(spots)for(let i=0;i<4;i++)circ(rnd(-60,60),rnd(-140,-110),rnd(6,10),'#222');
+  // floppy ears
+  for(const sd of[-1,1]){X.save();X.translate(sd*80,-120);X.rotate(sd*.35);X.beginPath();X.ellipse(0,60,34,72,0,0,7);fill(lg(0,0,0,130,[e,shade(e,-.25)]));X.restore()}
+  X.beginPath();X.ellipse(0,-30,54,40,0,0,7);fill(mix(c,'#ffffff',.65));
+  puppyEye(-36,-84,17);puppyEye(36,-84,17);
+  X.beginPath();X.ellipse(0,-50,20,14,0,0,7);fill('#1d1512');circ(-6,-54,5,'#ffffff88');
+  X.beginPath();X.moveTo(0,-36);X.lineTo(0,-26);X.moveTo(-22,-22);X.quadraticCurveTo(-10,-12,0,-26);X.quadraticCurveTo(10,-12,22,-22);strk('#3a2a24',3);
+  X.beginPath();X.moveTo(-12,-20);X.quadraticCurveTo(-14,10,0,12);X.quadraticCurveTo(14,10,12,-20);fill('#ef7b8c');X.beginPath();X.moveTo(0,-18);X.lineTo(0,4);strk('#c95668',2);
+  X.restore();
+}
+function flower(x,y,r,c){X.beginPath();X.moveTo(x,y);X.lineTo(x,y+r*4);strk('#3f7d32',3);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;circ(x+Math.cos(a)*r,y+Math.sin(a)*r,r*.75,c)}circ(x,y,r*.6,'#ffd23d')}
+function palm(x,y,h,lean){
+  X.lineCap='round';const tx=x+lean,ty=y-h;
+  X.beginPath();X.moveTo(x,y);X.quadraticCurveTo(x+lean*.2,y-h*.6,tx,ty);strk(lit('#7a5a3a'),26);
+  for(let t=.08;t<1;t+=.08){const px=(1-t)*(1-t)*x+2*(1-t)*t*(x+lean*.2)+t*t*tx,py=(1-t)*(1-t)*y+2*(1-t)*t*(y-h*.6)+t*t*ty;X.beginPath();X.moveTo(px-13,py);X.lineTo(px+13,py-4);strk(lit('#5c4229'),3)}
+  for(let i=0;i<7;i++){const a=-Math.PI/2+(i-3)*.5+rnd(-.1,.1),L=rnd(150,210),ex=tx+Math.cos(a)*L,ey=ty+Math.sin(a)*L*.7+L*.35;
+    X.beginPath();X.moveTo(tx,ty);X.quadraticCurveTo(tx+Math.cos(a)*L*.6,ty+Math.sin(a)*L*.7-40,ex,ey);strk(lit('#2f7d32'),18);
+    X.beginPath();X.moveTo(tx,ty);X.quadraticCurveTo(tx+Math.cos(a)*L*.6,ty+Math.sin(a)*L*.7-40,ex,ey);strk(lit('#4fa13f'),6)}
+  for(let i=0;i<3;i++)circ(tx+rnd(-14,14),ty+rnd(8,22),11,lit('#6b4a2a'));
+}
+// 11. kittens in a cosy room
+P.push({id:'katter',name:'Kattunger',draw(){
+  const wall=pick(['#e9d8c4','#cfe0d8','#e7d2dc','#d8dbe9']);
+  rect(0,0,VW,VH,wall);for(let x=0;x<VW;x+=60)rect(x,0,24,620,shade(wall,-.05));
+  // window with today's sky
+  rr(700,70,380,330,10);fill('#fffaf2');X.save();rr(722,92,336,286,4);X.clip();rect(722,92,336,286,lg(0,92,0,378,[S.top,S.mid,S.bot]));circ(980,180,30,S.sun);cloud(760,300,.8,'#ffffffaa');X.restore();
+  rect(886,92,10,286,'#fffaf2');rect(722,230,336,10,'#fffaf2');
+  rect(0,620,VW,VH,lg(0,620,0,VH,['#b07a4a','#8a5a34']));for(let y=650;y<VH;y+=50)rect(0,y,VW,3,'#6e4528');
+  // rug and basket
+  X.beginPath();X.ellipse(600,800,520,90,0,0,7);fill(pick(['#c8463c','#3d6fa8','#6a9a4a']));X.beginPath();X.ellipse(600,800,470,70,0,0,7);strk('#ffffff88',6);
+  X.beginPath();X.ellipse(330,720,230,60,0,0,7);fill('#a8743a');
+  const cols=[['#e08a3c','#b25a1c','#6fb24a'],['#8b8f98','#5b5f68','#e0b63c'],['#2b2b2e',null,'#e8c23a'],['#f1e7da',null,'#5aa0d8'],['#c9a27a','#8a6440','#7fb04a']];
+  const a=pick(cols),b=pick(cols.filter(x=>x!=a)),c2=pick(cols.filter(x=>x!=a&&x!=b));
+  cat(330,520,1.05,a[0],a[1],a[2],-1);
+  // basket front over the first kitten
+  X.beginPath();X.moveTo(110,690);X.quadraticCurveTo(330,860,550,690);X.lineTo(560,720);X.quadraticCurveTo(330,900,100,720);fill('#8a5a2a');
+  X.beginPath();X.moveTo(100,690);X.quadraticCurveTo(330,800,560,690);X.lineTo(550,760);X.quadraticCurveTo(330,860,110,760);fill('#b8833f');
+  for(let i=0;i<9;i++){X.beginPath();X.moveTo(140+i*48,720);X.lineTo(150+i*48,800);strk('#8a5a2a',4)}
+  cat(760,590,.95,b[0],b[1],b[2],1);
+  cat(1020,700,.6,c2[0],c2[1],c2[2],-1);
+  // ball of yarn
+  const yx=560,yy=840,yc=pick(['#e8546f','#4aa3d8','#9b6ad0']);circ(yx,yy,46,yc);
+  for(let i=0;i<6;i++){X.beginPath();X.arc(yx,yy,46-i*3,-1+i*.4,1+i*.5);strk(shade(yc,-.25),3)}
+  X.beginPath();X.moveTo(yx+40,yy+20);X.bezierCurveTo(700,900,820,820,930,860);strk(yc,4);
+}});
+// 12. puppies on the grass
+P.push({id:'valper',name:'Valper',draw(){
+  const hz=470;sky(hz);
+  hills(hz,40,lit('#77ad52'),120);
+  rect(0,hz+20,VW,VH,lg(0,hz,0,VH,[lit('#6fae4a'),lit('#4f8f35')]));
+  // fence
+  for(let x=20;x<VW;x+=70){poly([[x,hz-60],[x+20,hz-80],[x+40,hz-60],[x+40,hz+40],[x,hz+40]],lit('#f4f1ea'))}
+  rect(0,hz-30,VW,14,lit('#e4dfd4'));rect(0,hz+10,VW,14,lit('#e4dfd4'));
+  for(let i=0;i<26;i++)flower(rnd(20,1180),rnd(hz+60,880),rnd(7,12),pick(['#ffffff','#f28cb1','#ffd23d','#b28ae8','#ff7a5c']));
+  for(let i=0;i<60;i++){const gx=rnd(0,VW),gy=rnd(hz+40,VH);X.beginPath();X.moveTo(gx,gy);X.lineTo(gx+rnd(-6,6),gy-rnd(10,22));strk(lit('#3f7d2a'),3)}
+  const kinds=[['#d9a35a','#a8702e',0,0],['#f2efe8','#3a2a22',1,0],['#8a5a35','#5a3820',0,0],['#ffffff','#222222',0,1],['#e8c08a','#7a4a2a',1,0]];
+  const ks=[...kinds].sort(()=>R()-.5);
+  puppy(300,600,1,...ks[0]);puppy(640,640,1.1,...ks[1]);puppy(950,620,.95,...ks[2]);
+  // ball and bone
+  circ(470,820,34,'#e8463c');X.beginPath();X.arc(470,820,34,-.6,1.6);strk('#ffffff',8);
+  X.save();X.translate(820,850);X.rotate(-.2);rr(-50,-9,100,18,9);fill('#f3ead8');for(const sx of[-1,1])for(const sy of[-1,1])circ(sx*50,sy*10,14,'#f3ead8');X.restore();
+}});
+// 13. panda in a bamboo forest
+P.push({id:'panda',name:'Panda',draw(){
+  rect(0,0,VW,VH,lg(0,0,0,VH,[lit('#cfe6b8'),lit('#8ac06a')]));
+  if(!S.night)circ(rnd(200,1000),120,240,rg(600,120,0,240,['#ffffff88','#ffffff00']));
+  // bamboo, far then near
+  for(const[n,c,w]of[[14,'#a7cf84',16],[9,'#6faa47',26],[5,'#4f8f35',36]])for(let i=0;i<n;i++){const x=rnd(0,VW);
+    rect(x,0,w,VH,lit(c));for(let y=rnd(40,120);y<VH;y+=rnd(110,170)){rect(x-2,y,w+4,6,lit(shade(c,-.25)));
+      if(R()<.5){const sd=R()<.5?-1:1;X.save();X.translate(x+w/2,y);X.rotate(sd*rnd(.6,1.1));for(let l=0;l<3;l++){X.beginPath();X.ellipse(sd*40,l*16-16,46,9,l*.2*sd,0,7);fill(lit(shade(c,.1)))}X.restore()}}}
+  rect(0,720,VW,VH,lg(0,720,0,VH,[lit('#6f9a3c'),lit('#4f7a2a')]));
+  const px=rnd(480,720),py=560,s=1.15;X.save();X.translate(px,py);X.scale(s,s);
+  const B='#1d1d1f',W='#f7f5ef';
+  // legs and body
+  X.beginPath();X.ellipse(0,120,150,130,0,0,7);fill(lg(0,0,0,250,[W,'#e2ddd2']));
+  for(const sd of[-1,1]){X.beginPath();X.ellipse(sd*110,210,70,50,sd*.3,0,7);fill(B);X.beginPath();X.ellipse(sd*118,222,34,26,0,0,7);fill('#3a3436')}
+  X.beginPath();X.ellipse(0,40,150,46,0,0,7);fill(B);
+  // bamboo held in the paws, being eaten
+  X.save();X.rotate(-.45);rect(-20,-200,30,330,'#7fb04a');for(let y=-180;y<120;y+=70)rect(-22,y,34,6,'#5d8a34');
+  X.beginPath();X.ellipse(-50,-180,46,10,-.6,0,7);fill('#5f9a3a');X.beginPath();X.ellipse(30,-150,50,10,.5,0,7);fill('#6faa47');X.restore();
+  for(const sd of[-1,1]){X.beginPath();X.ellipse(sd*70,30,52,40,0,0,7);fill(B)}
+  // head
+  for(const sd of[-1,1])circ(sd*92,-190,40,B);
+  X.beginPath();X.ellipse(0,-110,130,108,0,0,7);fill(lg(0,-220,0,0,['#ffffff',W,'#e8e3d8']));
+  for(const sd of[-1,1]){X.beginPath();X.ellipse(sd*48,-118,34,44,sd*-.5,0,7);fill(B);puppyEye(sd*46,-122,13)}
+  X.beginPath();X.ellipse(0,-72,24,16,0,0,7);fill(B);circ(-7,-76,5,'#ffffff66');
+  X.beginPath();X.moveTo(0,-58);X.lineTo(0,-48);X.moveTo(-20,-42);X.quadraticCurveTo(-10,-34,0,-48);X.quadraticCurveTo(10,-34,20,-42);strk(B,4);
+  circ(-82,-70,16,'#f2a3b055');circ(82,-70,16,'#f2a3b055');
+  X.restore();
+  // a baby panda peeking
+  const bx=px<600?px+330:px-330;X.save();X.translate(bx,790);X.scale(.5,.5);
+  X.beginPath();X.ellipse(0,40,120,90,0,0,7);fill('#f7f5ef');for(const sd of[-1,1])circ(sd*92,-120,40,B);
+  X.beginPath();X.ellipse(0,-50,120,100,0,0,7);fill('#f7f5ef');for(const sd of[-1,1]){X.beginPath();X.ellipse(sd*46,-58,32,40,sd*-.5,0,7);fill(B);puppyEye(sd*44,-62,13)}
+  X.beginPath();X.ellipse(0,-14,22,15,0,0,7);fill(B);X.restore();
+  for(let i=0;i<40;i++){const gx=rnd(0,VW),gy=rnd(760,VH);X.beginPath();X.moveTo(gx,gy);X.lineTo(gx+rnd(-8,8),gy-rnd(14,30));strk(lit('#3f6f22'),3)}
+}});
+// 14. sunset over the sea
+P.push({id:'sol',name:'Solnedgang',draw(){
+  const sets=[['#2a1b4a','#c2457a','#ff9a4a','#ffd27a'],['#1b2350','#7a3e8a','#f0705a','#ffc46b'],['#3a1630','#d0503c','#ffa13d','#ffe28a'],['#20305a','#e0708a','#ffb07a','#fff0b0']];
+  const[c0,c1,c2,c3]=pick(sets),hz=560,sx=rnd(380,820),sr=rnd(90,130);
+  rect(0,0,VW,hz,lg(0,0,0,hz,[c0,[.45,c1],[.8,c2],[1,c3]]));
+  circ(sx,hz,sr*4,rg(sx,hz,0,sr*4,[c3+'aa',c3+'00']));
+  for(let i=0;i<6;i++){const y=rnd(120,hz-120),x=rnd(-100,1100),w=rnd(200,420);rr(x,y,w,rnd(10,22),12);fill(mix(c1,c2,R())+'cc')}
+  circ(sx,hz,sr,lg(0,hz-sr,0,hz,['#fff6d0',c3]));
+  // sea with the sun's reflection
+  rect(0,hz,VW,VH,lg(0,hz,0,VH,[mix(c1,c0,.3),c0]));
+  for(let y=hz+6;y<VH;y+=rnd(8,16)){const w=sr*(1.4+(y-hz)/140)*rnd(.6,1.2);rect(sx-w/2+rnd(-20,20),y,w,rnd(2,5),c3+'cc')}
+  for(let i=0;i<50;i++)rect(rnd(0,VW),rnd(hz+10,VH),rnd(20,70),2,'#ffffff22');
+  // islands and a sailboat in silhouette
+  const sil=mix(c0,'#000000',.4);
+  X.beginPath();X.moveTo(-20,hz);X.quadraticCurveTo(150,hz-160,320,hz-40);X.quadraticCurveTo(380,hz-70,460,hz);fill(sil);
+  X.beginPath();X.moveTo(860,hz);X.quadraticCurveTo(1000,hz-110,1220,hz-60);X.lineTo(1220,hz);fill(sil);
+  const bx=rnd(560,900),by=hz+70;poly([[bx-70,by],[bx+70,by],[bx+50,by+24],[bx-50,by+24]],sil);rect(bx-3,by-190,6,190,sil);
+  poly([[bx+6,by-180],[bx+90,by-10],[bx+6,by-10]],sil);poly([[bx-6,by-160],[bx-70,by-10],[bx-6,by-10]],sil);
+  // pier with a lamp
+  rect(0,700,420,18,sil);for(let x=20;x<420;x+=60)rect(x,700,10,200,sil);rect(360,610,8,90,sil);circ(364,606,12,'#ffd27a');
+  for(let i=0;i<7;i++){const x=rnd(200,1000),y=rnd(140,380),w=rnd(10,20);X.beginPath();X.moveTo(x-w,y-w*.4);X.quadraticCurveTo(x-w*.4,y-w*.6,x,y);X.quadraticCurveTo(x+w*.4,y-w*.6,x+w,y-w*.4);strk(sil,3)}
+}});
+// 15. sunny beach with palm trees
+P.push({id:'strand',name:'Strand',draw(){
+  S=SKIES[pick([0,0,0,1,4])];
+  const hz=420;sky(hz);
+  rect(0,hz,VW,260,lg(0,hz,0,hz+260,['#1d7fb0','#38b8c8','#7fe0d0']));
+  for(let i=0;i<40;i++)rect(rnd(0,VW),rnd(hz+6,hz+200),rnd(20,90),3,'#ffffff55');
+  // waves on the sand
+  X.beginPath();X.moveTo(0,640);for(let x=0;x<=VW;x+=40)X.quadraticCurveTo(x+20,620+rnd(-6,6),x+40,640);X.lineTo(VW,VH);X.lineTo(0,VH);fill('#ffffff');
+  X.beginPath();X.moveTo(0,660);for(let x=0;x<=VW;x+=60)X.quadraticCurveTo(x+30,640,x+60,662);X.lineTo(VW,VH);X.lineTo(0,VH);fill(lg(0,640,0,VH,['#f6dfa6','#e8c27a']));
+  for(let i=0;i<120;i++)circ(rnd(0,VW),rnd(670,VH),rnd(1,2.5),'#c9a05a');
+  palm(120,760,420,90);palm(1080,800,380,-120);
+  // umbrella and towel
+  const uc=pick([['#e8463c','#ffffff'],['#2b7fd0','#ffffff'],['#F9A800','#1b1b1b'],['#3fa86a','#fff4c4']]);
+  X.save();X.translate(820,880);X.rotate(rnd(.08,.18));X.beginPath();X.moveTo(0,0);X.lineTo(0,-360);strk('#f4f1ea',10);
+  for(let i=0;i<6;i++){X.beginPath();X.moveTo(0,-360);X.arc(0,-280,170,Math.PI+i*Math.PI/6,Math.PI+(i+1)*Math.PI/6);fill(uc[i%2])}X.restore();
+  X.save();X.translate(560,800);X.rotate(-.12);for(let i=0;i<7;i++)rect(-160+i*46,-40,46,90,i%2?'#ffffff':pick(['#e85a8a','#4aa3d8','#F9A800']));X.restore();
+  // sandcastle
+  const cx=330,cy=830;rect(cx-90,cy-60,180,70,'#e2b766');for(const t of[-70,0,70]){rect(cx+t-24,cy-110+(t?20:-20),48,70-(t?20:-20),'#e9c27a');for(let k=0;k<3;k++)rect(cx+t-24+k*18,cy-122+(t?20:-20),12,14,'#e9c27a')}
+  X.beginPath();X.moveTo(cx,cy-150);X.lineTo(cx,cy-200);strk('#6b4a2a',3);poly([[cx,cy-200],[cx+40,cy-188],[cx,cy-176]],'#e8463c');
+  rr(cx-14,cy-30,28,40,14);fill('#b88a45');
+  // bucket, ball, starfish, shell
+  poly([[460,860],[520,860],[512,910],[468,910]],'#2b7fd0');X.beginPath();X.arc(490,860,30,Math.PI,0);strk('#1d5fa0',4);
+  const bx=980,by=860;circ(bx,by,40,'#ffffff');for(let i=0;i<3;i++){X.beginPath();X.moveTo(bx,by);X.arc(bx,by,40,i*2.1,i*2.1+.9);fill(['#e8463c','#2b7fd0','#F9A800'][i])}
+  X.save();X.translate(700,880);X.rotate(R());X.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5,r=i%2?12:30;X.lineTo(Math.cos(a)*r,Math.sin(a)*r)}fill('#ef7a4a');X.restore();
+  X.beginPath();X.ellipse(240,880,18,14,0,Math.PI,0);fill('#f4c7c0');
+  // gulls
+  for(let i=0;i<4;i++){const x=rnd(300,1000),y=rnd(80,300),w=rnd(12,22);X.beginPath();X.moveTo(x-w,y-w*.4);X.quadraticCurveTo(x-w*.4,y-w*.6,x,y);X.quadraticCurveTo(x+w*.4,y-w*.6,x+w,y-w*.4);strk('#3a3a3a',3)}
+}});
+
 function draw(ctx,w,h,i,seed){
   X=ctx;R=mul(seed*7919+i*104729+13);S=SKIES[R()*SKIES.length|0];
   X.save();X.scale(w/VW,h/VH);X.lineJoin='round';
   P[i].draw();X.restore();
 }
-return{list:P.map(p=>({id:p.id,name:p.name})),draw,ratio:VW/VH,gear:(ctx,x,y,r,t,c,a,s)=>{X=ctx;gear(x,y,r,t,c,a,s)}};
+return{list:P.map((p,i)=>({id:p.id,name:p.name,group:i<10?'maskin':'natur'})),draw,ratio:VW/VH,gear:(ctx,x,y,r,t,c,a,s)=>{X=ctx;gear(x,y,r,t,c,a,s)}};
 })();
 if(typeof module!='undefined')module.exports=FPP;
 
@@ -5056,7 +5338,9 @@ const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const stage=$('pzStage'),board=$('pzBoard'),trayBg=$('pzTrayBg');
 const getLv=()=>{const l=+ls.get(LVKEY,1);return l>=0&&l<4?l:1};
-const getPic=()=>{const p=+ls.get(PICKEY,-1);return p>=0&&p<FPP.list.length?p:-1};
+// picture choice: an index, or -1 all at random, -2 machines at random, -3 animals and nature at random (Hedda 2026-12-18)
+const getPic=()=>{const p=+ls.get(PICKEY,-1);return p>=-3&&p<FPP.list.length?p:-1};
+const POOL={'-1':()=>true,'-2':p=>p.group=='maskin','-3':p=>p.group=='natur'};
 const ghostOn=()=>ls.get(GHKEY,'1')!=='0';
 let solved={};try{solved=JSON.parse(ls.get(SOLKEY,'{}'))||{}}catch(e){}
 
@@ -5065,7 +5349,7 @@ let solved={};try{solved=JSON.parse(ls.get(SOLKEY,'{}'))||{}}catch(e){}
 let T=null;
 function fresh(lv,pic){
   lv=lv??getLv();
-  if(pic==null||pic<0){const fix=getPic();if(fix>=0)pic=fix;else{const last=T?T.pic:-1;do pic=Math.random()*FPP.list.length|0;while(pic==last&&FPP.list.length>1)}}
+  if(pic==null||pic<0){const fix=getPic();if(fix>=0)pic=fix;else{const last=T?T.pic:-1,ok=FPP.list.map((p,i)=>POOL[fix](p)?i:-1).filter(i=>i>=0&&i!=last);pic=ok[Math.random()*ok.length|0]??0}}
   const{c,r}=LV[lv],n=c*r,ids=[...Array(n).keys()];
   for(let i=n-1;i>0;i--){const j=Math.random()*(i+1)|0;[ids[i],ids[j]]=[ids[j],ids[i]]}
   T={pic,seed:Math.random()*1e9|0,lv,c,r,p:ids.map(()=>({s:0,x:0,y:0})),tray:ids,ms:0,hints:0,done:false,scroll:0};
@@ -5265,7 +5549,7 @@ let picSel=-1;
 function pics(){
   const box=$('pzPics');
   if(!box.childElementCount){
-    const r=document.createElement('button');r.type='button';r.className='rnd';r.textContent='Tilfeldig';r.dataset.p=-1;r.setAttribute('role','radio');box.appendChild(r);
+    [[-1,'Tilfeldig'],[-2,'Maskiner'],[-3,'Dyr og natur']].forEach(([v,t])=>{const r=document.createElement('button');r.type='button';r.className='rnd';r.textContent=t;r.dataset.p=v;r.setAttribute('role','radio');box.appendChild(r)});
     FPP.list.forEach((p,i)=>{const b=document.createElement('button');b.type='button';b.dataset.p=i;b.setAttribute('role','radio');b.setAttribute('aria-label',p.name);
       const cv=document.createElement('canvas');cv.width=160;cv.height=120;FPP.draw(cv.getContext('2d'),160,120,i,7);b.appendChild(cv);box.appendChild(b)});
     box.onclick=e=>{const b=e.target.closest('button');if(!b)return;picSel=+b.dataset.p;mark();buzz(4)};
@@ -5278,7 +5562,7 @@ $('pzLvlIn').oninput=()=>{ticks('pzLvlIn','pzTicks');buzz(4)};
 $('pzVib').onchange=()=>{const on=$('pzVib').checked;ls.set('forgeduko.vib',on?'1':'0');
   const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
 $('pzGh').onchange=()=>{ls.set(GHKEY,$('pzGh').checked?'1':'0');board.classList.toggle('noghost',!$('pzGh').checked)};
-$('pzSetDone').onclick=()=>{const l=+$('pzLvlIn').value,p=picSel,chg=l!=T.lv||(p>=0&&p!=T.pic)||(p<0&&getPic()>=0);ls.set(LVKEY,l);ls.set(PICKEY,p);$('pzSetOv').hidden=true;if(chg)start(l)};
+$('pzSetDone').onclick=()=>{const l=+$('pzLvlIn').value,p=picSel,chg=l!=T.lv||(p>=0?p!=T.pic:!POOL[p](FPP.list[T.pic]));ls.set(LVKEY,l);ls.set(PICKEY,p);$('pzSetOv').hidden=true;if(chg)start(l)};
 $('pzNewBtn').onclick=()=>{const l=+$('pzLvlIn').value;ls.set(LVKEY,l);ls.set(PICKEY,picSel);$('pzSetOv').hidden=true;start(l)};
 function start(l){fresh(l);$('pzTime').textContent='0:00'}
 
@@ -5825,6 +6109,7 @@ function show(v){
   if(was=='yatzy'&&v!='yatzy')window.forgeYatzy?.hide();
   document.body.dataset.view=v;
   try{localStorage.setItem('forgegames.view',v)}catch(e){}
+  if(v=='duko')window.dukoShow?.();
   if(v=='blast')window.forgeBlast?.show();
   if(v=='place')window.forgePlacement?.show();
   if(v=='shapes')window.forgeShapes?.show();
