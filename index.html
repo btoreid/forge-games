@@ -996,7 +996,7 @@ body:not([data-view=water])>#wt{display:none}
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.45 · 18.12.2026 20:38</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.46 · 18.12.2026 20:38</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -8054,7 +8054,7 @@ function drawTube(x,g,T0,A,runs,units,stream){
 }
 const frames=(ms,fn)=>new Promise(res=>{const t0=performance.now();const step=()=>{const t=Math.min(1,(performance.now()-t0)/ms);fn(t);if(t<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
 async function animatePour(a,b,before,k,c){
-  const g=tubeGeo(a);canvas();const x=cv.getContext('2d');
+  const g=tubeGeo(a);canvas();cv.style.display='block';const x=cv.getContext('2d');
   const cr=cv.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();
   const lift=a.classList.contains('sel')?16:0;
   const home=[ar.left-cr.left+ar.width/2,ar.bottom-cr.top],rest=[home[0],home[1]+lift];
@@ -8065,10 +8065,10 @@ async function animatePour(a,b,before,k,c){
   const A0=tipAngle(g,V0,s),A1=Math.max(A0,tipAngle(g,V1,s));
   const lipL=[s*g.tw/2,-g.Ht];
   const tx=br.left-cr.left+br.width/2,ty=br.top-cr.top;
-  const P=[tx-s*g.tw*.18,ty-Math.max(10,g.tw*.3)];
+  const P=[tx-s*2,ty-Math.max(10,g.tw*.3)];
   const Tfor=(lip,A)=>{const q=rot([lipL],A)[0];return[lip[0]-q[0],lip[1]-q[1]]};
   const homeLip=[home[0]+lipL[0],home[1]+lipL[1]];
-  a.style.visibility='hidden';cv.style.display='block';
+  a.style.visibility='hidden';
   // 1: glide over the target and tip until the water reaches the lip
   await frames(M.slow,t=>{const e=ease(t),lip=[homeLip[0]+(P[0]-homeLip[0])*e,homeLip[1]+(P[1]-homeLip[1])*e],A=s*A0*e;drawTube(x,g,Tfor(lip,A),A,runs,n0,null)});
   // 2: pour; the target fills in step with the stream
