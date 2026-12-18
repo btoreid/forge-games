@@ -581,7 +581,7 @@ body:not([data-view=rummy])>#fr{display:none}
 
 /* ---- Forge Assembly ---- */
 body:not([data-view=assembly])>#fa{display:none}
-#fa{--pw:min(calc(100vw - 16px),620px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fa{touch-action:none;--pw:min(calc(100vw - 16px),620px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
 #fa>*{width:var(--pw)}
 #fa header{gap:4px}
 #fa h1.home{font-size:clamp(17px,5.2vw,26px);gap:7px;margin-right:auto;min-width:0}
@@ -611,7 +611,8 @@ body:not([data-view=assembly])>#fa{display:none}
 .fasay svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* tray */
 .fatray{flex:none;min-height:96px;display:flex;gap:8px;align-items:stretch}
-.fat{touch-action:none;cursor:grab;border:1px solid var(--edge);border-radius:14px;background:var(--panel);color:var(--ink);padding:6px;display:flex;align-items:center;gap:12px;transition:opacity var(--motion-base) var(--ease),border-color var(--motion-fast) var(--ease),scale var(--motion-fast) var(--ease)}
+.fat,.fat *{touch-action:none}
+.fat{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab;border:1px solid var(--edge);border-radius:14px;background:var(--panel);color:var(--ink);padding:6px;display:flex;align-items:center;gap:12px;transition:opacity var(--motion-base) var(--ease),border-color var(--motion-fast) var(--ease),scale var(--motion-fast) var(--ease)}
 .fat .th{display:grid;place-items:center;width:84px;height:84px;flex:none;border-radius:10px;background:#121212}
 .fat .th svg{width:76px;height:76px;overflow:visible}
 .fat.out{opacity:.25}
@@ -760,7 +761,7 @@ body:not([data-view=puzzle])>#pz{display:none}
       <span><h2>Forge<b>Puzzle</b></h2><p>Puslespill med maskiner. Dra brikkene på plass til bildet er helt.</p><span class="st" id="stPuzzle"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.24 · 17.12.2026 00:45</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.25 · 18.12.2026 20:05</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -4438,7 +4439,8 @@ function endCard(){
 const ctm=()=>svg.getScreenCTM();
 function toUser(x,y){const m=ctm(),p=new DOMPoint(x,y).matrixTransform(m.inverse());return[p.x,p.y]}
 $('faTray').addEventListener('pointerdown',e=>{
-  const b=e.target.closest('.fat[data-k]');if(!b||dragging||R.step>=it.steps.length)return;
+  const b=e.target.closest('.fat[data-k]');if(!b||R.step>=it.steps.length)return;
+  if(dragging){if(dragging.id==e.pointerId)return;drop()} // a drag that never got its pointerup must not block the next one
   e.preventDefault();const k=+b.dataset.k,bb=bbox[k],m=ctm(),sc=Math.hypot(m.a,m.b);
   const lift=e.pointerType=='mouse'?0:Math.min(60,bb[3]*sc/2+24)/sc;
   dragging={k,b,id:e.pointerId,cx:bb[0]+bb[2]/2,cy:bb[1]+bb[3]/2,lift,dx:0,dy:0,x0:e.clientX,y0:e.clientY,moved:false};
@@ -4447,23 +4449,30 @@ $('faTray').addEventListener('pointerdown',e=>{
   try{b.setPointerCapture(e.pointerId)}catch(x){}
   move(e);buzz(6);
 });
+function drop(){if(!dragging)return;drag.hidden=true;drag.innerHTML='';dragging.b.classList.remove('out');dragging=null}
+// Android: keep the page from turning the drag into a scroll or swipe (same as the other games)
+document.getElementById('fa').addEventListener('touchmove',e=>{if(dragging)e.preventDefault()},{passive:false});
+$('faTray').addEventListener('touchstart',e=>{if(e.target.closest('.fat[data-k]'))e.preventDefault()},{passive:false});
 function place(){const m=ctm();$('faDM').setAttribute('transform',`matrix(${m.a} ${m.b} ${m.c} ${m.d} ${m.e} ${m.f})`);$('faDT').setAttribute('transform',`translate(${dragging.dx} ${dragging.dy})`)}
-function move(e){if(!dragging||e.pointerId!=dragging.id)return;const[x,y]=toUser(e.clientX,e.clientY);dragging.dx=x-dragging.cx;dragging.dy=y-dragging.cy-dragging.lift;if(Math.hypot(e.clientX-dragging.x0,e.clientY-dragging.y0)>8)dragging.moved=true;place()}
+function move(e){if(!dragging||dragging.done||e.pointerId!=dragging.id)return;const[x,y]=toUser(e.clientX,e.clientY);dragging.dx=x-dragging.cx;dragging.dy=y-dragging.cy-dragging.lift;if(Math.hypot(e.clientX-dragging.x0,e.clientY-dragging.y0)>8)dragging.moved=true;place()}
 addEventListener('pointermove',move);
 addEventListener('pointerup',up);addEventListener('pointercancel',e=>up(e,true));
 function up(e,cancel){
-  if(!dragging||e.pointerId!=dragging.id)return;const D=dragging,k=D.k,n=R.step,s=it.steps[n];
-  const m=ctm(),sc=Math.hypot(m.a,m.b),bb=bbox[k],dist=Math.hypot(D.dx,D.dy)*sc,tol=Math.max(44,Math.min(90,.3*Math.max(bb[2],bb[3])*sc));
-  const back=()=>{tween(MS.base,v=>{drag.style.opacity=1-v},()=>{drag.hidden=true;drag.innerHTML='';D.b.classList.remove('out');dragging=null})};
+  if(!dragging||dragging.done||e.pointerId!=dragging.id)return;const D=dragging,k=D.k,n=R.step,s=it.steps[n];
+  const m=ctm(),sc=Math.hypot(m.a,m.b),bb=bbox[k],sz=Math.max(bb[2],bb[3])*sc,tol=mode=='l'?Math.max(80,Math.min(160,.6*sz)):Math.max(56,Math.min(120,.45*sz));
+  // forgiving for small hands: counts if either the part or the finger is near the spot
+  const near=(ox,oy)=>Math.min(Math.hypot(D.dx-ox,D.dy-oy),Math.hypot(D.dx-ox,D.dy+D.lift-oy))*sc,dist=near(0,0);
+  dragging.done=true;
+  const back=()=>{tween(MS.base,v=>{if(dragging===D)drag.style.opacity=1-v},()=>{if(dragging===D)drop();else D.b.classList.remove('out')})};
   if(cancel){back();return}
   if(!D.moved){back();msg(mode=='l'?'Dra delen opp til det gule feltet.':'Dra delen dit den skal.');return}
   // two parts that are the same (front and rear brake disc) count as the same part
   const twin=k!=n&&s.t=='p'&&it.steps[k].name==s.name&&bbox[n];
   const ex=twin?bbox[n][0]+bbox[n][2]/2-D.cx:0,ey=twin?bbox[n][1]+bbox[n][3]/2-D.cy:0;
-  const dist2=Math.hypot(D.dx-ex,D.dy-ey)*sc;
+  const dist2=near(ex,ey);
   if((k==n||twin)&&dist2<tol){
     const x0=D.dx,y0=D.dy;buzz(14);
-    tween(MS.base,v=>{D.dx=x0+(ex-x0)*v;D.dy=y0+(ey-y0)*v;place()},()=>{drag.hidden=true;drag.innerHTML='';dragging=null;if(twin){const i=R.order.indexOf(k),j=R.order.indexOf(n);R.order[i]=n;R.order[j]=k}advance()});
+    tween(MS.base,v=>{if(dragging===D){D.dx=x0+(ex-x0)*v;D.dy=y0+(ey-y0)*v;place()}},()=>{if(dragging===D){drag.hidden=true;drag.innerHTML='';dragging=null}if(twin){const i=R.order.indexOf(k),j=R.order.indexOf(n);R.order[i]=n;R.order[j]=k}advance()});
     return;
   }
   if(twin){back();buzz([18,40,18]);R.miss++;R.missT=(R.missT||0)+1;save();msg('Riktig del! Men den skal et annet sted.',true);if(R.miss==2)sync(false);return}
