@@ -289,11 +289,20 @@ main h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
 main .lives svg{width:clamp(17px,5vw,22px)}
 #fb h1.home{font-size:clamp(20px,6.2vw,28px)}
 #fb h1.home .mk{width:clamp(32px,9.5vw,38px);height:clamp(32px,9.5vw,38px)}
-/* hub: hold and drag to reorder the games (src/order.js) */
-.tiles .tile{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative}
-.tiles .tile.lift{z-index:5;padding-inline:10px;margin-inline:-10px;background:#1b1b1b;box-shadow:0 10px 28px #000c,0 0 0 1px var(--ember);transition:none}
-.tiles.sorting .tile:not(.lift){transition:transform var(--motion-base) var(--ease)}
-.ordtip{margin:-10px 0 0;text-align:center;color:var(--mute);font-size:13px}
+/* hub: favourites + drag to reorder (src/order.js, Bjørn 2026-12-18) */
+.tiles .tile{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;position:relative;grid-template-columns:88px minmax(0,1fr) 40px;gap:14px}
+.tiles .tile.lift{z-index:5;padding-inline:10px;margin-inline:-10px;background:#1b1b1b;box-shadow:0 12px 30px #000c,0 0 0 1px var(--ember)}
+.tilehd{margin:0 0 -14px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.tilehd[hidden],.tiles[hidden]{display:none}
+.tctl{display:flex;flex-direction:column;align-items:center;align-self:stretch;justify-content:space-between;padding:2px 0}
+.tfav,.tgrip{width:40px;height:40px;display:grid;place-items:center;border-radius:20px;color:#5a5a5a}
+.tfav svg,.tgrip svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tile.fav .tfav{color:var(--ember)}
+.tile.fav .tfav svg{fill:var(--ember)}
+.tgrip{touch-action:none;cursor:grab}
+.tile.lift .tgrip{color:var(--ember);cursor:grabbing}
+.tile.pop .tfav svg{animation:tpop .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes tpop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
 
 /* ---- Forge Placement ---- */
 body:not([data-view=place])>#fp{display:none}
@@ -873,6 +882,52 @@ body:not([data-view=slide])>#fsl{display:none}
 .tile .pic.slpic canvas{display:block;width:100%;height:100%}
 @media (prefers-reduced-motion:reduce){.slk.anim,.slk.snap{transition:opacity var(--motion-fast) linear}}
 
+/* ---- ForgeWater (pour the colours until every tube holds one) ---- */
+body:not([data-view=water])>#wt{display:none}
+#wt{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#wt>*{width:var(--pw)}
+#wt header{gap:8px}
+#wt h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#wt h1.home b{letter-spacing:.04em}
+#wt h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+#wtLvl{color:var(--ember);font-weight:600}
+#wtMsg{color:var(--ink);text-align:right;margin-left:10px}
+.wtbar{gap:10px}
+#wt .bottom{flex:none;min-height:0}
+.wttools{grid-template-columns:repeat(4,minmax(0,1fr))}
+.wttools button{font-size:14px;gap:6px;padding:0 4px}
+.wttools button:disabled{opacity:.35}
+#wtHint{background:transparent;border-color:var(--ember);color:var(--ember)}
+/* the stage: rows of tubes, sizes set from JS (--tw tube width, --uh one unit of water) */
+.wtstage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+.wtrow{display:flex;justify-content:center;align-items:flex-end;gap:var(--tg)}
+.wtt{position:relative;width:var(--tw);height:calc(var(--cap) * var(--uh) + var(--tw) * .55);padding:0;margin-top:18px;border:2px solid #4a4a46;border-top:0;border-radius:3px 3px calc(var(--tw) / 2) calc(var(--tw) / 2);background:linear-gradient(90deg,#ffffff0d,#ffffff03 40%,#ffffff0a 75%,#ffffff03);transition:transform var(--motion-base) var(--ease),border-color var(--motion-base) var(--ease);cursor:pointer}
+/* the lip of the tube */
+.wtt::before{content:"";position:absolute;left:-6px;right:-6px;top:-2px;height:5px;border-radius:3px;background:#4a4a46;transition:background var(--motion-base) var(--ease)}
+.wtt.sel{transform:translateY(-16px);border-color:var(--ember)}
+.wtt.sel::before{background:var(--ember)}
+.wtt.no{border-color:var(--bad)}
+.wtt.hs,.wtt.ht{outline:2px dashed var(--ember);outline-offset:5px}
+/* a sorted tube gets a yellow cap */
+.wtt.done::before{background:var(--ember);height:8px;top:-5px}
+.wtt.done{border-color:#6b5a26}
+.wtl{position:absolute;left:3px;right:3px;bottom:3px;top:0;display:flex;flex-direction:column-reverse;border-radius:0 0 calc(var(--tw) / 2 - 4px) calc(var(--tw) / 2 - 4px);overflow:hidden;pointer-events:none}
+.wtl i{flex:none;height:var(--uh);background:var(--c);position:relative;transition:height var(--motion-base) var(--ease);display:grid;place-items:center}
+.wtl i.top{box-shadow:inset 0 3px #ffffff30}
+.wtl i.z{height:0}
+.wtl i svg{width:calc(var(--tw) * .42);height:calc(var(--tw) * .42);fill:none;stroke:#0f0f0fb0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.wtl i.z svg{display:none}
+/* the pour: a thin stream falls into the receiving tube */
+.wts{position:absolute;width:6px;border-radius:3px;pointer-events:none;opacity:0;transition:opacity var(--motion-fast) var(--ease)}
+.wts.on{opacity:1}
+.tile .pic.wtpic{display:flex;align-items:flex-end;justify-content:center;gap:8%;padding:10% 12% 12%;box-sizing:border-box}
+.wtpic b{flex:none;width:17%;height:86%;border:2px solid #4a4a46;border-top:0;border-radius:2px 2px 12px 12px;display:flex;flex-direction:column-reverse;padding:2px;overflow:hidden;position:relative}
+.wtpic b::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:3px;background:#4a4a46;border-radius:2px}
+.wtpic b.d::before{background:var(--ember)}
+.wtpic i{height:22%;background:var(--c)}
+.wtpic i:first-child{border-radius:0 0 9px 9px}
+@media (prefers-reduced-motion:reduce){.wtt,.wtl i{transition:none}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -937,8 +992,12 @@ body:not([data-view=slide])>#fsl{display:none}
       <span class="pic slpic" id="picSlide"></span>
       <span><h2>Forge<b>Slide</b></h2><p>Skyv barrene sideveis og la dem falle. Fulle rader smelter bort, og en ny rad presser seg opp nedenfra.</p><span class="st" id="stSlide"></span></span>
     </button>
+    <button type="button" class="tile" data-go="water">
+      <span class="pic wtpic" id="picWater"></span>
+      <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
+    </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.40 · 18.12.2026 20:29</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.43 · 18.12.2026 20:34</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1648,6 +1707,56 @@ body:not([data-view=slide])>#fsl{display:none}
     <div class="row">
       <button type="button" id="slCancel">Avbryt</button>
       <button type="button" class="pri" id="slStart">Start på nytt</button>
+    </div>
+  </div>
+</div>
+
+<section id="wt" aria-label="ForgeWater">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Water</b></span></h1>
+    <span class="t" id="wtTime">0:00</span>
+    <button type="button" class="gear" id="wtSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar wtbar"><span id="wtLvl"></span><span id="wtMsg"></span></div>
+  <div class="wtstage" id="wtStage" aria-label="Rørene"></div>
+  <div class="bottom">
+    <div class="tools wttools">
+      <button type="button" id="wtUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
+      <button type="button" id="wtHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+      <button type="button" id="wtAdd"><svg viewBox="0 0 24 24"><path d="M9 4v13a3 3 0 0 0 6 0V4M7.5 4h9"/><path d="M20 8v6M17 11h6" transform="translate(-1 0)"/></svg>Rør</button>
+      <button type="button" id="wtReset"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>Igjen</button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="wtSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="wtVib">Vibrasjon<input type="checkbox" class="sw" id="wtVib" checked></label>
+    <label class="set" for="wtSym">Vis tegn på fargene<input type="checkbox" class="sw" id="wtSym"></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="wtLvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="wtTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="wtNewBtn">Nytt brett</button>
+      <button type="button" class="pri" id="wtSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="wtWinOv" hidden>
+  <div class="card">
+    <h2 class="won">Alt er sortert</h2>
+    <p id="wtWinText"></p>
+    <div class="big" id="wtWinStats"></div>
+    <div class="endlvl" id="wtLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="wtEndLvl" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="wtEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="wtNext">Neste</button>
     </div>
   </div>
 </div>
@@ -7723,6 +7832,240 @@ window.forgeSlide={
 
 </script>
 <script>
+// ---- ForgeWater: pour coloured water between tubes until each tube holds one colour (thread "Lag ForgeWater", 2026-12-18) ----
+// Rules: tap a tube, then tap where it should go. The top colour pours onto the same colour or into an empty tube,
+// as much as fits. Every round is generated and checked solvable by the solver below, which also gives the hint.
+// No limits on undo or hints (no ads to pay for them). One extra empty tube per round.
+// View glue: window.forgeWater {show,hide,stat}; keys forgewater.v1 (round), .lvl, .solved, .sym; vibration forgeduko.vib
+const FW_SOLVER=(()=>{
+  const uni=t=>{for(let i=1;i<t.length;i++)if(t[i]!=t[0])return false;return true};
+  const run=t=>{let k=1;while(k<t.length&&t[t.length-1-k]==t[t.length-1])k++;return k};
+  const won=(s,cap)=>s.every(t=>t==''||(t.length==cap&&uni(t)));
+  // legal pours from state s; amount = as much of the top colour as fits
+  function moves(s,cap,smart){
+    const out=[];
+    for(let i=0;i<s.length;i++){
+      const t=s[i];if(!t)continue;
+      if(smart&&t.length==cap&&uni(t))continue;
+      const c=t[t.length-1],r=run(t);let empty=false;
+      for(let j=0;j<s.length;j++){
+        if(j==i)continue;const u=s[j];if(u.length>=cap)continue;
+        if(u==''){if(smart&&(uni(t)||empty))continue;empty=true}
+        else if(u[u.length-1]!=c)continue;
+        const k=Math.min(r,cap-u.length);
+        if(smart&&u&&k<r&&!uni(u)&&r<t.length)continue; // splitting a run onto a mixed tube rarely helps
+        let v=u?2+(uni(u)?2:0)+(k==r?1:0)+(t.length==r?1:0):(r==t.length?-3:0);
+        out.push([i,j,k,v]);
+      }
+    }
+    return smart?out.sort((a,b)=>b[3]-a[3]):out;
+  }
+  const pour=(s,[i,j,k])=>{const n=s.slice();n[j]=s[j]+s[i].slice(s[i].length-k);n[i]=s[i].slice(0,s[i].length-k);return n};
+  // depth-first search with a visited set; returns the list of moves or null (also null when it gives up)
+  function solve(s,cap,limit=60000,smart=true){
+    const seen=new Set(),path=[];let nodes=0;
+    const key=x=>x.slice().sort().join(',');
+    function go(st){
+      if(won(st,cap))return true;
+      if(++nodes>limit)return false;
+      const k=key(st);if(seen.has(k))return false;seen.add(k);
+      for(const m of moves(st,cap,smart)){path.push(m);if(go(pour(st,m)))return true;path.pop();if(nodes>limit)return false}
+      return false;
+    }
+    return go(s)?path.slice():null;
+  }
+  // a new round: n colours, cap units each, shuffled into n tubes plus e empty ones
+  function make(n,cap,e,rnd=Math.random){
+    const L='abcdefghijkl';
+    for(let tries=0;tries<200;tries++){
+      const u=[];for(let c=0;c<n;c++)for(let k=0;k<cap;k++)u.push(L[c]);
+      for(let i=u.length-1;i>0;i--){const j=rnd()*(i+1)|0;[u[i],u[j]]=[u[j],u[i]]}
+      const s=[];for(let t=0;t<n;t++)s.push(u.slice(t*cap,t*cap+cap).join(''));
+      if(s.some(t=>uni(t)||run(t)>=cap-1))continue;
+      for(let t=0;t<e;t++)s.push('');
+      const p=solve(s,cap,40000);
+      if(p&&p.length>=n)return s;
+    }
+    return null;
+  }
+  return{uni,run,won,moves,pour,solve,make};
+})();
+if(typeof module!='undefined')module.exports=FW_SOLVER;
+if(typeof document!='undefined'&&document.getElementById('wt')){
+const $=id=>document.getElementById(id);
+const X=FW_SOLVER;
+const KEY='forgewater.v1',LVKEY='forgewater.lvl',SOLKEY='forgewater.solved',SYMKEY='forgewater.sym';
+const LV=[{name:'Lett',n:5},{name:'Middels',n:7},{name:'Vanskelig',n:9},{name:'Ekspert',n:12}];
+const CAP=4,EMPTY=2;
+// twelve clear colours on black; none of them is the yellow of the buttons
+const COL={a:'#D9493B',b:'#EC8A3A',c:'#ECD96A',d:'#7DBB46',e:'#2F8F5B',f:'#5EB6E6',g:'#3C5FCB',h:'#8E5CD2',i:'#DB6FB4',j:'#8C5B3A',k:'#D8D4CA',l:'#8E2F4E'};
+// a small sign per colour, for players who mix colours up (setting, off by default)
+const SYM={a:'<circle cx="12" cy="12" r="6"/>',b:'<path d="M12 5 19 18H5Z"/>',c:'<rect x="6" y="6" width="12" height="12"/>',d:'<path d="M12 4v16M4 12h16"/>',e:'<path d="M6 6l12 12M18 6 6 18"/>',f:'<path d="M12 4 20 12 12 20 4 12Z"/>',g:'<path d="M5 9h14M5 15h14"/>',h:'<path d="M12 4l2.4 5.2 5.6.6-4.2 3.8 1.2 5.6L12 16.4 7 19.2l1.2-5.6L4 9.8l5.6-.6Z"/>',i:'<path d="M5 15l7-7 7 7"/>',j:'<circle cx="12" cy="12" r="2"/><circle cx="12" cy="12" r="7"/>',k:'<path d="M12 4v16"/>',l:'<path d="M4 12c3-5 5 5 8 0s5 5 8 0"/>'};
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const stage=$('wtStage');
+const getLv=()=>{const l=+ls.get(LVKEY,2);return l>=0&&l<4?l:2};
+let solved={};try{solved=JSON.parse(ls.get(SOLKEY,'{}'))||{}}catch(e){}
+let sym=ls.get(SYMKEY,'0')=='1';
+// T={lv,start:[tube strings],t:[...],hist:[[...]],extra,moves,ms,hints,done}
+let T=null,sel=-1,busy=false,tipT=0,els=[];
+
+function save(){if(T)ls.set(KEY,JSON.stringify(T))}
+function load(){try{const t=JSON.parse(ls.get(KEY,'null'));if(t&&Array.isArray(t.t)&&Array.isArray(t.start)&&t.lv>=0&&t.lv<4){t.hist=t.hist||[];return t}}catch(e){}return null}
+function fresh(lv){
+  if(lv==null)lv=getLv();
+  const s=X.make(LV[lv].n,CAP,EMPTY);
+  T={lv,start:s.slice(),t:s.slice(),hist:[],extra:false,moves:0,ms:0,hints:0,done:false};
+  sel=-1;closeOv();save();build();msg('Trykk et rør, så der det skal.');
+}
+const msg=t=>{$('wtMsg').textContent=t||''};
+
+// ---- drawing ----
+function layout(){
+  const n=T.t.length,W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return null;
+  let bestL=null;
+  for(let r=1;r<=4;r++){
+    const c=Math.ceil(n/r);
+    // tube width tw, gap .6 tw, unit height .95 tw; one row needs cap*uh + .55 tw + 18 lip + 22 lift room
+    const twW=W/(c*1.6+.2),twH=(H/r-46)/(CAP*.95+.55);
+    const tw=Math.min(twW,twH,64);
+    if(!bestL||tw>bestL.tw+.5)bestL={r,c,tw};
+  }
+  return bestL;
+}
+function unitHTML(ch,top,z){return`<i class="${top?'top':''}${z?' z':''}" style="--c:${COL[ch]}">${sym?`<svg viewBox="0 0 24 24">${SYM[ch]}</svg>`:''}</i>`}
+function tubeHTML(t){return t.split('').map((ch,k)=>unitHTML(ch,k==t.length-1)).join('')}
+function build(){
+  const L=layout();if(!L){requestAnimationFrame(build);return}
+  stage.style.setProperty('--tw',L.tw.toFixed(1)+'px');stage.style.setProperty('--uh',(L.tw*.95).toFixed(1)+'px');
+  stage.style.setProperty('--tg',(L.tw*.6).toFixed(1)+'px');stage.style.setProperty('--cap',CAP);
+  const n=T.t.length,rows=[];let i=0;
+  for(let r=0;r<L.r;r++){const k=Math.ceil((n-i)/(L.r-r));rows.push([...Array(k)].map(()=>i++))}
+  stage.innerHTML=rows.map(row=>`<div class="wtrow">${row.map(j=>`<button type="button" class="wtt" data-i="${j}" aria-label="Rør ${j+1}"><span class="wtl"></span></button>`).join('')}</div>`).join('');
+  els=[...stage.querySelectorAll('.wtt')];
+  render();
+}
+function render(){
+  T.t.forEach((t,i)=>{const el=els[i];if(!el)return;el.firstChild.innerHTML=tubeHTML(t);
+    el.classList.toggle('done',t.length==CAP&&X.uni(t));el.classList.toggle('sel',i==sel);
+    el.setAttribute('aria-label',`Rør ${i+1}: `+(t?t.length+' av '+CAP:'tomt'))});
+  hud();
+}
+function hud(){
+  $('wtLvl').textContent=LV[T.lv].name+' · '+LV[T.lv].n+' farger';
+  $('wtTime').textContent=fmt(T.ms);
+  $('wtUndo').disabled=!T.hist.length||T.done;
+  $('wtAdd').disabled=T.extra||T.done;
+  $('wtReset').disabled=!T.moves&&!T.extra;
+}
+
+// ---- playing ----
+function canPour(i,j){const s=T.t[i],u=T.t[j];return i!=j&&s&&u.length<CAP&&(!u||u[u.length-1]==s[s.length-1])}
+function clearTip(){clearTimeout(tipT);els.forEach(e=>e.classList.remove('hs','ht'))}
+stage.addEventListener('click',e=>{
+  const el=e.target.closest('.wtt');if(!el||busy||!T||T.done)return;
+  const i=+el.dataset.i;clearTip();
+  if(sel<0){if(!T.t[i]){msg('Det røret er tomt.');return}sel=i;el.classList.add('sel');buzz(6);return}
+  if(sel==i){el.classList.remove('sel');sel=-1;return}
+  if(canPour(sel,i)){pour(sel,i);return}
+  // can't pour there: pick that tube instead, if it has water
+  els[sel].classList.remove('sel');
+  if(T.t[i]&&!(T.t[i].length==CAP&&X.uni(T.t[i]))){sel=i;el.classList.add('sel');buzz(6)}
+  else{sel=-1;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),M.base);buzz([10,30,10]);msg(T.t[i].length>=CAP?'Det røret er fullt.':'Fargen må passe med den øverste.')}
+});
+async function pour(i,j){
+  busy=true;msg('');
+  const s=T.t[i],c=s[s.length-1],k=Math.min(X.run(s),CAP-T.t[j].length);
+  T.hist.push(T.t.slice());if(T.hist.length>200)T.hist.shift();
+  T.t=X.pour(T.t,[i,j,k]);T.moves++;sel=-1;
+  const a=els[i],b=els[j];a.classList.remove('sel');
+  if(!reduced.matches){
+    // the top k units of the source drain while the same amount rises in the target, with a stream between
+    const src=[...a.firstChild.children],dst=b.firstChild;
+    src.slice(-k).forEach(x=>x.classList.add('z'));src.slice(-k-1,-k).forEach(x=>x.classList.add('top'));
+    dst.querySelectorAll('.top').forEach(x=>x.classList.remove('top'));
+    for(let n=0;n<k;n++)dst.insertAdjacentHTML('beforeend',unitHTML(c,n==k-1,true));
+    const st=document.createElement('div');st.className='wts';
+    const sr=stage.getBoundingClientRect(),br=b.getBoundingClientRect();
+    const surf=br.bottom-3-(T.t[j].length)*parseFloat(getComputedStyle(stage).getPropertyValue('--uh'));
+    st.style.cssText=`left:${br.left-sr.left+br.width/2-3}px;top:${br.top-sr.top-22}px;height:${Math.max(8,surf-br.top+22)}px;background:${COL[c]}`;
+    stage.appendChild(st);dst.offsetWidth;st.classList.add('on');
+    [...dst.querySelectorAll('.z')].forEach(x=>x.classList.remove('z'));
+    await new Promise(r=>setTimeout(r,M.base));
+    st.classList.remove('on');setTimeout(()=>st.remove(),M.fast);
+  }
+  render();buzz(10);
+  if(T.t[j].length==CAP&&X.uni(T.t[j])){buzz([12,40,18]);msg('Et rør er ferdig.')}
+  if(X.won(T.t,CAP)){T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(winCard,M.slow);return}
+  if(!X.moves(T.t,CAP,false).length)msg('Ingen trekk igjen. Angre, ta et ekstra rør eller start igjen.');
+  save();busy=false;
+}
+$('wtUndo').onclick=()=>{if(busy||!T.hist.length||T.done)return;T.t=T.hist.pop();sel=-1;clearTip();
+  // an undo after the extra tube came keeps it (the extra stays empty in older states)
+  while(T.t.length<els.length)T.t.push('');
+  render();save();buzz(6);msg('')};
+$('wtAdd').onclick=()=>{if(busy||T.extra||T.done)return;T.extra=true;T.t.push('');T.hist=T.hist.map(h=>h.concat(''));sel=-1;clearTip();build();save();buzz(10);msg('Et ekstra tomt rør.')};
+$('wtReset').onclick=()=>{if(busy)return;T.t=T.start.slice();T.hist=[];T.extra=false;T.moves=0;sel=-1;clearTip();build();save();buzz(10);msg('Samme brett fra start.')};
+$('wtHint').onclick=()=>{
+  if(busy||!T||T.done)return;clearTip();
+  if(sel>=0){els[sel].classList.remove('sel');sel=-1}
+  T.hints++;save();
+  const p=X.solve(T.t,CAP,80000)||X.solve(T.t,CAP,80000,false);
+  if(p&&p.length){const[i,j]=p[0];sel=i;els[i].classList.add('sel');els[j].classList.add('ht');
+    msg('Hell det løftede røret i det merkede.');tipT=setTimeout(clearTip,3000);return}
+  // stuck: find how many undos it takes to get back on a road that works
+  for(let n=1;n<=Math.min(T.hist.length,30);n++){
+    const h=T.hist[T.hist.length-n];if(X.solve(h,CAP,20000)){msg(n==1?'Herfra går det ikke. Angre ett trekk.':`Herfra går det ikke. Angre ${n} trekk.`);return}}
+  msg(T.extra?'Dette ser vanskelig ut. Prøv å starte igjen.':'Prøv et ekstra rør, eller start igjen.');
+};
+
+// ---- finish ----
+function winCard(){
+  $('wtWinText').textContent=LV[T.lv].name+' · '+LV[T.lv].n+' farger';
+  $('wtWinStats').innerHTML=`<div>Trekk<b>${T.moves}</b></div><div>Tid<b>${fmt(T.ms)}</b></div><div>Løst (${LV[T.lv].name.toLowerCase()})<b>${solved[T.lv]||0}</b></div>`;
+  $('wtEndLvl').value=T.lv;$('wtLvlBox').classList.add('rnd');syncEnd();$('wtWinOv').hidden=false;
+}
+const ticks=(inp,box)=>{const l=+$(inp).value;[...$(box).children].forEach((s,k)=>s.classList.toggle('on',k==l))};
+const syncEnd=()=>ticks('wtEndLvl','wtEndTicks');
+$('wtEndLvl').oninput=()=>{$('wtLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
+$('wtLvlBox').querySelector('[data-rnd]').onclick=()=>{$('wtLvlBox').classList.add('rnd');buzz(4)};
+// Neste: a random level unless the player picked one on the card (same rule as the other games)
+$('wtNext').onclick=()=>{const l=$('wtLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('wtEndLvl').value;ls.set(LVKEY,l);closeOv();fresh(l)};
+
+// ---- settings ----
+const ovOpen=()=>!$('wtSetOv').hidden||!$('wtWinOv').hidden;
+const closeOv=()=>{$('wtSetOv').hidden=true;$('wtWinOv').hidden=true};
+$('wtSetBtn').onclick=()=>{$('wtVib').checked=ls.get('forgeduko.vib','1')!=='0';$('wtSym').checked=sym;$('wtLvlIn').value=T?T.lv:getLv();ticks('wtLvlIn','wtTicks');$('wtSetOv').hidden=false};
+$('wtLvlIn').oninput=()=>{ticks('wtLvlIn','wtTicks');buzz(4)};
+$('wtVib').onchange=()=>{const on=$('wtVib').checked;ls.set('forgeduko.vib',on?'1':'0');
+  const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('wtSym').onchange=()=>{sym=$('wtSym').checked;ls.set(SYMKEY,sym?'1':'0');if(T)render()};
+$('wtSetDone').onclick=()=>{const l=+$('wtLvlIn').value;ls.set(LVKEY,l);$('wtSetOv').hidden=true;if(T&&l!=T.lv)fresh(l)};
+$('wtNewBtn').onclick=()=>{const l=+$('wtLvlIn').value;ls.set(LVKEY,l);$('wtSetOv').hidden=true;fresh(l)};
+
+addEventListener('keydown',e=>{if(document.body.dataset.view!='water')return;if(e.key=='Escape')closeOv()});
+let rt=0;addEventListener('resize',()=>{if(document.body.dataset.view!='water'||!T)return;clearTimeout(rt);rt=setTimeout(build,120)});
+setInterval(()=>{if(document.body.dataset.view!='water'||document.hidden||ovOpen()||!T||T.done||!T.moves)return;T.ms+=1000;$('wtTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
+
+// ---- menu picture: four tubes, the last one sorted ----
+{const pic=$('picWater');if(pic){const t=['adbc','cbda','bcad','dddd'],C=[COL.a,COL.f,COL.c,COL.h];
+  pic.innerHTML=t.map(s=>`<b class="${X.uni(s)?'d':''}">${s.split('').map(ch=>`<i style="--c:${C['abcd'.indexOf(ch)]}"></i>`).join('')}</b>`).join('')}}
+
+window.forgeWater={
+  show(){
+    if(!T){T=load();if(!T){requestAnimationFrame(()=>fresh());return}}
+    requestAnimationFrame(()=>{build();if(T.done)winCard()});
+  },
+  hide(){clearTip();if(sel>=0){sel=-1}closeOv()},
+  stat(){const n=Object.values(solved).reduce((a,b)=>a+b,0);return n?'Løst: '+n:''},
+};
+}
+
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
 const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes','#forge-yatzy':'yatzy'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes',yatzy:'#forge-yatzy'};
@@ -7734,6 +8077,7 @@ VIEWS['#forge-art']='art';HASH.art='#forge-art';
 VIEWS['#forge-search']='search';HASH.search='#forge-search';
 VIEWS['#forge-willy']='willy';HASH.willy='#forge-willy';
 VIEWS['#forge-slide']='slide';HASH.slide='#forge-slide';
+VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
 function show(v){
@@ -7748,6 +8092,7 @@ function show(v){
   if(v=='search'&&!document.getElementById('sr'))v='hub';
   if(v=='willy'&&!document.getElementById('fw'))v='hub';
   if(v=='slide'&&!document.getElementById('fsl'))v='hub';
+  if(v=='water'&&!document.getElementById('wt'))v='hub';
   const was=document.body.dataset.view;
   if(was=='rummy'&&v!='rummy')window.forgeRummy?.hide();
   if(was=='assembly'&&v!='assembly')window.forgeAssembly?.hide();
@@ -7756,6 +8101,7 @@ function show(v){
   if(was=='search'&&v!='search')window.forgeSearch?.hide();
   if(was=='willy'&&v!='willy')window.forgeWilly?.hide();
   if(was=='slide'&&v!='slide')window.forgeSlide?.hide();
+  if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
   if(was=='place'&&v!='place')window.forgePlacement?.hide();
@@ -7776,6 +8122,7 @@ function show(v){
   if(v=='search')window.forgeSearch?.show();
   if(v=='willy')window.forgeWilly?.show();
   if(v=='slide')window.forgeSlide?.show();
+  if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
 }
 // views crossfade into each other (Bjørn 2026-12-16): the browser's view transition, timed by --motion-slow in CSS
@@ -7813,6 +8160,7 @@ function stats(){
   if($('stSearch'))$('stSearch').textContent=window.forgeSearch?.stat()||'';
   if($('stWilly'))$('stWilly').textContent=window.forgeWilly?.stat()||'';
   if($('stSlide'))$('stSlide').textContent=window.forgeSlide?.stat()||'';
+  if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
   if($('stRummy'))$('stRummy').textContent=window.forgeRummy?.stat()||'';
@@ -7822,68 +8170,125 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
 </script>
 <script>
-// ---- hub: players put the games in their own order (Bjørn 2026-12-16) ----
-// Hold a tile (~0.4 s), then drag it up or down. Order is kept in localStorage forgegames.order as data-go ids.
-// Works for any tile in .tiles, also games added later: tiles not in the saved order keep their place after the saved ones.
+// ---- hub: favourites and the player's own order (Bjørn 2026-12-16, 2026-12-18) ----
+// Every tile gets a heart and a drag grip. Hearted games sit in "Favoritter" at the top, the rest under "Alle spill".
+// Drag by the grip (at once) or by holding a tile (~0.4 s); the other tiles glide out of the way (FLIP animation).
+// localStorage: forgegames.order = data-go ids in shown order, forgegames.favs = hearted ids.
+// Works for any .tile[data-go] in #hub .tiles, also games added later (they go last in "Alle spill").
 {
-const box=document.querySelector('#hub .tiles');
-if(box){
-const KEY='forgegames.order';
-const tiles=()=>[...box.querySelectorAll(':scope>.tile[data-go]')];
+const all=document.querySelector('#hub .tiles');
+if(all){
+const OKEY='forgegames.order',FKEY='forgegames.favs';
+const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-// apply saved order
-try{const o=JSON.parse(localStorage.getItem(KEY));if(Array.isArray(o)){
-  const all=tiles(),by=Object.fromEntries(all.map(t=>[t.dataset.go,t]));
-  const known=o.filter(id=>by[id]).map(id=>by[id]),rest=all.filter(t=>!o.includes(t.dataset.go));
-  [...known,...rest].forEach(t=>box.appendChild(t));
-}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(tiles().map(t=>t.dataset.go)))}catch(e){}};
-// a quiet tip until the first move
-const tip=document.createElement('p');tip.className='ordtip';tip.textContent='Hold inne et spill og dra for å flytte det.';
-try{if(!localStorage.getItem(KEY))box.after(tip)}catch(e){}
+const get=k=>{try{const v=JSON.parse(localStorage.getItem(k));return Array.isArray(v)?v:null}catch(e){return null}};
+const HEART='<svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.3C1.5 7.9 3.6 4.5 7.1 4.5c2 0 3.6 1.1 4.9 2.9 1.3-1.8 2.9-2.9 4.9-2.9 3.5 0 5.6 3.4 4.4 6.7-1.8 4.7-9.3 9.3-9.3 9.3Z"/></svg>';
+const GRIP='<svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
 
+// layout: heading + favourites list above the existing list
+const hFav=document.createElement('h3'),hAll=document.createElement('h3'),favs=document.createElement('div');
+hFav.className=hAll.className='tilehd';hFav.textContent='Favoritter';hAll.textContent='Alle spill';
+favs.className='tiles favs';
+all.before(hFav,favs,hAll);
+const tiles=box=>[...box.querySelectorAll(':scope>.tile[data-go]')];
+const allTiles=()=>[...tiles(favs),...tiles(all)];
+
+// controls on each tile (spans: a button inside the tile button is not allowed)
+function deck(t){
+  if(t.querySelector('.tctl'))return;
+  const c=document.createElement('span');c.className='tctl';
+  c.innerHTML=`<span class="tfav" role="button" tabindex="0" aria-label="Favoritt">${HEART}</span><span class="tgrip" aria-label="Dra for å flytte">${GRIP}</span>`;
+  t.appendChild(c);
+}
+const favSet=new Set(get(FKEY)||[]);
+function heads(){const n=tiles(favs).length;hFav.hidden=hAll.hidden=favs.hidden=!n}
+{
+  const ts=allTiles();ts.forEach(deck);
+  const by=Object.fromEntries(ts.map(t=>[t.dataset.go,t])),o=get(OKEY)||[];
+  const ordered=[...o.filter(id=>by[id]).map(id=>by[id]),...ts.filter(t=>!o.includes(t.dataset.go))];
+  for(const t of ordered){const f=favSet.has(t.dataset.go);t.classList.toggle('fav',f);(f?favs:all).appendChild(t)}
+  heads();
+}
+const save=()=>{try{localStorage.setItem(OKEY,JSON.stringify(allTiles().map(t=>t.dataset.go)));localStorage.setItem(FKEY,JSON.stringify([...favSet]))}catch(e){}};
+
+// FLIP: remember where every tile is, change the DOM, then let them glide from the old place to the new
+function flip(change,skip){
+  const before=new Map(allTiles().map(t=>[t,t.getBoundingClientRect().top]));
+  change();heads();
+  if(!motion)return;
+  for(const t of allTiles()){if(t==skip||!before.has(t))continue;
+    const dy=before.get(t)-t.getBoundingClientRect().top;if(Math.abs(dy)<1)continue;
+    t.style.transition='none';t.style.transform=`translateY(${dy}px)`;t.getBoundingClientRect();
+    t.style.transition='transform .24s cubic-bezier(.2,.8,.3,1)';t.style.transform=''}
+}
+
+// heart: toggles favourite; the tile glides to its new list (favourites: last in the list, others: back to the top of Alle spill)
+function toggleFav(t){
+  const id=t.dataset.go,on=!favSet.has(id);
+  if(on)favSet.add(id);else favSet.delete(id);
+  flip(()=>{t.classList.toggle('fav',on);if(on)favs.appendChild(t);else all.prepend(t)});
+  t.classList.remove('pop');void t.offsetWidth;if(on&&motion)t.classList.add('pop');
+  buzz(on?[8,40,14]:6);save();
+}
+
+// drag
 let d=null,eat=false;
 function down(e){
-  eat=false;const t=e.target.closest('.tile[data-go]');if(!t||d||e.button>0)return;
+  eat=false;
+  const t=e.target.closest('#hub .tile[data-go]');if(!t||d||e.button>0)return;
+  if(e.target.closest('.tfav'))return;
   d={t,id:e.pointerId,x0:e.clientX,y0:e.clientY,y:e.clientY,live:false};
-  d.timer=setTimeout(()=>{if(!d)return;d.live=true;eat=true;
-    const r=t.getBoundingClientRect();d.dy=d.y-r.top;t.classList.add('lift');box.classList.add('sorting');buzz(12);
-    try{t.setPointerCapture(d.id)}catch(_){}},e.pointerType=='mouse'?300:420);
+  if(e.target.closest('.tgrip')){e.preventDefault();lift()}
+  else d.timer=setTimeout(lift,e.pointerType=='mouse'?300:420);
+}
+function lift(){
+  if(!d)return;d.live=true;eat=true;const t=d.t;
+  d.box=t.parentNode;d.dy=d.y-t.getBoundingClientRect().top;
+  t.style.transition='none';t.classList.add('lift');d.box.classList.add('sorting');buzz(12);
+  try{t.setPointerCapture(d.id)}catch(_){}
 }
 function move(e){
   if(!d||e.pointerId!==d.id)return;d.y=e.clientY;
   if(!d.live){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>10)cancel();return}
   e.preventDefault();
-  const t=d.t,list=tiles(),i=list.indexOf(t);
-  // swap with a neighbour when the finger passes its middle
+  const t=d.t,box=d.box,list=tiles(box),i=list.indexOf(t),top=d.y-d.dy;
   const prev=list[i-1],next=list[i+1];
-  if(prev){const r=prev.getBoundingClientRect();if(d.y-d.dy<r.top+r.height/2){box.insertBefore(t,prev);buzz(4)}}
-  if(next){const r=next.getBoundingClientRect();if(d.y-d.dy+t.offsetHeight>r.top+r.height/2){box.insertBefore(next,t);buzz(4)}}
-  t.style.transform='';const r=t.getBoundingClientRect();
-  t.style.transform=`translateY(${d.y-d.dy-r.top}px) scale(1.02)`;
+  if(prev){const r=prev.getBoundingClientRect();if(top<r.top+r.height/2){flip(()=>box.insertBefore(t,prev),t);buzz(4)}}
+  if(next){const r=next.getBoundingClientRect();if(top+t.offsetHeight>r.top+r.height/2){flip(()=>box.insertBefore(next,t),t);buzz(4)}}
+  // keep the held tile under the finger, inside its own list
+  t.style.transform='';const r=t.getBoundingClientRect(),br=box.getBoundingClientRect();
+  const y=Math.max(br.top-r.height*.3,Math.min(br.bottom-r.height*.7,top));
+  t.style.transform=`translateY(${y-r.top}px) scale(1.02)`;
 }
 function cancel(){if(d){clearTimeout(d.timer);d=null}}
 function up(e){
   if(!d||e.pointerId!==d.id)return;
-  const t=d.t,live=d.live;cancel();
+  const t=d.t,box=d.box,live=d.live;cancel();
   if(!live)return;
-  t.style.transform='';t.classList.remove('lift');box.classList.remove('sorting');
-  save();tip.remove();buzz(8);
+  // settle: glide from where it was dropped into its slot
+  t.style.transition=motion?'transform .2s cubic-bezier(.2,.8,.3,1)':'none';t.style.transform='';
+  setTimeout(()=>{t.classList.remove('lift');t.style.transition='';box.classList.remove('sorting')},motion?200:0);
+  save();buzz(8);
 }
-box.addEventListener('pointerdown',down);
+const hub=document.getElementById('hub');
+hub.addEventListener('pointerdown',down);
 addEventListener('pointermove',move,{passive:false});
 addEventListener('pointerup',up);addEventListener('pointercancel',e=>{if(d&&d.live)up(e);else cancel()});
-// while a tile is held the page must not scroll
-box.addEventListener('touchmove',e=>{if(d&&d.live)e.preventDefault()},{passive:false});
-// the tap that ends a move must not open the game; a long press must not open the browser menu
-box.addEventListener('click',e=>{if(eat){eat=false;e.stopPropagation();e.preventDefault()}},true);
-box.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
+hub.addEventListener('touchmove',e=>{if(d&&d.live)e.preventDefault()},{passive:false});
+// heart taps, the tap that ends a drag, and a long press must not open the game or the browser menu
+document.addEventListener('click',e=>{
+  const f=e.target.closest('#hub .tfav');
+  if(f){e.stopPropagation();e.preventDefault();toggleFav(f.closest('.tile'));return}
+  if(eat&&e.target.closest('#hub .tile')){eat=false;e.stopPropagation();e.preventDefault()}
+},true);
+document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('#hub .tfav');if(f&&(e.key=='Enter'||e.key==' ')){e.preventDefault();e.stopPropagation();toggleFav(f.closest('.tile'))}},true);
+hub.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
 }
 }
 
