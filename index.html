@@ -996,7 +996,7 @@ body:not([data-view=water])>#wt{display:none}
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.46 · 18.12.2026 20:38</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.47 · 18.12.2026 20:50</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -6603,7 +6603,8 @@ Object.defineProperty(window,'forgeArt',{value:{
 // ---- ForgeSearch things and places (thread "Lag ForgeSearch", 2026-12-18) ----
 // Every thing is drawn flat with a dark outline in a 100x100 box, standing on y~94.
 // FSI.items[i] = {id, name, th (place letters), cols (colour choices), svg(c)}
-// FSI.places[k] = {id, name, bg(W,H) -> svg string, zones(W,H) -> [{t:'shelf'|'area', x,y,w,h, only?:[ids], not?:[ids]}]}
+// FSI.places[k] = {id, name, short, scene(W,H) -> layers of furniture art and the surfaces things lie on, pool}
+// FSI.compose(seed, level, placeId, H) -> one whole round (things, goal, layers); see the bottom of this file
 // Places: V verksted, H hage, K kjøkken, S strand, L lekerom, R verdensrommet. Node-loadable.
 const FSI=(()=>{
 const O='#1d1a17';
@@ -6615,21 +6616,21 @@ const sh=(c,k)=>{const n=parseInt(c.slice(1),16);let r=n>>16,G=n>>8&255,b=n&255;
 const RED='#E0483E',ORA='#F08A2B',YEL='#F5C631',GRN='#5DAE4B',TEA='#2FA79B',BLU='#3C7DD9',PUR='#8A5BC9',PNK='#E66A9E',BRN='#9A6235',GRY='#9AA3AB',WHT='#F4F1E8';
 const items=[
 ['hammer','hammer','V',[RED,BLU,GRN],c=>g(`<rect x="44" y="30" width="12" height="40" fill="${BRN}"/><rect x="42" y="64" width="16" height="30" rx="5" fill="${c}"/><path d="M12 14h46v20H12c-4 0-6-3-6-6v-8c0-3 2-6 6-6z" fill="${GRY}"/><path d="M58 14h8c10 0 18 6 24 16l-6 4c-6-8-12-10-18-10v10h-8z" fill="${GRY}"/>`)],
-['wrench','skiftenøkkel','V',[GRY,BLU,RED],c=>g(`<path d="M30 8a20 20 0 0 0-8 34l48 48a8 8 0 0 0 12-12L34 30a20 20 0 0 0-4-22l-4 14-10-2-2-10z" fill="${c}"/><circle cx="76" cy="84" r="3" fill="${O}"/>`)],
+['wrench','skiftenøkkel','VR',[GRY,BLU,RED],c=>g(`<path d="M30 8a20 20 0 0 0-8 34l48 48a8 8 0 0 0 12-12L34 30a20 20 0 0 0-4-22l-4 14-10-2-2-10z" fill="${c}"/><circle cx="76" cy="84" r="3" fill="${O}"/>`)],
 ['screwdriver','skrutrekker','V',[RED,YEL,BLU],c=>g(`<rect x="44" y="6" width="12" height="44" rx="3" fill="${GRY}"/><path d="M47 6h6l-3-4z" fill="${GRY}"/><path d="M36 50h28l-2 40a6 6 0 0 1-6 6H44a6 6 0 0 1-6-6z" fill="${c}"/><path d="M45 60v28M55 60v28" fill="none" stroke="${sh(c,-.35)}"/>`)],
 ['gear','tannhjul','VR',[GRY,YEL,ORA],c=>{let p='';for(let i=0;i<8;i++){const a=i*Math.PI/4;p+=`<rect x="43" y="8" width="14" height="18" rx="2" transform="rotate(${i*45} 50 52)" fill="${c}"/>`}return g(p+`<circle cx="50" cy="52" r="32" fill="${c}"/><circle cx="50" cy="52" r="11" fill="${sh(c,-.45)}"/>`)}],
 ['nut','mutter','V',[GRY,YEL],c=>g(`<path d="M50 14l34 20v40L50 94 16 74V34z" fill="${c}"/><circle cx="50" cy="54" r="15" fill="${sh(c,-.5)}"/><path d="M50 14v12M84 34l-10 6M16 34l10 6" fill="none" stroke="${sh(c,-.3)}"/>`)],
 ['anvil','ambolt','V',['#3a3a3a','#5B6470'],c=>g(`<path d="M8 30h62c12 0 22 2 26 8-10 0-20 4-26 10-4 4-6 10-6 14h-8v14h12v14H24V76h12V62H30c0-8-6-16-14-18-6-2-8-6-8-14z" fill="${c}"/><path d="M14 30h52" fill="none" stroke="${sh(c,.5)}" stroke-width="2.5"/>`)],
-['bulb','lyspære','VKL',[YEL,'#FFF1A8'],c=>g(`<path d="M50 6a28 28 0 0 0-16 51c4 3 6 7 6 12h20c0-5 2-9 6-12A28 28 0 0 0 50 6z" fill="${c}"/><rect x="38" y="68" width="24" height="18" rx="3" fill="${GRY}"/><path d="M38 74h24M38 80h24" fill="none"/><path d="M44 86h12l-2 6h-8z" fill="${O}"/><path d="M42 26a12 12 0 0 1 10-8" fill="none" stroke="#fff" stroke-width="4"/>`)],
+['bulb','lyspære','VKLR',[YEL,'#FFF1A8'],c=>g(`<path d="M50 6a28 28 0 0 0-16 51c4 3 6 7 6 12h20c0-5 2-9 6-12A28 28 0 0 0 50 6z" fill="${c}"/><rect x="38" y="68" width="24" height="18" rx="3" fill="${GRY}"/><path d="M38 74h24M38 80h24" fill="none"/><path d="M44 86h12l-2 6h-8z" fill="${O}"/><path d="M42 26a12 12 0 0 1 10-8" fill="none" stroke="#fff" stroke-width="4"/>`)],
 ['paintcan','malingsspann','V',[RED,BLU,GRN,PUR],c=>g(`<path d="M20 28h60v58c0 4-4 8-8 8H28c-4 0-8-4-8-8z" fill="${GRY}"/><path d="M20 40h60v32H20z" fill="${c}"/><ellipse cx="50" cy="28" rx="30" ry="9" fill="${sh(GRY,.3)}"/><path d="M34 26c0-6 6-4 8 0s4 10 6 2 4-8 8-4" fill="none" stroke="${c}" stroke-width="5"/><path d="M20 30c0-20 60-20 60 0" fill="none" stroke-width="2.5"/>`)],
-['key','nøkkel','VLK',[YEL,GRY,ORA],c=>g(`<circle cx="28" cy="34" r="20" fill="${c}"/><circle cx="28" cy="34" r="7" fill="#0000" /><path d="M42 46l40 40-6 6-6-6-6 6-6-6-4 4L38 54" fill="${c}"/><circle cx="28" cy="34" r="7" fill="${sh(c,-.55)}"/>`)],
-['mug','kopp','KV',[RED,BLU,WHT,TEA],c=>g(`<path d="M72 40h6a12 12 0 0 1 0 24h-6" fill="none" stroke-width="7" stroke="${O}"/><path d="M72 40h6a12 12 0 0 1 0 24h-6" fill="none" stroke-width="3" stroke="${c}"/><path d="M18 30h56v50c0 8-6 14-14 14H32c-8 0-14-6-14-14z" fill="${c}"/><path d="M30 44v30" fill="none" stroke="#fff8" stroke-width="5"/><path d="M36 22c0-8 6-8 6-16M52 22c0-8 6-8 6-16" fill="none" stroke="${GRY}" stroke-width="3"/>`)],
+['key','nøkkel','VLKSR',[YEL,GRY,ORA],c=>g(`<circle cx="28" cy="34" r="20" fill="${c}"/><circle cx="28" cy="34" r="7" fill="#0000" /><path d="M42 46l40 40-6 6-6-6-6 6-6-6-4 4L38 54" fill="${c}"/><circle cx="28" cy="34" r="7" fill="${sh(c,-.55)}"/>`)],
+['mug','kopp','KVR',[RED,BLU,WHT,TEA],c=>g(`<path d="M72 40h6a12 12 0 0 1 0 24h-6" fill="none" stroke-width="7" stroke="${O}"/><path d="M72 40h6a12 12 0 0 1 0 24h-6" fill="none" stroke-width="3" stroke="${c}"/><path d="M18 30h56v50c0 8-6 14-14 14H32c-8 0-14-6-14-14z" fill="${c}"/><path d="M30 44v30" fill="none" stroke="#fff8" stroke-width="5"/><path d="M36 22c0-8 6-8 6-16M52 22c0-8 6-8 6-16" fill="none" stroke="${GRY}" stroke-width="3"/>`)],
 ['teapot','tekanne','K',[TEA,PNK,BLU,YEL],c=>g(`<path d="M78 52c8-4 12-12 16-20l-6-2c-4 6-8 10-12 12" fill="${c}"/><path d="M22 50c-12-4-16 4-14 12s10 12 14 10" fill="none" stroke-width="7"/><path d="M22 50c-12-4-16 4-14 12s10 12 14 10" fill="none" stroke="${c}" stroke-width="3"/><path d="M20 58c0-18 14-28 30-28s30 10 30 28-12 34-30 34-30-16-30-34z" fill="${c}"/><path d="M34 34c4-8 28-8 32 0z" fill="${sh(c,-.25)}"/><circle cx="50" cy="22" r="6" fill="${sh(c,-.25)}"/><path d="M32 64h36" fill="none" stroke="#fff" stroke-width="4"/>`)],
 ['apple','eple','KH',[RED,GRN,YEL],c=>g(`<path d="M50 30c-10-8-34-6-36 18-2 20 12 44 26 44 6 0 6-2 10-2s4 2 10 2c14 0 28-24 26-44-2-24-26-26-36-18z" fill="${c}"/><path d="M50 30c0-10 2-16 6-22" fill="none"/><path d="M56 18c8-10 20-8 24-4-6 8-16 10-24 4z" fill="${GRN}"/><path d="M28 46c0-6 4-10 8-10" fill="none" stroke="#fff9" stroke-width="5"/>`)],
 ['pear','pære','KH',['#B8C93A',YEL],c=>g(`<path d="M50 14c-8 0-10 10-12 22-2 10-20 16-20 34 0 14 14 24 32 24s32-10 32-24c0-18-18-24-20-34-2-12-4-22-12-22z" fill="${c}"/><path d="M50 14c0-6 2-8 4-10" fill="none"/><path d="M54 10c6-6 14-4 16 0-6 4-12 4-16 0z" fill="${GRN}"/>`)],
 ['banana','banan','KS',[YEL],c=>g(`<path d="M18 26c-4 30 10 58 44 62 14 2 24-4 28-12-16 6-36 2-48-14-8-12-10-24-10-36z" fill="${c}"/><path d="M18 26l-2-10 8 2z" fill="${BRN}"/><path d="M90 76l4 6" fill="none"/><path d="M28 34c2 18 12 34 32 42" fill="none" stroke="${sh(c,-.3)}" stroke-width="2.5"/>`)],
 ['carrot','gulrot','KH',[ORA],c=>g(`<path d="M50 94c-6 0-24-50-22-62 2-8 10-12 22-12s20 4 22 12c2 12-16 62-22 62z" fill="${c}"/><path d="M34 40h10M58 52h10M40 64h8" fill="none" stroke="${sh(c,-.35)}"/><path d="M50 22C40 10 36 6 30 6c2 8 10 14 18 16M50 22c4-12 8-16 14-18 0 8-6 16-12 18" fill="${GRN}"/>`)],
-['fish','fisk','SK',[ORA,BLU,TEA,PNK],c=>g(`<path d="M8 52c12-18 30-26 48-26 18 0 30 12 34 26-4 14-16 26-34 26-18 0-36-8-48-26z" fill="${c}"/><path d="M8 52L0 34v36z" fill="${sh(c,-.2)}" transform="translate(4 0)"/><circle cx="74" cy="46" r="5" fill="${O}"/><path d="M40 34c-6 12-6 24 0 36" fill="none" stroke="${sh(c,-.35)}"/><path d="M48 26c4-8 14-10 20-6" fill="${sh(c,-.2)}"/>`)],
+['fish','fisk','SKH',[ORA,BLU,TEA,PNK],c=>g(`<path d="M8 52c12-18 30-26 48-26 18 0 30 12 34 26-4 14-16 26-34 26-18 0-36-8-48-26z" fill="${c}"/><path d="M8 52L0 34v36z" fill="${sh(c,-.2)}" transform="translate(4 0)"/><circle cx="74" cy="46" r="5" fill="${O}"/><path d="M40 34c-6 12-6 24 0 36" fill="none" stroke="${sh(c,-.35)}"/><path d="M48 26c4-8 14-10 20-6" fill="${sh(c,-.2)}"/>`)],
 ['bird','fugl','HS',[BLU,RED,YEL,TEA],c=>g(`<path d="M20 60c0-22 14-36 34-36 14 0 24 10 24 22l14 4-14 6c-2 18-14 30-32 30-14 0-26-10-26-26z" fill="${c}"/><path d="M78 46l14 4-14 6z" fill="${ORA}"/><circle cx="64" cy="42" r="4.5" fill="${O}"/><path d="M28 56c10 0 22 4 26 16-12 4-24 0-26-16z" fill="${sh(c,-.25)}"/><path d="M42 86v8M56 86v8" fill="none"/>`)],
 ['mushroom','sopp','H',[RED,BRN,ORA],c=>g(`<path d="M38 56h24l4 34c0 4-4 6-8 6H42c-4 0-8-2-8-6z" fill="${WHT}"/><path d="M8 58C8 30 28 12 50 12s42 18 42 46z" fill="${c}"/><circle cx="34" cy="34" r="7" fill="${WHT}"/><circle cx="62" cy="28" r="6" fill="${WHT}"/><circle cx="72" cy="48" r="5" fill="${WHT}"/><circle cx="24" cy="50" r="4" fill="${WHT}"/>`)],
 ['flower','blomst','H',[PNK,RED,PUR,YEL],c=>{let p='';for(let i=0;i<6;i++)p+=`<ellipse cx="50" cy="20" rx="11" ry="15" transform="rotate(${i*60} 50 36)" fill="${c}"/>`;return g(`<path d="M50 50v44" fill="none" stroke="${GRN}" stroke-width="6"/><path d="M50 74c-8-10-20-8-22-4 6 8 16 8 22 4z" fill="${GRN}"/>`+p+`<circle cx="50" cy="36" r="10" fill="${YEL}"/>`)}],
@@ -6641,17 +6642,17 @@ const items=[
 ['starfish','sjøstjerne','S',[ORA,RED,PNK],c=>g(`<path d="M50 6l11 30 33 2-26 20 10 32-28-18-28 18 10-32L6 38l33-2z" fill="${c}"/><circle cx="50" cy="48" r="3" fill="${sh(c,-.35)}"/><circle cx="50" cy="28" r="2.5" fill="${sh(c,-.35)}"/><circle cx="70" cy="44" r="2.5" fill="${sh(c,-.35)}"/><circle cx="30" cy="44" r="2.5" fill="${sh(c,-.35)}"/><circle cx="62" cy="66" r="2.5" fill="${sh(c,-.35)}"/><circle cx="38" cy="66" r="2.5" fill="${sh(c,-.35)}"/>`)],
 ['crab','krabbe','S',[RED,ORA],c=>g(`<path d="M24 66l-14 12M24 74l-10 16M76 66l14 12M76 74l10 16" fill="none" stroke-width="5"/><path d="M24 50l-10-20M76 50l10-20" fill="none" stroke-width="5"/><path d="M8 18c4-10 16-10 18 0l-6 4 8 4c-2 10-18 10-20-8z" fill="${c}"/><path d="M92 18c-4-10-16-10-18 0l6 4-8 4c2 10 18 10 20-8z" fill="${c}"/><ellipse cx="50" cy="64" rx="30" ry="20" fill="${c}"/><path d="M42 44v-10M58 44v-10" fill="none"/><circle cx="42" cy="32" r="5" fill="${WHT}"/><circle cx="58" cy="32" r="5" fill="${WHT}"/><circle cx="42" cy="32" r="2" fill="${O}"/><circle cx="58" cy="32" r="2" fill="${O}"/>`)],
 ['bucket','bøtte','SH',[RED,BLU,YEL,GRN],c=>g(`<path d="M20 34c0-30 60-30 60 0" fill="none" stroke-width="5"/><path d="M16 34h68l-8 56c0 3-3 4-6 4H30c-3 0-6-1-6-4z" fill="${c}"/><ellipse cx="50" cy="34" rx="34" ry="8" fill="${sh(c,-.3)}"/><path d="M22 54h56" fill="none" stroke="${sh(c,.4)}" stroke-width="5"/>`)],
-['ball','ball','LS',[RED,BLU,GRN,PUR],c=>g(`<circle cx="50" cy="54" r="40" fill="${WHT}"/><path d="M50 14a40 40 0 0 1 0 80c-14-10-20-26-20-40s6-30 20-40z" fill="${c}"/><path d="M12 42c26 8 50 8 76 0M12 66c26-8 50-8 76 0" fill="none" stroke="${c}" stroke-width="7"/><circle cx="50" cy="54" r="40" fill="none"/><path d="M30 34a24 24 0 0 1 12-10" fill="none" stroke="#fff" stroke-width="4"/>`)],
-['boat','båt','SL',[RED,BLU,YEL],c=>g(`<path d="M50 10v62" fill="none" stroke-width="4"/><path d="M54 14c20 10 30 30 30 50H54z" fill="${WHT}"/><path d="M46 22C34 32 28 48 28 64h18z" fill="${sh(c,.5)}"/><path d="M6 70h88l-12 22H18z" fill="${c}"/><path d="M50 10l14 6-14 4z" fill="${YEL}"/>`)],
+['ball','ball','LSH',[RED,BLU,GRN,PUR],c=>g(`<circle cx="50" cy="54" r="40" fill="${WHT}"/><path d="M50 14a40 40 0 0 1 0 80c-14-10-20-26-20-40s6-30 20-40z" fill="${c}"/><path d="M12 42c26 8 50 8 76 0M12 66c26-8 50-8 76 0" fill="none" stroke="${c}" stroke-width="7"/><circle cx="50" cy="54" r="40" fill="none"/><path d="M30 34a24 24 0 0 1 12-10" fill="none" stroke="#fff" stroke-width="4"/>`)],
+['boat','båt','SLH',[RED,BLU,YEL],c=>g(`<path d="M50 10v62" fill="none" stroke-width="4"/><path d="M54 14c20 10 30 30 30 50H54z" fill="${WHT}"/><path d="M46 22C34 32 28 48 28 64h18z" fill="${sh(c,.5)}"/><path d="M6 70h88l-12 22H18z" fill="${c}"/><path d="M50 10l14 6-14 4z" fill="${YEL}"/>`)],
 ['parasol','parasoll','S',[RED,BLU,PNK,TEA],c=>g(`<path d="M50 30v64" fill="none" stroke-width="5"/><path d="M4 44C8 18 28 6 50 6s42 12 46 38c-8-6-16-6-22 0-8-6-16-6-24 0-8-6-16-6-24 0-6-6-14-6-22 0z" fill="${c}"/><path d="M26 44C30 24 38 10 50 6c12 4 20 18 24 38" fill="none" stroke="${WHT}" stroke-width="5"/><path d="M26 44C30 24 38 10 50 6c12 4 20 18 24 38" fill="none" stroke-width="2"/>`)],
 ['dice','terning','L',[WHT,RED],c=>{const d=c==WHT?O:WHT;return g(`<path d="M16 34l34-18 34 18v40L50 92 16 74z" fill="${c}"/><path d="M16 34l34 18 34-18M50 52v40" fill="none"/><path d="M50 16l34 18-34 18-34-18z" fill="${sh(c,.3)}"/><circle cx="50" cy="34" r="5" fill="${d}" stroke="none"/><circle cx="28" cy="56" r="4" fill="${d}" stroke="none"/><circle cx="38" cy="74" r="4" fill="${d}" stroke="none"/><circle cx="62" cy="58" r="4" fill="${d}" stroke="none"/><circle cx="72" cy="72" r="4" fill="${d}" stroke="none"/><circle cx="72" cy="56" r="0" fill="${d}"/><circle cx="62" cy="76" r="4" fill="${d}" stroke="none"/><circle cx="72" cy="52" r="0"/>`)}],
 ['teddy','bamse','L',[BRN,'#D9A066',PNK],c=>g(`<circle cx="28" cy="18" r="10" fill="${c}"/><circle cx="72" cy="18" r="10" fill="${c}"/><circle cx="50" cy="32" r="24" fill="${c}"/><ellipse cx="50" cy="72" rx="26" ry="22" fill="${c}"/><circle cx="26" cy="88" r="10" fill="${c}"/><circle cx="74" cy="88" r="10" fill="${c}"/><ellipse cx="50" cy="40" rx="10" ry="7" fill="${sh(c,.45)}"/><circle cx="50" cy="37" r="3" fill="${O}"/><circle cx="41" cy="28" r="3" fill="${O}" stroke="none"/><circle cx="59" cy="28" r="3" fill="${O}" stroke="none"/><ellipse cx="50" cy="74" rx="13" ry="11" fill="${sh(c,.45)}"/>`)],
 ['car','lekebil','L',[RED,BLU,YEL,GRN],c=>g(`<path d="M6 76V58c0-6 4-8 10-8h10l12-18h28l14 18h6c6 0 8 4 8 10v16z" fill="${c}"/><path d="M42 36h10v14H32zM58 36h8l10 14H58z" fill="#BFE3F5"/><circle cx="26" cy="78" r="11" fill="#333"/><circle cx="74" cy="78" r="11" fill="#333"/><circle cx="26" cy="78" r="4" fill="${GRY}"/><circle cx="74" cy="78" r="4" fill="${GRY}"/>`)],
 ['rocket','rakett','LR',[RED,WHT,BLU],c=>g(`<path d="M50 4c16 12 20 34 18 62H32C30 38 34 16 50 4z" fill="${c==WHT?WHT:WHT}"/><path d="M50 4c8 6 12 14 14 22H36c2-8 6-16 14-22z" fill="${c==WHT?RED:c}"/><circle cx="50" cy="40" r="8" fill="#BFE3F5"/><path d="M32 50L18 70v12l14-8zM68 50l14 20v12l-14-8z" fill="${c==WHT?RED:c}"/><path d="M38 66h24l-4 10H42z" fill="${GRY}"/><path d="M42 78c0 8 4 12 8 16 4-4 8-8 8-16z" fill="${ORA}"/>`)],
 ['crown','krone','L',[YEL],c=>g(`<path d="M10 34l20 16 20-30 20 30 20-16-8 50H18z" fill="${c}"/><path d="M18 74h64" fill="none"/><circle cx="50" cy="54" r="6" fill="${RED}"/><circle cx="30" cy="60" r="4" fill="${BLU}"/><circle cx="70" cy="60" r="4" fill="${GRN}"/><circle cx="10" cy="32" r="4" fill="${c}"/><circle cx="50" cy="18" r="4" fill="${c}"/><circle cx="90" cy="32" r="4" fill="${c}"/>`)],
-['kite','drage','L',[RED,BLU,PUR,ORA],c=>g(`<path d="M50 4L82 40 50 74 18 40z" fill="${c}"/><path d="M50 4v70M18 40h64" fill="none"/><path d="M50 4l32 36H50z" fill="${sh(c,.35)}"/><path d="M50 74c-6 6 6 10 0 16s4 6 2 8" fill="none" stroke-width="2.5"/><path d="M44 84l12-4M44 94l12-4" fill="none" stroke="${YEL}" stroke-width="4"/>`)],
-['balloon','ballong','LH',[RED,BLU,YEL,PNK,GRN],c=>g(`<path d="M50 74c-6 8 6 12-2 22" fill="none" stroke-width="2.5"/><path d="M50 4C30 4 18 20 18 38c0 20 18 34 32 36 14-2 32-16 32-36C82 20 70 4 50 4z" fill="${c}"/><path d="M46 74h8l2 6H44z" fill="${c}"/><path d="M32 30c2-8 8-14 14-14" fill="none" stroke="#fff9" stroke-width="5"/>`)],
-['book','bok','LKV',[RED,BLU,GRN,PUR],c=>g(`<path d="M14 18h62c4 0 6 2 6 6v66H20c-4 0-6-2-6-6z" fill="${c}"/><path d="M20 76h62v14H20c-4 0-6-3-6-7s2-7 6-7z" fill="${WHT}"/><path d="M26 30h44v14H26z" fill="${sh(c,.45)}"/><path d="M30 37h36" fill="none" stroke-width="2.5"/>`)],
+['kite','drage','LHS',[RED,BLU,PUR,ORA],c=>g(`<path d="M50 4L82 40 50 74 18 40z" fill="${c}"/><path d="M50 4v70M18 40h64" fill="none"/><path d="M50 4l32 36H50z" fill="${sh(c,.35)}"/><path d="M50 74c-6 6 6 10 0 16s4 6 2 8" fill="none" stroke-width="2.5"/><path d="M44 84l12-4M44 94l12-4" fill="none" stroke="${YEL}" stroke-width="4"/>`)],
+['balloon','ballong','LHS',[RED,BLU,YEL,PNK,GRN],c=>g(`<path d="M50 74c-6 8 6 12-2 22" fill="none" stroke-width="2.5"/><path d="M50 4C30 4 18 20 18 38c0 20 18 34 32 36 14-2 32-16 32-36C82 20 70 4 50 4z" fill="${c}"/><path d="M46 74h8l2 6H44z" fill="${c}"/><path d="M32 30c2-8 8-14 14-14" fill="none" stroke="#fff9" stroke-width="5"/>`)],
+['book','bok','LKVS',[RED,BLU,GRN,PUR],c=>g(`<path d="M14 18h62c4 0 6 2 6 6v66H20c-4 0-6-2-6-6z" fill="${c}"/><path d="M20 76h62v14H20c-4 0-6-3-6-7s2-7 6-7z" fill="${WHT}"/><path d="M26 30h44v14H26z" fill="${sh(c,.45)}"/><path d="M30 37h36" fill="none" stroke-width="2.5"/>`)],
 ['pencil','blyant','LV',[YEL,RED,BLU,GRN],c=>g(`<path d="M28 6h22v64H28z" fill="${c}" transform="rotate(30 50 50)"/><path d="M28 70h22L39 92z" fill="#F2D6B8" transform="rotate(30 50 50)"/><path d="M35 85h8l-4 7z" fill="${O}" transform="rotate(30 50 50)"/><path d="M28 6h22v-6c0-2-2-4-4-4H32c-2 0-4 2-4 4z" fill="${PNK}" transform="rotate(30 50 50)"/><path d="M39 10v58" fill="none" stroke="${sh(c,-.3)}" transform="rotate(30 50 50)"/>`)],
 ['star','stjerne','RL',[YEL,ORA],c=>g(`<path d="M50 6l13 28 31 4-23 21 6 31-27-15-27 15 6-31L6 38l31-4z" fill="${c}"/><path d="M38 42c2-4 6-6 10-6" fill="none" stroke="#fff9" stroke-width="4"/>`)],
 ['planet','planet','R',[ORA,TEA,PUR,PNK],c=>g(`<circle cx="50" cy="50" r="28" fill="${c}"/><path d="M30 40c10-4 30-4 40 4M28 58c14 4 30 4 44-2" fill="none" stroke="${sh(c,-.25)}" stroke-width="5"/><path d="M22 56C6 64 4 72 12 74c12 4 46-8 70-24 14-10 18-20 6-20-4 0-8 1-12 2" fill="none" stroke-width="8"/><path d="M22 56C6 64 4 72 12 74c12 4 46-8 70-24 14-10 18-20 6-20-4 0-8 1-12 2" fill="none" stroke="${YEL}" stroke-width="4"/>`)],
@@ -6660,126 +6661,531 @@ const items=[
 ['satellite','satellitt','R',[GRY,YEL],c=>g(`<path d="M4 34l22-12 12 22-22 12zM96 66L74 78 62 56l22-12z" fill="${BLU}"/><path d="M15 28l12 22M85 72L73 50" fill="none" stroke="#BFE3F5" stroke-width="2"/><path d="M38 44l24 12" fill="none" stroke-width="5"/><rect x="38" y="36" width="24" height="28" rx="4" fill="${c}" transform="rotate(-28 50 50)"/><path d="M56 30c8-10 18-10 22-6" fill="none"/><circle cx="56" cy="30" r="4" fill="${RED}"/>`)],
 ['moon','måne','R',[YEL,'#E8E4D8'],c=>g(`<path d="M64 6A44 44 0 1 0 94 72 36 36 0 1 1 64 6z" fill="${c}"/><circle cx="40" cy="44" r="6" fill="${sh(c,-.2)}"/><circle cx="52" cy="72" r="4" fill="${sh(c,-.2)}"/><circle cx="30" cy="66" r="3" fill="${sh(c,-.2)}"/>`)],
 ['robot','robot','RLV',[GRY,BLU,RED],c=>g(`<path d="M50 4v10" fill="none"/><circle cx="50" cy="4" r="3" fill="${RED}"/><rect x="26" y="14" width="48" height="32" rx="8" fill="${c}"/><circle cx="40" cy="30" r="6" fill="${YEL}"/><circle cx="60" cy="30" r="6" fill="${YEL}"/><rect x="22" y="50" width="56" height="34" rx="6" fill="${c}"/><rect x="38" y="58" width="24" height="12" rx="3" fill="${sh(c,-.4)}"/><path d="M22 58L8 72M78 58l14 14" fill="none" stroke-width="6"/><path d="M34 84v10M66 84v10" fill="none" stroke-width="7"/>`)],
-['clock','klokke','KVL',[RED,BLU,YEL,GRN],c=>g(`<path d="M20 22l-8-8M80 22l8-8" fill="none" stroke-width="6"/><circle cx="18" cy="14" r="9" fill="${c}"/><circle cx="82" cy="14" r="9" fill="${c}"/><circle cx="50" cy="54" r="38" fill="${c}"/><circle cx="50" cy="54" r="29" fill="${WHT}"/><path d="M50 54V34M50 54l14 8" fill="none" stroke-width="4"/><path d="M26 90l8-8M74 90l-8-8" fill="none" stroke-width="5"/>`)],
+['clock','klokke','KVLR',[RED,BLU,YEL,GRN],c=>g(`<path d="M20 22l-8-8M80 22l8-8" fill="none" stroke-width="6"/><circle cx="18" cy="14" r="9" fill="${c}"/><circle cx="82" cy="14" r="9" fill="${c}"/><circle cx="50" cy="54" r="38" fill="${c}"/><circle cx="50" cy="54" r="29" fill="${WHT}"/><path d="M50 54V34M50 54l14 8" fill="none" stroke-width="4"/><path d="M26 90l8-8M74 90l-8-8" fill="none" stroke-width="5"/>`)],
 ['cheese','ost','K',[YEL],c=>g(`<path d="M8 50L76 18l16 22v40H8z" fill="${c}"/><path d="M8 50h84" fill="none"/><path d="M8 50L76 18l16 22z" fill="${sh(c,.35)}"/><circle cx="30" cy="66" r="7" fill="${sh(c,-.25)}"/><circle cx="62" cy="70" r="5" fill="${sh(c,-.25)}"/><circle cx="78" cy="60" r="4" fill="${sh(c,-.25)}"/>`)],
 ['bread','brød','K',['#C98A47'],c=>g(`<path d="M8 76c-4-30 12-46 42-46s46 16 42 46c0 8-4 12-10 12H18C12 88 8 84 8 76z" fill="${c}"/><path d="M28 44l-6 14M46 40l-4 16M64 40l-2 16M80 46l-2 14" fill="none" stroke="${sh(c,.45)}" stroke-width="5"/>`)],
 ['cactus','kaktus','HK',[GRN],c=>g(`<path d="M30 74h40l-6 20H36z" fill="${ORA}"/><path d="M40 74V26a10 10 0 0 1 20 0v48z" fill="${c}"/><path d="M40 54H28a8 8 0 0 1-8-8V36a6 6 0 0 1 12 0v6h8M60 46h8v-8a6 6 0 0 1 12 0v10a8 8 0 0 1-8 8H60" fill="${c}"/><path d="M50 22v48" fill="none" stroke="${sh(c,-.3)}" stroke-width="2.5"/>`)],
 ['heart','hjerte','L',[RED,PNK,PUR],c=>g(`<path d="M50 90C20 68 6 52 6 34 6 18 18 8 30 8c10 0 16 6 20 14 4-8 10-14 20-14 12 0 24 10 24 26 0 18-14 34-44 56z" fill="${c}"/><path d="M20 30c0-6 4-10 10-10" fill="none" stroke="#fff9" stroke-width="5"/>`)],
-['lantern','lykt','V',[RED,GRN,BLU],c=>g(`<path d="M38 12c0-10 24-10 24 0" fill="none" stroke-width="4"/><path d="M30 18h40l-4 10H34z" fill="${c}"/><path d="M34 28h32v50H34z" fill="${YEL}"/><path d="M34 28v50M50 28v50M66 28v50" fill="none"/><path d="M26 78h48l-4 14H30z" fill="${c}"/>`)],
-['duck','and','SL',[YEL],c=>g(`<path d="M14 64c0-10 10-14 20-12 4-12 2-24 14-30 14-6 28 4 26 18l14 4-14 6c-4 6-10 8-14 10 18-2 30-4 30 10 0 14-18 22-40 22S14 80 14 64z" fill="${c}"/><path d="M74 40l14 4-14 6z" fill="${ORA}"/><circle cx="60" cy="34" r="4" fill="${O}"/><path d="M30 66c10 4 24 4 32-2" fill="none" stroke="${sh(c,-.3)}"/>`)],
-['bell','bjelle','LK',[YEL,GRY],c=>g(`<circle cx="50" cy="12" r="6" fill="${c}"/><path d="M50 18c-18 0-26 14-26 30 0 18-4 26-14 32h80c-10-6-14-14-14-32 0-16-8-30-26-30z" fill="${c}"/><circle cx="50" cy="86" r="8" fill="${sh(c,-.3)}"/><path d="M34 42c0-8 4-12 10-14" fill="none" stroke="#fff9" stroke-width="5"/>`)],
-['umbrella','paraply','HL',[BLU,RED,PUR,YEL],c=>g(`<path d="M50 30v52c0 10-14 10-14 0" fill="none" stroke-width="5"/><path d="M4 46C8 22 26 8 50 8s42 14 46 38c-6-6-18-6-23 0-6-6-17-6-23 0-6-6-17-6-23 0-5-6-17-6-23 0z" fill="${c}"/><path d="M27 46c2-18 10-32 23-38 13 6 21 20 23 38" fill="none"/>`)],
-['hat','hatt','LV',[PUR,'#333',RED],c=>g(`<path d="M28 70V24c0-6 4-8 10-8h24c6 0 10 2 10 8v46z" fill="${c}"/><ellipse cx="50" cy="74" rx="44" ry="12" fill="${c}"/><path d="M28 58h44v10H28z" fill="${YEL}"/>`)],
+['lantern','lykt','VRSH',[RED,GRN,BLU],c=>g(`<path d="M38 12c0-10 24-10 24 0" fill="none" stroke-width="4"/><path d="M30 18h40l-4 10H34z" fill="${c}"/><path d="M34 28h32v50H34z" fill="${YEL}"/><path d="M34 28v50M50 28v50M66 28v50" fill="none"/><path d="M26 78h48l-4 14H30z" fill="${c}"/>`)],
+['duck','and','SLH',[YEL],c=>g(`<path d="M14 64c0-10 10-14 20-12 4-12 2-24 14-30 14-6 28 4 26 18l14 4-14 6c-4 6-10 8-14 10 18-2 30-4 30 10 0 14-18 22-40 22S14 80 14 64z" fill="${c}"/><path d="M74 40l14 4-14 6z" fill="${ORA}"/><circle cx="60" cy="34" r="4" fill="${O}"/><path d="M30 66c10 4 24 4 32-2" fill="none" stroke="${sh(c,-.3)}"/>`)],
+['bell','bjelle','LKS',[YEL,GRY],c=>g(`<circle cx="50" cy="12" r="6" fill="${c}"/><path d="M50 18c-18 0-26 14-26 30 0 18-4 26-14 32h80c-10-6-14-14-14-32 0-16-8-30-26-30z" fill="${c}"/><circle cx="50" cy="86" r="8" fill="${sh(c,-.3)}"/><path d="M34 42c0-8 4-12 10-14" fill="none" stroke="#fff9" stroke-width="5"/>`)],
+['umbrella','paraply','HLS',[BLU,RED,PUR,YEL],c=>g(`<path d="M50 30v52c0 10-14 10-14 0" fill="none" stroke-width="5"/><path d="M4 46C8 22 26 8 50 8s42 14 46 38c-6-6-18-6-23 0-6-6-17-6-23 0-6-6-17-6-23 0-5-6-17-6-23 0z" fill="${c}"/><path d="M27 46c2-18 10-32 23-38 13 6 21 20 23 38" fill="none"/>`)],
+['hat','hatt','LVSH',[PUR,'#333',RED],c=>g(`<path d="M28 70V24c0-6 4-8 10-8h24c6 0 10 2 10 8v46z" fill="${c}"/><ellipse cx="50" cy="74" rx="44" ry="12" fill="${c}"/><path d="M28 58h44v10H28z" fill="${YEL}"/>`)],
 ['sock','sokk','L',[RED,BLU,GRN,PUR],c=>g(`<path d="M30 6h34v50l16 14c8 8 6 22-6 24H50c-8 0-12-4-14-8L30 70z" fill="${c}"/><path d="M30 6h34v14H30z" fill="${WHT}"/><path d="M30 32h34M30 44h34" fill="none" stroke="${WHT}" stroke-width="5"/><path d="M58 92c-2-8 4-16 14-16" fill="none" stroke="${WHT}" stroke-width="6"/>`)],
 ['strawberry','jordbær','KH',[RED],c=>g(`<path d="M50 94C26 78 14 56 18 40c4-14 18-16 32-14 14-2 28 0 32 14 4 16-8 38-32 54z" fill="${c}"/><path d="M26 30l10-14 6 10 8-14 8 14 6-10 10 14c-10 6-38 6-48 0z" fill="${GRN}"/><g fill="${YEL}" stroke="none"><circle cx="34" cy="46" r="2.5"/><circle cx="50" cy="42" r="2.5"/><circle cx="66" cy="46" r="2.5"/><circle cx="42" cy="58" r="2.5"/><circle cx="58" cy="58" r="2.5"/><circle cx="50" cy="72" r="2.5"/><circle cx="36" cy="66" r="2"/><circle cx="64" cy="66" r="2"/></g>`)],
 ['cherry','kirsebær','KH',[RED],c=>g(`<path d="M30 70C34 40 46 20 62 8M70 66C70 40 66 20 62 8" fill="none" stroke="${GRN}" stroke-width="4"/><path d="M62 8c10-4 20 2 22 10-10 4-18 0-22-10z" fill="${GRN}"/><circle cx="30" cy="74" r="18" fill="${c}"/><circle cx="70" cy="72" r="18" fill="${c}"/><path d="M22 68c2-4 4-6 8-6M62 66c2-4 4-6 8-6" fill="none" stroke="#fff9" stroke-width="4"/>`)],
 ['egg','egg','K',[WHT,'#E7C9A0'],c=>g(`<path d="M50 8C30 8 16 40 16 62c0 20 16 32 34 32s34-12 34-32C84 40 70 8 50 8z" fill="${c}"/><path d="M32 40c2-10 8-18 14-20" fill="none" stroke="#fff" stroke-width="5"/>`)],
-['tin','boks','VK',[RED,BLU,GRN],c=>g(`<path d="M22 18h56v70c0 4-12 8-28 8s-28-4-28-8z" fill="${GRY}"/><path d="M22 32h56v44H22z" fill="${c}"/><ellipse cx="50" cy="18" rx="28" ry="8" fill="${sh(GRY,.35)}"/><circle cx="50" cy="54" r="10" fill="${WHT}"/><path d="M22 32h56M22 76h56" fill="none"/>`)],
+['tin','boks','VKR',[RED,BLU,GRN],c=>g(`<path d="M22 18h56v70c0 4-12 8-28 8s-28-4-28-8z" fill="${GRY}"/><path d="M22 32h56v44H22z" fill="${c}"/><ellipse cx="50" cy="18" rx="28" ry="8" fill="${sh(GRY,.35)}"/><circle cx="50" cy="54" r="10" fill="${WHT}"/><path d="M22 32h56M22 76h56" fill="none"/>`)],
 ['spoon','sleiv','K',[BRN,GRY],c=>g(`<ellipse cx="50" cy="26" rx="18" ry="22" fill="${c}"/><ellipse cx="50" cy="26" rx="10" ry="13" fill="${sh(c,-.25)}"/><path d="M44 46h12l-2 46h-8z" fill="${c}"/>`)],
 ['sun','sol','R',[YEL,ORA],c=>{let p='';for(let i=0;i<12;i++)p+=`<path d="M50 4l6 14H44z" transform="rotate(${i*30} 50 50)" fill="${ORA}"/>`;return g(p+`<circle cx="50" cy="50" r="28" fill="${c}"/><circle cx="41" cy="45" r="3" fill="${O}" stroke="none"/><circle cx="59" cy="45" r="3" fill="${O}" stroke="none"/><path d="M40 58c6 6 14 6 20 0" fill="none"/>`)}],
 ['comet','komet','R',[TEA,YEL,PNK],c=>g(`<path d="M56 44L6 10l12 26L4 40l20 14L8 64l44-4z" fill="${sh(c,.4)}"/><circle cx="66" cy="58" r="24" fill="${c}"/><circle cx="58" cy="52" r="5" fill="${sh(c,-.3)}"/><circle cx="74" cy="66" r="4" fill="${sh(c,-.3)}"/>`)],
 ['brush','pensel','LV',[RED,BLU,YEL,PUR],c=>g(`<rect x="44" y="40" width="12" height="54" rx="5" fill="${BRN}"/><path d="M42 30h16v12H42z" fill="${GRY}"/><path d="M42 30c0-12 2-20 8-26 6 6 8 14 8 26z" fill="${c}"/>`)],
-['cup','glass','K',['#BFE3F5'],c=>g(`<path d="M24 12h52l-8 80H32z" fill="${c}"/><path d="M28 44h44l-4 48H32z" fill="${ORA}"/><path d="M34 20l2 60" fill="none" stroke="#fff" stroke-width="4"/>`)],
+['cup','glass','KS',['#BFE3F5'],c=>g(`<path d="M24 12h52l-8 80H32z" fill="${c}"/><path d="M28 44h44l-4 48H32z" fill="${ORA}"/><path d="M34 20l2 60" fill="none" stroke="#fff" stroke-width="4"/>`)],
 ['blocks','byggekloss','L',[RED,BLU,YEL,GRN],c=>g(`<rect x="14" y="34" width="72" height="58" rx="4" fill="${c}"/><rect x="22" y="22" width="16" height="14" rx="3" fill="${c}"/><rect x="42" y="22" width="16" height="14" rx="3" fill="${c}"/><rect x="62" y="22" width="16" height="14" rx="3" fill="${c}"/><path d="M14 46h72" fill="none" stroke="${sh(c,-.3)}"/>`)],
 ['shovel','spade','SH',[RED,BLU,GRN],c=>g(`<path d="M46 6h8v50h-8z" fill="${BRN}"/><path d="M38 4h24v8H38z" fill="${c}"/><path d="M30 54h40v18c0 12-8 22-20 22S30 84 30 72z" fill="${c}"/>`)],
+['saw','sag','V',[RED,BLU,ORA],c=>g(`<path d="M30 40L92 62v14l-8-6-2 8-8-8-2 8-8-9-2 8-8-9-2 8-8-9-2 8-8-10z" fill="${GRY}"/><path d="M6 30c0-8 6-12 14-10l16 6c6 2 8 8 4 14L30 62c-4 6-12 6-16 0z" fill="${c}"/><ellipse cx="22" cy="42" rx="7" ry="9" fill="${sh(c,-.5)}"/>`)],
+['pliers','tang','V',[RED,BLU,YEL],c=>g(`<path d="M44 44L30 90c-2 6-12 4-10-4l12-46z" fill="${c}"/><path d="M56 44l14 46c2 6 12 4 10-4L68 40z" fill="${c}"/><path d="M36 48L50 8c2-4 8-2 8 2L46 50zM64 48L50 8c-2-4-8-2-8 2l12 40z" fill="${GRY}"/><circle cx="50" cy="44" r="6" fill="${sh(GRY,-.4)}"/>`)],
+['screw','skrue','V',[GRY,YEL,ORA],c=>g(`<path d="M42 30h16l-2 50-6 14-6-14z" fill="${c}"/><path d="M42 42l16 6M42 54l15 6M43 66l13 6" fill="none" stroke="${sh(c,-.4)}"/><path d="M26 14h48c4 0 6 4 4 8l-6 10H28l-6-10c-2-4 0-8 4-8z" fill="${c}"/><path d="M40 21h20" fill="none" stroke-width="5"/>`)],
+['toolbox','verktøykasse','V',[RED,BLU,GRN],c=>g(`<path d="M34 40V28c0-4 4-8 8-8h16c4 0 8 4 8 8v12" fill="none" stroke-width="6"/><rect x="8" y="40" width="84" height="54" rx="6" fill="${c}"/><path d="M8 58h84" fill="none"/><rect x="42" y="52" width="16" height="14" rx="3" fill="${YEL}"/>`)],
+['horseshoe','hestesko','V',[GRY,'#6b7078'],c=>g(`<path d="M22 92C6 60 8 10 50 10s44 50 28 82H62c12-30 12-60-12-60S26 62 38 92z" fill="${c}"/><g fill="${O}" stroke="none"><circle cx="21" cy="62" r="3"/><circle cx="27" cy="34" r="3"/><circle cx="50" cy="21" r="3"/><circle cx="73" cy="34" r="3"/><circle cx="79" cy="62" r="3"/></g>`)],
+['magnet','magnet','VLR',[RED,BLU],c=>g(`<path d="M14 50a36 36 0 0 1 72 0v42H64V50a14 14 0 0 0-28 0v42H14z" fill="${c}"/><path d="M14 74h22v18H14zM64 74h22v18H64z" fill="${WHT}"/>`)],
+['battery','batteri','VLR',[GRN,ORA,BLU],c=>g(`<rect x="40" y="6" width="20" height="10" rx="2" fill="${GRY}"/><rect x="26" y="14" width="48" height="80" rx="7" fill="${c}"/><path d="M26 38h48V21a7 7 0 0 0-7-7H33a7 7 0 0 0-7 7z" fill="${sh(GRY,-.55)}"/><path d="M54 46L40 66h10l-4 16 14-20H50z" fill="${YEL}"/>`)],
+['pot','gryte','K',[RED,BLU,GRY,TEA],c=>g(`<path d="M12 46H2M88 46h10" fill="none" stroke-width="7"/><path d="M12 36h76v40c0 10-8 18-18 18H30c-10 0-18-8-18-18z" fill="${c}"/><path d="M30 30c8-10 32-10 40 0z" fill="${sh(c,.3)}"/><path d="M8 34h84" fill="none" stroke-width="7"/><circle cx="50" cy="17" r="5" fill="${O}"/><path d="M24 48v22" fill="none" stroke="#fff8" stroke-width="5"/>`)],
+['cupcake','muffins','KL',[PNK,WHT,'#8B5A3C'],c=>g(`<path d="M22 58h56l-8 36H30z" fill="${BLU}"/><path d="M36 60l3 32M50 60v34M64 60l-3 32" fill="none" stroke="${sh(BLU,-.3)}"/><path d="M16 58c-6-12 4-20 12-18 0-14 14-22 24-14 10-8 24 2 22 14 10-2 16 10 10 18z" fill="${c}"/><circle cx="50" cy="20" r="8" fill="${RED}"/>`)],
+['lemon','sitron','K',[YEL],c=>g(`<path d="M10 56c0-22 18-36 40-36 16 0 28 6 34 16l10 2-4 10c0 24-18 40-40 40-18 0-30-6-36-16L4 68z" fill="${c}"/><path d="M28 44c4-8 12-12 20-12" fill="none" stroke="#fff9" stroke-width="5"/>`)],
+['icecream','is','SK',[PNK,'#8B5A3C',WHT,GRN],c=>g(`<path d="M30 50h40L50 96z" fill="#E0A85A"/><path d="M36 60l20 14M46 78l16-16M33 52l30 20" fill="none" stroke="#a87a3c" stroke-width="2.5"/><path d="M24 50c-4-24 10-42 26-42s30 18 26 42z" fill="${c}"/><path d="M36 30c2-8 8-12 14-12" fill="none" stroke="#fff9" stroke-width="5"/>`)],
+['donut','smultring','K',[PNK,'#8B5A3C',WHT],c=>g(`<ellipse cx="50" cy="56" rx="42" ry="34" fill="#D9A066"/><path d="M10 52c0-18 18-30 40-30s40 12 40 30c-6 8-12 2-18 8s-12 0-20 6-14-6-22 0-14-6-20-14z" fill="${c}"/><ellipse cx="50" cy="50" rx="13" ry="9" fill="#7a5630"/><path d="M28 38l6 4M66 34l6-2M74 50l4 6M30 54l-2 6M48 30h6" fill="none" stroke="${YEL}" stroke-width="4"/>`)],
+['pumpkin','gresskar','HK',[ORA],c=>g(`<path d="M46 28c0-10 2-18 8-22l8 4c-4 4-6 8-6 18z" fill="${GRN}"/><ellipse cx="50" cy="60" rx="44" ry="34" fill="${c}"/><ellipse cx="50" cy="60" rx="24" ry="34" fill="${sh(c,.15)}"/><ellipse cx="50" cy="60" rx="8" ry="34" fill="${c}"/>`)],
+['ladybug','marihøne','H',[RED,ORA,YEL],c=>g(`<path d="M30 30l-8-12M70 30l8-12M14 50H4M14 70H4M86 50h10M86 70h10" fill="none"/><circle cx="50" cy="30" r="18" fill="${O}"/><path d="M50 30c24 0 38 16 38 34S72 94 50 94 12 82 12 64s14-34 38-34z" fill="${c}"/><path d="M50 30v64" fill="none"/><g fill="${O}" stroke="none"><circle cx="32" cy="52" r="6"/><circle cx="68" cy="52" r="6"/><circle cx="30" cy="74" r="5"/><circle cx="70" cy="74" r="5"/></g><circle cx="43" cy="24" r="3" fill="${WHT}" stroke="none"/><circle cx="57" cy="24" r="3" fill="${WHT}" stroke="none"/>`)],
+['bee','bie','H',[YEL],c=>g(`<ellipse cx="38" cy="30" rx="16" ry="22" fill="#DDF1F8" transform="rotate(-20 38 30)"/><ellipse cx="62" cy="28" rx="14" ry="20" fill="#DDF1F8" transform="rotate(20 62 28)"/><ellipse cx="48" cy="62" rx="36" ry="26" fill="${c}"/><path d="M34 40c-4 14-4 32 0 44M54 38c4 16 4 34 0 48" fill="none" stroke-width="8"/><circle cx="74" cy="56" r="4" fill="${O}" stroke="none"/><path d="M12 62H2" fill="none" stroke-width="5"/>`)],
+['acorn','eikenøtt','H',['#C98A47',ORA],c=>g(`<path d="M24 44c0 30 12 50 26 50s26-20 26-50z" fill="${c}"/><path d="M16 46c0-18 14-28 34-28s34 10 34 28z" fill="#6b4425"/><path d="M50 18c0-6 2-10 6-12" fill="none" stroke-width="5"/><path d="M28 32l8 8M44 24l6 10M62 26l-2 10M74 34l-8 6" fill="none" stroke="#9A6235" stroke-width="2.5"/><path d="M36 58c0 10 4 18 8 24" fill="none" stroke="#fff7" stroke-width="5"/>`)],
+['birdhouse','fuglekasse','H',[BLU,YEL,WHT,GRN],c=>g(`<rect x="44" y="76" width="12" height="20" fill="${BRN}"/><path d="M22 40h56v40H22z" fill="${c}"/><path d="M10 44L50 8l40 36-8 6-32-28-32 28z" fill="${RED}"/><circle cx="50" cy="54" r="10" fill="${O}"/><path d="M50 70v6" fill="none" stroke-width="5"/>`)],
+['anchor','anker','S',[GRY,'#5B6470',BLU],c=>g(`<circle cx="50" cy="16" r="9" fill="none" stroke-width="13"/><path d="M50 26v60M28 40h44M12 58c4 20 18 30 38 30s34-10 38-30" fill="none" stroke-width="14"/><circle cx="50" cy="16" r="9" fill="none" stroke="${c}" stroke-width="6"/><path d="M50 26v60M28 40h44M12 58c4 20 18 30 38 30s34-10 38-30" fill="none" stroke="${c}" stroke-width="7"/>`)],
+['lifebuoy','livbøye','S',[RED,ORA,BLU],c=>`<g fill="none"><circle cx="50" cy="52" r="31" stroke="${WHT}" stroke-width="22"/><circle cx="50" cy="52" r="31" stroke="${c}" stroke-width="22" stroke-dasharray="24.35 24.35"/><circle cx="50" cy="52" r="42" stroke="${O}" stroke-width="3.5"/><circle cx="50" cy="52" r="20" stroke="${O}" stroke-width="3.5"/></g>`],
+['flipflop','sandal','S',[PNK,TEA,YEL,BLU],c=>g(`<path d="M50 6c18 0 26 14 24 30-2 12-6 18-4 32 2 16-6 26-20 26s-22-10-20-26c2-14-2-20-4-32C24 20 32 6 50 6z" fill="${c}"/><path d="M50 26L30 54M50 26l20 28" fill="none" stroke-width="10"/><path d="M50 26L30 54M50 26l20 28" fill="none" stroke="${sh(c,-.45)}" stroke-width="4"/><circle cx="50" cy="26" r="4" fill="${O}"/>`)],
+['sunglasses','solbriller','S',[RED,BLU,PUR,'#333'],c=>g(`<path d="M44 46c4-5 8-5 12 0M8 44L3 32M92 44l5-12" fill="none" stroke-width="5"/><path d="M8 44c0-4 8-6 18-6s18 2 18 6c0 14-6 24-18 24S8 58 8 44zM56 44c0-4 8-6 18-6s18 2 18 6c0 14-6 24-18 24S56 58 56 44z" fill="${c}"/><path d="M16 46l6 12M64 46l6 12" fill="none" stroke="#fff8" stroke-width="4"/>`)],
+['sandcastle','sandslott','S',['#E8C98A'],c=>g(`<path d="M10 94V60h10v-8h8v8h10V40h-6V28h6v6h8v-6h8v6h8v-6h6v12h-6v20h10v-8h8v8h10v34z" fill="${c}"/><path d="M42 94V76c0-10 16-10 16 0v18z" fill="${sh(c,-.4)}"/><path d="M50 28V8" fill="none"/><path d="M50 8l16 6-16 6z" fill="${RED}"/>`)],
+['drum','tromme','L',[RED,BLU,GRN],c=>g(`<path d="M14 34v40c0 10 16 18 36 18s36-8 36-18V34z" fill="${c}"/><path d="M14 46l18 34 18-30 18 30 18-34" fill="none" stroke="${WHT}" stroke-width="3"/><ellipse cx="50" cy="34" rx="36" ry="14" fill="${WHT}"/><path d="M14 74c0 10 16 18 36 18s36-8 36-18" fill="none" stroke="${YEL}" stroke-width="6"/><path d="M30 8l24 24M74 6L56 30" fill="none" stroke="${BRN}" stroke-width="5"/>`)],
+['top','snurrebass','L',[RED,BLU,PUR,GRN],c=>g(`<rect x="45" y="4" width="10" height="24" rx="4" fill="${BRN}"/><path d="M10 40c0-10 18-16 40-16s40 6 40 16c0 12-24 30-36 54h-8C34 70 10 52 10 40z" fill="${c}"/><path d="M12 44c20 10 56 10 76 0" fill="none" stroke="${YEL}" stroke-width="6"/><path d="M24 58c16 6 36 6 52 0" fill="none" stroke="${WHT}" stroke-width="4"/>`)],
+['train','tog','L',[BLU,GRN,PUR],c=>g(`<rect x="16" y="20" width="14" height="22" fill="${O}"/><path d="M8 40h50V22h32v54H8z" fill="${c}"/><rect x="64" y="30" width="18" height="16" rx="2" fill="#BFE3F5"/><path d="M8 76l-6 12h14z" fill="${GRY}"/><circle cx="26" cy="80" r="12" fill="${RED}"/><circle cx="52" cy="80" r="12" fill="${RED}"/><circle cx="78" cy="80" r="12" fill="${RED}"/><path d="M26 80h52" fill="none"/>`)],
+['alien','romvesen','R',[GRN,PUR,TEA],c=>g(`<path d="M30 20L22 6M70 20l8-14" fill="none"/><circle cx="22" cy="6" r="4" fill="${YEL}"/><circle cx="78" cy="6" r="4" fill="${YEL}"/><path d="M36 64h28l6 30H30z" fill="${c}"/><path d="M36 72L20 84M64 72l16 12" fill="none" stroke-width="6"/><path d="M50 12c24 0 38 14 38 30S70 70 50 70 12 58 12 42 26 12 50 12z" fill="${c}"/><ellipse cx="35" cy="40" rx="9" ry="12" fill="${O}" transform="rotate(-20 35 40)"/><ellipse cx="65" cy="40" rx="9" ry="12" fill="${O}" transform="rotate(20 65 40)"/><path d="M44 58c4 3 8 3 12 0" fill="none"/>`)],
+['telescope','teleskop','R',[BLU,RED,PUR],c=>g(`<path d="M50 56L30 94M50 56l20 38M50 56v38" fill="none" stroke-width="5"/><path d="M10 50l56-34 12 20-56 34z" fill="${c}"/><path d="M66 16l14-8 12 20-14 8z" fill="${GRY}"/><path d="M10 50l-6 4 8 14 10-4z" fill="${sh(c,-.4)}"/><circle cx="50" cy="56" r="6" fill="${YEL}"/>`)],
+['crystal','krystall','R',[PUR,TEA,PNK,BLU],c=>g(`<path d="M14 56l12-10 8 48H18zM86 62l-10-8-8 40h14z" fill="${sh(c,.2)}"/><path d="M50 4l22 30-8 60H36l-8-60z" fill="${c}"/><path d="M50 4L28 34l22 10z" fill="${sh(c,.45)}"/><path d="M50 44v50M28 34l22 10 22-10" fill="none" stroke="${sh(c,-.35)}"/>`)],
+['flag','flagg','RSL',[RED,BLU,GRN,ORA],c=>g(`<path d="M22 6v88" fill="none" stroke-width="6"/><path d="M24 12c14-8 26 8 40 0s20-4 26-2v40c-8-4-14-4-26 2s-26-8-40 0z" fill="${c}"/><circle cx="22" cy="6" r="5" fill="${YEL}"/>`)],
+['rock','månestein','R',['#8C8377','#6F7B8A','#A0705A'],c=>g(`<path d="M22 30l26-16 30 8 14 26-10 30-30 14-32-10L8 56z" fill="${c}"/><circle cx="40" cy="42" r="9" fill="${sh(c,-.3)}"/><circle cx="66" cy="60" r="7" fill="${sh(c,-.3)}"/><circle cx="36" cy="70" r="5" fill="${sh(c,-.3)}"/><path d="M48 16l6 10M78 24l-8 6" fill="none" stroke="${sh(c,.4)}" stroke-width="2.5"/>`)],
 ];
 const IT=items.map(([id,name,th,cols,svg])=>({id,name,th,cols,svg}));
+// rough shape of every thing: 16 rows of 16 bits (4 hex digits a row) over the 100x100 box. Made by a script from
+// the drawings above; a thing with no entry counts as a disc. Used to tell how much of a thing can still be seen.
+/*MK*/const MK={hammer:'000000007ff87ffc7fee7fe4018001800180018003c003c003c003c003c00000',wrench:'00003c003c003c003c003e001f000f8007c003e001f000f8007c003c001c0000',screwdriver:'018001800180018001800180018003c007e007e007e007e003c003c003c003c0',gear:'000003c013c83ffc3ffc1ff81ff87ffe7ffe7ffe1ff81ff83ffc1bd803c00180',nut:'00000000018007e01ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff807e003c00000',anvil:'00000000000000007ff87ffe7ffe3ff00fe00fe007c007c01fe01fe00fe00000',bulb:'000007e00ff01ff81ff81ff81ff80ff00ff007e003c003c003c003c001800000',paintcan:'0000000007e01ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff80000',key:'000000003e007e007f007f007f003f001f8003c003e001f001f800f800f80000',mug:'00000240028004801ff03ff83ffc3ff63ff23ffe3ffc3ff03ff01ff01ff00000',teapot:'000000000180018003c207e60ffe7ffc7ff8dff85ff87ff81ff00ff003c00000',apple:'000000b000f800f01ff81ff83ffc3ffc3ffc3ffc3ffc3ffc1ff80ff007e00000',pear:'008000e001c003c003c003c007e00ff01ff81ff81ff83ffc1ff81ff80ff00000',banana:'00000000300030003c003c003c003c001c001e000f000f8007fe01fc00300000',carrot:'0000066007c007e00ff00ff00ff00ff007e007e007e003c003c003c001800000',fish:'00000000004000e007f09ff8fffcfffefffefffc9ffc0ff803e0000000000000',bird:'00000000000000c007f00ff01ff81ffe1ffe1ff81ff81ff00fe007c002000000',mushroom:'000000000ff01ff83ffc3ffc7ffe7ffe7ffe7ffe07e007e007e007e007e003c0',flower:'018003c00ff01ff81ff80ff01ff81ff81ff003c007800f800780018001800000',leaf:'0000001c00fe03fc07fc0ffc0ffc1ffc1ff83ff83ff03ff03fc03f8018000000',snail:'00000000000003000fc71fe73ff73ffe3fff3fff3fff1fff1fff7fff7ffe0000',wateringcan:'0000000000000fc0084218673ffe3ffc3ffc3ff83ff03ff03ff03ff03ff00000',butterfly:'0000000000007a5e7ffe7ffe7ffe3ffc07e00ff01ff81ff81ff81c3800000000',shell:'0000000007e00ff01ff83ffc3ffc3ffc3ffc1ff80ff007e003c0018003c00180',starfish:'000001800180018003c00ff07ffe3ffc1ff80ff00ff00ff00e701c3810080000',crab:'0000300c781e700e7bde33cc324c1ff81ff81ff81ff83ffc7ffe23c420040000',bucket:'000003c00e7018181ff83ffc3ffc3ffc1ff81ff81ff81ff81ff81ff81ff80000',ball:'0000000007e01ff81ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc1ff80ff00000',boat:'0000008000c001e003f007f807f80ffc0ffc0ffc0ffc7ffe7ffe3ffc3ffc0000',parasol:'01800ff03ffc3ffc7ffe7ffeffff018001800180018001800180018001800000',dice:'00000000018007e01ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff807e001800000',teddy:'00001ff83ffc1ff81ff80ff00ff007e007e00ff00ff01ff81ff83ffc3ffc1c38',car:'0000000000000000000007e007f00ff87ffe7ffe7ffe7ffe7ffe3c3c18180000',rocket:'0180018003c007e007e007e007e007e00ff00ff01ff83ffc3bdc03c001800000',crown:'0000000001800180418263c677ee7ffe3ffc3ffc3ffc3ffc3ffc1ff800000000',kite:'0080018003c007e00ff01ff81ff81ff80ff007e003c001800180018001800000',balloon:'03c00ff00ff01ff81ff83ffc3ffc1ff81ff80ff00ff003c00180000000000000',book:'000000003ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ff80000',pencil:'00f001f001f003e007e007c00f800f801f001f001e001c001800000000000000',star:'00000180018003c003c03ffc7ffe3ffc1ff80ff00ff00ff00ff01c3800000000',planet:'00000000000003c007fe0fff1ffb1ffe1ffc7ff86ff0ffe07bc0000000000000',ufo:'00000000000003c007e007e00ff07ffe7ffe7ffe3ffc0ff00420081008100000',helmet:'000007e00ff01ff83ffc3ffc7ffe7ffe7ffe7ffe3ffc3ffc1ff81ff81ff80000',satellite:'000000000000183878c0fdc07fc07fcc33fe03fe01bf001e0018000000000000',moon:'00c007c00f801f003f003e003f003f003f003f003f803ff61ffe0ffc07f80000',robot:'018001000ff00ff00ff00ff00ff00ff01ff83ffc7ffe5ffa1ff80ff004200420',clock:'300c781e7bde3ffc1ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff80ff00ff00000',cheese:'000000000000003800fc07fe1ffe7ffe7ffe7ffe7ffe7ffe7ffe000000000000',bread:'000000000000000003c01ff83ffc3ffc7ffe7ffe7ffe7ffe7ffe7ffe1ff80000',cactus:'00000000018003c00bc01fd81ff81ff81ff803c003c007e007e007e007e00000',heart:'00001e783ffc7ffe7ffe7ffe7ffe7ffe7ffe3ffc1ff80ff007e003c001800000',lantern:'0180024007e007e007e007e007e007e007e007e007e007e00ff00ff00ff00000',duck:'00000000000001e003f003f007fc07fc1ff03ffc3ffe3ffe3ffc1ffc07f00000',bell:'00000180018007e00ff00ff01ff81ff81ff81ff81ff83ffc7ffe03c001800000',umbrella:'000007e01ff83ffc7ffe7ffeffff899101800180018001800180078003000000',hat:'0000000007e00ff00ff00ff00ff00ff00ff00ff03ffc7ffe7ffe1ff800000000',sock:'07c00fe00fe00fe00fe00fe00fe00fe00fe00ff00ff80ff807fc07fc03f80000',strawberry:'0000000005a007e00ff01ff83ffc3ffc3ffc1ff81ff80ff00ff007e001800000',cherry:'0000007800bc0128032002200620041004383e7c3ffc3ffc3ffc3f7c1e380000',egg:'000003c007e00ff01ff81ff81ff83ffc3ffc3ffc3ffc3ffc1ff81ff807e00000',tin:'000007e01ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff807e0',spoon:'018003c007e007e007e007e007e003c001800180018001800180018001800000',sun:'000009900db00ff07ffe3ffc1ff87ffe7ffe1ff83ffc7ffe0ff00db009900000',comet:'00004000600070003c003e70fffc7ffc1ffe3ffe63fe01fc00f8002000000000',brush:'00000180018003c003c003c003c0018001800180018001800180018001800000',cup:'00000ff01ff80ff00ff00ff00ff00ff00ff00ff00ff00ff00ff007e007e00000',blocks:'0000000000001ff81ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc0000',shovel:'03c003c001800180018001800180018007e00ff00ff00ff00ff007e003c00000',saw:'00000000000078007e007e007e007f807ff03ffe3ffe03fe001c000000000000',pliers:'000003c00180018003c003c007e00ff00e700e700c301c381c381c3818180000',screw:'000000001ff81ff80ff00ff003c003c003c003c0038001800180018001800000',toolbox:'00000000000007e0042004207ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe0000',horseshoe:'000003c00ff01ff83ffc3ffc3c3c381c381c381c381c3c3c3c3c3c3c1c380000',magnet:'0000000007e00ff01ff83ffc3e7c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c0000',battery:'000003c00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00000',pot:'00000000018003c00ff07ffe7ffeffff7ffe7ffe7ffe7ffe3ffc3ffc3ffc0000',cupcake:'00000000018003e007f00ff01ffc3ffc3ffc3ffc1ff80ff00ff00ff00ff00000',lemon:'00000000000007e01ff83ffc3ffe7ffe7ffe7ffefffc7ffc3ff80ff001000000',icecream:'000003c007e00ff00ff01ff81ff81ff80ff007e007e003c003c0018001800000',donut:'00000000000007e01ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc0ff003c00000',pumpkin:'000000c001c001800ff01ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc0ff00000',ladybug:'0000000003c017e80ff00ff01ff83ffc7ffe3ffc3ffc7ffe3ffc1ff80ff00000',bee:'00000e701ff81ff81ff81ff01ff03ff83ffcfffc7ffc3ffc1ff80fe001800000',acorn:'0000008001800ff01ff83ffc3ffc3ffc1ff80ff00ff00ff00ff007e003c00000',birdhouse:'0000018003c007e00ff01c383ffc3ffc1ff81ff81ff81ff81ff8018001800180',anchor:'03c003c007e003c003c00ff01ff80ff061866186718e718e3ffc1ff80ff00000',lifebuoy:'000003c00ff01ff83ffc7ffe7c3e781e781e7c3e7c3e3ffc3ffc1ff80ff00000',flipflop:'000007e00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff007e007e00000',sunglasses:'000000000000000000008001ffff7ffe7e7e7e7e3c3c00000000000000000000',sandcastle:'000000c000e0008005a007e007e003c01bd87ffe7ffe7ffe7ffe7ffe7ffe0180',drum:'00000c1006200ff03ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc0ff00000',top:'01800180018003c01ff83ffc7ffe7ffe3ffc1ff80ff00ff007e003c001800000',train:'000000000000387e387e387e7ffe7ffe7ffe7ffe7ffe7ffe7ffefffefddc0000',alien:'100818180ff01ff83ffc3ffc3ffc3ffc3ffc1ff80ff007e01ff81fe80ff00000',telescope:'00000008003c00fe01fe07fc1ff03fc0ff807f80798013c007e005a00db00000',crystal:'0000018003c007e007e00ff00ff01ff03ff83ffc3ffc3ffc3ffc3ffc3ffc0000',flag:'38001e3e1ffe1ffe1ffe1ffe1ffe1ffe1be01000100010001000100010001000',rock:'0000000003c007f81ffc1ffc3ffe3ffe7ffe7ffe7ffc3ffc3ff81ff003c00000'};/*KM*/
 
-// ---- places: background art + where things may lie ----
-// zones: shelf = things stand on the line y (bottom), size capped by h; area = things scattered inside the box
-const R=(x,y,w,h,f,ex='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${ex}/>`;
-function shelfArt(x,y,w,c){return R(x,y,w,18,c,`stroke="${O}" stroke-width="4" rx="3"`)+R(x+20,y+18,14,26,sh(c,-.25),`stroke="${O}" stroke-width="3"`)+R(x+w-34,y+18,14,26,sh(c,-.25),`stroke="${O}" stroke-width="3"`)}
+// ---- scene kit: a place is built from layers, far to near. Each layer has furniture art, the surfaces
+// things lie on, and maybe front art (the near wall of a crate) drawn over the things of that layer ----
+const N=v=>Math.round(v*10)/10;
+const R=(x,y,w,h,f,ex='')=>`<rect x="${N(x)}" y="${N(y)}" width="${N(w)}" height="${N(h)}" fill="${f}" ${ex}/>`;
+const P=(p,f,ex='')=>`<path d="M${p.map(q=>N(q[0])+' '+N(q[1])).join('L')}z" fill="${f}" ${ex}/>`;
+const E=(cx,cy,rx,ry,f,ex='')=>`<ellipse cx="${N(cx)}" cy="${N(cy)}" rx="${N(rx)}" ry="${N(ry)}" fill="${f}" ${ex}/>`;
+const LN=(d,c,w,ex='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${ex}/>`;
+const K4=`stroke="${O}" stroke-width="4" stroke-linejoin="round"`,K3=`stroke="${O}" stroke-width="3" stroke-linejoin="round"`;
+// flF = where the floor starts (share of the height). Sizes down the picture use u so a scene fits any height.
+function mk(W,H,flF){
+  const u=H/1600,vx=W/2,vy=-H*.6,fl=H*flF,L=[];let cur;
+  const X=f=>W*f,Y=f=>H*f;
+  // a point moved dy towards the back of the room slides towards the vanishing point
+  const px=(x,y,dy)=>vx+(x-vx)*(1-dy/(y-vy));
+  // how big things are at floor height y: small at the back wall, big at the front edge
+  const dF=y=>.66+.64*Math.max(0,Math.min(1,(y-fl)/(H-fl)));
+  const B={W,H,u,L,fl,X,Y,px,dF,bx:0,
+   layer(){cur={art:'',front:'',surfs:[],occ:[]};L.push(cur);return B},
+   a(s){cur.art+=s;return B},f(s){cur.front+=s;return B},
+   // occ: a shape that hides things of the layers behind it (fr: also the things of its own layer)
+   occ(p,fr){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const q of p){x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1])}cur.occ.push({p,fr:fr?1:0,l:L.length-1,x0,y0,x1,y1});return B},
+   orect(x,y,w,h,fr){return B.occ([[x,y],[x+w,y],[x+w,y+h],[x,y+h]],fr)},
+   oell(cx,cy,rx,ry,fr){const p=[];for(let i=0;i<12;i++)p.push([cx+rx*Math.cos(i*Math.PI/6),cy+ry*Math.sin(i*Math.PI/6)]);return B.occ(p,fr)},
+   // surf: t 'stand' = things stand with their foot in the band y..y+h (x2,w2 = its far edge, x,w = its near edge),
+   // t 'area' = things hang or float anywhere in the box. d = thing scale (d2 at the far edge), hr = head room,
+   // pile = thrown together, lie = some have toppled over, only / not = which things may be here
+   surf(o){o.l=L.length-1;if(o.d2==null)o.d2=o.d;if(o.x2==null){o.x2=o.x;o.w2=o.w}cur.surfs.push(o);return o},
+   top(g,o){return B.surf(Object.assign({t:'stand',x:g.x+8,w:g.w-16,y:g.y+3*u,h:g.h-5*u,x2:g.x2+8,w2:g.w2-16},o))},
+   fxl(y){return B.bx?Math.max(0,vx-(vx-B.bx)*(y-vy)/(fl-vy)):0},
+   ground(y0,y1,o){const a=B.fxl(y0)+12,b=B.fxl(y1)+12;return B.surf(Object.assign({t:'stand',y:y0,h:y1-y0,x2:a,w2:W-2*a,x:b,w:W-2*b,d2:dF(y0),d:dF(y1),rot:1,lie:1},o))},
+   wall(c,kind,c2){let s=R(0,0,W,fl,c);c2=c2||sh(c,-.1);
+     if(kind=='planks')for(let x=0;x<W;x+=64)s+=LN(`M${x} 0V${N(fl)}`,c2,3);
+     if(kind=='stripes')for(let x=0;x<W;x+=80)s+=R(x,0,40,fl,c2);
+     if(kind=='bricks')for(let y=0,i=0;y<fl;y+=38*u,i++){s+=LN(`M0 ${N(y)}H${W}`,c2,2.5);for(let x=(i%2)*45;x<W;x+=90)s+=LN(`M${x} ${N(y)}v${N(38*u)}`,c2,2.5)}
+     cur.art+=s+R(0,fl-16*u,W,16*u,sh(c,-.35),K3);return B},
+   sides(bx,c){B.bx=bx;const ye=vy+(fl-vy)*vx/(vx-bx);let s='';
+     for(const m of[0,1]){const q=x=>m?W-x:x;s+=P([[q(0),0],[q(bx),0],[q(bx),fl],[q(0),ye]],c,K4);
+       for(let k=1;k<4;k++){const t=k/4;s+=LN(`M${N(q(0))} ${N(ye*t)}L${N(q(bx))} ${N(fl*t)}`,sh(c,-.14),2.5)}}
+     cur.art+=s;for(const m of[0,1])B.surf({t:'area',x:m?W-bx+6:6,w:bx-12,y:fl*.07,h:fl*.8,d:.66,rot:.5,f:.8});return B},
+   floor(c,kind,c2){c2=c2||sh(c,-.08);let s=R(0,fl,W,H-fl,c);const xa=(xb,y)=>vx+(xb-vx)*(y-vy)/(H-vy);
+     const n=7,ys=[];for(let i=0;i<=n;i++)ys.push(fl+(H-fl)*Math.pow(i/n,1.45));
+     if(kind=='tiles'){const xs=[];for(let i=-10;i<=10;i++)xs.push(vx+i*W*.105);
+       for(let j=0;j<n;j++)for(let i=0;i<xs.length-1;i++)if((i+j)%2)s+=P([[xa(xs[i],ys[j]),ys[j]],[xa(xs[i+1],ys[j]),ys[j]],[xa(xs[i+1],ys[j+1]),ys[j+1]],[xa(xs[i],ys[j+1]),ys[j+1]]],c2)}
+     if(kind=='boards'){for(let i=-14;i<=14;i++){const xb=vx+i*W*.075;s+=LN(`M${N(xa(xb,fl))} ${N(fl)}L${N(xb)} ${H}`,c2,3)}
+       for(let j=1;j<n;j++)for(let i=-14;i<14;i++)if((i*7+j*3)%5==0){const xb=vx+i*W*.075;s+=LN(`M${N(xa(xb,ys[j]))} ${N(ys[j])}L${N(xa(xb+W*.075,ys[j]))} ${N(ys[j])}`,c2,3)}}
+     cur.art+=s+(kind=='bare'?'':LN(`M0 ${N(fl)}H${W}`,O,4));return B},
+   // box: front face x,y,w,h and a top face going dep back. Returns the top, to put things on with top()
+   box(x,y,w,h,dep,c,o={}){const x2=px(x,y,dep),x3=px(x+w,y,dep),t=[[x,y],[x+w,y],[x3,y-dep],[x2,y-dep]];
+     let s=(o.sh===0?'':E(x+w/2,y+h,w*.54,12*u,'#000','opacity=".2"'))+P(t,o.top||sh(c,.28),K4)+R(x,y,w,h,c,K4+(o.r?` rx="${o.r}"`:''));
+     if(o.slats)for(let i=1;i<=o.slats;i++)s+=LN(`M${N(x)} ${N(y+h*i/(o.slats+1))}h${N(w)}`,sh(c,-.3),3);
+     if(o.posts)s+=R(x,y,12,h,sh(c,-.15),K3)+R(x+w-12,y,12,h,sh(c,-.15),K3);
+     if(o.doors){const dw=(w-10)/o.doors;for(let i=0;i<o.doors;i++)s+=R(x+8+i*dw,y+8*u,dw-6,h-16*u,sh(c,.16),K3+' rx="4"')+E(x+8+i*dw+(i%2?14:dw-20),y+h*.5,4,4,'#F5C631',K3)}
+     if(o.drawers){const dw=(w-10)/o.drawers;for(let i=0;i<o.drawers;i++)s+=R(x+8+i*dw,y+8*u,dw-6,h*.4,sh(c,.16),K3+' rx="4"')+R(x+8+i*dw+dw*.3,y+8*u+h*.15,dw*.34,6*u,'#3a3a3a')+R(x+8+i*dw,y+h*.55,dw-6,h*.37,sh(c,.16),K3+' rx="4"')}
+     cur.art+=s;B.occ(t);B.orect(x,y,w,h);return{x,y:y-dep,w,h:dep,x2,w2:x3-x2}},
+   shelf(x,y,w,c){const g=B.box(x,y,w,9*u,13*u,c,{sh:0});cur.art+=P([[x+24,y+9*u],[x+40,y+9*u],[x+24,y+30*u]],sh(c,-.3),K3)+P([[x+w-24,y+9*u],[x+w-40,y+9*u],[x+w-24,y+30*u]],sh(c,-.3),K3);return g},
+   table(x,y,w,dep,lh,c,o={}){const th=14*u,lw=16,x2=px(x,y,dep),x3=px(x+w,y,dep),t=[[x,y],[x+w,y],[x3,y-dep],[x2,y-dep]],yF=y+th+lh,dk=sh(c,-.4);
+     let s=P([[x,yF],[x+w,yF],[x3,yF-dep],[x2,yF-dep]],'#000','opacity=".16"')
+       +R(x2+4,y-dep+th,lw*.8,lh,dk,K3)+R(x3-4-lw*.8,y-dep+th,lw*.8,lh,dk,K3)
+       +R(x+14,y+th,w-28,20*u,sh(c,-.25),K3)+P(t,o.top||o.cloth||sh(c,.25),K4)+R(x,y,w,th,o.cloth||c,K4)
+       +R(x+6,y+th,lw,lh,sh(c,-.15),K3)+R(x+w-6-lw,y+th,lw,lh,sh(c,-.15),K3);
+     if(o.cloth){const n=Math.round(w/70),st=w/n;let d=`M${N(x)} ${N(y)}h${N(w)}v${N(34*u)}`;for(let i=0;i<n;i++)d+=`q${N(-st/2)} ${N(16*u)} ${N(-st)} 0`;s+=`<path d="${d}z" fill="${o.cloth}" ${K4}/>`+LN(`M${N(x+6)} ${N(y+20*u)}h${N(w-12)}`,o.trim||'#E0483E',4)}
+     cur.art+=s;B.occ(t);B.orect(x,y,w,th+20*u);B.orect(x+6,y,lw,th+lh);B.orect(x+w-6-lw,y,lw,th+lh);return{x,y:y-dep,w,h:dep,x2,w2:x3-x2}},
+   // open shelves seen from the front; every board is a surface
+   cabinet(x,y,w,h,rows,c,o={}){const g=B.box(x,y,w,h,14*u,c,{sh:o.sh}),ix=x+11,iw=w-22,iy=y+11*u,ih=h-22*u,cols=o.cols||1;
+     let s=R(ix,iy,iw,ih,o.inn||sh(c,-.55),K3);
+     for(let i=1;i<=rows;i++){const yb=iy+ih*i/rows;
+       s+=P([[ix,yb],[ix+iw,yb],[ix+iw-8,yb-10*u],[ix+8,yb-10*u]],sh(c,.18),K3);if(i<rows)s+=R(ix,yb,iw,7*u,c,K3);
+       for(let k=0;k<cols;k++){const cw=iw/cols;B.surf({t:'stand',x:ix+k*cw+8,w:cw-16,y:yb-9*u,h:7*u,x2:ix+k*cw+12,w2:cw-24,d:o.d,hr:ih/rows-10*u})}}
+     for(let k=1;k<cols;k++)s+=R(ix+iw*k/cols-5,iy,10,ih,c,K3);
+     cur.art+=s;return g},
+   // open crate: things are thrown in, its front wall is drawn over their feet
+   crate(x,y,w,h,dep,c,o={}){const x2=px(x,y,dep),x3=px(x+w,y,dep),t=[[x,y],[x+w,y],[x3,y-dep],[x2,y-dep]];
+     cur.art+=E(x+w/2,y+h,w*.54,12*u,'#000','opacity=".2"')+P(t,sh(c,-.62),K4)+P([[x2+3,y-dep+2],[x3-3,y-dep+2],[x3-6,y-dep*.55],[x2+6,y-dep*.55]],sh(c,-.42));
+     let s=R(x,y,w,h,c,K4);for(let i=1;i<3;i++)s+=LN(`M${N(x)} ${N(y+h*i/3)}h${N(w)}`,sh(c,-.3),3);
+     s+=R(x,y,13,h,sh(c,-.15),K3)+R(x+w-13,y,13,h,sh(c,-.15),K3);
+     cur.front+=s;B.occ(t);B.orect(x,y,w,h,1);
+     return B.surf({t:'stand',x:x+16,w:w-32,x2:x2+16,w2:x3-x2-32,y:y-dep*.7,h:dep*.7+h*.22,pile:1,d:o.d,only:o.only,not:o.not})},
+   basket(cx,y,w,h,c,o={}){const rx=w/2,ry=Math.min(w*.16,h*.5),x0=cx-rx,x1=cx+rx,in_=w*.1;
+     cur.art+=E(cx,y+h,rx*.9,12*u,'#000','opacity=".2"')+E(cx,y,rx,ry,sh(c,-.62),K4);
+     let s=`<path d="M${N(x0)} ${N(y)}A${N(rx)} ${N(ry)} 0 0 0 ${N(x1)} ${N(y)}L${N(x1-in_)} ${N(y+h-10*u)}Q${N(cx)} ${N(y+h+ry*.7)} ${N(x0+in_)} ${N(y+h-10*u)}z" fill="${c}" ${K4}/>`;
+     for(let i=1;i<=(o.kind=='staves'?2:3);i++){const t=i/(o.kind=='staves'?3:4),k=in_*t,yy=y+(h-10*u)*t+ry*.25;s+=LN(`M${N(x0+k+3)} ${N(yy)}Q${N(cx)} ${N(yy+ry*1.7)} ${N(x1-k-3)} ${N(yy)}`,o.kind=='staves'?'#5B6470':sh(c,-.3),o.kind=='staves'?7:3)}
+     if(o.kind=='staves')for(let i=-2;i<=2;i++)s+=LN(`M${N(cx+i*rx*.36)} ${N(y+ry*Math.sqrt(1-i*i*.13))}L${N(cx+i*(rx-in_)*.36)} ${N(y+h-4*u)}`,sh(c,-.3),2.5);
+     s+=LN(`M${N(x0)} ${N(y)}A${N(rx)} ${N(ry)} 0 0 0 ${N(x1)} ${N(y)}`,O,11)+LN(`M${N(x0)} ${N(y)}A${N(rx)} ${N(ry)} 0 0 0 ${N(x1)} ${N(y)}`,sh(c,.3),5);
+     cur.front+=s;B.oell(cx,y,rx,ry);B.occ([[x0,y+ry*.45],[x1,y+ry*.45],[x1-in_,y+h],[x0+in_,y+h]],1);
+     return B.surf({t:'stand',x:x0+rx*.32,w:rx*1.36,y:y-ry*.6,h:ry*.6+h*.24,pile:1,d:o.d,only:o.only,not:o.not})},
+   lamp(x,y,len,c){cur.art+=LN(`M${N(x)} ${N(y)}v${N(len)}`,O,4)+E(x,y+len+30*u,15,10*u,'#FFE9A0',K3)+P([[x-13,y+len],[x+13,y+len],[x+38,y+len+30*u],[x-38,y+len+30*u]],c,K4);return B},
+   window(x,y,w,h,o={}){const f=o.c||'#F4EBD8';
+     let s=R(x,y,w,h,f,K4+' rx="6"')+R(x+10,y+10*u,w-20,h-20*u,o.sky||'#BFE3F5',K3)+E(x+w*.34,y+h*.34,w*.16,h*.07,'#fff')+E(x+w*.66,y+h*.62,w*.13,h*.06,'#fff')
+       +R(x+w/2-4,y+10*u,8,h-20*u,f,K3)+R(x+10,y+h/2-4*u,w-20,8*u,f,K3);
+     if(o.cur)for(const m of[0,1]){const q=v=>N(m?x+w-v:x+v);s+=`<path d="M${q(-6)} ${N(y-4*u)}H${q(w*.36)}Q${q(w*.3)} ${N(y+h*.5)} ${q(w*.08)} ${N(y+h*.86)}H${q(-6)}z" fill="${o.cur}" ${K4}/>`}
+     if(o.cur)s+=LN(`M${N(x-14)} ${N(y-5*u)}h${N(w+28)}`,O,6);
+     cur.art+=s;return B.box(x-12,y+h+2*u,w+24,9*u,12*u,f,{sh:0})},
+   frame(x,y,w,h,c,k){cur.art+=R(x,y,w,h,c,K4)+R(x+9,y+9*u,w-18,h-18*u,k?'#F6E7B8':'#CFE8F3',K3)+(k?E(x+w/2,y+h/2,w*.2,h*.22,'#E66A9E',K3):P([[x+12,y+h-10*u],[x+w*.4,y+h*.35],[x+w*.6,y+h*.6],[x+w*.74,y+h*.45],[x+w-12,y+h-10*u]],'#5DAE4B',K3));return B},
+   bunting(x0,y,x1,sag,cols){const n=Math.round((x1-x0)/62);let s=LN(`M${N(x0)} ${N(y)}Q${N((x0+x1)/2)} ${N(y+sag*2)} ${N(x1)} ${N(y)}`,O,3);
+     for(let i=0;i<n;i++){const t=(i+.5)/n,xx=x0+(x1-x0)*t,yy=y+sag*4*t*(1-t);s+=P([[xx-20,yy],[xx+20,yy],[xx,yy+44*u]],cols[i%cols.length],K3)}
+     cur.art+=s;return B},
+   rug(x,y,w,h,c,c2){const q=(k)=>{const a=x+w*k,b=x+w*(1-k),yt=y+h*k*1.6,yb=y+h-h*k*1.6;return[[px(a,y+h,y+h-yt),yt],[px(b,y+h,y+h-yt),yt],[px(b,y+h,y+h-yb),yb],[px(a,y+h,y+h-yb),yb]]};
+     cur.art+=P(q(0),c,K4)+P(q(.07),c2,K3)+P(q(.16),c,K3);return B},
+   rugE(cx,cy,rx,ry,cols){let s='';cols.forEach((c,i)=>{const k=1-i/cols.length;s+=E(cx,cy,rx*k,ry*k,c,i?K3:K4)});cur.art+=s;return B},
+  };
+  return B}
+// ---- the places ----
+const AIR=['bird','butterfly','balloon','kite','bee'],WET=['fish','boat','duck','lifebuoy'],SKY=['star','planet','ufo','satellite','moon','sun','comet','rocket','rock'];
+const WOOD='#A9713F';
+// the near edge of every place: a ledge right under the viewer with the biggest things on it
+const ledge=(B,c,top)=>B.box(-20,B.Y(.957),B.W+40,B.Y(.06),B.Y(.052),c,{sh:0,top});
 const places=[
-{id:'V',name:'Verkstedet',short:'Verksted',bg(W,H){
-  const fl=H*.78;let s=R(0,0,W,H,'#6B5442');
-  for(let y=0;y<fl;y+=70)s+=R(0,y,W,70,(y/70)%2?'#715A47':'#6B5442')+`<path d="M0 ${y}H${W}" stroke="#4f3d30" stroke-width="3"/>`;
-  // pegboard
-  s+=R(W*.08,H*.05,W*.84,H*.22,'#C8A878',`stroke="${O}" stroke-width="5" rx="8"`);
-  for(let y=H*.07;y<H*.26;y+=34)for(let x=W*.1;x<W*.91;x+=34)s+=`<circle cx="${x}" cy="${y}" r="4" fill="#8f7350"/>`;
-  s+=`<rect x="${W*.36}" y="${H*.31}" width="${W*.28}" height="${H*.1}" rx="8" fill="#3B6E8F" stroke="${O}" stroke-width="5"/><path d="M${W*.5} ${H*.31}v${H*.1}M${W*.36} ${H*.36}h${W*.28}" stroke="${O}" stroke-width="4"/>`;
-  s+=shelfArt(W*.04,H*.42,W*.42,'#A0703F')+shelfArt(W*.54,H*.42,W*.42,'#A0703F')+shelfArt(W*.04,H*.57,W*.92,'#A0703F');
-  s+=R(0,fl,W,H-fl,'#4a4440')+`<path d="M0 ${fl}H${W}" stroke="${O}" stroke-width="6"/>`;
-  for(let x=0;x<W;x+=120)s+=`<path d="M${x} ${fl}l-40 ${H-fl}" stroke="#3d3834" stroke-width="3"/>`;
-  s+=R(W*.03,H*.7,W*.94,22,'#B5813F',`stroke="${O}" stroke-width="5" rx="4"`)+R(W*.06,H*.7+22,24,H*.3,'#8a5e2c',`stroke="${O}" stroke-width="4"`)+R(W*.91,H*.7+22,24,H*.3,'#8a5e2c',`stroke="${O}" stroke-width="4"`);
-  return s},
- zones:(W,H)=>[{t:'area',x:W*.1,y:H*.06,w:W*.8,h:H*.2},{t:'shelf',x:W*.06,y:H*.42,w:W*.38,h:H*.09},{t:'shelf',x:W*.56,y:H*.42,w:W*.38,h:H*.09},{t:'shelf',x:W*.06,y:H*.57,w:W*.88,h:H*.1},{t:'shelf',x:W*.05,y:H*.7,w:W*.9,h:H*.1},{t:'area',x:W*.02,y:H*.79,w:W*.96,h:H*.2}]},
-{id:'H',name:'Hagen',short:'Hage',bg(W,H){
-  const gy=H*.36;let s=`<defs><linearGradient id="srSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC3E8"/><stop offset="1" stop-color="#CBEAF5"/></linearGradient></defs>`+R(0,0,W,gy+10,'url(#srSky)');
-  s+=`<path d="M0 ${gy}C${W*.25} ${gy-120} ${W*.5} ${gy-40} ${W*.7} ${gy-90}S${W} ${gy-60} ${W} ${gy}z" fill="#7FB55A" stroke="${O}" stroke-width="4"/>`;
-  for(const[x,y,k]of[[.18,.07,1],[.7,.12,.8],[.45,.04,.6]])s+=`<g fill="#fff" stroke="${O}" stroke-width="3"><ellipse cx="${W*x}" cy="${H*y}" rx="${70*k}" ry="${26*k}"/><ellipse cx="${W*x+30*k}" cy="${H*y-16*k}" rx="${40*k}" ry="${24*k}"/></g>`;
-  s+=R(0,gy,W,H-gy,'#69A847');
-  for(let i=0;i<60;i++){const x=(i*157)%W,y=gy+((i*263)%(H-gy));s+=`<path d="M${x} ${y}l6-16 6 16" fill="none" stroke="#4f8a33" stroke-width="3"/>`}
-  // fence
-  const fy=gy+H*.02;s+=R(0,fy+30,W,14,'#E9DCC2',`stroke="${O}" stroke-width="3"`)+R(0,fy+90,W,14,'#E9DCC2',`stroke="${O}" stroke-width="3"`);
-  for(let x=10;x<W;x+=60)s+=`<path d="M${x} ${fy+130}V${fy+12}l20-18 20 18V${fy+130}z" fill="#F4EBD8" stroke="${O}" stroke-width="3"/>`;
-  s+=`<path d="M${W*.3} ${H}C${W*.35} ${H*.75} ${W*.6} ${H*.65} ${W*.55} ${gy+150}" fill="none" stroke="#C9AE7E" stroke-width="80" stroke-linecap="round"/>`;
-  return s},
- zones:(W,H)=>[{t:'area',x:W*.04,y:H*.03,w:W*.92,h:H*.24,only:['bird','butterfly','balloon','kite','leaf']},{t:'shelf',x:W*.02,y:H*.38+12,w:W*.96,h:H*.07},{t:'area',x:W*.02,y:H*.47,w:W*.96,h:H*.52}]},
-{id:'K',name:'Kjøkkenet',short:'Kjøkken',bg(W,H){
-  let s=R(0,0,W,H,'#F3E9D2');
-  for(let y=H*.3;y<H*.62;y+=50)for(let x=0;x<W;x+=50)s+=R(x,y,50,50,((x+y)/50)%2?'#D9EDF0':'#EAF5F6',`stroke="#b9cdd0" stroke-width="2"`);
-  s+=R(W*.04,H*.02,W*.92,H*.26,'#B9824A',`stroke="${O}" stroke-width="5" rx="8"`)+R(W*.07,H*.04,W*.86,H*.22,'#8a5a2b',`stroke="${O}" stroke-width="3"`);
-  s+=shelfArt(W*.07,H*.13,W*.86,'#C99A62')+shelfArt(W*.07,H*.25,W*.86,'#C99A62');
-  s+=`<rect x="${W*.62}" y="${H*.33}" width="${W*.3}" height="${H*.14}" rx="10" fill="#BFE3F5" stroke="${O}" stroke-width="5"/><path d="M${W*.77} ${H*.33}v${H*.14}M${W*.62} ${H*.4}h${W*.3}" stroke="${O}" stroke-width="4"/>`;
-  s+=R(0,H*.6,W,24,'#9AA3AB',`stroke="${O}" stroke-width="5"`)+R(0,H*.6+24,W,H*.4,'#C36B48');
-  for(let x=0;x<W;x+=W/4)s+=R(x+10,H*.65,W/4-20,H*.12,'#D88660',`stroke="${O}" stroke-width="4" rx="6"`)+`<circle cx="${x+W/8}" cy="${H*.665}" r="7" fill="${GRY}" stroke="${O}" stroke-width="3"/>`;
-  s+=R(0,H*.8,W,H*.2,'#E2D3B0');for(let x=0;x<W;x+=80)for(let y=H*.8;y<H;y+=80)s+=R(x,y,80,80,(x+y)/80%2?'#E2D3B0':'#CDBB95');
-  s+=`<path d="M0 ${H*.8}H${W}" stroke="${O}" stroke-width="5"/>`;
-  return s},
- zones:(W,H)=>[{t:'shelf',x:W*.09,y:H*.13,w:W*.82,h:H*.08},{t:'shelf',x:W*.09,y:H*.25,w:W*.82,h:H*.1},{t:'area',x:W*.03,y:H*.3,w:W*.56,h:H*.28},{t:'shelf',x:W*.04,y:H*.6,w:W*.92,h:H*.12},{t:'area',x:W*.02,y:H*.81,w:W*.96,h:H*.18}]},
-{id:'S',name:'Stranden',short:'Strand',bg(W,H){
-  const sy=H*.42;let s=R(0,0,W,H*.2,'#8FD3F0')+R(0,H*.2,W,sy-H*.2,'#2E8FC4');
-  for(let y=H*.22;y<sy;y+=46)for(let x=(y/46%2)*40;x<W;x+=80)s+=`<path d="M${x} ${y}q20-10 40 0" fill="none" stroke="#7cc4e6" stroke-width="4"/>`;
-  s+=`<path d="M0 ${sy}C${W*.3} ${sy-40} ${W*.6} ${sy+30} ${W} ${sy-20}V${H}H0z" fill="#F1D79A" stroke="${O}" stroke-width="5"/><path d="M0 ${sy+20}C${W*.3} ${sy-20} ${W*.6} ${sy+50} ${W} ${sy}" fill="none" stroke="#fff" stroke-width="10" opacity=".7"/>`;
-  for(let i=0;i<70;i++)s+=`<circle cx="${(i*211)%W}" cy="${sy+60+((i*337)%(H-sy-60))}" r="3" fill="#d8b96f"/>`;
-  s+=`<ellipse cx="${W*.75}" cy="${H*.7}" rx="${W*.2}" ry="${H*.05}" fill="#E4C27A" stroke="${O}" stroke-width="4"/>`;
-  return s},
- zones:(W,H)=>[{t:'area',x:W*.03,y:H*.02,w:W*.94,h:H*.15,only:['bird','balloon','kite']},{t:'area',x:W*.02,y:H*.2,w:W*.96,h:H*.2,only:['fish','boat','duck','ball','crab','starfish','shell','bucket']},{t:'area',x:W*.02,y:H*.46,w:W*.96,h:H*.53,not:['fish','boat']}]},
-{id:'L',name:'Lekerommet',short:'Lekerom',bg(W,H){
-  const fl=H*.66;let s=R(0,0,W,fl,'#7E6BB5');
-  for(let x=0;x<W;x+=60)s+=R(x,0,30,fl,'#8A78C0');
-  s+=`<rect x="${W*.58}" y="${H*.04}" width="${W*.34}" height="${H*.14}" rx="10" fill="#BFE3F5" stroke="${O}" stroke-width="5"/><path d="M${W*.75} ${H*.04}v${H*.14}M${W*.58} ${H*.11}h${W*.34}" stroke="${O}" stroke-width="4"/>`;
-  s+=shelfArt(W*.05,H*.18,W*.46,'#E3A64A')+shelfArt(W*.05,H*.33,W*.9,'#E3A64A')+shelfArt(W*.05,H*.48,W*.9,'#E3A64A');
-  s+=R(0,fl,W,H-fl,'#B98A5A');for(let y=fl;y<H;y+=40)s+=`<path d="M0 ${y}H${W}" stroke="#9a7046" stroke-width="3"/>`;
-  s+=`<ellipse cx="${W*.5}" cy="${H*.84}" rx="${W*.46}" ry="${H*.12}" fill="#E0483E" stroke="${O}" stroke-width="5"/><ellipse cx="${W*.5}" cy="${H*.84}" rx="${W*.34}" ry="${H*.08}" fill="#F5C631"/><ellipse cx="${W*.5}" cy="${H*.84}" rx="${W*.2}" ry="${H*.045}" fill="#3C7DD9"/>`;
-  s+=`<path d="M0 ${fl}H${W}" stroke="${O}" stroke-width="6"/>`;
-  return s},
- zones:(W,H)=>[{t:'shelf',x:W*.07,y:H*.18,w:W*.42,h:H*.1},{t:'shelf',x:W*.07,y:H*.33,w:W*.86,h:H*.11},{t:'shelf',x:W*.07,y:H*.48,w:W*.86,h:H*.11},{t:'area',x:W*.02,y:H*.67,w:W*.96,h:H*.32}]},
-{id:'R',name:'Verdensrommet',short:'Rommet',bg(W,H){
-  let s=`<defs><radialGradient id="srNeb" cx=".3" cy=".4" r=".7"><stop offset="0" stop-color="#3a2a6e"/><stop offset="1" stop-color="#0c0f24"/></radialGradient></defs>`+R(0,0,W,H,'url(#srNeb)');
-  for(let i=0;i<160;i++)s+=`<circle cx="${(i*397)%W}" cy="${(i*613)%H}" r="${1+(i%3)}" fill="#fff" opacity="${.4+(i%5)/10}"/>`;
-  s+=`<circle cx="${W*.85}" cy="${H*.12}" r="${W*.2}" fill="#E07A4A" stroke="${O}" stroke-width="5"/><path d="M${W*.68} ${H*.1}q${W*.17} ${H*.03} ${W*.34} 0" stroke="#c45f32" stroke-width="12" fill="none"/>`;
-  s+=`<path d="M0 ${H*.86}C${W*.3} ${H*.8} ${W*.7} ${H*.84} ${W} ${H*.78}V${H}H0z" fill="#9AA3AB" stroke="${O}" stroke-width="5"/>`;
-  for(const[x,y,r]of[[.2,.92,40],[.6,.9,30],[.85,.95,24]])s+=`<ellipse cx="${W*x}" cy="${H*y}" rx="${r}" ry="${r*.4}" fill="#7d858c" stroke="${O}" stroke-width="3"/>`;
-  return s},
- zones:(W,H)=>[{t:'area',x:W*.02,y:H*.02,w:W*.96,h:H*.8},{t:'area',x:W*.02,y:H*.84,w:W*.96,h:H*.14}]},
+{id:'V',name:'Verkstedet',short:'Verksted',scene(W,H){
+  const B=mk(W,H,.43),{X,Y,u,dF}=B;
+  B.layer().wall('#8D7B68','planks').sides(X(.08),'#7A6957').floor('#A8A093','tiles','#9A9285');
+  // forge chimney and hood, roof beam, lamps
+  B.a(R(X(.79),0,X(.09),Y(.2),'#757A84',K4)+P([[X(.735),Y(.3)],[X(.935),Y(.3)],[X(.88),Y(.2)],[X(.79),Y(.2)]],'#666B75',K4)+R(0,0,W,Y(.02),'#5A4330',K4));
+  B.lamp(X(.3),Y(.02),Y(.03),'#3F7F8C').lamp(X(.62),Y(.02),Y(.03),'#3F7F8C');
+  B.top(B.shelf(X(.1),Y(.122),X(.62),WOOD),{d:.7,hr:Y(.08)});
+  let s=R(X(.1),Y(.145),X(.4),Y(.115),'#D2B588',K4+' rx="6"');
+  for(let y=Y(.158);y<Y(.255);y+=26*u)for(let x=X(.115);x<X(.495);x+=26)s+=`<circle cx="${N(x)}" cy="${N(y)}" r="3" fill="#a88c62"/>`;
+  B.a(s);B.surf({t:'area',x:X(.11),y:Y(.15),w:X(.38),h:Y(.105),d:.66,rot:.5});
+  B.top(B.window(X(.545),Y(.15),X(.165),Y(.095)),{d:.66,hr:Y(.05)});
+  B.top(B.shelf(X(.37),Y(.315),X(.35),WOOD),{d:.66,hr:Y(.05)});
+  B.layer();
+  B.top(B.cabinet(X(.09),Y(.285),X(.25),Y(.18),3,'#8A5A30',{d:.68}),{d:.68,hr:Y(.07)});
+  B.top(B.box(X(.365),Y(.395),X(.36),Y(.07),Y(.03),WOOD,{drawers:3}),{d:.7,hr:Y(.08)});
+  // the hearth with its fire
+  {const x=X(.745),y=Y(.372),w=X(.18),h=Y(.093);B.box(x,y,w,h,Y(.02),'#A0624E');
+   let f='';for(let i=1;i<4;i++)f+=LN(`M${N(x)} ${N(y+h*i/4)}h${N(w)}`,'#7d4a3a',2.5);
+   f+=`<path d="M${N(x+w*.18)} ${N(y+h)}V${N(y+h*.5)}a${N(w*.32)} ${N(h*.36)} 0 0 1 ${N(w*.64)} 0V${N(y+h)}z" fill="#2a2220" ${K4}/>`
+     +`<path d="M${N(x+w*.3)} ${N(y+h-3)}q${N(-w*.06)} ${N(-h*.3)} ${N(w*.08)} ${N(-h*.42)}q${N(w*.02)} ${N(h*.14)} ${N(w*.1)} ${N(h*.06)}q${N(w*.02)} ${N(-h*.16)} ${N(w*.1)} ${N(-h*.1)}q${N(w*.1)} ${N(h*.2)} ${N(w*.12)} ${N(h*.46)}z" fill="#F08A2B" ${K3}/>`
+     +`<path d="M${N(x+w*.42)} ${N(y+h-3)}q${N(-w*.02)} ${N(-h*.18)} ${N(w*.07)} ${N(-h*.24)}q${N(w*.08)} ${N(h*.1)} ${N(w*.09)} ${N(h*.24)}z" fill="#F5C631"/>`;B.a(f)}
+  B.layer();B.ground(Y(.468),Y(.55));
+  B.layer();
+  B.top(B.box(X(.03),Y(.575),X(.22),Y(.08),Y(.035),'#B98B52',{slats:2,posts:1}),{d:dF(Y(.655))});
+  B.top(B.table(X(.31),Y(.56),X(.36),Y(.045),Y(.078),'#9C6A3C'),{d:dF(Y(.65))});
+  B.basket(X(.85),Y(.565),X(.21),Y(.09),'#8A6A46',{kind:'staves',d:dF(Y(.655))});
+  B.layer().rug(X(.28),Y(.69),X(.44),Y(.09),'#3E4650','#E8B92E');B.ground(Y(.667),Y(.79));
+  B.layer();
+  B.crate(X(.02),Y(.805),X(.29),Y(.07),Y(.04),'#C29A5E',{d:dF(Y(.875))});
+  B.top(B.table(X(.66),Y(.78),X(.32),Y(.04),Y(.06),'#7D8791'),{d:dF(Y(.86))});
+  B.layer();B.ground(Y(.83),Y(.885),{x:X(.33),w:X(.3),x2:X(.33),w2:X(.3)});
+  B.layer();B.top(ledge(B,'#B5813F'),{d:1.3});
+  return B}},
+{id:'H',name:'Hagen',short:'Hage',scene(W,H){
+  const B=mk(W,H,.31),{X,Y,u,dF,fl}=B,FI=['fish'];   // only the fish must stay in the pond
+  B.layer();
+  let s=`<defs><linearGradient id="srSkyH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC3E8"/><stop offset="1" stop-color="#D6EEF7"/></linearGradient></defs>`+R(0,0,W,fl+4,'url(#srSkyH)');
+  for(const[x,y,k]of[[.16,.045,1],[.5,.1,.8],[.42,.025,.55]])s+=`<g fill="#fff" stroke="${O}" stroke-width="3">`+E(X(x),Y(y),80*k,24*k*u,'#fff')+E(X(x)+34*k,Y(y)-16*k*u,44*k,22*k*u,'#fff')+`</g>`+E(X(x),Y(y),76*k,21*k*u,'#fff');
+  s+=`<path d="M0 ${N(fl)}V${N(Y(.25))}C${N(X(.2))} ${N(Y(.2))} ${N(X(.4))} ${N(Y(.26))} ${N(X(.6))} ${N(Y(.225))}S${N(X(.9))} ${N(Y(.21))} ${W} ${N(Y(.245))}V${N(fl)}z" fill="#9CCB7A" ${K3}/>`;
+  let hd=`M0 ${N(fl)}V${N(Y(.275))}`;for(let x=0;x<W;x+=50)hd+=`q25 ${N(-22*u)} 50 0`;s+=`<path d="${hd}V${N(fl)}z" fill="#4E8A3A" ${K3}/>`;
+  B.a(s).floor('#7DB958','boards','#73AF4F');
+  s='';for(let i=0;i<90;i++){const x=(i*157+40)%W,y=fl+16*u+((i*263)%Math.round(H-fl-20*u)),k=dF(y);s+=LN(`M${x} ${N(y)}l${N(5*k)} ${N(-13*k)}l${N(5*k)} ${N(13*k)}`,'#5E9A40',3)}
+  // picket fence along the hedge
+  s+=R(0,fl-34*u,W,9*u,'#EFE4CC',K3);for(let x=6;x<W;x+=34)s+=P([[x,fl+8*u],[x,fl-48*u],[x+11,fl-60*u],[x+22,fl-48*u],[x+22,fl+8*u]],'#F8F0DD',K3);
+  B.a(s);B.ground(Y(.335),Y(.37),{not:FI});B.surf({t:'area',x:X(.03),y:Y(.015),w:X(.6),h:Y(.17),d:.66,only:AIR.concat('leaf','ladybug'),f:.55});
+  B.layer();
+  // shed with two shelves under the eaves
+  {const x=X(.03),w=X(.33),y=Y(.165),h=Y(.225);s=E(x+w/2,y+h,w*.56,12*u,'#000','opacity=".2"')+R(x,y,w,h,'#D9B98A',K4);
+   for(let i=1;i<7;i++)s+=LN(`M${N(x+w*i/7)} ${N(y)}v${N(h)}`,'#bd9c6c',2.5);
+   s+=R(x+w*.62,y+h*.3,w*.3,h*.7,'#7A5A3A',K4)+E(x+w*.68,y+h*.66,5,5,'#F5C631',K3)
+     +P([[x-16,y+4*u],[x+w+16,y+4*u],[x+w-26,y-Y(.065)],[x+26,y-Y(.065)]],'#C9574A',K4)+LN(`M${N(x-4)} ${N(y-Y(.02))}h${N(w+8)}M${N(x+10)} ${N(y-Y(.043))}h${N(w-20)}`,'#a5453a',3);
+   B.a(s).orect(x,y,w,h).orect(x,y-Y(.065),w,Y(.07));
+   B.top(B.shelf(x+w*.05,y+h*.42,w*.52,WOOD),{d:.68,hr:Y(.06),not:FI});B.top(B.shelf(x+w*.05,y+h*.8,w*.52,WOOD),{d:.68,hr:Y(.06),not:FI})}
+  B.top(B.box(X(.4),Y(.375),X(.3),Y(.04),Y(.035),WOOD,{top:'#6B4A2F',slats:1}),{d:dF(Y(.415)),not:FI});
+  // tree: things hang in the crown
+  {const cx=X(.82),cy=Y(.105);s=`<path d="M${N(cx-28)} ${N(Y(.2))}L${N(cx-40)} ${N(Y(.4))}q-20 ${N(8*u)} -34 ${N(12*u)}h${N(150)}q-16 ${N(-4*u)} -30 ${N(-12*u)}L${N(cx+28)} ${N(Y(.2))}z" fill="#8A5A30" ${K4}/>`;
+   const bl=[[0,0,.2,.1],[-.13,.03,.11,.06],[.12,.035,.1,.058],[-.06,-.05,.12,.055],[.07,-.045,.11,.055],[0,.06,.13,.05]];
+   for(const[a,b,c,d]of bl)s+=E(cx+X(a),cy+Y(b),X(c),Y(d),'#5DA046',K4);for(const[a,b,c,d]of bl)s+=E(cx+X(a),cy+Y(b),X(c)-3,Y(d)-3,'#5DA046');
+   s+=LN(`M${N(cx-X(.1))} ${N(cy-Y(.02))}q20 ${N(-14*u)} 40 0M${N(cx+X(.04))} ${N(cy+Y(.03))}q20 ${N(-14*u)} 40 0M${N(cx-X(.04))} ${N(cy+Y(.075))}q20 ${N(-14*u)} 40 0`,'#4A8A38',3);
+   B.a(s).orect(cx-34,Y(.2),68,Y(.2)).oell(cx,cy,X(.2),Y(.1));
+   B.surf({t:'area',x:X(.65),y:Y(.03),w:X(.33),h:Y(.15),d:.66,rot:.6,f:.8,only:['apple','pear','cherry','bird','leaf','lantern','birdhouse','butterfly','kite','balloon','acorn','bee','ladybug']})}
+  B.layer();B.ground(Y(.425),Y(.535),{not:FI});
+  B.layer();
+  // pond
+  {const cx=X(.27),cy=Y(.615),rx=X(.25),ry=Y(.062);s=E(cx,cy,rx+16,ry+12*u,'#B8B2A6',K4);
+   for(let i=0;i<14;i++){const a=i*Math.PI/7+.2;s+=LN(`M${N(cx+(rx+2)*Math.cos(a))} ${N(cy+(ry+2*u)*Math.sin(a))}l${N(14*Math.cos(a))} ${N(10*u*Math.sin(a))}`,'#8d877b',3)}
+   s+=E(cx,cy,rx,ry,'#6EC1DE',K4)+LN(`M${N(cx-rx*.6)} ${N(cy-ry*.3)}q20 ${N(-8*u)} 40 0M${N(cx+rx*.2)} ${N(cy+ry*.45)}q20 ${N(-8*u)} 40 0M${N(cx+rx*.35)} ${N(cy-ry*.5)}q16 ${N(-7*u)} 32 0`,'#fff',3)
+     +E(cx-rx*.62,cy+ry*.35,26,9*u,'#4E9A46',K3)+E(cx+rx*.7,cy-ry*.05,20,7*u,'#4E9A46',K3);
+   B.a(s).oell(cx,cy,rx+16,ry+12*u);
+   B.surf({t:'area',x:cx-rx*.72,y:cy-ry*.5,w:rx*1.44,h:ry*.95,d:dF(cy)*.88,hr:ry*1.5,only:WET,rot:.35,f:1.3})}
+  B.top(B.table(X(.58),Y(.565),X(.38),Y(.045),Y(.075),'#EDE6D3'),{d:dF(Y(.655)),not:FI});
+  B.layer().rug(X(.4),Y(.7),X(.5),Y(.085),'#D9534A','#F6EEDD');B.ground(Y(.69),Y(.79),{not:FI});
+  B.layer();
+  B.crate(X(.02),Y(.805),X(.3),Y(.07),Y(.04),'#5B93BF',{d:dF(Y(.875)),not:FI});
+  B.basket(X(.83),Y(.8),X(.29),Y(.075),'#C8A060',{d:dF(Y(.875)),not:FI});
+  B.layer();B.ground(Y(.83),Y(.885),{x:X(.34),w:X(.32),x2:X(.34),w2:X(.32),not:FI});
+  B.layer();
+  {const g=ledge(B,'#A9A498','#C2BDB1');s='';for(let i=1;i<9;i++)s+=LN(`M${N(X(i/9)+((i%2)*20))} ${N(Y(.907))}l${i%2?-14:12} ${N(Y(.048))}`,'#8d887c',3);B.a(s+LN(`M0 ${N(Y(.932))}H${W}`,'#8d887c',3));B.top(g,{d:1.3,not:FI})}
+  return B}},
+{id:'K',name:'Kjøkkenet',short:'Kjøkken',scene(W,H){
+  const B=mk(W,H,.43),{X,Y,u,dF}=B;
+  B.layer().wall('#F0E4CA').sides(X(.08),'#E0D0B0').floor('#EDE2CA','tiles','#D5C49F');
+  let s=R(X(.08),Y(.2),X(.84),Y(.215),'#DCEDEF',K3);
+  for(let y=Y(.2)+44*u;y<Y(.41);y+=44*u)s+=LN(`M${N(X(.08))} ${N(y)}h${N(X(.84))}`,'#b7d0d4',2.5);for(let x=X(.08)+44;x<X(.92);x+=44)s+=LN(`M${N(x)} ${N(Y(.2))}v${N(Y(.215))}`,'#b7d0d4',2.5);
+  B.a(s);
+  B.cabinet(X(.095),Y(.035),X(.37),Y(.155),2,'#C58B55',{d:.66,cols:2,sh:0});
+  B.top(B.window(X(.5),Y(.045),X(.17),Y(.12),{cur:'#E66A9E'}),{d:.66,hr:Y(.06)});
+  B.cabinet(X(.705),Y(.035),X(.2),Y(.155),2,'#C58B55',{d:.66,sh:0});
+  // rail with hooks, cooker hood
+  s=LN(`M${N(X(.3))} ${N(Y(.222))}H${N(X(.62))}`,O,8)+LN(`M${N(X(.3))} ${N(Y(.222))}H${N(X(.62))}`,'#9AA3AB',3);
+  for(let x=X(.33);x<X(.61);x+=X(.045))s+=LN(`M${N(x)} ${N(Y(.222))}v${N(12*u)}q0 ${N(8*u)} 8 ${N(6*u)}`,O,3);
+  s+=R(X(.735),Y(.2),X(.07),Y(.04),'#9AA3AB',K4)+P([[X(.655),Y(.3)],[X(.885),Y(.3)],[X(.835),Y(.238)],[X(.705),Y(.238)]],'#B4BCC3',K4)+LN(`M${N(X(.675))} ${N(Y(.29))}h${N(X(.19))}`,'#8d959c',3);
+  B.a(s);B.surf({t:'area',x:X(.3),y:Y(.236),w:X(.32),h:Y(.075),d:.66,rot:.3});
+  B.layer();
+  // fridge
+  {const x=X(.092),y=Y(.225),w=X(.18),h=Y(.24),g=B.box(x,y,w,h,Y(.018),'#DDE7EA');
+   B.a(LN(`M${N(x)} ${N(y+h*.36)}h${N(w)}`,O,3)+R(x+w-22,y+h*.1,9,h*.18,'#9AA3AB',K3)+R(x+w-22,y+h*.44,9,h*.26,'#9AA3AB',K3));B.top(g,{d:.68,hr:Y(.07)});B.surf({t:'area',x:x+8,w:w-34,y:y+h*.06,h:h*.86,d:.68,rot:.6,f:.7})}
+  {const g=B.box(X(.285),Y(.392),X(.63),Y(.075),Y(.03),'#D9895F',{doors:4,top:'#F1EBDE'});
+   B.a(E(X(.72),Y(.377),X(.035),Y(.008),'#3a3a3a',K3)+E(X(.82),Y(.377),X(.035),Y(.008),'#3a3a3a',K3));B.top(g,{d:.7,hr:Y(.085)})}
+  B.layer();B.ground(Y(.468),Y(.55));
+  B.layer();
+  B.top(B.table(X(.09),Y(.56),X(.5),Y(.05),Y(.08),'#B98452',{cloth:'#F6F2E6'}),{d:dF(Y(.655))});
+  B.crate(X(.68),Y(.59),X(.28),Y(.065),Y(.04),'#C9A46A',{d:dF(Y(.655))});
+  B.layer().rugE(X(.5),Y(.735),X(.36),Y(.058),['#C9574A','#F2D9A0','#C9574A','#F2D9A0']);B.ground(Y(.667),Y(.79));
+  B.layer();
+  B.basket(X(.17),Y(.8),X(.29),Y(.075),'#C8A060',{d:dF(Y(.875))});
+  B.top(B.box(X(.63),Y(.79),X(.36),Y(.085),Y(.042),'#6FA8A0',{doors:2}),{d:dF(Y(.875))});
+  B.layer();B.ground(Y(.83),Y(.885),{x:X(.34),w:X(.27),x2:X(.34),w2:X(.27)});
+  B.layer();
+  {const g=ledge(B,'#CFC7B5','#EFE9DC');B.a(P([[X(.56),Y(.912)],[X(.9),Y(.912)],[X(.93),Y(.95)],[X(.55),Y(.95)]],'#D2A86C',K3));B.top(g,{d:1.3})}
+  return B}},
+{id:'S',name:'Stranden',short:'Strand',scene(W,H){
+  const B=mk(W,H,.37),{X,Y,u,dF,fl}=B;
+  B.layer();
+  let s=`<defs><linearGradient id="srSkyS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ED0EE"/><stop offset="1" stop-color="#FCE9C2"/></linearGradient></defs>`+R(0,0,W,Y(.175),'url(#srSkyS)');
+  s+=E(X(.2),Y(.06),X(.07),X(.07),'#FFE27A',K3);
+  for(const[x,y,k]of[[.62,.05,1],[.86,.11,.7]])s+=`<g stroke="${O}" stroke-width="3">`+E(X(x),Y(y),80*k,24*k*u,'#fff')+E(X(x)+34*k,Y(y)-16*k*u,44*k,22*k*u,'#fff')+`</g>`+E(X(x),Y(y),76*k,21*k*u,'#fff');
+  // sea with an island, then the wet edge of the sand
+  s+=R(0,Y(.17),W,Y(.2),'#4FA9D6',K3)+R(0,Y(.23),W,Y(.14),'#5DB5DD')+R(0,Y(.3),W,Y(.07),'#74C3E4');
+  s+=`<path d="M${N(X(.4))} ${N(Y(.172))}q${N(X(.07))} ${N(-Y(.03))} ${N(X(.16))} 0z" fill="#7FB55A" ${K3}/>`+R(X(.465),Y(.118),X(.022),Y(.04),'#F4F1E8',K3)+R(X(.465),Y(.132),X(.022),Y(.01),'#E0483E')+P([[X(.46),Y(.118)],[X(.492),Y(.118)],[X(.476),Y(.103)]],'#E0483E',K3);
+  for(let i=0;i<26;i++){const y=Y(.185)+((i*37)%100)/100*Y(.15),x=(i*193)%W,k=.5+(y-Y(.17))/Y(.2);s+=LN(`M${x} ${N(y)}q${N(14*k)} ${N(-8*k*u)} ${N(28*k)} 0t${N(28*k)} 0`,'#fff',2.5,'opacity=".7"')}
+  B.a(s);B.floor('#EBD3A0','bare');
+  s='';let fo2=`M0 ${N(Y(.368))}`;for(let x=0;x<W;x+=100)fo2+=`q25 ${N(-14*u)} 50 0t50 0`;s+=`<path d="${fo2}V${N(Y(.378))}H0z" fill="#fff" ${K3}/>`+R(0,Y(.378),W,Y(.014),'#DCC492');
+  for(let i=0;i<70;i++){const x=(i*157+40)%W,y=Y(.41)+((i*263)%Math.round(H*.58)),k=dF(y);s+=i%3?LN(`M${x} ${N(y)}q${N(10*k)} ${N(-6*k)} ${N(20*k)} 0`,'#D4B982',3):E(x,y,4*k,3*k,'#C9AE78')}
+  B.a(s);
+  B.ground(Y(.4),Y(.425),{not:WET});
+  B.surf({t:'area',x:X(.03),y:Y(.012),w:X(.94),h:Y(.13),d:.66,only:['bird','kite','balloon'],f:.6});
+  B.surf({t:'area',x:X(.33),y:Y(.2),w:X(.3),h:Y(.14),d2:.52,d:.72,only:WET,rot:.3,f:1.2});
+  B.layer();
+  // beach hut with shelves in the doorway, on a low deck
+  {const x=X(.03),w=X(.29),y=Y(.2),h=Y(.215);s=R(x,y,w,h,'#F4F1E8',K4);for(let i=0;i<7;i+=2)s+=R(x+w*i/7,y,w/7,h,'#5FB7B0');
+   s+=R(x,y,w,h,'none',K4)+P([[x-16,y+2*u],[x+w/2,y-Y(.08)],[x+w+16,y+2*u]],'#E0483E',K4)+E(x+w/2,y-Y(.03),14,14*u,'#F4F1E8',K3);
+   B.a(s).orect(x,y,w,h).occ([[x-16,y],[x+w/2,y-Y(.08)],[x+w+16,y]]);
+   B.cabinet(x+w*.14,y+h*.16,w*.72,h*.8,2,'#EDE6D3',{d:.68,sh:0,inn:'#3d5560',not:WET});
+   B.top(B.box(x-14,Y(.432),w+44,Y(.022),Y(.026),'#C9A46A'),{d:.68,not:WET})}
+  // jetty out into the sea
+  {const a=[[X(.6),Y(.44)],[X(.94),Y(.44)],[X(.81),Y(.215)],[X(.69),Y(.215)]];s='';
+   for(const[k,t]of[[.62,0],[.9,0],[.66,.5],[.855,.5]])s+=R(X(k),Y(.44)-Y(.225)*t,16*(1-t*.5),Y(.05)*(1-t*.5)+8*u,'#7A5A3A',K3);
+   s+=P(a,'#C29A5E',K4);for(let i=1;i<9;i++){const t=Math.pow(i/9,1.4),yy=Y(.215)+Y(.225)*t;s+=LN(`M${N(X(.69)-X(.09)*t)} ${N(yy)}H${N(X(.81)+X(.13)*t)}`,'#9c7a44',2.5)}
+   s+=R(X(.6),Y(.44),X(.34),Y(.016),'#A9824A',K4);
+   B.a(s).occ(a).orect(X(.6),Y(.44),X(.34),Y(.016));
+   B.surf({t:'stand',x:X(.62),w:X(.3),y:Y(.25),h:Y(.185),x2:X(.7),w2:X(.1),d2:.5,d:.7,not:WET})}
+  B.top(B.box(X(.36),Y(.418),X(.2),Y(.04),Y(.028),'#9A968C',{r:16,top:'#B6B2A8'}),{d:.68,not:WET});
+  B.layer();B.ground(Y(.475),Y(.55),{not:WET});
+  B.layer();
+  // rowing boat pulled up on the sand, full of things
+  {const x=X(.03),w=X(.52),y=Y(.588),h=Y(.062),c='#3F86B8';
+   B.a(E(x+w/2,y+h,w*.5,12*u,'#000','opacity=".2"')+`<path d="M${N(x)} ${N(y)}Q${N(x+w/2)} ${N(y-Y(.05))} ${N(x+w)} ${N(y)}Q${N(x+w/2)} ${N(y+Y(.036))} ${N(x)} ${N(y)}z" fill="#5a3f28" ${K4}/>`);
+   B.f(`<path d="M${N(x)} ${N(y)}Q${N(x+w/2)} ${N(y+Y(.036))} ${N(x+w)} ${N(y)}Q${N(x+w*.93)} ${N(y+h)} ${N(x+w*.78)} ${N(y+h)}H${N(x+w*.22)}Q${N(x+w*.07)} ${N(y+h)} ${N(x)} ${N(y)}z" fill="${c}" ${K4}/>`
+     +LN(`M${N(x+w*.06)} ${N(y+h*.42)}Q${N(x+w/2)} ${N(y+h*.42+Y(.03))} ${N(x+w*.94)} ${N(y+h*.42)}`,'#F4F1E8',6)
+     +LN(`M${N(x)} ${N(y)}Q${N(x+w/2)} ${N(y+Y(.036))} ${N(x+w)} ${N(y)}`,O,11)+LN(`M${N(x)} ${N(y)}Q${N(x+w/2)} ${N(y+Y(.036))} ${N(x+w)} ${N(y)}`,'#C29A5E',5));
+   B.oell(x+w/2,y-Y(.005),w*.46,Y(.022)).occ([[x+w*.04,y+Y(.012)],[x+w*.96,y+Y(.012)],[x+w*.8,y+h],[x+w*.2,y+h]],1);
+   B.surf({t:'stand',x:x+w*.16,w:w*.68,x2:x+w*.2,w2:w*.6,y:y-Y(.018),h:Y(.04),pile:1,d:dF(Y(.65)),not:WET})}
+  // cool box
+  {const g=B.box(X(.65),Y(.592),X(.24),Y(.062),Y(.035),'#EEF3F4',{top:'#3C9FBF',r:6});B.a(R(X(.65),Y(.61),X(.24),Y(.014),'#3C9FBF',K3));B.top(g,{d:dF(Y(.655)),not:WET})}
+  B.layer().rug(X(.3),Y(.7),X(.46),Y(.085),'#E66A9E','#F8F4EA');B.ground(Y(.667),Y(.79),{not:WET});
+  B.layer();
+  B.basket(X(.17),Y(.8),X(.29),Y(.075),'#D9A441',{d:dF(Y(.875)),not:WET});
+  // rock pool
+  {const cx=X(.8),cy=Y(.84),rx=X(.19),ry=Y(.05);s=E(cx,cy,rx+18,ry+14*u,'#A9A49A',K4);
+   for(let i=0;i<10;i++){const a=i*Math.PI/5+.3;s+=LN(`M${N(cx+(rx+2)*Math.cos(a))} ${N(cy+(ry+2*u)*Math.sin(a))}l${N(16*Math.cos(a))} ${N(12*u*Math.sin(a))}`,'#86817a',3)}
+   s+=E(cx,cy,rx,ry,'#7CCBE3',K4)+LN(`M${N(cx-rx*.5)} ${N(cy-ry*.4)}q18 ${N(-8*u)} 36 0M${N(cx+rx*.1)} ${N(cy+ry*.5)}q18 ${N(-8*u)} 36 0`,'#fff',3);
+   B.a(s).oell(cx,cy,rx+18,ry+14*u);
+   B.surf({t:'area',x:cx-rx*.7,y:cy-ry*.45,w:rx*1.4,h:ry*.9,d:.85,hr:ry*1.6,only:['fish','crab','starfish','shell','duck'],rot:.5,f:1.3})}
+  B.layer();B.ground(Y(.83),Y(.885),{x:X(.34),w:X(.24),x2:X(.34),w2:X(.24),not:WET});
+  B.layer();
+  {const g=ledge(B,'#B98B52','#D1A76B');s='';for(let i=1;i<8;i++)s+=LN(`M${N(B.px(X(i/8),Y(.957),Y(.052)))} ${N(Y(.905))}L${N(X(i/8))} ${N(Y(.957))}`,'#a17c44',3);B.a(s);B.top(g,{d:1.3,not:WET})}
+  return B}},
+{id:'L',name:'Lekerommet',short:'Lekerom',scene(W,H){
+  const B=mk(W,H,.43),{X,Y,u,dF}=B;
+  B.layer().wall('#9C8BCB','stripes','#A595D3').sides(X(.08),'#8875B6').floor('#DDB47C','boards');
+  B.bunting(X(.08),Y(.008),X(.92),Y(.012),['#E0483E','#F5C631','#3C7DD9','#5DAE4B','#E66A9E']);
+  B.top(B.shelf(X(.1),Y(.128),X(.4),'#F4EBD8'),{d:.66,hr:Y(.07)});
+  B.top(B.window(X(.57),Y(.06),X(.27),Y(.125),{cur:'#F5C631'}),{d:.66,hr:Y(.06)});
+  B.frame(X(.11),Y(.152),X(.14),Y(.075),'#E0483E').frame(X(.29),Y(.158),X(.11),Y(.065),'#2FA79B',1);
+  B.top(B.shelf(X(.56),Y(.285),X(.35),'#F4EBD8'),{d:.66,hr:Y(.06)});
+  B.layer();
+  B.top(B.cabinet(X(.09),Y(.275),X(.42),Y(.19),2,'#E9A23B',{d:.68,cols:3,inn:'#6E5799'}),{d:.68,hr:Y(.07)});
+  // bed
+  {const x=X(.55),w=X(.38);B.a(R(x+6,Y(.31),w-12,Y(.1),'#5E8FC9',K4+' rx="16"'));
+   const g=B.box(x,Y(.4),w,Y(.06),Y(.042),'#F4F1E8',{top:'#EE8DB5'});
+   B.a(E(x+w*.24,Y(.37),w*.15,Y(.011),'#fff',K3)+LN(`M${N(x+w*.45)} ${N(Y(.36))}L${N(x+w*.44)} ${N(Y(.4))}`,'#d46f9c',3)+R(x,Y(.44),w,Y(.02),'#5E8FC9',K3));B.top(g,{d:.7,hr:Y(.08)})}
+  B.layer();B.ground(Y(.468),Y(.55));
+  B.layer();
+  B.top(B.table(X(.06),Y(.565),X(.36),Y(.045),Y(.075),'#5DAE4B'),{d:dF(Y(.655))});
+  B.top(B.box(X(.45),Y(.6),X(.14),Y(.052),Y(.03),'#E0483E',{r:8}),{d:dF(Y(.655))});
+  // play tent
+  {const x=X(.62),w=X(.37),ya=Y(.445),yb=Y(.655),m=x+w/2;
+   let s=E(m,yb,w*.52,12*u,'#000','opacity=".2"')+P([[m,ya],[x+w,yb],[x,yb]],'#F6EEDD',K4)+P([[m,ya],[x+w*.2,yb],[x,yb]],'#3C7DD9',K3)+P([[m,ya],[x+w,yb],[x+w*.8,yb]],'#3C7DD9',K3)
+     +P([[m,ya+Y(.05)],[x+w*.74,yb],[x+w*.26,yb]],'#3b2d55',K4)+LN(`M${N(m-14)} ${N(ya-Y(.022))}L${N(m+8)} ${N(ya+Y(.012))}M${N(m+14)} ${N(ya-Y(.022))}L${N(m-8)} ${N(ya+Y(.012))}`,O,5);
+   B.a(s).occ([[m,ya],[x+w,yb],[x,yb]]);
+   B.surf({t:'stand',x:x+w*.33,w:w*.34,x2:x+w*.38,w2:w*.24,y:yb-Y(.035),h:Y(.03),pile:1,d:dF(Y(.655))*.9,hr:Y(.085)})}
+  B.layer().rugE(X(.5),Y(.735),X(.4),Y(.06),['#3C7DD9','#F4F1E8','#E66A9E','#F5C631']);B.ground(Y(.667),Y(.79));
+  B.layer();
+  B.crate(X(.02),Y(.805),X(.3),Y(.07),Y(.04),'#E0685E',{d:dF(Y(.875))});
+  B.basket(X(.83),Y(.8),X(.29),Y(.075),'#2FA79B',{d:dF(Y(.875))});
+  B.layer();B.ground(Y(.83),Y(.885),{x:X(.34),w:X(.32),x2:X(.34),w2:X(.32)});
+  B.layer();B.top(ledge(B,'#5E8FC9','#7FAEDD'),{d:1.3});
+  return B}},
+{id:'R',name:'Verdensrommet',short:'Rommet',scene(W,H){
+  const B=mk(W,H,.38),{X,Y,u,dF,fl}=B;
+  B.layer();
+  let s=`<defs><radialGradient id="srNeb" cx=".3" cy=".25" r=".8"><stop offset="0" stop-color="#3a2a6e"/><stop offset="1" stop-color="#0c0f24"/></radialGradient><clipPath id="srEarth"><circle cx="${N(X(.8))}" cy="${N(Y(.1))}" r="${N(X(.15))}"/></clipPath></defs>`+R(0,0,W,H,'url(#srNeb)');
+  for(let i=0;i<110;i++)s+=`<circle cx="${(i*397)%W}" cy="${N((i*613)%Math.round(H*.4))}" r="${1+(i%3)}" fill="#fff" opacity="${.4+(i%5)/10}"/>`;
+  s+=`<circle cx="${N(X(.8))}" cy="${N(Y(.1))}" r="${N(X(.15))}" fill="#3F8FD0" ${K4}/><g clip-path="url(#srEarth)">`+E(X(.74),Y(.075),X(.07),X(.05),'#5DAE4B')+E(X(.86),Y(.125),X(.06),X(.07),'#5DAE4B')+E(X(.78),Y(.16),X(.05),X(.03),'#5DAE4B')+LN(`M${N(X(.66))} ${N(Y(.11))}q${N(X(.1))} ${N(-X(.05))} ${N(X(.28))} ${N(-X(.02))}`,'#fff',9,'opacity=".8"')+`</g>`;
+  // moon ground with far hills and craters
+  s+=`<path d="M0 ${N(fl)}l${N(X(.1))} ${N(-Y(.03))}l${N(X(.08))} ${N(Y(.012))}l${N(X(.12))} ${N(-Y(.022))}l${N(X(.1))} ${N(Y(.02))}l${N(X(.14))} ${N(-Y(.012))}l${N(X(.12))} ${N(Y(.016))}l${N(X(.14))} ${N(-Y(.028))}l${N(X(.1))} ${N(Y(.014))}L${W} ${N(fl-Y(.02))}V${N(fl+20)}H0z" fill="#7D8590" ${K4}/>`;
+  s+=`<path d="M0 ${N(fl+Y(.012))}Q${W/2} ${N(fl-Y(.028))} ${W} ${N(fl+Y(.012))}V${H}H0z" fill="#A9AFB8" ${K4}/>`;
+  for(const[x,y,r]of[[.14,.5,.07],[.52,.47,.05],[.9,.52,.06],[.42,.6,.05],[.08,.73,.07],[.93,.7,.06],[.5,.87,.07]]){const k=dF(Y(y));s+=E(X(x),Y(y),X(r)*k,X(r)*k*.3,'#8E959F',K3)+E(X(x),Y(y)+X(r)*k*.07,X(r)*k*.8,X(r)*k*.2,'#9BA2AC')}
+  B.a(s);B.surf({t:'area',x:X(.03),y:Y(.012),w:X(.94),h:Y(.2),d:.66,only:SKY,f:.75});
+  B.layer();
+  // moon base with open lockers, and a dish on the roof
+  {const x=X(.04),y=Y(.24),w=X(.44),h=Y(.2);
+   B.a(E(x+w/2,y+h,w*.54,12*u,'#000','opacity=".25"')+LN(`M${N(x+w*.8)} ${N(y)}v${N(-Y(.04))}`,O,6)+E(x+w*.8,y-Y(.045),X(.05),Y(.014),'#DCE2E8',K4)+R(x,y,w,h,'#DCE2E8',K4+' rx="46"')+R(x,y+h*.86,w,h*.14,'#E07A4A',K3)+E(x+w*.92,y+h*.3,9,9,'#F5C631',K3));
+   B.orect(x,y,w,h);B.cabinet(x+w*.1,y+h*.12,w*.72,h*.7,2,'#C3CBD4',{d:.68,cols:2,inn:'#27344F',sh:0,not:SKY})}
+  // lander with a cargo deck
+  {const x=X(.6),w=X(.3),y=Y(.285);
+   let t=LN(`M${N(x+w*.2)} ${N(y+Y(.08))}L${N(x-10)} ${N(Y(.445))}M${N(x+w*.8)} ${N(y+Y(.08))}L${N(x+w+10)} ${N(Y(.445))}`,O,7)+E(x-10,Y(.447),22,7*u,'#DCE2E8',K3)+E(x+w+10,Y(.447),22,7*u,'#DCE2E8',K3)
+    +LN(`M${N(x+w*.62)} ${N(y-Y(.055))}v${N(-Y(.03))}`,O,5)+E(x+w*.62,y-Y(.088),8,8,'#E0483E',K3)+P([[x+w*.24,y],[x+w*.76,y],[x+w*.68,y-Y(.058)],[x+w*.32,y-Y(.058)]],'#DCE2E8',K4)+E(x+w*.42,y-Y(.03),w*.07,w*.07,'#2B3B5C',K3)+R(x+w*.56,y-Y(.042),w*.1,Y(.024),'#9AA3AB',K3)
+    +P([[x+w*.1,y],[x+w*.9,y],[x+w,y+Y(.05)],[x+w*.9,y+Y(.1)],[x+w*.1,y+Y(.1)],[x,y+Y(.05)]],'#D9B24A',K4)+LN(`M${N(x)} ${N(y+Y(.05))}h${N(w)}M${N(x+w*.36)} ${N(y)}v${N(Y(.1))}M${N(x+w*.64)} ${N(y)}v${N(Y(.1))}`,'#b08d2e',3);
+   B.a(t).orect(x,y,w,Y(.1)).orect(x+w*.2,y-Y(.08),w*.6,Y(.08));
+   B.top(B.box(x-16,Y(.412),w+32,Y(.02),Y(.03),'#8E97A3'),{d:.7,hr:Y(.075),not:SKY})}
+  B.layer();B.ground(Y(.462),Y(.545),{not:SKY});
+  B.layer();
+  // a crater things have rolled into
+  {const cx=X(.27),y=Y(.6),rx=X(.24),ry=Y(.032),x0=cx-rx,x1=cx+rx;
+   B.a(E(cx,y,rx+14,ry+10*u,'#C5CAD1',K4)+E(cx,y,rx,ry,'#5F6670',K4));
+   B.f(`<path d="M${N(x0-14)} ${N(y)}A${N(rx+14)} ${N(ry+10*u)} 0 0 0 ${N(x1+14)} ${N(y)}L${N(x1)} ${N(y)}A${N(rx)} ${N(ry)} 0 0 1 ${N(x0)} ${N(y)}z" fill="#C5CAD1" ${K4}/>`);
+   B.oell(cx,y,rx+14,ry+10*u);
+   B.surf({t:'stand',x:cx-rx*.74,w:rx*1.48,x2:cx-rx*.6,w2:rx*1.2,y:y-ry*.5,h:ry*1.2,pile:1,d:dF(Y(.63)),not:SKY})}
+  // rover
+  {const x=X(.57),w=X(.39),y=Y(.585);
+   B.a(E(x+w/2,y+Y(.072),w*.54,12*u,'#000','opacity=".25"'));
+   const g=B.box(x,y,w,Y(.04),Y(.04),'#E07A4A',{sh:0,top:'#EFA47E'});
+   let t=LN(`M${N(x+10)} ${N(y+Y(.02))}h${N(w-20)}`,'#b65d33',3);for(const k of[.16,.5,.84])t+=E(x+w*k,y+Y(.052),X(.048),Y(.024),'#34373d',K4)+E(x+w*k,y+Y(.052),X(.02),Y(.01),'#9AA3AB',K3);
+   B.a(t).orect(x,y+Y(.03),w,Y(.046));B.top(g,{d:dF(Y(.655)),not:SKY})}
+  B.layer().rugE(X(.5),Y(.735),X(.36),Y(.056),['#5B6470','#F5C631','#5B6470','#6B7480']);B.ground(Y(.667),Y(.79),{not:SKY});
+  B.layer();
+  B.crate(X(.02),Y(.805),X(.3),Y(.07),Y(.04),'#4F86C6',{d:dF(Y(.875)),not:SKY});
+  B.top(B.box(X(.64),Y(.795),X(.34),Y(.08),Y(.042),'#8C929C',{r:22,top:'#B4BAC3'}),{d:dF(Y(.875)),not:SKY});
+  B.layer();B.ground(Y(.83),Y(.885),{x:X(.34),w:X(.28),x2:X(.34),w2:X(.28),not:SKY});
+  B.layer();B.top(ledge(B,'#6F7783','#8C94A0'),{d:1.3,not:SKY});
+  return B}},
 ];
-// a place's thing list: its own things first, then a few from everywhere so busy places stay varied
 for(const p of places)p.pool=IT.filter(t=>t.th.includes(p.id)).map(t=>t.id);
-return{items:IT,byId:Object.fromEntries(IT.map(t=>[t.id,t])),places,sh};
+
+// ---- making a round: FSI.compose(seed, L, placeId, H) ----
+// L = a level from search.js: {types,cnt,size,rot,k,kt,fill,max,vis,lie}. Everything random comes from the seed.
+// Returns {things:[{t,c,x,y,s,r,f,tg,l,b,sh}], goal:[{t,c,n}], P, H, layers:[{art,front}]}; things are in drawing order.
+// l = layer the thing belongs to, b = where its foot is, sh = it throws a shadow on what it stands on.
+const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const GRID={},CELL={};
+function grid(id){if(GRID[id])return GRID[id];const g=new Uint8Array(256),m=MK[id];
+  for(let j=0;j<16;j++){const row=m?parseInt(m.substr(j*4,4),16):0;for(let i=0;i<16;i++)g[j*16+i]=m?row>>(15-i)&1:+(Math.hypot(i-7.5,j-7.5)<6.6)}
+  const c=[];for(let k=0;k<256;k++)if(g[k])c.push([(k%16)*6.25+3.125,(k>>4)*6.25+3.125]);CELL[id]=c;return GRID[id]=g}
+const inPoly=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
+function compose(seed,L,pl,H){
+  const W=1000,RAD=Math.PI/180,rnd=mul(seed),PL=places.find(p=>p.id==pl)||places[0],SC=PL.scene(W,H);
+  const rr=(a,b)=>a+rnd()*(b-a),pick=a=>a[rnd()*a.length|0];
+  const pool=PL.pool.slice();for(let i=pool.length-1;i>0;i--){const j=rnd()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const goal=pool.slice(0,L.types).map(t=>({t,c:pick(byId[t].cols),n:L.cnt[0]+(rnd()*(L.cnt[1]-L.cnt[0]+1)|0)}));
+  const rest=pool.slice(L.types);
+  const surfs=[],occ=[];SC.L.forEach(l=>{surfs.push(...l.surfs);occ.push(...l.occ)});
+  // things shrink a little in a short picture, so the furniture still holds them
+  const hs=Math.max(.8,Math.min(1.08,Math.sqrt(H/1600))),s0=L.size[0]*hs,s1=L.size[1]*hs,gmin=s0*.65;
+  const fits=(z,t)=>(!z.only||z.only.includes(t))&&!(z.not&&z.not.includes(t));
+  // how many things each surface holds
+  let tot=0;
+  for(const z of surfs){const sa=Math.min((s0+s1)/2*(z.d+z.d2)/2,z.hr||1e9),wm=(z.w+z.w2)/2;
+    z.n=(z.t=='stand'?wm*(z.h+sa*.5):z.w*z.h)/(sa*sa)*L.fill*(z.f||(z.pile?1.4:z.lie?.8:z.t=='stand'?1.2:1));z.can=rest.filter(t=>fits(z,t));tot+=z.n}
+  const cap=Math.min(1,L.max/tot);
+  const spot=(z,base)=>{const t=rnd(),d=z.d2+(z.d-z.d2)*t;let s=Math.min(base*d,z.hr||1e9),x,y,b;
+    if(z.t=='stand'){b=z.y+t*z.h;const xl=z.x2+(z.x-z.x2)*t,wl=z.w2+(z.w-z.w2)*t,m=Math.min(s*.3,wl/2);x=xl+m+rnd()*(wl-2*m);y=b-s*.44}
+    else{const mx=Math.min(s*.35,z.w/2),my=Math.min(s*.35,z.h/2);x=z.x+mx+rnd()*(z.w-2*mx);y=z.y+my+(z.d==z.d2?rnd():t)*(z.h-2*my);b=y+s*.5}
+    return{x,y,b,s}};
+  const hides=(o,l)=>o.l>l||o.fr&&o.l==l;
+  // share of a spot that furniture in front of it covers (nine probes)
+  const fcov=(q,l)=>{let n=0;for(let j=-1;j<=1;j++)for(let i=-1;i<=1;i++){const X=q.x+i*q.s*.27,Y=q.y+j*q.s*.27;
+    if(X<0||X>W||Y>H){n++;continue}
+    for(const o of occ)if(hides(o,l)&&X>=o.x0&&X<=o.x1&&Y>=o.y0&&Y<=o.y1&&inPoly(o.p,X,Y)){n++;break}}return n/9};
+  const things=[];let uid=0;
+  const put=(it,z)=>{const base=rr(L.size[0],L.size[1])*hs;let best=null,bs=-9;
+    for(let a=0;a<(it.tg?24:6);a++){const q=spot(z,base);
+      if(it.tg&&q.s<gmin){if((z.hr||1e9)<gmin)return null;q.s=gmin;if(z.t=='stand')q.y=q.b-q.s*.44;else q.b=q.y+q.s*.5}
+      const fc=fcov(q,z.l);if(fc>(it.tg?.12:.5))continue;
+      // m >= 1: far enough from everything; a goal thing keeps more room around it
+      let m=9;for(const o of things){const k=Math.hypot(o.x-q.x,o.y-q.y)/((o.s+q.s)*.5)/(o.tg||it.tg?L.kt:L.k);if(k<m)m=k}
+      m-=fc;if(m>bs){bs=m;best=q}if(m>=1)break}
+    if(!best)return null;
+    const lim=z.pile?20+L.rot:L.rot*(z.rot??(z.t=='area'?1:.4));let r=rr(-lim,lim);
+    if(z.lie&&rnd()<(it.tg?L.lie*.5:L.lie))r=(rnd()<.5?-1:1)*rr(55,100);
+    const o={t:it.t,c:it.c,x:best.x,y:best.y,s:best.s,r,f:rnd()<.3?-1:1,tg:it.tg,l:z.l,b:best.b,sh:z.t=='stand'&&!z.pile?1:0,id:uid++};
+    things.push(o);return o};
+  // goal things first, so they get the open spots, then everything else in mixed order
+  const gz=t=>{const zs=surfs.filter(z=>fits(z,t)&&(z.hr||1e9)>=gmin);let sum=0;for(const z of zs)sum+=z.n;
+    return()=>{let u=rnd()*sum,i=0;while(i<zs.length-1&&u>zs[i].n)u-=zs[i++].n;return zs[i]}};
+  for(const q of goal){const zf=gz(q.t);for(let i=0;i<q.n;i++){let o=null;for(let k=0;k<12&&!o;k++)o=put({t:q.t,c:q.c,tg:1},zf())}}
+  const jobs=[];for(const z of surfs){if(!z.can.length)continue;const n=z.n*cap,k=Math.floor(n)+(rnd()<n%1?1:0);for(let i=0;i<k;i++)jobs.push(z)}
+  for(let i=jobs.length-1;i>0;i--){const j=rnd()*(i+1)|0;[jobs[i],jobs[j]]=[jobs[j],jobs[i]]}
+  for(const z of jobs){const t=pick(z.can);put({t,c:pick(byId[t].cols),tg:0},z)}
+  // ---- what can be seen: b is drawn after a when it is in a nearer layer, or stands lower in the same one ----
+  const later=(a,b)=>b.l>a.l||b.l==a.l&&(b.b>a.b||b.b==a.b&&b.id>a.id);
+  // v = share of a's shape nothing covers, hard = share covered by furniture, the picture edge or goal things
+  const vis=a=>{grid(a.t);const cs=CELL[a.t],k=a.s/100,cr=Math.cos(a.r*RAD),sn=Math.sin(a.r*RAD),R2=a.s*.72;
+    const nb=[];for(const b of things)if(b!==a&&!b.dead&&Math.abs(b.x-a.x)<R2+b.s*.72&&Math.abs(b.y-a.y)<R2+b.s*.72&&later(a,b))nb.push({b,g:grid(b.t),k:100/b.s,c:Math.cos(b.r*RAD),s:Math.sin(b.r*RAD),n:0});
+    const oc=occ.filter(o=>hides(o,a.l)&&o.x0<a.x+R2&&o.x1>a.x-R2&&o.y0<a.y+R2&&o.y1>a.y-R2);
+    let free=0,hard=0;
+    for(const[cu,cv]of cs){const lx=(cu-50)*k*a.f,ly=(cv-50)*k,X=a.x+lx*cr-ly*sn,Y=a.y+lx*sn+ly*cr;
+      let h=X<0||X>W||Y<0||Y>H?2:0;
+      if(!h)for(const o of oc)if(X>=o.x0&&X<=o.x1&&Y>=o.y0&&Y<=o.y1&&inPoly(o.p,X,Y)){h=2;break}
+      if(!h)for(const n of nb){const dx=X-n.b.x,dy=Y-n.b.y,qx=(dx*n.c+dy*n.s)*n.k*n.b.f+50,qy=(dy*n.c-dx*n.s)*n.k+50;
+        if(qx>=0&&qy>=0&&qx<100&&qy<100&&n.g[(qy/6.25|0)*16+(qx/6.25|0)]){n.n++;if(n.b.tg)h=2;else if(!h)h=1}}
+      if(!h)free++;else if(h==2)hard++}
+    return{v:free/cs.length,hard:hard/cs.length,nb}};
+  // clutter nobody can see is left out (nearest first, so what it hid shows again)
+  const order=things.slice().sort((a,b)=>later(a,b)?1:-1);
+  for(const a of order)if(!a.tg&&vis(a).v<.22)a.dead=1;
+  // every goal thing must show at least L.vis of itself: lift clutter off it, or move it if furniture is in the way
+  const clear=a=>{let r=vis(a);for(let g=0;g<14&&r.v<L.vis;g++){const c=r.nb.filter(n=>!n.b.tg&&n.n).sort((p,q)=>q.n-p.n)[0];if(!c)break;c.b.dead=1;r=vis(a)}return r.v>=L.vis};
+  for(let round=0;round<3;round++){let bad=0;
+    for(const a of things){if(!a.tg||a.dead)continue;
+      if(vis(a).hard<=1-L.vis-.04&&clear(a))continue;
+      const zf=gz(a.t);let ok=false;
+      for(let k=0;k<80&&!ok;k++){const z=zf(),q=spot(z,rr(L.size[0],L.size[1])*hs);
+        if(q.s<gmin){q.s=gmin;if(z.t=='stand')q.y=q.b-q.s*.44;else q.b=q.y+q.s*.5}
+        if(things.some(o=>o.tg&&o!==a&&!o.dead&&Math.hypot(o.x-q.x,o.y-q.y)<(o.s+q.s)*.55))continue;
+        const keep={x:a.x,y:a.y,b:a.b,s:a.s,l:a.l,sh:a.sh};
+        Object.assign(a,q,{l:z.l,sh:z.t=='stand'&&!z.pile?1:0});
+        if(vis(a).hard<=1-L.vis-.04&&clear(a))ok=true;else Object.assign(a,keep)}
+      if(!ok)bad++}
+    if(!bad)break}
+  const out=things.filter(o=>!o.dead).sort((a,b)=>later(a,b)?-1:1).map(o=>({t:o.t,c:o.c,x:o.x,y:o.y,s:o.s,r:o.r,f:o.f,tg:o.tg,l:o.l,b:o.b,sh:o.sh}));
+  return{things:out,goal,P:PL,H,layers:SC.L.map(l=>({art:l.art,front:l.front})),vis:o=>{const a=things.find(q=>!q.dead&&q.x==o.x&&q.y==o.y&&q.t==o.t);return a?vis(a).v:0}};
+}
+const byId=Object.fromEntries(IT.map(t=>[t.id,t]));
+return{items:IT,byId,places,sh,compose};
 })();
 if(typeof module!='undefined')module.exports=FSI;
 
 // ---- ForgeSearch: find the things in a busy picture (thread "Lag ForgeSearch", 2026-12-18) ----
-// Every round is a new picture made from a seed: a place (FSI.places) filled with things (FSI.items).
+// Every round is a new picture made from a seed: a place (FSI.places, a room seen in depth) packed with things (FSI.items).
 // The tray at the bottom shows what to find and how many are left. Tap a thing to find it;
 // pinch or scroll to zoom, drag to look around. Hint zooms to one thing and rings it.
 // View glue: window.forgeSearch {show,hide,stat}; keys forgesearch.v1 (round), .lvl, .place, .solved
 if(typeof document!='undefined'&&document.getElementById('sr')){
 const $=id=>document.getElementById(id);
 const KEY='forgesearch.v1',LVKEY='forgesearch.lvl',PLKEY='forgesearch.place',SOLKEY='forgesearch.solved';
-// size = thing size in picture units (picture is 1000 wide); k = how close things may lie (1 = just touching)
+// size = thing size in picture units at depth 1 (picture is 1000 wide; far things are drawn at .66, the nearest at 1.3)
+// fill = how full the surfaces get (1 = things side by side), max = most things, k/kt = room kept between things (kt: around goal things)
+// vis = share of every goal thing that is always left to see, lie = share of floor things that have toppled over
 const LV=[
-  {name:'Lett',types:3,cnt:[1,2],dens:24,size:[125,165],rot:8,k:.95,kt:1,zmax:3},
-  {name:'Middels',types:4,cnt:[1,3],dens:42,size:[95,135],rot:15,k:.8,kt:.95,zmax:4},
-  {name:'Vanskelig',types:5,cnt:[2,3],dens:66,size:[75,110],rot:25,k:.68,kt:.88,zmax:5},
-  {name:'Ekspert',types:5,cnt:[2,4],dens:100,size:[58,88],rot:35,k:.56,kt:.8,zmax:6}];
+  {name:'Lett',types:3,cnt:[1,2],size:[120,160],rot:8,k:.9,kt:1.25,fill:.8,max:120,vis:.85,lie:0,zmax:3},
+  {name:'Middels',types:4,cnt:[1,3],size:[100,135],rot:14,k:.8,kt:1.1,fill:.9,max:170,vis:.72,lie:.06,zmax:4},
+  {name:'Vanskelig',types:5,cnt:[2,3],size:[84,114],rot:22,k:.7,kt:1,fill:1.02,max:240,vis:.62,lie:.1,zmax:5},
+  {name:'Ekspert',types:5,cnt:[2,4],size:[70,98],rot:30,k:.6,kt:.9,fill:1.15,max:330,vis:.55,lie:.15,zmax:6}];
 const M=window.MOTION||{fast:120,base:200,slow:300};
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const PL=FSI.places,W=1000;
 const stage=$('srStage'),world=$('srWorld'),tray=$('srTray');
 const getLv=()=>{const l=+ls.get(LVKEY,1);return l>=0&&l<4?l:1};
@@ -6788,47 +7194,22 @@ let solved={};try{solved=JSON.parse(ls.get(SOLKEY,'{}'))||{}}catch(e){}
 const icon=(id,c,vb='-6 -6 112 112')=>`<svg viewBox="${vb}" aria-hidden="true">${FSI.byId[id].svg(c)}</svg>`;
 
 // ---- making a picture from a seed ----
-// T={seed,lv,pl,H,found:[thing index],ms,hints,done}; S={things:[{t,c,x,y,s,r,f,tg}],goal:[{t,c,n}]}
+// T={seed,lv,pl,H,g,found:[thing index],ms,hints,done}; S={things:[{t,c,x,y,s,r,f,tg,l,b,sh}],goal:[{t,c,n}],layers:[{art,front}]}
+// The place is a room built in layers from far to near (FSI.places); FSI.compose fills its surfaces with things,
+// already in drawing order, and sees to it that every goal thing can be found. GEN changes when old saves no longer fit.
+const GEN=2;
 let T=null,S=null;
-function gen(){
-  const rnd=mul(T.seed),L=LV[T.lv],P=PL.find(p=>p.id==T.pl),H=T.H;
-  const R=(a,b)=>a+rnd()*(b-a),pick=a=>a[rnd()*a.length|0];
-  const zones=P.zones(W,H),pool=P.pool.slice();
-  for(let i=pool.length-1;i>0;i--){const j=rnd()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
-  const goal=pool.slice(0,L.types).map(t=>({t,c:pick(FSI.byId[t].cols),n:L.cnt[0]+(rnd()*(L.cnt[1]-L.cnt[0]+1)|0)}));
-  const rest=pool.slice(L.types),isGoal=new Set(goal.map(q=>q.t));
-  const fits=(z,t)=>(!z.only||z.only.includes(t))&&!(z.not&&z.not.includes(t));
-  const zw=zones.map(z=>z.w*z.h*(z.t=='shelf'?1.8:1)),zsum=zw.reduce((a,b)=>a+b,0);
-  const zoneFor=t=>{for(let k=0;k<30;k++){let u=rnd()*zsum,i=0;while(u>zw[i]&&i<zw.length-1)u-=zw[i++];if(fits(zones[i],t))return zones[i]}return zones.find(z=>fits(z,t))||zones.find(z=>!z.only)};
-  const list=[];goal.forEach(q=>{for(let i=0;i<q.n;i++)list.push({t:q.t,c:q.c,tg:1})});
-  const N=Math.max(list.length+8,Math.round(L.dens*W*H/1e6))-list.length;
-  for(let i=0;i<N;i++){let u=rnd()*zsum,k=0;while(u>zw[k]&&k<zw.length-1)u-=zw[k++];
-    const z=zones[k],can=rest.filter(t=>fits(z,t));if(!can.length)continue;const t=pick(can);
-    list.push({t,c:pick(FSI.byId[t].cols),tg:0,z})}
-  const things=[];
-  for(const it of list){
-    const z=it.z||zoneFor(it.t);let s=R(L.size[0],L.size[1]);if(z.t=='shelf')s=Math.min(s,z.h);
-    let best=null,bs=-1;
-    for(let a=0;a<40;a++){
-      let x,y;
-      if(z.t=='shelf'){x=R(z.x+s/2,z.x+z.w-s/2);y=z.y-s/2+s*.06}else{x=R(z.x+s/2,z.x+z.w-s/2);y=R(z.y+s/2,z.y+z.h-s/2)}
-      // m >= 1 means far enough from everything; a goal thing keeps more room around it
-      let m=9;for(const o of things){const k=Math.hypot(o.x-x,o.y-y)/((o.s+s)*.42)/(o.tg||it.tg?L.kt:L.k);if(k<m)m=k}
-      if(m>=1){best=[x,y];bs=m;break}if(m>bs){bs=m;best=[x,y]}
-    }
-    if(!it.tg&&bs<.55)continue;// no room: leave this one out
-    things.push({t:it.t,c:it.c,x:best[0],y:best[1],s,r:z.t=='shelf'?R(-4,4):R(-L.rot,L.rot),f:rnd()<.3?-1:1,tg:it.tg});
-  }
-  // lower things stand in front, like a real room
-  things.sort((a,b)=>(a.y+a.s/2)-(b.y+b.s/2));
-  return{things,goal,P,H};
-}
+function gen(){return FSI.compose(T.seed,LV[T.lv],T.pl,T.H)}
 let svgEl=null,ring=null;
 function draw(){
-  const memo={};
-  let h=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${S.H}" width="${W}" height="${S.H}"><g pointer-events="none">${S.P.bg(W,S.H)}</g>`;
-  S.things.forEach((o,i)=>{const k=o.t+o.c,inner=memo[k]||(memo[k]=FSI.byId[o.t].svg(o.c));
+  const memo={},LY=S.layers,off='<g pointer-events="none">';let li=-1;
+  let h=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${S.H}" width="${W}" height="${S.H}">`;
+  // a layer: its furniture, the shadows of the things standing on it, the things, then its front parts
+  const open=l=>{let s=off+LY[l].art;S.things.forEach((o,i)=>{if(o.l==l&&o.sh&&!T.found.includes(i))s+=`<ellipse data-s="${i}" cx="${o.x.toFixed(1)}" cy="${o.b.toFixed(1)}" rx="${(o.s*.34).toFixed(1)}" ry="${(o.s*.07).toFixed(1)}" fill="#000" opacity=".2"/>`});return s+'</g>'};
+  const next=()=>{if(li>=0&&LY[li].front)h+=off+LY[li].front+'</g>';h+=open(++li)};
+  S.things.forEach((o,i)=>{while(li<o.l)next();const k=o.t+o.c,inner=memo[k]||(memo[k]=FSI.byId[o.t].svg(o.c));
     h+=`<g data-i="${i}" class="${T.found.includes(i)?'gone':''}" transform="translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${o.r.toFixed(1)}) scale(${(o.f*o.s/100).toFixed(4)} ${(o.s/100).toFixed(4)}) translate(-50 -50)">${inner}</g>`});
+  while(li<LY.length-1)next();if(LY[li].front)h+=off+LY[li].front+'</g>';
   h+=`<circle class="srring" id="srRing" r="10" stroke-width="10"/></svg>`;
   world.innerHTML=h;svgEl=world.firstChild;ring=$('srRing');
 }
@@ -6847,11 +7228,11 @@ function fresh(lv,pl){
   if(!pl){const fix=getPl();if(fix)pl=fix;else{const last=T?T.pl:'';do pl=PL[Math.random()*PL.length|0].id;while(pl==last)}}
   // the picture takes the shape of the screen, so nothing is wasted at the start
   const r=stage.clientHeight/Math.max(1,stage.clientWidth),H=Math.round(W*Math.max(1.05,Math.min(2.1,r||1.6)));
-  T={seed:Math.random()*1e9|0,lv,pl,H,found:[],ms:0,hints:0,done:false};
+  T={seed:Math.random()*1e9|0,lv,pl,H,g:GEN,found:[],ms:0,hints:0,done:false};
   save();build();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
-function load(){try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.H&&PL.some(p=>p.id==t.pl)&&Array.isArray(t.found))return t}catch(e){}return null}
+function load(){try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.g==GEN&&t.H&&PL.some(p=>p.id==t.pl)&&Array.isArray(t.found))return t}catch(e){}return null}
 function build(){S=gen();draw();trayDraw();bar();fit(false);$('srTime').textContent=fmt(T.ms)}
 
 // ---- looking around: zoom z, offset tx,ty in stage px ----
@@ -6931,7 +7312,7 @@ function find(i){
     const s=sr.width/sz;f.style.transform=`translate(${sr.left}px,${sr.top}px) scale(${s})`;f.style.opacity=.4;
     setTimeout(()=>f.remove(),M.slow+30);
   }
-  g&&g.classList.add('gone');
+  g&&g.classList.add('gone');svgEl.querySelector(`[data-s="${i}"]`)?.remove();
   setTimeout(()=>{trayDraw();bar();check()},motion?M.slow:0);
 }
 function check(){
