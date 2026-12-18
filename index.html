@@ -814,7 +814,7 @@ body:not([data-view=art])>#ar{display:none}
       <span><h2>Forge<b>Art</b></h2><p>Mal etter tall. Velg en farge og fyll rutene med samme tall til tegningen er ferdig.</p><span class="st" id="stArt"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.28 · 18.12.2026 20:20</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.29 · 18.12.2026 20:21</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -4464,7 +4464,7 @@ const digger=(()=>{
   const boom=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}">${P('M164,116 L222,48 Q228,42 236,46 L244,52 L236,60 L178,124 Z',Y,`stroke="${YD}" stroke-width="1.2" stroke-linejoin="round"`)}${C(168,116,4,M3)}</g>`;
   const stick=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}">${P('M232,46 L246,48 L274,122 L264,126 Z','#2a2d31',OL)}${C(239,50,3.5,M2)}</g>`;
   const bucket=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}"><g class="fa-rot" data-f="dig" style="--r:-50deg;transform-origin:268px 122px">${P('M262,118 L280,120 Q290,136 282,152 L272,158 L266,150 L276,146 Q280,134 272,126 L262,126 Z','#4a4f55',OL)}${[0,1,2].map(k=>P(`M${266+k*3},156 l1.5,6 l2,-6.5`,M1)).join('')}${C(268,122,3,M2)}<g class="fa-lit" data-f="dig">${P('M266,128 Q276,124 280,134 Q282,146 274,148 Z','#7a5a3a')}</g></g></g>`;
-  const hyd=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}">${L(150,110,194,78,M1,3)}${L(150,110,178,90,M3,5.5)}${L(212,60,250,84,M1,2.4)}${L(212,60,230,71,M3,4.5)}</g>`;
+  const hyd=`<g class="fa-rot" data-f="dig" style="--r:-14deg;${PV}">${L(150,110,194,78,M1,3)}${L(150,110,178,90,M3,5.5)}${L(250,48,278,106,M1,2.4)}${L(250,48,262,73,M3,4.5)}</g>`;
   const dirt=`<g class="fa-lit" data-f="dig">${P('M240,180 Q262,166 290,180 Z','#7a5a3a')}</g>`;
   return{id:'gravemaskin',name:'Gravemaskin',vb:[34,24,270,164],under:L(30,180,310,180,'#2a2a2a',1.5),over:dirt,intro:'Vi bygger en gravemaskin. Den kjører på belter.',end:'Gravemaskinen graver!',
     steps:[
@@ -4488,9 +4488,11 @@ const dumper=(()=>{
   const cab=P('M200,126 L200,70 Q200,62 208,62 L240,62 Q250,62 254,72 L262,98 L262,126 Z',Y,`stroke="${YD}" stroke-width="1.2" stroke-linejoin="round"`)+P('M208,70 L238,70 Q244,70 246,76 L253,96 L208,96 Z',GL)+R(256,104,6,12,'#2a2a2a',2)+C(258,100,3,'#E9EEF2',OL)+L(220,106,232,106,YD,2);
   const bedShape=P('M50,122 L46,70 L196,70 L192,122 Z',Y,`stroke="${YD}" stroke-width="1.4" stroke-linejoin="round"`)+[80,110,140,170].map(x=>L(x,74,x-1,118,YD,1.4)).join('')+P('M196,70 L206,58 L210,62 L200,78 Z',Y,`stroke="${YD}" stroke-width="1"`);
   const bed=`<g class="fa-rot" data-f="tip" style="--r:-28deg;${HG}">${bedShape}</g>`;
-  const cyl=`<g class="fa-unlit" data-f="tip">${L(176,124,176,108,M3,6)}${L(176,110,176,104,M1,3)}</g><g class="fa-lit" data-f="tip">${L(178,124,154,30,M3,6)}${L(168,70,152,22,M1,3)}</g>`;
-  const load=`<g class="fa-rot" data-f="tip" style="--r:-28deg;${HG}"><g class="fa-unlit" data-f="tip">${P('M52,72 Q80,40 120,46 Q160,40 192,72 Z','#8a7a64',OL)}${C(84,58,4,'#6f604c')}${C(128,52,5,'#a08e74')}${C(160,60,4,'#6f604c')}</g></g><g class="fa-lit" data-f="tip">${P('M10,180 Q30,140 58,150 Q70,160 66,180 Z','#8a7a64')}${C(30,166,4,'#6f604c')}${C(48,156,5,'#a08e74')}</g>`;
-  return{id:'dumper',name:'Dumper',vb:[8,20,288,166],under:L(4,180,300,180,'#2a2a2a',1.5),over:'',intro:'Vi bygger en dumper som kan tippe lasset.',end:'Dumperen tipper lasset!',
+  const cyl=`<g class="fa-unlit" data-f="tip">${L(176,124,176,108,M3,6)}${L(176,110,176,104,M1,3)}</g>`;
+  const cylUp=`<g class="fa-lit" data-f="tip">${L(178,124,164,68,M3,6)}${L(170,92,158,44,M1,3)}</g>`;
+  const load=`<g class="fa-rot" data-f="tip" style="--r:-28deg;${HG}"><g class="fa-unlit" data-f="tip">${P('M52,72 Q80,40 120,46 Q160,40 192,72 Z','#8a7a64',OL)}${C(84,58,4,'#6f604c')}${C(128,52,5,'#a08e74')}${C(160,60,4,'#6f604c')}</g></g>`;
+  const pile=`<g class="fa-lit" data-f="tip">${P('M10,180 Q30,140 58,150 Q70,160 66,180 Z','#8a7a64')}${C(30,166,4,'#6f604c')}${C(48,156,5,'#a08e74')}</g>`;
+  return{id:'dumper',name:'Dumper',vb:[8,20,288,166],under:L(4,180,300,180,'#2a2a2a',1.5)+cylUp,over:pile,intro:'Vi bygger en dumper som kan tippe lasset.',end:'Dumperen tipper lasset!',
     steps:[
       {t:'p',name:'Ramme',def:'rammen',ask:'Legg rammen på plass.',fact:'Rammen må være ekstra sterk, for en dumper kan bære like mye som mange biler veier.',svg:frame},
       {t:'p',name:'Motor',def:'motoren',ask:'Sett motoren foran.',fact:'Den store dieselmotoren gir kraft til alle hjulene.',svg:engine},
