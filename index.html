@@ -842,6 +842,37 @@ body:not([data-view=willy])>#fw{display:none}
 #wiSetOv .card{max-height:100%;overflow:auto}
 .tile .pic.wipic{display:block;background:#C9C1B3}
 
+/* ---- ForgeSlide (slide bars sideways, full rows melt, a new row pushes up) ---- */
+body:not([data-view=slide])>#fsl{display:none}
+#fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100vh - 210px) / 1.25),540px));height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+@supports(height:100dvh){#fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100dvh - 210px) / 1.25),540px))}}
+#fsl>*{width:var(--sw)}
+#fsl .slbar{margin-top:auto}
+#slHint{border-color:var(--edge)}
+#slHint:disabled{opacity:.4}
+/* the board: one surface with thin grid lines, 8 columns by 10 rows */
+.slb{position:relative;aspect-ratio:8/10;flex:none;overflow:hidden;background:#1d1d1d;background-image:linear-gradient(#0c0c0c 2px,transparent 2px),linear-gradient(90deg,#0c0c0c 2px,transparent 2px);background-position:0 -1px,-1px 0;background-size:12.5% 10%;border-radius:14px;box-shadow:0 0 0 1px #262626;touch-action:none;-webkit-user-select:none;user-select:none;transition:box-shadow var(--motion-base) var(--ease)}
+.slb.hot{box-shadow:0 0 0 2px var(--ember)}
+/* the top row is the danger line */
+.slb::before{content:"";position:absolute;left:0;right:0;top:0;height:10%;background:linear-gradient(#F9A80014,transparent);border-bottom:1px dashed #F9A80040;pointer-events:none}
+.slb.warn::before{background:linear-gradient(#F9A80038,transparent);border-bottom-color:var(--ember)}
+.slk{position:absolute;left:0;top:0;cursor:grab;will-change:transform}
+.slk canvas{position:absolute;pointer-events:none}
+.slk.anim{transition:transform var(--motion-base) var(--ease),opacity var(--motion-base) var(--ease)}
+.slk.snap{transition:transform var(--motion-fast) var(--ease)}
+.slk.drag{z-index:3;cursor:grabbing;filter:drop-shadow(0 6px 10px #000c)}
+.slk.drag canvas{scale:1.02}
+.slk.melt{opacity:0;filter:brightness(1.8)}
+.slk.tip::after{content:"";position:absolute;inset:-3px;border:2px solid var(--ember);border-radius:8px;pointer-events:none;animation:m-fade var(--motion-base) var(--ease)}
+.slgo{position:absolute;left:0;top:0;border:2px dashed var(--ember);border-radius:8px;pointer-events:none;animation:m-fade var(--motion-base) var(--ease)}
+.slrow{position:absolute;left:0;right:0;background:linear-gradient(90deg,transparent,#F9A80055,transparent);pointer-events:none;opacity:0;transition:opacity var(--motion-base) var(--ease)}
+.slrow.on{opacity:1}
+/* the next row, waiting under the board */
+.slnext{position:relative;height:12px;flex:none;border-radius:6px;background:#141414;box-shadow:0 0 0 1px #262626}
+.slnext i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--c);transition:opacity var(--motion-base) var(--ease)}
+.tile .pic.slpic canvas{display:block;width:100%;height:100%}
+@media (prefers-reduced-motion:reduce){.slk.anim,.slk.snap{transition:opacity var(--motion-fast) linear}}
+
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -902,8 +933,12 @@ body:not([data-view=willy])>#fw{display:none}
       <span class="pic wipic" id="picWilly"></span>
       <span><h2>Forge<b>Willy</b></h2><p>Finn Willy, den lille smeden, i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
+    <button type="button" class="tile" data-go="slide">
+      <span class="pic slpic" id="picSlide"></span>
+      <span><h2>Forge<b>Slide</b></h2><p>Skyv barrene sideveis og la dem falle. Fulle rader smelter bort, og en ny rad presser seg opp nedenfra.</p><span class="st" id="stSlide"></span></span>
+    </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.37 · 18.12.2026 20:27</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.40 · 18.12.2026 20:29</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1564,6 +1599,55 @@ body:not([data-view=willy])>#fw{display:none}
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="wiNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<section id="fsl" aria-label="ForgeSlide">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Slide</b></span></h1>
+    <div class="fbscore"><b id="slScore">0</b><span id="slBest">Rekord 0</span></div>
+    <button type="button" class="gear" id="slSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fbbar slbar">
+    <div class="heat" id="slHeat" aria-label="Glød"></div>
+    <button type="button" class="hbtn" id="slHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><span>Hint</span></button>
+  </div>
+  <div class="slb" id="slBoard" aria-label="Brett"></div>
+  <div class="slnext" id="slNext" aria-label="Neste rad"></div>
+  <div class="fbmsg" id="slMsg"></div>
+</section>
+
+<div class="ov" id="slEndOv" hidden>
+  <div class="card">
+    <h2>Smia er full</h2>
+    <p>Stabelen nådde toppen.</p>
+    <div class="big" id="slEndStats"></div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="slAgain">Ny runde</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="slSetOv" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="slVib">Vibrasjon<input type="checkbox" class="sw" id="slVib" checked></label>
+    <div class="row">
+      <button type="button" id="slNewBtn">Ny runde</button>
+      <button type="button" class="pri" id="slSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="slNewOv" hidden>
+  <div class="card">
+    <h2>Ny runde?</h2>
+    <p>Poengene i denne runden går tapt. Rekorden står.</p>
+    <div class="row">
+      <button type="button" id="slCancel">Avbryt</button>
+      <button type="button" class="pri" id="slStart">Start på nytt</button>
     </div>
   </div>
 </div>
@@ -7397,6 +7481,249 @@ Object.defineProperty(window,'forgeWilly',{value:{
 </script>
 <script>
 {
+// ForgeSlide: bars lie in rows. Slide one sideways, everything falls, full rows melt, then a new row pushes up from below.
+const $=id=>document.getElementById(id);
+const W=8,H=10,KEY='forgeslide.v1',BKEY='forgeslide.best',PAD=.18;
+const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA','#B98E6E'];
+// colour by length, two choices each, so a long bar is easy to tell from a short one
+const KW={1:[1,2],2:[0,5],3:[3,7],4:[4,6]};
+const FLAME=f=>`<svg viewBox="0 0 24 26"><path d="M12 2c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-4-1-6 1-9Z" fill="${f?'#F9A800':'none'}" stroke="${f?'#F9A800':'#444'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
+const MO=()=>window.MOTION||{fast:120,base:200,slow:300};
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const wait=ms=>new Promise(r=>setTimeout(r,reduced.matches?Math.min(ms,MO().fast):ms));
+const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
+const dpr=()=>Math.min(devicePixelRatio||1,3);
+const board=$('slBoard');
+
+let S=null,best=0,busy=false,drag=null,u=0,styleKey='',tipT=0;
+const els=new Map(); // block id -> element
+
+// ---------- rules (pure, also used by the hint) ----------
+function occ(bs,skip){const g=Array(W*H).fill(-1);for(const b of bs)if(b!==skip)for(let i=0;i<b.w;i++)g[b.r*W+b.c+i]=b.id;return g}
+// drop everything as far as it goes; returns true if anything moved
+function settle(bs){
+  let moved=false;const g=occ(bs);
+  for(const b of[...bs].sort((a,b)=>b.r-a.r)){
+    for(let i=0;i<b.w;i++)g[b.r*W+b.c+i]=-1;
+    let r=b.r;while(r+1<H){let free=true;for(let i=0;i<b.w;i++)if(g[(r+1)*W+b.c+i]>=0){free=false;break}if(!free)break;r++}
+    if(r!=b.r){b.r=r;moved=true}
+    for(let i=0;i<b.w;i++)g[b.r*W+b.c+i]=b.id;
+  }
+  return moved;
+}
+function fullRows(bs){const n=Array(H).fill(0);for(const b of bs)n[b.r]+=b.w;const out=[];for(let r=0;r<H;r++)if(n[r]==W)out.push(r);return out}
+// how far a bar can slide: [min column, max column]
+function range(bs,b){
+  const g=occ(bs,b);let lo=b.c,hi=b.c;
+  while(lo>0&&g[b.r*W+lo-1]<0)lo--;
+  while(hi+b.w<W&&g[b.r*W+hi+b.w]<0)hi++;
+  return[lo,hi];
+}
+function makeRow(){
+  for(let t=0;t<50;t++){
+    const row=[];let c=0;
+    while(c<W){
+      if(Math.random()<.3){c++;continue}
+      let x=Math.random()*9.2,w=x<3?1:x<6?2:x<8?3:4;w=Math.min(w,W-c);
+      row.push({c,w,k:KW[w][Math.random()*2|0]});c+=w;
+    }
+    const n=row.reduce((a,b)=>a+b.w,0);
+    if(n>=4&&n<=W-1&&row.length>=2)return row;
+  }
+  return[{c:0,w:2,k:0},{c:3,w:3,k:3},{c:7,w:1,k:1}];
+}
+// play one move on a copy: how many rows it clears in total (cascades included)
+function simulate(bs,id,c){
+  const cp=bs.map(b=>({...b}));const b=cp.find(x=>x.id==id);b.c=c;
+  let rows=0,steps=0;
+  for(;;){settle(cp);const f=fullRows(cp);if(!f.length)break;steps++;rows+=f.length;for(let i=cp.length-1;i>=0;i--)if(f.includes(cp[i].r))cp.splice(i,1)}
+  const top=cp.length?Math.min(...cp.map(x=>x.r)):H;
+  return{rows,steps,top,left:cp.length};
+}
+
+// ---------- drawing ----------
+const CACHE=new Map();
+function ingot(x,w,h,col){
+  // fallback look: a forged bar with a lit top edge and a dark lower lip
+  const r=Math.min(h*.14,10),m=h*.05;
+  const rr=(X,Y,Wd,Hd,R)=>{x.beginPath();x.moveTo(X+R,Y);x.arcTo(X+Wd,Y,X+Wd,Y+Hd,R);x.arcTo(X+Wd,Y+Hd,X,Y+Hd,R);x.arcTo(X,Y+Hd,X,Y,R);x.arcTo(X,Y,X+Wd,Y,R);x.closePath()};
+  x.save();x.shadowColor='rgba(0,0,0,.7)';x.shadowBlur=h*.12;x.shadowOffsetY=h*.05;rr(m,m,w-2*m,h-2*m,r);x.fillStyle=col;x.fill();x.restore();
+  let g=x.createLinearGradient(0,m,0,h-m);g.addColorStop(0,'rgba(255,255,255,.32)');g.addColorStop(.18,'rgba(255,255,255,.06)');g.addColorStop(.7,'rgba(0,0,0,.05)');g.addColorStop(1,'rgba(0,0,0,.38)');
+  rr(m,m,w-2*m,h-2*m,r);x.fillStyle=g;x.fill();
+  x.lineWidth=Math.max(1,h*.025);x.strokeStyle='rgba(255,255,255,.28)';rr(m+h*.07,m+h*.07,w-2*m-h*.14,h-2*m-h*.14,r*.6);x.stroke();
+}
+function art(w,k){
+  const key='|'+w+'|'+k+'|'+u.toFixed(1)+'|'+dpr();
+  let c=CACHE.get(key);if(c)return c;
+  c=document.createElement('canvas');
+  // always our own bar drawing: Blast styles split a piece into cells, and here a bar must read as one piece
+  {const P=dpr(),p=u*PAD;c.width=Math.ceil((w*u+2*p)*P);c.height=Math.ceil((u+2*p)*P);c.style.width=w*u+2*p+'px';c.style.height=u+2*p+'px';
+    const x=c.getContext('2d');x.scale(P,P);x.translate(p,p);ingot(x,w*u,u,COLORS[k])}
+  if(CACHE.size>200)CACHE.clear();CACHE.set(key,c);return c;
+}
+function paint(el,b){
+  if(!(u>0))return;
+  const src=art(b.w,b.k);let cv=el.firstChild;if(!cv){cv=document.createElement('canvas');el.appendChild(cv)}
+  cv.width=src.width;cv.height=src.height;cv.style.width=src.style.width;cv.style.height=src.style.height;cv.style.left=cv.style.top=-u*PAD+'px';
+  const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0);
+  el.style.width=b.w*u+'px';el.style.height=u+'px';el.__p=b.w+'|'+b.k+'|'+styleKey;
+}
+const place=(el,c,r)=>{el.style.transform=`translate(${c*u}px,${r*u}px)`};
+function sync(anim){
+  for(const[id,el]of els)if(!S.b.some(b=>b.id==id)){el.remove();els.delete(id)}
+  for(const b of S.b){
+    let el=els.get(b.id);
+    if(!el){el=document.createElement('div');el.className='slk';el.dataset.id=b.id;board.appendChild(el);els.set(b.id,el);if(b.from!=null){place(el,b.c,b.from);el.offsetWidth}}
+    if(el.__p!=b.w+'|'+b.k+'|'+styleKey)paint(el,b);
+    el.classList.toggle('anim',!!anim);place(el,b.c,b.r);delete b.from;
+  }
+  board.classList.toggle('warn',S.b.some(b=>b.r<=1));
+}
+function resize(){
+  const nu=board.clientWidth/W;if(!(nu>0))return;
+  const sk='-';
+  if(Math.abs(nu-u)>.5||sk!=styleKey){u=nu;styleKey=sk;CACHE.clear();for(const el of els.values())el.__p=''}
+  sync(false);next();
+}
+function next(){
+  const n=$('slNext');n.innerHTML=S.n.map(b=>`<i style="left:calc(${b.c/W*100}% + 2px);width:calc(${b.w/W*100}% - 4px);--c:${COLORS[b.k]}"></i>`).join('');
+}
+const setH=(el,h)=>{if(el.__h!==h){el.__h=h;el.innerHTML=h}};
+function hud(){
+  if(window.rollNum)window.rollNum($('slScore'),S.score);else $('slScore').textContent=S.score;
+  $('slBest').textContent='Rekord '+best;
+  setH($('slHeat'),[0,1,2,3,4].map(i=>FLAME(i<S.heat)).join('')+(S.heat?`<em>×${S.heat+1}</em>`:'<em></em>'));
+  board.classList.toggle('hot',S.heat>=3);
+}
+const msg=t=>{$('slMsg').textContent=t||''};
+
+// ---------- state ----------
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(BKEY,best)}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.b)&&Array.isArray(s.n)&&typeof s.score=='number')return s}catch(e){}return null}
+function rise(bs,row,nid){for(const b of bs){b.from=b.r;b.r--}for(const x of row)bs.push({id:nid++,r:H-1,from:H,...x});return nid}
+function fresh(){
+  S={b:[],n:makeRow(),score:0,heat:0,moves:0,rows:0,id:1,over:false};
+  // start with four rows, settled, with nothing ready to clear
+  for(let i=0;i<4;i++){S.id=rise(S.b,S.n,S.id);S.n=makeRow();settle(S.b);
+    for(let f;(f=fullRows(S.b)).length;){S.b=S.b.filter(b=>!f.includes(b.r));settle(S.b)}}
+  for(const b of S.b)delete b.from;
+  closeOv();clearTip();save();
+  for(const el of els.values())el.remove();els.clear();
+  sync(false);next();hud();msg('Dra en bar sideveis.');
+}
+
+// ---------- a move ----------
+async function play(b,c){
+  busy=true;clearTip();msg('');
+  b.c=c;S.moves++;
+  let step=0,got=0,pts=0;
+  for(;;){
+    if(settle(S.b)){sync(true);await wait(MO().base)}
+    const f=fullRows(S.b);if(!f.length)break;
+    step++;got+=f.length;
+    const mult=(S.heat+1)*step,p=f.length*80*mult+(f.length>1?f.length*40:0);pts+=p;
+    for(const r of f){const g=document.createElement('div');g.className='slrow';g.style.top=r*u+'px';g.style.height=u+'px';board.appendChild(g);g.offsetWidth;g.classList.add('on');setTimeout(()=>g.remove(),MO().slow)}
+    for(const x of S.b)if(f.includes(x.r)){const el=els.get(x.id);el.classList.add('anim','melt')}
+    buzz(f.length>1||step>1?[20,40,30]:18);
+    await wait(MO().base);
+    S.b=S.b.filter(x=>!f.includes(x.r));S.rows+=f.length;sync(false);
+    S.score+=p;hud();
+    msg(step>1?`Kjede ×${step}! +${p}`:f.length>1?`${f.length} rader! +${p}`:`+${p}`);
+  }
+  if(got){S.heat=Math.min(4,S.heat+1);if(!S.b.length){S.score+=500;pts+=500;msg('Tomt brett! +500')}}
+  else S.heat=Math.max(0,S.heat-1);
+  if(S.score>best)best=S.score;
+  hud();
+  // the next row pushes up; anything already in the top row is pushed out
+  if(S.b.some(x=>x.r==0)){S.over=true;save();busy=false;showEnd();return}
+  S.id=rise(S.b,S.n,S.id);S.n=makeRow();sync(true);next();
+  await wait(MO().base);
+  // a rise never fills a row, but keep the board honest
+  for(let f;(f=fullRows(S.b)).length;){S.b=S.b.filter(x=>!f.includes(x.r));settle(S.b);sync(true);await wait(MO().base)}
+  save();busy=false;
+}
+function showEnd(){
+  $('slEndStats').innerHTML=`<div>Poeng<b>${S.score}</b></div><div>Rekord<b>${best}</b></div><div>Rader<b>${S.rows}</b></div>`;
+  $('slEndOv').hidden=false;buzz([30,60,30]);
+}
+
+// ---------- dragging ----------
+board.addEventListener('pointerdown',e=>{
+  if(busy||S.over||drag)return;
+  const el=e.target.closest('.slk');if(!el)return;
+  const b=S.b.find(x=>x.id==+el.dataset.id);if(!b)return;
+  e.preventDefault();clearTip();
+  const[lo,hi]=range(S.b,b);
+  drag={b,el,x0:e.clientX,lo,hi,pid:e.pointerId,c:b.c};
+  try{board.setPointerCapture(e.pointerId)}catch(_){}
+  el.classList.remove('anim','snap');el.classList.add('drag');
+});
+board.addEventListener('pointermove',e=>{
+  if(!drag||e.pointerId!=drag.pid)return;
+  const dc=(e.clientX-drag.x0)/u,c=Math.max(drag.lo,Math.min(drag.hi,drag.b.c+dc));
+  drag.c=c;drag.el.style.transform=`translate(${c*u}px,${drag.b.r*u}px)`;
+});
+function endDrag(e){
+  if(!drag||(e&&e.pointerId!=drag.pid))return;
+  const{b,el}=drag,c=Math.round(drag.c);drag=null;
+  el.classList.remove('drag');el.classList.add('snap');place(el,c,b.r);
+  setTimeout(()=>el.classList.remove('snap'),MO().fast);
+  if(c!=b.c){buzz(8);play(b,c)}
+}
+board.addEventListener('pointerup',endDrag);
+board.addEventListener('pointercancel',e=>{if(!drag)return;const{b,el}=drag;drag=null;el.classList.remove('drag');el.classList.add('snap');place(el,b.c,b.r)});
+
+// ---------- hint: the move that clears the most, else the one that keeps the stack lowest ----------
+function clearTip(){clearTimeout(tipT);board.querySelectorAll('.slgo').forEach(x=>x.remove());for(const el of els.values())el.classList.remove('tip')}
+$('slHint').onclick=()=>{
+  if(busy||S.over)return;clearTip();
+  let bestM=null;
+  for(const b of S.b){const[lo,hi]=range(S.b,b);for(let c=lo;c<=hi;c++){if(c==b.c)continue;
+    const s=simulate(S.b,b.id,c),v=s.rows*1000+s.steps*300+s.top*10-s.left*.1+(H-1-b.r)*.01;
+    if(!bestM||v>bestM.v)bestM={b,c,v,s}}}
+  if(!bestM){msg('Ingen bar kan flyttes.');return}
+  const el=els.get(bestM.b.id);el.classList.add('tip');
+  const g=document.createElement('div');g.className='slgo';g.style.width=bestM.b.w*u+'px';g.style.height=u+'px';g.style.transform=`translate(${bestM.c*u}px,${bestM.b.r*u}px)`;board.appendChild(g);
+  msg(bestM.s.rows?(bestM.s.rows>1?`Dette rydder ${bestM.s.rows} rader.`:'Dette rydder en rad.'):'Ingen rad kan ryddes nå. Dette holder stabelen lavest.');
+  if(S.heat){S.heat=0;hud()}
+  tipT=setTimeout(clearTip,4000);
+};
+
+// ---------- overlays ----------
+const closeOv=()=>{$('slEndOv').hidden=true;$('slNewOv').hidden=true;$('slSetOv').hidden=true};
+$('slSetBtn').onclick=()=>{$('slVib').checked=vibOn();$('slSetOv').hidden=false};
+$('slSetDone').onclick=()=>{$('slSetOv').hidden=true};
+$('slVib').onchange=()=>{const on=$('slVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}if(on)buzz(15)};
+$('slNewBtn').onclick=()=>{$('slSetOv').hidden=true;if(S.over||S.score==0){fresh();return}$('slNewOv').hidden=false};
+$('slCancel').onclick=closeOv;
+$('slStart').onclick=fresh;
+$('slAgain').onclick=fresh;
+addEventListener('keydown',e=>{if(document.body.dataset.view!='slide')return;if(e.key=='Escape'&&(!$('slNewOv').hidden||!$('slSetOv').hidden))closeOv()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='slide')resize()});
+
+// ---------- menu picture ----------
+function tilePic(){
+  const pic=$('picSlide');if(!pic)return;
+  const cv=document.createElement('canvas'),P=Math.round(88*dpr());cv.width=cv.height=P;pic.appendChild(cv);
+  const x=cv.getContext('2d'),q=P/6;
+  const bars=[[2,0,2,0],[2,3,3,3],[3,1,3,7],[3,4,1,1],[4,0,1,2],[4,1,2,5],[4,4,2,0],[5,0,3,3],[5,3,1,2],[5,4,2,6]];
+  for(const[r,c,w,k]of bars){x.save();x.translate(c*q,r*q);ingot(x,w*q,q,COLORS[k]);x.restore()}
+}
+tilePic();
+
+best=+(localStorage.getItem(BKEY)||0)||0;
+S=load();
+window.forgeSlide={
+  show(){if(!S)fresh();requestAnimationFrame(()=>{resize();hud();if(S.over)showEnd()})},
+  hide(){if(drag){drag.el.classList.remove('drag');drag=null}clearTip();closeOv()},
+  stat(){return best?'Rekord: '+best:''},
+};
+}
+
+</script>
+<script>
+{
 const $=id=>document.getElementById(id);
 const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes','#forge-yatzy':'yatzy'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes',yatzy:'#forge-yatzy'};
 VIEWS['#forge-solitaire']='sol';HASH.sol='#forge-solitaire';
@@ -7406,6 +7733,7 @@ VIEWS['#forge-puzzle']='puzzle';HASH.puzzle='#forge-puzzle';
 VIEWS['#forge-art']='art';HASH.art='#forge-art';
 VIEWS['#forge-search']='search';HASH.search='#forge-search';
 VIEWS['#forge-willy']='willy';HASH.willy='#forge-willy';
+VIEWS['#forge-slide']='slide';HASH.slide='#forge-slide';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
 function show(v){
@@ -7419,6 +7747,7 @@ function show(v){
   if(v=='art'&&!document.getElementById('ar'))v='hub';
   if(v=='search'&&!document.getElementById('sr'))v='hub';
   if(v=='willy'&&!document.getElementById('fw'))v='hub';
+  if(v=='slide'&&!document.getElementById('fsl'))v='hub';
   const was=document.body.dataset.view;
   if(was=='rummy'&&v!='rummy')window.forgeRummy?.hide();
   if(was=='assembly'&&v!='assembly')window.forgeAssembly?.hide();
@@ -7426,6 +7755,7 @@ function show(v){
   if(was=='art'&&v!='art')window.forgeArt?.hide();
   if(was=='search'&&v!='search')window.forgeSearch?.hide();
   if(was=='willy'&&v!='willy')window.forgeWilly?.hide();
+  if(was=='slide'&&v!='slide')window.forgeSlide?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
   if(was=='place'&&v!='place')window.forgePlacement?.hide();
@@ -7445,6 +7775,7 @@ function show(v){
   if(v=='art')window.forgeArt?.show();
   if(v=='search')window.forgeSearch?.show();
   if(v=='willy')window.forgeWilly?.show();
+  if(v=='slide')window.forgeSlide?.show();
   if(v=='hub')stats();
 }
 // views crossfade into each other (Bjørn 2026-12-16): the browser's view transition, timed by --motion-slow in CSS
@@ -7481,6 +7812,7 @@ function stats(){
   if($('stArt'))$('stArt').textContent=window.forgeArt?.stat()||'';
   if($('stSearch'))$('stSearch').textContent=window.forgeSearch?.stat()||'';
   if($('stWilly'))$('stWilly').textContent=window.forgeWilly?.stat()||'';
+  if($('stSlide'))$('stSlide').textContent=window.forgeSlide?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
   if($('stRummy'))$('stRummy').textContent=window.forgeRummy?.stat()||'';
@@ -7490,7 +7822,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
