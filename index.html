@@ -903,7 +903,7 @@ body:not([data-view=willy])>#fw{display:none}
       <span><h2>Forge<b>Willy</b></h2><p>Finn Willy, den lille smeden, i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.36 · 18.12.2026 20:26</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.37 · 18.12.2026 20:27</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -7025,8 +7025,9 @@ function pattern(g,kind){
 function fillGround(g,kind,path){const p=pattern(g,kind);g.fillStyle=p||{cobble:'#C9C1B3',dock:'#9B968E',sand:'#EBD7A4',grass:'#8CBB5E',snow:'#EEF3F8',water:'#3F8FC6',ice:'#D3EAF5'}[kind];if(path)g.fill(path);else g.fill()}
 
 // ---- scenes ----
-const LV=[{name:'Lett',W:560,H:740,n:70,dec:0,dk:1,items:2,d:15},{name:'Middels',W:760,H:1000,n:170,dec:3,dk:2,items:2,d:11.5},
-  {name:'Vanskelig',W:960,H:1280,n:320,dec:6,dk:2,items:3,d:10},{name:'Ekspert',W:1160,H:1540,n:520,dec:10,dk:3,items:3,d:9}];
+// packed crowds (Bjørn 2026-12-18): people overlap in depth, no empty floor
+const LV=[{name:'Lett',W:520,H:690,n:130,dec:0,dk:1,items:2,d:12},{name:'Middels',W:700,H:920,n:340,dec:4,dk:2,items:2,d:9.5},
+  {name:'Vanskelig',W:880,H:1170,n:600,dec:7,dk:2,items:3,d:8},{name:'Ekspert',W:1060,H:1400,n:900,dec:12,dk:3,items:3,d:7}];
 const THEMES=['Torget','Stranda','Parken','Vinter','Havna'];
 const FACADE=['#E9C9A0','#D98C6A','#BFD0C4','#E7DCC3','#C8A2A2','#9FB7CF','#E8D58C','#C7B39A'];
 const ROOF=['#7A3B2E','#5A4A42','#8C4A2F','#3E4A55'];
@@ -7045,21 +7046,21 @@ function scene(seed,lv,th){
     const fx=W*(.35+R()*.3),fy=H*(.45+R()*.2),fr=Math.min(W,H)*.1;
     S.decals.push(g=>{g.beginPath();g.ellipse(fx,fy,fr+6,fr*.6+4,0,0,2*PI);fs(g,'#A9A196',1);g.beginPath();g.ellipse(fx,fy,fr,fr*.6,0,0,2*PI);fillGround(g,'water');g.lineWidth=1;g.strokeStyle=INK;g.stroke()});
     add({t:'fount',x:fx,y:fy,R:fr,bb:[fx-fr,fy-50,fx+fr,fy]},{x:fx,y:fy,rx:fr+6,ry:fr*.6+4});
-    spots(Math.round(area/40000),(x,y)=>{const w=34+R()*18;add({t:'stall',x,y,w,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B','#E07A2E','#8A5BC4']),goods:Array.from({length:3+(R()*3|0)},()=>pick(R,['#E25C3C','#F2B035','#7CB342','#8E5BB5','#F3E0B5'])),bb:[x-w/2-3,y-38,x+w/2+3,y]},{x,y:y-5,rx:w/2+3,ry:7})},{pad:14});
-    spots(Math.round(area/70000),tree,{pad:10});
-    spots(Math.round(area/45000),(x,y)=>add({t:'lamp',x,y,bb:[x-5,y-46,x+5,y]},{x,y,rx:2,ry:1.5}));
-    spots(Math.round(area/60000),(x,y)=>add({t:'bench',x,y,bb:[x-12,y-14,x+12,y]},{x,y:y-4,rx:12,ry:4}));
-    spots(Math.round(area/70000),(x,y)=>add({t:'crate',x,y,n:1+(R()*3|0),bb:[x-12,y-30,x+10,y]},{x,y:y-3,rx:9,ry:4}));
+    spots(Math.round(area/26666),(x,y)=>{const w=34+R()*18;add({t:'stall',x,y,w,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B','#E07A2E','#8A5BC4']),goods:Array.from({length:3+(R()*3|0)},()=>pick(R,['#E25C3C','#F2B035','#7CB342','#8E5BB5','#F3E0B5'])),bb:[x-w/2-3,y-38,x+w/2+3,y]},{x,y:y-5,rx:w/2+3,ry:7})},{pad:14});
+    spots(Math.round(area/46666),tree,{pad:10});
+    spots(Math.round(area/30000),(x,y)=>add({t:'lamp',x,y,bb:[x-5,y-46,x+5,y]},{x,y,rx:2,ry:1.5}));
+    spots(Math.round(area/40000),(x,y)=>add({t:'bench',x,y,bb:[x-12,y-14,x+12,y]},{x,y:y-4,rx:12,ry:4}));
+    spots(Math.round(area/46666),(x,y)=>add({t:'crate',x,y,n:1+(R()*3|0),bb:[x-12,y-30,x+10,y]},{x,y:y-3,rx:9,ry:4}));
   }else if(th==1){ // Stranda: beach and sea
     S.ground='sand';const ys=Math.round(H*.27);S.top=ys;
     S.walk=(x,y)=>y>ys+8;
     S.decals.push(g=>{g.beginPath();g.rect(-2,-2,W+4,ys+2);fillGround(g,'water');g.beginPath();g.moveTo(-2,ys);for(let x=0;x<=W+12;x+=12)g.quadraticCurveTo(x-6,ys+4,x,ys);g.lineTo(W+2,ys+6);g.lineTo(-2,ys+6);g.closePath();g.fillStyle='#F5FBFF';g.fill()});
-    spots(Math.round(area/120000)+2,(x,y)=>{const w=26+R()*20;add({t:'boat',x,y,w,c:pick(R,['#D94F4F','#3E7CC8','#F2F2F2','#E08A2E']),sail:R()<.6,bb:[x-w/2,y-w,x+w/2,y]})},{y0:30,y1:ys-24,wet:true});
-    spots(Math.round(area/9000),(x,y)=>{const c=pick(R,['#D94F4F','#3E7CC8','#4FA36B','#E08A2E','#8A5BC4','#2BB3B1']),c2='#F4F1EA',a=(R()-.5)*.5;
+    spots(Math.round(area/80000)+2,(x,y)=>{const w=26+R()*20;add({t:'boat',x,y,w,c:pick(R,['#D94F4F','#3E7CC8','#F2F2F2','#E08A2E']),sail:R()<.6,bb:[x-w/2,y-w,x+w/2,y]})},{y0:30,y1:ys-24,wet:true});
+    spots(Math.round(area/6000),(x,y)=>{const c=pick(R,['#D94F4F','#3E7CC8','#4FA36B','#E08A2E','#8A5BC4','#2BB3B1']),c2='#F4F1EA',a=(R()-.5)*.5;
       S.decals.push(g=>{g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.rect(-7,-12,14,24);fs(g,c2,.6);g.fillStyle=c;for(let i=0;i<4;i++)g.fillRect(-7,-12+i*6,14,3);g.restore()})},{y0:ys+20,pad:12});
-    spots(Math.round(area/16000),(x,y)=>add({t:'umbrella',x,y,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B','#E07A2E','#2BB3B1','#C25B8E']),c2:'#F4F1EA',bb:[x-18,y-45,x+18,y]},{x,y,rx:2,ry:1.5}),{y0:ys+30});
-    spots(Math.round(area/60000),(x,y)=>add({t:'castle',x,y,bb:[x-10,y-22,x+10,y]},{x,y:y-3,rx:10,ry:4}),{y0:ys+20});
-    spots(Math.round(area/50000),(x,y)=>add({t:'ball',x,y,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B']),bb:[x-4,y-7,x+4,y]},{x,y:y-2,rx:3,ry:2}),{y0:ys+20});
+    spots(Math.round(area/10666),(x,y)=>add({t:'umbrella',x,y,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B','#E07A2E','#2BB3B1','#C25B8E']),c2:'#F4F1EA',bb:[x-18,y-45,x+18,y]},{x,y,rx:2,ry:1.5}),{y0:ys+30});
+    spots(Math.round(area/40000),(x,y)=>add({t:'castle',x,y,bb:[x-10,y-22,x+10,y]},{x,y:y-3,rx:10,ry:4}),{y0:ys+20});
+    spots(Math.round(area/33333),(x,y)=>add({t:'ball',x,y,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B']),bb:[x-4,y-7,x+4,y]},{x,y:y-2,rx:3,ry:2}),{y0:ys+20});
     spots(1+(area>8e5),(x,y)=>add({t:'kiosk',x,y,w:34,c:'#3E7CC8',bb:[x-20,y-36,x+20,y]},{x,y:y-6,rx:20,ry:8}),{y0:ys+60,pad:16});
     spots(1,(x,y)=>add({t:'tower',x,y,bb:[x-12,y-52,x+12,y]},{x,y:y-2,rx:9,ry:4}),{y0:ys+30,y1:ys+90});
     S.swimY=[22,ys-6];
@@ -7073,12 +7074,12 @@ function scene(seed,lv,th){
     S.decals.push(g=>{g.beginPath();g.ellipse(ox,oy,orx+4,ory+3,0,0,2*PI);g.fillStyle='#6E9A4A';g.fill();g.beginPath();g.ellipse(ox,oy,orx,ory,0,0,2*PI);fillGround(g,'water');g.lineWidth=1;g.strokeStyle=INK;g.stroke()});
     S.blocks.push({x:ox,y:oy,rx:orx+6,ry:ory+6});
     S.ducks=[ox,oy,orx*.7,ory*.6];
-    spots(Math.round(area/28000),tree,{y0:20,pad:12});
-    spots(Math.round(area/40000),(x,y)=>add({t:'bush',x,y,c:pick(R,['#5DA453','#4E9A4A','#6AAE58']),bb:[x-10,y-13,x+10,y]},{x,y:y-3,rx:8,ry:3}),{y0:20});
-    spots(Math.round(area/30000),(x,y)=>{const c=pick(R,['#D94F4F','#3E7CC8','#E8C547','#8A5BC4']);S.decals.push(g=>{g.beginPath();g.rect(x-12,y-8,24,16);fs(g,'#F4F1EA',.6);g.fillStyle=c;for(let i=0;i<4;i++)for(let k=0;k<6;k++)if((i+k)%2)g.fillRect(x-12+k*4,y-8+i*4,4,4)})},{y0:20,pad:12});
-    spots(Math.round(area/30000),(x,y)=>{const cs=['#E25C8C','#F2B035','#D94F4F','#F4F4F4'];S.decals.push(g=>{g.beginPath();g.ellipse(x,y,16,7,0,0,2*PI);fs(g,'#6B4A2B',.6);for(let i=0;i<12;i++){g.fillStyle=cs[i%4];g.beginPath();g.arc(x+Math.cos(i*2.4)*(4+i%3*3.4),y+Math.sin(i*2.4)*(2+i%3*1.4),1.4,0,2*PI);g.fill()}});S.blocks.push({x,y,rx:16,ry:7})},{y0:20,pad:12});
-    spots(Math.round(area/50000),(x,y)=>add({t:'bench',x,y,bb:[x-12,y-14,x+12,y]},{x,y:y-4,rx:12,ry:4}),{y0:20});
-    spots(Math.round(area/60000),(x,y)=>add({t:'lamp',x,y,bb:[x-5,y-46,x+5,y]},{x,y,rx:2,ry:1.5}),{y0:20});
+    spots(Math.round(area/18666),tree,{y0:20,pad:12});
+    spots(Math.round(area/26666),(x,y)=>add({t:'bush',x,y,c:pick(R,['#5DA453','#4E9A4A','#6AAE58']),bb:[x-10,y-13,x+10,y]},{x,y:y-3,rx:8,ry:3}),{y0:20});
+    spots(Math.round(area/20000),(x,y)=>{const c=pick(R,['#D94F4F','#3E7CC8','#E8C547','#8A5BC4']);S.decals.push(g=>{g.beginPath();g.rect(x-12,y-8,24,16);fs(g,'#F4F1EA',.6);g.fillStyle=c;for(let i=0;i<4;i++)for(let k=0;k<6;k++)if((i+k)%2)g.fillRect(x-12+k*4,y-8+i*4,4,4)})},{y0:20,pad:12});
+    spots(Math.round(area/20000),(x,y)=>{const cs=['#E25C8C','#F2B035','#D94F4F','#F4F4F4'];S.decals.push(g=>{g.beginPath();g.ellipse(x,y,16,7,0,0,2*PI);fs(g,'#6B4A2B',.6);for(let i=0;i<12;i++){g.fillStyle=cs[i%4];g.beginPath();g.arc(x+Math.cos(i*2.4)*(4+i%3*3.4),y+Math.sin(i*2.4)*(2+i%3*1.4),1.4,0,2*PI);g.fill()}});S.blocks.push({x,y,rx:16,ry:7})},{y0:20,pad:12});
+    spots(Math.round(area/33333),(x,y)=>add({t:'bench',x,y,bb:[x-12,y-14,x+12,y]},{x,y:y-4,rx:12,ry:4}),{y0:20});
+    spots(Math.round(area/40000),(x,y)=>add({t:'lamp',x,y,bb:[x-5,y-46,x+5,y]},{x,y,rx:2,ry:1.5}),{y0:20});
     S.dogs=1.6;
   }else if(th==3){ // Vinter: ice rink and snow
     S.ground='snow';houses(100,'house',{snow:1,c:['#8C4A2F','#B5651D','#7A3B2E','#C7B39A','#5A6E7E']});
@@ -7086,10 +7087,10 @@ function scene(seed,lv,th){
     S.decals.push(g=>{g.beginPath();g.ellipse(cx,cy,rx+5,ry+4,0,0,2*PI);fs(g,'#8A5A2E',1);g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,2*PI);fillGround(g,'ice');g.lineWidth=.8;g.strokeStyle=INK;g.stroke()});
     S.rink=[cx,cy,rx,ry];
     const inRink=(x,y)=>((x-cx)/(rx+14))**2+((y-cy)/(ry+12))**2<1;
-    spots(Math.round(area/26000),(x,y)=>{if(inRink(x,y))return;const h=26+R()*16;add({t:'pine',x,y,h,snow:1,bb:[x-h*.45,y-h*1.1,x+h*.45,y]},{x,y:y-1,rx:5,ry:3})},{pad:10});
-    spots(Math.round(area/60000),(x,y)=>{if(inRink(x,y))return;add({t:'snowman',x,y,bb:[x-7,y-32,x+7,y]},{x,y:y-3,rx:7,ry:4})});
-    spots(Math.round(area/60000),(x,y)=>{if(inRink(x,y))return;add({t:'sled',x,y,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B']),bb:[x-11,y-6,x+11,y]},{x,y:y-2,rx:10,ry:3})});
-    spots(Math.round(area/50000),(x,y)=>{if(inRink(x,y))return;add({t:'lamp',x,y,bb:[x-5,y-46,x+5,y]},{x,y,rx:2,ry:1.5})});
+    spots(Math.round(area/17333),(x,y)=>{if(inRink(x,y))return;const h=26+R()*16;add({t:'pine',x,y,h,snow:1,bb:[x-h*.45,y-h*1.1,x+h*.45,y]},{x,y:y-1,rx:5,ry:3})},{pad:10});
+    spots(Math.round(area/40000),(x,y)=>{if(inRink(x,y))return;add({t:'snowman',x,y,bb:[x-7,y-32,x+7,y]},{x,y:y-3,rx:7,ry:4})});
+    spots(Math.round(area/40000),(x,y)=>{if(inRink(x,y))return;add({t:'sled',x,y,c:pick(R,['#D94F4F','#3E7CC8','#4FA36B']),bb:[x-11,y-6,x+11,y]},{x,y:y-2,rx:10,ry:3})});
+    spots(Math.round(area/33333),(x,y)=>{if(inRink(x,y))return;add({t:'lamp',x,y,bb:[x-5,y-46,x+5,y]},{x,y,rx:2,ry:1.5})});
     S.mod=(p,R)=>{p.skirt=false;if(R()<.6&&!p.hat)p.hat={t:'beanie',c:pick(R,HATC)};if(p.hat&&p.hat.t=='sun')p.hat={t:'beanie',c:pick(R,HATC)};if(R()<.4)p.scarf=pick(R,['#D94F4F','#3E7CC8','#4FA36B','#E08A2E','#8A5BC4','#EDEDED']);if(p.hold=='balloon')p.hold=null};
   }else{ // Havna: harbour with boat houses and piers
     S.ground='dock';houses(100,'naust',{c:['#9A3B2E','#B0462F','#C7B39A','#8A3328','#E8E2D4']});
@@ -7099,11 +7100,11 @@ function scene(seed,lv,th){
     S.decals.push(g=>{g.beginPath();g.rect(-2,wy,W+4,H-wy+2);fillGround(g,'water');g.fillStyle='#5E574D';g.fillRect(-2,wy-3,W+4,5);
       for(const[px,pw,pl]of piers){g.beginPath();g.rect(px,wy-2,pw,pl-wy+2);fs(g,'#B48A5E',.8);g.strokeStyle='#8C6A45';g.lineWidth=.5;for(let y=wy+4;y<pl;y+=4){g.beginPath();g.moveTo(px+1,y);g.lineTo(px+pw-1,y);g.stroke()}}});
     for(let i=0;i<Math.round(W/90);i++){const x=20+R()*(W-40),y=wy+30+R()*(H-wy-40);if(piers.some(([px,pw])=>x>px-30&&x<px+pw+30))continue;const w=40+R()*30;add({t:'boat',x,y,w,c:pick(R,['#D94F4F','#3E7CC8','#F2F2F2','#2E5E4E','#E8C547']),cabin:R()<.6,sail:false,bb:[x-w/2,y-20,x+w/2,y]})}
-    spots(Math.round(area/90000),(x,y)=>{const w=44+R()*16;add({t:'container',x,y,w,c:pick(R,['#B0462F','#3E7CC8','#4FA36B','#E08A2E','#2E5E4E']),bb:[x-w/2-2,y-24,x+w/2+2,y]},{x,y:y-6,rx:w/2+3,ry:8})},{y1:wy-20,pad:14});
-    spots(Math.round(area/40000),(x,y)=>add({t:'crate',x,y,n:1+(R()*3|0),bb:[x-12,y-30,x+10,y]},{x,y:y-3,rx:9,ry:4}),{y1:wy-10});
-    spots(Math.round(area/40000),(x,y)=>add({t:'barrel',x,y,bb:[x-6,y-14,x+6,y]},{x,y:y-2,rx:5,ry:3}),{y1:wy-10});
+    spots(Math.round(area/60000),(x,y)=>{const w=44+R()*16;add({t:'container',x,y,w,c:pick(R,['#B0462F','#3E7CC8','#4FA36B','#E08A2E','#2E5E4E']),bb:[x-w/2-2,y-24,x+w/2+2,y]},{x,y:y-6,rx:w/2+3,ry:8})},{y1:wy-20,pad:14});
+    spots(Math.round(area/26666),(x,y)=>add({t:'crate',x,y,n:1+(R()*3|0),bb:[x-12,y-30,x+10,y]},{x,y:y-3,rx:9,ry:4}),{y1:wy-10});
+    spots(Math.round(area/26666),(x,y)=>add({t:'barrel',x,y,bb:[x-6,y-14,x+6,y]},{x,y:y-2,rx:5,ry:3}),{y1:wy-10});
     spots(Math.round(W/40),(x,y)=>add({t:'bollard',x,y,bb:[x-4,y-9,x+4,y]},{x,y:y-1,rx:3,ry:2}),{y0:wy-12,y1:wy-8,pad:2});
-    spots(Math.round(area/80000),(x,y)=>{const w=34+R()*12;add({t:'stall',x,y,w,c:pick(R,['#3E7CC8','#D94F4F']),goods:['#C9D3DA','#E8A0A0','#C9D3DA','#F2B035'],bb:[x-w/2-3,y-38,x+w/2+3,y]},{x,y:y-5,rx:w/2+3,ry:7})},{y1:wy-20,pad:14});
+    spots(Math.round(area/53333),(x,y)=>{const w=34+R()*12;add({t:'stall',x,y,w,c:pick(R,['#3E7CC8','#D94F4F']),goods:['#C9D3DA','#E8A0A0','#C9D3DA','#F2B035'],bb:[x-w/2-3,y-38,x+w/2+3,y]},{x,y:y-5,rx:w/2+3,ry:7})},{y1:wy-20,pad:14});
     S.mod=(p,R)=>{if(R()<.2&&!p.hat)p.hat={t:'beanie',c:pick(R,HATC)}};
   }
   // ---- Willy and his things: on open ground, nothing drawn in front of them ----
@@ -7119,11 +7120,11 @@ function scene(seed,lv,th){
   // ---- the crowd ----
   const people=[],T=S.targets;
   const covers=(x,y,s)=>T.some(q=>q.k=='willy'?(y>q.y-4&&y<q.y+40*s&&Math.abs(x-q.x)<18*s):(y>q.y&&y-34*s<q.y+6&&Math.abs(x-q.x)<12*s)||Math.hypot(x-q.x,y-q.y)<12);
-  const ok=(x,y)=>!blocked(x,y,3)&&!people.some(p=>Math.abs(p.x-x)<L.d&&Math.abs(p.y-y)<L.d*.7)&&!covers(x,y,1.1);
+  const ok=(x,y)=>!blocked(x,y,3)&&!people.some(p=>Math.abs(p.x-x)<L.d&&Math.abs(p.y-y)<L.d*.55)&&!covers(x,y,1.1);
   const clusters=Array.from({length:Math.max(3,L.n/14|0)},()=>[R()*W,S.top+R()*(H-S.top)]);
   let tries=0;
-  while(people.length<L.n&&tries++<L.n*60){
-    let x,y;if(R()<.6){const c=clusters[R()*clusters.length|0];x=c[0]+(R()+R()+R()-1.5)*70;y=c[1]+(R()+R()+R()-1.5)*50}else{x=R()*W;y=S.top+R()*(H-S.top)}
+  while(people.length<L.n&&tries++<L.n*80){
+    let x,y;if(R()<.35){const c=clusters[R()*clusters.length|0];x=c[0]+(R()+R()+R()-1.5)*70;y=c[1]+(R()+R()+R()-1.5)*50}else{x=R()*W;y=S.top+R()*(H-S.top)}
     if(x<8||x>W-8||y<S.top+8||y>H-3||!ok(x,y))continue;
     const p=randPerson(R,x,y,S.mod);
     if(S.rink){const[cx,cy,rx,ry]=S.rink;if(((x-cx)/rx)**2+((y-cy)/ry)**2<1){p.pose=1;if(p.hold)p.hold=null}}
