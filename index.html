@@ -917,9 +917,8 @@ body:not([data-view=water])>#wt{display:none}
 .wtl i.z{height:0}
 .wtl i svg{width:calc(var(--tw) * .42);height:calc(var(--tw) * .42);fill:none;stroke:#0f0f0fb0;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
 .wtl i.z svg{display:none}
-/* the pour: a thin stream falls into the receiving tube */
-.wts{position:absolute;width:6px;border-radius:3px;pointer-events:none;opacity:0;transition:opacity var(--motion-fast) var(--ease)}
-.wts.on{opacity:1}
+/* the pour is drawn on this canvas, which reaches 90px outside the stage */
+.wtc{position:absolute;left:-90px;top:-90px;pointer-events:none;z-index:5;display:none}
 .tile .pic.wtpic{display:flex;align-items:flex-end;justify-content:center;gap:8%;padding:10% 12% 12%;box-sizing:border-box}
 .wtpic b{flex:none;width:17%;height:86%;border:2px solid #4a4a46;border-top:0;border-radius:2px 2px 12px 12px;display:flex;flex-direction:column-reverse;padding:2px;overflow:hidden;position:relative}
 .wtpic b::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:3px;background:#4a4a46;border-radius:2px}
@@ -997,7 +996,7 @@ body:not([data-view=water])>#wt{display:none}
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.43 · 18.12.2026 20:34</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.45 · 18.12.2026 20:38</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1864,7 +1863,7 @@ const Engine=(()=>{
   const Uname=u=>{const s=uname(u);return s[0].toUpperCase()+s.slice(1)};
 
   // One logical step. s: 0 unknown, 1 crossed, 2 piece. Returns {x:[cells to cross], place:i, show:[cells], tier, text} or null.
-  function step(P,s){
+  function step(P,s,lim=4){
     const{G,U,reg}=P,{N,cells,R,C,nb}=G,cm=P.cm||[...Array(10).keys()];
     for(const u of U)u.cm=cm[u.k];
     const killed=i=>{const k=new Set(nb[i]);for(const j of cells)if(j!=i&&(R(j)==R(i)||C(j)==C(i)||reg[j]==reg[i]))k.add(j);return k};
@@ -1900,6 +1899,7 @@ const Engine=(()=>{
     };
     let d=confine(U.filter(u=>u.t=='reg'),['row','col'])||confine(U.filter(u=>u.t!='reg'),['reg']);
     if(d)return d;
+    if(lim<2)return null;
     // tier 2: a cell whose piece would leave some unit empty
     for(const i of cells)if(s[i]==0){
       const k=killed(i);
@@ -1909,6 +1909,7 @@ const Engine=(()=>{
         if(o.length&&o.every(j=>k.has(j)))return{x:[i],t:[i],show:[i,...o],tier:2,text:`En ambolt i den gule ruten ville sperret alle de hvite rutene i ${uname(u)}. Kryss ut den gule.`};
       }
     }
+    if(lim<3)return null;
     // tier 3: k units of one kind confined to k lines of another
     const groups=[['reg','row'],['reg','col'],['row','reg'],['col','reg']];
     for(const[a,b]of groups){
@@ -1930,16 +1931,23 @@ const Engine=(()=>{
         }
       }
     }
+    if(lim<4)return null;
+    // tier 4: try an anvil in a cell, follow the simple moves, and see a row, column or field run out of room
+    for(const i of cells)if(s[i]==0){
+      const t=s.slice();t[i]=2;
+      for(let k=0;k<N*N;k++){const d=step(P,t,1);if(!d)break;apply(t,d)}
+      if(U.some(u=>!u.c.some(j=>t[j]==2)&&!u.c.some(j=>t[j]==0)))return{x:[i],t:[i],show:[i],tier:4,text:'Tenk deg en ambolt i den gule ruten. Følger du de enkle trekkene derfra, ender en rad, kolonne eller et felt helt uten plass. Kryss ut den gule.'};
+    }
     return null;
   }
 
   function apply(s,d){if(d.place!=null)s[d.place]=2;if(d.x)for(const i of d.x)s[i]=1}
 
   function solve(P){
-    const s=Array(P.G.N**2).fill(0);let tier=0;
-    for(;;){const d=step(P,s);if(!d)break;tier=Math.max(tier,d.tier);apply(s,d)}
+    const s=Array(P.G.N**2).fill(0);let tier=0,score=0;
+    for(;;){const d=step(P,s);if(!d)break;tier=Math.max(tier,d.tier);score+=[0,0,1,3,8][d.tier];apply(s,d)}
     const ok=P.sol.every(i=>s[i]==2)&&s.filter(v=>v==2).length==P.G.N;
-    return{ok,tier};
+    return{ok,tier,score};
   }
 
   function count(N,reg,limit,sol){
@@ -1973,16 +1981,18 @@ const Engine=(()=>{
   }
 
   // level: 0 Lett, 1 Middels, 2 Vanskelig, 3 Ekspert
-  const SPEC=[{N:7,min:0,max:1},{N:8,min:1,max:2},{N:9,min:2,max:3},{N:10,min:3,max:3}];
+  const SPEC=[{N:7,min:0,max:1},{N:8,min:1,max:2},{N:9,min:2,max:3},{N:10,min:3,max:4,hunt:1}];
   function generate(level,maxTries){
-    const sp=SPEC[level],N=sp.N,G=geo(N);let best=null;
-    for(let t=0;t<(maxTries||200);t++){
+    const sp=SPEC[level],N=sp.N,G=geo(N);let best=null,t0=null;
+    for(let t=0;t<(maxTries||(sp.hunt?400:200));t++){
       const p=solution(N),reg=regions(N,p),sol=p.map((c,r)=>r*N+c);
       if(!repair(N,reg,sol))continue;
       const P={G,reg,sol};P.U=units(G,reg);
       const r=solve(P);
       if(!r.ok)continue;
-      const o={N,reg,sol,tier:r.tier,tries:t};
+      const o={N,reg,sol,tier:r.tier,score:r.score,tries:t};
+      // Ekspert: keep searching for a while and keep the board that needs the most deep reasoning.
+      if(sp.hunt){if(r.tier>=sp.min&&(!best||best.tier<sp.min||o.score>best.score))best=o;else if(!best)best=o;if(best&&best.tier>=sp.min&&(t0==null?(t0=Date.now()):0,Date.now()-t0>1000))return best;else continue}
       if(r.tier>=sp.min&&r.tier<=sp.max)return o;
       if(!best||Math.abs(r.tier-sp.min)<Math.abs(best.tier-sp.min))best=o;
     }
@@ -2021,7 +2031,7 @@ const LV=[
   {n:'Lett',d:'7 × 7. Løses med enkle trekk.'},
   {n:'Middels',d:'8 × 8. Du må se hvilke ruter som ville sperret et helt felt.'},
   {n:'Vanskelig',d:'9 × 9. Krever at du ser flere felt og rader under ett.'},
-  {n:'Ekspert',d:'10 × 10. De tyngste resonnementene hele veien.'}
+  {n:'Ekspert',d:'10 × 10. Veldig vanskelig: du må tenke flere trekk frem for å komme videre.'}
 ];
 const KEY='forgeduko.v1';
 
@@ -7872,7 +7882,7 @@ const FW_SOLVER=(()=>{
       for(const m of moves(st,cap,smart)){path.push(m);if(go(pour(st,m)))return true;path.pop();if(nodes>limit)return false}
       return false;
     }
-    return go(s)?path.slice():null;
+    const ok=go(s);solve.nodes=nodes;return ok?path.slice():null;
   }
   // a new round: n colours, cap units each, shuffled into n tubes plus e empty ones
   function make(n,cap,e,rnd=Math.random){
@@ -7888,15 +7898,22 @@ const FW_SOLVER=(()=>{
     }
     return null;
   }
-  return{uni,run,won,moves,pour,solve,make};
+  // the hardest of N boards: the one where the search has to back out of the most dead ends
+  function hard(n,cap,e,N,rnd=Math.random){
+    let best=null,bn=-1;
+    for(let k=0;k<N;k++){const s=make(n,cap,e,rnd);if(!s)continue;solve(s,cap,40000);if(solve.nodes>bn){bn=solve.nodes;best=s}}
+    return best;
+  }
+  return{uni,run,won,moves,pour,solve,make,hard};
 })();
 if(typeof module!='undefined')module.exports=FW_SOLVER;
 if(typeof document!='undefined'&&document.getElementById('wt')){
 const $=id=>document.getElementById(id);
 const X=FW_SOLVER;
 const KEY='forgewater.v1',LVKEY='forgewater.lvl',SOLKEY='forgewater.solved',SYMKEY='forgewater.sym';
-const LV=[{name:'Lett',n:5},{name:'Middels',n:7},{name:'Vanskelig',n:9},{name:'Ekspert',n:12}];
-const CAP=4,EMPTY=2;
+// pick = boards tried, the hardest one is kept; Ekspert has five layers per tube and is the hardest of 40 (Bjørn: "veldig vanskelig")
+const LV=[{name:'Lett',n:5,cap:4,pick:1},{name:'Middels',n:7,cap:4,pick:3},{name:'Vanskelig',n:10,cap:4,pick:12},{name:'Ekspert',n:12,cap:5,pick:40}];
+const EMPTY=2;
 // twelve clear colours on black; none of them is the yellow of the buttons
 const COL={a:'#D9493B',b:'#EC8A3A',c:'#ECD96A',d:'#7DBB46',e:'#2F8F5B',f:'#5EB6E6',g:'#3C5FCB',h:'#8E5CD2',i:'#DB6FB4',j:'#8C5B3A',k:'#D8D4CA',l:'#8E2F4E'};
 // a small sign per colour, for players who mix colours up (setting, off by default)
@@ -7914,11 +7931,11 @@ let sym=ls.get(SYMKEY,'0')=='1';
 let T=null,sel=-1,busy=false,tipT=0,els=[];
 
 function save(){if(T)ls.set(KEY,JSON.stringify(T))}
-function load(){try{const t=JSON.parse(ls.get(KEY,'null'));if(t&&Array.isArray(t.t)&&Array.isArray(t.start)&&t.lv>=0&&t.lv<4){t.hist=t.hist||[];return t}}catch(e){}return null}
+function load(){try{const t=JSON.parse(ls.get(KEY,'null'));if(t&&Array.isArray(t.t)&&Array.isArray(t.start)&&t.lv>=0&&t.lv<4){t.hist=t.hist||[];t.cap=t.cap||4;return t}}catch(e){}return null}
 function fresh(lv){
   if(lv==null)lv=getLv();
-  const s=X.make(LV[lv].n,CAP,EMPTY);
-  T={lv,start:s.slice(),t:s.slice(),hist:[],extra:false,moves:0,ms:0,hints:0,done:false};
+  const L=LV[lv],s=X.hard(L.n,L.cap,EMPTY,L.pick);
+  T={lv,cap:L.cap,start:s.slice(),t:s.slice(),hist:[],extra:false,moves:0,ms:0,hints:0,done:false};
   sel=-1;closeOv();save();build();msg('Trykk et rør, så der det skal.');
 }
 const msg=t=>{$('wtMsg').textContent=t||''};
@@ -7930,7 +7947,7 @@ function layout(){
   for(let r=1;r<=4;r++){
     const c=Math.ceil(n/r);
     // tube width tw, gap .6 tw, unit height .95 tw; one row needs cap*uh + .55 tw + 18 lip + 22 lift room
-    const twW=W/(c*1.6+.2),twH=(H/r-46)/(CAP*.95+.55);
+    const twW=W/(c*1.6+.2),twH=(H/r-46)/(T.cap*.95+.55);
     const tw=Math.min(twW,twH,64);
     if(!bestL||tw>bestL.tw+.5)bestL={r,c,tw};
   }
@@ -7941,7 +7958,7 @@ function tubeHTML(t){return t.split('').map((ch,k)=>unitHTML(ch,k==t.length-1)).
 function build(){
   const L=layout();if(!L){requestAnimationFrame(build);return}
   stage.style.setProperty('--tw',L.tw.toFixed(1)+'px');stage.style.setProperty('--uh',(L.tw*.95).toFixed(1)+'px');
-  stage.style.setProperty('--tg',(L.tw*.6).toFixed(1)+'px');stage.style.setProperty('--cap',CAP);
+  stage.style.setProperty('--tg',(L.tw*.6).toFixed(1)+'px');stage.style.setProperty('--cap',T.cap);
   const n=T.t.length,rows=[];let i=0;
   for(let r=0;r<L.r;r++){const k=Math.ceil((n-i)/(L.r-r));rows.push([...Array(k)].map(()=>i++))}
   stage.innerHTML=rows.map(row=>`<div class="wtrow">${row.map(j=>`<button type="button" class="wtt" data-i="${j}" aria-label="Rør ${j+1}"><span class="wtl"></span></button>`).join('')}</div>`).join('');
@@ -7950,12 +7967,12 @@ function build(){
 }
 function render(){
   T.t.forEach((t,i)=>{const el=els[i];if(!el)return;el.firstChild.innerHTML=tubeHTML(t);
-    el.classList.toggle('done',t.length==CAP&&X.uni(t));el.classList.toggle('sel',i==sel);
-    el.setAttribute('aria-label',`Rør ${i+1}: `+(t?t.length+' av '+CAP:'tomt'))});
+    el.classList.toggle('done',t.length==T.cap&&X.uni(t));el.classList.toggle('sel',i==sel);
+    el.setAttribute('aria-label',`Rør ${i+1}: `+(t?t.length+' av '+T.cap:'tomt'))});
   hud();
 }
 function hud(){
-  $('wtLvl').textContent=LV[T.lv].name+' · '+LV[T.lv].n+' farger';
+  $('wtLvl').textContent=LV[T.lv].name+' · '+LV[T.lv].n+' farger'+(T.cap!=4?' · '+T.cap+' lag':'');
   $('wtTime').textContent=fmt(T.ms);
   $('wtUndo').disabled=!T.hist.length||T.done;
   $('wtAdd').disabled=T.extra||T.done;
@@ -7963,7 +7980,7 @@ function hud(){
 }
 
 // ---- playing ----
-function canPour(i,j){const s=T.t[i],u=T.t[j];return i!=j&&s&&u.length<CAP&&(!u||u[u.length-1]==s[s.length-1])}
+function canPour(i,j){const s=T.t[i],u=T.t[j];return i!=j&&s&&u.length<T.cap&&(!u||u[u.length-1]==s[s.length-1])}
 function clearTip(){clearTimeout(tipT);els.forEach(e=>e.classList.remove('hs','ht'))}
 stage.addEventListener('click',e=>{
   const el=e.target.closest('.wtt');if(!el||busy||!T||T.done)return;
@@ -7973,34 +7990,115 @@ stage.addEventListener('click',e=>{
   if(canPour(sel,i)){pour(sel,i);return}
   // can't pour there: pick that tube instead, if it has water
   els[sel].classList.remove('sel');
-  if(T.t[i]&&!(T.t[i].length==CAP&&X.uni(T.t[i]))){sel=i;el.classList.add('sel');buzz(6)}
-  else{sel=-1;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),M.base);buzz([10,30,10]);msg(T.t[i].length>=CAP?'Det røret er fullt.':'Fargen må passe med den øverste.')}
+  if(T.t[i]&&!(T.t[i].length==T.cap&&X.uni(T.t[i]))){sel=i;el.classList.add('sel');buzz(6)}
+  else{sel=-1;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),M.base);buzz([10,30,10]);msg(T.t[i].length>=T.cap?'Det røret er fullt.':'Fargen må passe med den øverste.')}
 });
+// ---- the pour: the tube lifts, glides over the target and tips; the water stays level while it runs out ----
+// The flying tube is drawn on a canvas over the stage. Its water is cut by flat surfaces, so it looks like water
+// whatever the angle. Times: move 300 ms, pour 200-300 ms, back 200 ms (motion tokens, one ease).
+const ease=t=>{const c=[.2,0,0,1];let lo=0,hi=1,x=t;for(let n=0;n<18;n++){const m=(lo+hi)/2,bx=3*c[0]*m*(1-m)**2+3*c[2]*m*m*(1-m)+m**3;if(bx<t)lo=m;else hi=m;x=m}return 3*c[1]*x*(1-x)**2+3*c[3]*x*x*(1-x)+x**3};
+const OVM=90; // the canvas reaches this far outside the stage, so a lifted tube is not cut off
+let cv=null;
+function canvas(){
+  if(!cv){cv=document.createElement('canvas');cv.className='wtc';}
+  if(cv.parentNode!=stage)stage.appendChild(cv);
+  const P=Math.min(devicePixelRatio||1,3),w=stage.clientWidth+2*OVM,h=stage.clientHeight+2*OVM;
+  cv.width=Math.round(w*P);cv.height=Math.round(h*P);cv.style.width=w+'px';cv.style.height=h+'px';cv.__p=P;
+  return cv;
+}
+// polygon helpers: area of the part below the line y=c (y grows downwards)
+function areaBelow(pts,c){
+  const out=[];for(let n=0;n<pts.length;n++){const A=pts[n],B=pts[(n+1)%pts.length],ia=A[1]>=c,ib=B[1]>=c;
+    if(ia)out.push(A);if(ia!=ib){const t=(c-A[1])/(B[1]-A[1]);out.push([A[0]+t*(B[0]-A[0]),c])}}
+  let s=0;for(let n=0;n<out.length;n++){const A=out[n],B=out[(n+1)%out.length];s+=A[0]*B[1]-B[0]*A[1]}return Math.abs(s)/2;
+}
+function levelFor(pts,V){let lo=Infinity,hi=-Infinity;for(const p of pts){lo=Math.min(lo,p[1]);hi=Math.max(hi,p[1])}
+  if(V<=0)return hi;for(let n=0;n<24;n++){const m=(lo+hi)/2;if(areaBelow(pts,m)>V)lo=m;else hi=m}return(lo+hi)/2}
+const rot=(pts,a)=>{const c=Math.cos(a),s=Math.sin(a);return pts.map(([x,y])=>[x*c-y*s,x*s+y*c])};
+// the tube in its own coordinates: origin at the outside bottom centre, up is negative y
+function tubeGeo(el){
+  const tw=el.offsetWidth,Ht=el.offsetHeight,uh=parseFloat(getComputedStyle(stage).getPropertyValue('--uh')),w=tw-10,r=w/2,b=-5;
+  const pts=[[-w/2,-Ht]];for(let n=0;n<=14;n++){const a=Math.PI-n*Math.PI/14;pts.push([r*Math.cos(a),b-r+r*Math.sin(a)])}pts.push([w/2,-Ht]);
+  // fix the arc: it must bulge downwards
+  for(const p of pts.slice(1,-1))p[1]=b-r+Math.abs(p[1]-(b-r));
+  const vol=n=>areaBelow(pts,b-n*uh);
+  return{tw,Ht,uh,w,pts,vol};
+}
+// angle (radians, >=0) where water of area V just reaches the lip on side s
+function tipAngle(g,V,s){
+  const lip=[s*g.w/2,-g.Ht],f=a=>{const A=s*a;return levelFor(rot(g.pts,A),V)-rot([lip],A)[0][1]};
+  if(f(0)<=0)return 0;let lo=0,hi=1.95;if(f(hi)>0)return hi;
+  for(let n=0;n<22;n++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}return hi;
+}
+function drawTube(x,g,T0,A,runs,units,stream){
+  const P=cv.__p;x.setTransform(P,0,0,P,0,0);x.clearRect(0,0,cv.width,cv.height);
+  // glass and lip, in the tube's own coordinates
+  x.save();x.translate(T0[0],T0[1]);x.rotate(A);
+  const tw=g.tw,Ht=g.Ht,R=tw/2;
+  const glass=()=>{x.beginPath();x.moveTo(-tw/2,-Ht);x.lineTo(-tw/2,-R);x.arc(0,-R,R,Math.PI,0,true);x.lineTo(tw/2,-Ht)};
+  glass();x.closePath();x.fillStyle='rgba(255,255,255,.05)';x.fill();
+  x.restore();
+  // water: clip to the inside, then fill flat bands in screen coordinates
+  x.save();x.translate(T0[0],T0[1]);x.rotate(A);x.beginPath();g.pts.forEach((p,n)=>n?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.restore();
+  x.save();x.clip();
+  const wp=rot(g.pts,A).map(([a,b])=>[a+T0[0],b+T0[1]]);
+  let prev=Math.max(...wp.map(p=>p[1]))+2,cum=0,top=null;
+  for(const[c,n]of runs){cum+=n;if(n<=0)continue;const y=levelFor(wp,g.vol(Math.min(cum,units)));x.fillStyle=COL[c];x.fillRect(-1e4,y,2e4,prev-y+.5);prev=y;top=y}
+  if(top!=null){x.fillStyle='rgba(255,255,255,.19)';x.fillRect(-1e4,top,2e4,3)}
+  x.restore();
+  x.save();x.translate(T0[0],T0[1]);x.rotate(A);
+  glass();x.lineWidth=2;x.strokeStyle='#F9A800';x.stroke();
+  x.fillStyle='#F9A800';x.beginPath();x.roundRect?x.roundRect(-tw/2-6,-Ht-2,tw+12,5,3):x.rect(-tw/2-6,-Ht-2,tw+12,5);x.fill();
+  x.restore();
+  if(stream){x.fillStyle=COL[stream.c];x.beginPath();x.roundRect?x.roundRect(stream.x-stream.w/2,stream.y0,stream.w,Math.max(0,stream.y1-stream.y0),stream.w/2):x.rect(stream.x-stream.w/2,stream.y0,stream.w,Math.max(0,stream.y1-stream.y0));x.fill()}
+}
+const frames=(ms,fn)=>new Promise(res=>{const t0=performance.now();const step=()=>{const t=Math.min(1,(performance.now()-t0)/ms);fn(t);if(t<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
+async function animatePour(a,b,before,k,c){
+  const g=tubeGeo(a);canvas();const x=cv.getContext('2d');
+  const cr=cv.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();
+  const lift=a.classList.contains('sel')?16:0;
+  const home=[ar.left-cr.left+ar.width/2,ar.bottom-cr.top],rest=[home[0],home[1]+lift];
+  const s=br.left+br.width/2>=ar.left+ar.width/2?1:-1;
+  // runs of the source, bottom first; the top run shrinks by k while pouring
+  const runs=[];for(const ch of before){if(runs.length&&runs[runs.length-1][0]==ch)runs[runs.length-1][1]++;else runs.push([ch,1])}
+  const n0=before.length,V0=g.vol(n0),V1=g.vol(n0-k);
+  const A0=tipAngle(g,V0,s),A1=Math.max(A0,tipAngle(g,V1,s));
+  const lipL=[s*g.tw/2,-g.Ht];
+  const tx=br.left-cr.left+br.width/2,ty=br.top-cr.top;
+  const P=[tx-s*g.tw*.18,ty-Math.max(10,g.tw*.3)];
+  const Tfor=(lip,A)=>{const q=rot([lipL],A)[0];return[lip[0]-q[0],lip[1]-q[1]]};
+  const homeLip=[home[0]+lipL[0],home[1]+lipL[1]];
+  a.style.visibility='hidden';cv.style.display='block';
+  // 1: glide over the target and tip until the water reaches the lip
+  await frames(M.slow,t=>{const e=ease(t),lip=[homeLip[0]+(P[0]-homeLip[0])*e,homeLip[1]+(P[1]-homeLip[1])*e],A=s*A0*e;drawTube(x,g,Tfor(lip,A),A,runs,n0,null)});
+  // 2: pour; the target fills in step with the stream
+  const dst=b.firstChild,ms=k>1?M.slow:M.base,uh=g.uh,bl=br.bottom-cr.top-5,lv0=b.firstChild.children.length;
+  dst.querySelectorAll('.top').forEach(q=>q.classList.remove('top'));
+  for(let n=0;n<k;n++)dst.insertAdjacentHTML('beforeend',unitHTML(c,n==k-1,true));
+  const add=[...dst.querySelectorAll('.z')];add.forEach(q=>q.style.transitionDuration=ms+'ms');dst.offsetWidth;add.forEach(q=>q.classList.remove('z'));
+  const sw=Math.max(3,g.tw*.12);
+  await frames(ms,t=>{const e=ease(t),A=s*(A0+(A1-A0)*e),r=runs.map(q=>q.slice());r[r.length-1][1]-=k*e;
+    const surf=bl-(lv0+k*e)*uh,y0=P[1]+(t>.75?(t-.75)/.25*(surf-P[1]):0),y1=P[1]+Math.min(1,t/.2)*(surf-P[1]);
+    drawTube(x,g,Tfor(P,A),A,r,n0-k*e,{c,x:P[0]+s*1,y0,y1,w:sw})});
+  // 3: back to its place, upright
+  const after=runs.map(q=>q.slice());after[after.length-1][1]-=k;
+  const restLip=[rest[0]+lipL[0],rest[1]+lipL[1]];
+  await frames(M.base,t=>{const e=ease(t),lip=[P[0]+(restLip[0]-P[0])*e,P[1]+(restLip[1]-P[1])*e],A=s*A1*(1-e);drawTube(x,g,Tfor(lip,A),A,after,n0-k,null)});
+  add.forEach(q=>q.style.transitionDuration='');
+  a.style.transition='none';a.classList.remove('sel');a.offsetWidth;a.style.transition='';
+}
 async function pour(i,j){
   busy=true;msg('');
-  const s=T.t[i],c=s[s.length-1],k=Math.min(X.run(s),CAP-T.t[j].length);
+  const before=T.t[i],c=before[before.length-1],k=Math.min(X.run(before),T.cap-T.t[j].length);
   T.hist.push(T.t.slice());if(T.hist.length>200)T.hist.shift();
   T.t=X.pour(T.t,[i,j,k]);T.moves++;sel=-1;
-  const a=els[i],b=els[j];a.classList.remove('sel');
-  if(!reduced.matches){
-    // the top k units of the source drain while the same amount rises in the target, with a stream between
-    const src=[...a.firstChild.children],dst=b.firstChild;
-    src.slice(-k).forEach(x=>x.classList.add('z'));src.slice(-k-1,-k).forEach(x=>x.classList.add('top'));
-    dst.querySelectorAll('.top').forEach(x=>x.classList.remove('top'));
-    for(let n=0;n<k;n++)dst.insertAdjacentHTML('beforeend',unitHTML(c,n==k-1,true));
-    const st=document.createElement('div');st.className='wts';
-    const sr=stage.getBoundingClientRect(),br=b.getBoundingClientRect();
-    const surf=br.bottom-3-(T.t[j].length)*parseFloat(getComputedStyle(stage).getPropertyValue('--uh'));
-    st.style.cssText=`left:${br.left-sr.left+br.width/2-3}px;top:${br.top-sr.top-22}px;height:${Math.max(8,surf-br.top+22)}px;background:${COL[c]}`;
-    stage.appendChild(st);dst.offsetWidth;st.classList.add('on');
-    [...dst.querySelectorAll('.z')].forEach(x=>x.classList.remove('z'));
-    await new Promise(r=>setTimeout(r,M.base));
-    st.classList.remove('on');setTimeout(()=>st.remove(),M.fast);
-  }
-  render();buzz(10);
-  if(T.t[j].length==CAP&&X.uni(T.t[j])){buzz([12,40,18]);msg('Et rør er ferdig.')}
-  if(X.won(T.t,CAP)){T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(winCard,M.slow);return}
-  if(!X.moves(T.t,CAP,false).length)msg('Ingen trekk igjen. Angre, ta et ekstra rør eller start igjen.');
+  const a=els[i],b=els[j];
+  if(!reduced.matches){try{await animatePour(a,b,before,k,c)}catch(e){console.error(e)}}
+  a.classList.remove('sel');
+  render();a.style.visibility='';if(cv){cv.style.display='none'}buzz(10);
+  if(T.t[j].length==T.cap&&X.uni(T.t[j])){buzz([12,40,18]);msg('Et rør er ferdig.')}
+  if(X.won(T.t,T.cap)){T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(winCard,M.slow);return}
+  if(!X.moves(T.t,T.cap,false).length)msg('Ingen trekk igjen. Angre, ta et ekstra rør eller start igjen.');
   save();busy=false;
 }
 $('wtUndo').onclick=()=>{if(busy||!T.hist.length||T.done)return;T.t=T.hist.pop();sel=-1;clearTip();
@@ -8013,12 +8111,12 @@ $('wtHint').onclick=()=>{
   if(busy||!T||T.done)return;clearTip();
   if(sel>=0){els[sel].classList.remove('sel');sel=-1}
   T.hints++;save();
-  const p=X.solve(T.t,CAP,80000)||X.solve(T.t,CAP,80000,false);
+  const p=X.solve(T.t,T.cap,80000)||X.solve(T.t,T.cap,80000,false);
   if(p&&p.length){const[i,j]=p[0];sel=i;els[i].classList.add('sel');els[j].classList.add('ht');
     msg('Hell det løftede røret i det merkede.');tipT=setTimeout(clearTip,3000);return}
   // stuck: find how many undos it takes to get back on a road that works
   for(let n=1;n<=Math.min(T.hist.length,30);n++){
-    const h=T.hist[T.hist.length-n];if(X.solve(h,CAP,20000)){msg(n==1?'Herfra går det ikke. Angre ett trekk.':`Herfra går det ikke. Angre ${n} trekk.`);return}}
+    const h=T.hist[T.hist.length-n];if(X.solve(h,T.cap,20000)){msg(n==1?'Herfra går det ikke. Angre ett trekk.':`Herfra går det ikke. Angre ${n} trekk.`);return}}
   msg(T.extra?'Dette ser vanskelig ut. Prøv å starte igjen.':'Prøv et ekstra rør, eller start igjen.');
 };
 
