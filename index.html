@@ -996,7 +996,7 @@ body:not([data-view=water])>#wt{display:none}
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.47 · 18.12.2026 20:50</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.48 · 19.12.2026 13:23</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -5941,12 +5941,15 @@ function build(){edges();layout();render();board.classList.toggle('noghost',!gho
 // position of piece i in stage px (top-left of its cell)
 function home(i){return[G.bx+(i%T.c)*G.cw,G.by+(i/T.c|0)*G.ch]}
 function slot(k){const col=k/G.rows|0,row=k%G.rows;
-  return[8+col*G.slotW+(G.slotW-G.cw)/2-T.scroll,G.trayY+row*G.slotH+(G.slotH-G.ch)/2]}
-function maxScroll(){return Math.max(0,Math.ceil(T.tray.length/G.rows)*G.slotW+16-G.W)}
+  return[GUT+col*G.slotW+(G.slotW-G.cw)/2-T.scroll,G.trayY+row*G.slotH+(G.slotH-G.ch)/2]}
+// Android starts its back gesture on a swipe from the screen's side edges, so nothing to grab lies there (Bjørn 2026-12-19)
+const GUT=28;
+function maxScroll(){return Math.max(0,Math.ceil(T.tray.length/G.rows)*G.slotW+2*GUT-G.W)}
 function pos(i){const q=T.p[i];if(q.s==2)return home(i);if(q.s==1)return[G.bx+q.x*G.cw,G.by+q.y*G.ch];return slot(T.tray.indexOf(i))}
 let loose=[];// z order of loose pieces
 function place(all){
   T.scroll=Math.min(Math.max(0,T.scroll||0),maxScroll());
+  T.p.forEach(q=>{if(q.s==1)q.x=Math.min(Math.max(q.x,(GUT-G.bx)/G.cw),(G.W-GUT-G.cw-G.bx)/G.cw)});
   loose=loose.filter(i=>T.p[i].s==1);T.p.forEach((q,i)=>{if(q.s==1&&!loose.includes(i))loose.push(i)});
   T.p.forEach((q,i)=>{if(drag&&drag.i==i)return;const e=els[i],[x,y]=pos(i);
     e.style.transform=`translate(${x-G.m}px,${y-G.m}px)`;
@@ -5979,6 +5982,8 @@ function down(e){
   drag={i,id:e.pointerId,x0:x,y0:y,ox:x-px,oy:y-py,live:T.p[i].s==1||e.pointerType=='mouse',fromTray:T.p[i].s==0,s0:T.scroll};
   try{stage.setPointerCapture(e.pointerId)}catch(_){}
   if(drag.live)lift();
+  // holding a tray piece still for a moment lifts it too, whatever way the finger then moves
+  else drag.timer=setTimeout(()=>{if(drag&&drag.i==i&&!drag.live){drag.live=true;lift()}},220);
 }
 function lift(){const e=els[drag.i];e.classList.remove('fly','snap','hl');e.classList.add('lift');e.style.visibility='';buzz(6)}
 function move(e){
@@ -5989,7 +5994,8 @@ function move(e){
     // in the tray a sideways swipe scrolls, a pull upwards (or a longer move) lifts the piece
     const dx=x-drag.x0,dy=y-drag.y0;
     if(Math.hypot(dx,dy)<8)return;
-    if(Math.abs(dx)>Math.abs(dy)*1.2){swipe={id:drag.id,x0:drag.x0,s0:drag.s0};drag=null;move(e);return}
+    clearTimeout(drag.timer);
+    if(Math.abs(dx)>Math.abs(dy)*1.6){swipe={id:drag.id,x0:drag.x0,s0:drag.s0};drag=null;move(e);return}
     drag.live=true;lift();
   }
   const el=els[drag.i];el.style.transform=`translate(${x-drag.ox-G.m}px,${y-drag.oy-G.m}px)`;
@@ -5997,7 +6003,7 @@ function move(e){
 function up(e){
   if(swipe&&e.pointerId==swipe.id){swipe=null;save();return}
   if(!drag||e.pointerId!=drag.id)return;
-  const d=drag;drag=null;const i=d.i,el=els[i];el.classList.remove('lift');
+  const d=drag;drag=null;clearTimeout(d.timer);const i=d.i,el=els[i];el.classList.remove('lift');
   if(!d.live){place();return}
   const[x,y]=pt(e),px=x-d.ox,py=y-d.oy,[hx,hy]=home(i),q=T.p[i];
   const near=Math.hypot(px-hx,py-hy)<Math.min(G.cw,G.ch)*.4;
@@ -6006,10 +6012,10 @@ function up(e){
   if(near){q.s=2;el.classList.add('snap');setTimeout(()=>el.classList.remove('snap'),M.base);buzz(14)}
   else if(py+G.ch/2>=G.trayY){
     // back into the tray near where it was dropped
-    q.s=0;const col=Math.max(0,Math.round((px+T.scroll-8-(G.slotW-G.cw)/2)/G.slotW)),row=Math.min(G.rows-1,Math.max(0,Math.round((py-G.trayY-(G.slotH-G.ch)/2)/G.slotH)));
+    q.s=0;const col=Math.max(0,Math.round((px+T.scroll-GUT-(G.slotW-G.cw)/2)/G.slotW)),row=Math.min(G.rows-1,Math.max(0,Math.round((py-G.trayY-(G.slotH-G.ch)/2)/G.slotH)));
     T.tray.splice(Math.min(T.tray.length,col*G.rows+row),0,i);el.classList.add('snap');setTimeout(()=>el.classList.remove('snap'),M.base);
   }else{
-    q.s=1;q.x=(Math.min(Math.max(px,-G.cw*.3),G.W-G.cw*.7)-G.bx)/G.cw;q.y=(Math.max(py,-G.ch*.3)-G.by)/G.ch;
+    q.s=1;q.x=(Math.min(Math.max(px,GUT),G.W-GUT-G.cw)-G.bx)/G.cw;q.y=(Math.max(py,-G.ch*.3)-G.by)/G.ch;
     loose=loose.filter(k=>k!=i);loose.push(i);
   }
   place();bar();save();check();
