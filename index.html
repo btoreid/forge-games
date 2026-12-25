@@ -983,6 +983,39 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .note{font-size:15px;color:var(--mute)}
 #nh .go.wait{background:#2a2a2a;color:var(--ink)}
 #nh .rank.first small{color:#111}
+#nh{position:relative}
+#nh #nhBoard{flex:none;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 4px 8px;box-sizing:border-box}
+#nh #nhBoard:empty{display:none}
+#nh .nst{flex:1 0 76px;min-width:0;box-sizing:border-box;background:var(--panel);border-radius:12px;padding:5px 9px 6px;line-height:1.2}
+#nh .nst.first{background:var(--ember);color:#111}
+#nh .nst div{display:flex;align-items:center;gap:5px;font-size:14px;font-weight:500}
+#nh .nst .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nh .nst .dot{width:10px;height:10px;border-width:1px}
+#nh .nst b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
+#nh .nst small{font-size:13px;margin-left:auto;font-weight:700}
+#nh .nst .mt{display:none}
+#nh.wide{padding-right:max(4px,env(safe-area-inset-right))}
+#nh.wide .nhapp{padding-right:26px;box-sizing:border-box}
+#nhEdge{position:absolute;width:30px!important;touch-action:none;cursor:grab;display:none}
+#nhEdge i{position:absolute;right:8px;width:8px;border-radius:4px;background:#6b6b6b}
+#nhEdge.on{display:block}#nhEdge:active i{background:var(--ember)}
+#nh.kbd .bar,#nh.kbd header{display:none}
+#nh .quick{margin:10px 0}#nh .quick button{min-height:44px}
+#nh .lg{background:var(--panel);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+#nh .lg .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px}
+#nh .lg .ln{display:grid;grid-template-columns:26px 1fr auto;gap:6px;padding:3px 0}
+#nh .lg .ln.w{font-weight:700;color:var(--ember)}#nh .lg .ln span:nth-child(2){overflow-wrap:anywhere}
+#nh table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+#nh th{font-size:14px;font-weight:500;color:var(--mute)}#nh th,#nh td{text-align:right;padding:8px 0 8px 8px;border-bottom:1px solid #333}
+#nh th:first-child,#nh td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
+@media(max-width:699px){#nh .many{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important}
+#nh .many .nst{display:flex;align-items:center;gap:4px;padding:4px 7px}#nh .many .nst div:first-child{flex:1;min-width:0}#nh .many .nst span:not(.nm),#nh .many .dot,#nh .many small{display:none}#nh .many .nst div{font-size:13px}#nh .many .nst b{font-size:16px}}
+@media(min-width:700px){#nh.brd{display:grid;grid-template:auto minmax(0,1fr)/184px minmax(0,560px);column-gap:18px;justify-content:center;place-items:stretch}#nh.brd>*{min-height:0}
+#nh.brd>*{width:100%}#nh.brd>header{grid-column:1/3}
+#nh.brd #nhBoard{flex-direction:column;overflow:hidden auto;grid-row:2;grid-column:1}#nh.brd .nhapp{grid-row:2;grid-column:2}
+#nh .nst{flex:none;padding:9px 12px}#nh .nst div{font-size:16px}#nh .nst b{font-size:26px}
+#nh .nst .mt{display:block;height:6px;border-radius:3px;background:#0005;margin-top:4px}#nh .nst .mt i{display:block;height:100%;border-radius:3px;background:currentColor}}
+body:not([data-view=hundre])>#nh.brd{display:none}
 #nh .nhapp button:focus-visible,#nh .nhapp input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
@@ -1057,7 +1090,7 @@ body:not([data-view=hundre])>#nh{display:none}
       <span><h2>Forge<b>100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.50 · 25.12.2026 21:11</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.51 · 25.12.2026 21:23</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1825,7 +1858,9 @@ body:not([data-view=hundre])>#nh{display:none}
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>100</b></span></h1>
   </header>
+  <div id="nhBoard" role="region" aria-label="Stilling"></div>
   <div class="nhapp" id="nhApp"></div>
+  <div id="nhEdge" aria-hidden="true"><i></i></div>
 </section>
 <main>
   <header>
@@ -9706,78 +9741,76 @@ Kultur og spill|Når fikk Bob Dylan Nobelprisen i litteratur? Svar med de to sis
 Kultur og spill|Når fikk Kazuo Ishiguro Nobelprisen i litteratur? Svar med de to siste sifrene.|17|2017.|litpris|1
 Kultur og spill|Når fikk Jon Fosse Nobelprisen i litteratur? Svar med de to siste sifrene.|23|2023.|litpris|1
 Kultur og spill|Når fikk Han Kang Nobelprisen i litteratur? Svar med de to siste sifrene.|24|2024.|litpris|1
-Mat og drikke|Omtrent hvor mange prosent av en agurk er vann?|96||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av en vannmelon er vann?|92||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av en rå potet er vann?|79||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en agurk er vann?|98||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en vannmelon er vann?|91||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en rå potet er vann?|81||matvann|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i vanlig norsk smør?|82||mat|0
 Mat og drikke|Hvor mange prosent alkohol er det i vanlig vodka?|40||mat|0
-Mat og drikke|Omtrent hvor mange prosent av et eple er vann?|86||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av en appelsin er vann?|87||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av en banan er vann?|75||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av en tomat er vann?|95||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av et eple er vann?|87||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en appelsin er vann?|89||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en banan er vann?|77||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en tomat er vann?|96||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av jordbær er vann?|91||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av en gulrot er vann?|88||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av isbergsalat er vann?|96||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av brokkoli er vann?|89||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en gulrot er vann?|93||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av isbergsalat er vann?|97||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av brokkoli er vann?|92||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av druer er vann?|81||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av blåbær er vann?|84||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av rå løk er vann?|89||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av en avokado er vann?|73||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av blåbær er vann?|86||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av rå løk er vann?|91||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av en avokado er vann?|75||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av paprika er vann?|93||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av ananas er vann?|86||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av sjampinjong er vann?|92||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av ananas er vann?|88||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av sjampinjong er vann?|94||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av helt egg er vann?|76||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av kylling uten skinn er vann?|75||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av laks er vann?|65||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av laks er vann?|64||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av torsk er vann?|81||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av helmelk er vann?|88||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av honning er vann?|17||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av helmelk er vann?|89||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av honning er vann?|21||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av brød er vann?|37||matvann|0
-Mat og drikke|Omtrent hvor mange prosent av rosiner er vann?|15||matvann|0
+Mat og drikke|Omtrent hvor mange prosent av rosiner er vann?|16||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av erter er vann?|79||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av squash er vann?|95||matvann|0
 Mat og drikke|Omtrent hvor mange prosent av øl er vann?|92||matvann|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i mandler?|50||matfett|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i valnøtter?|65||matfett|0
+Mat og drikke|Omtrent hvor mange prosent fett er det i mandler?|52||matfett|0
+Mat og drikke|Omtrent hvor mange prosent fett er det i valnøtter?|67||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i peanøtter?|49||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i makadamianøtter?|76||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i potetgull?|33||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i melkesjokolade?|32||matfett|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i ekte majones?|79||matfett|0
+Mat og drikke|Omtrent hvor mange prosent fett er det i ekte majones?|77||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i vanlig kremfløte?|37||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i vanlig Norvegia?|27||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i vanlig seterrømme?|35||matfett|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i avokado?|15||matfett|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i oppdrettslaks?|15||matfett|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i bacon?|35||matfett|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i parmesan?|29||matfett|0
+Mat og drikke|Omtrent hvor mange prosent fett er det i avokado?|20||matfett|0
+Mat og drikke|Omtrent hvor mange prosent fett er det i oppdrettslaks?|16||matfett|0
+Mat og drikke|Omtrent hvor mange prosent fett er det i parmesan?|32||matfett|0
 Mat og drikke|Omtrent hvor mange prosent fett er det i matolje?|100||matfett|0
-Mat og drikke|Omtrent hvor mange prosent fett er det i helt egg?|10||matfett|0
+Mat og drikke|Omtrent hvor mange prosent fett er det i helt egg?|11||matfett|0
 Mat og drikke|Hvor mange prosent fett får vanlig karbonadedeig høyst ha?|6||matfett|0
 Mat og drikke|Hvor mange prosent fett er det i vanlig kjøttdeig av storfe, omtrent?|14||matfett|0
-Mat og drikke|Omtrent hvor mange prosent sukker er det i ketchup?|22||matsukker|0
+Mat og drikke|Omtrent hvor mange prosent sukker er det i ketchup?|19||matsukker|0
 Mat og drikke|Omtrent hvor mange prosent sukker er det i melkesjokolade?|52||matsukker|0
 Mat og drikke|Omtrent hvor mange prosent sukker er det i Nutella?|56||matsukker|0
-Mat og drikke|Omtrent hvor mange prosent sukker er det i honning?|80||matsukker|0
-Mat og drikke|Omtrent hvor mange prosent sukker er det i rosiner?|60||matsukker|0
+Mat og drikke|Omtrent hvor mange prosent sukker er det i honning?|79||matsukker|0
+Mat og drikke|Omtrent hvor mange prosent sukker er det i rosiner?|64||matsukker|0
 Mat og drikke|Omtrent hvor mange prosent sukker er det i vanlig Coca-Cola?|11||matsukker|0
 Mat og drikke|Omtrent hvor mange gram sukker er det i en halvliter Coca-Cola?|53||matsukker|0
-Mat og drikke|Omtrent hvor mange prosent sukker er det i en moden banan?|12||matsukker|0
+Mat og drikke|Omtrent hvor mange prosent sukker er det i en moden banan?|15||matsukker|0
 Mat og drikke|Omtrent hvor mange prosent sukker er det i druer?|16||matsukker|0
 Mat og drikke|Omtrent hvor mange prosent protein er det i kyllingfilet?|23||matsukker|0
-Mat og drikke|Omtrent hvor mange prosent protein er det i helt egg?|12||matsukker|0
-Mat og drikke|Omtrent hvor mange prosent protein er det i tørrfisk?|78||matsukker|0
+Mat og drikke|Omtrent hvor mange prosent protein er det i helt egg?|13||matsukker|0
+Mat og drikke|Omtrent hvor mange prosent protein er det i tørrfisk?|79||matsukker|0
 Mat og drikke|Omtrent hvor mange prosent karbohydrater er det i ukokt hvit ris?|79||matsukker|0
 Mat og drikke|Omtrent hvor mange prosent karbohydrater er det i ukokt pasta?|71||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i et middels stort egg?|78||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram appelsin?|47||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram eple?|52||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram poteter?|77||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram gulrot?|41||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram jordbær?|32||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram banan?|89||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram agurk?|15||matsukker|0
-Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram helmelk?|63||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram appelsin?|41||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram eple?|46||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram poteter?|72||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram gulrot?|25||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram jordbær?|34||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram banan?|88||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram agurk?|9||matsukker|0
+Mat og drikke|Omtrent hvor mange kilokalorier er det i 100 gram helmelk?|64||matsukker|0
 Mat og drikke|Omtrent hvor mange gram veier et egg i størrelse M?|58||mat|0
 Mat og drikke|Hvor mange prosent alkohol har Baileys?|17||mat|0
 Mat og drikke|Hvor mange prosent alkohol har Jägermeister?|35||mat|0
@@ -11182,19 +11215,20 @@ const press=(l,on,a)=>`<button data-a="${a}" aria-pressed="${on}">${l}</button>`
 const pls=del=>S.players.map(p=>`<div class="pl" data-pl="${p.id}"><button class="hd" data-h aria-label="Flytt ${esc(p.name)}. Dra, eller bruk piltastene."><svg width="20" height="14" aria-hidden="true"><path d="M0 2h20M0 7h20M0 12h20" stroke="currentColor" stroke-width="2.5"/></svg></button><i class="dot" style="background:${COL[p.c%8]}"></i><b>${esc(p.name)}</b>${del?`<button class="link" data-a="del:${p.id}" aria-label="Fjern ${esc(p.name)}">Fjern</button>`:''}</div>`).join('');
 function setup(){app.innerHTML=`${dial(null)}
 <p style="text-align:center;margin-top:12px">Les spørsmålet høyt. Alle skriver et tall på lappen sin, og tallene legges inn før svaret vises. Avviket fra svaret er poengene, og lavest sum vinner. For årstall går tallene i ring, så 99 og 01 er to fra hverandre.</p>
+<h2>Spillere</h2><p>Legg inn navn hvis appen skal regne poengene. Dere kan også spille uten.</p>
+<form id="nhAdd"><input type="text" id="nhName" maxlength="20" placeholder="Navn" aria-label="Navn på spiller" autocomplete="off" enterkeyhint="done"><button>Legg til</button></form>
+<p id="nhMsg" role="status" style="min-height:0"></p><div id="nhQuick">${quick()}</div>
+<div id="nhPls">${pls(1)}</div><p class="note" style="text-align:left">Dra i strekene for å endre rekkefølgen.</p>
 <h2>Antall spørsmål</h2><div class="chips">${[5,10,15,20].map(n=>press(n,S.n===n,'n:'+n)).join('')}</div>
 <h2>Når vises svaret?</h2><div class="chips">${press('Etter hvert spørsmål',S.mode==='each','mode:each')}${press('Alle til slutt',S.mode==='end','mode:end')}</div>
-<h2>Spillere</h2><p>Legg inn navn hvis appen skal regne poengene. Dere kan også spille uten. Dra i strekene for å endre rekkefølgen.</p>
-<div id="nhPls">${pls(1)}</div>
-<form id="nhAdd"><input type="text" id="nhName" maxlength="20" placeholder="Navn" aria-label="Navn på spiller" autocomplete="off"><button>Legg til</button></form>
 <h2>Kategorier</h2><div class="chips">${press('Alle',!S.cats.length,'cat:')}${CATS.map(c=>press(c,S.cats.includes(c),'cat:'+c)).join('')}</div>
-<h2>Bonus</h2><div class="chips">${press('Helt riktig gir −10 poeng',S.bull,'bull')}</div><div style="height:20px"></div>
+<h2>Bonus</h2><div class="chips">${press('Helt riktig gir −10 poeng',S.bull,'bull')}</div>${LOG.length?'<h2>Logg</h2><div class="chips"><button data-a="log">Se tidligere spill</button></div>':''}<div style="height:20px"></div>
 <div class="bar"><button class="go" data-a="start">Start spillet</button></div>`}
 let ordering=false,cur=null,fresh=true; // aktiv spiller; fresh = neste siffer erstatter tallet
 const val=id=>S.g[id]?.[S.i];
 const rows=()=>S.players.length?`<div class="gs">${S.players.map((p,k)=>`<button data-g="${p.id}"><i class="dot" style="background:${COL[p.c%8]}"></i><span class="nm">${esc(p.name)}</span><span><span class="v" id="nhG${p.id}"></span><span class="pt" id="nhP${p.id}"></span></span></button>`).join('')}</div>`:'';
 const keys=()=>`<div class="keys" id="nhKeys">${[1,2,3,'del',4,5,6,7,8,9,0].map(n=>n==='del'?'<button data-k="del" class="s">Slett</button>':`<button data-k="${n}"${n?'':' class="z"'}>${n}</button>`).join('')}<button data-k="next" class="s nx">Neste</button></div>`;
-function upd(){S.players.forEach(p=>{const v=val(p.id),e=$('#nhG'+p.id);if(!e)return;e.textContent=v??'–';const b=e.closest('button');b.classList.toggle('on',cur===p.id);b.setAttribute('aria-label',p.name+', '+(v??'mangler tall'));if(S.phase==='reveal')showPt(p)});marks();
+function upd(){S.players.forEach(p=>{const v=val(p.id),e=$('#nhG'+p.id);if(!e)return;e.textContent=v??'–';const b=e.closest('button');b.classList.toggle('on',cur===p.id);b.setAttribute('aria-label',p.name+', '+(v??'mangler tall'));if(S.phase==='reveal')showPt(p)});marks();if(S.phase==='reveal')board();
   const c=$('.gs .on'),k=$('#nhKeys');k?.querySelector('.nx').classList.toggle('rdy',!!cur&&val(cur)!=null&&S.players.some(p=>p.id!==cur&&val(p.id)==null));if(c&&k){const o=c.getBoundingClientRect().bottom+10-k.closest('.bar').getBoundingClientRect().top;if(o>0)app.scrollBy(0,o);else if(c.getBoundingClientRect().top<app.getBoundingClientRect().top)app.scrollBy(0,c.getBoundingClientRect().top-app.getBoundingClientRect().top-10)}
   if(S.phase==='ask')$('.go').classList.toggle('wait',S.players.some(p=>val(p.id)==null));const u=$('[data-sure]');if(u&&S.players.every(p=>val(p.id)!=null)){u.textContent=u.dataset.l;u.style.fontSize='';delete u.dataset.sure}}
 function advance(){const l=S.players,k=l.findIndex(p=>p.id===cur);const o=[...l.slice(k+1),...l.slice(0,k)].find(p=>val(p.id)==null);cur=o?o.id:null;fresh=true}
@@ -11212,19 +11246,55 @@ ${rows()}
 <div class="bar pad" id="nhRb"><div class="rw">${S.i&&!S.edit?'<button class="sec" data-a="prevrev">Forrige</button>':''}<button class="go" data-a="${S.edit||last?'result':'next'}">${S.edit?'Tilbake til resultatet':last?'Se resultatet':S.mode==='each'?'Neste spørsmål':'Neste svar'}</button></div></div>`;
   cur=null;upd();requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('#nhNeedle');if(n)n.style.transform=`rotate(${q.a*1.8}deg)`}))}
 function showPt(p){const e=$('#nhP'+p.id),v=pts(p,S.i);if(e)e.textContent=v==null?'':fmt(v)+' p'}
-function result(){const r=S.players.map(p=>{let t=0,m=0,b=0;S.qs.forEach((_,i)=>{const v=pts(p,i);if(v==null)m++;else{t+=v;if(S.g[p.id][i]===Q(i).a)b++}});return{p,t,m,b}}).sort((a,b)=>(a.m>0)-(b.m>0)||a.t-b.t);
+const tally=idx=>S.players.map(p=>{let t=0,m=0,b=0;idx.forEach(i=>{const v=pts(p,i);if(v==null)m++;else{t+=v;if(S.g[p.id][i]===Q(i).a)b++}});return{p,t,m,b}}).sort((a,b)=>(a.m>0)-(b.m>0)||a.t-b.t);
+const shown=()=>{const n=S.phase==='reveal'?(S.edit?S.qs.length:S.i+1):S.phase==='ask'&&S.mode==='each'?S.i:0;return[...Array(n).keys()]};
+const place=(r,x)=>x.m?0:1+r.filter(y=>!y.m&&y.t<x.t).length;
+// stillingen: øverst på smal skjerm, til venstre på bred. Viser bare spørsmål der svaret er avslørt
+function board(){const nh=app.parentNode,el=nh.querySelector('#nhBoard'),idx=shown(),on=S.players.length>1&&(S.phase==='reveal'||S.phase==='ask'&&S.mode==='each');
+  nh.classList.toggle('brd',on);el.classList.toggle('many',S.players.length>4);if(!on){el.innerHTML='';return}
+  const r=tally(idx),o=idx.length>1&&!S.edit?tally(idx.slice(0,-1)):null,mx=Math.max(1,...r.map(x=>x.t));
+  el.innerHTML=r.map(x=>{const k=place(r,x),q=o?.find(y=>y.p===x.p),d=q&&k&&!q.m?place(o,q)-k:0,f=idx.length&&k===1;
+    return`<div class="nst${f?' first':''}"><div>${idx.length?`<span>${k||'–'}</span>`:''}<i class="dot" style="background:${COL[x.p.c%8]}"></i><span class="nm">${esc(x.p.name)}</span></div><div><b>${fmt(x.t)}</b>${d?`<small aria-label="${d>0?'opp':'ned'} ${Math.abs(d)}">${d>0?'▲':'▼'}${Math.abs(d)}</small>`:x.m?`<small aria-label="mangler ${x.m} svar">−${x.m} svar</small>`:''}</div><span class="mt"><i style="width:${Math.max(0,x.t)/mx*100}%"></i></span></div>`}).join('')}
+// logg: lagres av seg selv når en runde er ferdig eller avbrytes
+const LKEY='forge100.log';let LOG=[];try{const l=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(l))LOG=l.filter(x=>x&&x.id&&Array.isArray(x.p))}catch(e){}
+const putLog=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}};
+function log(done,idx){if(!S.players.length||!idx.length)return;const r=tally(idx);if(r.every(x=>x.m===idx.length))return;
+  S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,p:r.map(x=>({name:x.p.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}))};
+  if(old){if(S.logdel===S.rid)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
+const names=()=>{const s=new Set(S.players.map(p=>p.name.toLowerCase())),o=[];for(const g of LOG)for(const x of g.p)if(!s.has(x.name.toLowerCase())){s.add(x.name.toLowerCase());o.push(x.name)}return o.slice(0,8)};
+const quick=()=>{const n=names();return n.length?`<div class="chips quick" role="group" aria-label="Har spilt før">${n.map(x=>`<button type="button" data-a="addn:${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:''};
+function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length>1&&x.k===1)k.w++}));
+  const L=Object.values(P).filter(x=>x.q).sort((a,b)=>b.w-a.w||a.t/a.q-b.t/b.q);
+  const D=t=>new Date(t).toLocaleString('nb-NO',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
+  app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Logg</div>${LOG.length?`<h2 style="margin-top:0">Spillere</h2><table><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>Snitt per spørsmål</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.g}</td><td>${x.w}</td><td>${(x.t/x.q).toFixed(1).replace('.',',').replace('-','−')}</td></tr>`).join('')}</tbody></table><p class="note" style="text-align:left;margin-top:8px">Lavest snitt er best.</p>
+<h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
+function result(){const r=tally(S.qs.map((_,i)=>i));
   const full=r.filter(x=>!x.m);
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
 ${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}<small>${x.m?`Mangler ${x.m} svar`:x.b?`${x.b} helt riktig`:''}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
 <h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${Q(i).a}</b></button>`).join('')}</div><div style="height:20px"></div>
-<div class="bar"><button class="sec" data-a="setup">Oppsett</button><button class="go" data-a="start">Ny runde</button></div>`}
+<div class="bar"><button class="sec" data-a="setup">Oppsett</button>${LOG.length?'<button class="sec" data-a="log">Logg</button>':''}<button class="go" data-a="start">Ny runde</button></div>`}
 color();let at=0;
-function render(top=true){save();({setup,ask,reveal,result}[S.phase]||setup)();if(top)app.scrollTo(0,0);at=Date.now()}
-function start(){S.qs=[];S.g={};S.i=0;S.edit=false;const p=pool();for(let k=0;k<S.n;k++){const q=draw1(p);if(q)S.qs.push(q)}S.phase='ask'}
+function render(top=true){if(S.phase==='result')log(true,S.qs.map((_,i)=>i));save();({setup,ask,reveal,result,log:logg}[S.phase]||setup)();board();app.parentNode.classList.toggle('wide',!['ask','reveal'].includes(S.phase));if(top)app.scrollTo(0,0);at=Date.now();fit()}
+// dragbar kant på høyre side, og oppsett som får plass over tastaturet
+const NH=app.parentNode,ED=NH.querySelector('#nhEdge'),vv=window.visualViewport;let base={w:0,h:0},ey=null;
+function edge(){const on=NH.classList.contains('wide')&&app.scrollHeight>app.clientHeight+8;ED.classList.toggle('on',on);if(!on)return;
+  const a=app.getBoundingClientRect(),n=NH.getBoundingClientRect(),b=app.querySelector('.bar')?.offsetHeight||0,H=a.height-b,t=Math.max(44,H*app.clientHeight/app.scrollHeight);
+  ED.style.cssText=`left:${a.right-n.left-28}px;top:${a.top-n.top}px;height:${H}px`;ED.firstChild.style.height=t+'px';ED.firstChild.style.top=(H-t)*app.scrollTop/(app.scrollHeight-app.clientHeight)+'px';ED.k=(app.scrollHeight-app.clientHeight)/Math.max(1,H-t)}
+app.addEventListener('scroll',edge,{passive:true});
+ED.addEventListener('pointerdown',e=>{e.preventDefault();ey=e.clientY;ED.setPointerCapture(e.pointerId)});
+ED.addEventListener('pointermove',e=>{if(ey==null)return;app.scrollTop+=(e.clientY-ey)*ED.k;ey=e.clientY});
+for(const t of['pointerup','pointercancel'])ED.addEventListener(t,()=>{ey=null});
+function fit(){if(document.body.dataset.view!=='hundre')return;const h=vv?vv.height*vv.scale:innerHeight,f=document.activeElement?.id==='nhName';if(base.w!==innerWidth)base={w:innerWidth,h};base.h=Math.max(base.h,h);
+  const k=f&&h<base.h-120,was=NH.classList.contains('kbd');NH.classList.toggle('kbd',k);NH.style.height=k?h+'px':'';NH.style.transform=k&&vv?.offsetTop?`translateY(${vv.offsetTop}px)`:'';
+  if(k&&!was)app.scrollTop+=$('#nhAdd').getBoundingClientRect().top-app.getBoundingClientRect().top-10;edge()}
+for(const t of['resize','scroll'])vv?.addEventListener(t,fit);addEventListener('resize',fit);
+app.addEventListener('focusin',()=>setTimeout(fit,60));app.addEventListener('focusout',()=>setTimeout(fit,60));
+function start(){S.rid=null;S.qs=[];S.g={};S.i=0;S.edit=false;const p=pool();for(let k=0;k<S.n;k++){const q=draw1(p);if(q)S.qs.push(q)}S.phase='ask'}
 const seen=()=>{const q=S.qs[S.i];if(!S.used.includes(q))S.used.push(q)};
 let quitAt=0;
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':'),v=r.join(':');
-  if(b.closest('.bar')&&Date.now()-at<450)return; // dobbelttrykk skal ikke avsløre neste svar
+  if((b.closest('.bar')||a==='logdel')&&Date.now()-at<450)return; // dobbelttrykk skal ikke avsløre neste svar
   if(a==='n')S.n=+v;else if(a==='mode')S.mode=v;else if(a==='bull')S.bull=!S.bull;
   else if(a==='cat')S.cats=!v?[]:S.cats.includes(v)?S.cats.filter(c=>c!==v):[...S.cats,v];
   else if(a==='del')S.players=S.players.filter(p=>p.id!==v);
@@ -11232,7 +11302,10 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(['show','nextask','fasit'].includes(a)&&!b.dataset.sure){const m=S.players.filter(p=>S.g[p.id]?.[S.i]==null);
     if(m.length){b.dataset.sure=1;b.dataset.l=b.textContent;b.style.fontSize='17px';b.textContent=(m.length>2?`${m.length} spillere mangler tall`:m.map(p=>p.name).join(' og ')+' mangler tall')+'. Trykk igjen for å gå videre';cur=m[0].id;fresh=true;upd();at=Date.now();return}}
   if(a==='order'){ordering=!ordering;render(false);return}ordering=false;
-  if(a==='quit'){if(Date.now()-quitAt>3000){quitAt=Date.now();b.textContent='Trykk igjen for å avslutte';return}quitAt=0;S.phase='setup'}
+  if(a==='quit'){if(Date.now()-quitAt>3000){quitAt=Date.now();b.textContent='Trykk igjen for å avslutte';return}quitAt=0;const d=shown();log(d.length===S.qs.length,d);S.phase='setup'}
+  if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
+  if(a==='logdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å slette';return}LOG=LOG.filter(x=>x.id!==v);if(S.rid===v)S.logdel=v;putLog();render(false);return}
+  if(a==='addn'){S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:v});color();render(false);return}
   if(a==='setup')S.phase='setup';if(a==='start')start();
   if(a==='swap'){seen();const q=draw1(pool());if(q){S.qs[S.i]=q;S.players.forEach(p=>{if(S.g[p.id])delete S.g[p.id][S.i]})}}
   if(a==='show'){seen();S.phase='reveal'}
@@ -11243,7 +11316,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='result'){S.phase='result';S.edit=false}
   if(a==='edit'){S.i=+v;S.edit=true;S.phase='reveal'}
   render()});
-app.addEventListener('submit',e=>{e.preventDefault();const n=$('#nhName').value.trim();if(!n)return;S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:n});color();save();$('#nhPls').innerHTML=pls(1);$('#nhName').value=''});
+app.addEventListener('submit',e=>{e.preventDefault();const n=$('#nhName').value.trim();if(!n){$('#nhName').blur();return}const dup=S.players.some(p=>p.name.toLowerCase()===n.toLowerCase());$('#nhMsg').textContent=dup?n+' er allerede med.':'';if(dup)return;S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:n});color();save();$('#nhPls').innerHTML=pls(1);$('#nhQuick').innerHTML=quick();$('#nhName').value='';edge()});
 const tapG=id=>{cur=S.phase==='reveal'&&cur===id?null:id;fresh=true;const k=$('#nhKeys');if(S.phase==='reveal'){if(cur&&!k)$('#nhRb').insertAdjacentHTML('afterbegin',keys());else if(!cur)k?.remove()}upd()};
 app.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)tapG(g.dataset.g);const k=e.target.closest('[data-k]');if(k&&e.detail===0)key(k.dataset.k)});
 app.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]');if(k){e.preventDefault();key(k.dataset.k)}

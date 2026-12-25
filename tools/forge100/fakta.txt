@@ -141,75 +141,73 @@ Omtrent hvor mange meter lang kan en blåhval bli?|30
 Omtrent hvor mange meter lang kan en spermhval bli?|18
 Omtrent hvor mange meter høy kan en sjiraff bli?|6
 @Mat og drikke|matvann
-Omtrent hvor mange prosent av et eple er vann?|86
-Omtrent hvor mange prosent av en appelsin er vann?|87
-Omtrent hvor mange prosent av en banan er vann?|75
-Omtrent hvor mange prosent av en tomat er vann?|95
+Omtrent hvor mange prosent av et eple er vann?|87
+Omtrent hvor mange prosent av en appelsin er vann?|89
+Omtrent hvor mange prosent av en banan er vann?|77
+Omtrent hvor mange prosent av en tomat er vann?|96
 Omtrent hvor mange prosent av jordbær er vann?|91
-Omtrent hvor mange prosent av en gulrot er vann?|88
-Omtrent hvor mange prosent av isbergsalat er vann?|96
-Omtrent hvor mange prosent av brokkoli er vann?|89
+Omtrent hvor mange prosent av en gulrot er vann?|93
+Omtrent hvor mange prosent av isbergsalat er vann?|97
+Omtrent hvor mange prosent av brokkoli er vann?|92
 Omtrent hvor mange prosent av druer er vann?|81
-Omtrent hvor mange prosent av blåbær er vann?|84
-Omtrent hvor mange prosent av rå løk er vann?|89
-Omtrent hvor mange prosent av en avokado er vann?|73
+Omtrent hvor mange prosent av blåbær er vann?|86
+Omtrent hvor mange prosent av rå løk er vann?|91
+Omtrent hvor mange prosent av en avokado er vann?|75
 Omtrent hvor mange prosent av paprika er vann?|93
-Omtrent hvor mange prosent av ananas er vann?|86
-Omtrent hvor mange prosent av sjampinjong er vann?|92
+Omtrent hvor mange prosent av ananas er vann?|88
+Omtrent hvor mange prosent av sjampinjong er vann?|94
 Omtrent hvor mange prosent av helt egg er vann?|76
 Omtrent hvor mange prosent av kylling uten skinn er vann?|75
-Omtrent hvor mange prosent av laks er vann?|65
+Omtrent hvor mange prosent av laks er vann?|64
 Omtrent hvor mange prosent av torsk er vann?|81
-Omtrent hvor mange prosent av helmelk er vann?|88
-Omtrent hvor mange prosent av honning er vann?|17
+Omtrent hvor mange prosent av helmelk er vann?|89
+Omtrent hvor mange prosent av honning er vann?|21
 Omtrent hvor mange prosent av brød er vann?|37
-Omtrent hvor mange prosent av rosiner er vann?|15
+Omtrent hvor mange prosent av rosiner er vann?|16
 Omtrent hvor mange prosent av erter er vann?|79
 Omtrent hvor mange prosent av squash er vann?|95
 Omtrent hvor mange prosent av øl er vann?|92
 @Mat og drikke|matfett
-Omtrent hvor mange prosent fett er det i mandler?|50
-Omtrent hvor mange prosent fett er det i valnøtter?|65
+Omtrent hvor mange prosent fett er det i mandler?|52
+Omtrent hvor mange prosent fett er det i valnøtter?|67
 Omtrent hvor mange prosent fett er det i peanøtter?|49
 Omtrent hvor mange prosent fett er det i makadamianøtter?|76
 Omtrent hvor mange prosent fett er det i potetgull?|33
 Omtrent hvor mange prosent fett er det i melkesjokolade?|32
-Omtrent hvor mange prosent fett er det i ekte majones?|79
+Omtrent hvor mange prosent fett er det i ekte majones?|77
 Omtrent hvor mange prosent fett er det i vanlig kremfløte?|37
 Omtrent hvor mange prosent fett er det i vanlig Norvegia?|27
 Omtrent hvor mange prosent fett er det i vanlig seterrømme?|35
-Omtrent hvor mange prosent fett er det i avokado?|15
-Omtrent hvor mange prosent fett er det i oppdrettslaks?|15
-Omtrent hvor mange prosent fett er det i bacon?|35
-Omtrent hvor mange prosent fett er det i parmesan?|29
+Omtrent hvor mange prosent fett er det i avokado?|20
+Omtrent hvor mange prosent fett er det i oppdrettslaks?|16
+Omtrent hvor mange prosent fett er det i parmesan?|32
 Omtrent hvor mange prosent fett er det i matolje?|100
-Omtrent hvor mange prosent fett er det i helt egg?|10
+Omtrent hvor mange prosent fett er det i helt egg?|11
 Hvor mange prosent fett får vanlig karbonadedeig høyst ha?|6
 Hvor mange prosent fett er det i vanlig kjøttdeig av storfe, omtrent?|14
 @Mat og drikke|matsukker
-Omtrent hvor mange prosent sukker er det i ketchup?|22
+Omtrent hvor mange prosent sukker er det i ketchup?|19
 Omtrent hvor mange prosent sukker er det i melkesjokolade?|52
 Omtrent hvor mange prosent sukker er det i Nutella?|56
-Omtrent hvor mange prosent sukker er det i honning?|80
-Omtrent hvor mange prosent sukker er det i rosiner?|60
+Omtrent hvor mange prosent sukker er det i honning?|79
+Omtrent hvor mange prosent sukker er det i rosiner?|64
 Omtrent hvor mange prosent sukker er det i vanlig Coca-Cola?|11
 Omtrent hvor mange gram sukker er det i en halvliter Coca-Cola?|53
-Omtrent hvor mange prosent sukker er det i en moden banan?|12
+Omtrent hvor mange prosent sukker er det i en moden banan?|15
 Omtrent hvor mange prosent sukker er det i druer?|16
 Omtrent hvor mange prosent protein er det i kyllingfilet?|23
-Omtrent hvor mange prosent protein er det i helt egg?|12
-Omtrent hvor mange prosent protein er det i tørrfisk?|78
+Omtrent hvor mange prosent protein er det i helt egg?|13
+Omtrent hvor mange prosent protein er det i tørrfisk?|79
 Omtrent hvor mange prosent karbohydrater er det i ukokt hvit ris?|79
 Omtrent hvor mange prosent karbohydrater er det i ukokt pasta?|71
-Omtrent hvor mange kilokalorier er det i et middels stort egg?|78
-Omtrent hvor mange kilokalorier er det i 100 gram appelsin?|47
-Omtrent hvor mange kilokalorier er det i 100 gram eple?|52
-Omtrent hvor mange kilokalorier er det i 100 gram poteter?|77
-Omtrent hvor mange kilokalorier er det i 100 gram gulrot?|41
-Omtrent hvor mange kilokalorier er det i 100 gram jordbær?|32
-Omtrent hvor mange kilokalorier er det i 100 gram banan?|89
-Omtrent hvor mange kilokalorier er det i 100 gram agurk?|15
-Omtrent hvor mange kilokalorier er det i 100 gram helmelk?|63
+Omtrent hvor mange kilokalorier er det i 100 gram appelsin?|41
+Omtrent hvor mange kilokalorier er det i 100 gram eple?|46
+Omtrent hvor mange kilokalorier er det i 100 gram poteter?|72
+Omtrent hvor mange kilokalorier er det i 100 gram gulrot?|25
+Omtrent hvor mange kilokalorier er det i 100 gram jordbær?|34
+Omtrent hvor mange kilokalorier er det i 100 gram banan?|88
+Omtrent hvor mange kilokalorier er det i 100 gram agurk?|9
+Omtrent hvor mange kilokalorier er det i 100 gram helmelk?|64
 @Mat og drikke|mat
 Omtrent hvor mange gram veier et egg i størrelse M?|58
 Hvor mange prosent alkohol har Baileys?|17

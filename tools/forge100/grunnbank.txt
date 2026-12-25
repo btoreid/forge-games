@@ -183,9 +183,9 @@ Hvor mange er et snes?|20
 Hvilket tall er XCIV med romertall?|94
 Hvilket tall er XLIV med romertall?|44
 @Mat og drikke|matvann
-Omtrent hvor mange prosent av en agurk er vann?|96
-Omtrent hvor mange prosent av en vannmelon er vann?|92
-Omtrent hvor mange prosent av en rå potet er vann?|79
+Omtrent hvor mange prosent av en agurk er vann?|98
+Omtrent hvor mange prosent av en vannmelon er vann?|91
+Omtrent hvor mange prosent av en rå potet er vann?|81
 @Mat og drikke|mat
 Omtrent hvor mange prosent fett er det i vanlig norsk smør?|82
 Hvor mange prosent alkohol er det i vanlig vodka?|40
