@@ -974,7 +974,9 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .pall i{width:44px;height:44px;border-radius:50%;border:3px solid var(--k);display:grid;place-items:center;font:700 20px Outfit,system-ui,sans-serif;color:#fff}
 #nh .pall b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700;margin-top:6px}#nh .pall span{font-size:15px;margin-bottom:6px;font-variant-numeric:tabular-nums}
 #nh .pall>div>div{align-self:stretch;box-sizing:border-box;height:var(--h);background:var(--k);color:#111;border-radius:10px 10px 0 0;padding:8px 0 0;transform-origin:bottom;animation:nhPall .6s var(--d) cubic-bezier(.2,.9,.3,1) backwards}
-#nh .pall strong{display:block;font:900 34px/1 Outfit,system-ui,sans-serif}#nh .rank .ff{color:var(--ember);font-weight:700;font-size:15px}#nh .pall small{display:block;white-space:nowrap;font-size:13px;line-height:1.2;font-weight:600;margin-top:2px}
+#nh .pall strong{display:block;font:900 34px/1 Outfit,system-ui,sans-serif}#nh .finf{margin:-18px 0 18px;padding:12px 14px;border-radius:0 0 14px 14px;background:#7b2ff7;color:#fff;text-align:center}
+#nh .finf strong{display:block;font:900 24px/1.15 Outfit,system-ui,sans-serif}#nh .finf span{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 8px;margin-top:4px}#nh .finf b{overflow-wrap:anywhere;min-width:0}#nh .finf .dot{border-color:#fff}#nh .finf em{font-style:normal;font-variant-numeric:tabular-nums}
+#nh .rank .ff{color:var(--ember);font-weight:700;font-size:15px}#nh .pall small{display:block;white-space:nowrap;font-size:13px;line-height:1.2;font-weight:600;margin-top:2px}
 #nh .pall .p1{--k:var(--ember);--h:118px;--d:.5s}#nh .pall .p2{--k:#c9ccd1;--h:90px;--d:.25s}#nh .pall .p3{--k:#cf9060;--h:72px;--d:0s}
 @keyframes nhPall{from{transform:scaleY(0)}}@media(prefers-reduced-motion:reduce){#nh .pall>div>div{animation:none}}
 #nh .fa{display:flex;gap:12px;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid #333;padding:12px 0;align-items:center}
@@ -1124,12 +1126,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.60">
+    <button type="button" class="tile" data-go="hundre" data-v="1.61">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.60 · 25.12.2026 23:42</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.61 · 25.12.2026 23:44</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -11571,9 +11573,11 @@ function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLow
 function result(){const r=tally(S.qs.map((_,i)=>i));
   const full=r.filter(x=>!x.m),plass=x=>1+full.filter(y=>y.t<x.t).length,sist=x=>full.length>1&&x.t===full[full.length-1].t&&x.t>full[0].t;
   // pallen: 2. plass til venstre, 1. i midten og 3. til høyre. Delt plass gir like høye trinn
-  const pall=full.length<2?'':`<div class="pall">${[1,0,2].map(i=>full[i]).filter(Boolean).map(x=>{const k=plass(x);return`<div class="p${k}"><i style="background:${COL[x.p.c%8]}" aria-hidden="true">${esc([...x.p.name][0]||'')}</i><b>${esc(x.p.name)}</b><span>${fmt(x.t)} p</span><div><strong>${k}.</strong><small>${sist(x)?`Finfin ${k}. plass`:'plass'}</small></div></div>`}).join('')}</div>`;
+  const pall=full.length<2?'':`<div class="pall">${[1,0,2].map(i=>full[i]).filter(Boolean).map(x=>{const k=plass(x);return`<div class="p${k}"><i style="background:${COL[x.p.c%8]}" aria-hidden="true">${esc([...x.p.name][0]||'')}</i><b>${esc(x.p.name)}</b><span>${fmt(x.t)} p</span><div><strong>${k}.</strong><small>${sist(x)&&full.length<4?`Finfin ${k}. plass`:'plass'}</small></div></div>`}).join('')}</div>`,ls=full.length>3?full.filter(sist):[];
+  // flere enn tre: sisteplassen får eget banner under pallen
+  const ban=ls.length?`<div class="finf"><strong>Finfin ${plass(ls[0])}. plass</strong><span>${ls.map(x=>`<i class="dot" style="background:${COL[x.p.c%8]}"></i><b>${esc(x.p.name)}</b>`).join('')}<em>${fmt(ls[0].t)} p</em></span></div>`:'';
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
-${pall}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
+${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
 <h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<div class="far"><button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${ansTxt(Q(i))}</b></button>${iBtn(i)}</div>`).join('')}</div><div style="height:20px"></div>
 <div class="bar">${LOG.length?'<button class="sec" data-a="log">Logg</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
 color();let at=0;
