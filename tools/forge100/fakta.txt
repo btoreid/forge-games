@@ -322,7 +322,6 @@ Hvor mange kilometer lang er Romeriksporten, avrundet?|15
 Hvor mange kilometer lang er Follobanens tunnel, Blixtunnelen, avrundet?|20
 Hvor mange kilometer lang er Ryfylketunnelen, avrundet?|14
 Omtrent hvor mange meter høyt er rådhuset i Oslo?|66
-Hvor mange meter høy er Vigelands Monolitten med figurene, avrundet?|14
 Hvor mange mil er det omtrent mellom Oslo og Bergen med bil?|46
 Hvor mange mil er det omtrent mellom Oslo og Trondheim med bil?|49
 Hvor mange mil er det omtrent mellom Oslo og Kristiansand med bil?|32
@@ -354,7 +353,7 @@ Hvor mange medlemmer har Den norske Nobelkomite?|5
 Hvor mange dommere er det i norsk Høyesterett, når justitiarius regnes med?|20
 Hvor mange år satt Einar Gerhardsen som statsminister til sammen, avrundet?|17
 Hvor mange år var Gro Harlem Brundtland statsminister til sammen, avrundet?|10
-Hvor mange år satt Haakon 7. som konge?|51
+Hvor mange hele år satt Haakon 7. som konge?|51
 Hvor mange år satt Olav 5. som konge?|33
 Hvor mange medaljer vant Norge i vinter-OL i 2022?|37
 Hvor mange gull vant Norge i vinter-OL i 2018?|14
@@ -363,7 +362,7 @@ Hvor mange gull vant Bjørn Dæhlie i OL?|8
 Hvor mange OL-medaljer vant Bjørn Dæhlie?|12
 Hvor mange OL-gull vant Marit Bjørgen?|8
 Hvor mange VM-gull vant Marit Bjørgen?|18
-Hvor mange OL-medaljer vant Ole Einar Bjørndalen?|13
+Hvor mange OL-medaljer har Ole Einar Bjørndalen, medregnet stafettbronsen han fikk etter dopingdommen mot Russland?|14
 Hvor mange land hadde Norge grense mot på land i 2025?|3
 Hvilket nummer har europaveien mellom Oslo og Bergen over Filefjell?|16
 Hvilket nummer har europaveien mellom Oslo og Kristiansand?|18
