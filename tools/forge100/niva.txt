@@ -397,3 +397,48 @@
 3|Hvor mange ganger på rad vant Rosenborg serien fra 1992?
 3|Hvor mange mål scoret Haaland for Norge mot Honduras i U20-VM i 2019?
 3|Hvor mange landskamper spilte John Carew?
+3|Hvor mange bit er det i en IPv4-adresse?
+3|Hvor mange heksadesimale siffer er det i en MAC-adresse?
+3|Hvilken nettverksport bruker SSH?
+3|Hvilken nettverksport bruker DNS, tjenesten som oversetter nettadresser?
+3|Hvilket tall har bokstaven stor A i ASCII-koden?
+3|Hvor mange bit brukes vanligvis på fargen i én piksel på en skjerm?
+1|Hvor mange fargede underpunkter har vanligvis hver piksel på en skjerm?
+1|Hvor mange trykkfarger bruker en vanlig fargeskriver?
+3|Hvor mange pinner har en SCART-kontakt, medregnet skjermingen?
+1|Hvor mange store firkanter i hjørnene har en vanlig QR-kode?
+3|Hvor mange ruter bred er den minste vanlige QR-koden?
+1|Hvor mange omdreininger i minuttet har en LP-plate, avrundet?
+1|Hvor mange omdreininger i minuttet har en vanlig vinylsingel?
+3|Hvor mange hele bilder i sekundet hadde vanlig europeisk TV (PAL)?
+1|Hvor mange bit var spillkonsollen Super Nintendo kjent for å ha?
+1|Hvor mange bit hadde prosessoren i den første Nintendo-konsollen (NES)?
+3|Hvor mange miner er det på det vanskeligste nivået i Minesveiper?
+3|Omtrent hvor mange minutter går det mellom hver nye blokk i Bitcoin?
+1|Hvor mange siffer har et vanlig norsk mobilnummer?
+3|Hvor mange siffer har IMEI-nummeret som identifiserer en mobiltelefon?
+1|Hvor mange taster har det klassiske tastaturet på en telefon, medregnet stjerne og firkant?
+3|Hvor mange Wi-Fi-kanaler kan brukes på 2,4 gigahertz i Norge?
+3|Hvor mange kanaler hopper klassisk Bluetooth mellom?
+1|Hvor mange volt har et vanlig bilbatteri?
+1|Hvor mange volt gir en vanlig USB-lader når den ikke hurtiglader?
+3|Hvor mange celler har et vanlig blybatteri i en bil?
+1|Hvor mange takter har motoren i en vanlig bensinbil?
+1|Hvor mange sylindre har en V8-motor?
+1|Hvor mange blader har en vanlig moderne vindturbin?
+3|Hvor mange prosent av energien i vinden kan en vindturbin i teorien høyst fange, avrundet?
+3|Hvor mange turbiner har det flytende havvindanlegget Hywind Tampen?
+3|Hvor mange hjul har passasjerflyet Airbus A380?
+3|Hvor mange meter var det mellom vingetuppene på transportflyet Antonov An-225, avrundet?
+3|Hvor mange hjul hadde transportflyet Antonov An-225?
+3|Hvor mange motorer hadde transportflyet Antonov An-225?
+1|Hvor mange motorer har første trinn på raketten Falcon 9?
+3|Omtrent hvor mange meter høy er raketten Falcon 9?
+3|Hvor mange flyturer rakk det lille helikopteret Ingenuity på Mars?
+3|Hvor mange kilo veide Sputnik 1, avrundet?
+3|Hvor mange minutter brukte Sputnik 1 på én runde rundt jorda, avrundet?
+3|Hvor mange kolonner hadde IBMs vanlige hullkort?
+3|Hvor mange år er det mellom hver gang belønningen for å lage nye bitcoin halveres, omtrent?
+1|Hvilket tall har Windows-versjonen som kom etter Windows 8.1?
+3|Hvor mange kilobyte arbeidsminne hadde datamaskinen om bord på Apollo 11?
+3|Hvor mange gigahertz-bånd bruker nyere Wi-Fi 6E og Wi-Fi 7?

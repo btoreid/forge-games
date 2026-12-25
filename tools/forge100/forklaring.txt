@@ -895,3 +895,87 @@ Hvor mange grader fahrenheit er null grader celsius?|0 · 1,8 + 32 = 32. Vann ko
 Hvor mange er et snes?|Tre snes er 60, som i det danske «tres».
 Omtrent hvor mange prosent fett er det i vanlig norsk smør?|Norsk smør må ha minst 80 prosent fett. Resten er mest vann.
 Hvor mange prosent alkohol er det i vanlig vodka?|I EU må vodka ha minst 37,5 prosent.
+Hvor mange bit er det i en IPv4-adresse?|Adressen er fire tall fra 0 til 255, og hvert tall er 8 bit: 4 · 8 = 32.
+Hvor mange heksadesimale siffer er det i en MAC-adresse?|Adressen er 6 byte, og hver byte skrives med to siffer: 6 · 2 = 12.
+Hvilken nettverksport bruker vanlig HTTP?|HTTP uten kryptering går på port 80. Kryptert HTTPS bruker 443.
+Hvilken nettverksport bruker SSH?|Tatu Ylönen valgte 22 i 1995 fordi tallet var ledig mellom FTP på 21 og Telnet på 23.
+Hvilken nettverksport bruker DNS, tjenesten som oversetter nettadresser?|DNS gjør navn som vg.no om til IP-adresser.
+Hvilket tall har bokstaven stor A i ASCII-koden?|Stor A er 65 og liten a er 97. Forskjellen er alltid 32 for samme bokstav.
+Hvor mange ulike verdier kan ett heksadesimalt siffer ha?|0 til 9 og A til F: 10 + 6 = 16. Det er nøyaktig 4 bit.
+Hvor mange bit brukes vanligvis på fargen i én piksel på en skjerm?|8 bit for hver av rød, grønn og blå: 3 · 8 = 24. Det gir 16,8 millioner farger.
+Hvor mange fargede underpunkter har vanligvis hver piksel på en skjerm?|Rød, grønn og blå. Alle andre farger er blandinger av dem.
+Hvor mange trykkfarger bruker en vanlig fargeskriver?|Cyan, magenta, gult og svart, som forkortes CMYK.
+Hvor mange kontaktpunkter har en full USB-C-kontakt?|12 på hver side. De ligger speilvendt, og derfor kan kontakten settes i begge veier.
+Hvor mange pinner har en vanlig HDMI-kontakt?|Den vanligste typen, A, har 19. HDMI fører både bilde og lyd.
+Hvor mange pinner har en VGA-kontakt?|Tre rader med fem: 3 · 5 = 15. Den blå skjermkontakten kom med IBMs PC-er i 1987.
+Hvor mange pinner har en SCART-kontakt, medregnet skjermingen?|20 pinner og metallrammen rundt. Den er laget i Frankrike på 1970-tallet.
+Hvor mange ledere er det i en vanlig nettverkskabel?|Fire tvinnede par: 4 · 2 = 8. Tvinningen demper støy.
+Hvor mange store firkanter i hjørnene har en vanlig QR-kode?|De viser telefonen hvor koden er og hvilken vei den står. Det fjerde hjørnet er annerledes.
+Hvor mange ruter bred er den minste vanlige QR-koden?|Versjon 1 er 21 · 21 ruter. Hver versjon er 4 ruter bredere, og den største er 177.
+Hvor mange minutter musikk fikk opprinnelig plass på en vanlig CD?|Senere kom det også CD-er med plass til 80 minutter.
+Hvor mange centimeter er diameteren på en vanlig CD?|DVD og Blu-ray har samme størrelse, og derfor kan én spiller ta alle tre.
+Hvor mange gigabyte er det plass til på en vanlig Blu-ray-plate med ett lag?|En plate med to lag har plass til 50. En DVD med ett lag har 4,7.
+Hvor mange minutter er det på hver side av en C90-kassett?|Tallet i navnet er begge sidene til sammen: 90 / 2 = 45.
+Hvor mange omdreininger i minuttet har en LP-plate, avrundet?|33 og en tredel. En singel går på 45.
+Hvor mange omdreininger i minuttet har en vanlig vinylsingel?|En LP går på 33 og en tredel, og gamle steinkaker på 78.
+Hvor mange omdreininger i minuttet hadde de gamle steinkakene?|De var laget av skjellakk og hadde plass til rundt 3 til 5 minutter på hver side.
+Hvor mange bilder i sekundet har vanlig kinofilm?|24 ble standard da lydfilmen kom på 1920-tallet.
+Hvor mange hele bilder i sekundet hadde vanlig europeisk TV (PAL)?|Halvparten av strømnettets 50 hertz: 50 / 2 = 25. I USA var det 30.
+Hvor mange batterier trengte den første Game Boy?|Fire AA-batterier. De varte i rundt 15 timer eller mer.
+Hvor mange bit var spillkonsollen Super Nintendo kjent for å ha?|Den første Nintendo-konsollen hadde 8 bit og Nintendo 64 hadde 64.
+Hvor mange bit hadde prosessoren i den første Nintendo-konsollen (NES)?|Super Nintendo, som kom etterpå, hadde 16.
+Hvor mange miner er det på det vanskeligste nivået i Minesveiper?|Brettet er 30 · 16 ruter. 99 / 480 = 21 prosent av rutene er miner.
+Hvor mange millioner bitcoin kan det høyst bli?|Grensen ligger i koden. De siste skal etter planen bli laget rundt år 2140.
+Omtrent hvor mange minutter går det mellom hver nye blokk i Bitcoin?|Systemet justerer vanskelighetsgraden hver 2 016. blokk, så tiden holder seg rundt 10 minutter.
+Hvor mange satellitter må en GPS-mottaker minst se for å finne posisjon og høyde?|Tre for stedet og én for å rette klokka i mottakeren.
+Hvor mange GPS-satellitter må minst være i drift for at systemet skal dekke hele jorda etter planen?|Fire satellitter i hver av seks baner: 4 · 6 = 24. I praksis er rundt 30 i drift.
+Hvor mange siffer har et vanlig norsk mobilnummer?|De begynner på 4 eller 9.
+Hvor mange siffer har IMEI-nummeret som identifiserer en mobiltelefon?|14 siffer og ett kontrollsiffer. Man ser det ved å taste *#06#.
+Hvor mange siffer har PUK-koden til et SIM-kort?|PUK-koden låser opp kortet når PIN-koden er tastet feil tre ganger.
+Hvor mange taster har det klassiske tastaturet på en telefon, medregnet stjerne og firkant?|10 siffer, stjerne og firkant: 10 + 2 = 12.
+Hvor mange bokstaver fra a til z ligger på 7-tasten på en gammel mobiltelefon?|P, Q, R og S. Bare 7 og 9 har fire. De andre har tre.
+Hvor mange Wi-Fi-kanaler kan brukes på 2,4 gigahertz i Norge?|I USA brukes bare 11. Kanalene overlapper, så man velger gjerne 1, 6 eller 11.
+Hvor mange kanaler hopper klassisk Bluetooth mellom?|Den bytter kanal 1 600 ganger i sekundet for å unngå støy.
+Hvor mange volt har et vanlig bilbatteri?|Seks celler på rundt 2 volt: 6 · 2 = 12. De fleste lastebiler har 24.
+Hvor mange volt gir en vanlig USB-lader når den ikke hurtiglader?|Hurtigladere avtaler høyere spenning med telefonen, ofte 9 volt eller mer.
+Hvor mange celler har et vanlig blybatteri i en bil?|Hver celle gir rundt 2 volt, og 6 · 2 = 12.
+Hvor mange takter har motoren i en vanlig bensinbil?|Innsuging, kompresjon, forbrenning og utblåsing.
+Hvor mange sylindre har en V8-motor?|To rader med fire sylindre som står i V-form.
+Omtrent hvor mange prosent av nye personbiler i Norge i 2024 var rene elbiler?|88,9 prosent. Året før var det 82.
+Omtrent hvor mange prosent av nye personbiler i Norge i 2020 var rene elbiler?|54,3 prosent. Det var første året elbilene hadde over halvparten av salget i et land.
+Omtrent hvor mange prosent av strømmen i en gammel glødepære ble til varme i stedet for lys?|Bare rundt 5 prosent ble til lys. En LED-pære bruker rundt en sjettedel av strømmen for samme lys.
+Hvor mange blader har en vanlig moderne vindturbin?|Tre blader går jevnt og stille. Ett eller to gir mer vibrasjoner.
+Hvor mange prosent av energien i vinden kan en vindturbin i teorien høyst fange, avrundet?|59,3 prosent, Betz' lov. Luften må ha fart igjen for å slippe forbi, så 100 prosent er umulig.
+Hvor mange turbiner har det flytende havvindanlegget Hywind Tampen?|De gir 88 megawatt til sammen, altså 8 hver, til plattformene Snorre og Gullfaks.
+Hvor mange hjul har en Boeing 747?|To under nesen og fire boggier med fire hjul: 2 + 4 · 4 = 18.
+Hvor mange hjul har passasjerflyet Airbus A380?|20 hovedhjul og to under nesen.
+Omtrent hvor mange meter er det mellom vingetuppene på Airbus A380?|79,75 meter. Flyplassene har plass til fly på høyst 80 · 80 meter.
+Omtrent hvor mange meter lang er en Airbus A380?|72,7 meter. Den har to fulle etasjer og er verdens største passasjerfly.
+Hvor mange meter var det mellom vingetuppene på transportflyet Antonov An-225, avrundet?|88,4 meter. Bare ett ble ferdig, og det ble ødelagt i Ukraina i 2022.
+Hvor mange hjul hadde transportflyet Antonov An-225?|28 hovedhjul og fire under nesen.
+Hvor mange motorer hadde transportflyet Antonov An-225?|Den ble bygd for å frakte den sovjetiske romfergen Buran på ryggen.
+Hvor mange motorer hadde overlydsflyet Concorde?|Den fløy i dobbel lydhastighet og krysset Atlanteren på rundt tre og en halv time.
+Hvor mange motorer hadde første trinn på måneraketten Saturn V?|F-1-motorene brukte rundt 13 tonn drivstoff i sekundet til sammen.
+Hvor mange trinn hadde måneraketten Saturn V?|Hvert trinn falt av da det var tomt, så raketten ble lettere.
+Hvor mange motorer har første trinn på raketten Falcon 9?|Tallet er i navnet. Første trinn lander og brukes om igjen.
+Hvor mange motorer har Super Heavy, første trinn på Starship-raketten?|13 i midten og 20 i ringen ytterst.
+Omtrent hvor mange meter høy er raketten Falcon 9?|Den er bare 3,7 meter bred. Den måtte få plass på vei under transport.
+Hvor mange romferger fra NASA fløy i verdensrommet?|Columbia, Challenger, Discovery, Atlantis og Endeavour. Enterprise ble bare brukt til prøver i lufta.
+Hvor mange sekskanter er hovedspeilet på James Webb-teleskopet satt sammen av?|Speilet er 6,5 meter bredt og måtte foldes for å få plass i raketten.
+Hvor mange hjul har Mars-kjøretøyet Curiosity?|Hvert hjul har egen motor, så det klarer seg selv om ett stopper.
+Hvor mange flyturer rakk det lille helikopteret Ingenuity på Mars?|Det var planlagt fem. Et rotorblad ble skadet på den siste turen, i januar 2024.
+Hvor mange centimeter var diameteren på Sputnik 1?|Den første satellitten var omtrent som en stor badeball og sendte ut pipelyder på radio.
+Hvor mange kilo veide Sputnik 1, avrundet?|83,6 kilo. Batteriene utgjorde det meste av vekten.
+Hvor mange minutter brukte Sputnik 1 på én runde rundt jorda, avrundet?|96,2 minutter. Den gikk 1 440 runder før den brant opp i januar 1958.
+Hvor mange lover for roboter formulerte Isaac Asimov i 1942?|En robot må ikke skade mennesker, må lyde ordre og må verne seg selv. Senere la han til en nullte lov.
+Hvor mange av de fem partiene i Go vant dataprogrammet AlphaGo mot Lee Sedol i 2016?|Lee vant bare det fjerde partiet.
+Hvor mange kolonner hadde IBMs vanlige hullkort?|Mange tekstvinduer på PC-er var derfor lenge 80 tegn brede.
+Omtrent hvor mange måneder går det mellom hver dobling av antall transistorer på en brikke etter Moores lov?|To år. Gordon Moore sa først ett år i 1965 og endret det i 1975.
+Hvor mange nivåer av overskrifter finnes i HTML?|De heter h1 til h6, der h1 er størst.
+Hvor mange bokstaver er det i øverste bokstavrad på et norsk tastatur?|Q, W, E, R, T, Y, U, I, O, P og Å.
+Hvor mange år er det mellom hver gang belønningen for å lage nye bitcoin halveres, omtrent?|Belønningen halveres hver 210 000. blokk: 210 000 · 10 minutter er rundt fire år.
+Hvilket tall har Windows-versjonen som kom etter Windows 8.1?|Microsoft hoppet over 9.
+Hvor mange kilobyte arbeidsminne hadde datamaskinen om bord på Apollo 11?|2 048 ord på 2 byte hver er 4 kilobyte. En mobil med 8 gigabyte har to millioner ganger så mye.
+Hvor mange gigahertz-bånd bruker nyere Wi-Fi 6E og Wi-Fi 7?|2,4, 5 og 6 gigahertz. Lavere frekvens rekker lenger, og høyere er raskere.
+Hvor mange gigabyte lagring hadde den første iPoden som kom i salg?|Apple reklamerte med 1 000 sanger i lomma.
+Hvor mange megapiksler hadde kameraet på den første iPhonen?|Den kunne ikke filme og hadde verken blits eller kamera foran.

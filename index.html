@@ -975,6 +975,9 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .gs button{display:flex;align-items:center;gap:8px;min-height:54px;background:var(--panel);padding:4px 12px;border:3px solid transparent;text-align:left;font-weight:500}
 #nh .gs button.on{border-color:var(--ember)}#nh .gs .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nh .gs .dot{width:14px;height:14px}#nh .gs .v{font-size:24px;font-weight:900;line-height:1}#nh .gs .pt{display:block;font-size:14px;font-weight:500;text-align:right}
+#nh .gs.rk{grid-template-columns:1fr;gap:6px}#nh .gs.rk.to{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--n),auto);grid-auto-flow:column}
+#nh .nhapp:has(.gs.rk) svg.dial{max-height:21vh}#nh .gs.rk button{min-height:46px;padding:2px 12px}#nh .gs.rk .pn{flex:none;min-width:14px;font-weight:900}#nh .gs.rk button.best{background:var(--ember);color:#111}#nh .gs.rk button.best.on{border-color:#fff}
+#nh .gs.rk:not(.to) button>span:last-child{display:flex;align-items:baseline;gap:12px}#nh .gs.rk:not(.to) .pt{min-width:44px;font-size:16px}
 #nh .bar.pad{flex-direction:column;padding-top:10px;gap:8px}#nh .bar .rw{display:flex;gap:10px}
 #nh .keys{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:6px}#nh .keys button{background:var(--panel);font-size:23px;font-weight:700;min-height:46px;user-select:none;-webkit-user-select:none}
 #nh .keys button.s{font-size:16px}#nh .keys .av{grid-column:span 2;font-size:15px!important;font-weight:500!important;padding:0 2px}#nh .gs .v.sn{font-size:17px}#nh .keys .nx{grid-column:4;grid-row:2/5;font-size:20px!important}#nh .keys .nx.rdy{background:var(--ember);color:#111}#nh .keys button:active{background:var(--ember);color:#111}
@@ -1113,12 +1116,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.58">
+    <button type="button" class="tile" data-go="hundre" data-v="1.59">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.58 · 25.12.2026 23:25</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.59 · 25.12.2026 23:34</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -9159,7 +9162,6 @@ Hverdag|Hvor mange centimeter bred er en vanlig norsk oppvaskmaskin?|60||hverdag
 Hverdag|Hvor mange centimeter høy er en vanlig norsk kjøkkenbenk, omtrent?|90||hverdag|0|1|Standarden er 85 til 95 centimeter. Den gamle norske standarden var lavere.|
 Hverdag|Hvor mange centimeter bred er en vanlig enkeltseng?|90||hverdag|0|1|Vanlig mål er 90 · 200 centimeter.|
 Hverdag|Hvor mange centimeter bred er en vanlig innerdør i modulmål M9?|90||hverdag|0|1|M står for desimeter, så M9 er 90 centimeter.|
-Hverdag|Hvor mange centimeter er skjermen på en 32-tommers TV målt diagonalt, avrundet?|81||hverdag|0|1|32 · 2,54 = 81.|
 Hverdag|Hvor mange hertz har strømmen i norske stikkontakter?|50||hverdag|0|1|Strømmen skifter retning 100 ganger i sekundet. I USA er det 60 hertz.|
 Hverdag|Hvor mange grader må man vaske på for å drepe støvmidd?|60||hverdag|0|1|40 grader fjerner det meste av det midden etterlater seg, men dreper den ikke.|
 Hverdag|Hvor mange prosent alkohol er det i vanlig hånddesinfeksjon, omtrent?|70||hverdag|0|1|70 prosent virker bedre enn ren sprit, fordi litt vann hjelper alkoholen inn i bakteriene.|
@@ -9169,8 +9171,6 @@ Hverdag|Hvor mange kilometer i timen er 10 knop, avrundet?|19||hverdag|0|1|En kn
 Hverdag|Hvor mange kilometer i timen er 50 knop, avrundet?|93||hverdag|0|1|En knop er 1,852 kilometer i timen: 50 · 1,852 = 92,6.|
 Hverdag|Hvor mange hestekrefter er 50 kilowatt, avrundet?|68||hverdag|0|1|En hestekraft er 0,7355 kilowatt: 50 / 0,7355 = 68.|
 Hverdag|Hvor mange kilowatt er 100 hestekrefter, avrundet?|74||hverdag|0|1|En hestekraft er 0,7355 kilowatt: 100 · 0,7355 = 73,6.|
-Hverdag|Hvor mange taster har talltastaturet til høyre på et vanlig PC-tastatur?|17||hverdag|0|1|Ti tall, komma, fire regnearter, Enter og Num Lock: 10 + 1 + 4 + 1 + 1 = 17.|
-Hverdag|Hvor mange F-taster har et vanlig PC-tastatur?|12||hverdag|0|1|F1 til F12.|
 Hverdag|Hvor mange lys er det på den vanligste elektriske adventsstaken?|7||hverdag|0|1|Den elektriske staken er en svensk oppfinnelse fra 1930-tallet.|
 Hverdag|Hvor mange lys er det i en adventskrans?|4||hverdag|0|1|Ett for hver søndag i advent.|
 Hverdag|Hvor mange dager varer juletiden fra første juledag til og med trettende dag jul?|13||hverdag|0|1|25. desember til 6. januar: 7 + 6 = 13.|
@@ -9191,40 +9191,6 @@ Hverdag|Når åpnet den første McDonald's-restauranten i Norge? Svar med de to 
 Hverdag|Når ble Lego grunnlagt? Svar med de to siste sifrene.|32|1932.|produkt|1|2||Y
 Hverdag|Når ble dagens legokloss patentert? Svar med de to siste sifrene.|58|1958.|produkt|1|2||Y
 Hverdag|Når ble Barbie-dukken lansert? Svar med de to siste sifrene.|59|1959.|produkt|1|2||Y
-Hverdag|Når ble Apple grunnlagt? Svar med de to siste sifrene.|76|1976.|produkt|1|2||Y
-Hverdag|Når ble Microsoft grunnlagt? Svar med de to siste sifrene.|75|1975.|produkt|1|2||Y
-Hverdag|Når ble Google grunnlagt? Svar med de to siste sifrene.|98|1998.|produkt|1|1||Y
-Hverdag|Når ble Amazon grunnlagt? Svar med de to siste sifrene.|94|1994.|produkt|1|1||Y
-Hverdag|Når ble Facebook lansert? Svar med de to siste sifrene.|4|2004.|produkt|1|1||Y
-Hverdag|Når ble YouTube grunnlagt? Svar med de to siste sifrene.|5|2005.|produkt|1|1||Y
-Hverdag|Når ble Twitter lansert? Svar med de to siste sifrene.|6|2006.|produkt|1|1||Y
-Hverdag|Når ble Instagram lansert? Svar med de to siste sifrene.|10|2010.|produkt|1|1||Y
-Hverdag|Når ble Snapchat lansert? Svar med de to siste sifrene.|11|2011.|produkt|1|1||Y
-Hverdag|Når ble WhatsApp grunnlagt? Svar med de to siste sifrene.|9|2009.|produkt|1|1||Y
-Hverdag|Når ble Spotify lansert? Svar med de to siste sifrene.|8|2008.|produkt|1|1||Y
-Hverdag|Når ble Netflix grunnlagt? Svar med de to siste sifrene.|97|1997.|produkt|1|1||Y
-Hverdag|Når ble Wikipedia startet? Svar med de to siste sifrene.|1|2001.|produkt|1|1||Y
-Hverdag|Når ble Vipps lansert? Svar med de to siste sifrene.|15|2015.|produkt|1|1||Y
-Hverdag|Når ble ChatGPT lansert? Svar med de to siste sifrene.|22|2022.|produkt|1|1||Y
-Hverdag|Når kom den første iPaden? Svar med de to siste sifrene.|10|2010.|produkt|1|1||Y
-Hverdag|Når kom den første iPoden? Svar med de to siste sifrene.|1|2001.|produkt|1|1||Y
-Hverdag|Når kom Macintosh fra Apple? Svar med de to siste sifrene.|84|1984.|produkt|1|2||Y
-Hverdag|Når kom IBMs første PC? Svar med de to siste sifrene.|81|1981.|produkt|1|2||Y
-Hverdag|Når kom Windows XP? Svar med de to siste sifrene.|1|2001.|produkt|1|1||Y
-Hverdag|Når kom PlayStation 2? Svar med de to siste sifrene.|0|2000.|produkt|1|1||Y
-Hverdag|Når kom Game Boy? Svar med de to siste sifrene.|89|1989.|produkt|1|1||Y
-Hverdag|Når kom Nintendo Wii? Svar med de to siste sifrene.|6|2006.|produkt|1|1||Y
-Hverdag|Når kom Nintendo Switch? Svar med de to siste sifrene.|17|2017.|produkt|1|1||Y
-Hverdag|Når kom Xbox? Svar med de to siste sifrene.|1|2001.|produkt|1|1||Y
-Hverdag|Når kom Commodore 64? Svar med de to siste sifrene.|82|1982.|produkt|1|2||Y
-Hverdag|Når kom Nokia 3310? Svar med de to siste sifrene.|0|2000.|produkt|1|1||Y
-Hverdag|Når ble den første SMS-en sendt? Svar med de to siste sifrene.|92|1992.|produkt|1|1||Y
-Hverdag|Når kom Sonys første Walkman? Svar med de to siste sifrene.|79|1979.|produkt|1|2||Y
-Hverdag|Når ble Tesla grunnlagt? Svar med de to siste sifrene.|3|2003.|produkt|1|1||Y
-Hverdag|Når ble Volvos første bil laget? Svar med de to siste sifrene.|27|1927.|produkt|1|3||Y
-Hverdag|Når kom Fords T-modell? Svar med de to siste sifrene.|8|1908.|produkt|1|3||Y
-Hverdag|Når kom den første Mini-bilen? Svar med de to siste sifrene.|59|1959.|produkt|1|2||Y
-Hverdag|Når ble Toyota Prius lansert? Svar med de to siste sifrene.|97|1997.|produkt|1|1||Y
 Hverdag|Når ble Starbucks grunnlagt? Svar med de to siste sifrene.|71|1971.|produkt|1|2||Y
 Hverdag|Når ble Red Bull lansert i Østerrike? Svar med de to siste sifrene.|87|1987.|produkt|1|2||Y
 Hverdag|Når ble Tupperware grunnlagt? Svar med de to siste sifrene.|46|1946.|produkt|1|2||Y
@@ -10114,7 +10080,6 @@ Naturvitenskap|Hvor mange sekskanter er det på en klassisk svart-hvit fotball?|
 Naturvitenskap|Hvor mange sømhjørner har en klassisk svart-hvit fotball?|60||vitenskap|0|3|De 12 femkantene har 5 hjørner hver og deler ingen av dem: 12 · 5 = 60.|
 Naturvitenskap|Hvor mange kanter har en klassisk svart-hvit fotball?|90||vitenskap|0|3|(12 · 5 + 20 · 6) / 2 = 90. Vi deler på 2 fordi hver kant tilhører to lapper.|
 Naturvitenskap|Hvor mange kjente platonske legemer finnes det?|5||vitenskap|0|2|Tetraeder, kube, oktaeder, dodekaeder og ikosaeder. Euklid beviste at det ikke finnes flere.|
-Naturvitenskap|Hvor mange bit er det i en byte?|8||vitenskap|0|1|8 bit gir 2⁸ = 256 ulike verdier.|
 Naturvitenskap|Hvor mange nivåer har Beauforts vindskala over null?|12||vitenskap|0|2|Skalaen går fra 0, stille, til 12, orkan.|
 Naturvitenskap|Hvor mange meter per sekund må vinden minst være for full orkan, avrundet?|33||vitenskap|0|2|Orkan starter på 32,7 meter i sekundet. Det er 118 kilometer i timen.|
 Naturvitenskap|Hvor mange meter per sekund starter liten kuling på, avrundet?|11||vitenskap|0|2|Liten kuling er 10,8 til 13,8 meter i sekundet, styrke 6.|
@@ -10719,6 +10684,230 @@ Tall og regning|Hvor mange bokstaver er det i ordet «Fylkestrafikksikkerhetsutv
 Tall og regning|Hvor mange bokstaver er det i ordet «Hottentottpotentattantenattentat»?|32||bokstaver|0|1|Ti og ti bokstaver: Hottentott · potentatta · ntenattent · at. 3 · 10 + 2 = 32.|
 Tall og regning|Hvor mange bokstaver er det i ordet «Supercalifragilisticexpialidocious»?|34||bokstaver|0|1|Ti og ti bokstaver: Supercalif · ragilistic · expialidoc · ious. 3 · 10 + 4 = 34.|
 Tall og regning|Hvor mange bokstaver er det i ordet «Donaudampfschifffahrtsgesellschaft»?|34||bokstaver|0|1|Ti og ti bokstaver: Donaudampf · schifffahr · tsgesellsc · haft. 3 · 10 + 4 = 34.|
+Teknologi|Hvor mange centimeter er skjermen på en 32-tommers TV målt diagonalt, avrundet?|81||teknologi|0|2|32 · 2,54 = 81.|
+Teknologi|Hvor mange taster har talltastaturet til høyre på et vanlig PC-tastatur?|17||teknologi|0|2|Ti tall, komma, fire regnearter, Enter og Num Lock: 10 + 1 + 4 + 1 + 1 = 17.|
+Teknologi|Hvor mange F-taster har et vanlig PC-tastatur?|12||teknologi|0|2|F1 til F12.|
+Teknologi|Hvor mange bit er det i en byte?|8||teknologi|0|1|8 bit gir 2⁸ = 256 ulike verdier.|
+Teknologi|Hvor mange bit er det i en IPv4-adresse?|32||teknologi|0|3|Adressen er fire tall fra 0 til 255, og hvert tall er 8 bit: 4 · 8 = 32.|
+Teknologi|Hvor mange heksadesimale siffer er det i en MAC-adresse?|12||teknologi|0|3|Adressen er 6 byte, og hver byte skrives med to siffer: 6 · 2 = 12.|
+Teknologi|Hvilken nettverksport bruker vanlig HTTP?|80||teknologi|0|2|HTTP uten kryptering går på port 80. Kryptert HTTPS bruker 443.|
+Teknologi|Hvilken nettverksport bruker SSH?|22||teknologi|0|3|Tatu Ylönen valgte 22 i 1995 fordi tallet var ledig mellom FTP på 21 og Telnet på 23.|
+Teknologi|Hvilken nettverksport bruker DNS, tjenesten som oversetter nettadresser?|53||teknologi|0|3|DNS gjør navn som vg.no om til IP-adresser.|
+Teknologi|Hvilket tall har bokstaven stor A i ASCII-koden?|65||teknologi|0|3|Stor A er 65 og liten a er 97. Forskjellen er alltid 32 for samme bokstav.|
+Teknologi|Hvor mange ulike verdier kan ett heksadesimalt siffer ha?|16||teknologi|0|2|0 til 9 og A til F: 10 + 6 = 16. Det er nøyaktig 4 bit.|
+Teknologi|Hvor mange bit brukes vanligvis på fargen i én piksel på en skjerm?|24||teknologi|0|3|8 bit for hver av rød, grønn og blå: 3 · 8 = 24. Det gir 16,8 millioner farger.|
+Teknologi|Hvor mange fargede underpunkter har vanligvis hver piksel på en skjerm?|3||teknologi|0|1|Rød, grønn og blå. Alle andre farger er blandinger av dem.|
+Teknologi|Hvor mange trykkfarger bruker en vanlig fargeskriver?|4||teknologi|0|1|Cyan, magenta, gult og svart, som forkortes CMYK.|
+Teknologi|Hvor mange kontaktpunkter har en full USB-C-kontakt?|24||teknologi|0|2|12 på hver side. De ligger speilvendt, og derfor kan kontakten settes i begge veier.|
+Teknologi|Hvor mange pinner har en vanlig HDMI-kontakt?|19||teknologi|0|2|Den vanligste typen, A, har 19. HDMI fører både bilde og lyd.|
+Teknologi|Hvor mange pinner har en VGA-kontakt?|15||teknologi|0|2|Tre rader med fem: 3 · 5 = 15. Den blå skjermkontakten kom med IBMs PC-er i 1987.|
+Teknologi|Hvor mange pinner har en SCART-kontakt, medregnet skjermingen?|21||teknologi|0|3|20 pinner og metallrammen rundt. Den er laget i Frankrike på 1970-tallet.|
+Teknologi|Hvor mange ledere er det i en vanlig nettverkskabel?|8||teknologi|0|2|Fire tvinnede par: 4 · 2 = 8. Tvinningen demper støy.|
+Teknologi|Hvor mange store firkanter i hjørnene har en vanlig QR-kode?|3||teknologi|0|1|De viser telefonen hvor koden er og hvilken vei den står. Det fjerde hjørnet er annerledes.|
+Teknologi|Hvor mange ruter bred er den minste vanlige QR-koden?|21||teknologi|0|3|Versjon 1 er 21 · 21 ruter. Hver versjon er 4 ruter bredere, og den største er 177.|
+Teknologi|Hvor mange minutter musikk fikk opprinnelig plass på en vanlig CD?|74||teknologi|0|2|Senere kom det også CD-er med plass til 80 minutter.|
+Teknologi|Hvor mange centimeter er diameteren på en vanlig CD?|12||teknologi|0|2|DVD og Blu-ray har samme størrelse, og derfor kan én spiller ta alle tre.|
+Teknologi|Hvor mange gigabyte er det plass til på en vanlig Blu-ray-plate med ett lag?|25||teknologi|0|2|En plate med to lag har plass til 50. En DVD med ett lag har 4,7.|
+Teknologi|Hvor mange minutter er det på hver side av en C90-kassett?|45||teknologi|0|2|Tallet i navnet er begge sidene til sammen: 90 / 2 = 45.|
+Teknologi|Hvor mange omdreininger i minuttet har en LP-plate, avrundet?|33||teknologi|0|1|33 og en tredel. En singel går på 45.|
+Teknologi|Hvor mange omdreininger i minuttet har en vanlig vinylsingel?|45||teknologi|0|1|En LP går på 33 og en tredel, og gamle steinkaker på 78.|
+Teknologi|Hvor mange omdreininger i minuttet hadde de gamle steinkakene?|78||teknologi|0|2|De var laget av skjellakk og hadde plass til rundt 3 til 5 minutter på hver side.|
+Teknologi|Hvor mange bilder i sekundet har vanlig kinofilm?|24||teknologi|0|2|24 ble standard da lydfilmen kom på 1920-tallet.|
+Teknologi|Hvor mange hele bilder i sekundet hadde vanlig europeisk TV (PAL)?|25||teknologi|0|3|Halvparten av strømnettets 50 hertz: 50 / 2 = 25. I USA var det 30.|
+Teknologi|Hvor mange batterier trengte den første Game Boy?|4||teknologi|0|2|Fire AA-batterier. De varte i rundt 15 timer eller mer.|
+Teknologi|Hvor mange bit var spillkonsollen Super Nintendo kjent for å ha?|16||teknologi|0|1|Den første Nintendo-konsollen hadde 8 bit og Nintendo 64 hadde 64.|
+Teknologi|Hvor mange bit hadde prosessoren i den første Nintendo-konsollen (NES)?|8||teknologi|0|1|Super Nintendo, som kom etterpå, hadde 16.|
+Teknologi|Hvor mange miner er det på det vanskeligste nivået i Minesveiper?|99||teknologi|0|3|Brettet er 30 · 16 ruter. 99 / 480 = 21 prosent av rutene er miner.|
+Teknologi|Hvor mange millioner bitcoin kan det høyst bli?|21||teknologi|0|2|Grensen ligger i koden. De siste skal etter planen bli laget rundt år 2140.|
+Teknologi|Omtrent hvor mange minutter går det mellom hver nye blokk i Bitcoin?|10||teknologi|0|3|Systemet justerer vanskelighetsgraden hver 2 016. blokk, så tiden holder seg rundt 10 minutter.|
+Teknologi|Hvor mange satellitter må en GPS-mottaker minst se for å finne posisjon og høyde?|4||teknologi|0|2|Tre for stedet og én for å rette klokka i mottakeren.|
+Teknologi|Hvor mange GPS-satellitter må minst være i drift for at systemet skal dekke hele jorda etter planen?|24||teknologi|0|2|Fire satellitter i hver av seks baner: 4 · 6 = 24. I praksis er rundt 30 i drift.|
+Teknologi|Hvor mange siffer har et vanlig norsk mobilnummer?|8||teknologi|0|1|De begynner på 4 eller 9.|
+Teknologi|Hvor mange siffer har IMEI-nummeret som identifiserer en mobiltelefon?|15||teknologi|0|3|14 siffer og ett kontrollsiffer. Man ser det ved å taste *#06#.|
+Teknologi|Hvor mange siffer har PUK-koden til et SIM-kort?|8||teknologi|0|2|PUK-koden låser opp kortet når PIN-koden er tastet feil tre ganger.|
+Teknologi|Hvor mange taster har det klassiske tastaturet på en telefon, medregnet stjerne og firkant?|12||teknologi|0|1|10 siffer, stjerne og firkant: 10 + 2 = 12.|
+Teknologi|Hvor mange bokstaver fra a til z ligger på 7-tasten på en gammel mobiltelefon?|4||teknologi|0|2|P, Q, R og S. Bare 7 og 9 har fire. De andre har tre.|
+Teknologi|Hvor mange Wi-Fi-kanaler kan brukes på 2,4 gigahertz i Norge?|13||teknologi|0|3|I USA brukes bare 11. Kanalene overlapper, så man velger gjerne 1, 6 eller 11.|
+Teknologi|Hvor mange kanaler hopper klassisk Bluetooth mellom?|79||teknologi|0|3|Den bytter kanal 1 600 ganger i sekundet for å unngå støy.|
+Teknologi|Hvor mange volt har et vanlig bilbatteri?|12||teknologi|0|1|Seks celler på rundt 2 volt: 6 · 2 = 12. De fleste lastebiler har 24.|
+Teknologi|Hvor mange volt gir en vanlig USB-lader når den ikke hurtiglader?|5||teknologi|0|1|Hurtigladere avtaler høyere spenning med telefonen, ofte 9 volt eller mer.|
+Teknologi|Hvor mange celler har et vanlig blybatteri i en bil?|6||teknologi|0|3|Hver celle gir rundt 2 volt, og 6 · 2 = 12.|
+Teknologi|Hvor mange takter har motoren i en vanlig bensinbil?|4||teknologi|0|1|Innsuging, kompresjon, forbrenning og utblåsing.|
+Teknologi|Hvor mange sylindre har en V8-motor?|8||teknologi|0|1|To rader med fire sylindre som står i V-form.|
+Teknologi|Omtrent hvor mange prosent av nye personbiler i Norge i 2024 var rene elbiler?|89||teknologi|0|2|88,9 prosent. Året før var det 82.|P
+Teknologi|Omtrent hvor mange prosent av nye personbiler i Norge i 2020 var rene elbiler?|54||teknologi|0|2|54,3 prosent. Det var første året elbilene hadde over halvparten av salget i et land.|P
+Teknologi|Omtrent hvor mange prosent av strømmen i en gammel glødepære ble til varme i stedet for lys?|95||teknologi|0|2|Bare rundt 5 prosent ble til lys. En LED-pære bruker rundt en sjettedel av strømmen for samme lys.|P
+Teknologi|Hvor mange blader har en vanlig moderne vindturbin?|3||teknologi|0|1|Tre blader går jevnt og stille. Ett eller to gir mer vibrasjoner.|
+Teknologi|Hvor mange prosent av energien i vinden kan en vindturbin i teorien høyst fange, avrundet?|59||teknologi|0|3|59,3 prosent, Betz' lov. Luften må ha fart igjen for å slippe forbi, så 100 prosent er umulig.|P
+Teknologi|Hvor mange turbiner har det flytende havvindanlegget Hywind Tampen?|11||teknologi|0|3|De gir 88 megawatt til sammen, altså 8 hver, til plattformene Snorre og Gullfaks.|
+Teknologi|Hvor mange hjul har en Boeing 747?|18||teknologi|0|2|To under nesen og fire boggier med fire hjul: 2 + 4 · 4 = 18.|
+Teknologi|Hvor mange hjul har passasjerflyet Airbus A380?|22||teknologi|0|3|20 hovedhjul og to under nesen.|
+Teknologi|Omtrent hvor mange meter er det mellom vingetuppene på Airbus A380?|80||teknologi|0|2|79,75 meter. Flyplassene har plass til fly på høyst 80 · 80 meter.|
+Teknologi|Omtrent hvor mange meter lang er en Airbus A380?|73||teknologi|0|2|72,7 meter. Den har to fulle etasjer og er verdens største passasjerfly.|
+Teknologi|Hvor mange meter var det mellom vingetuppene på transportflyet Antonov An-225, avrundet?|88||teknologi|0|3|88,4 meter. Bare ett ble ferdig, og det ble ødelagt i Ukraina i 2022.|
+Teknologi|Hvor mange hjul hadde transportflyet Antonov An-225?|32||teknologi|0|3|28 hovedhjul og fire under nesen.|
+Teknologi|Hvor mange motorer hadde transportflyet Antonov An-225?|6||teknologi|0|3|Den ble bygd for å frakte den sovjetiske romfergen Buran på ryggen.|
+Teknologi|Hvor mange motorer hadde overlydsflyet Concorde?|4||teknologi|0|2|Den fløy i dobbel lydhastighet og krysset Atlanteren på rundt tre og en halv time.|
+Teknologi|Hvor mange motorer hadde første trinn på måneraketten Saturn V?|5||teknologi|0|2|F-1-motorene brukte rundt 13 tonn drivstoff i sekundet til sammen.|
+Teknologi|Hvor mange trinn hadde måneraketten Saturn V?|3||teknologi|0|2|Hvert trinn falt av da det var tomt, så raketten ble lettere.|
+Teknologi|Hvor mange motorer har første trinn på raketten Falcon 9?|9||teknologi|0|1|Tallet er i navnet. Første trinn lander og brukes om igjen.|
+Teknologi|Hvor mange motorer har Super Heavy, første trinn på Starship-raketten?|33||teknologi|0|2|13 i midten og 20 i ringen ytterst.|
+Teknologi|Omtrent hvor mange meter høy er raketten Falcon 9?|70||teknologi|0|3|Den er bare 3,7 meter bred. Den måtte få plass på vei under transport.|
+Teknologi|Hvor mange romferger fra NASA fløy i verdensrommet?|5||teknologi|0|2|Columbia, Challenger, Discovery, Atlantis og Endeavour. Enterprise ble bare brukt til prøver i lufta.|
+Teknologi|Hvor mange sekskanter er hovedspeilet på James Webb-teleskopet satt sammen av?|18||teknologi|0|2|Speilet er 6,5 meter bredt og måtte foldes for å få plass i raketten.|
+Teknologi|Hvor mange hjul har Mars-kjøretøyet Curiosity?|6||teknologi|0|2|Hvert hjul har egen motor, så det klarer seg selv om ett stopper.|
+Teknologi|Hvor mange flyturer rakk det lille helikopteret Ingenuity på Mars?|72||teknologi|0|3|Det var planlagt fem. Et rotorblad ble skadet på den siste turen, i januar 2024.|
+Teknologi|Hvor mange centimeter var diameteren på Sputnik 1?|58||teknologi|0|2|Den første satellitten var omtrent som en stor badeball og sendte ut pipelyder på radio.|
+Teknologi|Hvor mange kilo veide Sputnik 1, avrundet?|84||teknologi|0|3|83,6 kilo. Batteriene utgjorde det meste av vekten.|
+Teknologi|Hvor mange minutter brukte Sputnik 1 på én runde rundt jorda, avrundet?|96||teknologi|0|3|96,2 minutter. Den gikk 1 440 runder før den brant opp i januar 1958.|
+Teknologi|Hvor mange lover for roboter formulerte Isaac Asimov i 1942?|3||teknologi|0|2|En robot må ikke skade mennesker, må lyde ordre og må verne seg selv. Senere la han til en nullte lov.|
+Teknologi|Hvor mange av de fem partiene i Go vant dataprogrammet AlphaGo mot Lee Sedol i 2016?|4||teknologi|0|2|Lee vant bare det fjerde partiet.|
+Teknologi|Hvor mange kolonner hadde IBMs vanlige hullkort?|80||teknologi|0|3|Mange tekstvinduer på PC-er var derfor lenge 80 tegn brede.|
+Teknologi|Omtrent hvor mange måneder går det mellom hver dobling av antall transistorer på en brikke etter Moores lov?|24||teknologi|0|2|To år. Gordon Moore sa først ett år i 1965 og endret det i 1975.|
+Teknologi|Hvor mange nivåer av overskrifter finnes i HTML?|6||teknologi|0|2|De heter h1 til h6, der h1 er størst.|
+Teknologi|Hvor mange bokstaver er det i øverste bokstavrad på et norsk tastatur?|11||teknologi|0|2|Q, W, E, R, T, Y, U, I, O, P og Å.|
+Teknologi|Hvor mange år er det mellom hver gang belønningen for å lage nye bitcoin halveres, omtrent?|4||teknologi|0|3|Belønningen halveres hver 210 000. blokk: 210 000 · 10 minutter er rundt fire år.|
+Teknologi|Hvilket tall har Windows-versjonen som kom etter Windows 8.1?|10||teknologi|0|1|Microsoft hoppet over 9.|
+Teknologi|Hvor mange kilobyte arbeidsminne hadde datamaskinen om bord på Apollo 11?|4||teknologi|0|3|2 048 ord på 2 byte hver er 4 kilobyte. En mobil med 8 gigabyte har to millioner ganger så mye.|
+Teknologi|Hvor mange gigahertz-bånd bruker nyere Wi-Fi 6E og Wi-Fi 7?|3||teknologi|0|3|2,4, 5 og 6 gigahertz. Lavere frekvens rekker lenger, og høyere er raskere.|
+Teknologi|Hvor mange gigabyte lagring hadde den første iPoden som kom i salg?|5||teknologi|0|2|Apple reklamerte med 1 000 sanger i lomma.|
+Teknologi|Hvor mange megapiksler hadde kameraet på den første iPhonen?|2||teknologi|0|2|Den kunne ikke filme og hadde verken blits eller kamera foran.|
+Teknologi|Når kom Kindle fra Amazon? Svar med de to siste sifrene.|7|2007.|tekut|1|1||YKindle fra Amazon
+Teknologi|Når kom Apple Watch? Svar med de to siste sifrene.|15|2015.|tekut|1|1||YApple Watch
+Teknologi|Når kom iPhone X? Svar med de to siste sifrene.|17|2017.|tekut|1|1||YiPhone X
+Teknologi|Når kom App Store? Svar med de to siste sifrene.|8|2008.|tekut|1|1||YApp Store
+Teknologi|Når kom den første Android-telefonen i salg? Svar med de to siste sifrene.|8|2008.|tekut|1|1||YDen første Android-telefonen i salg
+Teknologi|Når kom Nintendo 64? Svar med de to siste sifrene.|96|1996.|tekut|1|1||YNintendo 64
+Teknologi|Når kom den første PlayStation i Japan? Svar med de to siste sifrene.|94|1994.|tekut|1|1||YDen første PlayStation i Japan
+Teknologi|Når kom PlayStation 3? Svar med de to siste sifrene.|6|2006.|tekut|1|1||YPlayStation 3
+Teknologi|Når kom PlayStation 4? Svar med de to siste sifrene.|13|2013.|tekut|1|1||YPlayStation 4
+Teknologi|Når kom PlayStation 5? Svar med de to siste sifrene.|20|2020.|tekut|1|1||YPlayStation 5
+Teknologi|Når kom Xbox 360? Svar med de to siste sifrene.|5|2005.|tekut|1|1||YXbox 360
+Teknologi|Når kom Nintendo DS? Svar med de to siste sifrene.|4|2004.|tekut|1|1||YNintendo DS
+Teknologi|Når kom Super Nintendo i Japan? Svar med de to siste sifrene.|90|1990.|tekut|1|1||YSuper Nintendo i Japan
+Teknologi|Når kom Tamagotchi? Svar med de to siste sifrene.|96|1996.|tekut|1|1||YTamagotchi
+Teknologi|Når kom Windows 95? Svar med de to siste sifrene.|95|1995.|tekut|1|1||YWindows 95
+Teknologi|Når kom Windows Vista i butikkene? Svar med de to siste sifrene.|7|2007.|tekut|1|1||YWindows Vista i butikkene
+Teknologi|Når kom Windows 7? Svar med de to siste sifrene.|9|2009.|tekut|1|1||YWindows 7
+Teknologi|Når kom Windows 10? Svar med de to siste sifrene.|15|2015.|tekut|1|1||YWindows 10
+Teknologi|Når kom Windows 11? Svar med de to siste sifrene.|21|2021.|tekut|1|1||YWindows 11
+Teknologi|Når kom Gmail? Svar med de to siste sifrene.|4|2004.|tekut|1|1||YGmail
+Teknologi|Når kom Google Maps? Svar med de to siste sifrene.|5|2005.|tekut|1|1||YGoogle Maps
+Teknologi|Når kom Google Chrome? Svar med de to siste sifrene.|8|2008.|tekut|1|1||YGoogle Chrome
+Teknologi|Når kom Firefox 1.0? Svar med de to siste sifrene.|4|2004.|tekut|1|1||YFirefox 1.0
+Teknologi|Når kom MSN Messenger? Svar med de to siste sifrene.|99|1999.|tekut|1|1||YMSN Messenger
+Teknologi|Når kom Skype? Svar med de to siste sifrene.|3|2003.|tekut|1|1||YSkype
+Teknologi|Når kom Reddit? Svar med de to siste sifrene.|5|2005.|tekut|1|1||YReddit
+Teknologi|Når kom LinkedIn? Svar med de to siste sifrene.|3|2003.|tekut|1|1||YLinkedIn
+Teknologi|Når kom Pinterest? Svar med de to siste sifrene.|10|2010.|tekut|1|1||YPinterest
+Teknologi|Når kom Tinder? Svar med de to siste sifrene.|12|2012.|tekut|1|1||YTinder
+Teknologi|Når kom Napster? Svar med de to siste sifrene.|99|1999.|tekut|1|1||YNapster
+Teknologi|Når kom iTunes Store? Svar med de to siste sifrene.|3|2003.|tekut|1|1||YiTunes Store
+Teknologi|Når kom Photoshop 1.0? Svar med de to siste sifrene.|90|1990.|tekut|1|1||YPhotoshop 1.0
+Teknologi|Når kom PDF-formatet? Svar med de to siste sifrene.|93|1993.|tekut|1|1||YPDF-formatet
+Teknologi|Når kom Linux? Svar med de to siste sifrene.|91|1991.|tekut|1|1||YLinux
+Teknologi|Når kom programmeringsspråket Python? Svar med de to siste sifrene.|91|1991.|tekut|1|1||YProgrammeringsspråket Python
+Teknologi|Når kom programmeringsspråket Java? Svar med de to siste sifrene.|95|1995.|tekut|1|1||YProgrammeringsspråket Java
+Teknologi|Når kom Siri på iPhone? Svar med de to siste sifrene.|11|2011.|tekut|1|1||YSiri på iPhone
+Teknologi|Når kom smarthøyttaleren Amazon Echo? Svar med de to siste sifrene.|14|2014.|tekut|1|1||YSmarthøyttaleren Amazon Echo
+Teknologi|Når kom robotstøvsugeren Roomba? Svar med de to siste sifrene.|2|2002.|tekut|1|1||YRobotstøvsugeren Roomba
+Teknologi|Når kom ståhjulingen Segway? Svar med de to siste sifrene.|1|2001.|tekut|1|1||YStåhjulingen Segway
+Teknologi|Når kom elbilen Nissan Leaf? Svar med de to siste sifrene.|10|2010.|tekut|1|1||YElbilen Nissan Leaf
+Teknologi|Når kom Tesla Model S? Svar med de to siste sifrene.|12|2012.|tekut|1|1||YTesla Model S
+Teknologi|Når kom Tesla Model 3? Svar med de to siste sifrene.|17|2017.|tekut|1|1||YTesla Model 3
+Teknologi|Når kom USB? Svar med de to siste sifrene.|96|1996.|tekut|1|1||YUSB
+Teknologi|Når kom CD-spilleren i salg? Svar med de to siste sifrene.|82|1982.|tekut|1|2||YCD-spilleren i salg
+Teknologi|Når ble IBM grunnlagt? Svar med de to siste sifrene.|11|1911.|tekfirma|1|3||YIBM grunnlagt
+Teknologi|Når ble Intel grunnlagt? Svar med de to siste sifrene.|68|1968.|tekfirma|1|2||YIntel grunnlagt
+Teknologi|Når ble Nvidia grunnlagt? Svar med de to siste sifrene.|93|1993.|tekfirma|1|1||YNvidia grunnlagt
+Teknologi|Når ble Samsung grunnlagt? Svar med de to siste sifrene.|38|1938.|tekfirma|1|2||YSamsung grunnlagt
+Teknologi|Når ble Sony grunnlagt? Svar med de to siste sifrene.|46|1946.|tekfirma|1|2||YSony grunnlagt
+Teknologi|Når ble Nintendo grunnlagt? Svar med de to siste sifrene.|89|1889.|tekfirma|1|3||YNintendo grunnlagt
+Teknologi|Når ble Nokia grunnlagt? Svar med de to siste sifrene.|65|1865.|tekfirma|1|3||YNokia grunnlagt
+Teknologi|Når ble SpaceX grunnlagt? Svar med de to siste sifrene.|2|2002.|tekfirma|1|1||YSpaceX grunnlagt
+Teknologi|Når ble OpenAI grunnlagt? Svar med de to siste sifrene.|15|2015.|tekfirma|1|1||YOpenAI grunnlagt
+Teknologi|Når ble Airbnb grunnlagt? Svar med de to siste sifrene.|8|2008.|tekfirma|1|1||YAirbnb grunnlagt
+Teknologi|Når ble Uber grunnlagt? Svar med de to siste sifrene.|9|2009.|tekfirma|1|1||YUber grunnlagt
+Teknologi|Når ble eBay grunnlagt? Svar med de to siste sifrene.|95|1995.|tekfirma|1|1||YeBay grunnlagt
+Teknologi|Når ble Dell grunnlagt? Svar med de to siste sifrene.|84|1984.|tekfirma|1|2||YDell grunnlagt
+Teknologi|Når ble Adobe grunnlagt? Svar med de to siste sifrene.|82|1982.|tekfirma|1|2||YAdobe grunnlagt
+Teknologi|Når ble Hewlett-Packard (HP) grunnlagt? Svar med de to siste sifrene.|39|1939.|tekfirma|1|1||YHewlett-Packard (HP) grunnlagt
+Teknologi|Når ble Huawei grunnlagt? Svar med de to siste sifrene.|87|1987.|tekfirma|1|2||YHuawei grunnlagt
+Teknologi|Når ble Xiaomi grunnlagt? Svar med de to siste sifrene.|10|2010.|tekfirma|1|1||YXiaomi grunnlagt
+Teknologi|Når ble Boeing grunnlagt? Svar med de to siste sifrene.|16|1916.|tekfirma|1|3||YBoeing grunnlagt
+Teknologi|Når startet Bitcoin-nettverket? Svar med de to siste sifrene.|9|2009.|tek|1|1||Y
+Teknologi|Når slo datamaskinen Deep Blue verdensmester Garri Kasparov i en sjakkmatch? Svar med de to siste sifrene.|97|1997.|tek|1|1||Y
+Teknologi|Når slo AlphaGo Lee Sedol i Go? Svar med de to siste sifrene.|16|2016.|tek|1|1||Y
+Teknologi|Når ble den første transistoren vist fram? Svar med de to siste sifrene.|47|1947.|tek|1|2||YDen første transistoren vist fram
+Teknologi|Når kom den første mikroprosessoren fra Intel, 4004? Svar med de to siste sifrene.|71|1971.|tek|1|2||YDen første mikroprosessoren fra Intel, 4004
+Teknologi|Når virket den første laseren? Svar med de to siste sifrene.|60|1960.|tek|1|2||Y
+Teknologi|Når ble den første samtalen med en håndholdt mobiltelefon gjort? Svar med de to siste sifrene.|73|1973.|tek|1|2||Y
+Teknologi|Når ble World Wide Web åpnet for alle på internett? Svar med de to siste sifrene.|91|1991.|tek|1|1||YWorld Wide Web åpnet for alle på internett
+Teknologi|Når kjøpte Google YouTube? Svar med de to siste sifrene.|6|2006.|tek|1|1||Y
+Teknologi|Når kjøpte Facebook Instagram? Svar med de to siste sifrene.|12|2012.|tek|1|1||Y
+Teknologi|Når skiftet Twitter navn til X? Svar med de to siste sifrene.|23|2023.|tek|1|1||Y
+Teknologi|Når fløy Boeing 747 for første gang? Svar med de to siste sifrene.|69|1969.|tek|1|1||Y
+Teknologi|Når fløy Airbus A380 for første gang? Svar med de to siste sifrene.|5|2005.|tek|1|1||Y
+Teknologi|Når startet det første japanske lyntoget Shinkansen? Svar med de to siste sifrene.|64|1964.|tek|1|2||Y
+Teknologi|Når åpnet det franske høyhastighetstoget TGV for passasjerer? Svar med de to siste sifrene.|81|1981.|tek|1|2||Y
+Teknologi|Når landet første trinn av en Falcon 9 for første gang? Svar med de to siste sifrene.|15|2015.|tek|1|1||Y
+Teknologi|Når fraktet SpaceX astronauter for første gang? Svar med de to siste sifrene.|20|2020.|tek|1|1||Y
+Teknologi|Når ble James Webb-teleskopet skutt opp? Svar med de to siste sifrene.|21|2021.|tek|1|1||YJames Webb-teleskopet skutt opp
+Teknologi|Når flyttet det første mannskapet inn på Den internasjonale romstasjonen? Svar med de to siste sifrene.|0|2000.|tek|1|1||Y
+Teknologi|Når fløy romfergen for første gang i verdensrommet? Svar med de to siste sifrene.|81|1981.|tek|1|2||Y
+Teknologi|Når landet Curiosity på Mars? Svar med de to siste sifrene.|12|2012.|tek|1|1||Y
+Teknologi|Når fløy helikopteret Ingenuity på Mars for første gang? Svar med de to siste sifrene.|21|2021.|tek|1|1||Y
+Teknologi|Når sendte Marconi det første radiosignalet over Atlanteren? Svar med de to siste sifrene.|1|1901.|tek|1|3||Y
+Teknologi|Når kom den første strekkoden i kassa i en vanlig butikk? Svar med de to siste sifrene.|74|1974.|tek|1|2||YDen første strekkoden i kassa i en vanlig butikk
+Teknologi|Når ble datamaskinen ENIAC vist fram for publikum? Svar med de to siste sifrene.|46|1946.|tek|1|2||YDatamaskinen ENIAC vist fram for publikum
+Teknologi|Når ble Apple grunnlagt? Svar med de to siste sifrene.|76|1976.|tek|1|2||YApple grunnlagt
+Teknologi|Når ble Microsoft grunnlagt? Svar med de to siste sifrene.|75|1975.|tek|1|2||YMicrosoft grunnlagt
+Teknologi|Når ble Google grunnlagt? Svar med de to siste sifrene.|98|1998.|tek|1|1||YGoogle grunnlagt
+Teknologi|Når ble Amazon grunnlagt? Svar med de to siste sifrene.|94|1994.|tek|1|1||YAmazon grunnlagt
+Teknologi|Når ble Facebook lansert? Svar med de to siste sifrene.|4|2004.|tek|1|1||YFacebook lansert
+Teknologi|Når ble YouTube grunnlagt? Svar med de to siste sifrene.|5|2005.|tek|1|1||YYouTube grunnlagt
+Teknologi|Når ble Twitter lansert? Svar med de to siste sifrene.|6|2006.|tek|1|1||YTwitter lansert
+Teknologi|Når ble Instagram lansert? Svar med de to siste sifrene.|10|2010.|tek|1|1||YInstagram lansert
+Teknologi|Når ble Snapchat lansert? Svar med de to siste sifrene.|11|2011.|tek|1|1||YSnapchat lansert
+Teknologi|Når ble WhatsApp grunnlagt? Svar med de to siste sifrene.|9|2009.|tek|1|1||YWhatsApp grunnlagt
+Teknologi|Når ble Spotify lansert? Svar med de to siste sifrene.|8|2008.|tek|1|1||YSpotify lansert
+Teknologi|Når ble Netflix grunnlagt? Svar med de to siste sifrene.|97|1997.|tek|1|1||YNetflix grunnlagt
+Teknologi|Når ble Wikipedia startet? Svar med de to siste sifrene.|1|2001.|tek|1|1||YWikipedia startet
+Teknologi|Når ble Vipps lansert? Svar med de to siste sifrene.|15|2015.|tek|1|1||YVipps lansert
+Teknologi|Når ble ChatGPT lansert? Svar med de to siste sifrene.|22|2022.|tek|1|1||YChatGPT lansert
+Teknologi|Når kom den første iPaden? Svar med de to siste sifrene.|10|2010.|tek|1|1||YDen første iPaden
+Teknologi|Når kom den første iPoden? Svar med de to siste sifrene.|1|2001.|tek|1|1||YDen første iPoden
+Teknologi|Når kom Macintosh fra Apple? Svar med de to siste sifrene.|84|1984.|tek|1|2||YMacintosh fra Apple
+Teknologi|Når kom IBMs første PC? Svar med de to siste sifrene.|81|1981.|tek|1|2||YIBMs første PC
+Teknologi|Når kom Windows XP? Svar med de to siste sifrene.|1|2001.|tek|1|1||YWindows XP
+Teknologi|Når kom PlayStation 2? Svar med de to siste sifrene.|0|2000.|tek|1|1||YPlayStation 2
+Teknologi|Når kom Game Boy? Svar med de to siste sifrene.|89|1989.|tek|1|1||YGame Boy
+Teknologi|Når kom Nintendo Wii? Svar med de to siste sifrene.|6|2006.|tek|1|1||YNintendo Wii
+Teknologi|Når kom Nintendo Switch? Svar med de to siste sifrene.|17|2017.|tek|1|1||YNintendo Switch
+Teknologi|Når kom Xbox? Svar med de to siste sifrene.|1|2001.|tek|1|1||YXbox
+Teknologi|Når kom Commodore 64? Svar med de to siste sifrene.|82|1982.|tek|1|2||YCommodore 64
+Teknologi|Når kom Nokia 3310? Svar med de to siste sifrene.|0|2000.|tek|1|1||YNokia 3310
+Teknologi|Når ble den første SMS-en sendt? Svar med de to siste sifrene.|92|1992.|tek|1|1||YDen første SMS-en sendt
+Teknologi|Når kom Sonys første Walkman? Svar med de to siste sifrene.|79|1979.|tek|1|2||YSonys første Walkman
+Teknologi|Når ble Tesla grunnlagt? Svar med de to siste sifrene.|3|2003.|tek|1|1||YTesla grunnlagt
+Teknologi|Når ble Volvos første bil laget? Svar med de to siste sifrene.|27|1927.|tek|1|3||YVolvos første bil laget
+Teknologi|Når kom Fords T-modell? Svar med de to siste sifrene.|8|1908.|tek|1|3||YFords T-modell
+Teknologi|Når kom den første Mini-bilen? Svar med de to siste sifrene.|59|1959.|tek|1|2||YDen første Mini-bilen
+Teknologi|Når ble Toyota Prius lansert? Svar med de to siste sifrene.|97|1997.|tek|1|1||YToyota Prius lansert
+Teknologi|Når fikk Alexander Graham Bell patent på telefonen? Svar med de to siste sifrene.|76|1876.|tek|1|3||Y
+Teknologi|Når fant Edison opp fonografen? Svar med de to siste sifrene.|77|1877.|tek|1|3||Y
+Teknologi|Når fikk Karl Benz patent på bilen sin? Svar med de to siste sifrene.|86|1886.|tek|1|3||Y
+Teknologi|Når gikk den første zeppelineren i lufta? Svar med de to siste sifrene.|0|1900.|tek|1|3||Y
+Teknologi|Når ble Hubble-teleskopet skutt opp? Svar med de to siste sifrene.|90|1990.|tek|1|1||YHubble-teleskopet skutt opp
+Teknologi|Når ble Voyager 1 skutt opp? Svar med de to siste sifrene.|77|1977.|tek|1|2||YVoyager 1 skutt opp
+Teknologi|Når havarerte romfergen Challenger? Svar med de to siste sifrene.|86|1986.|tek|1|2||Y
+Teknologi|Når havarerte romfergen Columbia? Svar med de to siste sifrene.|3|2003.|tek|1|1||Y
+Teknologi|Når fløy romfergene for siste gang? Svar med de to siste sifrene.|11|2011.|tek|1|1||Y
+Teknologi|Når hadde Concorde sin siste passasjerflyging? Svar med de to siste sifrene.|3|2003.|tek|1|1||Y
+Teknologi|Når ble Sputnik 1 skutt opp? Svar med de to siste sifrene.|57|1957.|tek|1|2||YSputnik 1 skutt opp
+Teknologi|Når kom den første iPhonen i salg? Svar med de to siste sifrene.|7|2007.|tek|1|1||YDen første iPhonen i salg
+Teknologi|Når ble den første e-posten sendt mellom datamaskiner? Svar med de to siste sifrene.|71|1971.|tek|1|2||YDen første e-posten sendt mellom datamaskiner
+Teknologi|Når foreslo Tim Berners-Lee World Wide Web? Svar med de to siste sifrene.|89|1989.|tek|1|1||Y
 Verden|Hvilken landkode har Norge på telefonen?|47||landkode|0|1|Første siffer viser sonen, og 4 er Europa. Man ringer +47 fra andre land.|VNO
 Verden|Hvilken landkode har Japan på telefonen?|81||landkode|0|3|Første siffer viser sonen, og 8 er Øst-Asia. Man ringer +81 fra andre land.|VJP
 Verden|Hvilken landkode har Frankrike på telefonen?|33||landkode|0|2|Første siffer viser sonen, og 3 er Europa. Man ringer +33 fra andre land.|VFR
@@ -11046,7 +11235,6 @@ Verden|Når ble Sveits med i FN? Svar med de to siste sifrene.|2|2002.|eunato|1|
 Årstall|Når skjedde Tsjernobyl-ulykken? Svar med de to siste sifrene.|86|1986.|aarstall|1|3||Y
 Årstall|Når nådde Roald Amundsen Sørpolen? Svar med de to siste sifrene.|11|1911.|aarstall|1|3||Y
 Årstall|Når ble Mount Everest besteget for første gang? Svar med de to siste sifrene.|53|1953.|aarstall|1|3||Y
-Årstall|Når ble Sputnik 1 skutt opp? Svar med de to siste sifrene.|57|1957.|aarstall|1|3||Y
 Årstall|Når ble penicillinet oppdaget? Svar med de to siste sifrene.|28|1928.|aarstall|1|3||Y
 Årstall|Når ble unionen med Sverige oppløst? Svar med de to siste sifrene.|5|1905.|aarstall|1|3||Y
 Årstall|Når fikk norske kvinner allmenn stemmerett? Svar med de to siste sifrene.|13|1913.|aarstall|1|3||Y
@@ -11056,7 +11244,6 @@ Verden|Når ble Sveits med i FN? Svar med de to siste sifrene.|2|2002.|eunato|1|
 Årstall|Når vant ABBA Eurovision med «Waterloo»? Svar med de to siste sifrene.|74|1974.|aarstall|1|3||Y
 Årstall|Når ble Olav 5. konge? Svar med de to siste sifrene.|57|1957.|aarstall|1|3||Y
 Årstall|Når slo Norge Brasil i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.|aarstall|1|2||Y
-Årstall|Når kom den første iPhonen i salg? Svar med de to siste sifrene.|7|2007.|aarstall|1|2||Y
 Årstall|Når erklærte USA seg uavhengig? Svar med de to siste sifrene.|76|1776.|aarstall|1|3||Y
 Årstall|Når kom Columbus til Amerika? Svar med de to siste sifrene.|92|1492.|aarstall|1|3||Y
 Årstall|Når sto Eiffeltårnet ferdig? Svar med de to siste sifrene.|89|1889.|aarstall|1|3||Y
@@ -11065,13 +11252,9 @@ Verden|Når ble Sveits med i FN? Svar med de to siste sifrene.|2|2002.|eunato|1|
 Årstall|Når hadde den første «Jurassic Park»-filmen premiere? Svar med de to siste sifrene.|93|1993.|aarstall|1|2||Y
 Årstall|Når kom Michael Jacksons album «Thriller»? Svar med de to siste sifrene.|82|1982.|aarstall|1|3||Y
 Årstall|Når kom arkadespillet Pac-Man? Svar med de to siste sifrene.|80|1980.|aarstall|1|3||Y
-Årstall|Når fikk Alexander Graham Bell patent på telefonen? Svar med de to siste sifrene.|76|1876.|oppfinn|1|3||Y
-Årstall|Når fant Edison opp fonografen? Svar med de to siste sifrene.|77|1877.|oppfinn|1|3||Y
 Årstall|Når fikk Alfred Nobel patent på dynamitten? Svar med de to siste sifrene.|67|1867.|oppfinn|1|3||Y
 Årstall|Når ble røntgenstrålene oppdaget? Svar med de to siste sifrene.|95|1895.|oppfinn|1|3||Y
-Årstall|Når fikk Karl Benz patent på bilen sin? Svar med de to siste sifrene.|86|1886.|oppfinn|1|3||Y
 Årstall|Når hadde brødrene Lumière sin første filmvisning for betalende publikum? Svar med de to siste sifrene.|95|1895.|oppfinn|1|3||Y
-Årstall|Når gikk den første zeppelineren i lufta? Svar med de to siste sifrene.|0|1900.|oppfinn|1|3||Y
 Årstall|Når la Einstein fram den spesielle relativitetsteorien? Svar med de to siste sifrene.|5|1905.|oppfinn|1|3||Y
 Årstall|Når ble Pluto oppdaget? Svar med de to siste sifrene.|30|1930.|oppfinn|1|3||Y
 Årstall|Når ble Neptun oppdaget? Svar med de to siste sifrene.|46|1846.|oppfinn|1|3||Y
@@ -11084,18 +11267,10 @@ Verden|Når ble Sveits med i FN? Svar med de to siste sifrene.|2|2002.|eunato|1|
 Årstall|Når ga Darwin ut «Artenes opprinnelse»? Svar med de to siste sifrene.|59|1859.|oppfinn|1|3||Y
 Årstall|Når publiserte Newton hovedverket «Principia»? Svar med de to siste sifrene.|87|1687.|oppfinn|1|3||Y
 Årstall|Når startet insulinbehandling av mennesker? Svar med de to siste sifrene.|22|1922.|oppfinn|1|3||Y
-Årstall|Når ble den første e-posten sendt mellom datamaskiner? Svar med de to siste sifrene.|71|1971.|oppfinn|1|3||Y
-Årstall|Når foreslo Tim Berners-Lee World Wide Web? Svar med de to siste sifrene.|89|1989.|oppfinn|1|2||Y
-Årstall|Når ble Hubble-teleskopet skutt opp? Svar med de to siste sifrene.|90|1990.|oppfinn|1|2||Y
-Årstall|Når ble Voyager 1 skutt opp? Svar med de to siste sifrene.|77|1977.|oppfinn|1|3||Y
 Årstall|Når var Jurij Gagarin i verdensrommet? Svar med de to siste sifrene.|61|1961.|oppfinn|1|3||Y
 Årstall|Når var Valentina Teresjkova første kvinne i rommet? Svar med de to siste sifrene.|63|1963.|oppfinn|1|3||Y
 Årstall|Når gikk Aleksej Leonov den første romvandringen? Svar med de to siste sifrene.|65|1965.|oppfinn|1|3||Y
 Årstall|Når sto det siste mennesket på månen? Svar med de to siste sifrene.|72|1972.|oppfinn|1|3||Y
-Årstall|Når havarerte romfergen Challenger? Svar med de to siste sifrene.|86|1986.|oppfinn|1|3||Y
-Årstall|Når havarerte romfergen Columbia? Svar med de to siste sifrene.|3|2003.|oppfinn|1|2||Y
-Årstall|Når fløy romfergene for siste gang? Svar med de to siste sifrene.|11|2011.|oppfinn|1|2||Y
-Årstall|Når hadde Concorde sin siste passasjerflyging? Svar med de to siste sifrene.|3|2003.|oppfinn|1|2||Y
 Årstall|Når ble Higgs-bosonet påvist på CERN? Svar med de to siste sifrene.|12|2012.|oppfinn|1|2||Y
 Årstall|Når ble det første bildet av et sort hull publisert? Svar med de to siste sifrene.|19|2019.|oppfinn|1|2||Y
 Årstall|Når ble Karl den store kronet til keiser? Svar med de to siste sifrene.|0|800.|verden|1|3||Y
@@ -11321,7 +11496,7 @@ function figur(q){const v=q.v||'',t=v[0],r=v.slice(1);
   if(t==='L'){const[a,b]=r.split(';');return`<div class="liv"><b>${a}</b><span>${q.a} år</span><b>${b}</b></div>`}
   if(t==='Y'){const y=+year(q),navn=r||'Svaret',skjult=new Set(S.qs.filter(x=>x!==q.q&&!S.used.includes(x)).map(x=>+year(byQ(x)||{}))),sett=new Set([y]);
     // naboene er andre svar av samme slag, ellers kjente holdepunkter. År som er svaret på et spørsmål som gjenstår i runden, vises ikke
-    const nb=(r?BANK.filter(b=>b.g===q.g&&b.v?.length>1&&b.v[0]==='Y').map(b=>[+year(b),b.v.slice(1)]):MERKE).filter(x=>!skjult.has(x[0])).sort((a,b)=>Math.abs(a[0]-y)-Math.abs(b[0]-y)||a[0]-b[0]).filter(x=>!sett.has(x[0])&&sett.add(x[0]));
+    const nb=(r?BANK.filter(b=>(b.g===q.g||/^tek/.test(b.g)&&/^tek/.test(q.g))&&b.v?.length>1&&b.v[0]==='Y').map(b=>[+year(b),b.v.slice(1)]):MERKE).filter(x=>!skjult.has(x[0])).sort((a,b)=>Math.abs(a[0]-y)-Math.abs(b[0]-y)||a[0]-b[0]).filter(x=>!sett.has(x[0])&&sett.add(x[0]));
     const l=[...nb.filter(x=>x[0]<y).slice(0,2),...nb.filter(x=>x[0]>y).slice(0,2),[y,navn,1]].sort((a,b)=>a[0]-b[0]);
     return`<ol class="tid">${l.map(x=>`<li${x[2]?' class="on"':''}><b>${x[0]}</b><span>${esc(x[1])}</span></li>`).join('')}</ol>`}
   return''}
@@ -11330,9 +11505,9 @@ function why(i){const q=BANK.find(b=>b.q===S.qs[i])||Q(i),y=+year(q),d=new Date(
 WHY.addEventListener('click',e=>{if(e.target===WHY||e.target.closest('[data-w]'))WHY.close()});
 let ordering=false,cur=null,fresh=true; // aktiv spiller; fresh = neste siffer erstatter tallet
 const val=id=>S.g[id]?.[S.i];
-const rows=()=>S.players.length?`<div class="gs">${S.players.map((p,k)=>`<button data-g="${p.id}"><i class="dot" style="background:${COL[p.c%8]}"></i><span class="nm">${esc(p.name)}</span><span><span class="v" id="nhG${p.id}"></span><span class="pt" id="nhP${p.id}"></span></span></button>`).join('')}</div>`:'';
+const rows=()=>S.players.length?`<div class="gs${S.phase==='reveal'?' rk'+(S.players.length>2?' to':''):''}" style="--n:${Math.ceil(S.players.length/2)}">${S.players.map((p,k)=>`<button data-g="${p.id}">${S.phase==='reveal'?'<b class="pn"></b>':''}<i class="dot" style="background:${COL[p.c%8]}"></i><span class="nm">${esc(p.name)}</span><span><span class="v" id="nhG${p.id}"></span><span class="pt" id="nhP${p.id}"></span></span></button>`).join('')}</div>`:'';
 const keys=()=>`<div class="keys" id="nhKeys">${[1,2,3,'del',4,5,6,7,8,9,0].map(n=>n==='del'?'<button data-k="del" class="s">Slett</button>':`<button data-k="${n}">${n}</button>`).join('')}<button data-k="avg" class="s av">Beregn gjennomsnitt</button><button data-k="next" class="s nx">Neste</button></div>`;
-function upd(){S.players.forEach(p=>{const v=val(p.id),e=$('#nhG'+p.id);if(!e)return;e.textContent=v==='avg'?'Snitt':v??'–';e.classList.toggle('sn',v==='avg');const b=e.closest('button');b.classList.toggle('on',cur===p.id);b.setAttribute('aria-label',p.name+', '+(v==='avg'?'gjennomsnitt':v??'mangler tall'));if(S.phase==='reveal')showPt(p)});marks();if(S.phase==='reveal')board();
+function upd(){S.players.forEach(p=>{const v=val(p.id),e=$('#nhG'+p.id);if(!e)return;e.textContent=v==='avg'?'Snitt':v??'–';e.classList.toggle('sn',v==='avg');const b=e.closest('button');b.classList.toggle('on',cur===p.id);b.setAttribute('aria-label',p.name+', '+(v==='avg'?'gjennomsnitt':v??'mangler tall'));if(S.phase==='reveal')showPt(p)});if(S.phase==='reveal')ranger();marks();if(S.phase==='reveal')board();
   const c=$('.gs .on'),k=$('#nhKeys');k?.querySelector('.nx').classList.toggle('rdy',!!cur&&val(cur)!=null&&S.players.some(p=>p.id!==cur&&val(p.id)==null));if(c&&k){const o=c.getBoundingClientRect().bottom+10-k.closest('.bar').getBoundingClientRect().top;if(o>0)app.scrollBy(0,o);else if(c.getBoundingClientRect().top<app.getBoundingClientRect().top)app.scrollBy(0,c.getBoundingClientRect().top-app.getBoundingClientRect().top-10)}
   if(S.phase==='ask')$('.go').classList.toggle('wait',S.players.some(p=>val(p.id)==null));const u=$('[data-sure]');if(u&&S.players.every(p=>val(p.id)!=null)){u.textContent=u.dataset.l;u.style.fontSize='';delete u.dataset.sure}}
 function advance(){const l=S.players,k=l.findIndex(p=>p.id===cur);const o=[...l.slice(k+1),...l.slice(0,k)].find(p=>val(p.id)==null);cur=o?o.id:null;fresh=true}
@@ -11349,6 +11524,9 @@ function reveal(){const q=Q(S.i),last=S.i===S.qs.length-1;app.innerHTML=`<div cl
 ${rows()}<div id="nhFb">${fbrow()}</div>
 <div class="bar pad" id="nhRb"><div class="rw">${S.i&&!S.edit?'<button class="sec" data-a="prevrev">Forrige</button>':''}<button class="go" data-a="${S.edit||last?'result':'next'}">${S.edit?'Tilbake til resultatet':last?'Se resultatet':S.mode==='each'?'Neste spørsmål':'Neste svar'}</button></div></div>`;
   cur=null;upd();requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('#nhNeedle');if(n)n.style.transform=`rotate(${q.a*1.8}deg)`}))}
+// etter svaret: best på dette spørsmålet øverst. Rekkefølgen står stille mens et tall rettes
+function ranger(){const g=$('.gs');if(!g)return;const l=S.players.map(p=>({p,v:pts(p,S.i)})).sort((a,b)=>(a.v==null)-(b.v==null)||a.v-b.v);
+  l.forEach(x=>{const e=$('#nhG'+x.p.id).closest('button'),n=x.v==null?0:1+l.filter(y=>y.v!=null&&y.v<x.v).length;e.querySelector('.pn').textContent=n||'–';e.classList.toggle('best',n===1);if(n)e.setAttribute('aria-label',n+'. plass, '+e.getAttribute('aria-label'));if(!cur)g.append(e)})}
 function showPt(p){const e=$('#nhP'+p.id),v=pts(p,S.i);if(e)e.textContent=v==null?'':fmt(v)+' p'}
 const tally=idx=>S.players.map(p=>{let t=0,m=0,b=0;let s=0;idx.forEach(i=>{const v=pts(p,i);if(S.g[p.id]?.[i]==='avg')s++;if(v==null)m++;else{t+=v;if(S.g[p.id]?.[i]===Q(i).a)b++}});return{p,t,m,b,s}}).sort((a,b)=>(a.m>0)-(b.m>0)||a.t-b.t);
 const shown=()=>{const n=S.phase==='reveal'?(S.edit?S.qs.length:S.i+1):S.phase==='ask'&&S.mode==='each'?S.i:0;return[...Array(n).keys()]};

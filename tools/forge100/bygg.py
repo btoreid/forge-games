@@ -49,7 +49,7 @@ def niva(r):
     if y:
         m = re.search(r'\d{3,4}', n); yr = int(m.group()); assert yr % 100 == a, r
         if g in TUNG: return 3
-        if g in ('verden', 'norge', 'produkt', 'sportaar', 'olsommer', 'olvinter', 'fotballvm'):
+        if g[:3] == 'tek' or g in ('verden', 'norge', 'produkt', 'sportaar', 'olsommer', 'olvinter', 'fotballvm'):
             return 1 if yr in KJENT or yr >= 1989 else 2 if yr >= 1930 else 3
         if g in ('film', 'tv', 'album', 'lat', 'bok', 'spill', 'esc'):
             return 1 if yr >= 2008 else 2 if yr >= 1975 else 3

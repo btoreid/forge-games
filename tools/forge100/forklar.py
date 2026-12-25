@@ -85,7 +85,10 @@ def forklar(r, liv=None):
         yr = re.search(r'\d{3,4}', n)[0]
         m = {'film': '«(.*?)»', 'tv': '«(.*?)»', 'album': '«(.*?)»', 'lat': '«(.*?)»', 'bok': '«(.*?)»', 'spill': 'spillet (.*?)\\?', 'klubb': 'klubben (.*?) stiftet', 'esc': 'vant (.*?) Eurovision', 'olsommer': 'OL i (.*?)\\?', 'olvinter': 'OL i (.*?)\\?',
              'fotballvm': 'spilt i (.*?)\\?', 'selvst': 'ble (.*?) selvstendig', 'fredspris': 'fikk (.*?) Nobel', 'litpris': 'fikk (.*?) Nobel'}.get(g)
-        m = m and re.search(m, q); return t, 'Y' + (m[1] if m else '')
+        if g[:3] == 'tek': m = r'Når (?:ble|kom) (.{2,48}?)\?'  # «Facebook lansert», «den første iPaden»
+        m = m and re.search(m, q)
+        if g[:3] == 'tek' and m: return t, 'Y' + (m[1] if re.match('i[A-Z]|eBay', m[1]) else m[1][:1].upper() + m[1][1:])
+        return t, 'Y' + (m[1] if m else '')
     if liv:
         f, d, navn = liv; t = t or (f'Født {dato(f)}, død {dato(d)}. ' if navn == 'død' else f'Født {dato(f)}. Ble {navn} {dato(d)}. ') + (f'Bursdagen var ennå ikke passert det året: {d[-4:]} − {f[-4:]} − 1 = {a}.' if int(d[-4:]) - int(f[-4:]) != a else f'{d[-4:]} − {f[-4:]} = {a}.')
         return t, f'L{f[-4:]};{d[-4:]}'
