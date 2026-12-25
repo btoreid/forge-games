@@ -986,8 +986,8 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .gs button.on{border-color:var(--ember)}#nh .gs .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #nh .gs .dot{width:14px;height:14px}#nh .gs .v{font-size:24px;font-weight:900;line-height:1}#nh .gs .pt{display:block;font-size:14px;font-weight:500;text-align:right}
 #nh .gs.rk{grid-template-columns:1fr;gap:6px}#nh .gs.rk.to{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(var(--n),auto);grid-auto-flow:column}
-#nh .nhapp:has(.gs.rk) svg.dial{max-height:21vh}#nh .gs.rk button{min-height:46px;padding:2px 12px}#nh .gs.rk .pn{flex:none;min-width:14px;font-weight:900}#nh .gs.rk button.best{background:var(--ember);color:#111}#nh .gs.rk button.best.on{border-color:#fff}
-#nh .gs.rk:not(.to) button>span:last-child{display:flex;align-items:baseline;gap:12px}#nh .gs.rk:not(.to) .pt{min-width:44px;font-size:16px}
+#nh .gs.rk{gap:5px;margin-top:6px}#nh .gs.rk button{min-height:40px;padding:0 10px;font-size:15px;border-width:2px;border-radius:12px}#nh .gs.rk .v{font-size:19px}#nh .gs.rk .pt{font-size:12px;line-height:1.15}#nh #nhRb{padding-top:8px;padding-bottom:max(10px,env(safe-area-inset-bottom))}#nh #nhRb .go{min-height:52px}#nh .gs.rk .pn{flex:none;min-width:14px;font-weight:900}#nh .gs.rk button.best{background:var(--ember);color:#111}#nh .gs.rk button.best.on{border-color:#fff}
+#nh .gs.rk:not(.to) button>span:last-child{display:flex;align-items:baseline;gap:12px}#nh .gs.rk:not(.to) .pt{min-width:44px;font-size:15px}
 #nh .bar.pad{flex-direction:column;padding-top:10px;gap:8px}#nh .bar .rw{display:flex;gap:10px}
 #nh .keys{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:6px}#nh .keys button{background:var(--panel);font-size:23px;font-weight:700;min-height:46px;user-select:none;-webkit-user-select:none}
 #nh .keys button.s{font-size:16px}#nh .keys .av{grid-column:span 2;font-size:15px!important;font-weight:500!important;padding:0 2px}#nh .gs .v.sn{font-size:17px}#nh .keys .nx{grid-column:4;grid-row:2/5;font-size:20px!important}#nh .keys .nx.rdy{background:var(--ember);color:#111}#nh .keys button:active{background:var(--ember);color:#111}
@@ -1022,8 +1022,13 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .cats button{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 12px;color:var(--mute)}#nh .cats button[aria-pressed=true]{color:#111}
 #nh .cats i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}#nh .cats [aria-pressed=true] i{background:currentColor}
 #nh .cats small{font-size:13px;font-weight:500}
-#nh .tb{background:var(--panel);width:50px;min-height:48px;padding:0;display:grid;place-items:center;flex:none}#nh .tb.dn{justify-self:start}@media(max-width:400px){#nh .ans .big:has(.cen){font-size:min(58px,15vw)}#nh .ans .ib{width:40px}}
-#nh .tb[aria-pressed=true]{background:var(--ember);color:#111}#nh .tb.dn svg{transform:rotate(180deg)}#nh .ar{display:flex;align-items:center;justify-content:space-between}
+#nh .tb{background:none;width:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none;color:var(--mute)}#nh .tb.dn{justify-self:start}#nh .tb svg{width:20px;height:20px}
+#nh .tb[aria-pressed=true]{color:var(--ember)}#nh .tb[aria-pressed=true] svg{fill:currentColor}
+/* svarsiden skal få plass uten rulling: skiven gir fra seg høyden som mangler */
+#nh .nhapp:has(.ans) svg.dial{flex:0 1 min(27vh,48vw);height:auto;min-height:64px;max-height:none;margin-top:0}#nh .nhapp:has(.ans) .top button{min-height:38px}
+#nh .ans .big{font-size:56px;margin:0}#nh .ans .ib{width:40px;min-height:44px}#nh .ans .ib i{width:24px;height:24px;font-size:15px;line-height:19px}
+#nh .q-text.sm{font-size:16px;line-height:1.25;margin:0 0 4px}#nh .ans~.note{font-size:14px;margin-bottom:4px}
+#nh .tb.dn svg{transform:rotate(180deg)}#nh .ar{display:flex;align-items:center;justify-content:space-between}
 #nh .quick{margin:10px 0}#nh .quick button{min-height:44px}
 #nh .lg{background:var(--panel);border-radius:14px;padding:10px 14px;margin-bottom:8px}
 #nh .lg .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px}
@@ -1126,12 +1131,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.64">
+    <button type="button" class="tile" data-go="hundre" data-v="1.65">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.64 · 25.12.2026 23:54</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.65 · 25.12.2026 23:57</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -11529,7 +11534,7 @@ function key(k){if(!cur&&S.phase==='ask'&&k!=='next')cur=S.players.find(p=>val(p
 function ask(){const q=Q(S.i),last=S.i===S.qs.length-1;app.innerHTML=`<div class="top"><span>Spørsmål ${S.i+1} av ${S.qs.length}</span><span><button data-a="menu">Meny</button><button data-a="quit">Avslutt</button></span></div>${S.players.length?'':dial(null)+'<div class="big q" aria-hidden="true">?</div>'}<p class="note" style="margin-top:8px">${q.c}</p><p class="q-text">${q.q}</p>${ordering?`<div id="nhPls" style="margin-top:10px">${pls()}</div>`:rows()}<p style="text-align:center">${ordering?'<button class="link" data-a="order">Ferdig med rekkefølgen</button>':`<button class="link" data-a="swap">Bytt spørsmål</button>${S.players.length>1?' <button class="link" data-a="order">Endre rekkefølge</button>':''}`}</p>
 <div class="bar${S.players.length?' pad':''}">${S.players.length&&!ordering?keys():''}<div class="rw" style="flex:1">${S.mode==='end'&&S.i?'<button class="sec" data-a="prevask">Forrige</button>':''}<button class="go" data-a="${S.mode==='each'?'show':last?'fasit':'nextask'}">${S.mode==='each'?'Vis svaret':last?'Vis svarene':'Neste spørsmål'}</button></div></div>`;cur=S.players.find(p=>val(p.id)==null)?.id??null;fresh=true;upd()}
 function reveal(){const q=Q(S.i),last=S.i===S.qs.length-1;app.innerHTML=`<div class="top"><span>${S.mode==='end'?'Svar':'Spørsmål'} ${S.i+1} av ${S.qs.length}</span><span>${S.edit?'':'<button data-a="menu">Meny</button>'}<button data-a="${S.edit?'result':'quit'}">${S.edit?'Resultat':'Avslutt'}</button></span></div>${dial(q.a)}
-<div class="ans">${fbBtn('down')}<div class="big" aria-live="polite">${big(q)}</div><div class="ar">${iBtn(S.i)}${fbBtn('up')}</div></div><p class="q-text" style="font-size:20px;margin:0 0 6px">${q.q}</p>${q.n&&q.n!==year(q)+'.'?`<p class="note">${q.n}</p>`:''}
+<div class="ans">${fbBtn('down')}<div class="big" aria-live="polite">${big(q)}</div><div class="ar">${iBtn(S.i)}${fbBtn('up')}</div></div><p class="q-text sm">${q.q}</p>${q.n&&q.n!==year(q)+'.'?`<p class="note">${q.n}</p>`:''}
 ${rows()}
 <div class="bar pad" id="nhRb"><div class="rw">${S.i&&!S.edit?'<button class="sec" data-a="prevrev">Forrige</button>':''}<button class="go" data-a="${S.edit||last?'result':'next'}">${S.edit?'Tilbake til resultatet':last?'Se resultatet':S.mode==='each'?'Neste spørsmål':'Neste svar'}</button></div></div>`;
   cur=null;upd();requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('#nhNeedle');if(n)n.style.transform=`rotate(${q.a*1.8}deg)`}))}
