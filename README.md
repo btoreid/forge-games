@@ -38,3 +38,7 @@ Oppsett: eget Firebase-prosjekt med anonym innlogging og Realtime Database, regl
 Svarene ligger i `rooms/<kode>/p/<uid>` og kan bare leses av TV-en og den som svarte. TV-en skriver alt andre ser i `rooms/<kode>/s`, og fasiten først når runden er over.
 
 Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*.jar>`, og åpne `http://localhost:8123/live/tv.html`.
+
+## Tester
+
+`bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.

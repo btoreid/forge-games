@@ -1,0 +1,10 @@
+// Tester tomler og svarside på fem skjermstørrelser, ingen rulling
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const N=['Jan Sverre','Bente','Marie','Bjørn','Edvin','Anja','Håkon'];
+const run=async(id,w,h,qs)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:w<700,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8123/#forge-100');
+await p.evaluate(([N,qs])=>{const G={};N.forEach((_,i)=>G['p'+i]={0:10*i+5,1:10*i+9});localStorage.setItem('forge100.v1',JSON.stringify({phase:'reveal',n:2,qs,i:1,g:G,players:N.map((name,i)=>({id:'p'+i,name})),used:qs,off:[]}))},[N,qs]);await p.reload();await p.waitForTimeout(1300);
+const st=()=>p.evaluate(()=>[...document.querySelectorAll('#nh .tb')].map(e=>e.dataset.a+':'+e.getAttribute('aria-pressed')).join(' ')+' '+(localStorage['forge100.fb']||''));
+await p.locator('.tb.dn').click();const a=await st();await p.locator('.ar .tb').click();const b2=await st();await p.locator('.ar .tb').click();const c2=await st();await p.locator('.tb.dn').click();
+const R=await p.evaluate(()=>{const r=s=>{const x=document.querySelector('#nh '+s).getBoundingClientRect();return[x.left,x.right].map(Math.round)};return{dn:r('.tb.dn'),tall:r('.big'),i:r('.ans .ib'),opp:r('.ar .tb'),sw:document.documentElement.scrollWidth,rull:nhApp.scrollHeight-nhApp.clientHeight,skive:Math.round(document.querySelector('#nh svg.dial').getBoundingClientRect().height)}});
+console.log(id,JSON.stringify(R),'\n ',a,'\n ',b2,'\n ',c2,'meldfra',await p.getByText('Meld fra').count());await p.screenshot({path:`t-${id}.png`})};
+const L='Hvor mange ganger hadde Tyskland vunnet fotball-VM for menn til og med 2022, medregnet Vest-Tyskland?',Y='Når ble Tesla grunnlagt? Svar med de to siste sifrene.',H='Hvor mange pinner har en vanlig HDMI-kontakt?';
+await Promise.all([run('412',412,850,[H,L]),run('412lav',412,740,[H,L]),run('360aar',360,740,[H,Y]),run('320',320,640,[H,Y]),run('1100',1100,760,[H,Y])]);await b.close()})().catch(e=>{console.log(e.message);process.exit(1)})

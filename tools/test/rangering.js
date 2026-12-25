@@ -1,0 +1,7 @@
+// Tester rangering etter hvert svar
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const N=['Anna','Per','Kari','Ola','Christopher','Ida','Bo'];
+const run=async(w,h,np)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:w<700,serviceWorkers:'block'});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));await p.goto('http://localhost:8123/#forge-100');
+const g=[70,25,30,null,29,31,29];await p.evaluate(([N,g,np])=>{const qs=['Hvor mange pinner har en vanlig HDMI-kontakt?','Når ble Tesla grunnlagt? Svar med de to siste sifrene.'],G={};g.slice(0,np).forEach((v,i)=>{G['p'+i]=v==null?{}:{0:v,1:v}});localStorage.setItem('forge100.v1',JSON.stringify({phase:'reveal',n:2,qs,i:0,g:G,players:N.slice(0,np).map((name,i)=>({id:'p'+i,name})),used:qs,off:[]}))},[N,g,np]);await p.reload();await p.waitForTimeout(600);
+const L=()=>p.locator('#nh .gs button').evaluateAll(x=>x.map(e=>e.innerText.replace(/\s+/g,' ')+(e.classList.contains('best')?' *':'')).join(' / '));console.log(w,np,await L());await p.waitForTimeout(700);await p.screenshot({path:`${__dirname}/r-${w}-${np}.png`});
+await p.locator('#nh .gs button',{hasText:'Anna'}).click();for(const k of'19')await p.locator(`#nh [data-k="${k}"]`).click();await p.waitForTimeout(200);console.log('  rettet',await L(),'sw',await p.evaluate(()=>document.documentElement.scrollWidth))};
+await Promise.all([run(360,640,4),run(412,860,7),run(360,740,2),run(1100,760,4)]);await b.close()})().catch(e=>{console.log(e.message);process.exit(1)})
