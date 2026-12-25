@@ -1,0 +1,134 @@
+@Tall og regning|romertall
+Hvilket tall er XIV med romertall?|14
+Hvilket tall er XIX med romertall?|19
+Hvilket tall er XXIV med romertall?|24
+Hvilket tall er XXIX med romertall?|29
+Hvilket tall er XXXVI med romertall?|36
+Hvilket tall er XLI med romertall?|41
+Hvilket tall er XLIX med romertall?|49
+Hvilket tall er LIII med romertall?|53
+Hvilket tall er LVIII med romertall?|58
+Hvilket tall er LXVI med romertall?|66
+Hvilket tall er LXXII med romertall?|72
+Hvilket tall er LXXIX med romertall?|79
+Hvilket tall er LXXXVIII med romertall?|88
+Hvilket tall er XCVI med romertall?|96
+Hvilket tall er XCIX med romertall?|99
+@Tall og regning|regning
+Hvor mye er 7 ganger 8?|56
+Hvor mye er 6 ganger 9?|54
+Hvor mye er 7 ganger 12?|84
+Hvor mye er 8 ganger 9?|72
+Hvor mye er 4 ganger 17?|68
+Hvor mye er 6 ganger 13?|78
+Hvor mye er 3 ganger 29?|87
+Hvor mye er 7 ganger 13?|91
+Hvor mye er 5 ganger 19?|95
+Hvor mye er 6 ganger 16?|96
+Hva er kvadratroten av 1681?|41
+Hva er kvadratroten av 2704?|52
+Hva er kvadratroten av 3969?|63
+Hva er kvadratroten av 5476?|74
+Hva er kvadratroten av 7225?|85
+Hva er kvadratroten av 9216?|96
+Hvor mye er 15 prosent av 80?|12
+Hvor mye er 35 prosent av 60?|21
+Hvor mye er 12 prosent av 75?|9
+Hvor mye er 45 prosent av 120?|54
+Hvor mye er 5 prosent av 640?|32
+Hvor mye er 30 prosent av 210?|63
+Hvor mye er 8 prosent av 550?|44
+Hvor mye er 65 prosent av 140?|91
+Hvilket tall er 10111 i totallssystemet?|23
+Hvilket tall er 11001 i totallssystemet?|25
+Hvilket tall er 101010 i totallssystemet?|42
+Hvilket tall er 110011 i totallssystemet?|51
+Hvilket tall er 111111 i totallssystemet?|63
+Hvilket tall er 1001101 i totallssystemet?|77
+Hvilket tall er 1100000 i totallssystemet?|96
+Hvilket tall er 1F i sekstentallssystemet?|31
+Hvilket tall er 2A i sekstentallssystemet?|42
+Hvilket tall er 3C i sekstentallssystemet?|60
+Hvilket tall er 4D i sekstentallssystemet?|77
+Hvilket tall er 5B i sekstentallssystemet?|91
+Hvilket tall er 60 i sekstentallssystemet?|96
+Hvor stor er hver vinkel i en likesidet trekant, i grader?|60
+Hvor mange grader er en rett vinkel?|90
+Hvor mange diagonaler har en tikant?|35
+Hvor mange diagonaler har en sekskant?|9
+Hvor mange diagonaler har en åttekant?|20
+Hva er summen av tallene fra 1 til 10?|55
+Hva er summen av tallene fra 1 til 13?|91
+Hva er det største primtallet under 100?|97
+Hva er det minste primtallet over 80?|83
+Hvilket tall er nummer ti i Fibonacci-rekka, når den starter med 1, 1, 2, 3?|55
+Hvilket tall er nummer elleve i Fibonacci-rekka, når den starter med 1, 1, 2, 3?|89
+Hvor mye er to opphøyd i sjette?|64
+Hvor mye er tre opphøyd i fjerde?|81
+Hvor mye er fire fakultet, altså 4 · 3 · 2 · 1?|24
+Hvor mange kvadrattall finnes fra 1 til og med 100?|10
+Hvor mange håndtrykk blir det når ti personer alle hilser på hverandre én gang?|45
+Hvor mange kamper må til i en cupturnering med 64 lag, uten bronsefinale?|63
+Hvor mange kvadrater, store og små, er det i et rutenett på 4 ganger 4?|30
+Hvor mange kvadrater, store og små, er det i et rutenett på 5 ganger 5?|55
+Omtrent hvor mange prosent sjanse er det for minst én sekser på fire terningkast?|52
+Omtrent hvor mange prosent sjanse er det for at to av 23 personer har samme bursdag?|51
+Omtrent hvor mange prosent sjanse er det for å få samme side opp på to myntkast?|50
+Omtrent hvor mange prosent sjanse er det for å få sum sju med to terninger?|17
+Hvor mange ulike utfall er det når man kaster to ulike terninger?|36
+Hvor mange nuller er det i en googol?|100
+Hvor mange nuller er det i en billion på norsk?|12
+Hvor mange nuller er det i en milliard?|9
+Hvor mange ganger skriver man sifferet 7 når man skriver tallene fra 1 til 100?|20
+Hvor mange ganger skriver man sifferet 1 når man skriver tallene fra 1 til 100?|21
+Hvor mange ganger skriver man sifferet 0 når man skriver tallene fra 1 til 100?|11
+Hvor mange oddetall er det mellom 0 og 100?|50
+Hvor mange tall mellom 1 og 100 kan deles på 3?|33
+Hvor mange tall mellom 1 og 100 kan deles på 7?|14
+@Tall og regning|omregning
+Hvor mange kilometer er 5 engelske mil, avrundet?|8
+Hvor mange kilometer er 10 engelske mil, avrundet?|16
+Hvor mange kilometer er 26 engelske mil, avrundet?|42
+Hvor mange kilometer er 40 engelske mil, avrundet?|64
+Hvor mange kilometer er 50 engelske mil, avrundet?|80
+Hvor mange centimeter er 6 tommer, avrundet?|15
+Hvor mange centimeter er 10 tommer, avrundet?|25
+Hvor mange centimeter er 15 tommer, avrundet?|38
+Hvor mange centimeter er 24 tommer, avrundet?|61
+Hvor mange centimeter er 27 tommer, avrundet?|69
+Hvor mange centimeter er 36 tommer, avrundet?|91
+Hvor mange kilo er 20 engelske pund, avrundet?|9
+Hvor mange kilo er 50 engelske pund, avrundet?|23
+Hvor mange kilo er 150 engelske pund, avrundet?|68
+Hvor mange kilo er 180 engelske pund, avrundet?|82
+Hvor mange kilo er 200 engelske pund, avrundet?|91
+Hvor mange kilometer i timen er 5 meter i sekundet, avrundet?|18
+Hvor mange kilometer i timen er 15 meter i sekundet, avrundet?|54
+Hvor mange kilometer i timen er 25 meter i sekundet, avrundet?|90
+Hvor mange gram er 2 unser, avrundet?|57
+Hvor mange gram er 3 unser, avrundet?|85
+Hvor mange grader celsius er 32 grader fahrenheit, avrundet?|0
+Hvor mange grader celsius er 50 grader fahrenheit, avrundet?|10
+Hvor mange grader celsius er 68 grader fahrenheit, avrundet?|20
+Hvor mange grader celsius er 86 grader fahrenheit, avrundet?|30
+Hvor mange grader celsius er 104 grader fahrenheit, avrundet?|40
+Hvor mange grader celsius er 120 grader fahrenheit, avrundet?|49
+Hvor mange grader celsius er 140 grader fahrenheit, avrundet?|60
+Hvor mange grader celsius er 180 grader fahrenheit, avrundet?|82
+Hvor mange grader celsius er 200 grader fahrenheit, avrundet?|93
+Hvor mange grader fahrenheit er 5 grader celsius?|41
+Hvor mange grader fahrenheit er 10 grader celsius?|50
+Hvor mange grader fahrenheit er 15 grader celsius?|59
+Hvor mange grader fahrenheit er 20 grader celsius?|68
+Hvor mange grader fahrenheit er 25 grader celsius?|77
+Hvor mange grader fahrenheit er 30 grader celsius?|86
+Hvor mange grader fahrenheit er 35 grader celsius?|95
+@Tall og regning|bokstaver
+Hvor mange bokstaver er det i ordet «Kristiansund»?|12
+Hvor mange bokstaver er det i ordet «Menneskerettigheter»?|19
+Hvor mange bokstaver er det i ordet «Sannsynlighetsberegning»?|23
+Hvor mange bokstaver er det i ordet «Llanfairpwllgwyngyllgogerychwyrndrobwllllantysiliogogogoch»?|58
+Hvor mange bokstaver er det i ordet «Fylkestrafikksikkerhetsutvalgssekretariatslederfunksjonene»?|58
+Hvor mange bokstaver er det i ordet «Hottentottpotentattantenattentat»?|32
+Hvor mange bokstaver er det i ordet «Supercalifragilisticexpialidocious»?|34
+Hvor mange bokstaver er det i ordet «Donaudampfschifffahrtsgesellschaft»?|34

@@ -1,0 +1,191 @@
+# de første 183 spørsmålene
+@Kropp|kropp
+Hvor mange tenner har en voksen med alle visdomstennene i behold?|32
+Hvor mange melketenner har et barn med fullt melketannsett?|20
+Hvor mange ribbein har et menneske vanligvis?|24|12 par.
+Hvor mange nakkevirvler har et menneske?|7
+Hvor mange kromosomer er det i en vanlig menneskecelle?|46|23 par.
+Hvor mange knokler er det i én hånd, medregnet håndleddet?|27
+Hvor mange knokler er det i fingrene på én hånd, medregnet tommelen?|14|Tre i hver finger og to i tommelen.
+Omtrent hvor mange prosent av blodet er plasma?|55
+Omtrent hvor mange prosent av kroppens knokler sitter i hendene og føttene?|51|106 av 206 knokler.
+Omtrent hvor mange prosent av kroppsvekten til en voksen mann er vann?|60
+Hvor mange uker regnes et normalt svangerskap som, fra siste menstruasjon?|40
+@Dyr|dyr
+Hvor mange hjerter har en åttearmet blekksprut?|3
+Hvor mange tenner har en voksen hund vanligvis?|42
+Hvor mange tenner har en voksen katt vanligvis?|30
+Hvor mange kromosomer har en hund?|78
+Hvor mange kromosomer har en hest?|64
+Hvor mange kromosomer har en sjimpanse?|48|To flere enn mennesket.
+Omtrent hvor mange dager går en hund drektig?|63
+Omtrent hvor mange dager går en kanin drektig?|31
+Omtrent hvor mange måneder går en elefant drektig?|22
+Hvor mange dager tar det å ruge ut et hønseegg?|21
+Omtrent hvor mange dager tar det å ruge ut et strutseegg?|42
+Hvor mange nakkevirvler har en sjiraff?|7|Like mange som et menneske.
+Hvor mange knokler har en hai?|0|Skjelettet er av brusk.
+Hvor mange vinger har en bie?|4
+Hvor mange bein har en hummer, når klørne regnes med?|10
+Hvor mange øyne har de fleste edderkopper?|8
+@Naturvitenskap|vitenskap
+Hvor mange prosent av lufta er nitrogen?|78
+Hvor mange prosent av lufta er oksygen?|21
+Omtrent hvor mange prosent av jordas overflate er dekket av vann?|71
+Omtrent hvor mange prosent av jordas ferskvann er bundet i is og snø?|69
+Omtrent hvor mange prosent av et isfjell ligger under vann?|90
+Omtrent hvor mange prosent øker volumet til vann når det fryser?|9
+Omtrent hvor mange jordkloder på rad får plass mellom jorda og månen?|30
+Hvor mange døgn bruker Merkur på én runde rundt sola?|88
+Omtrent hvor mange år bruker Uranus på én runde rundt sola?|84
+Omtrent hvor mange år bruker Saturn på én runde rundt sola?|29
+Omtrent hvor mange år går det mellom hver gang Halleys komet er synlig?|76
+Hvor mange prosent av vekten din på jorda ville en vekt vist på månen?|17|Omtrent en sjettedel.
+Hvor mange prosent av vekten din på jorda ville en vekt vist på Mars?|38
+Omtrent hvor mange grader heller jordaksen?|23|23,4 grader.
+Omtrent hvor mange minutter bruker sollyset på å nå jorda?|8
+Ved hvor mange grader celsius koker ren alkohol (etanol)?|78
+Omtrent ved hvor mange grader celsius koker vann på toppen av Mount Everest?|70
+Hvor mange primtall finnes det mellom 0 og 100?|25
+@Norge|norgefakta
+Hvor mange fylker har Norge hatt siden 2024?|15
+Hvor mange bevarte middelalderske stavkirker regner man med at Norge har?|28
+Omtrent hvor mange prosent av Norges landareal er dyrket jord?|3
+Omtrent hvor mange prosent av Norges landareal er dekket av skog?|37
+Hvor mange kilometer lang er Lærdalstunnelen, avrundet?|25|24,5 km.
+Omtrent hvor mange kilometer lang er Geirangerfjorden?|15
+Hvor mange steder i Norge står på UNESCOs verdensarvliste?|8
+Hvor mange siffer er det i et norsk fødselsnummer?|11
+Hvor mange bokstaver er det i det norske alfabetet?|29
+Hvor mange poeng fikk Jahn Teigen for «Mil etter mil» i Eurovision i 1978?|0
+Hvor mange OL-medaljer vant Marit Bjørgen?|15
+Hvor mange OL-gull vant Ole Einar Bjørndalen?|8
+Hvor mange medaljer vant Norge i vinter-OL på Lillehammer?|26
+Hvor mange medaljer vant Norge i vinter-OL i 2018?|39
+Hvor mange gull vant Norge i vinter-OL i 2022?|16
+Hvor gammel var kong Harald da han ble konge i januar 1991?|53|Han fylte 54 måneden etter.
+@Verden|landkode
+Hvilken landkode har Norge på telefonen?|47
+Hvilken landkode har Japan på telefonen?|81
+Hvilken landkode har Frankrike på telefonen?|33
+@Verden|verdenfakta
+Hvor mange delstater har USA?|50
+Hvor mange striper har USAs flagg?|13
+Hvor mange land er med i EU?|27
+Hvor mange stjerner er det i EU-flagget?|12
+Hvor mange land er med i NATO?|32
+Hvor mange av FNs medlemsland ligger i Afrika?|54
+Hvor mange land var med da FN ble stiftet?|51
+Hvor mange delstater har Tyskland?|16
+Hvor mange kantoner har Sveits?|26
+Hvor mange prefekturer har Japan?|47
+Hvor mange provinser har Canada, når territoriene ikke regnes med?|10
+Hvor mange län har Sverige?|21
+Hvor mange delrepublikker hadde Sovjetunionen da den ble oppløst?|15
+Hvor mange offisielle tidssoner bruker Kina?|1
+Hvor mange meter høy er Frihetsgudinnen, uten sokkelen?|46
+Hvor mange stråler er det på kronen til Frihetsgudinnen?|7
+Omtrent hvor mange kilometer lang er Panamakanalen?|82
+Omtrent hvor mange kilometer lang er tunnelen under Den engelske kanal?|50
+Hvor mange stjerner er det i Brasils flagg?|27
+Omtrent hvor mange prosent av verdens befolkning bor nord for ekvator?|88
+Hvor gammel må man minst være for å bli president i USA?|35
+@Verden|naboland
+Hvor mange land grenser Tyskland til?|9
+Hvor mange land grenser Russland til på land?|14|Medregnet Kaliningrads grenser til Polen og Litauen.
+@Historie|histfakta
+Hvor mange år sto Berlinmuren?|28|1961 til 1989.
+Hvor mange år satt Nelson Mandela i fengsel?|27
+Hvor mange hele år satt dronning Elizabeth 2. på tronen?|70
+Hvor mange sekunder varte brødrene Wrights første flytur?|12
+@Kjente personer|alder
+Hvor gammel ble Mozart?|35
+Hvor gammel ble Marilyn Monroe?|36
+Hvor gammel ble Elvis Presley?|42
+Hvor gammel ble Albert Einstein?|76
+Hvor gammel ble Leonardo da Vinci?|67
+Hvor gammel ble Winston Churchill?|90
+Hvor gammel ble Charlie Chaplin?|88
+Hvor gammel ble John F. Kennedy?|46
+@Årstall|aarstall
+Når sank Titanic? Svar med de to siste sifrene i årstallet.|12|1912.
+Når landet de første menneskene på månen? Svar med de to siste sifrene.|69|1969.
+Når falt Berlinmuren? Svar med de to siste sifrene.|89|1989.
+Når skjedde Tsjernobyl-ulykken? Svar med de to siste sifrene.|86|1986.
+Når nådde Roald Amundsen Sørpolen? Svar med de to siste sifrene.|11|1911.
+Når ble Mount Everest besteget for første gang? Svar med de to siste sifrene.|53|1953.
+Når ble Sputnik 1 skutt opp? Svar med de to siste sifrene.|57|1957.
+Når ble penicillinet oppdaget? Svar med de to siste sifrene.|28|1928.
+Når ble unionen med Sverige oppløst? Svar med de to siste sifrene.|5|1905.
+Når fikk norske kvinner allmenn stemmerett? Svar med de to siste sifrene.|13|1913.
+Når var det vinter-OL i Oslo? Svar med de to siste sifrene.|52|1952.
+Når ble Gro Harlem Brundtland statsminister for første gang? Svar med de to siste sifrene.|81|1981.
+Når vant Bobbysocks Eurovision? Svar med de to siste sifrene.|85|1985.
+Når vant ABBA Eurovision med «Waterloo»? Svar med de to siste sifrene.|74|1974.
+Når ble Olav 5. konge? Svar med de to siste sifrene.|57|1957.
+Når slo Norge Brasil i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.
+Når kom den første iPhonen i salg? Svar med de to siste sifrene.|7|2007.
+Når erklærte USA seg uavhengig? Svar med de to siste sifrene.|76|1776.
+Når kom Columbus til Amerika? Svar med de to siste sifrene.|92|1492.
+Når sto Eiffeltårnet ferdig? Svar med de to siste sifrene.|89|1889.
+Når hadde den første Star Wars-filmen premiere? Svar med de to siste sifrene.|77|1977.
+Når hadde den første James Bond-kinofilmen premiere? Svar med de to siste sifrene.|62|«Dr. No», 1962.
+Når hadde den første «Jurassic Park»-filmen premiere? Svar med de to siste sifrene.|93|1993.
+Når kom Michael Jacksons album «Thriller»? Svar med de to siste sifrene.|82|1982.
+Når kom arkadespillet Pac-Man? Svar med de to siste sifrene.|80|1980.
+@Kultur og spill|kultur
+Hvor mange tangenter har et vanlig piano?|88
+Hvor mange svarte tangenter har et vanlig piano?|36
+Hvor mange strenger har en stor konsertharpe?|47
+Hvor mange ruter er det på et sjakkbrett?|64
+Hvor mange brikker står på sjakkbrettet når partiet starter?|32
+Hvor mange ulike førstetrekk kan hvit velge mellom i sjakk?|20
+Hvor mange felter er det rundt brettet i Monopol?|40
+Hvor mange brikker er det i et vanlig dominosett?|28
+Hvor mange øyne er det til sammen på en terning?|21
+Hvor mange nummererte lommer har et europeisk ruletthjul, medregnet null?|37
+Hvor mange fargede ruter har en vanlig Rubiks kube?|54
+Hva er den høyeste poengsummen med én dartpil?|60|Trippel 20.
+Hvor mange dager skulle Phileas Fogg bruke på jorda rundt?|80
+Hvor mange luftballonger synger Nena om?|99|«99 Luftballons».
+Hvor mange bøker er det i Det nye testamentet?|27
+Hvor mange bøker er det i Det gamle testamentet i den protestantiske Bibelen?|39
+Hvor mange bokstaver er det i det greske alfabetet?|24
+Hvor mange Oscar-priser vant filmen «Titanic»?|11
+Hvor mange sesonger ble det laget av «Friends»?|10
+Hvor mange fingre har Homer Simpson til sammen, medregnet tomlene?|8
+Hvor mange Tintin-album finnes, medregnet det uferdige?|24
+@Sport|sport
+Hvor mange hele kilometer er et maraton?|42|42,195 km.
+Hvor mange minutter varer en NBA-kamp, uten ekstraomganger?|48
+Hvor mange meter er det fra straffemerket til mållinjen i fotball?|11
+Hvor mange meter lang er en tennisbane, avrundet?|24|23,77 meter.
+Hvor mange meter lang er en håndballbane?|40
+Hvor mange røde kuler er det i snooker?|15
+Hvor mange hull er det på en full golfbane?|18
+Hvor mange lag var med i fotball-VM for menn i 2026?|48
+Hvor mange OL-gull vant svømmeren Michael Phelps?|23
+Hvor mange etapper har Tour de France for menn vanligvis?|21
+Hvor mange seriemål scoret Erling Braut Haaland i Premier League-sesongen 2022/23?|36
+Hva er Karsten Warholms verdensrekord på 400 meter hekk fra OL i Tokyo, i sekunder og avrundet?|46|45,94 sekunder.
+Hvor mange ganger hadde Brasil vunnet fotball-VM for menn til og med 2022?|5
+Omtrent hvor mange kilometer i timen var Usain Bolts toppfart da han satte verdensrekord på 100 meter?|45
+@Hverdag|hverdag
+Hvor mange centimeter bredt er et A4-ark?|21
+Hvor mange centimeter langt er et A4-ark, avrundet?|30|29,7 cm.
+Hvor mange karat har rent gull?|24
+Hvor mange prosent rent gull er det i 18 karat gull?|75
+Hvor mange kilo er 100 engelske pund, avrundet?|45
+Hvor mange kilometer i timen er 60 miles i timen, avrundet?|97
+Hvor mange grader celsius er 100 grader fahrenheit, avrundet?|38
+Hvor mange grader fahrenheit er null grader celsius?|32
+Hvor mange er et snes?|20
+Hvilket tall er XCIV med romertall?|94
+Hvilket tall er XLIV med romertall?|44
+@Mat og drikke|matvann
+Omtrent hvor mange prosent av en agurk er vann?|96
+Omtrent hvor mange prosent av en vannmelon er vann?|92
+Omtrent hvor mange prosent av en rå potet er vann?|79
+@Mat og drikke|mat
+Omtrent hvor mange prosent fett er det i vanlig norsk smør?|82
+Hvor mange prosent alkohol er det i vanlig vodka?|40

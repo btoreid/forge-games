@@ -1,0 +1,50 @@
+# tittel|født|tiltrådte -> «Hvor gammel var … da …?»
+George Washington|22.02.1732|30.04.1789|president i USA
+Thomas Jefferson|13.04.1743|04.03.1801|president i USA
+Abraham Lincoln|12.02.1809|04.03.1861|president i USA
+Theodore Roosevelt|27.10.1858|14.09.1901|president i USA
+Woodrow Wilson|28.12.1856|04.03.1913|president i USA
+Franklin D. Roosevelt|30.01.1882|04.03.1933|president i USA
+Harry S. Truman|08.05.1884|12.04.1945|president i USA
+Dwight D. Eisenhower|14.10.1890|20.01.1953|president i USA
+John F. Kennedy|29.05.1917|20.01.1961|president i USA
+Lyndon B. Johnson|27.08.1908|22.11.1963|president i USA
+Richard Nixon|09.01.1913|20.01.1969|president i USA
+Gerald Ford|14.07.1913|09.08.1974|president i USA
+Jimmy Carter|01.10.1924|20.01.1977|president i USA
+Ronald Reagan|06.02.1911|20.01.1981|president i USA
+George H.W. Bush|12.06.1924|20.01.1989|president i USA
+Bill Clinton|19.08.1946|20.01.1993|president i USA
+George W. Bush|06.07.1946|20.01.2001|president i USA
+Barack Obama|04.08.1961|20.01.2009|president i USA
+Donald Trump|14.06.1946|20.01.2017|president i USA for første gang
+Joe Biden|20.11.1942|20.01.2021|president i USA
+Vladimir Putin|07.10.1952|07.05.2000|valgt president i Russland
+Emmanuel Macron|21.12.1977|14.05.2017|president i Frankrike
+Nelson Mandela|18.07.1918|10.05.1994|president i Sør-Afrika
+Winston Churchill|30.11.1874|10.05.1940|statsminister første gang
+Margaret Thatcher|13.10.1925|04.05.1979|statsminister
+Tony Blair|06.05.1953|02.05.1997|statsminister
+Angela Merkel|17.07.1954|22.11.2005|forbundskansler i Tyskland
+Adolf Hitler|20.04.1889|30.01.1933|rikskansler i Tyskland
+Christian Michelsen|15.03.1857|11.03.1905|statsminister
+Einar Gerhardsen|10.05.1897|25.06.1945|statsminister
+Per Borten|03.04.1913|12.10.1965|statsminister
+Trygve Bratteli|11.01.1910|17.03.1971|statsminister
+Odvar Nordli|03.11.1927|15.01.1976|statsminister
+Gro Harlem Brundtland|20.04.1939|04.02.1981|statsminister
+Kåre Willoch|03.10.1928|14.10.1981|statsminister
+Thorbjørn Jagland|05.11.1950|25.10.1996|statsminister
+Kjell Magne Bondevik|03.09.1947|17.10.1997|statsminister
+Jens Stoltenberg|16.03.1959|17.03.2000|statsminister
+Erna Solberg|24.02.1961|16.10.2013|statsminister
+Jonas Gahr Støre|25.08.1960|14.10.2021|statsminister
+Haakon 7.|03.08.1872|18.11.1905|konge i Norge
+Olav 5.|02.07.1903|21.09.1957|konge i Norge
+Dronning Elizabeth 2.|21.04.1926|06.02.1952|dronning
+Charles 3.|14.11.1948|08.09.2022|konge
+Dronning Victoria|24.05.1819|20.06.1837|dronning
+Dronning Margrethe 2.|16.04.1940|14.01.1972|dronning av Danmark
+Carl 16. Gustaf|30.04.1946|15.09.1973|konge av Sverige
+Pave Frans|17.12.1936|13.03.2013|pave
+Pave Johannes Paul 2.|18.05.1920|16.10.1978|pave

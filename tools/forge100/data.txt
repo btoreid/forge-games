@@ -1,0 +1,176 @@
+# laget av datasett (world-countries, city-timezones, periodic-table)
+@Verden|naboland
+Hvor mange land grenser Argentina til på land?|5
+Hvor mange land grenser Østerrike til på land?|8
+Hvor mange land grenser Belgia til på land?|4
+Hvor mange land grenser Bolivia til på land?|5
+Hvor mange land grenser Brasil til på land?|10
+Hvor mange land grenser Chile til på land?|3
+Hvor mange land grenser Colombia til på land?|5
+Hvor mange land grenser Ecuador til på land?|2
+Hvor mange land grenser Estland til på land?|2
+Hvor mange land grenser Etiopia til på land?|6
+Hvor mange land grenser Finland til på land?|3
+Hvor mange land grenser Hellas til på land?|4
+Hvor mange land grenser Ungarn til på land?|7
+Hvor mange land grenser Indonesia til på land?|3
+Hvor mange land grenser India til på land?|6
+Hvor mange land grenser Irak til på land?|6
+Hvor mange land grenser Iran til på land?|7
+Hvor mange land grenser Italia til på land?|6
+Hvor mange land grenser Kenya til på land?|5
+Hvor mange land grenser Latvia til på land?|4
+Hvor mange land grenser Litauen til på land?|4
+Hvor mange land grenser Luxembourg til på land?|3
+Hvor mange land grenser Mongolia til på land?|2
+Hvor mange land grenser Mexico til på land?|3
+Hvor mange land grenser Nederland til på land?|2
+Hvor mange land grenser Nigeria til på land?|4
+Hvor mange land grenser Peru til på land?|5
+Hvor mange land grenser Polen til på land?|7
+Hvor mange land grenser Portugal til på land?|1
+Hvor mange land grenser Romania til på land?|5
+Hvor mange land grenser Sverige til på land?|2
+Hvor mange land grenser Thailand til på land?|4
+Hvor mange land grenser Tyrkia til på land?|8
+Hvor mange land grenser Tanzania til på land?|8
+Hvor mange land grenser Ukraina til på land?|7
+Hvor mange land grenser USA til på land?|2
+Hvor mange land grenser Vietnam til på land?|3
+Hvor mange land grenser Sør-Afrika til på land?|6
+Hvor mange land grenser Zambia til på land?|8
+Hvor mange land grenser Tsjekkia til på land?|4
+Hvor mange land grenser Slovakia til på land?|5
+Hvor mange land grenser Paraguay til på land?|3
+Hvor mange land grenser Mali til på land?|7
+Hvor mange land grenser Laos til på land?|5
+Hvor mange land grenser Nepal til på land?|2
+@Verden|landkode
+Hvilken landkode har Sverige på telefonen?|46
+Hvilken landkode har Danmark på telefonen?|45
+Hvilken landkode har Storbritannia på telefonen?|44
+Hvilken landkode har Tyskland på telefonen?|49
+Hvilken landkode har Spania på telefonen?|34
+Hvilken landkode har Italia på telefonen?|39
+Hvilken landkode har Nederland på telefonen?|31
+Hvilken landkode har Belgia på telefonen?|32
+Hvilken landkode har Sveits på telefonen?|41
+Hvilken landkode har Østerrike på telefonen?|43
+Hvilken landkode har Polen på telefonen?|48
+Hvilken landkode har Hellas på telefonen?|30
+Hvilken landkode har Tyrkia på telefonen?|90
+Hvilken landkode har Egypt på telefonen?|20
+Hvilken landkode har Sør-Afrika på telefonen?|27
+Hvilken landkode har India på telefonen?|91
+Hvilken landkode har Kina på telefonen?|86
+Hvilken landkode har Sør-Korea på telefonen?|82
+Hvilken landkode har Thailand på telefonen?|66
+Hvilken landkode har Vietnam på telefonen?|84
+Hvilken landkode har Australia på telefonen?|61
+Hvilken landkode har New Zealand på telefonen?|64
+Hvilken landkode har Brasil på telefonen?|55
+Hvilken landkode har Argentina på telefonen?|54
+Hvilken landkode har Mexico på telefonen?|52
+Hvilken landkode har Ungarn på telefonen?|36
+@Verden|breddegrad
+Omtrent hvor mange grader nord for ekvator ligger Oslo?|60
+Omtrent hvor mange grader nord for ekvator ligger Stockholm?|59
+Omtrent hvor mange grader nord for ekvator ligger København?|56
+Omtrent hvor mange grader nord for ekvator ligger Reykjavik?|64
+Omtrent hvor mange grader nord for ekvator ligger London?|51
+Omtrent hvor mange grader nord for ekvator ligger Paris?|49
+Omtrent hvor mange grader nord for ekvator ligger Berlin?|53
+Omtrent hvor mange grader nord for ekvator ligger Roma?|42
+Omtrent hvor mange grader nord for ekvator ligger Madrid?|40
+Omtrent hvor mange grader nord for ekvator ligger Lisboa?|39
+Omtrent hvor mange grader nord for ekvator ligger Athen?|38
+Omtrent hvor mange grader nord for ekvator ligger Dublin?|53
+Omtrent hvor mange grader nord for ekvator ligger Wien?|48
+Omtrent hvor mange grader nord for ekvator ligger Praha?|50
+Omtrent hvor mange grader nord for ekvator ligger Warszawa?|52
+Omtrent hvor mange grader nord for ekvator ligger Moskva?|56
+Omtrent hvor mange grader nord for ekvator ligger Istanbul?|41
+Omtrent hvor mange grader nord for ekvator ligger Kairo?|30
+Omtrent hvor mange grader nord for ekvator ligger Tokyo?|36
+Omtrent hvor mange grader nord for ekvator ligger Beijing?|40
+Omtrent hvor mange grader nord for ekvator ligger Seoul?|38
+Omtrent hvor mange grader nord for ekvator ligger New Delhi?|29
+Omtrent hvor mange grader nord for ekvator ligger Bangkok?|14
+Omtrent hvor mange grader nord for ekvator ligger Hanoi?|21
+Omtrent hvor mange grader nord for ekvator ligger Manila?|15
+Omtrent hvor mange grader nord for ekvator ligger Singapore?|1
+Omtrent hvor mange grader nord for ekvator ligger New York?|41
+Omtrent hvor mange grader nord for ekvator ligger Los Angeles?|34
+Omtrent hvor mange grader nord for ekvator ligger Miami?|26
+Omtrent hvor mange grader nord for ekvator ligger Chicago?|42
+Omtrent hvor mange grader nord for ekvator ligger Mexico by?|19
+Omtrent hvor mange grader nord for ekvator ligger Havanna?|23
+Omtrent hvor mange grader nord for ekvator ligger Bogotá?|5
+Omtrent hvor mange grader nord for ekvator ligger Dubai?|25
+Omtrent hvor mange grader nord for ekvator ligger Teheran?|36
+Omtrent hvor mange grader nord for ekvator ligger Bagdad?|33
+Omtrent hvor mange grader nord for ekvator ligger Jerusalem?|32
+Omtrent hvor mange grader nord for ekvator ligger Kathmandu?|28
+Omtrent hvor mange grader nord for ekvator ligger Anchorage?|61
+Omtrent hvor mange grader nord for ekvator ligger Vancouver?|49
+Omtrent hvor mange grader nord for ekvator ligger Addis Abeba?|9
+Omtrent hvor mange grader nord for ekvator ligger Lagos?|6
+Omtrent hvor mange grader nord for ekvator ligger Tromsø?|70
+Omtrent hvor mange grader nord for ekvator ligger Trondheim?|63
+Omtrent hvor mange grader nord for ekvator ligger Bergen?|60
+Omtrent hvor mange grader sør for ekvator ligger Sydney?|34
+Omtrent hvor mange grader sør for ekvator ligger Cape Town?|34
+Omtrent hvor mange grader sør for ekvator ligger Buenos Aires?|35
+Omtrent hvor mange grader sør for ekvator ligger Rio de Janeiro?|23
+Omtrent hvor mange grader sør for ekvator ligger Lima?|12
+Omtrent hvor mange grader sør for ekvator ligger Wellington?|41
+Omtrent hvor mange grader sør for ekvator ligger Santiago de Chile?|33
+Omtrent hvor mange grader sør for ekvator ligger Johannesburg?|26
+@Naturvitenskap|atom
+Hvilket atomnummer har hydrogen?|1
+Hvilket atomnummer har helium?|2
+Hvilket atomnummer har litium?|3
+Hvilket atomnummer har karbon?|6
+Hvilket atomnummer har nitrogen?|7
+Hvilket atomnummer har oksygen?|8
+Hvilket atomnummer har fluor?|9
+Hvilket atomnummer har neon?|10
+Hvilket atomnummer har natrium?|11
+Hvilket atomnummer har magnesium?|12
+Hvilket atomnummer har aluminium?|13
+Hvilket atomnummer har silisium?|14
+Hvilket atomnummer har fosfor?|15
+Hvilket atomnummer har svovel?|16
+Hvilket atomnummer har klor?|17
+Hvilket atomnummer har argon?|18
+Hvilket atomnummer har kalium?|19
+Hvilket atomnummer har kalsium?|20
+Hvilket atomnummer har titan?|22
+Hvilket atomnummer har krom?|24
+Hvilket atomnummer har mangan?|25
+Hvilket atomnummer har jern?|26
+Hvilket atomnummer har kobolt?|27
+Hvilket atomnummer har nikkel?|28
+Hvilket atomnummer har kobber?|29
+Hvilket atomnummer har sink?|30
+Hvilket atomnummer har arsen?|33
+Hvilket atomnummer har brom?|35
+Hvilket atomnummer har krypton?|36
+Hvilket atomnummer har strontium?|38
+Hvilket atomnummer har sølv?|47
+Hvilket atomnummer har kadmium?|48
+Hvilket atomnummer har tinn?|50
+Hvilket atomnummer har jod?|53
+Hvilket atomnummer har xenon?|54
+Hvilket atomnummer har cesium?|55
+Hvilket atomnummer har barium?|56
+Hvilket atomnummer har wolfram?|74
+Hvilket atomnummer har platina?|78
+Hvilket atomnummer har gull?|79
+Hvilket atomnummer har kvikksølv?|80
+Hvilket atomnummer har bly?|82
+Hvilket atomnummer har radon?|86
+Hvilket atomnummer har radium?|88
+Hvilket atomnummer har thorium?|90
+Hvilket atomnummer har uran?|92
+Hvilket atomnummer har plutonium?|94

@@ -1,0 +1,855 @@
+# kategori og gruppe, så spørsmål|svar|forklaring
+@Kropp|kropp
+Hvor mange knokler er det i én fot, medregnet ankelen?|26
+Hvor mange ryggvirvler er det i brystdelen av ryggraden?|12
+Hvor mange frie ryggvirvler har mennesket i korsryggen?|5
+Hvor mange virvler er vokst sammen til korsbeinet hos en voksen?|5
+Hvor mange ryggvirvler regnes et nyfødt barn å ha?|33|Noen vokser senere sammen til korsbein og haleben.
+Hvor mange knokler består hodeskallen av, når øreknoklene ikke regnes med?|22
+Hvor mange ansiktsknokler har et menneske?|14
+Hvor mange øreknokler har et menneske til sammen i begge ører?|6
+Hvor mange kjønnskromosomer har en vanlig kroppscelle?|2
+Hvor mange kromosomer er det i en sædcelle?|23
+Hvor mange kamre har hjertet?|4
+Hvor mange par hjernenerver har et menneske?|12
+Hvor mange lapper har høyre lunge?|3
+Hvor mange lapper har venstre lunge?|2
+Hvor mange jeksler har en voksen med alle visdomstennene?|12
+Hvor mange hjørnetenner har et menneske?|4
+Hvor mange fortenner har en voksen?|8
+Hvor mange visdomstenner kan et menneske vanligvis få?|4
+Hvor mange kromosomer har en person med Downs syndrom?|47
+Hvor mange grader celsius er normal kroppstemperatur, avrundet?|37
+Omtrent hvor mange prosent av hjernen er vann?|75
+Omtrent hvor mange prosent av kroppens energi bruker hjernen i hvile?|20
+Omtrent hvor mange prosent av lufta vi puster ut, er oksygen?|16
+Omtrent hvor mange prosent av blodvolumet er blodceller?|45
+Omtrent hvor mange prosent av verdens befolkning er venstrehendt?|10
+Omtrent hvor mange prosent av nordmenn har blodtype A?|48
+Omtrent hvor mange prosent av nordmenn har blodtype 0?|40
+Omtrent hvor mange prosent av nordmenn har blodtype B?|8
+Omtrent hvor mange prosent av nordmenn har blodtype AB?|4
+Omtrent hvor mange prosent av nordmenn er Rh-positive?|85
+Omtrent hvor mange prosent av kroppsvekten til en nyfødt er vann?|75
+Omtrent hvor mange prosent av tannemaljen er mineraler?|96
+Omtrent hvor mange centimeter lang er en nyfødt baby i Norge?|50
+Omtrent hvor mange centimeter er omkretsen på hodet til en nyfødt?|35
+Omtrent hvor mange gram proteiner er det i én liter blodplasma?|70
+Omtrent hvor mange ganger slår hjertet i minuttet hos en voksen i hvile?|70
+Omtrent hvor mange ganger puster en voksen i minuttet i hvile?|14
+Omtrent hvor mange dager er en vanlig menstruasjonssyklus?|28
+I hvilken svangerskapsuke gjøres den vanlige ultralyden i Norge, omtrent?|18|Uke 17 til 19.
+Hvor mange uker går det før et foster regnes som fullbårent?|37
+Hvor mange aminosyrer er kroppens proteiner bygd av?|20
+Hvor mange liter blod har en voksen omtrent?|5
+Omtrent hvor mange liter luft er det plass til i lungene?|6
+Omtrent hvor mange desibel er vanlig samtale?|60
+Hvor mange kjente vitaminer regner man at mennesket trenger?|13
+Hvor mange melkejeksler har et barn med fullt melketannsett?|8
+@Dyr|dyr
+Hvor mange bein har en edderkopp?|8
+Hvor mange bein har et insekt?|6
+Hvor mange armer har en vanlig sjøstjerne?|5
+Hvor mange øyne har en bie?|5|To store fasettøyne og tre små punktøyne.
+Hvor mange mager har en ku, når man teller magekamrene?|4
+Hvor mange spener har en ku?|4
+Hvor mange tenner har en hest av hannkjønn, vanligvis?|40
+Hvor mange tenner har en gris?|44
+Hvor mange tenner har en ulv?|42
+Hvor mange tenner har en kanin?|28
+Hvor mange tenner har en ku?|32
+Hvor mange tenner har en løve?|30
+Hvor mange tenner har en rotte?|16
+Hvor mange fortenner har en ku i overkjeven?|0|Den har en hard plate i stedet.
+Hvor mange kromosomer har en katt?|38
+Hvor mange kromosomer har en gris?|38
+Hvor mange kromosomer har en ku?|60
+Hvor mange kromosomer har en sau?|54
+Hvor mange kromosomer har en geit?|60
+Hvor mange kromosomer har et esel?|62
+Hvor mange kromosomer har et muldyr?|63
+Hvor mange kromosomer har en høne?|78
+Hvor mange kromosomer har en kanin?|44
+Hvor mange kromosomer har en husmus?|40
+Hvor mange kromosomer har en rotte?|42
+Hvor mange kromosomer har en gorilla?|48
+Hvor mange kromosomer har en bananflue?|8
+Hvor mange kromosomer har en rødrev?|34
+Hvor mange kromosomer har en elefant?|56
+Omtrent hvor mange dager går en katt drektig?|65
+Omtrent hvor mange dager går en mus drektig?|20
+Omtrent hvor mange dager går en rotte drektig?|22
+Omtrent hvor mange dager går en hamster drektig?|16
+Omtrent hvor mange dager går et marsvin drektig?|65
+Omtrent hvor mange dager går et ekorn drektig?|38
+Omtrent hvor mange dager går en ulv drektig?|63
+Omtrent hvor mange dager går en rødrev drektig?|52
+Omtrent hvor mange måneder går en ku drektig?|9
+Omtrent hvor mange måneder går en hest drektig?|11
+Omtrent hvor mange måneder går en sjiraff drektig?|15
+Omtrent hvor mange dager ligger egget til en and til ruging?|28
+Omtrent hvor mange dager ruger en kjøttmeis?|14
+Omtrent hvor mange dager ruger en due?|18
+Omtrent hvor mange dager ruger en havørn?|38
+Omtrent hvor mange dager ruger en keiserpingvin?|64
+Hvor mange dager bruker en bie fra egg til ferdig arbeider?|21
+Hvor mange dager bruker en biedronning fra egg til ferdig dronning?|16
+Hvor mange kilometer i timen kan en rev løpe, omtrent?|50
+Hvor mange kilometer i timen kan en elg løpe, omtrent?|56
+Hvor mange kilometer i timen kan en struts løpe, omtrent?|70
+Hvor mange kilometer i timen kan en veddeløpshest galoppere, omtrent?|70
+Hvor mange kilometer i timen kan en mynde løpe, omtrent?|70
+Hvor mange kilometer i timen kan en huskatt løpe, omtrent?|48
+Hvor mange kilometer i timen kan en løve løpe, omtrent?|80
+Hvor mange kilometer i timen kan en flodhest løpe, omtrent?|30
+Hvor mange kilometer i timen kan en isbjørn løpe, omtrent?|40
+Hvor mange kilometer i timen kan en afrikansk elefant løpe, omtrent?|40
+Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?|55
+Omtrent hvor mange centimeter lang er tunga til en sjiraff?|50
+Omtrent hvor mange ganger i sekundet slår en kolibri av en vanlig liten art med vingene?|50
+Omtrent hvor mange centimeter lang er en lundefugl?|28
+Omtrent hvor mange kilo kan en ulvehann i Norge veie?|50
+Omtrent hvor mange kilo veier en gaupehann?|22
+Hvor mange tær har en vanlig katt til sammen?|18
+Hvor mange tær har en struts på hver fot?|2
+Hvor mange tær har en hest på hver fot?|1
+Hvor mange tær har et neshorn på hver fot?|3
+Hvor mange horn har et hvitt neshorn?|2
+Hvor mange pukler har en dromedar?|1
+Hvor mange arter pingviner regner man vanligvis med at det finnes?|18
+Hvor mange arter bjørn finnes det i verden?|8
+Hvor mange arter flodhest finnes det?|2
+Hvor mange arter av neshorn finnes det?|5
+Hvor mange arter store aper regnes det nå med i slekten orangutang?|3
+Hvor mange slangearter lever vilt på det norske fastlandet?|3|Hoggorm, buorm og slettsnok.
+Hvor mange arter hjortedyr lever vilt på det norske fastlandet, når dåhjort ikke regnes med?|4|Elg, hjort, rådyr og rein.
+Hvor mange store rovdyr regner norsk forvaltning med, når kongeørna ikke telles?|4|Bjørn, ulv, jerv og gaupe.
+Hvor mange liter melk gir ei norsk ku omtrent per dag?|25
+Omtrent hvor mange år kan en ara (papegøye) bli i fangenskap?|60
+Omtrent hvor mange år kan en asiatisk elefant bli?|60
+Omtrent hvor mange år blir en hest vanligvis?|27
+Omtrent hvor mange år blir en innekatt vanligvis?|15
+Omtrent hvor mange dager lever en arbeiderbie om sommeren?|40
+Omtrent hvor mange prosent av dyreartene er virvelløse dyr?|97
+Omtrent hvor mange prosent av kostholdet til en panda er bambus?|99
+Omtrent hvor mange prosent av en manet er vann?|95
+Omtrent hvor mange timer i døgnet sover en koala?|20
+Omtrent hvor mange timer i døgnet sover en løve?|20
+Omtrent hvor mange timer i døgnet sover en katt?|14
+Omtrent hvor mange timer i døgnet sover en hest?|3
+Omtrent hvor mange meter lang kan en blåhval bli?|30
+Omtrent hvor mange meter lang kan en spermhval bli?|18
+Omtrent hvor mange meter høy kan en sjiraff bli?|6
+@Mat og drikke|matvann
+Omtrent hvor mange prosent av et eple er vann?|86
+Omtrent hvor mange prosent av en appelsin er vann?|87
+Omtrent hvor mange prosent av en banan er vann?|75
+Omtrent hvor mange prosent av en tomat er vann?|95
+Omtrent hvor mange prosent av jordbær er vann?|91
+Omtrent hvor mange prosent av en gulrot er vann?|88
+Omtrent hvor mange prosent av isbergsalat er vann?|96
+Omtrent hvor mange prosent av brokkoli er vann?|89
+Omtrent hvor mange prosent av druer er vann?|81
+Omtrent hvor mange prosent av blåbær er vann?|84
+Omtrent hvor mange prosent av rå løk er vann?|89
+Omtrent hvor mange prosent av en avokado er vann?|73
+Omtrent hvor mange prosent av paprika er vann?|93
+Omtrent hvor mange prosent av ananas er vann?|86
+Omtrent hvor mange prosent av sjampinjong er vann?|92
+Omtrent hvor mange prosent av helt egg er vann?|76
+Omtrent hvor mange prosent av kylling uten skinn er vann?|75
+Omtrent hvor mange prosent av laks er vann?|65
+Omtrent hvor mange prosent av torsk er vann?|81
+Omtrent hvor mange prosent av helmelk er vann?|88
+Omtrent hvor mange prosent av honning er vann?|17
+Omtrent hvor mange prosent av brød er vann?|37
+Omtrent hvor mange prosent av rosiner er vann?|15
+Omtrent hvor mange prosent av erter er vann?|79
+Omtrent hvor mange prosent av squash er vann?|95
+Omtrent hvor mange prosent av øl er vann?|92
+@Mat og drikke|matfett
+Omtrent hvor mange prosent fett er det i mandler?|50
+Omtrent hvor mange prosent fett er det i valnøtter?|65
+Omtrent hvor mange prosent fett er det i peanøtter?|49
+Omtrent hvor mange prosent fett er det i makadamianøtter?|76
+Omtrent hvor mange prosent fett er det i potetgull?|33
+Omtrent hvor mange prosent fett er det i melkesjokolade?|32
+Omtrent hvor mange prosent fett er det i ekte majones?|79
+Omtrent hvor mange prosent fett er det i vanlig kremfløte?|37
+Omtrent hvor mange prosent fett er det i vanlig Norvegia?|27
+Omtrent hvor mange prosent fett er det i vanlig seterrømme?|35
+Omtrent hvor mange prosent fett er det i avokado?|15
+Omtrent hvor mange prosent fett er det i oppdrettslaks?|15
+Omtrent hvor mange prosent fett er det i bacon?|35
+Omtrent hvor mange prosent fett er det i parmesan?|29
+Omtrent hvor mange prosent fett er det i matolje?|100
+Omtrent hvor mange prosent fett er det i helt egg?|10
+Hvor mange prosent fett får vanlig karbonadedeig høyst ha?|6
+Hvor mange prosent fett er det i vanlig kjøttdeig av storfe, omtrent?|14
+@Mat og drikke|matsukker
+Omtrent hvor mange prosent sukker er det i ketchup?|22
+Omtrent hvor mange prosent sukker er det i melkesjokolade?|52
+Omtrent hvor mange prosent sukker er det i Nutella?|56
+Omtrent hvor mange prosent sukker er det i honning?|80
+Omtrent hvor mange prosent sukker er det i rosiner?|60
+Omtrent hvor mange prosent sukker er det i vanlig Coca-Cola?|11
+Omtrent hvor mange gram sukker er det i en halvliter Coca-Cola?|53
+Omtrent hvor mange prosent sukker er det i en moden banan?|12
+Omtrent hvor mange prosent sukker er det i druer?|16
+Omtrent hvor mange prosent protein er det i kyllingfilet?|23
+Omtrent hvor mange prosent protein er det i helt egg?|12
+Omtrent hvor mange prosent protein er det i tørrfisk?|78
+Omtrent hvor mange prosent karbohydrater er det i ukokt hvit ris?|79
+Omtrent hvor mange prosent karbohydrater er det i ukokt pasta?|71
+Omtrent hvor mange kilokalorier er det i et middels stort egg?|78
+Omtrent hvor mange kilokalorier er det i 100 gram appelsin?|47
+Omtrent hvor mange kilokalorier er det i 100 gram eple?|52
+Omtrent hvor mange kilokalorier er det i 100 gram poteter?|77
+Omtrent hvor mange kilokalorier er det i 100 gram gulrot?|41
+Omtrent hvor mange kilokalorier er det i 100 gram jordbær?|32
+Omtrent hvor mange kilokalorier er det i 100 gram banan?|89
+Omtrent hvor mange kilokalorier er det i 100 gram agurk?|15
+Omtrent hvor mange kilokalorier er det i 100 gram helmelk?|63
+@Mat og drikke|mat
+Omtrent hvor mange gram veier et egg i størrelse M?|58
+Hvor mange prosent alkohol har Baileys?|17
+Hvor mange prosent alkohol har Jägermeister?|35
+Hvor mange prosent alkohol har Løiten Linie, avrundet?|42
+Hvor mange prosent alkohol har Captain Morgan Spiced Gold?|35
+Hvor mange prosent alkohol har Jack Daniel's Old No. 7 i Europa?|40
+Hvor mange prosent alkohol har Cointreau?|40
+Hva er høyeste alkoholprosent i drikke man lovlig kan selge i Norge?|60
+Hvor mange prosent alkohol har Aperol i Norge?|11
+Hvor mange prosent alkohol har vanlig portvin, omtrent?|20
+Hvor mange centiliter er det i en vanlig vinflaske?|75
+Hvor mange centiliter er det i en vanlig brusboks i Norge?|33
+Hvor mange flasker champagne går det i en Nebukadnesar-flaske?|20
+Hvor mange vanlige vinflasker rommer en Balthazar?|16
+Hvor mange vanlige vinflasker rommer en Jeroboam champagne?|4
+Hvor mange milliliter er det i en spiseskje?|15
+Hvor mange teskjeer går det i en desiliter?|20
+Hvor mange kvikklunsj-striper er det i en vanlig Kvikk Lunsj?|4
+Hvor mange grader celsius anbefales kjernetemperaturen på medium rare biff, omtrent?|55
+Ved hvor mange grader celsius bør væsken til bolledeig med fersk gjær være?|37
+Ved hvor mange grader celsius smelter kakaosmør, omtrent?|34
+Ved hvor mange grader pasteuriseres melk vanligvis i 15 sekunder?|72
+Omtrent hvor mange milligram koffein er det i en liten boks Red Bull på 25 cl?|80
+Omtrent hvor mange milligram koffein er det i en enkel espresso?|65
+Omtrent hvor mange milligram koffein er det i en halvliter Coca-Cola?|50
+Hvor mange krydder og urter sier KFC at det er i oppskriften?|11
+Hvor mange varianter lover Heinz på etiketten?|57
+@Naturvitenskap|vitenskap
+Hvor mange planeter er det i solsystemet?|8
+Hvor mange måner har Mars?|2
+Hvor mange måner har Venus?|0
+Hvor mange store galileiske måner har Jupiter?|4
+Omtrent hvor mange timer varer et døgn på Jupiter?|10
+Omtrent hvor mange timer varer et døgn på Saturn?|11
+Omtrent hvor mange timer varer et døgn på Neptun?|16
+Omtrent hvor mange timer varer et soldøgn på Mars, avrundet?|25
+Omtrent hvor mange ganger så stor masse har jorda som månen?|81
+Omtrent hvor mange ganger så bred som jorda er Jupiter?|11
+Omtrent hvor mange ganger så tung som jorda er Saturn?|95
+Hvor mange prosent av vekten din på jorda ville en vekt vist på Merkur?|38
+Hvor mange prosent av vekten din på jorda ville en vekt vist på Venus?|91
+Omtrent hvor mange år bruker Jupiter på én runde rundt sola?|12
+Omtrent hvor mange prosent av sola er hydrogen, målt i masse?|73
+Omtrent hvor mange prosent av sola er helium, målt i masse?|25
+Hvor mange stjernebilder er det i dyrekretsen, etter vanlig regning?|12
+Hvor mange offisielle stjernebilder finnes det?|88
+Omtrent hvor mange minutter bruker Den internasjonale romstasjonen på én runde rundt jorda?|92
+Omtrent hvor mange ganger i døgnet går Den internasjonale romstasjonen rundt jorda?|16
+Hvor mange mennesker har gått på månen?|12
+Hvor mange dager tok hele turen med Apollo 11, avrundet?|8
+Omtrent hvor mange prosent av atmosfæren på Mars er karbondioksid?|95
+Omtrent hvor mange prosent av atmosfæren på Venus er karbondioksid?|96
+Omtrent hvor mange prosent av jordskorpa er oksygen, målt i masse?|46
+Omtrent hvor mange prosent av jordskorpa er silisium, målt i masse?|28
+Omtrent hvor mange prosent av jordas vann er saltvann?|97
+Omtrent hvor mange prosent av jordas overflate dekkes av Stillehavet?|32
+Omtrent hvor mange prosent av jordas ferskvann ligger i Antarktis? Tallet gjelder isen der.|61
+Omtrent hvor mange promille salt er det i havvann?|35
+Omtrent hvor mange kilometer tykk er jordskorpa under kontinentene, i snitt?|35
+Omtrent hvor mange kilometer opp slutter troposfæren over Norge?|10
+Hvor mange kilometer opp begynner verdensrommet ved Kármán-linja?|100
+Hvor på Mohs hardhetsskala ligger diamant?|10
+Hvor mange fargestriper regner man vanligvis med i regnbuen?|7
+Hvor mange SI-grunnenheter finnes det?|7
+Hva er pH-verdien til rent vann ved 25 grader?|7
+Hvor mange atomer er det i et vannmolekyl?|3
+Hvor mange atomer er det i et molekyl druesukker (glukose)?|24
+Hvor mange atomer er det i et molekyl vanlig sukker (sukrose)?|45
+Hvor mange atomer er det i et molekyl alkohol (etanol)?|9
+Hvor mange atomer er det i et molekyl koffein?|24
+Hvor mange karbonatomer er det i det fotballformede molekylet buckminsterfulleren?|60
+Hvor mange perioder (rader) har periodesystemet?|7
+Hvor mange grupper (kolonner) har periodesystemet?|18
+Hvor mange grunnstoffer er flytende ved 20 grader?|2|Kvikksølv og brom.
+Ved omtrent hvor mange grader celsius smelter gallium?|30
+Ved omtrent hvor mange grader celsius smelter natrium?|98
+Ved omtrent hvor mange grader celsius smelter kalium?|63
+Ved omtrent hvor mange grader celsius koker metanol?|65
+Ved omtrent hvor mange grader celsius koker aceton?|56
+Ved omtrent hvor mange grader celsius smelter bivoks?|63
+Omtrent hvor mange prosent av lyset fra sola reflekterer nysnø?|85
+Omtrent hvor mange grader står solskiva midt på dagen i Oslo ved midtsommer over horisonten?|53|53,5 grader.
+Omtrent hvor mange grader over horisonten står sola midt på dagen i Oslo ved vintersolverv?|7
+Hvor mange grader nord ligger polarsirkelen, avrundet?|67|66,6 grader.
+Hvor mange grader nord ligger Krepsens vendekrets, avrundet?|23
+Hvor mange bokstaver bruker DNA-koden?|4
+Hvor mange kodoner (tre-bokstavsord) finnes i den genetiske koden?|64
+Hvor mange hjørner har en vanlig terning?|8
+Hvor mange kanter har en terning?|12
+Hvor mange sider har et ikosaeder?|20
+Hvor mange sider har et dodekaeder?|12
+Hvor mange femkanter er det på en klassisk svart-hvit fotball?|12
+Hvor mange sekskanter er det på en klassisk svart-hvit fotball?|20
+Hvor mange sømhjørner har en klassisk svart-hvit fotball?|60
+Hvor mange kanter har en klassisk svart-hvit fotball?|90
+Hvor mange kjente platonske legemer finnes det?|5
+Hvor mange bit er det i en byte?|8
+Hvor mange nivåer har Beauforts vindskala over null?|12
+Hvor mange meter per sekund må vinden minst være for full orkan, avrundet?|33
+Hvor mange meter per sekund starter liten kuling på, avrundet?|11
+@Norge|norgefakta
+Hvor mange fylker hadde Norge fra 2020 til 2023?|11
+Hvor mange fylker hadde Norge før 2018?|19
+Hvor mange prosent stemte nei til EU i Norge i 1994, avrundet?|52
+Hvor mange kvinner deltok da Riksforsamlingen på Eidsvoll laget Grunnloven?|0
+Hvor mange kilometer lang er Flåmsbana, avrundet?|20
+Hvor mange tuneller har Flåmsbana?|20
+Hvor mange kilometer lang er Drammensfjorden, omtrent?|30
+Hvor mange kilometer lang er Atlanterhavsveien, avrundet?|8
+Hvor mange kilometer lang er Romeriksporten, avrundet?|15
+Hvor mange kilometer lang er Follobanens tunnel, Blixtunnelen, avrundet?|20
+Hvor mange kilometer lang er Ryfylketunnelen, avrundet?|14
+Omtrent hvor mange meter høyt er rådhuset i Oslo?|66
+Hvor mange meter høy er Vigelands Monolitten med figurene, avrundet?|14
+Hvor mange mil er det omtrent mellom Oslo og Bergen med bil?|46
+Hvor mange mil er det omtrent mellom Oslo og Trondheim med bil?|49
+Hvor mange mil er det omtrent mellom Oslo og Kristiansand med bil?|32
+Hvor mange mil er det omtrent mellom Oslo og Lillehammer med bil?|18
+Hvor mange mil er det omtrent mellom Oslo og Stockholm med bil?|52
+Hvor mange mil er det omtrent mellom Oslo og Göteborg med bil?|29
+Hvor mange mil er det omtrent mellom Bergen og Stavanger med bil og ferge?|21
+Hvor mange kilometer er det omtrent mellom Oslo og Drammen med bil?|43
+Hvor mange kilometer er det omtrent mellom Oslo og Fredrikstad med bil?|93
+Hvor mange kilometer er det omtrent mellom Oslo og Moss med bil?|60
+Hvor mange kilometer er det omtrent mellom Oslo og Gardermoen med bil?|48
+Hvor mange kilometer er det omtrent mellom Stavanger og Haugesund med bil og ferge?|82
+Hvor mange minutter bruker Flytoget fra Oslo S til lufthavnen når det kjører raskest?|19
+Hvor mange valgdistrikter er Norge delt inn i ved stortingsvalg?|19
+Hvor mange utjevningsmandater er det på Stortinget?|19
+Hvor mange prosent er sperregrensen ved stortingsvalg?|4
+Hvor gammel må man være for å kjøpe brennevin i Norge?|20
+Hvor gammel må man være for å kjøre moped i Norge?|16
+Hvor gammel må man være for å øvelseskjøre med bil i Norge?|16
+Hvor gammel må man være for å bli straffet i Norge?|15
+Hvor gammel måtte man vanligvis være for å få full alderspensjon i Norge før pensjonsreformen?|67
+Fra hvilken alder kan man tidligst ta ut alderspensjon etter pensjonsreformen i 2011?|62
+Hvor mange prosent er momsen på mat i Norge?|15
+Hvor mange prosent feriepenger har man etter ferieloven når man har fem uker ferie?|12
+Hvor mange virkedager ferie gir ferieloven, når lørdager regnes med?|25
+Hvor mange offisielle røde dager har Norge i året, når vanlige søndager som første påskedag og første pinsedag regnes med?|12
+Hvor mange stortingspresidenter er det i presidentskapet, medregnet visepresidentene?|6
+Hvor mange medlemmer har Den norske Nobelkomite?|5
+Hvor mange dommere er det i norsk Høyesterett, når justitiarius regnes med?|20
+Hvor mange år satt Einar Gerhardsen som statsminister til sammen, avrundet?|17
+Hvor mange år var Gro Harlem Brundtland statsminister til sammen, avrundet?|10
+Hvor mange år satt Haakon 7. som konge?|51
+Hvor mange år satt Olav 5. som konge?|33
+Hvor mange medaljer vant Norge i vinter-OL i 2022?|37
+Hvor mange gull vant Norge i vinter-OL i 2018?|14
+Hvor mange gull vant Norge i vinter-OL på Lillehammer?|10
+Hvor mange gull vant Bjørn Dæhlie i OL?|8
+Hvor mange OL-medaljer vant Bjørn Dæhlie?|12
+Hvor mange OL-gull vant Marit Bjørgen?|8
+Hvor mange VM-gull vant Marit Bjørgen?|18
+Hvor mange OL-medaljer vant Ole Einar Bjørndalen?|13
+Hvor mange land hadde Norge grense mot på land i 2025?|3
+Hvilket nummer har europaveien mellom Oslo og Bergen over Filefjell?|16
+Hvilket nummer har europaveien mellom Oslo og Kristiansand?|18
+Hvor mange vers har «Ja, vi elsker»?|8
+Hvor mange kilometer i timen er fartsgrensen utenfor tettbygd strøk når ikke annet er skiltet?|80
+Hvor mange kilometer i timen kan en vanlig norsk moped lovlig kjøre?|45
+Hvor mange kilometer i timen gir en elsykkel hjelp opp til?|25
+Hvor mange år varte unionen mellom Norge og Sverige?|91
+Hvor mange prosent stemte for å velge prins Carl til norsk konge i 1905, avrundet?|79
+Hvor mange ganger har Norge vunnet Eurovision?|3
+Hvilket nummer er siste luke i julekalenderen?|24
+@Verden|verdenfakta
+Hvor mange fylkeslignende provinser har Nederland?|12
+Hvor mange autonome regioner har Spania?|17
+Hvor mange regioner har Italia?|20
+Hvor mange provinser har Argentina?|23
+Hvor mange delstater har Mexico, når hovedstaden ikke regnes med?|31
+Hvor mange delstater har Brasil, når føderaldistriktet ikke regnes med?|26
+Hvor mange delstater har India?|28
+Hvor mange delstater har Australia, når territoriene ikke regnes med?|6
+Hvor mange delstater har Nigeria?|36
+Hvor mange delstater har Østerrike?|9
+Hvor mange delstater har Malaysia?|13
+Hvor mange fylker (län) hadde Sverige før sammenslåingene i 1997 og 1998?|24
+Hvor mange regioner har Danmark?|5
+Hvor mange counties er det på hele øya Irland?|32
+Hvor mange bydeler (arrondissementer) har Paris?|20
+Hvor mange boroughs har London, når City of London ikke regnes med?|32
+Hvor mange bydeler har New York?|5
+Hvor mange bydeler har Berlin?|12
+Hvor mange bydeler har Wien?|23
+Hvor mange bydeler har Oslo, når Sentrum og Marka ikke regnes med?|15
+Hvor mange stjerner er det i det kinesiske flagget?|5
+Hvor mange stjerner er det i det australske flagget?|6
+Hvor mange stjerner er det i det newzealandske flagget?|4
+Hvor mange stjerner er det i delstaten Alaskas flagg?|8
+Hvor mange eiker har hjulet i det indiske flagget?|24
+Hvor mange striper har flagget til Malaysia?|14
+Hvor mange striper har det greske flagget?|9
+Hvor mange stråler har sola i flagget til Argentina?|32
+Hvor mange takker har lønnebladet i Canadas flagg?|11
+Hvor mange faste medlemmer har FNs sikkerhetsråd?|5
+Hvor mange medlemsland har FNs sikkerhetsråd til sammen?|15
+Hvor mange land bruker euro som medlem av eurosonen etter at Bulgaria kom med i 2026?|21
+Hvor mange land var med på å stifte NATO i 1949?|12
+Hvor mange land var med på å stifte EU-forløperen EF i 1957?|6
+Hvor mange land er med i Den arabiske liga?|22
+Hvor mange land er med i Samveldet av nasjoner?|56
+Hvor mange land er medlemmer av Europarådet etter at Russland ble utestengt i 2022?|46
+Hvor mange land er medlemmer av OECD etter at Costa Rica kom med i 2021?|38
+Hvor mange land er helt omringet av Sør-Afrika?|1
+Hvor mange land grenser til Kaspihavet?|5
+Hvor mange land renner Donau gjennom eller langs?|10
+Hvor mange land ligger på Den iberiske halvøya, når Gibraltar ikke regnes med?|3|Spania, Portugal og Andorra.
+Hvor mange land ligger i Sør-Amerika?|12
+Hvor mange land i verden begynner på Q på norsk?|1
+Hvor mange tidssoner har Russland?|11
+Omtrent hvor mange kilometer er det over Gibraltarstredet på det smaleste?|14
+Omtrent hvor mange kilometer er det over Den engelske kanal på det smaleste?|33
+Omtrent hvor mange kilometer bredt er Beringstredet på det smaleste?|85
+Omtrent hvor mange kilometer er det over land på det smaleste i Panama?|50
+Omtrent hvor mange meter over vannet er veibanen på Golden Gate-broen?|67
+Omtrent hvor mange meter høyt er det skjeve tårnet i Pisa?|56
+Omtrent hvor mange meter høyt er klokketårnet Big Ben (Elizabeth Tower)?|96
+Omtrent hvor mange meter høy er Triumfbuen i Paris?|50
+Omtrent hvor mange meter høyt er Taj Mahal?|73
+Omtrent hvor mange meter høy er Brandenburger Tor?|26
+Omtrent hvor mange meter høyt er Colosseum?|48
+Omtrent hvor mange meter høy er Operahuset i Sydney?|65
+Omtrent hvor mange meter høy er Kristus-statuen i Rio, uten sokkelen?|30
+Omtrent hvor mange meter høye er tårnene på Notre-Dame i Paris?|69
+Omtrent hvor mange meter lang er sfinksen i Giza?|73
+Omtrent hvor mange meter høy er sfinksen i Giza?|20
+Hvor mange søyler har Parthenon i ytterrekken?|46
+Omtrent hvor mange prosent av Danmark er dyrket mark?|60
+Omtrent hvor mange prosent av Finland er dekket av skog?|74
+Omtrent hvor mange prosent av Sverige er dekket av skog?|69
+Omtrent hvor mange prosent av Island er dekket av isbreer?|11
+Omtrent hvor mange prosent av Grønland er dekket av is?|80
+Omtrent hvor mange prosent av Nederland ligger under havnivå?|26
+Omtrent hvor mange prosent av Egypt er ørken?|95
+Omtrent hvor mange prosent av jordas landareal ligger i Asia?|30
+Omtrent hvor mange prosent av jordas landareal ligger i Afrika?|20
+Omtrent hvor mange prosent av jordas landareal er Antarktis?|9
+Omtrent hvor mange prosent av jordas landareal er dekket av skog?|31
+Omtrent hvor mange prosent av verdens befolkning bor i Asia?|59
+Omtrent hvor mange prosent av verdens befolkning bor i Afrika?|19
+Omtrent hvor mange prosent av verdens befolkning bor i Europa?|9
+Omtrent hvor mange prosent av verdens befolkning bor i byer?|57
+Omtrent hvor mange prosent av regnskogen i Amazonas ligger i Brasil?|60
+Hvor mange år gammel må man være for å kjøpe alkohol i USA?|21
+Hvor gammel må man være for å stille til valg i Senatet i USA?|30
+Hvor gammel må man være for å stille til valg i Representantenes hus i USA?|25
+Hvor mange tillegg (amendments) har USAs grunnlov?|27
+Hvor mange dommere er det i USAs høyesterett?|9
+Hvor mange valgmenn har California etter folketellingen i 2020?|54
+Hvor mange valgmenn har Texas etter folketellingen i 2020?|40
+Hvor mange valgmenn har Florida etter folketellingen i 2020?|30
+Hvor mange år har en president i USA i én periode?|4
+Hvilket nummer i rekken av USAs presidenter var Barack Obama?|44
+Hvilket nummer i rekken av USAs presidenter var John F. Kennedy?|35
+Hvilket nummer i rekken av USAs presidenter var Abraham Lincoln?|16
+Hvilket nummer i rekken av USAs presidenter var Richard Nixon?|37
+Hvilket nummer i rekken av USAs presidenter var Ronald Reagan?|40
+Hvilket nummer i rekken av USAs presidenter var Franklin D. Roosevelt?|32
+Hvilket nummer i rekken av USAs presidenter var Bill Clinton?|42
+Hvilket nummer var Alaska i rekken av delstater som ble med i USA?|49
+Hvilket nummer har den kjente veien «Route» gjennom USA?|66
+Omtrent hvor mange kilometer langt er Bodensjøen?|63
+Omtrent hvor mange kilometer lang er Loch Ness, avrundet?|36
+Omtrent hvor mange kilometer lang er øya Manhattan?|22
+Omtrent hvor mange kilometer lang er Liechtenstein fra nord til sør?|25
+Hvor mange øyer hører til den greske øygruppen Dodekanesene, etter navnet?|12
+Hvor mange hoveddeler (atoller) er Maldivene naturlig delt i, omtrent?|26
+Hvor mange store øyer regnes som Hawaiis hovedøyer?|8
+Hvor mange bebodde øyer er det blant Kanariøyenes hovedøyer, medregnet La Graciosa?|8
+Hvor mange øyer har Færøyene?|18
+Hvor mange tårn har Tower Bridge?|2
+Hvor mange høyder er Roma etter tradisjonen bygd på?|7
+@Historie|histfakta
+Hvor mange år varte hundreårskrigen lenger enn 100 år?|16|1337 til 1453.
+Hvor mange år varte trettiårskrigen?|30
+Hvor mange dager varte Cubakrisen etter vanlig regning?|13
+Hvor mange dager varte seksdagerskrigen i 1967?|6
+Hvor mange minutter varte krigen mellom Storbritannia og Zanzibar i 1896, omtrent? Den regnes som verdens korteste.|38
+Hvor mange dager varte Falklandskrigen, omtrent?|74
+Hvor mange dager varte kampene i Norge i 1940 omtrent?|62
+Hvor mange år styrte dronning Victoria?|63
+Hvor mange år styrte Ludvig 14. Frankrike?|72
+Hvor mange år styrte Margaret Thatcher?|11
+Hvor mange år satt Angela Merkel som forbundskansler?|16
+Hvor mange år satt Fidel Castro som Cubas leder, omtrent?|49
+Hvor mange koner hadde Henrik 8.?|6
+Hvor mange av konene fikk Henrik 8. halshogd?|2
+Hvor mange var mannskapet på Kon-Tiki?|6
+Hvor mange nordmenn, medregnet Amundsen, var med helt fram til Sørpolen i 1911?|5
+Hvor mange hunder hadde Amundsen med da han startet fra Framheim mot Sørpolen?|52
+Hvor mange av de 52 hundene kom tilbake fra Amundsens tur til Sørpolen?|11
+Hvor mange dager tok Amundsens tur til Sørpolen og tilbake?|99
+Hvor mange skorsteiner hadde Titanic?|4
+Hvor mange livbåter hadde Titanic med?|20
+Hvor mange underverker hadde oldtiden?|7
+Hvor mange av oldtidens sju underverker står fortsatt?|1
+Hvilket nummer hadde den siste norske kongen som het Haakon?|7
+Hvor mange franske konger het Ludvig etter nummeret på den siste?|18
+Hvor mange paver har tatt navnet Johannes ifølge nummeret til den siste?|23
+Hvor mange teser hengte Luther opp?|95
+Hvor mange kolonier erklærte seg uavhengige og ble til USA?|13
+Hvor mange delstater var med i Sørstatene i Den amerikanske borgerkrigen?|11
+Hvor mange personer satt på tiltalebenken eller var tiltalt i hovedprosessen i Nürnberg?|24
+Hvor mange ble dømt til døden i hovedprosessen i Nürnberg?|12
+Hvor mange ble henrettet i Norge etter krigsoppgjøret, nordmenn og utlendinger til sammen?|37
+Hvor mange nordmenn ble henrettet etter landssvikoppgjøret?|25
+Hvor mange meter langt er Osebergskipet, avrundet?|22
+Hvor mange meter langt er Gokstadskipet, avrundet?|23
+Hvor gammel var Tutankhamon omtrent da han døde?|18
+Hvor gammel var Jeanne d'Arc omtrent da hun ble brent?|19
+Hvor gammel var Aleksander den store da han døde?|32
+Hvor gammel var Julius Cæsar da han ble drept?|55
+Hvor gammel var Kleopatra da hun døde?|39
+Hvor gammel var Neil Armstrong da han gikk på månen?|38
+Hvor gammel var Jurij Gagarin da han reiste ut i rommet?|27
+Hvor gammel var Malala da hun fikk fredsprisen?|17
+Hvor gammel var Martin Luther King da han fikk fredsprisen?|35
+Hvor gammel var Roald Amundsen da han nådde Sørpolen?|39
+Hvor gammel var Edmund Hillary da han nådde toppen av Mount Everest?|33
+Hvor gammel var Mark Zuckerberg da Facebook ble lansert?|19
+Hvor gammel var Bill Gates da Microsoft ble grunnlagt?|19
+Hvor mange streker og prikker er det til sammen i SOS på morse?|9
+@Kultur og spill|kultur
+Hvor mange kort er det i en kortstokk uten jokere?|52
+Hvor mange hjerterkort er det i en kortstokk?|13
+Hvor mange bildekort, altså knekt, dame og konge, er det i en kortstokk?|12
+Hvor mange kort er det i en vanlig tarotkortstokk?|78
+Hvor mange brikker har hver spiller i backgammon?|15
+Hvor mange trekanter er det på et backgammonbrett?|24
+Hvor mange brikker har hver spiller i dam på et brett med 8 ganger 8 ruter?|12
+Hvor mange brikker er det til sammen i Ludo?|16
+Hvor mange bønder er det i sjakk til sammen når partiet starter?|16
+Hvor mange lyse ruter er det på et sjakkbrett?|32
+Hvor mange tomter, stasjoner og verk kan kjøpes i Monopol?|28
+Hvor mange gater er det i Monopol?|22
+Hvor mange hus følger med i klassisk Monopol?|32
+Hvor mange hoteller følger med i klassisk Monopol?|12
+Hvor mange personer er mistenkt i klassisk Cluedo?|6
+Hvor mange rom er det i klassisk Cluedo, når midten av brettet ikke regnes med?|9
+Hvor mange land er det på brettet i Risk?|42
+Hvor mange ruter har et Sudoku-brett?|81
+Hvor mange oppgitte tall må et Sudoku minst ha for å få én løsning?|17
+Hvor mange brikker trengs på bordet i «Fire på rad» for å fylle brettet?|42
+Hvor mange tall er det på et norsk Lotto-kort å velge mellom?|34
+Hvor mange tall velger man mellom i Vikinglotto sin hovedrekke?|48
+Hvor mange kamper er det på en tippekupong?|12
+Hva er høyeste sum i Yatzy for full hus med vanlige fem terninger?|28
+Hva er maksimal poengsum på sjanse i vanlig Yatzy?|30
+Hvor mange poeng er bonusen i vanlig norsk Yatzy?|50
+Hvor mange poeng må man ha oppe for å få bonus i vanlig norsk Yatzy?|63
+Hvor mange poeng gir stor straight i vanlig norsk Yatzy?|20
+Hvor mange poeng gir liten straight i vanlig norsk Yatzy?|15
+Hvor mange strenger har en fiolin?|4
+Hvor mange strenger har en vanlig gitar?|6
+Hvor mange strenger har en mandolin?|8
+Hvor mange strenger har en vanlig bluegrass-banjo?|5
+Hvor mange strenger har en vanlig ukulele?|4
+Hvor mange hvite tangenter har et vanlig piano?|52
+Hvor mange pedaler har en stor konsertharpe?|7
+Hvor mange halvtoner er det i en oktav?|12
+Hvor mange linjer har et notesystem?|5
+Hvor mange fulle symfonier skrev Beethoven?|9
+Hvor mange symfonier skrev Mozart etter den tradisjonelle nummereringen?|41
+Hvor mange klaversonater skrev Beethoven?|32
+Hvor mange preludier og fuger er det i ett bind av Bachs «Das wohltemperierte Klavier», når hvert par teller som ett?|24
+Hvor mange medlemmer hadde ABBA?|4
+Hvor mange studioalbum ga The Beatles ut i Storbritannia, etter vanlig regning uten «Magical Mystery Tour»?|12
+Hvor mange musikere er det i en strykekvartett?|4
+Hvor mange noter får plass i en firefjerdedelstakt hvis alle er sekstendeler?|16
+Hvor mange bøker er det i Bibelen til sammen i den protestantiske utgaven?|66
+Hvor mange apostler hadde Jesus?|12
+Hvor mange bud er det i Bibelen etter vanlig regning?|10
+Hvor mange evangelier er det i Bibelen?|4
+Hvor mange dager varer fasten før påske etter tradisjonen, når søndager ikke regnes med?|40
+Hvor mange dager etter påske er Kristi himmelfartsdag, når første påskedag er dag null?|39
+Hvor mange dager etter første påskedag kommer første pinsedag?|49
+Hvor mange ganger om dagen ber muslimer etter vanlig regel?|5
+Hvor mange søyler har islam?|5
+Hvor mange armer har en menorah, tempellysestaken?|7
+Hvor mange lys, medregnet tjenerlyset, er det på en hanukkastake?|9
+Hvor mange bokstaver har det engelske alfabetet?|26
+Hvor mange bokstaver har det russiske alfabetet?|33
+Hvor mange bokstaver har det hebraiske alfabetet?|22
+Hvor mange bokstaver har det spanske alfabetet?|27
+Hvor mange bokstaver har det islandske alfabetet?|32
+Hvor mange tegn har den eldre runerekka?|24
+Hvor mange tegn har den yngre runerekka?|16
+Hvor mange vokaler har det norske alfabetet?|9
+Hvor mange konsonanter har det norske alfabetet?|20
+Hvor mange kasus har finsk?|15
+Hvor mange kasus har tysk?|4
+Hvor mange prikker har en full braillecelle i vanlig blindeskrift?|6
+Hvor mange stavelser er det i et haiku-dikt?|17
+Hvor mange linjer er det i en sonett?|14
+Hvor mange skuespill regner man vanligvis med at Shakespeare skrev, avrundet?|37
+Hvor mange bøker er det i Harry Potter-serien?|7
+Hvor mange bøker er det i Narnia-serien?|7
+Hvor mange dverger reiser sammen med Bilbo i «Hobbiten»?|13
+Hvor mange medlemmer har Ringens brorskap?|9
+Hvor mange ringer ble gitt til menneskene i «Ringenes herre»?|9
+Hvor mange ringer ble gitt til dvergene i «Ringenes herre»?|7
+Hvor mange røvere er det i eventyret om Ali Baba?|40
+Hvor mange dverger bor Snøhvit hos?|7
+Hvor mange av dvergene til Snøhvit har skjegg i Disney-filmen?|6
+Hvor mange røvere er det i Kardemomme by?|3
+Hvor mange bukker er det i eventyret om bukkene Bruse?|3
+Hvor mange tusen mil under havet reiser kaptein Nemo?|20
+Hvor mange Harry Potter-filmer er det?|8
+Hvor mange Oscar-priser vant «Ringenes herre: Atter en konge»?|11
+Hvor mange Oscar-priser vant «Ben-Hur»?|11
+Hvor mange Oscar-priser vant «La La Land»?|6
+Hvor mange Oscar-priser vant «Oppenheimer»?|7
+Hvor mange Oscar-priser vant «Schindlers liste»?|7
+Hvor mange Oscar-priser vant «Slumdog Millionaire»?|8
+Hvor mange Oscar-priser vant «Gravity»?|7
+Hvor mange Oscar-priser har Walt Disney vunnet, når alle priser og æresoscarer regnes med?|26
+Hvor mange Oscar-nominasjoner hadde Meryl Streep fått til og med 2024?|21
+Hvor mange Oscar-priser vant Katharine Hepburn?|4
+Hvor mange James Bond-filmer fra EON er kommet til og med «No Time to Die»?|25
+Hvor mange James Bond-filmer fra EON hadde Roger Moore i hovedrollen?|7
+Hvor mange James Bond-filmer hadde Daniel Craig i hovedrollen?|5
+Hvor mange norske Olsenbanden-filmer med voksne ble det laget?|14
+Hvor mange sesonger ble det laget av «Game of Thrones»?|8
+Hvor mange episoder ble det laget av «Game of Thrones»?|73
+Hvor mange episoder ble det laget av «Breaking Bad»?|62
+Hvor mange sesonger ble det laget av «Seinfeld»?|9
+Hvor mange sesonger ble det laget av «Skam»?|4
+Hvor mange episoder ble det laget av «The Sopranos»?|86
+Hvor mange episoder ble det laget av «Fawlty Towers»?|12
+Hvor mange episoder ble det laget av «Mad Men»?|92
+Hvor mange episoder ble det laget av «The Wire»?|60
+Hvor mange episoder ble det laget av «Sex and the City»?|94
+Hvor mange sesonger ble det laget av «How I Met Your Mother»?|9
+Hvor mange sesonger ble det laget av «The Big Bang Theory»?|12
+Hvor mange episoder ble det laget av «Fleabag»?|12
+Hvor mange spøkelser jager Pac-Man?|4
+Hvor mange ulike brikker finnes i Tetris?|7
+Hvilket nummer har Pikachu i Pokédexen?|25
+Hvor mange kort får hver spiller fra start i UNO?|7
+@Sport|sport
+Hvor mange minutter varer en vanlig fotballkamp uten tillegg?|90
+Hvor mange minutter varer en vanlig håndballkamp for voksne?|60
+Hvor mange minutter varer en ishockeykamp uten forlengning?|60
+Hvor mange minutter varer en basketkamp etter internasjonale regler?|40
+Hvor mange minutter varer en rugbykamp?|80
+Hvor mange minutter varer en innebandykamp for seniorer?|60
+Hvor mange spillere har et fotballag på banen?|11
+Hvor mange spillere har et rugby union-lag på banen?|15
+Hvor mange spillere har et rugby league-lag på banen?|13
+Hvor mange spillere har et ishockeylag på isen, medregnet keeperen?|6
+Hvor mange spillere har et håndballag på banen, medregnet keeperen?|7
+Hvor mange spillere har et volleyballag på banen?|6
+Hvor mange spillere har et basketlag på banen?|5
+Hvor mange spillere har et vannpololag i vannet, medregnet keeperen?|7
+Hvor mange spillere har et cricketlag?|11
+Hvor mange spillere har et baseballag ute når laget forsvarer?|9
+Hvor mange spillere har et bandylag på isen?|11
+Hvor mange poeng gir en touchdown i amerikansk fotball, uten ekstrapoeng?|6
+Hvor mange poeng gir et forsøk (try) i rugby union?|5
+Hvor mange poeng må man ha for å vinne et vanlig sett i volleyball?|25
+Hvor mange poeng må man ha for å vinne et sett i badminton?|21
+Hvor mange poeng må man ha for å vinne et sett i bordtennis?|11
+Hvor mange kjegler er det i bowling?|10
+Hvor mange kast får man høyst i en bowlingserie?|21
+Hvor mange kast på rad med strike gir perfekt bowlingserie?|12
+Hvor mange fargede kuler, når hvit og røde ikke regnes med, er det i snooker?|6
+Hvor mange kuler er det til sammen på bordet når et snookerparti starter?|22
+Hvor mange kuler er det i vanlig biljard (8-ball), medregnet den hvite?|16
+Hvor mange poeng er en blå kule verdt i snooker?|5
+Hvor mange poeng er den svarte kulen verdt i snooker?|7
+Hvor mange felt er det rundt en dartskive?|20
+Hvor mange poeng gir midten (bullseye) i dart?|50
+Hvor mange poeng gir ytre bull i dart?|25
+Hvor mange piler er det i en perfekt runde i 501 i dart?|9
+Hvilket tall står øverst på dartskiven?|20
+Hvilket tall står nederst på dartskiven?|3
+Hvor mange øvelser er det i tikamp?|10
+Hvor mange øvelser er det i sjukamp?|7
+Hvor mange øvelser er det i moderne femkamp?|5
+Hvor mange hinder er det på 110 meter hekk?|10
+Hvor mange hinder er det på 400 meter hekk?|10
+Hvor mange faste hinder skal passeres på 3000 meter hinder, når vanngravene ikke regnes med?|28
+Hvor mange vanngraver er det på 3000 meter hinder?|7
+Hvor mange runder løper man på 10 000 meter på vanlig bane?|25
+Omtrent hvor mange centimeter høye er hekkene på 400 meter hekk for menn, avrundet?|91
+Omtrent hvor mange centimeter høye er hekkene på 400 meter hekk for kvinner, avrundet?|76
+Omtrent hvor mange skritt bruker Karsten Warholm mellom hekkene?|13
+Hvor mange kilometer sykler man i en halv Ironman?|90
+Hvor mange kilometer sykler man i olympisk triatlon?|40
+Hvor mange kilometer løper man i olympisk triatlon?|10
+Hvor mange kilometer lang er en halvmaraton, avrundet?|21
+Hvor mange kilometer er Vasaloppet?|90
+Hvor mange kilometer er Birkebeinerrennet på ski?|54
+Hvor mange skudd skytes det i en normal individuell skiskytterkonkurranse?|20
+Hvor mange skudd skytes det i en sprint i skiskyting?|10
+Hvor mange meter er det til blinkene i skiskyting?|50
+Hvor mange millimeter er diameteren på blinken i liggende skiskyting?|45
+Hvor mange poeng høyst kan hver stildommer gi i hopp?|20
+Hvor mange stildommere er det i hopp?|5
+Hvor mange renn er det i den tysk-østerrikske hoppuka?|4
+Hvor mange hoppere er med i andre omgang i et vanlig verdenscuprenn?|30
+Hvor mange steiner spilles det i én ende i curling?|16
+Hvor mange ender spilles i en olympisk curlingkamp?|10
+Hvor mange meter bred er en håndballbane?|20
+Hvor mange meter er det fra målet til straffemerket i håndball?|7
+Hvor mange meter lang er en ishockeybane etter internasjonale mål?|60
+Hvor mange meter bred er en ishockeybane etter gamle internasjonale mål?|30
+Hvor mange meter lang er en basketbane etter internasjonale regler?|28
+Hvor mange meter lang er en volleyballbane?|18
+Hvor mange meter langt er et olympisk svømmebasseng?|50
+Hvor mange meter langt er et kortbanebasseng?|25
+Omtrent hvor mange centimeter høyt er nettet i midten i tennis, avrundet?|91
+Hvor mange centimeter høyt er nettet i bordtennis, avrundet?|15
+Hvor mange millimeter er diameteren på en bordtennisball?|40
+Hvor mange millimeter er diameteren på en golfball, avrundet?|43
+Omtrent hvor mange gram veier en golfball?|46
+Omtrent hvor mange gram veier en tennisball?|58
+Omtrent hvor mange centimeter i omkrets er en fotball i størrelse 5?|69
+Omtrent hvor mange centimeter i omkrets er en basketball for menn?|75
+Omtrent hvor mange centimeter i omkrets er en herrehåndball?|59
+Hvor mange centimeter i diameter er en basketkurv, avrundet?|45
+Hvor mange køller har man lov til å ha i golfbagen?|14
+Hvor mange OL-ringer er det?|5
+Hvor mange medaljer vant Michael Phelps i OL?|28
+Hvor mange OL-gull vant Usain Bolt, etter at ett ble fratatt?|8
+Hvor mange OL-gull vant Carl Lewis?|9
+Hvor mange OL-gull vant Paavo Nurmi?|9
+Hvor mange OL-gull vant svømmeren Mark Spitz i München?|7
+Hvor mange Grand Slam-titler i single vant Roger Federer?|20
+Hvor mange Grand Slam-titler i single vant Rafael Nadal?|22
+Hvor mange Grand Slam-titler i single vant Björn Borg?|11
+Hvor mange Grand Slam-titler i single vant Serena Williams?|23
+Hvor mange Grand Slam-titler i single vant Steffi Graf?|22
+Hvor mange Grand Slam-titler i single vant Pete Sampras?|14
+Hvor mange ganger vant Nadal French Open i single?|14
+Hvor mange ganger vant Federer Wimbledon i single?|8
+Hvor mange store turneringer (majors) vant Jack Nicklaus i golf?|18
+Hvor mange store turneringer (majors) vant Tiger Woods til og med 2024?|15
+Hvor mange VM-titler i Formel 1 vant Michael Schumacher?|7
+Hvor mange løp vant Michael Schumacher i Formel 1?|91
+Hvor mange løp vant Ayrton Senna i Formel 1?|41
+Hvor mange løp vant Alain Prost i Formel 1?|51
+Hvor mange ganger vant Eddy Merckx Tour de France?|5
+Hvor mange etapper vant Mark Cavendish i Tour de France?|35
+Hvor mange etapper vant Thor Hushovd i Tour de France?|10
+Hvor mange verdenscupseire i alpint fikk Aksel Lund Svindal?|36
+Hvor mange verdenscupseire i alpint fikk Hermann Maier?|54
+Hvor mange verdenscupseire i alpint fikk Ingemar Stenmark?|86
+Hvor mange verdenscupseire i alpint fikk Marcel Hirscher før han la opp i 2019?|67
+Hvor mange verdenscupseire i alpint fikk Lindsey Vonn før hun la opp i 2019?|82
+Hvor mange individuelle verdenscupseire i langrenn fikk Bjørn Dæhlie?|46
+Hvor mange landslagsmål scoret Jørgen Juve?|33
+Hvor mange landslagsmål scoret Ole Gunnar Solskjær?|23
+Hvor mange landslagsmål scoret Tore André Flo?|23
+Hvor mange landskamper spilte Ole Gunnar Solskjær?|67
+Hvor mange mål scoret Just Fontaine i fotball-VM i 1958?|13
+Hvor mange mål scoret Miroslav Klose til sammen i fotball-VM?|16
+Hvor mange landslagsmål scoret Diego Maradona for Argentina?|34
+Hvor mange landslagsmål scoret Pelé for Brasil?|77
+Hvor mange landslagsmål scoret Zlatan Ibrahimović for Sverige?|62
+Hvor mange landslagsmål scoret Gerd Müller for Vest-Tyskland?|68
+Hvor mange ganger hadde Tyskland vunnet fotball-VM for menn til og med 2022, medregnet Vest-Tyskland?|4
+Hvor mange ganger hadde Argentina vunnet fotball-VM for menn til og med 2022?|3
+Hvor mange lag spilte i det første fotball-VM i 1930?|13
+Hvor mange lag var med i fotball-EM for menn i 2024?|24
+Hvor mange lag er med i Premier League?|20
+Hvor mange lag er med i Eliteserien i fotball?|16
+Hvor mange kamper spiller hvert lag i Eliteserien?|30
+Hvor mange kamper spiller hvert lag i Premier League?|38
+Hvor mange poeng tok Manchester City i Premier League-sesongen 2017/18?|100
+Hvor mange poeng tok Liverpool da de vant Premier League i 2020?|99
+Hvor mange poeng tok Arsenal i sesongen 2003/04 da de gikk ubeseiret?|90
+Hvor mange kamper på rad gikk Arsenal ubeseiret i ligaen i 2003 og 2004?|49
+Hvor mange ganger på rad vant Rosenborg serien fra 1992?|13
+Hvor mange mål scoret Haaland for Norge mot Honduras i U20-VM i 2019?|9
+@Hverdag|hverdag
+Hvor mange uker er det i et år?|52
+Hvor mange dager er det i februar i et skuddår?|29
+Hvor mange dager er det til sammen i juli og august?|62
+Hvor mange dager er det til sammen i januar og februar i et vanlig år?|59
+Hvor mange dager er det til sammen i juni og juli?|61
+Hvor mange dager er det i et kvartal på det meste?|92
+Hvor mange måneder har 31 dager?|7
+Hvor mange timer er det i to døgn?|48
+Hvor mange timer er det i tre døgn?|72
+Hvor mange prosent av et døgn er åtte timer, avrundet?|33
+Hvor mange prosent av et år er feriens fem uker, avrundet?|10
+Hvor mange centimeter er en tradisjonell alen, avrundet?|63
+Hvor mange centimeter er en engelsk fot, avrundet?|30
+Hvor mange centimeter er en yard, avrundet?|91
+Hvor mange tommer er det i en fot?|12
+Hvor mange gram er det i en unse, avrundet?|28
+Hvor mange er et dusin?|12
+Hvor mange er to snes og et dusin?|52
+Hvor mange ark var det i en bok papir etter gammelt mål?|24
+Hvor mange millimeter bredt er et bankkort, avrundet?|86
+Hvor mange millimeter høyt er et bankkort, avrundet?|54
+Hvor mange siffer er det på forsiden av et vanlig Visa-kort?|16
+Hvor mange siffer er det i et norsk bankkontonummer?|11
+Hvor mange siffer er det i et norsk organisasjonsnummer?|9
+Hvor mange siffer er det i et ISBN-nummer etter 2007?|13
+Hvor mange siffer er det i en vanlig EAN-strekkode på matvarer?|13
+Hvor mange centimeter bredt er et A3-ark, avrundet?|30
+Hvor mange centimeter langt er et A3-ark?|42
+Hvor mange centimeter langt er et A2-ark, avrundet?|59
+Hvor mange gram per kvadratmeter veier vanlig kopipapir?|80
+Hvor mange millimeter bredt er et vanlig fotografi i småbildeformat (film)?|35
+Hvor mange centimeter bred er en vanlig norsk oppvaskmaskin?|60
+Hvor mange centimeter høy er en vanlig norsk kjøkkenbenk, omtrent?|90
+Hvor mange centimeter bred er en vanlig enkeltseng?|90
+Hvor mange centimeter bred er en vanlig innerdør i modulmål M9?|90
+Hvor mange centimeter er skjermen på en 32-tommers TV målt diagonalt, avrundet?|81
+Hvor mange hertz har strømmen i norske stikkontakter?|50
+Hvor mange grader må man vaske på for å drepe støvmidd?|60
+Hvor mange prosent alkohol er det i vanlig hånddesinfeksjon, omtrent?|70
+Hvor mange kilometer i timen er 10 meter i sekundet?|36
+Hvor mange kilometer i timen er 20 meter i sekundet?|72
+Hvor mange kilometer i timen er 10 knop, avrundet?|19
+Hvor mange kilometer i timen er 50 knop, avrundet?|93
+Hvor mange hestekrefter er 50 kilowatt, avrundet?|68
+Hvor mange kilowatt er 100 hestekrefter, avrundet?|74
+Hvor mange taster har talltastaturet til høyre på et vanlig PC-tastatur?|17
+Hvor mange F-taster har et vanlig PC-tastatur?|12
+Hvor mange lys er det på den vanligste elektriske adventsstaken?|7
+Hvor mange lys er det i en adventskrans?|4
+Hvor mange dager varer juletiden fra første juledag til og med trettende dag jul?|13
+Hvor mange gaver får man til sammen de fem første dagene i sangen «The Twelve Days of Christmas»?|35
+Hvor mange gaver får man på den tolvte dagen i «The Twelve Days of Christmas», når alt den dagen regnes med?|78
+Hvor mange reinsdyr trekker sleden til julenissen når Rudolf er med?|9
+Hvor mange bryllupsår er sølvbryllup?|25
+Hvor mange bryllupsår er gullbryllup?|50
+Hvor mange bryllupsår er diamantbryllup?|60
+Hvor mange bryllupsår er rubinbryllup?|40
+Hvor mange bryllupsår er perlebryllup?|30
+
+@Dyr|dyr
+Hvor mange pukler har en kamel?|2|Dromedaren har én.
+Hvor mange prikker har en vanlig sjuprikket marihøne?|7
+@Sport|sport
+Hvor mange landskamper spilte John Carew?|91
