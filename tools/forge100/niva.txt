@@ -348,7 +348,7 @@
 3|Hvor mange kasus har finsk?
 3|Hvor mange Oscar-priser har Walt Disney vunnet, når alle priser og æresoscarer regnes med?
 3|Hvor mange Oscar-nominasjoner hadde Meryl Streep fått til og med 2024?
-3|Hvor mange norske Olsenbanden-filmer med voksne ble det laget?
+3|Hvor mange norske Olsenbanden-filmer med voksne kom fra 1969 til 1999?
 3|Hvor mange episoder ble det laget av «Game of Thrones»?
 3|Hvor mange episoder ble det laget av «Breaking Bad»?
 3|Hvor mange episoder ble det laget av «The Sopranos»?

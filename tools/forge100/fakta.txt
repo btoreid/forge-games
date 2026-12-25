@@ -627,7 +627,7 @@ Hvor mange Oscar-priser vant Katharine Hepburn?|4
 Hvor mange James Bond-filmer fra EON er kommet til og med «No Time to Die»?|25
 Hvor mange James Bond-filmer fra EON hadde Roger Moore i hovedrollen?|7
 Hvor mange James Bond-filmer hadde Daniel Craig i hovedrollen?|5
-Hvor mange norske Olsenbanden-filmer med voksne ble det laget?|14
+Hvor mange norske Olsenbanden-filmer med voksne kom fra 1969 til 1999?|14
 Hvor mange sesonger ble det laget av «Game of Thrones»?|8
 Hvor mange episoder ble det laget av «Game of Thrones»?|73
 Hvor mange episoder ble det laget av «Breaking Bad»?|62

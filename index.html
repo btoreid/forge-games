@@ -996,6 +996,9 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .nst b{font-size:20px;font-weight:900;font-variant-numeric:tabular-nums}
 #nh .nst small{font-size:13px;margin-left:auto;font-weight:700}
 #nh .nst .mt{display:none}
+#nh .nst .gp{font-size:12px;line-height:1.15}#nh .nst .gp>span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#nh .nst .gp small{font-size:12px}#nh .nst .wn,#nh .nst .tp{display:none}
+#nh .nst{position:relative}
+@media(max-width:699px){#nh .nst{padding:5px 7px 6px}#nh .nst b{font-size:18px;line-height:1.3}#nh .nst small{font-size:12px}#nh .nst .gp{gap:2px;font-size:11.5px}#nh .nst .gp small{font-size:11px}}
 #nh.wide{padding-right:max(4px,env(safe-area-inset-right))}
 #nh.wide .nhapp{padding-right:26px;box-sizing:border-box}
 #nhEdge{position:absolute;width:30px!important;touch-action:none;cursor:grab;display:none}
@@ -1018,11 +1021,11 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh th{font-size:14px;font-weight:500;color:var(--mute)}#nh th,#nh td{text-align:right;padding:8px 0 8px 8px;border-bottom:1px solid #333}
 #nh th:first-child,#nh td:first-child{text-align:left;padding-left:0;overflow-wrap:anywhere}
 @media(max-width:699px){#nh .many{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px!important}
-#nh .many .nst{display:flex;align-items:center;gap:4px;padding:4px 7px}#nh .many .nst div:first-child{flex:1;min-width:0}#nh .many .nst span:not(.nm),#nh .many .dot,#nh .many small{display:none}#nh .many .nst div{font-size:13px}#nh .many .nst b{font-size:16px}}
+#nh .many .nst{display:flex;flex-wrap:wrap;align-items:center;gap:0 4px;padding:4px 7px}#nh .many .nst .gp{flex:1 0 100%;font-size:11px}#nh .many .nst .gp{gap:3px;justify-content:space-between}#nh .many .nst .gp>span{display:block!important;flex:none}#nh .many .nst div:first-child{flex:1;min-width:0}#nh .many .nst span:not(.nm),#nh .many .dot,#nh .many small{display:none}#nh .many .nst div{font-size:13px}#nh .many .nst b{font-size:16px}}
 @media(min-width:700px){#nh.brd{display:grid;grid-template:auto minmax(0,1fr)/184px minmax(0,560px);column-gap:18px;justify-content:center;place-items:stretch}#nh.brd>*{min-height:0}
 #nh.brd>*{width:100%}#nh.brd>header{grid-column:1/3}
 #nh.brd #nhBoard{flex-direction:column;overflow:hidden auto;grid-row:2;grid-column:1}#nh.brd .nhapp{grid-row:2;grid-column:2}
-#nh .nst{flex:none;padding:9px 12px}#nh .nst div{font-size:16px}#nh .nst b{font-size:26px}
+#nh .nst{flex:none;padding:9px 12px}#nh .nst div{font-size:16px}#nh .nst b{font-size:26px}#nh .nst .gp,#nh .nst .gp small{font-size:14px}#nh .nst .wn{display:inline}#nh .nst small{font-size:15px}
 #nh .nst .mt{display:block;height:6px;border-radius:3px;background:#0005;margin-top:4px}#nh .nst .mt i{display:block;height:100%;border-radius:3px;background:currentColor}}
 body:not([data-view=hundre])>#nh.brd{display:none}
 #nh .nhapp button:focus-visible,#nh .nhapp input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
@@ -1094,12 +1097,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.55">
+    <button type="button" class="tile" data-go="hundre" data-v="1.56">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.55 · 25.12.2026 22:35</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.56 · 25.12.2026 23:06</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -9633,7 +9636,7 @@ Kultur og spill|Hvor mange Oscar-priser vant Katharine Hepburn?|4||kultur|0|2
 Kultur og spill|Hvor mange James Bond-filmer fra EON er kommet til og med «No Time to Die»?|25||kultur|0|2
 Kultur og spill|Hvor mange James Bond-filmer fra EON hadde Roger Moore i hovedrollen?|7||kultur|0|2
 Kultur og spill|Hvor mange James Bond-filmer hadde Daniel Craig i hovedrollen?|5||kultur|0|1
-Kultur og spill|Hvor mange norske Olsenbanden-filmer med voksne ble det laget?|14||kultur|0|3
+Kultur og spill|Hvor mange norske Olsenbanden-filmer med voksne kom fra 1969 til 1999?|14||kultur|0|3
 Kultur og spill|Hvor mange sesonger ble det laget av «Game of Thrones»?|8||kultur|0|1
 Kultur og spill|Hvor mange episoder ble det laget av «Game of Thrones»?|73||kultur|0|3
 Kultur og spill|Hvor mange episoder ble det laget av «Breaking Bad»?|62||kultur|0|3
@@ -11292,12 +11295,22 @@ function showPt(p){const e=$('#nhP'+p.id),v=pts(p,S.i);if(e)e.textContent=v==nul
 const tally=idx=>S.players.map(p=>{let t=0,m=0,b=0;let s=0;idx.forEach(i=>{const v=pts(p,i);if(S.g[p.id]?.[i]==='avg')s++;if(v==null)m++;else{t+=v;if(S.g[p.id]?.[i]===Q(i).a)b++}});return{p,t,m,b,s}}).sort((a,b)=>(a.m>0)-(b.m>0)||a.t-b.t);
 const shown=()=>{const n=S.phase==='reveal'?(S.edit?S.qs.length:S.i+1):S.phase==='ask'&&S.mode==='each'?S.i:0;return[...Array(n).keys()]};
 const place=(r,x)=>x.m?0:1+r.filter(y=>!y.m&&y.t<x.t).length;
+// avstand til førsteplassen og til nærmeste spiller foran (for lederen: til nærmeste bak)
+const gap=(r,x)=>{if(x.m)return null;const f=r.filter(y=>!y.m),up=f.filter(y=>y.t<x.t).pop(),dn=f.find(y=>y.t>x.t),eq=f.some(y=>y!==x&&y.t===x.t);
+  return{top:x.t-f[0].t,n:up?x.t-up.t:eq?0:dn?dn.t-x.t:null,w:up||(eq?null:dn),up:!!up}};
 // stillingen: øverst på smal skjerm, til venstre på bred. Viser bare spørsmål der svaret er avslørt
 function board(){const nh=app.parentNode,el=nh.querySelector('#nhBoard'),idx=shown(),on=S.players.length>1&&(S.phase==='reveal'||S.phase==='ask'&&S.mode==='each');
-  nh.classList.toggle('brd',on);el.classList.toggle('many',S.players.length>4);if(!on){el.innerHTML='';return}
+  nh.classList.toggle('brd',on);el.classList.toggle('many',S.players.length>4);if(!on){el.innerHTML=el.h='';return}
   const r=tally(idx),o=idx.length>1&&!S.edit?tally(idx.slice(0,-1)):null,mx=Math.max(1,...r.map(x=>x.t));
-  el.innerHTML=r.map(x=>{const k=place(r,x),q=o?.find(y=>y.p===x.p),d=q&&k&&!q.m?place(o,q)-k:0,f=idx.length&&k===1;
-    return`<div class="nst${f?' first':''}"><div>${idx.length?`<span>${k||'–'}</span>`:''}<i class="dot" style="background:${COL[x.p.c%8]}"></i><span class="nm">${esc(x.p.name)}</span></div><div><b>${fmt(x.t)}</b>${d?`<small aria-label="${d>0?'opp':'ned'} ${Math.abs(d)}">${d>0?'▲':'▼'}${Math.abs(d)}</small>`:x.m?`<small aria-label="mangler ${x.m} svar">−${x.m} svar</small>`:''}</div><span class="mt"><i style="width:${Math.max(0,x.t)/mx*100}%"></i></span></div>`}).join('')}
+  const pos=()=>new Map([...el.children].map(e=>[e.dataset.p,e.getBoundingClientRect()])),was=pos();
+  const html=r.map(x=>{const k=place(r,x),q=o?.find(y=>y.p===x.p),d=q&&k&&!q.m?place(o,q)-k:0,f=idx.length&&k===1,g=idx.length?gap(r,x):null,ar=d?`<small aria-label="${d>0?'opp':'ned'} ${Math.abs(d)}">${d>0?'▲':'▼'}${Math.abs(d)}</small>`:'';
+    return`<div class="nst${f?' first':''}" data-p="${esc(x.p.id)}"><div>${idx.length?`<span>${k||'–'}</span>`:''}<i class="dot" style="background:${COL[x.p.c%8]}"></i><span class="nm">${esc(x.p.name)}</span></div><div><b>${fmt(x.t)}</b>${x.m?`<small aria-label="mangler ${x.m} svar">−${x.m} svar</small>`:g?.up?`<small aria-label="${g.top} poeng bak førsteplassen">+${g.top}</small>`:ar}</div>${g&&g.n!=null?`<div class="gp">${g.up?`<span class="tp" aria-hidden="true">+${g.top}</span>`:''}<span>${g.n===0?'likt':`${g.n} ${g.up?'opp':'foran'}<span class="wn"> ${g.up?'til ':''}${esc(g.w.p.name)}</span>`}</span>${g.up?ar:''}</div>`:''}<span class="mt"><i style="width:${Math.max(0,x.t)/mx*100}%"></i></span></div>`}).join('');
+  if(html===el.h)return;el.h=html;el.innerHTML=html; // lik stilling tegnes ikke på nytt, så et plassbytte får gli ferdig
+  // plassbytte: kortene glir fra der de sto, og den som klatrer, løftes over de andre
+  if(!was.size||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const ids=[...was.keys()],now=pos();[...el.children].forEach((e,n)=>{const id=e.dataset.p,a=was.get(id),b=now.get(id),o=ids.indexOf(id);if(!a)return;
+    const x=a.left-b.left,y=a.top-b.top,up=o===n?y>0||!y&&x>0:n<o;if(Math.hypot(x,y)<4)return;e.style.zIndex=up?2:1;
+    e.animate([{transform:`translate(${x}px,${y}px)`},{transform:`translate(${x}px,${y}px) scale(${up?1.05:.96})`,offset:.2},{transform:`scale(${up?1.05:.96})`,offset:.8},{transform:'none'}],{duration:1100,delay:350,easing:'cubic-bezier(.4,0,.2,1)',fill:'backwards'}).onfinish=()=>e.style.zIndex=''})}
 // logg: lagres av seg selv når en runde er ferdig eller avbrytes
 const LKEY='forge100.log';let LOG=[];try{const l=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(l))LOG=l.filter(x=>x&&x.id&&Array.isArray(x.p))}catch(e){}
 const putLog=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}};
@@ -11314,7 +11327,7 @@ function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLow
 function result(){const r=tally(S.qs.map((_,i)=>i));
   const full=r.filter(x=>!x.m);
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
-${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}<small>${x.m?`Mangler ${x.m} svar`:[x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
+${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
 <h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${ansTxt(Q(i))}</b></button>`).join('')}</div><div style="height:20px"></div>
 <div class="bar"><button class="sec" data-a="setup">Oppsett</button>${LOG.length?'<button class="sec" data-a="log">Logg</button>':''}<button class="go" data-a="start">Ny runde</button></div>`}
 color();let at=0;
