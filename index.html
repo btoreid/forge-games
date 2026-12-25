@@ -1022,8 +1022,8 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .cats button{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 12px;color:var(--mute)}#nh .cats button[aria-pressed=true]{color:#111}
 #nh .cats i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}#nh .cats [aria-pressed=true] i{background:currentColor}
 #nh .cats small{font-size:13px;font-weight:500}
-#nh .fb{display:flex;justify-content:center;gap:8px;margin:10px 0 8px}#nh .fb button{background:var(--panel);min-width:52px;min-height:44px;padding:0 14px;font-weight:500;display:grid;place-items:center}
-#nh .fb [aria-pressed=true]{background:var(--ember);color:#111}#nh .fb .dn svg{transform:rotate(180deg)}#nh .fbk{justify-content:center;margin-bottom:10px}
+#nh .tb{background:var(--panel);width:50px;min-height:48px;padding:0;display:grid;place-items:center;flex:none}#nh .tb.dn{justify-self:start}@media(max-width:400px){#nh .ans .big:has(.cen){font-size:min(58px,15vw)}#nh .ans .ib{width:40px}}
+#nh .tb[aria-pressed=true]{background:var(--ember);color:#111}#nh .tb.dn svg{transform:rotate(180deg)}#nh .ar{display:flex;align-items:center;justify-content:space-between}
 #nh .quick{margin:10px 0}#nh .quick button{min-height:44px}
 #nh .lg{background:var(--panel);border-radius:14px;padding:10px 14px;margin-bottom:8px}
 #nh .lg .hdr{display:flex;align-items:center;justify-content:space-between;gap:10px;color:var(--mute);font-size:15px}
@@ -1126,12 +1126,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.63">
+    <button type="button" class="tile" data-go="hundre" data-v="1.64">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.63 · 25.12.2026 23:49</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.64 · 25.12.2026 23:54</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -11465,13 +11465,12 @@ function tune(){const p=pool();return`<h2>Vanskelighetsgrad</h2><div class="chip
 <h2>Kategorier</h2><p role="status">${nOn()?`${nOn()} av ${CATS.length} er på. ${String(p.length).replace(/\B(?=(\d{3})+$)/g,' ')} spørsmål.`:'Skru på minst én kategori.'}</p>
 <div class="chips cats">${CATS.map(c=>{const t=lim((TC[c]||0)*.3,1.5);return press(`<i></i>${c}${Math.abs(t)>=.6?`<small>${t>0?'oftere':'sjeldnere'}</small>`:''}`,!S.off.includes(c),'cat:'+c)}).join('')}</div>
 <p>${S.off.length?'<button class="link" data-a="cats:on">Skru på alle</button>':''}${nOn()?'<button class="link" data-a="cats:off">Skru av alle</button>':''}</p>`}
-let fbOpen=false;
-function fbrow(){const f=FB[S.qs[S.i]]||{},k=f.k||[];return`<div class="fb"><button data-a="up" aria-pressed="${f.v===1}" aria-label="Tommel opp, mer av dette">${TH}</button><button data-a="down" aria-pressed="${f.v===-1}" aria-label="Tommel ned, mindre av dette" class="dn">${TH}</button><button data-a="fbopen" aria-expanded="${fbOpen}">${k.length?k.map(x=>KIND[x]).join(', '):'Meld fra'}</button></div>${fbOpen?`<div class="chips fbk">${Object.entries(KIND).map(([id,l])=>press(l,k.includes(id),'fbk:'+id)).join('')}</div>`:''}`}
+const fbBtn=a=>{const u=a==='up';return`<button class="tb${u?'':' dn'}" data-a="${a}" aria-pressed="${FB[S.qs[S.i]]?.v===(u?1:-1)}" aria-label="${u?'Tommel opp, mer av dette':'Tommel ned, mindre av dette'}">${TH}</button>`};
 const fbList=()=>Object.entries(FB).map(([q,f])=>({b:BANK.find(x=>x.q===q),f})).filter(x=>x.b).sort((a,b)=>b.f.t-a.f.t);
 const fbTxt=f=>[f.v===1?'Tommel opp':f.v===-1?'Tommel ned':'',...(f.k||[]).map(x=>KIND[x])].filter(Boolean).join(', ');
 function menu(){const l=fbList(),live=['ask','reveal'].includes(S.mback);app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Spørsmålene</div>${live?'<p>Endringer gjelder fra neste spørsmål.</p>':''}
 <div id="nhTune">${tune()}</div>
-<h2>Tilbakemeldinger</h2><p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende. Feil svar tar spørsmålet ut.</p>
+<h2>Tilbakemeldinger</h2><p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende.</p>
 ${l.length?`<p><button class="link" data-a="fbshare">Del listen</button><button class="link" data-a="fbreset">Nullstill alt</button></p>${l.map(({b,f})=>`<div class="lg"><div class="hdr"><span>${fbTxt(f)}</span><button class="link" data-a="fbdel:${esc(b.q)}">Angre</button></div>${b.q} <b>${ansTxt(b)}</b></div>`).join('')}`:'<p>Ingen ennå. Tomlene vises sammen med svaret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="menuback"${nOn()?'':' disabled'}>${live?'Tilbake til spillet':'Ferdig'}</button></div>`}
 /* «i»-knappen: kort begrunnelse for svaret. Teksten (e) og figurkoden (v) lages av tools/forge100/forklar.py */
 const WHY=document.getElementById('nhWhy');
@@ -11530,8 +11529,8 @@ function key(k){if(!cur&&S.phase==='ask'&&k!=='next')cur=S.players.find(p=>val(p
 function ask(){const q=Q(S.i),last=S.i===S.qs.length-1;app.innerHTML=`<div class="top"><span>Spørsmål ${S.i+1} av ${S.qs.length}</span><span><button data-a="menu">Meny</button><button data-a="quit">Avslutt</button></span></div>${S.players.length?'':dial(null)+'<div class="big q" aria-hidden="true">?</div>'}<p class="note" style="margin-top:8px">${q.c}</p><p class="q-text">${q.q}</p>${ordering?`<div id="nhPls" style="margin-top:10px">${pls()}</div>`:rows()}<p style="text-align:center">${ordering?'<button class="link" data-a="order">Ferdig med rekkefølgen</button>':`<button class="link" data-a="swap">Bytt spørsmål</button>${S.players.length>1?' <button class="link" data-a="order">Endre rekkefølge</button>':''}`}</p>
 <div class="bar${S.players.length?' pad':''}">${S.players.length&&!ordering?keys():''}<div class="rw" style="flex:1">${S.mode==='end'&&S.i?'<button class="sec" data-a="prevask">Forrige</button>':''}<button class="go" data-a="${S.mode==='each'?'show':last?'fasit':'nextask'}">${S.mode==='each'?'Vis svaret':last?'Vis svarene':'Neste spørsmål'}</button></div></div>`;cur=S.players.find(p=>val(p.id)==null)?.id??null;fresh=true;upd()}
 function reveal(){const q=Q(S.i),last=S.i===S.qs.length-1;app.innerHTML=`<div class="top"><span>${S.mode==='end'?'Svar':'Spørsmål'} ${S.i+1} av ${S.qs.length}</span><span>${S.edit?'':'<button data-a="menu">Meny</button>'}<button data-a="${S.edit?'result':'quit'}">${S.edit?'Resultat':'Avslutt'}</button></span></div>${dial(q.a)}
-<div class="ans"><div class="big" aria-live="polite">${big(q)}</div>${iBtn(S.i)}</div><p class="q-text" style="font-size:20px;margin:0 0 6px">${q.q}</p>${q.n&&q.n!==year(q)+'.'?`<p class="note">${q.n}</p>`:''}
-${rows()}<div id="nhFb">${fbrow()}</div>
+<div class="ans">${fbBtn('down')}<div class="big" aria-live="polite">${big(q)}</div><div class="ar">${iBtn(S.i)}${fbBtn('up')}</div></div><p class="q-text" style="font-size:20px;margin:0 0 6px">${q.q}</p>${q.n&&q.n!==year(q)+'.'?`<p class="note">${q.n}</p>`:''}
+${rows()}
 <div class="bar pad" id="nhRb"><div class="rw">${S.i&&!S.edit?'<button class="sec" data-a="prevrev">Forrige</button>':''}<button class="go" data-a="${S.edit||last?'result':'next'}">${S.edit?'Tilbake til resultatet':last?'Se resultatet':S.mode==='each'?'Neste spørsmål':'Neste svar'}</button></div></div>`;
   cur=null;upd();requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('#nhNeedle');if(n)n.style.transform=`rotate(${q.a*1.8}deg)`}))}
 // etter svaret: best på dette spørsmålet øverst. Rekkefølgen står stille mens et tall rettes
@@ -11611,8 +11610,8 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(['n','mode','bull','cat','cats','lvl','del'].includes(a)){if(S.phase==='menu')S.dirty=1;render(false);[...app.querySelectorAll('[data-a]')].find(x=>x.dataset.a===b.dataset.a)?.focus({preventScroll:true});return}
   if(['show','nextask','fasit'].includes(a)&&!b.dataset.sure){const m=S.players.filter(p=>S.g[p.id]?.[S.i]==null);
     if(m.length){b.dataset.sure=1;b.dataset.l=b.textContent;b.style.fontSize='17px';b.textContent=(m.length>2?`${m.length} spillere mangler tall`:m.map(p=>p.name).join(' og ')+' mangler tall')+'. Trykk igjen for å gå videre';cur=m[0].id;fresh=true;upd();at=Date.now();return}}
-  if(['up','down','fbopen','fbk'].includes(a)){const q=S.qs[S.i],f=FB[q]??={v:0,k:[]};f.t=Date.now();if(a==='fbopen')fbOpen=!fbOpen;else if(a==='fbk')f.k=f.k.includes(v)?f.k.filter(x=>x!==v):[...f.k,v];else{const t=a==='up'?1:-1;f.v=f.v===t?0:t}
-    if(!f.v&&!f.k.length)delete FB[q];if(a!=='fbopen'){putFB();if(S.mode==='each'&&!S.edit)S.dirty=1;save()}$('#nhFb').innerHTML=fbrow();$(`#nhFb [data-a="${b.dataset.a}"]`)?.focus({preventScroll:true});return}
+  if(a==='up'||a==='down'){const q=S.qs[S.i],f=FB[q]??={v:0,k:[]},t=a==='up'?1:-1;f.t=Date.now();f.v=f.v===t?0:t;
+    if(!f.v&&!f.k.length)delete FB[q];putFB();if(S.mode==='each'&&!S.edit)S.dirty=1;save();app.querySelectorAll('.tb').forEach(e=>e.setAttribute('aria-pressed',FB[q]?.v===(e.dataset.a==='up'?1:-1)));return}
   if(a==='fbdel'){delete FB[v];putFB();S.dirty=1;render(false);return}
   if(a==='fbreset'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å nullstille';return}FB={};putFB();S.dirty=1;render(false);return}
   if(a==='fbshare'){const t='Tilbakemelding på Forge0-100\n\n'+fbList().map(({b,f})=>`${b.q} (svar ${ansTxt(b)}): ${fbTxt(f)}`).join('\n');
@@ -11620,7 +11619,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='order'){ordering=!ordering;render(false);return}ordering=false;
   if(a==='quit'){if(Date.now()-quitAt>3000){quitAt=Date.now();b.textContent='Trykk igjen for å avslutte';return}quitAt=0;const d=shown();log(d.length===S.qs.length,d);S.phase='setup'}
   if(a==='menu'){S.mback=S.phase;S.phase='menu'}if(a==='menuback'){S.phase=S.mback||'setup';if(S.dirty&&S.phase!=='setup')retune();S.dirty=0}
-  fbOpen=false;if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
+  if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
   if(a==='logdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å slette';return}LOG=LOG.filter(x=>x.id!==v);if(S.rid===v)S.logdel=v;putLog();render(false);return}
   if(a==='addn'){S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:v});color();render(false);return}
   if(a==='setup')S.phase='setup';if(a==='start')start();
