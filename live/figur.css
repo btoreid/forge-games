@@ -8,4 +8,4 @@
 .fig .ter .bg{fill:#3a3a3a}.fig .ter .fg{fill:#F9A800}.fig .ter path{stroke:#9a9a96;stroke-width:2}.fig .ter .on{font-size:19px;font-weight:900}
 .fig .liv{display:flex;align-items:center;gap:10px}.fig .liv span{flex:1;background:#F9A800;color:#111;font-weight:700;text-align:center;border-radius:8px;padding:8px}
 .fig .tid{list-style:none;margin:0;padding:0 0 0 20px;position:relative}.fig .tid::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:#555}
-.fig .tid li{position:relative;display:flex;gap:12px;padding:5px 0}.fig .tid li::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#8a8a86}.fig .tid .on{color:#F9A800;font-weight:700}.fig .tid .on::before{background:#F9A800;box-shadow:0 0 0 3px #1c1c1c}
+.fig .tid li{position:relative;display:flex;gap:12px;padding:5px 0}.fig .tid b{flex:none;white-space:nowrap}.fig .tid li::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#8a8a86}.fig .tid .on{color:#F9A800;font-weight:700}.fig .tid .on::before{background:#F9A800;box-shadow:0 0 0 3px #1c1c1c}
