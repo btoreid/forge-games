@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forge Games har flyttet</title><meta name="theme-color" content="#0F0F0F">
+<style>body{background:#0F0F0F;color:#F5F5F2;font:18px system-ui,sans-serif;text-align:center;padding:30vh 24px 0}a{color:#F9A800}</style></head>
+<body><p>Forge Games har flyttet.</p><p><a id="a" href="https://forge-games-live.web.app/">Åpne på ny adresse</a></p>
+<script>
+/* Ligger på den gamle adressen. Sender lagret fremgang med i adressen (etter #, så den når aldri en tjener); index.html tar imot. */
+const NY = 'https://forge-games-live.web.app/', d = {};
+for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^forge/.test(k) && !/^forge\.live\./.test(k)) d[k] = localStorage.getItem(k) }
+(async () => {
+  let u = NY + location.hash;
+  if (Object.keys(d).length) {
+    const b = new Uint8Array(await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());
+    let s = ''; for (const x of b) s += String.fromCharCode(x);
+    u = NY + '#flytt=' + btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+  document.getElementById('a').href = u; location.replace(u);
+})();
+</script></body></html>

@@ -6,6 +6,14 @@
 <title>Forge Games</title>
 <meta name="claude:search" content="Forge Games is a small yellow and black game collection for phones with four original puzzle games and no ads. ForgeDuko is a logic puzzle where you find hidden anvils, one per row, column and coloured field, never touching. Forge Blast is a block placement puzzle: drag pieces onto an 8 by 8 grid, full rows and columns melt away, a heat combo multiplies points and a charged hammer smashes blocks. Forge Placement is a polyomino packing puzzle: turn and flip block pieces until they fill a yellow frame exactly. Forge Shapes is a tangram puzzle: fit the seven classic pieces into an organic figure. Similar in genre to queens puzzles, block puzzle games and pentomino puzzles.">
 <meta name="theme-color" content="#0F0F0F">
+<script>
+/* Fremgang fra den gamle adressen (tools/flytting/index.html). Bare derfra, bare én gang, og aldri over noe som er lagret her. stop() hindrer at spillene starter og lagrer først. */
+if(location.hash.startsWith('#flytt=')){const s=location.hash.slice(7);history.replaceState(null,'',location.pathname);
+if(document.referrer.startsWith('https://btoreid.github.io/')&&!localStorage.getItem('forgegames.flyttet')){window.stop();(async()=>{try{
+const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
+for(const k in d)if(/^forge/.test(k)&&typeof d[k]==='string'&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k]);
+localStorage.setItem('forgegames.flyttet','1')}catch(e){}location.reload()})()}}
+</script>
 <link rel="stylesheet" href="fonts.css">
 <style>
 :root{color-scheme:dark;--bg:#0F0F0F;--well:#000;--panel:#1A1A1A;--edge:#333;--ink:#F5F5F2;--mute:#A3A39C;--ember:#F9A800;--gold:#F9A800;--bad:#FF4D4D;
