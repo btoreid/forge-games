@@ -927,6 +927,63 @@ body:not([data-view=water])>#wt{display:none}
 .wtpic i:first-child{border-radius:0 0 9px 9px}
 @media (prefers-reduced-motion:reduce){.wtt,.wtl i{transition:none}}
 
+
+/* ---- Forge100 (0 til 100): all rules scoped to #nh ---- */
+body:not([data-view=hundre])>#nh{display:none}
+#nh{height:100%;display:flex;flex-direction:column;align-items:center;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 0 max(14px,env(safe-area-inset-left))}
+#nh>*{width:min(100%,560px)}
+#nh>header{flex:none;padding:0 4px 8px}
+#nh .nhapp{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;font-size:16px;scrollbar-width:none;padding:0 4px}
+#nh .nhapp>*{flex:none}
+#nh .ttl{font:900 38px/1.05 Outfit,system-ui,sans-serif;text-align:center;margin:14px 0 18px;color:var(--ember);overflow-wrap:anywhere}
+.tile .pic.nhpic{background:#0c0c0c;display:grid;place-items:center}
+.tile .pic.nhpic svg{width:94%}
+#nh h2{font-size:19px;font-weight:700;margin:24px 0 8px}
+#nh p{margin:6px 0}
+#nh button,#nh input{font:inherit;color:inherit}
+#nh button{-webkit-tap-highlight-color:transparent;min-height:46px;border:0;border-radius:14px;cursor:pointer;touch-action:manipulation}
+#nh svg.dial{display:block;width:100%;max-height:36vh;margin:6px auto 0}
+#nh .big{font-size:76px;line-height:1;font-weight:900;text-align:center;margin:2px 0 8px;color:var(--ember)}
+#nh .big.q{color:var(--ink);opacity:.35}
+#nh .q-text{font-size:clamp(23px,6.6vw,31px);line-height:1.2;font-weight:700;text-align:center;margin:12px 0;text-wrap:balance}
+#nh .note{text-align:center;margin:0 0 10px}
+#nh .top{display:flex;justify-content:space-between;align-items:center;font-weight:500}
+#nh .top button,#nh .link{background:none;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+#nh .bar{position:sticky;bottom:0;margin-top:auto;padding:14px 0 max(16px,env(safe-area-inset-bottom));background:var(--bg);display:flex;gap:10px}
+#nh .go{flex:1;background:var(--ember);color:#111;font-weight:700;font-size:20px;min-height:60px}
+#nh .sec{background:var(--panel);padding:0 18px;font-weight:500}
+#nh .go:disabled{opacity:.55}
+#nh .chips{display:flex;flex-wrap:wrap;gap:8px}
+#nh .chips button{background:var(--panel);padding:0 16px;font-weight:500}
+#nh .chips [aria-pressed=true]{background:var(--ember);color:#111}
+#nh .pl{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:6px 6px 6px 12px;margin-bottom:8px}
+#nh .hd{flex:none;width:46px;margin-left:-8px;background:none;touch-action:none;cursor:grab;display:grid;place-items:center}
+#nh .pl.drag{outline:3px solid var(--ember)}
+#nh .pl{user-select:none;-webkit-user-select:none}
+#nh .pl b{flex:1;font-weight:500;overflow-wrap:anywhere}
+#nh .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #111}
+#nh input[type=text]{height:46px;border:2px solid #333;border-radius:12px;background:var(--bg);padding:0 10px;user-select:text;-webkit-user-select:text}
+#nh form{display:flex;gap:8px}#nh form input{flex:1;background:var(--panel)!important}#nh form button{background:var(--ember);color:#111;padding:0 18px;font-weight:700}
+#nh .rank{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:baseline;padding:12px 16px;border-radius:14px;background:var(--panel);margin-bottom:8px}
+#nh .rank.first{background:var(--ember);color:#111;font-size:22px}
+#nh .rank b{overflow-wrap:anywhere}#nh .rank small{display:block;font-size:14px;font-weight:400}
+#nh .fa{display:flex;gap:12px;width:100%;text-align:left;background:none;border-radius:0;border-bottom:1px solid #333;padding:12px 0;align-items:center}
+#nh .fa span{flex:1}#nh .fa b{font-size:24px;font-weight:900;color:var(--ink)}
+#nh .gs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+#nh .gs button{display:flex;align-items:center;gap:8px;min-height:54px;background:var(--panel);padding:4px 12px;border:3px solid transparent;text-align:left;font-weight:500}
+#nh .gs button.on{border-color:var(--ember)}#nh .gs .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nh .gs .dot{width:14px;height:14px}#nh .gs .v{font-size:24px;font-weight:900;line-height:1}#nh .gs .pt{display:block;font-size:14px;font-weight:500;text-align:right}
+#nh .bar.pad{flex-direction:column;padding-top:10px;gap:8px}#nh .bar .rw{display:flex;gap:10px}
+#nh .keys{display:grid;grid-template-columns:repeat(3,1fr) 1.25fr;gap:6px}#nh .keys button{background:var(--panel);font-size:23px;font-weight:700;min-height:46px;user-select:none;-webkit-user-select:none}
+#nh .keys button.s{font-size:16px}#nh .keys .z{grid-column:span 3}#nh .keys .nx{grid-column:4;grid-row:2/5;font-size:20px!important}#nh .keys .nx.rdy{background:var(--ember);color:#111}#nh .keys button:active{background:var(--ember);color:#111}
+#nh .keys button{touch-action:none}
+#nh #nhNeedle{transform-origin:200px 200px;transition:transform 1.1s cubic-bezier(.2,1.3,.4,1)}
+@media(prefers-reduced-motion:reduce){#nh #nhNeedle{transition:none}}
+#nh .big{display:block;font-family:Outfit,system-ui,sans-serif}
+#nh .note{font-size:15px;color:var(--mute)}
+#nh .go.wait{background:#2a2a2a;color:var(--ink)}
+#nh .rank.first small{color:#111}
+#nh .nhapp button:focus-visible,#nh .nhapp input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
@@ -995,8 +1052,12 @@ body:not([data-view=water])>#wt{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
+    <button type="button" class="tile" data-go="hundre">
+      <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
+      <span><h2>Forge<b>100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
+    </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.48 · 19.12.2026 13:23</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.49 · 25.12.2026 20:58</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1760,6 +1821,12 @@ body:not([data-view=water])>#wt{display:none}
   </div>
 </div>
 
+<section id="nh" aria-label="Forge100">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>100</b></span></h1>
+  </header>
+  <div class="nhapp" id="nhApp"></div>
+</section>
 <main>
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Duko</b></span></h1>
@@ -8551,6 +8618,299 @@ window.forgeWater={
 
 </script>
 <script>
+// ---- Forge100: 0 til 100 ----
+{
+const BANK=`
+Kropp|Hvor mange tenner har en voksen med alle visdomstennene i behold?|32|
+Kropp|Hvor mange melketenner har et barn med fullt melketannsett?|20|
+Kropp|Hvor mange ribbein har et menneske vanligvis?|24|12 par.
+Kropp|Hvor mange nakkevirvler har et menneske?|7|
+Kropp|Hvor mange kromosomer er det i en vanlig menneskecelle?|46|23 par.
+Kropp|Hvor mange knokler er det i én hånd, medregnet håndleddet?|27|
+Kropp|Hvor mange knokler er det i fingrene på én hånd, medregnet tommelen?|14|Tre i hver finger og to i tommelen.
+Kropp|Omtrent hvor mange prosent av blodet er plasma?|55|
+Kropp|Omtrent hvor mange prosent av kroppens knokler sitter i hendene og føttene?|51|106 av 206 knokler.
+Kropp|Omtrent hvor mange prosent av kroppsvekten til en voksen mann er vann?|60|
+Kropp|Hvor mange uker regnes et normalt svangerskap som, fra siste menstruasjon?|40|
+Dyr|Hvor mange hjerter har en åttearmet blekksprut?|3|
+Dyr|Hvor mange tenner har en voksen hund vanligvis?|42|
+Dyr|Hvor mange tenner har en voksen katt vanligvis?|30|
+Dyr|Hvor mange kromosomer har en hund?|78|
+Dyr|Hvor mange kromosomer har en hest?|64|
+Dyr|Hvor mange kromosomer har en sjimpanse?|48|To flere enn mennesket.
+Dyr|Omtrent hvor mange dager går en hund drektig?|63|
+Dyr|Omtrent hvor mange dager går en kanin drektig?|31|
+Dyr|Omtrent hvor mange måneder går en elefant drektig?|22|
+Dyr|Hvor mange dager tar det å ruge ut et hønseegg?|21|
+Dyr|Omtrent hvor mange dager tar det å ruge ut et strutseegg?|42|
+Dyr|Hvor mange nakkevirvler har en sjiraff?|7|Like mange som et menneske.
+Dyr|Hvor mange knokler har en hai?|0|Skjelettet er av brusk.
+Dyr|Hvor mange vinger har en bie?|4|
+Dyr|Hvor mange bein har en hummer, når klørne regnes med?|10|
+Dyr|Hvor mange øyne har de fleste edderkopper?|8|
+Naturvitenskap|Hvilket atomnummer har gull?|79|
+Naturvitenskap|Hvilket atomnummer har jern?|26|
+Naturvitenskap|Hvilket atomnummer har sølv?|47|
+Naturvitenskap|Hvilket atomnummer har uran?|92|
+Naturvitenskap|Hvilket atomnummer har kobber?|29|
+Naturvitenskap|Hvilket atomnummer har kvikksølv?|80|
+Naturvitenskap|Hvilket atomnummer har bly?|82|
+Naturvitenskap|Hvilket atomnummer har oksygen?|8|
+Naturvitenskap|Hvor mange prosent av lufta er nitrogen?|78|
+Naturvitenskap|Hvor mange prosent av lufta er oksygen?|21|
+Naturvitenskap|Omtrent hvor mange prosent av jordas overflate er dekket av vann?|71|
+Naturvitenskap|Omtrent hvor mange prosent av jordas ferskvann er bundet i is og snø?|69|
+Naturvitenskap|Omtrent hvor mange prosent av et isfjell ligger under vann?|90|
+Naturvitenskap|Omtrent hvor mange prosent øker volumet til vann når det fryser?|9|
+Naturvitenskap|Omtrent hvor mange jordkloder på rad får plass mellom jorda og månen?|30|
+Naturvitenskap|Hvor mange døgn bruker Merkur på én runde rundt sola?|88|
+Naturvitenskap|Omtrent hvor mange år bruker Uranus på én runde rundt sola?|84|
+Naturvitenskap|Omtrent hvor mange år bruker Saturn på én runde rundt sola?|29|
+Naturvitenskap|Omtrent hvor mange år går det mellom hver gang Halleys komet er synlig?|76|
+Naturvitenskap|Hvor mange prosent av vekten din på jorda ville en vekt vist på månen?|17|Omtrent en sjettedel.
+Naturvitenskap|Hvor mange prosent av vekten din på jorda ville en vekt vist på Mars?|38|
+Naturvitenskap|Omtrent hvor mange grader heller jordaksen?|23|23,4 grader.
+Naturvitenskap|Omtrent hvor mange minutter bruker sollyset på å nå jorda?|8|
+Naturvitenskap|Ved hvor mange grader celsius koker ren alkohol (etanol)?|78|
+Naturvitenskap|Omtrent ved hvor mange grader celsius koker vann på toppen av Mount Everest?|70|
+Naturvitenskap|Hvor mange primtall finnes det mellom 0 og 100?|25|
+Norge|Hvor mange fylker har Norge hatt siden 2024?|15|
+Norge|Hvor mange bevarte middelalderske stavkirker regner man med at Norge har?|28|
+Norge|Omtrent hvor mange prosent av Norges landareal er dyrket jord?|3|
+Norge|Omtrent hvor mange prosent av Norges landareal er dekket av skog?|37|
+Norge|Hvor mange kilometer lang er Lærdalstunnelen, avrundet?|25|24,5 km.
+Norge|Omtrent hvor mange kilometer lang er Geirangerfjorden?|15|
+Norge|Hvor mange steder i Norge står på UNESCOs verdensarvliste?|8|
+Norge|Hvor mange siffer er det i et norsk fødselsnummer?|11|
+Norge|Hvor mange bokstaver er det i det norske alfabetet?|29|
+Norge|Hvilken landkode har Norge på telefonen?|47|
+Norge|Hvor mange poeng fikk Jahn Teigen for «Mil etter mil» i Eurovision i 1978?|0|
+Norge|Hvor mange OL-medaljer vant Marit Bjørgen?|15|
+Norge|Hvor mange OL-gull vant Ole Einar Bjørndalen?|8|
+Norge|Hvor mange medaljer vant Norge i vinter-OL på Lillehammer?|26|
+Norge|Hvor mange medaljer vant Norge i vinter-OL i 2018?|39|
+Norge|Hvor mange gull vant Norge i vinter-OL i 2022?|16|
+Norge|Hvor gammel var kong Harald da han ble konge i januar 1991?|53|Han fylte 54 måneden etter.
+Verden|Hvor mange delstater har USA?|50|
+Verden|Hvor mange striper har USAs flagg?|13|
+Verden|Hvor mange land er med i EU?|27|
+Verden|Hvor mange stjerner er det i EU-flagget?|12|
+Verden|Hvor mange land er med i NATO?|32|
+Verden|Hvor mange av FNs medlemsland ligger i Afrika?|54|
+Verden|Hvor mange land var med da FN ble stiftet?|51|
+Verden|Hvor mange delstater har Tyskland?|16|
+Verden|Hvor mange kantoner har Sveits?|26|
+Verden|Hvor mange prefekturer har Japan?|47|
+Verden|Hvor mange provinser har Canada, når territoriene ikke regnes med?|10|
+Verden|Hvor mange län har Sverige?|21|
+Verden|Hvor mange delrepublikker hadde Sovjetunionen da den ble oppløst?|15|
+Verden|Hvor mange land grenser Tyskland til?|9|
+Verden|Hvor mange land grenser Russland til på land?|14|Medregnet Kaliningrads grenser til Polen og Litauen.
+Verden|Hvor mange offisielle tidssoner bruker Kina?|1|
+Verden|Hvor mange meter høy er Frihetsgudinnen, uten sokkelen?|46|
+Verden|Hvor mange stråler er det på kronen til Frihetsgudinnen?|7|
+Verden|Omtrent hvor mange kilometer lang er Panamakanalen?|82|
+Verden|Omtrent hvor mange kilometer lang er tunnelen under Den engelske kanal?|50|
+Verden|Hvor mange stjerner er det i Brasils flagg?|27|
+Verden|Omtrent hvor mange prosent av verdens befolkning bor nord for ekvator?|88|
+Verden|Hvilken landkode har Japan på telefonen?|81|
+Verden|Hvilken landkode har Frankrike på telefonen?|33|
+Verden|Hvor gammel må man minst være for å bli president i USA?|35|
+Historie|Hvor mange år sto Berlinmuren?|28|1961 til 1989.
+Historie|Hvor mange år satt Nelson Mandela i fengsel?|27|
+Historie|Hvor mange hele år satt dronning Elizabeth 2. på tronen?|70|
+Historie|Hvor mange sekunder varte brødrene Wrights første flytur?|12|
+Historie|Hvor gammel ble Mozart?|35|
+Historie|Hvor gammel ble Marilyn Monroe?|36|
+Historie|Hvor gammel ble Elvis Presley?|42|
+Historie|Hvor gammel ble Albert Einstein?|76|
+Historie|Hvor gammel ble Leonardo da Vinci?|67|
+Historie|Hvor gammel ble Winston Churchill?|90|
+Historie|Hvor gammel ble Charlie Chaplin?|88|
+Historie|Hvor gammel ble John F. Kennedy?|46|
+Årstall|Når sank Titanic? Svar med de to siste sifrene i årstallet.|12|1912.
+Årstall|Når landet de første menneskene på månen? Svar med de to siste sifrene.|69|1969.
+Årstall|Når falt Berlinmuren? Svar med de to siste sifrene.|89|1989.
+Årstall|Når skjedde Tsjernobyl-ulykken? Svar med de to siste sifrene.|86|1986.
+Årstall|Når nådde Roald Amundsen Sørpolen? Svar med de to siste sifrene.|11|1911.
+Årstall|Når ble Mount Everest besteget for første gang? Svar med de to siste sifrene.|53|1953.
+Årstall|Når ble Sputnik 1 skutt opp? Svar med de to siste sifrene.|57|1957.
+Årstall|Når ble penicillinet oppdaget? Svar med de to siste sifrene.|28|1928.
+Årstall|Når ble unionen med Sverige oppløst? Svar med de to siste sifrene.|5|1905.
+Årstall|Når fikk norske kvinner allmenn stemmerett? Svar med de to siste sifrene.|13|1913.
+Årstall|Når var det vinter-OL i Oslo? Svar med de to siste sifrene.|52|1952.
+Årstall|Når ble Gro Harlem Brundtland statsminister for første gang? Svar med de to siste sifrene.|81|1981.
+Årstall|Når vant Bobbysocks Eurovision? Svar med de to siste sifrene.|85|1985.
+Årstall|Når vant ABBA Eurovision med «Waterloo»? Svar med de to siste sifrene.|74|1974.
+Årstall|Når ble Olav 5. konge? Svar med de to siste sifrene.|57|1957.
+Årstall|Når slo Norge Brasil i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.
+Årstall|Når kom den første iPhonen i salg? Svar med de to siste sifrene.|7|2007.
+Årstall|Når erklærte USA seg uavhengig? Svar med de to siste sifrene.|76|1776.
+Årstall|Når kom Columbus til Amerika? Svar med de to siste sifrene.|92|1492.
+Årstall|Når sto Eiffeltårnet ferdig? Svar med de to siste sifrene.|89|1889.
+Årstall|Når hadde den første Star Wars-filmen premiere? Svar med de to siste sifrene.|77|1977.
+Årstall|Når hadde den første James Bond-kinofilmen premiere? Svar med de to siste sifrene.|62|«Dr. No», 1962.
+Årstall|Når hadde den første «Jurassic Park»-filmen premiere? Svar med de to siste sifrene.|93|1993.
+Årstall|Når kom Michael Jacksons album «Thriller»? Svar med de to siste sifrene.|82|1982.
+Årstall|Når kom arkadespillet Pac-Man? Svar med de to siste sifrene.|80|1980.
+Kultur og spill|Hvor mange tangenter har et vanlig piano?|88|
+Kultur og spill|Hvor mange svarte tangenter har et vanlig piano?|36|
+Kultur og spill|Hvor mange strenger har en stor konsertharpe?|47|
+Kultur og spill|Hvor mange ruter er det på et sjakkbrett?|64|
+Kultur og spill|Hvor mange brikker står på sjakkbrettet når partiet starter?|32|
+Kultur og spill|Hvor mange ulike førstetrekk kan hvit velge mellom i sjakk?|20|
+Kultur og spill|Hvor mange felter er det rundt brettet i Monopol?|40|
+Kultur og spill|Hvor mange brikker er det i et vanlig dominosett?|28|
+Kultur og spill|Hvor mange øyne er det til sammen på en terning?|21|
+Kultur og spill|Hvor mange nummererte lommer har et europeisk ruletthjul, medregnet null?|37|
+Kultur og spill|Hvor mange fargede ruter har en vanlig Rubiks kube?|54|
+Kultur og spill|Hva er den høyeste poengsummen med én dartpil?|60|Trippel 20.
+Kultur og spill|Hvor mange dager skulle Phileas Fogg bruke på jorda rundt?|80|
+Kultur og spill|Hvor mange luftballonger synger Nena om?|99|«99 Luftballons».
+Kultur og spill|Hvor mange bøker er det i Det nye testamentet?|27|
+Kultur og spill|Hvor mange bøker er det i Det gamle testamentet i den protestantiske Bibelen?|39|
+Kultur og spill|Hvor mange bokstaver er det i det greske alfabetet?|24|
+Kultur og spill|Hvor mange Oscar-priser vant filmen «Titanic»?|11|
+Kultur og spill|Hvor mange sesonger ble det laget av «Friends»?|10|
+Kultur og spill|Hvor mange fingre har Homer Simpson til sammen, medregnet tomlene?|8|
+Kultur og spill|Hvor mange Tintin-album finnes, medregnet det uferdige?|24|
+Sport|Hvor mange hele kilometer er et maraton?|42|42,195 km.
+Sport|Hvor mange minutter varer en NBA-kamp, uten ekstraomganger?|48|
+Sport|Hvor mange meter er det fra straffemerket til mållinjen i fotball?|11|
+Sport|Hvor mange meter lang er en tennisbane, avrundet?|24|23,77 meter.
+Sport|Hvor mange meter lang er en håndballbane?|40|
+Sport|Hvor mange røde kuler er det i snooker?|15|
+Sport|Hvor mange hull er det på en full golfbane?|18|
+Sport|Hvor mange lag var med i fotball-VM for menn i 2026?|48|
+Sport|Hvor mange OL-gull vant svømmeren Michael Phelps?|23|
+Sport|Hvor mange etapper har Tour de France for menn vanligvis?|21|
+Sport|Hvor mange seriemål scoret Erling Braut Haaland i Premier League-sesongen 2022/23?|36|
+Sport|Hva er Karsten Warholms verdensrekord på 400 meter hekk fra OL i Tokyo, i sekunder og avrundet?|46|45,94 sekunder.
+Sport|Hvor mange ganger har Brasil vunnet fotball-VM for menn?|5|
+Sport|Omtrent hvor mange kilometer i timen var Usain Bolts toppfart da han satte verdensrekord på 100 meter?|45|
+Hverdag|Hvor mange centimeter bredt er et A4-ark?|21|
+Hverdag|Hvor mange centimeter langt er et A4-ark, avrundet?|30|29,7 cm.
+Hverdag|Omtrent hvor mange prosent av en agurk er vann?|96|
+Hverdag|Omtrent hvor mange prosent av en vannmelon er vann?|92|
+Hverdag|Omtrent hvor mange prosent av en rå potet er vann?|79|
+Hverdag|Omtrent hvor mange prosent fett er det i vanlig norsk smør?|82|
+Hverdag|Hvor mange prosent alkohol er det i vanlig vodka?|40|
+Hverdag|Hvor mange karat har rent gull?|24|
+Hverdag|Hvor mange prosent rent gull er det i 18 karat gull?|75|
+Hverdag|Hvor mange kilo er 100 engelske pund, avrundet?|45|
+Hverdag|Hvor mange kilometer i timen er 60 miles i timen, avrundet?|97|
+Hverdag|Hvor mange grader celsius er 100 grader fahrenheit, avrundet?|38|
+Hverdag|Hvor mange grader fahrenheit er null grader celsius?|32|
+Hverdag|Hvor mange er et snes?|20|
+Hverdag|Hvilket tall er XCIV med romertall?|94|
+Hverdag|Hvilket tall er XLIV med romertall?|44|
+`.trim().split('\n').map(l=>{const[c,q,a,n]=l.split('|');return{c,q,a:+a,n}});
+const CATS=[...new Set(BANK.map(x=>x.c))],COL=['#d9405f','#1f7ae0','#12a06a','#f27a1a','#8a3ffc','#00a9b8','#e85fc0','#7a5a3a'];
+const KEY='forge100.v1',app=document.getElementById('nhApp'),$=s=>app.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let S={phase:'setup',n:10,cats:[],mode:'each',bull:false,players:[],used:[],qs:[],i:0,g:{},edit:false};
+const ok=d=>d&&typeof d==='object'&&Array.isArray(d.players)&&Array.isArray(d.qs)&&d.qs.every(q=>BANK.some(b=>b.q===q));
+try{const d=JSON.parse(localStorage.getItem(KEY));if(ok(d))S={...S,...d}}catch(e){}
+const color=()=>S.players.forEach(p=>{if(p.c==null){let c=0;while(S.players.some(x=>x.c===c))c++;p.c=c}});
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const Q=i=>BANK.find(b=>b.q===S.qs[i]);
+const pool=()=>BANK.filter(b=>!S.cats.length||S.cats.includes(b.c));
+function draw1(p){ // uspilte først; tom bunke = start på nytt
+  let f=p.filter(b=>!S.used.includes(b.q)&&!S.qs.includes(b.q));
+  if(!f.length){S.used=S.used.filter(q=>!p.some(b=>b.q===q));f=p.filter(b=>!S.qs.includes(b.q))}
+  return f.length?f[Math.floor(Math.random()*f.length)].q:null}
+const pts=(p,i)=>{const v=S.g[p.id]?.[i];if(v==null)return null;const d=Math.abs(v-Q(i).a);return d===0&&S.bull?-10:d};
+const fmt=n=>String(n).replace('-','−');
+const pos=(v,r)=>{const t=Math.PI*(1-v/100);return[200+r*Math.cos(t),200-r*Math.sin(t)]};
+function dial(on){
+  let t='';for(let v=0;v<=100;v+=2){const[a,b]=pos(v,174),[c,d]=pos(v,v%10?166:156);t+=`<path d="M${a} ${b}L${c} ${d}" stroke="#F5F5F2" stroke-width="${v%10?1.5:4}"/>`;
+    if(v%10===0){const[x,y]=pos(v,139);t+=`<text x="${x}" y="${y+5}" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F5F2">${v}</text>`}}
+  return `<svg class="dial" viewBox="0 0 400 222" role="img" aria-label="${on==null?'Skive fra 0 til 100':'Skiven viser '+on}"><path d="M6 206a194 194 0 0 1 388 0v14H6z" fill="#3a3a3a"/><path d="M18 206a182 182 0 0 1 364 0z" fill="#161616"/>${t}<g id="nhMarks"></g>${on==null?'':`<g id="nhNeedle" style="transform:rotate(0deg)"><path d="M200 191L48 200 200 209z" fill="#F9A800"/></g>`}<circle cx="200" cy="200" r="20" fill="#3a3a3a"/><circle cx="200" cy="200" r="7" fill="#F9A800"/></svg>`}
+function marks(){const m=$('#nhMarks');if(!m)return;const put=[];m.innerHTML=S.players.map((p,k)=>{const v=S.g[p.id]?.[S.i];if(v==null)return'';const l=put.filter(x=>Math.abs(x-v)<8).length;put.push(v);const[x,y]=pos(v,Math.max(40,114-l*21));return`<circle cx="${x}" cy="${y}" r="10" fill="${COL[p.c%8]}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${esc([...p.name][0]||'')}</text>`}).join('')}
+const press=(l,on,a)=>`<button data-a="${a}" aria-pressed="${on}">${l}</button>`;
+const pls=del=>S.players.map(p=>`<div class="pl" data-pl="${p.id}"><button class="hd" data-h aria-label="Flytt ${esc(p.name)}. Dra, eller bruk piltastene."><svg width="20" height="14" aria-hidden="true"><path d="M0 2h20M0 7h20M0 12h20" stroke="currentColor" stroke-width="2.5"/></svg></button><i class="dot" style="background:${COL[p.c%8]}"></i><b>${esc(p.name)}</b>${del?`<button class="link" data-a="del:${p.id}" aria-label="Fjern ${esc(p.name)}">Fjern</button>`:''}</div>`).join('');
+function setup(){app.innerHTML=`${dial(null)}
+<p style="text-align:center;margin-top:12px">Les spørsmålet høyt. Alle skriver et tall på lappen sin, og tallene legges inn før svaret vises. Avviket fra svaret er poengene, og lavest sum vinner.</p>
+<h2>Antall spørsmål</h2><div class="chips">${[5,10,15,20].map(n=>press(n,S.n===n,'n:'+n)).join('')}</div>
+<h2>Når vises svaret?</h2><div class="chips">${press('Etter hvert spørsmål',S.mode==='each','mode:each')}${press('Alle til slutt',S.mode==='end','mode:end')}</div>
+<h2>Spillere</h2><p>Legg inn navn hvis appen skal regne poengene. Dere kan også spille uten. Dra i strekene for å endre rekkefølgen.</p>
+<div id="nhPls">${pls(1)}</div>
+<form id="nhAdd"><input type="text" id="nhName" maxlength="20" placeholder="Navn" aria-label="Navn på spiller" autocomplete="off"><button>Legg til</button></form>
+<h2>Kategorier</h2><div class="chips">${press('Alle',!S.cats.length,'cat:')}${CATS.map(c=>press(c,S.cats.includes(c),'cat:'+c)).join('')}</div>
+<h2>Bonus</h2><div class="chips">${press('Helt riktig gir −10 poeng',S.bull,'bull')}</div><div style="height:20px"></div>
+<div class="bar"><button class="go" data-a="start">Start spillet</button></div>`}
+let ordering=false,cur=null,fresh=true; // aktiv spiller; fresh = neste siffer erstatter tallet
+const val=id=>S.g[id]?.[S.i];
+const rows=()=>S.players.length?`<div class="gs">${S.players.map((p,k)=>`<button data-g="${p.id}"><i class="dot" style="background:${COL[p.c%8]}"></i><span class="nm">${esc(p.name)}</span><span><span class="v" id="nhG${p.id}"></span><span class="pt" id="nhP${p.id}"></span></span></button>`).join('')}</div>`:'';
+const keys=()=>`<div class="keys" id="nhKeys">${[1,2,3,'del',4,5,6,7,8,9,0].map(n=>n==='del'?'<button data-k="del" class="s">Slett</button>':`<button data-k="${n}"${n?'':' class="z"'}>${n}</button>`).join('')}<button data-k="next" class="s nx">Neste</button></div>`;
+function upd(){S.players.forEach(p=>{const v=val(p.id),e=$('#nhG'+p.id);if(!e)return;e.textContent=v??'–';const b=e.closest('button');b.classList.toggle('on',cur===p.id);b.setAttribute('aria-label',p.name+', '+(v??'mangler tall'));if(S.phase==='reveal')showPt(p)});marks();
+  const c=$('.gs .on'),k=$('#nhKeys');k?.querySelector('.nx').classList.toggle('rdy',!!cur&&val(cur)!=null&&S.players.some(p=>p.id!==cur&&val(p.id)==null));if(c&&k){const o=c.getBoundingClientRect().bottom+10-k.closest('.bar').getBoundingClientRect().top;if(o>0)app.scrollBy(0,o);else if(c.getBoundingClientRect().top<app.getBoundingClientRect().top)app.scrollBy(0,c.getBoundingClientRect().top-app.getBoundingClientRect().top-10)}
+  if(S.phase==='ask')$('.go').classList.toggle('wait',S.players.some(p=>val(p.id)==null));const u=$('[data-sure]');if(u&&S.players.every(p=>val(p.id)!=null)){u.textContent=u.dataset.l;u.style.fontSize='';delete u.dataset.sure}}
+function advance(){const l=S.players,k=l.findIndex(p=>p.id===cur);const o=[...l.slice(k+1),...l.slice(0,k)].find(p=>val(p.id)==null);cur=o?o.id:null;fresh=true}
+function key(k){if(!cur&&S.phase==='ask'&&k!=='next')cur=S.players.find(p=>val(p.id)==null)?.id??null;if(!cur)return;
+  const g=S.g[cur]??={},v=g[S.i];
+  if(k==='next')advance();
+  else if(k==='del'){const t=fresh?'':String(v??'').slice(0,-1);if(t==='')delete g[S.i];else g[S.i]=+t;fresh=false}
+  else{const t=(fresh||v==null?'':String(v))+k;if(+t<=100){g[S.i]=+t;fresh=false;if(+t>10)advance()}}
+  save();upd()}
+function ask(){const q=Q(S.i),last=S.i===S.qs.length-1;app.innerHTML=`<div class="top"><span>Spørsmål ${S.i+1} av ${S.qs.length}</span><button data-a="quit">Avslutt</button></div>${S.players.length?'':dial(null)+'<div class="big q" aria-hidden="true">?</div>'}<p class="note" style="margin-top:8px">${q.c}</p><p class="q-text">${q.q}</p>${ordering?`<div id="nhPls" style="margin-top:10px">${pls()}</div>`:rows()}<p style="text-align:center">${ordering?'<button class="link" data-a="order">Ferdig med rekkefølgen</button>':`<button class="link" data-a="swap">Bytt spørsmål</button>${S.players.length>1?' <button class="link" data-a="order">Endre rekkefølge</button>':''}`}</p>
+<div class="bar${S.players.length?' pad':''}">${S.players.length&&!ordering?keys():''}<div class="rw" style="flex:1">${S.mode==='end'&&S.i?'<button class="sec" data-a="prevask">Forrige</button>':''}<button class="go" data-a="${S.mode==='each'?'show':last?'fasit':'nextask'}">${S.mode==='each'?'Vis svaret':last?'Vis svarene':'Neste spørsmål'}</button></div></div>`;cur=S.players.find(p=>val(p.id)==null)?.id??null;fresh=true;upd()}
+function reveal(){const q=Q(S.i),last=S.i===S.qs.length-1;app.innerHTML=`<div class="top"><span>${S.mode==='end'?'Svar':'Spørsmål'} ${S.i+1} av ${S.qs.length}</span><button data-a="${S.edit?'result':'quit'}">${S.edit?'Resultat':'Avslutt'}</button></div>${dial(q.a)}
+<div class="big" aria-live="polite">${q.a}</div><p class="q-text" style="font-size:20px;margin:0 0 6px">${q.q}</p>${q.n?`<p class="note">${q.n}</p>`:''}
+${rows()}
+<div class="bar pad" id="nhRb"><div class="rw">${S.i&&!S.edit?'<button class="sec" data-a="prevrev">Forrige</button>':''}<button class="go" data-a="${S.edit||last?'result':'next'}">${S.edit?'Tilbake til resultatet':last?'Se resultatet':S.mode==='each'?'Neste spørsmål':'Neste svar'}</button></div></div>`;
+  cur=null;upd();requestAnimationFrame(()=>requestAnimationFrame(()=>{const n=$('#nhNeedle');if(n)n.style.transform=`rotate(${q.a*1.8}deg)`}))}
+function showPt(p){const e=$('#nhP'+p.id),v=pts(p,S.i);if(e)e.textContent=v==null?'':fmt(v)+' p'}
+function result(){const r=S.players.map(p=>{let t=0,m=0,b=0;S.qs.forEach((_,i)=>{const v=pts(p,i);if(v==null)m++;else{t+=v;if(S.g[p.id][i]===Q(i).a)b++}});return{p,t,m,b}}).sort((a,b)=>(a.m>0)-(b.m>0)||a.t-b.t);
+  const full=r.filter(x=>!x.m);
+  app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
+${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}<small>${x.m?`Mangler ${x.m} svar`:x.b?`${x.b} helt riktig`:''}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
+<h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${Q(i).a}</b></button>`).join('')}</div><div style="height:20px"></div>
+<div class="bar"><button class="sec" data-a="setup">Oppsett</button><button class="go" data-a="start">Ny runde</button></div>`}
+color();let at=0;
+function render(top=true){save();({setup,ask,reveal,result}[S.phase]||setup)();if(top)app.scrollTo(0,0);at=Date.now()}
+function start(){S.qs=[];S.g={};S.i=0;S.edit=false;const p=pool();for(let k=0;k<S.n;k++){const q=draw1(p);if(q)S.qs.push(q)}S.phase='ask'}
+const seen=()=>{const q=S.qs[S.i];if(!S.used.includes(q))S.used.push(q)};
+let quitAt=0;
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':'),v=r.join(':');
+  if(b.closest('.bar')&&Date.now()-at<450)return; // dobbelttrykk skal ikke avsløre neste svar
+  if(a==='n')S.n=+v;else if(a==='mode')S.mode=v;else if(a==='bull')S.bull=!S.bull;
+  else if(a==='cat')S.cats=!v?[]:S.cats.includes(v)?S.cats.filter(c=>c!==v):[...S.cats,v];
+  else if(a==='del')S.players=S.players.filter(p=>p.id!==v);
+  if(['n','mode','bull','cat','del'].includes(a)){render(false);[...app.querySelectorAll('[data-a]')].find(x=>x.dataset.a===b.dataset.a)?.focus({preventScroll:true});return}
+  if(['show','nextask','fasit'].includes(a)&&!b.dataset.sure){const m=S.players.filter(p=>S.g[p.id]?.[S.i]==null);
+    if(m.length){b.dataset.sure=1;b.dataset.l=b.textContent;b.style.fontSize='17px';b.textContent=(m.length>2?`${m.length} spillere mangler tall`:m.map(p=>p.name).join(' og ')+' mangler tall')+'. Trykk igjen for å gå videre';cur=m[0].id;fresh=true;upd();at=Date.now();return}}
+  if(a==='order'){ordering=!ordering;render(false);return}ordering=false;
+  if(a==='quit'){if(Date.now()-quitAt>3000){quitAt=Date.now();b.textContent='Trykk igjen for å avslutte';return}quitAt=0;S.phase='setup'}
+  if(a==='setup')S.phase='setup';if(a==='start')start();
+  if(a==='swap'){seen();const q=draw1(pool());if(q){S.qs[S.i]=q;S.players.forEach(p=>{if(S.g[p.id])delete S.g[p.id][S.i]})}}
+  if(a==='show'){seen();S.phase='reveal'}
+  if(a==='nextask'){seen();S.i++}if(a==='prevask')S.i--;
+  if(a==='fasit'){seen();S.i=0;S.phase='reveal'}
+  if(a==='next'){S.i++;if(S.mode==='each')S.phase=S.used.includes(S.qs[S.i])?'reveal':'ask'}
+  if(a==='prevrev')S.i--;
+  if(a==='result'){S.phase='result';S.edit=false}
+  if(a==='edit'){S.i=+v;S.edit=true;S.phase='reveal'}
+  render()});
+app.addEventListener('submit',e=>{e.preventDefault();const n=$('#nhName').value.trim();if(!n)return;S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:n});color();save();$('#nhPls').innerHTML=pls(1);$('#nhName').value=''});
+const tapG=id=>{cur=S.phase==='reveal'&&cur===id?null:id;fresh=true;const k=$('#nhKeys');if(S.phase==='reveal'){if(cur&&!k)$('#nhRb').insertAdjacentHTML('afterbegin',keys());else if(!cur)k?.remove()}upd()};
+app.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)tapG(g.dataset.g);const k=e.target.closest('[data-k]');if(k&&e.detail===0)key(k.dataset.k)});
+app.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]');if(k){e.preventDefault();key(k.dataset.k)}
+  if(e.target.closest('#nhAdd button'))e.preventDefault()}); // navnefeltet beholder fokus
+// dra for å endre rekkefølge: naboen flyttes i DOM, så raden under fingeren beholder grepet
+let drag=null;
+function shift(row,d){const o=d<0?row.previousElementSibling:row.nextElementSibling;if(!o)return false;d<0?row.after(o):row.before(o);
+  const i=S.players.findIndex(p=>p.id===row.dataset.pl);[S.players[i],S.players[i+d]]=[S.players[i+d],S.players[i]];save();return true}
+app.addEventListener('pointerdown',e=>{const h=e.target.closest('[data-h]');if(h){drag=h.closest('.pl');drag.classList.add('drag')}});
+addEventListener('pointermove',e=>{if(!drag)return;for(let n=0;n<20;n++){const u=drag.previousElementSibling?.getBoundingClientRect(),d=drag.nextElementSibling?.getBoundingClientRect();
+  if(u&&e.clientY<u.top+u.height/2)shift(drag,-1);else if(d&&e.clientY>d.top+d.height/2)shift(drag,1);else break}});
+for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{drag?.classList.remove('drag');drag=null});
+app.addEventListener('keydown',e=>{const h=e.target.closest('[data-h]'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(h&&d){e.preventDefault();shift(h.closest('.pl'),d);h.focus()}});
+addEventListener('keydown',e=>{if(document.body.dataset.view!=='hundre'||e.target.matches('input')||!$('#nhKeys')||e.ctrlKey||e.metaKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del')});
+window.forge100={show(){render()},hide(){drag=null;ordering=false},stat:()=>S.phase==='ask'||S.phase==='reveal'?`Runde pågår: spørsmål ${S.i+1} av ${S.qs.length}`:''};
+}
+</script>
+<script>
 {
 const $=id=>document.getElementById(id);
 const VIEWS={'':'hub','#forgeduko':'duko','#forge-blast':'blast','#forge-placement':'place','#forge-shapes':'shapes','#forge-yatzy':'yatzy'},HASH={hub:'',duko:'#forgeduko',blast:'#forge-blast',place:'#forge-placement',shapes:'#forge-shapes',yatzy:'#forge-yatzy'};
@@ -8562,6 +8922,7 @@ VIEWS['#forge-art']='art';HASH.art='#forge-art';
 VIEWS['#forge-search']='search';HASH.search='#forge-search';
 VIEWS['#forge-willy']='willy';HASH.willy='#forge-willy';
 VIEWS['#forge-slide']='slide';HASH.slide='#forge-slide';
+VIEWS['#forge-100']='hundre';HASH.hundre='#forge-100';
 VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
@@ -8586,6 +8947,7 @@ function show(v){
   if(was=='search'&&v!='search')window.forgeSearch?.hide();
   if(was=='willy'&&v!='willy')window.forgeWilly?.hide();
   if(was=='slide'&&v!='slide')window.forgeSlide?.hide();
+  if(was=='hundre'&&v!='hundre')window.forge100?.hide();
   if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
@@ -8607,6 +8969,7 @@ function show(v){
   if(v=='search')window.forgeSearch?.show();
   if(v=='willy')window.forgeWilly?.show();
   if(v=='slide')window.forgeSlide?.show();
+  if(v=='hundre')window.forge100?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
 }
@@ -8645,6 +9008,7 @@ function stats(){
   if($('stSearch'))$('stSearch').textContent=window.forgeSearch?.stat()||'';
   if($('stWilly'))$('stWilly').textContent=window.forgeWilly?.stat()||'';
   if($('stSlide'))$('stSlide').textContent=window.forgeSlide?.stat()||'';
+  if($('stHundre'))$('stHundre').textContent=window.forge100?.stat()||'';
   if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
@@ -8655,7 +9019,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 

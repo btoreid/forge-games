@@ -13,4 +13,6 @@ python3 tools/pwa.py sti/til/index.html
 git commit -am "Oppdater spillet" && git push
 ```
 
+Er `index.html` endret direkte her i repoet, holder det med `python3 tools/pwa.py --sw`. Forge100 (0 til 100) ble lagt til slik 25.12.2026, så neste spill/games/index.html må bygge på `index.html` herfra (merket `Forge100`), ellers forsvinner spillet.
+
 Skriptet bytter Google Fonts mot fontene i `fonts/`, legger til manifest og service worker, og setter ny cache-versjon i `sw.js` så installerte telefoner henter oppdateringen.
