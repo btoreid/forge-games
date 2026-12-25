@@ -100,10 +100,8 @@ Hvor mange kilometer i timen kan en struts løpe, omtrent?|70
 Hvor mange kilometer i timen kan en veddeløpshest galoppere, omtrent?|70
 Hvor mange kilometer i timen kan en mynde løpe, omtrent?|70
 Hvor mange kilometer i timen kan en huskatt løpe, omtrent?|48
-Hvor mange kilometer i timen kan en løve løpe, omtrent?|80
 Hvor mange kilometer i timen kan en flodhest løpe, omtrent?|30
 Hvor mange kilometer i timen kan en isbjørn løpe, omtrent?|40
-Hvor mange kilometer i timen kan en afrikansk elefant løpe, omtrent?|40
 Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?|55
 Omtrent hvor mange centimeter lang er tunga til en sjiraff?|50
 Omtrent hvor mange ganger i sekundet slår en kolibri av en vanlig liten art med vingene?|50
@@ -422,7 +420,6 @@ Hvor mange land i verden begynner på Q på norsk?|1
 Hvor mange tidssoner har Russland?|11
 Omtrent hvor mange kilometer er det over Gibraltarstredet på det smaleste?|14
 Omtrent hvor mange kilometer er det over Den engelske kanal på det smaleste?|33
-Omtrent hvor mange kilometer bredt er Beringstredet på det smaleste?|85
 Omtrent hvor mange kilometer er det over land på det smaleste i Panama?|50
 Omtrent hvor mange meter over vannet er veibanen på Golden Gate-broen?|67
 Omtrent hvor mange meter høyt er det skjeve tårnet i Pisa?|56
@@ -451,7 +448,7 @@ Omtrent hvor mange prosent av jordas landareal er dekket av skog?|31
 Omtrent hvor mange prosent av verdens befolkning bor i Asia?|59
 Omtrent hvor mange prosent av verdens befolkning bor i Afrika?|19
 Omtrent hvor mange prosent av verdens befolkning bor i Europa?|9
-Omtrent hvor mange prosent av verdens befolkning bor i byer?|57
+Omtrent hvor mange prosent av verdens befolkning bor i byer?|58
 Omtrent hvor mange prosent av regnskogen i Amazonas ligger i Brasil?|60
 Hvor mange år gammel må man være for å kjøpe alkohol i USA?|21
 Hvor gammel må man være for å stille til valg i Senatet i USA?|30

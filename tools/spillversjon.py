@@ -1,0 +1,35 @@
+"""Versjonsnummeret under hvert spill på forsiden = versjonen der spillet sist ble endret.
+Kjøres av tools/pwa.py. Fingeravtrykk og versjon per spill ligger i tools/spillversjon.json."""
+import hashlib, json, pathlib, re
+FIL = pathlib.Path(__file__).with_suffix('.json')
+# data-go på flisa -> (id på <section>, kjennetegn på skriptene)
+SPILL = {'duko': ('', ['const Engine=', '// Muted forge metals of similar lightness, so fields']), 'blast': ('fb', ['// Forge Blast block styles', "KEY='forgeblast.v1'"]),
+         'place': ('fp', ['---- Forge Placement:']), 'shapes': ('fs', ['---- Forge Shapes:']), 'yatzy': ('fy', ['---- Forge Yatzy:']),
+         'sol': ('so', ['---- Forge Solitaire:']), 'rummy': ('fr', ['---- Forge Rummy:']), 'assembly': ('fa', ['---- Forge Assembly: the things', '---- Forge Assembly: build']),
+         'puzzle': ('pz', ['---- Forge Puzzle pictures']), 'art': ('ar', ['---- ForgeArt pictures']), 'search': ('sr', ['---- ForgeSearch things']),
+         'willy': ('fw', ['---- ForgeWilly art']), 'slide': ('fsl', ['// ForgeSlide:']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
+
+def deler(html):
+    ut, skript = {}, re.findall(r'<script>(.*?)</script>', html, re.S)
+    for go, (sec, merker) in SPILL.items():
+        d = []
+        for m in merker:
+            s = [x for x in skript if m in x[:900]]
+            assert len(s) == 1, f'{go}: {m} finnes i {len(s)} skript'
+            d.append(s[0])
+        if sec:
+            d.append(re.search(rf'<section id="{sec}".*?</section>', html, re.S)[0])
+        ut[go] = d
+    return ut
+
+def oppdater(html):
+    ver = re.search(r'Versjon ([\d.]+) ·', html)[1]
+    data = json.loads(FIL.read_text()) if FIL.exists() else {}
+    for go, d in deler(html).items():
+        h = hashlib.sha256('\0'.join(d).encode()).hexdigest()[:12]
+        if data.get(go, {}).get('h') != h:
+            data[go] = {'h': h, 'v': ver}
+        html, n = re.subn(rf'(data-go="{go}")(?: data-v="[^"]*")?', rf'\1 data-v="{data[go]["v"]}"', html, count=1)
+        assert n, go
+    FIL.write_text(json.dumps(data, indent=1) + '\n')
+    return html

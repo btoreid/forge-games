@@ -50,6 +50,11 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
     assert not leftover, f'external resources would break offline: {leftover}'
     (root / 'index.html').write_text(html, encoding='utf-8')
 
+# Versjonsnummer under hvert spill
+import spillversjon
+html = spillversjon.oppdater(html)
+(root / 'index.html').write_text(html, encoding='utf-8')
+
 # Service worker
 files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
         sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())

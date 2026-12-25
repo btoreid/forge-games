@@ -275,7 +275,6 @@
 3|Hvor mange land er medlemmer av OECD etter at Costa Rica kom med i 2021?
 3|Hvor mange land renner Donau gjennom eller langs?
 3|Hvor mange tidssoner har Russland?
-3|Omtrent hvor mange kilometer bredt er Beringstredet på det smaleste?
 3|Omtrent hvor mange meter over vannet er veibanen på Golden Gate-broen?
 3|Omtrent hvor mange meter høyt er det skjeve tårnet i Pisa?
 3|Omtrent hvor mange meter høyt er klokketårnet Big Ben (Elizabeth Tower)?
