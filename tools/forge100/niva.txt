@@ -332,7 +332,6 @@
 3|Hvor mange ble henrettet i Norge etter krigsoppgjøret, nordmenn og utlendinger til sammen?
 3|Hvor mange nordmenn ble henrettet etter landssvikoppgjøret?
 3|Hvor mange meter langt er Osebergskipet, avrundet?
-3|Hvor mange meter langt er Gokstadskipet, avrundet?
 3|Hvor mange kort er det i en vanlig tarotkortstokk?
 3|Hvor mange hoteller følger med i klassisk Monopol?
 3|Hvor mange land er det på brettet i Risk?

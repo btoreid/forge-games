@@ -524,7 +524,7 @@ ble SAS stiftet=1946
 ble Helly Hansen grunnlagt=1877
 ble Norges Bank opprettet=1816
 ble Vinmonopolet opprettet=1922
-ble Norsk Tipping opprettet=1946
+ble Norsk Tipping opprettet=1947
 ble Lotto innført i Norge=1986
 ble ostehøvelen patentert=1925
 @Årstall|oppfinn|Når {}?

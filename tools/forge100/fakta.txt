@@ -431,7 +431,7 @@ Omtrent hvor mange meter høy er Triumfbuen i Paris?|50
 Omtrent hvor mange meter høyt er Taj Mahal?|73
 Omtrent hvor mange meter høy er Brandenburger Tor?|26
 Omtrent hvor mange meter høyt er Colosseum?|48
-Omtrent hvor mange meter høy er Operahuset i Sydney?|65
+Omtrent hvor mange meter høy er Operahuset i Sydney?|67
 Omtrent hvor mange meter høy er Kristus-statuen i Rio, uten sokkelen?|30
 Omtrent hvor mange meter høye er tårnene på Notre-Dame i Paris?|69
 Omtrent hvor mange meter lang er sfinksen i Giza?|73
@@ -517,7 +517,6 @@ Hvor mange ble dømt til døden i hovedprosessen i Nürnberg?|12
 Hvor mange ble henrettet i Norge etter krigsoppgjøret, nordmenn og utlendinger til sammen?|37
 Hvor mange nordmenn ble henrettet etter landssvikoppgjøret?|25
 Hvor mange meter langt er Osebergskipet, avrundet?|22
-Hvor mange meter langt er Gokstadskipet, avrundet?|23
 Hvor gammel var Tutankhamon omtrent da han døde?|18
 Hvor gammel var Jeanne d'Arc omtrent da hun ble brent?|19
 Hvor gammel var Aleksander den store da han døde?|32

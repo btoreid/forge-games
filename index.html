@@ -1097,7 +1097,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.53 · 25.12.2026 21:59</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.54 · 25.12.2026 22:09</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -9039,7 +9039,6 @@ Historie|Hvor mange ble dømt til døden i hovedprosessen i Nürnberg?|12||histf
 Historie|Hvor mange ble henrettet i Norge etter krigsoppgjøret, nordmenn og utlendinger til sammen?|37||histfakta|0|3
 Historie|Hvor mange nordmenn ble henrettet etter landssvikoppgjøret?|25||histfakta|0|3
 Historie|Hvor mange meter langt er Osebergskipet, avrundet?|22||histfakta|0|3
-Historie|Hvor mange meter langt er Gokstadskipet, avrundet?|23||histfakta|0|3
 Historie|Hvor gammel var Tutankhamon omtrent da han døde?|18||histfakta|0|2
 Historie|Hvor gammel var Jeanne d'Arc omtrent da hun ble brent?|19||histfakta|0|2
 Historie|Hvor gammel var Aleksander den store da han døde?|32||histfakta|0|2
@@ -9214,7 +9213,7 @@ Hverdag|Når ble SAS stiftet? Svar med de to siste sifrene.|46|1946.|produkt|1|2
 Hverdag|Når ble Helly Hansen grunnlagt? Svar med de to siste sifrene.|77|1877.|produkt|1|3
 Hverdag|Når ble Norges Bank opprettet? Svar med de to siste sifrene.|16|1816.|produkt|1|3
 Hverdag|Når ble Vinmonopolet opprettet? Svar med de to siste sifrene.|22|1922.|produkt|1|3
-Hverdag|Når ble Norsk Tipping opprettet? Svar med de to siste sifrene.|46|1946.|produkt|1|2
+Hverdag|Når ble Norsk Tipping opprettet? Svar med de to siste sifrene.|47|1947.|produkt|1|2
 Hverdag|Når ble Lotto innført i Norge? Svar med de to siste sifrene.|86|1986.|produkt|1|2
 Hverdag|Når ble ostehøvelen patentert? Svar med de to siste sifrene.|25|1925.|produkt|1|3
 Kjente personer|Hvor gammel ble Mozart?|35||alder|0|2
@@ -10781,7 +10780,7 @@ Verden|Omtrent hvor mange meter høy er Triumfbuen i Paris?|50||verdenfakta|0|3
 Verden|Omtrent hvor mange meter høyt er Taj Mahal?|73||verdenfakta|0|3
 Verden|Omtrent hvor mange meter høy er Brandenburger Tor?|26||verdenfakta|0|3
 Verden|Omtrent hvor mange meter høyt er Colosseum?|48||verdenfakta|0|3
-Verden|Omtrent hvor mange meter høy er Operahuset i Sydney?|65||verdenfakta|0|3
+Verden|Omtrent hvor mange meter høy er Operahuset i Sydney?|67||verdenfakta|0|3
 Verden|Omtrent hvor mange meter høy er Kristus-statuen i Rio, uten sokkelen?|30||verdenfakta|0|3
 Verden|Omtrent hvor mange meter høye er tårnene på Notre-Dame i Paris?|69||verdenfakta|0|3
 Verden|Omtrent hvor mange meter lang er sfinksen i Giza?|73||verdenfakta|0|3
@@ -11192,12 +11191,15 @@ const CATS=[...new Set(BANK.map(x=>x.c))].sort((a,b)=>a.localeCompare(b,'nb')),C
 const KEY='forge100.v1',app=document.getElementById('nhApp'),$=s=>app.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 let S={phase:'setup',n:10,lvl:'mix',off:[],mode:'each',bull:false,players:[],used:[],qs:[],i:0,g:{},edit:false};
-const ok=d=>d&&typeof d==='object'&&Array.isArray(d.players)&&Array.isArray(d.qs)&&d.qs.every(q=>BANK.some(b=>b.q===q));
+const ok=d=>d&&typeof d==='object'&&Array.isArray(d.players)&&Array.isArray(d.qs)&&d.qs.every(q=>BANK.some(b=>b.q===q)||d.qb?.[q]||GONE[q]);
+// spørsmål som er fjernet eller omskrevet i en ny versjon, virker ut runden: de ligger i qb, som lagres med runden
+const GONE={'Hvor mange meter langt er Gokstadskipet, avrundet?':{q:'Hvor mange meter langt er Gokstadskipet, avrundet?',a:23,n:'',c:'Historie',g:'histfakta',y:0,l:3}};
+const byQ=q=>BANK.find(b=>b.q===q)||S.qb?.[q]||GONE[q];
 try{const d=JSON.parse(localStorage.getItem(KEY));if(ok(d)){S={...S,...d};if(d.cats?.length&&!d.off)S.off=CATS.filter(c=>!d.cats.includes(c));delete S.cats}}catch(e){}
 if(!Array.isArray(S.off))S.off=[];
 const color=()=>S.players.forEach(p=>{if(p.c==null){let c=0;while(S.players.some(x=>x.c===c))c++;p.c=c}});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const Q=i=>BANK.find(b=>b.q===S.qs[i]);
+const save=()=>{S.qb=Object.fromEntries(S.qs.map(q=>[q,byQ(q)]).filter(x=>x[1]));try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const Q=i=>byQ(S.qs[i]);
 // tilbakemelding per spørsmål: v = tommel (1/-1), k = merknader
 const FKEY='forge100.fb';let FB={};try{const d=JSON.parse(localStorage.getItem(FKEY));if(d&&typeof d==='object'&&!Array.isArray(d))FB=d}catch(e){}
 const KIND={lett:'For lett',tung:'For vanskelig',feil:'Feil svar',uklar:'Uklart spørsmål'};
@@ -11218,7 +11220,7 @@ function draw1(p){ // uspilte først; tom bunke = start på nytt
   let f=p.filter(b=>!S.used.includes(b.q)&&!S.qs.includes(b.q));
   if(!f.length){S.used=S.used.filter(q=>!p.some(b=>b.q===q));f=p.filter(b=>!S.qs.includes(b.q))}
   if(!f.length)return null;
-  const r=S.qs.map(q=>BANK.find(b=>b.q===q)).filter(Boolean),ys=r.filter(b=>b.y).length,n={};r.forEach(b=>n[b.g]=(n[b.g]||0)+1);
+  const r=S.qs.map(byQ).filter(Boolean),ys=r.filter(b=>b.y).length,n={};r.forEach(b=>n[b.g]=(n[b.g]||0)+1);
   const fy=f.filter(b=>!b.y||(ys+1)*3<=S.n);if(fy.length)f=fy; // høyst hvert tredje om årstall
   const w=f.map(b=>LVW[S.lvl][level(b)]*taste(b)*.08**(n[b.g]||0));let x=Math.random()*w.reduce((a,b)=>a+b,0);
   for(let i=0;i<f.length;i++)if((x-=w[i])<0)return f[i].q;return f[f.length-1].q}
