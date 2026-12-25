@@ -1,0 +1,102 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>Forge0-100: bli med</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0F0F0F">
+<link rel="icon" href="../icons/favicon-64.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="stylesheet" href="../fonts.css"><style>
+:root{color-scheme:dark;--bg:#0F0F0F;--panel:#1A1A1A;--ink:#F5F5F2;--mute:#A3A39C;--ember:#F9A800}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.35 Inter,system-ui,sans-serif}
+#a{height:100vh;height:100dvh;max-width:520px;margin:auto;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;min-height:44px;flex:none}header b{font:900 24px/1 Outfit,system-ui,sans-serif;color:var(--ember);text-decoration:none}header span{margin-left:auto;color:var(--mute)}
+main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;scrollbar-width:thin}main>*{flex:none}
+button,input{font:inherit;color:inherit}button{border:0;border-radius:14px;background:var(--panel);min-height:48px;padding:0 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.45}
+.go{background:var(--ember);color:#111;font-weight:700;font-size:20px;min-height:58px;width:100%}.link{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 8px;min-height:44px}
+h1{font:900 34px/1.08 Outfit,system-ui,sans-serif;margin:18px 0 8px}h2{font-size:18px;margin:22px 0 8px}p{margin:6px 0}a{color:var(--ember)}
+label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54px;border:2px solid #444;border-radius:14px;background:var(--panel);padding:0 14px;font-size:20px}#kode{text-transform:uppercase;letter-spacing:.25em;font-weight:900}
+.feil{color:#ff8a8a;min-height:1.4em}.nede{margin-top:auto;padding-top:14px;position:sticky;bottom:0;background:var(--bg);display:flex;flex-direction:column;gap:8px}.midt{margin:auto 0;text-align:center}.mute{color:var(--mute)}
+.kat{color:var(--mute);text-align:center;margin-top:6px}.q{overflow-wrap:anywhere;font-weight:700;font-size:clamp(18px,5.4vw,23px);line-height:1.25;text-align:center;margin:6px 0;text-wrap:balance}.ur{height:8px;border-radius:8px;background:#2a2a2a;overflow:hidden;margin:8px 0}.ur i{display:block;height:100%;background:var(--ember);transform-origin:left}
+.tall{font:900 84px/1 Outfit,system-ui,sans-serif;text-align:center;font-variant-numeric:tabular-nums;margin:auto 0;padding:6px 0}.tall.tom{color:#555}.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.keys button{font-size:26px;font-weight:700;min-height:clamp(46px,8.4vh,64px);touch-action:none;user-select:none;-webkit-user-select:none}.keys button:active{background:#333}.keys .s{font-size:17px}.keys .ok{background:var(--ember);color:#111;font-size:20px}
+.stor{font:900 96px/1 Outfit,system-ui,sans-serif;color:var(--ember)}.stor i{font-style:normal;opacity:.55}.kort{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-radius:14px;padding:12px 16px;margin-top:8px;text-align:left}.kort b{font-size:24px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px}.chips [aria-pressed=true]{background:var(--ember);color:#111;font-weight:700}.rad{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:4px 6px 4px 12px;margin-bottom:6px;min-height:48px}.rad span{flex:1;overflow-wrap:anywhere}.dot{width:16px;height:16px;border-radius:50%;flex:none}.to{display:flex;gap:8px}.to>*{flex:1 1 auto;padding:0 8px;white-space:nowrap}
+#nett{position:fixed;left:16px;right:16px;bottom:90px;background:#7a1f1f;border-radius:14px;padding:10px 14px;text-align:center}[hidden]{display:none!important}google-cast-launcher{--connected-color:#F9A800;--disconnected-color:#111;width:28px;height:28px;display:inline-block;vertical-align:middle}
+</style></head><body><div id="a"><header><b>Forge0-100</b><span id="hv"></span></header><main id="m"></main></div><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
+<script src="config.js"></script><script src="felles.js"></script><script>
+'use strict';
+const $ = s => document.querySelector(s), M = $('#m'), N = Nett('mobil'), RK = 'forge.live.rom', NK = 'forge.live.navn';
+let me, R = null, S = null, av = null, tall = '', sendt = null, sk = '', side = '', innst = false, medlem = false, puls;
+const minKode = () => (location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/) || [''])[0];
+const sjef = () => S?.master === me, jeg = () => S?.pl?.[me];
+const kmd = (k, v) => N.patch(`rooms/${R}/p/${me}`, { c: { id: N.tid(), k, ...(v === undefined ? {} : { v }) }, t: SV, b: false }).catch(() => nett(false));
+const nett = ok => $('#nett').hidden = ok;
+
+function hjem(feil = '') {
+  side = 'hjem'; const k = minKode() || ''; $('#hv').textContent = '';
+  M.innerHTML = `<form id="f"><h1>Bli med i spillet</h1><p class="mute">Koden står på TV-en.</p><label for="kode">Kode</label><input id="kode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${k}"><label for="navn">Navnet ditt</label><input id="navn" maxlength="14" autocomplete="off" enterkeyhint="go" value="${esc(les(NK, ''))}"><p class="feil" role="alert" id="feil">${esc(feil)}</p><button class="go">Bli med</button></form>
+<h2>Vis spillet på TV</h2><div id="cast"></div><p>Åpne <a href="tv.html">TV-visningen</a> på en PC. Spillet kan styres derfra, og fra Chrome kan fanen castes til en Chromecast.</p>`;
+  if (k) $('#navn').focus({ preventScroll: true }); castKnapp();
+  $('#f').onsubmit = e => { e.preventDefault(); const kode = $('#kode').value.trim().toUpperCase(), n = $('#navn').value.trim(); if (!/^[A-Z]{4}$/.test(kode)) return $('#feil').textContent = 'Koden er fire bokstaver.'; if (!n) { $('#feil').textContent = 'Skriv navnet ditt.'; return $('#navn').focus() } lagre(NK, n); blimed(kode, n) };
+}
+async function blimed(kode, navn) {
+  const b = $('#f button'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
+  try {
+    me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.');
+    const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t);
+  } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
+  R = kode; medlem = false; S = null; sk = ''; side = ''; lagre(RK, { R, t: Date.now() }); history.replaceState(null, '', '#' + kode); vaaken();
+  av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = '<div class="midt"><p>Kobler til …</p></div>';
+}
+const slag = async () => { if (!R || document.hidden || !medlem) return; try { N.stillKlokka((await N.patch(`rooms/${R}/p/${me}`, { t: SV, b: false }))?.t) } catch (e) {} };
+document.addEventListener('visibilitychange', () => { if (!R || !medlem) return; if (document.hidden) N.patch(`rooms/${R}/p/${me}`, { b: true, t: SV }).catch(() => {}); else slag() });
+function ut(feil) { av?.(); av = null; clearInterval(puls); R = S = null; medlem = false; lagre(RK, null); hjem(feil) }
+function inn(s) {
+  if (!s) return ut('Spillet er avsluttet på TV-en.'); S = s; if (jeg()) medlem = true; else if (medlem) return ut('Du er tatt ut av spillet.'); else return;
+  if (S.k !== sk) { sk = S.k; tall = ''; sendt = null } if (S.ph !== 'ask') innst = innst && S.ph !== 'reveal'; tegn();
+}
+const plass = () => { const p = jeg(), l = Object.values(S.pl); return `${p.r}. av ${l.length}` };
+const styr = (t, k = 'next') => `<div class="nede">${sjef() ? `<button class="go" data-k="${k}">${t}</button><button class="link" data-x="innst">Innstillinger</button>` : `<p class="mute" style="text-align:center">${esc(S.pl[S.master]?.n || 'Den som styrer')} går videre.</p>`}</div>`;
+function tegn() {
+  if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + innst; const rull = side === ny ? M.scrollTop : 0;
+  $('#hv').textContent = p.n + (S.ph === 'reveal' || (S.ph === 'ask' && S.i) ? ` · ${plass()}` : '');
+  if (innst) return innstillinger(rull);
+  if (S.ph === 'ask') { if (side !== ny || M.dataset.d !== String(!!(p.d || sendt != null)) + S.pause + sjef()) sporsmal(); side = ny; return }
+  side = ny;
+  if (S.ph === 'lobby') M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1><p>${sjef() ? 'Du styrer spillet. Start når alle er med.' : `Vent til ${esc(S.pl[S.master]?.n || 'den som styrer')} starter.`}</p><p class="mute">${Object.keys(S.pl).length} med så langt. Kode ${R}.</p></div><div class="nede">${sjef() ? `<button class="go" data-k="start">Start spillet</button><button data-x="innst">Innstillinger</button>` : ''}<button class="link" data-x="ut">Forlat spillet</button></div>`;
+  else if (S.ph === 'reveal') { const y = S.y && S.big.length > 2; M.innerHTML = `<div class="midt"><p class="mute">Svaret er</p><div class="stor">${y ? `<i>${esc(S.big.slice(0, -2))}</i>${esc(S.big.slice(-2))}` : esc(S.big)}</div><p class="q" style="font-size:17px">${esc(S.q)}</p><div class="kort"><span>Du svarte</span><b>${p.v < 0 ? 'Ikke noe' : p.v}</b></div><div class="kort"><span>Poeng på dette</span><b>${fmt(p.p)}</b></div><div class="kort"><span>Totalt, ${plass()}</span><b>${fmt(p.tot)}</b></div>${S.e ? `<p class="mute" style="margin-top:12px">${esc(S.e)}</p>` : ''}</div>${styr(S.i + 1 < S.n ? 'Neste spørsmål' : 'Se resultatet')}` }
+  else { const l = Object.values(S.pl), sist = l.length > 3 && p.tot > Math.min(...l.map(x => x.tot)) && p.tot === Math.max(...l.map(x => x.tot)); M.innerHTML = `<div class="midt"><p class="mute">Du kom på</p><div class="stor">${p.r}.</div><h1 style="margin-top:4px">${p.r === 1 ? 'Du vant!' : sist ? `Finfin ${p.r}. plass` : 'plass'}</h1><p>${fmt(p.tot)} poeng. Lavest vinner.</p></div><div class="nede">${sjef() ? '<button class="go" data-k="start">Spill igjen</button><button data-k="lobby">Tilbake til start</button>' : ''}<button class="link" data-x="ut">Forlat spillet</button></div>` }
+  M.scrollTop = rull;
+}
+function sporsmal() {
+  const p = jeg(), ferdig = p.d || sendt != null; M.dataset.d = String(!!ferdig) + S.pause + sjef();
+  const topp = `<div class="kat">${esc(S.c)}</div><div class="q">${esc(S.q)}</div><div class="ur"><i id="ub"></i></div>`, st = sjef() ? `<div class="to" style="font-size:16px"><button data-k="pause">${S.pause ? 'Fortsett' : 'Pause'}</button><button data-k="next">Vis svaret</button><button data-x="innst">Mer</button></div>` : '';
+  M.innerHTML = S.pause ? `${topp}<div class="midt"><h1>Pause</h1></div><div class="nede">${st}</div>` : ferdig ? `${topp}<div class="midt"><p class="mute">Du svarte</p><div class="stor">${sendt ?? tall}</div><p>Vent på de andre.</p></div><div class="nede">${st}</div>`
+    : `${topp}<div class="tall" id="t" aria-live="polite"></div><div class="keys">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button data-n="${n}">${n}</button>`).join('')}<button data-n="x" class="s">Slett</button><button data-n="0">0</button><button data-n="ok" class="ok">Svar</button></div><div class="nede" style="padding-top:8px">${st}</div>`;
+  vtall(); klokke();
+}
+function vtall() { const t = $('#t'); if (!t) return; t.textContent = tall || '?'; t.classList.toggle('tom', !tall); $('.keys .ok').disabled = !tall }
+function svar() { if (!tall || sendt != null || S.pause) return; const k = S.k, v = +tall; sendt = v; navigator.vibrate?.(20); sporsmal();
+  N.patch(`rooms/${R}/p/${me}`, { a: { k, v }, t: SV, b: false }).catch(() => { if (S?.k === k && S.ph === 'ask') { sendt = null; nett(false); sporsmal() } }) }
+function tast(n) { if (n === 'ok') return svar(); if (n === 'x') tall = tall.slice(0, -1); else { const t = String(+(tall + n)); if (+t <= 100) tall = t } vtall() }
+function klokke() { if (S?.ph !== 'ask' || S.pause || !S.dl) return; const v = S.dl - N.tid(), u = $('#ub'); if (u) u.style.transform = `scaleX(${Math.max(0, Math.min(1, v / 1000 / S.opt.t))})`; if (v < 100 && tall && sendt == null && !jeg()?.d) svar() }
+setInterval(klokke, 200);
+function innstillinger(rull = 0) {
+  side = 'innst'; const o = S.opt, av = o.off ? o.off.split('|') : [], K = S.kat.split('|'), pr = (l, on, d) => `<button aria-pressed="${on}" data-o="${esc(d)}">${esc(l)}</button>`;
+  M.innerHTML = `<h1>Innstillinger</h1><p class="mute">${S.ph === 'lobby' || S.ph === 'end' ? '' : 'Gjelder fra neste spill. Tiden gjelder fra neste spørsmål.'}</p><h2>Antall spørsmål</h2><div class="chips">${[5, 10, 15, 20].map(n => pr(n, o.n === n, 'n:' + n)).join('')}</div><h2>Sekunder per spørsmål</h2><div class="chips">${[15, 30, 45, 60].map(n => pr(n, o.t === n, 't:' + n)).join('')}</div><h2>Vanskelighetsgrad</h2><div class="chips">${NIVAA.map(([k, l]) => pr(l, o.lvl === k, 'lvl:' + k)).join('')}</div><h2>Bonus</h2><div class="chips">${pr('Helt riktig gir −10 poeng', !!o.bull, 'bull:')}</div>
+<h2>Kategorier</h2><div class="chips">${K.map(k => pr(k, !av.includes(k), 'kat:' + k)).join('')}</div><h2>Spillere</h2>${Object.entries(S.pl).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => `<div class="rad"><i class="dot" style="background:${COL[p.c % COL.length]}"></i><span>${esc(p.n)}</span>${u === me ? '' : `<button class="link" data-kast="${esc(u)}" aria-label="Ta ut ${esc(p.n)}">Ta ut</button>`}</div>`).join('')}
+${S.ph === 'lobby' || S.ph === 'end' ? '' : '<p><button data-k="slutt">Avslutt og vis resultatet</button></p>'}<div class="nede"><button class="go" data-x="innst">Ferdig</button></div>`; M.scrollTop = rull;
+}
+M.addEventListener('pointerdown', e => { const b = e.target.closest('[data-n]'); if (b && !b.disabled && e.button === 0) { e.preventDefault(); tast(b.dataset.n) } });
+M.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.n) { if (e.detail === 0) tast(d.n); return }
+  if (d.k) { if (d.k === 'slutt' && !d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å avslutte'; return } b.disabled = true; setTimeout(() => b.disabled = false, 1500); if (d.k === 'slutt') innst = false; kmd(d.k) }
+  else if (d.x === 'innst') { innst = !innst; side = ''; tegn() }
+  else if (d.x === 'ut') { if (!d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å forlate'; return } N.del(`rooms/${R}/p/${me}`).catch(() => {}); ut('') }
+  else if (d.kast) { if (!d.sikker) { d.sikker = 1; b.textContent = 'Sikker?'; return } kmd('kast', d.kast) }
+  else if (d.o) { const [k, ...r] = d.o.split(':'), v = r.join(':'), o = { ...S.opt, off: S.opt.off ? S.opt.off.split('|') : [] }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (k === 'bull') o.bull = !o.bull; else o.off = o.off.includes(v) ? o.off.filter(x => x !== v) : [...o.off, v]; if (o.off.length >= S.kat.split('|').length) return; S.opt = { ...o, off: o.off.join('|') }; innstillinger(M.scrollTop); kmd('opt', JSON.stringify(o)) }
+});
+addEventListener('keydown', e => { if (!$('.keys') || e.ctrlKey || e.metaKey) return; if (/^\d$/.test(e.key)) tast(e.key); else if (e.key === 'Backspace') tast('x'); else if (e.key === 'Enter') { e.preventDefault(); tast('ok') } });
+addEventListener('hashchange', () => { if (!R) hjem() });
+/* Cast-knappen vises når castAppId er satt og nettleseren kan caste (Chrome på Android og PC) */
+let castOk = false; const NS = 'urn:x-cast:no.forge.live';
+if (KLAR && CFG.castAppId) { window.__onGCastApiAvailable = ok => { if (!ok) return; const c = cast.framework.CastContext.getInstance(); c.setOptions({ receiverApplicationId: CFG.castAppId, autoJoinPolicy: chrome.cast.AutoJoinPolicy.ORIGIN_SCOPED }); castOk = true;
+  c.addEventListener(cast.framework.CastContextEventType.SESSION_STATE_CHANGED, e => { if (!/STARTED|RESUMED/.test(e.sessionState)) return; const s = c.getCurrentSession(); s.addMessageListener(NS, (_, m) => { const k = JSON.parse(m).kode; if (k && !R) { location.hash = k; const i = $('#kode'); if (i) i.value = k; $('#navn')?.focus() } }); s.sendMessage(NS, { hei: 1 }).catch(() => {}) }); castKnapp() };
+  const s = document.createElement('script'); s.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1'; document.head.append(s) }
+function castKnapp() { const e = $('#cast'); if (!e || !castOk) return; e.innerHTML = '<button class="go" type="button">Cast til TV</button>'; e.firstChild.onclick = () => cast.framework.CastContext.getInstance().requestSession().catch(() => {}) }
+if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillet er ikke satt opp. <a href="../#forge-100">Spill Forge0-100 på én mobil</a> så lenge.</p></div>';
+else { const r = les(RK, null), n = les(NK, ''); if (r && n && Date.now() - r.t < 108e5 && (!minKode() || minKode() === r.R)) { M.innerHTML = '<div class="midt"><p>Kobler til …</p></div>'; blimed(r.R, n) } else hjem() }
+</script></body></html>

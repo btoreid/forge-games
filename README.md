@@ -28,3 +28,13 @@ Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og 
 ### Begrunnelsen bak «i»-knappen
 
 Hvert spørsmål har en kort begrunnelse, og mange har en figur. `tools/forge100/forklar.py` lager dem når `bygg.py` kjøres: utregning, naboland, landkoder, breddegrader, atomnumre, alder og prosenter regnes ut. Resten står i `forklaring.txt` (`spørsmål|begrunnelse`), og byggingen stopper hvis et spørsmål mangler begrunnelse eller en begrunnelse ikke har noe spørsmål. Nye byer og steder på kartene legges i `steder.txt`. Kartgrensene (`kart.json`) er laget av `kart.js` fra Natural Earth, som er fritt å bruke.
+
+## Forge0-100 på TV
+
+`live/tv.html` er skjermen (TV, Chromecast eller PC) og styrer spillet. `live/index.html` er mobilen (navn, tall, plassering). `live/felles.js` er nettdelen: Firebase Realtime Database over REST og EventSource, uten SDK. `live/bank.js` lages av `bygg.py`. Sidene ligger utenfor service workeren og trenger nett.
+
+Oppsett: eget Firebase-prosjekt med anonym innlogging og Realtime Database, reglene fra `tools/live/regler.json`, og `apiKey` og `databaseURL` i `live/config.js`. Uten dem sier sidene at spillet ikke er satt opp, og knappen i Forge0-100 er skjult. `castAppId` slår på Cast-knappen; mottakeradressen er `live/tv.html`.
+
+Svarene ligger i `rooms/<kode>/p/<uid>` og kan bare leses av TV-en og den som svarte. TV-en skriver alt andre ser i `rooms/<kode>/s`, og fasiten først når runden er over.
+
+Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*.jar>`, og åpne `http://localhost:8123/live/tv.html`.

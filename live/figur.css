@@ -1,0 +1,11 @@
+/* Laget av tools/forge100/bygg.py fra index.html */
+.fig svg{display:block;width:100%;border-radius:12px}.fig text{font:600 12.5px Outfit,system-ui,sans-serif;fill:var(--ink)}
+.fig .kart{background:#101a22}.fig .kart path{fill:#3a3f42;stroke:#101a22;stroke-width:1;vector-effect:non-scaling-stroke}.fig .kart path.near{fill:#6d7478}.fig .kart path.on{fill:#F9A800}
+.fig .kart text{paint-order:stroke;stroke:#101a22;stroke-width:3px;stroke-linejoin:round}.fig .kart text.on{fill:#111;stroke:#F9A800}.fig .kart circle{fill:#F9A800;stroke:#101a22;stroke-width:2}.fig .kart text.pt{font-size:14px;font-weight:700}
+.fig .kart path.ek{stroke:#8b9aa5;stroke-dasharray:4 4;fill:none}.fig .kart path.br{stroke:#F9A800;stroke-width:1.5;fill:none}.fig .kart text.ekt{fill:#b9c5cd}
+.fig .per rect{fill:#3a3a3a}.fig .per rect.on{fill:#F9A800}.fig .per text{fill:#111;font-weight:900}.fig .per{border-radius:0}
+.fig .hun{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(100%,220px);margin:0 auto}.fig .hun i{aspect-ratio:1;border-radius:3px;background:#3a3a3a}.fig .hun .on{background:#F9A800}
+.fig .ter .bg{fill:#3a3a3a}.fig .ter .fg{fill:#F9A800}.fig .ter path{stroke:#9a9a96;stroke-width:2}.fig .ter .on{font-size:19px;font-weight:900}
+.fig .liv{display:flex;align-items:center;gap:10px}.fig .liv span{flex:1;background:#F9A800;color:#111;font-weight:700;text-align:center;border-radius:8px;padding:8px}
+.fig .tid{list-style:none;margin:0;padding:0 0 0 20px;position:relative}.fig .tid::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:#555}
+.fig .tid li{position:relative;display:flex;gap:12px;padding:5px 0}.fig .tid li::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#8a8a86}.fig .tid .on{color:#F9A800;font-weight:700}.fig .tid .on::before{background:#F9A800;box-shadow:0 0 0 3px #1c1c1c}

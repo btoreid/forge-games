@@ -1064,6 +1064,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 #nhWhy .tid li{position:relative;display:flex;gap:12px;padding:5px 0}#nhWhy .tid li::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#8a8a86}#nhWhy .tid .on{color:#F9A800;font-weight:700}#nhWhy .tid .on::before{background:#F9A800;box-shadow:0 0 0 3px #1c1c1c}
 #nh .nhapp button:focus-visible,#nh .nhapp input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
+<script src="live/config.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1131,12 +1132,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.65">
+    <button type="button" class="tile" data-go="hundre" data-v="1.67">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.66 · 25.12.2026 23:58</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.67 · 26.12.2026 00:11</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -11454,6 +11455,7 @@ function marks(){const m=$('#nhMarks');if(!m)return;const put=[];m.innerHTML=S.p
 const press=(l,on,a)=>`<button data-a="${a}" aria-pressed="${on}">${l}</button>`;
 const pls=del=>S.players.map(p=>`<div class="pl" data-pl="${p.id}"><button class="hd" data-h aria-label="Flytt ${esc(p.name)}. Dra, eller bruk piltastene."><svg width="20" height="14" aria-hidden="true"><path d="M0 2h20M0 7h20M0 12h20" stroke="currentColor" stroke-width="2.5"/></svg></button><i class="dot" style="background:${COL[p.c%8]}"></i><b>${esc(p.name)}</b>${del?`<button class="link" data-a="del:${p.id}" aria-label="Fjern ${esc(p.name)}">Fjern</button>`:''}</div>`).join('');
 function setup(){app.innerHTML=`${dial(null)}
+${window.FORGE_LIVE?.apiKey?'<div class="chips" style="justify-content:center;margin-top:12px"><button data-a="tv">Spill på TV, alle svarer på egen mobil</button></div>':''}
 <p style="text-align:center;margin-top:12px">Les spørsmålet høyt. Alle skriver et tall på lappen sin, og tallene legges inn før svaret vises. Avviket fra svaret er poengene, og lavest sum vinner. For årstall går tallene i ring, så 99 og 01 er to fra hverandre.</p>
 <h2>Spillere</h2><p>Legg inn navn hvis appen skal regne poengene. Dere kan også spille uten.</p>
 <form id="nhAdd"><input type="text" id="nhName" maxlength="20" placeholder="Navn" aria-label="Navn på spiller" autocomplete="off" enterkeyhint="done"><button>Legg til</button></form>
@@ -11623,6 +11625,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
     const done=()=>{b.textContent='Listen er kopiert'};if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard?.writeText(t).then(done,()=>{b.textContent='Kunne ikke kopiere'});return}
   if(a==='order'){ordering=!ordering;render(false);return}ordering=false;
   if(a==='quit'){if(Date.now()-quitAt>3000){quitAt=Date.now();b.textContent='Trykk igjen for å avslutte';return}quitAt=0;const d=shown();log(d.length===S.qs.length,d);S.phase='setup'}
+  if(a==='tv'){location.href='live/';return}
   if(a==='menu'){S.mback=S.phase;S.phase='menu'}if(a==='menuback'){S.phase=S.mback||'setup';if(S.dirty&&S.phase!=='setup')retune();S.dirty=0}
   if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
   if(a==='logdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å slette';return}LOG=LOG.filter(x=>x.id!==v);if(S.rid===v)S.logdel=v;putLog();render(false);return}
@@ -11652,6 +11655,8 @@ addEventListener('pointermove',e=>{if(!drag)return;for(let n=0;n<20;n++){const u
 for(const t of['pointerup','pointercancel'])addEventListener(t,()=>{drag?.classList.remove('drag');drag=null});
 app.addEventListener('keydown',e=>{const h=e.target.closest('[data-h]'),d={ArrowUp:-1,ArrowDown:1}[e.key];if(h&&d){e.preventDefault();shift(h.closest('.pl'),d);h.focus()}});
 addEventListener('keydown',e=>{if(WHY.open||document.body.dataset.view!=='hundre'||e.target.matches('input')||!$('#nhKeys')||e.ctrlKey||e.metaKey)return;if(/^\d$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del')});
+// live/config.js kommer etter første tegning når siden åpnes rett på #forge-100
+addEventListener('load',()=>{if(window.FORGE_LIVE?.apiKey&&S.phase==='setup'&&document.body.dataset.view==='hundre')render(false)});
 window.forge100={show(){render()},hide(){WHY.close();drag=null;ordering=false},stat:()=>[S.phase,S.phase==='menu'&&S.mback].some(x=>x==='ask'||x==='reveal')?`Runde pågår: spørsmål ${S.i+1} av ${S.qs.length}`:''};
 }
 </script>

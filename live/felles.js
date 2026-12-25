@@ -1,0 +1,72 @@
+/* Felles for TV (tv.html) og mobil (index.html): Firebase over REST og EventSource, uten SDK. */
+'use strict';
+const CFG = { ...window.FORGE_LIVE };
+const EMU = location.hostname === 'localhost'; // lokal test: tools/live/emulator.js
+if (EMU) Object.assign(CFG, { apiKey: 'emu', databaseURL: 'http://localhost:9000' });
+const KLAR = !!(CFG.apiKey && CFG.databaseURL);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const fmt = n => String(n).replace('-', '−').replace(/\B(?=(\d{3})+$)/g, ' ');
+const COL = ['#d9405f', '#1f7ae0', '#12a06a', '#f27a1a', '#8a3ffc', '#0097a5', '#d64cae', '#7a5a3a', '#5b6ee1', '#a16207', '#c2410c', '#4d7c0f'];
+const les = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } };
+const lagre = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
+const SV = { '.sv': 'timestamp' };
+const NIVAA = [['easy', 'Lettere'], ['mix', 'Blandet'], ['hard', 'Vanskeligere']];
+
+/* rolle: 'tv' eller 'mobil'. De har hver sin anonyme bruker, og den huskes så en låst mobil kommer tilbake som samme spiller. */
+function Nett(rolle) {
+  const KEY = 'forge.live.' + rolle; let A = les(KEY, null), venter = null, skeiv = 0;
+  const id = EMU ? 'http://localhost:9099/identitytoolkit.googleapis.com' : 'https://identitytoolkit.googleapis.com';
+  const st = EMU ? 'http://localhost:9099/securetoken.googleapis.com' : 'https://securetoken.googleapis.com';
+  async function hent() {
+    if (A?.r) {
+      const r = await fetch(`${st}/v1/token?key=${CFG.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(A.r) });
+      if (r.ok) { const d = await r.json(); return ny(d.user_id, d.id_token, d.refresh_token, d.expires_in) }
+      if (r.status !== 400) throw Error('token ' + r.status);
+    }
+    const r = await fetch(`${id}/v1/accounts:signUp?key=${CFG.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{"returnSecureToken":true}' });
+    if (!r.ok) throw Error('innlogging ' + r.status);
+    const d = await r.json(); return ny(d.localId, d.idToken, d.refreshToken, d.expiresIn);
+  }
+  const ny = (u, k, r, s) => { A = { u, k, r, x: Date.now() + (s - 120) * 1000 }; lagre(KEY, A); return A };
+  const token = async frisk => { if (!frisk && A?.k && A.x > Date.now()) return A.k; venter ??= hent().finally(() => venter = null); return (await venter).k };
+  const url = (p, t) => `${CFG.databaseURL.replace(/\/$/, '')}/${p}.json?auth=${t}${EMU ? '&ns=forge' : ''}`;
+  async function kall(m, p, b) {
+    for (let n = 0; ; n++) {
+      const c = new AbortController(), ur = setTimeout(() => c.abort(), 8000);
+      try {
+        const r = await fetch(url(p, await token(n > 0 && n < 2)), { method: m, signal: c.signal, body: b === undefined ? undefined : JSON.stringify(b) });
+        if (r.ok) return await r.json();
+        if (r.status !== 401 || n) throw Object.assign(Error(m + ' ' + r.status), { nei: r.status });
+      } catch (e) { if (e.nei || n > 3) throw e; await new Promise(f => setTimeout(f, 400 * 2 ** n)) }
+      finally { clearTimeout(ur) }
+    }
+  }
+  /* Følger en gren. fn får hele grenen hver gang noe endres. Kobler seg opp igjen selv. */
+  function lytt(p, fn, status = () => {}) {
+    let es, d = null, sist = 0, stopp = false, feil = 0, plan = null, gen = 0;
+    const sett = (sti, v, flett) => {
+      const s = sti.split('/').filter(Boolean);
+      if (!s.length) { d = flett ? { ...d, ...v } : v }
+      else { if (!d || typeof d !== 'object') d = {}; let o = d; while (s.length > 1) { const k = s.shift(); o = o[k] = o[k] && typeof o[k] === 'object' ? o[k] : {} } if (flett) o[s[0]] = { ...o[s[0]], ...v }; else if (v === null) delete o[s[0]]; else o[s[0]] = v }
+      const vask = o => { if (o && typeof o === 'object') for (const k in o) if (o[k] === null) delete o[k]; else vask(o[k]) }; vask(d);
+    };
+    const igjen = ms => { if (stopp) return; es?.close(); es = null; clearTimeout(plan); plan = setTimeout(opne, ms) };
+    async function opne() {
+      const g = ++gen; let t; try { t = await token(feil > 1) } catch (e) { feil++; status(false); return igjen(Math.min(8000, 700 * 2 ** feil)) }
+      if (stopp || g !== gen) return; es?.close(); const x = es = new EventSource(url(p, t)); sist = Date.now();
+      const inn = f => e => { if (x !== es) return; const m = JSON.parse(e.data); sist = Date.now(); feil = 0; status(true); sett(m.path, m.data, f); fn(d) };
+      x.addEventListener('put', inn(false)); x.addEventListener('patch', inn(true));
+      x.addEventListener('keep-alive', () => sist = Date.now());
+      for (const k of ['auth_revoked', 'cancel']) x.addEventListener(k, () => { if (x === es) { feil = Math.max(feil, 2); igjen(300) } });
+      x.onerror = () => { if (x !== es) return; feil++; status(false); igjen(Math.min(8000, 400 * 2 ** feil)) };
+    }
+    const vakt = setInterval(() => { if (es && Date.now() - sist > 65000) igjen(0) }, 5000);
+    const synlig = () => { if (!document.hidden && Date.now() - sist > 3000) igjen(0) };
+    document.addEventListener('visibilitychange', synlig); addEventListener('online', synlig);
+    opne(); return () => { stopp = true; es?.close(); clearInterval(vakt); clearTimeout(plan); document.removeEventListener('visibilitychange', synlig); removeEventListener('online', synlig) };
+  }
+  return { uid: async () => { await token(); return A.u }, put: (p, b) => kall('PUT', p, b), patch: (p, b) => kall('PATCH', p, b), get: p => kall('GET', p), del: p => kall('DELETE', p), lytt,
+    tid: () => Date.now() + skeiv, stillKlokka: t => { if (typeof t === 'number') skeiv = t - Date.now() } };
+}
+/* Skjermen skal ikke sovne midt i en runde */
+function vaaken() { let l; const f = async () => { try { if (!document.hidden) l = await navigator.wakeLock?.request('screen') } catch (e) {} }; document.addEventListener('visibilitychange', f); addEventListener('pointerdown', f, { once: true }); f() }
