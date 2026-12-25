@@ -1,0 +1,401 @@
+# Vanskelighet for enkeltspørsmål: 1 lett, 3 vanskelig. Alt annet får nivå av reglene i bygg.py.
+1|Hvor mange kjønnskromosomer har en vanlig kroppscelle?
+1|Hvor mange kamre har hjertet?
+1|Hvor mange hjørnetenner har et menneske?
+1|Hvor mange visdomstenner kan et menneske vanligvis få?
+1|Hvor mange grader celsius er normal kroppstemperatur, avrundet?
+1|Omtrent hvor mange dager er en vanlig menstruasjonssyklus?
+1|Hvor mange tenner har en voksen med alle visdomstennene i behold?
+1|Hvor mange uker regnes et normalt svangerskap som, fra siste menstruasjon?
+1|Hvor mange bein har en edderkopp?
+1|Hvor mange bein har et insekt?
+1|Hvor mange armer har en vanlig sjøstjerne?
+1|Hvor mange spener har en ku?
+1|Hvor mange pukler har en dromedar?
+1|Hvor mange pukler har en kamel?
+1|Hvor mange prikker har en vanlig sjuprikket marihøne?
+1|Hvor mange øyne har de fleste edderkopper?
+1|Hvor mange dager tar det å ruge ut et hønseegg?
+1|Hvor mange planeter er det i solsystemet?
+1|Hvor på Mohs hardhetsskala ligger diamant?
+1|Hvor mange fargestriper regner man vanligvis med i regnbuen?
+1|Hva er pH-verdien til rent vann ved 25 grader?
+1|Hvor mange atomer er det i et vannmolekyl?
+1|Hvor mange hjørner har en vanlig terning?
+1|Hvor mange kanter har en terning?
+1|Hvor mange bit er det i en byte?
+1|Hvor mange prosent av lufta er nitrogen?
+1|Hvor mange prosent av lufta er oksygen?
+1|Omtrent hvor mange prosent av jordas overflate er dekket av vann?
+1|Omtrent hvor mange prosent av et isfjell ligger under vann?
+1|Omtrent hvor mange minutter bruker sollyset på å nå jorda?
+1|Hvor mange fylker hadde Norge før 2018?
+1|Hvor mange prosent stemte nei til EU i Norge i 1994, avrundet?
+1|Hvor mange mil er det omtrent mellom Oslo og Bergen med bil?
+1|Hvor mange mil er det omtrent mellom Oslo og Trondheim med bil?
+1|Hvor mange kilometer er det omtrent mellom Oslo og Drammen med bil?
+1|Hvor mange kilometer er det omtrent mellom Oslo og Gardermoen med bil?
+1|Hvor gammel må man være for å kjøpe brennevin i Norge?
+1|Hvor gammel må man være for å kjøre moped i Norge?
+1|Hvor gammel må man være for å øvelseskjøre med bil i Norge?
+1|Hvor gammel må man være for å bli straffet i Norge?
+1|Hvor gammel måtte man vanligvis være for å få full alderspensjon i Norge før pensjonsreformen?
+1|Fra hvilken alder kan man tidligst ta ut alderspensjon etter pensjonsreformen i 2011?
+1|Hvor mange prosent er momsen på mat i Norge?
+1|Hvor mange prosent feriepenger har man etter ferieloven når man har fem uker ferie?
+1|Hvor mange kilometer i timen er fartsgrensen utenfor tettbygd strøk når ikke annet er skiltet?
+1|Hvor mange kilometer i timen kan en vanlig norsk moped lovlig kjøre?
+1|Hvor mange kilometer i timen gir en elsykkel hjelp opp til?
+1|Hvor mange ganger har Norge vunnet Eurovision?
+1|Hvilket nummer er siste luke i julekalenderen?
+1|Hvor mange fylker har Norge hatt siden 2024?
+1|Hvor mange siffer er det i et norsk fødselsnummer?
+1|Hvor mange bokstaver er det i det norske alfabetet?
+1|Hvor mange poeng fikk Jahn Teigen for «Mil etter mil» i Eurovision i 1978?
+1|Hvor mange faste medlemmer har FNs sikkerhetsråd?
+1|Hvor mange år gammel må man være for å kjøpe alkohol i USA?
+1|Hvor mange år har en president i USA i én periode?
+1|Hvilket nummer i rekken av USAs presidenter var Barack Obama?
+1|Hvilket nummer har den kjente veien «Route» gjennom USA?
+1|Hvor mange tårn har Tower Bridge?
+1|Hvor mange høyder er Roma etter tradisjonen bygd på?
+1|Hvor mange delstater har USA?
+1|Hvor mange striper har USAs flagg?
+1|Hvor mange land er med i EU?
+1|Hvor mange stjerner er det i EU-flagget?
+1|Hvor mange land er med i NATO?
+1|Hvor gammel må man minst være for å bli president i USA?
+1|Hvor mange år varte trettiårskrigen?
+1|Hvor mange dager varte seksdagerskrigen i 1967?
+1|Hvor mange koner hadde Henrik 8.?
+1|Hvor mange skorsteiner hadde Titanic?
+1|Hvor mange underverker hadde oldtiden?
+1|Hvilket nummer hadde den siste norske kongen som het Haakon?
+1|Hvor mange teser hengte Luther opp?
+1|Hvor mange kolonier erklærte seg uavhengige og ble til USA?
+1|Hvor mange år sto Berlinmuren?
+1|Hvor mange år satt Nelson Mandela i fengsel?
+1|Hvor mange hele år satt dronning Elizabeth 2. på tronen?
+1|Hvor mange kort er det i en kortstokk uten jokere?
+1|Hvor mange hjerterkort er det i en kortstokk?
+1|Hvor mange bildekort, altså knekt, dame og konge, er det i en kortstokk?
+1|Hvor mange brikker er det til sammen i Ludo?
+1|Hvor mange bønder er det i sjakk til sammen når partiet starter?
+1|Hvor mange lyse ruter er det på et sjakkbrett?
+1|Hvor mange ruter har et Sudoku-brett?
+1|Hvor mange tall er det på et norsk Lotto-kort å velge mellom?
+1|Hvor mange kamper er det på en tippekupong?
+1|Hva er høyeste sum i Yatzy for full hus med vanlige fem terninger?
+1|Hva er maksimal poengsum på sjanse i vanlig Yatzy?
+1|Hvor mange poeng er bonusen i vanlig norsk Yatzy?
+1|Hvor mange poeng må man ha oppe for å få bonus i vanlig norsk Yatzy?
+1|Hvor mange poeng gir stor straight i vanlig norsk Yatzy?
+1|Hvor mange poeng gir liten straight i vanlig norsk Yatzy?
+1|Hvor mange strenger har en fiolin?
+1|Hvor mange strenger har en vanlig gitar?
+1|Hvor mange linjer har et notesystem?
+1|Hvor mange medlemmer hadde ABBA?
+1|Hvor mange musikere er det i en strykekvartett?
+1|Hvor mange apostler hadde Jesus?
+1|Hvor mange bud er det i Bibelen etter vanlig regning?
+1|Hvor mange evangelier er det i Bibelen?
+1|Hvor mange dager varer fasten før påske etter tradisjonen, når søndager ikke regnes med?
+1|Hvor mange bokstaver har det engelske alfabetet?
+1|Hvor mange vokaler har det norske alfabetet?
+1|Hvor mange bøker er det i Harry Potter-serien?
+1|Hvor mange dverger reiser sammen med Bilbo i «Hobbiten»?
+1|Hvor mange medlemmer har Ringens brorskap?
+1|Hvor mange røvere er det i eventyret om Ali Baba?
+1|Hvor mange dverger bor Snøhvit hos?
+1|Hvor mange røvere er det i Kardemomme by?
+1|Hvor mange bukker er det i eventyret om bukkene Bruse?
+1|Hvor mange tusen mil under havet reiser kaptein Nemo?
+1|Hvor mange Harry Potter-filmer er det?
+1|Hvor mange James Bond-filmer hadde Daniel Craig i hovedrollen?
+1|Hvor mange sesonger ble det laget av «Game of Thrones»?
+1|Hvor mange sesonger ble det laget av «Skam»?
+1|Hvor mange tangenter har et vanlig piano?
+1|Hvor mange ruter er det på et sjakkbrett?
+1|Hvor mange brikker står på sjakkbrettet når partiet starter?
+1|Hvor mange felter er det rundt brettet i Monopol?
+1|Hvor mange øyne er det til sammen på en terning?
+1|Hvor mange fargede ruter har en vanlig Rubiks kube?
+1|Hvor mange dager skulle Phileas Fogg bruke på jorda rundt?
+1|Hvor mange luftballonger synger Nena om?
+1|Hvor mange bokstaver er det i det greske alfabetet?
+1|Hvor mange fingre har Homer Simpson til sammen, medregnet tomlene?
+1|Hvor mange minutter varer en vanlig fotballkamp uten tillegg?
+1|Hvor mange minutter varer en vanlig håndballkamp for voksne?
+1|Hvor mange minutter varer en ishockeykamp uten forlengning?
+1|Hvor mange spillere har et fotballag på banen?
+1|Hvor mange spillere har et ishockeylag på isen, medregnet keeperen?
+1|Hvor mange spillere har et håndballag på banen, medregnet keeperen?
+1|Hvor mange spillere har et volleyballag på banen?
+1|Hvor mange spillere har et basketlag på banen?
+1|Hvor mange poeng gir en touchdown i amerikansk fotball, uten ekstrapoeng?
+1|Hvor mange poeng må man ha for å vinne et vanlig sett i volleyball?
+1|Hvor mange poeng må man ha for å vinne et sett i bordtennis?
+1|Hvor mange kjegler er det i bowling?
+1|Hvor mange felt er det rundt en dartskive?
+1|Hvor mange poeng gir midten (bullseye) i dart?
+1|Hvilket tall står øverst på dartskiven?
+1|Hvor mange øvelser er det i tikamp?
+1|Hvor mange øvelser er det i sjukamp?
+1|Hvor mange kilometer lang er en halvmaraton, avrundet?
+1|Hvor mange kilometer er Vasaloppet?
+1|Hvor mange kilometer er Birkebeinerrennet på ski?
+1|Hvor mange meter er det til blinkene i skiskyting?
+1|Hvor mange stildommere er det i hopp?
+1|Hvor mange renn er det i den tysk-østerrikske hoppuka?
+1|Hvor mange meter bred er en håndballbane?
+1|Hvor mange meter er det fra målet til straffemerket i håndball?
+1|Hvor mange meter langt er et olympisk svømmebasseng?
+1|Hvor mange meter langt er et kortbanebasseng?
+1|Hvor mange OL-ringer er det?
+1|Hvor mange lag er med i Premier League?
+1|Hvor mange lag er med i Eliteserien i fotball?
+1|Hvor mange kamper spiller hvert lag i Eliteserien?
+1|Hva er den høyeste poengsummen med én dartpil?
+1|Hvor mange hele kilometer er et maraton?
+1|Hvor mange meter er det fra straffemerket til mållinjen i fotball?
+1|Hvor mange meter lang er en håndballbane?
+1|Hvor mange hull er det på en full golfbane?
+1|Hvor mange etapper har Tour de France for menn vanligvis?
+1|Hvor mange ganger hadde Brasil vunnet fotball-VM for menn til og med 2022?
+3|Hvor mange ryggvirvler er det i brystdelen av ryggraden?
+3|Hvor mange ryggvirvler regnes et nyfødt barn å ha?
+3|Hvor mange knokler består hodeskallen av, når øreknoklene ikke regnes med?
+3|Hvor mange ansiktsknokler har et menneske?
+3|Hvor mange par hjernenerver har et menneske?
+3|Omtrent hvor mange prosent av lufta vi puster ut, er oksygen?
+3|Omtrent hvor mange prosent av tannemaljen er mineraler?
+3|Omtrent hvor mange gram proteiner er det i én liter blodplasma?
+3|Hvor mange kjente vitaminer regner man at mennesket trenger?
+3|Hvor mange tenner har en hest av hannkjønn, vanligvis?
+3|Hvor mange tenner har en gris?
+3|Hvor mange tenner har en ulv?
+3|Hvor mange tenner har en kanin?
+3|Hvor mange tenner har en ku?
+3|Hvor mange tenner har en løve?
+3|Hvor mange tenner har en rotte?
+3|Hvor mange fortenner har en ku i overkjeven?
+3|Hvor mange kromosomer har en katt?
+3|Hvor mange kromosomer har en gris?
+3|Hvor mange kromosomer har en ku?
+3|Hvor mange kromosomer har en sau?
+3|Hvor mange kromosomer har en geit?
+3|Hvor mange kromosomer har et esel?
+3|Hvor mange kromosomer har et muldyr?
+3|Hvor mange kromosomer har en høne?
+3|Hvor mange kromosomer har en kanin?
+3|Hvor mange kromosomer har en husmus?
+3|Hvor mange kromosomer har en rotte?
+3|Hvor mange kromosomer har en gorilla?
+3|Hvor mange kromosomer har en bananflue?
+3|Hvor mange kromosomer har en rødrev?
+3|Hvor mange kromosomer har en elefant?
+3|Omtrent hvor mange dager går en hamster drektig?
+3|Omtrent hvor mange dager går et marsvin drektig?
+3|Omtrent hvor mange dager går et ekorn drektig?
+3|Omtrent hvor mange dager går en ulv drektig?
+3|Omtrent hvor mange dager går en rødrev drektig?
+3|Omtrent hvor mange måneder går en sjiraff drektig?
+3|Omtrent hvor mange dager ruger en kjøttmeis?
+3|Omtrent hvor mange dager ruger en due?
+3|Omtrent hvor mange dager ruger en havørn?
+3|Omtrent hvor mange dager ruger en keiserpingvin?
+3|Hvor mange dager bruker en biedronning fra egg til ferdig dronning?
+3|Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?
+3|Omtrent hvor mange ganger i sekundet slår en kolibri av en vanlig liten art med vingene?
+3|Omtrent hvor mange kilo kan en ulvehann i Norge veie?
+3|Omtrent hvor mange kilo veier en gaupehann?
+3|Hvor mange arter flodhest finnes det?
+3|Omtrent hvor mange prosent av dyreartene er virvelløse dyr?
+3|Omtrent hvor mange ganger så stor masse har jorda som månen?
+3|Omtrent hvor mange ganger så tung som jorda er Saturn?
+3|Hvor mange prosent av vekten din på jorda ville en vekt vist på Venus?
+3|Omtrent hvor mange minutter bruker Den internasjonale romstasjonen på én runde rundt jorda?
+3|Omtrent hvor mange prosent av jordskorpa er oksygen, målt i masse?
+3|Omtrent hvor mange prosent av jordskorpa er silisium, målt i masse?
+3|Omtrent hvor mange prosent av jordas ferskvann ligger i Antarktis? Tallet gjelder isen der.
+3|Omtrent hvor mange kilometer tykk er jordskorpa under kontinentene, i snitt?
+3|Hvor mange atomer er det i et molekyl vanlig sukker (sukrose)?
+3|Hvor mange atomer er det i et molekyl koffein?
+3|Ved omtrent hvor mange grader celsius smelter gallium?
+3|Ved omtrent hvor mange grader celsius smelter natrium?
+3|Ved omtrent hvor mange grader celsius smelter kalium?
+3|Ved omtrent hvor mange grader celsius koker metanol?
+3|Ved omtrent hvor mange grader celsius koker aceton?
+3|Ved omtrent hvor mange grader celsius smelter bivoks?
+3|Omtrent hvor mange prosent av lyset fra sola reflekterer nysnø?
+3|Hvor mange kodoner (tre-bokstavsord) finnes i den genetiske koden?
+3|Hvor mange sider har et ikosaeder?
+3|Hvor mange sider har et dodekaeder?
+3|Hvor mange femkanter er det på en klassisk svart-hvit fotball?
+3|Hvor mange sekskanter er det på en klassisk svart-hvit fotball?
+3|Hvor mange sømhjørner har en klassisk svart-hvit fotball?
+3|Hvor mange kanter har en klassisk svart-hvit fotball?
+3|Hvor mange kilometer lang er Flåmsbana, avrundet?
+3|Hvor mange tuneller har Flåmsbana?
+3|Hvor mange kilometer lang er Romeriksporten, avrundet?
+3|Hvor mange kilometer lang er Ryfylketunnelen, avrundet?
+3|Omtrent hvor mange meter høyt er rådhuset i Oslo?
+3|Hvor mange stortingspresidenter er det i presidentskapet, medregnet visepresidentene?
+3|Hvor mange dommere er det i norsk Høyesterett, når justitiarius regnes med?
+3|Hvor mange prosent stemte for å velge prins Carl til norsk konge i 1905, avrundet?
+3|Omtrent hvor mange prosent av Norges landareal er dyrket jord?
+3|Hvor mange fylkeslignende provinser har Nederland?
+3|Hvor mange autonome regioner har Spania?
+3|Hvor mange regioner har Italia?
+3|Hvor mange provinser har Argentina?
+3|Hvor mange delstater har Mexico, når hovedstaden ikke regnes med?
+3|Hvor mange delstater har Brasil, når føderaldistriktet ikke regnes med?
+3|Hvor mange delstater har India?
+3|Hvor mange delstater har Australia, når territoriene ikke regnes med?
+3|Hvor mange delstater har Nigeria?
+3|Hvor mange delstater har Østerrike?
+3|Hvor mange delstater har Malaysia?
+3|Hvor mange fylker (län) hadde Sverige før sammenslåingene i 1997 og 1998?
+3|Hvor mange counties er det på hele øya Irland?
+3|Hvor mange bydeler (arrondissementer) har Paris?
+3|Hvor mange boroughs har London, når City of London ikke regnes med?
+3|Hvor mange bydeler har New York?
+3|Hvor mange bydeler har Berlin?
+3|Hvor mange bydeler har Wien?
+3|Hvor mange bydeler har Oslo, når Sentrum og Marka ikke regnes med?
+3|Hvor mange stjerner er det i delstaten Alaskas flagg?
+3|Hvor mange striper har flagget til Malaysia?
+3|Hvor mange striper har det greske flagget?
+3|Hvor mange stråler har sola i flagget til Argentina?
+3|Hvor mange takker har lønnebladet i Canadas flagg?
+3|Hvor mange land bruker euro som medlem av eurosonen etter at Bulgaria kom med i 2026?
+3|Hvor mange land er med i Den arabiske liga?
+3|Hvor mange land er med i Samveldet av nasjoner?
+3|Hvor mange land er medlemmer av Europarådet etter at Russland ble utestengt i 2022?
+3|Hvor mange land er medlemmer av OECD etter at Costa Rica kom med i 2021?
+3|Hvor mange land renner Donau gjennom eller langs?
+3|Hvor mange tidssoner har Russland?
+3|Omtrent hvor mange kilometer bredt er Beringstredet på det smaleste?
+3|Omtrent hvor mange meter over vannet er veibanen på Golden Gate-broen?
+3|Omtrent hvor mange meter høyt er det skjeve tårnet i Pisa?
+3|Omtrent hvor mange meter høyt er klokketårnet Big Ben (Elizabeth Tower)?
+3|Omtrent hvor mange meter høy er Triumfbuen i Paris?
+3|Omtrent hvor mange meter høyt er Taj Mahal?
+3|Omtrent hvor mange meter høy er Brandenburger Tor?
+3|Omtrent hvor mange meter høyt er Colosseum?
+3|Omtrent hvor mange meter høy er Operahuset i Sydney?
+3|Omtrent hvor mange meter høy er Kristus-statuen i Rio, uten sokkelen?
+3|Omtrent hvor mange meter høye er tårnene på Notre-Dame i Paris?
+3|Omtrent hvor mange meter lang er sfinksen i Giza?
+3|Omtrent hvor mange meter høy er sfinksen i Giza?
+3|Hvor mange søyler har Parthenon i ytterrekken?
+3|Omtrent hvor mange prosent av Danmark er dyrket mark?
+3|Omtrent hvor mange prosent av Finland er dekket av skog?
+3|Omtrent hvor mange prosent av Sverige er dekket av skog?
+3|Omtrent hvor mange prosent av Island er dekket av isbreer?
+3|Omtrent hvor mange prosent av Grønland er dekket av is?
+3|Omtrent hvor mange prosent av Nederland ligger under havnivå?
+3|Omtrent hvor mange prosent av Egypt er ørken?
+3|Omtrent hvor mange prosent av jordas landareal ligger i Asia?
+3|Hvor mange valgmenn har California etter folketellingen i 2020?
+3|Hvor mange valgmenn har Texas etter folketellingen i 2020?
+3|Hvor mange valgmenn har Florida etter folketellingen i 2020?
+3|Hvilket nummer i rekken av USAs presidenter var John F. Kennedy?
+3|Hvilket nummer i rekken av USAs presidenter var Abraham Lincoln?
+3|Hvilket nummer i rekken av USAs presidenter var Richard Nixon?
+3|Hvilket nummer i rekken av USAs presidenter var Ronald Reagan?
+3|Hvilket nummer i rekken av USAs presidenter var Franklin D. Roosevelt?
+3|Hvilket nummer i rekken av USAs presidenter var Bill Clinton?
+3|Hvilket nummer var Alaska i rekken av delstater som ble med i USA?
+3|Omtrent hvor mange kilometer langt er Bodensjøen?
+3|Omtrent hvor mange kilometer lang er Loch Ness, avrundet?
+3|Omtrent hvor mange kilometer lang er øya Manhattan?
+3|Omtrent hvor mange kilometer lang er Liechtenstein fra nord til sør?
+3|Hvor mange øyer hører til den greske øygruppen Dodekanesene, etter navnet?
+3|Hvor mange hoveddeler (atoller) er Maldivene naturlig delt i, omtrent?
+3|Hvor mange store øyer regnes som Hawaiis hovedøyer?
+3|Hvor mange bebodde øyer er det blant Kanariøyenes hovedøyer, medregnet La Graciosa?
+3|Hvor mange øyer har Færøyene?
+3|Hvor mange dager varte Cubakrisen etter vanlig regning?
+3|Hvor mange minutter varte krigen mellom Storbritannia og Zanzibar i 1896, omtrent? Den regnes som verdens korteste.
+3|Hvor mange dager varte Falklandskrigen, omtrent?
+3|Hvor mange dager varte kampene i Norge i 1940 omtrent?
+3|Hvor mange av konene fikk Henrik 8. halshogd?
+3|Hvor mange nordmenn, medregnet Amundsen, var med helt fram til Sørpolen i 1911?
+3|Hvor mange hunder hadde Amundsen med da han startet fra Framheim mot Sørpolen?
+3|Hvor mange av de 52 hundene kom tilbake fra Amundsens tur til Sørpolen?
+3|Hvor mange dager tok Amundsens tur til Sørpolen og tilbake?
+3|Hvor mange franske konger het Ludvig etter nummeret på den siste?
+3|Hvor mange delstater var med i Sørstatene i Den amerikanske borgerkrigen?
+3|Hvor mange personer satt på tiltalebenken eller var tiltalt i hovedprosessen i Nürnberg?
+3|Hvor mange ble dømt til døden i hovedprosessen i Nürnberg?
+3|Hvor mange ble henrettet i Norge etter krigsoppgjøret, nordmenn og utlendinger til sammen?
+3|Hvor mange nordmenn ble henrettet etter landssvikoppgjøret?
+3|Hvor mange meter langt er Osebergskipet, avrundet?
+3|Hvor mange meter langt er Gokstadskipet, avrundet?
+3|Hvor mange kort er det i en vanlig tarotkortstokk?
+3|Hvor mange hoteller følger med i klassisk Monopol?
+3|Hvor mange land er det på brettet i Risk?
+3|Hvor mange oppgitte tall må et Sudoku minst ha for å få én løsning?
+3|Hvor mange tall velger man mellom i Vikinglotto sin hovedrekke?
+3|Hvor mange strenger har en vanlig bluegrass-banjo?
+3|Hvor mange pedaler har en stor konsertharpe?
+3|Hvor mange symfonier skrev Mozart etter den tradisjonelle nummereringen?
+3|Hvor mange klaversonater skrev Beethoven?
+3|Hvor mange preludier og fuger er det i ett bind av Bachs «Das wohltemperierte Klavier», når hvert par teller som ett?
+3|Hvor mange studioalbum ga The Beatles ut i Storbritannia, etter vanlig regning uten «Magical Mystery Tour»?
+3|Hvor mange noter får plass i en firefjerdedelstakt hvis alle er sekstendeler?
+3|Hvor mange tegn har den eldre runerekka?
+3|Hvor mange tegn har den yngre runerekka?
+3|Hvor mange kasus har finsk?
+3|Hvor mange Oscar-priser har Walt Disney vunnet, når alle priser og æresoscarer regnes med?
+3|Hvor mange Oscar-nominasjoner hadde Meryl Streep fått til og med 2024?
+3|Hvor mange norske Olsenbanden-filmer med voksne ble det laget?
+3|Hvor mange episoder ble det laget av «Game of Thrones»?
+3|Hvor mange episoder ble det laget av «Breaking Bad»?
+3|Hvor mange episoder ble det laget av «The Sopranos»?
+3|Hvor mange episoder ble det laget av «Fawlty Towers»?
+3|Hvor mange episoder ble det laget av «Mad Men»?
+3|Hvor mange episoder ble det laget av «The Wire»?
+3|Hvor mange episoder ble det laget av «Sex and the City»?
+3|Hvor mange sesonger ble det laget av «How I Met Your Mother»?
+3|Hvor mange sesonger ble det laget av «The Big Bang Theory»?
+3|Hvor mange episoder ble det laget av «Fleabag»?
+3|Hvor mange faste hinder skal passeres på 3000 meter hinder, når vanngravene ikke regnes med?
+3|Hvor mange millimeter er diameteren på blinken i liggende skiskyting?
+3|Hvor mange meter lang er en basketbane etter internasjonale regler?
+3|Hvor mange millimeter er diameteren på en golfball, avrundet?
+3|Omtrent hvor mange gram veier en golfball?
+3|Omtrent hvor mange gram veier en tennisball?
+3|Omtrent hvor mange centimeter i omkrets er en fotball i størrelse 5?
+3|Omtrent hvor mange centimeter i omkrets er en basketball for menn?
+3|Omtrent hvor mange centimeter i omkrets er en herrehåndball?
+3|Hvor mange centimeter i diameter er en basketkurv, avrundet?
+3|Hvor mange OL-gull vant Carl Lewis?
+3|Hvor mange OL-gull vant Paavo Nurmi?
+3|Hvor mange Grand Slam-titler i single vant Steffi Graf?
+3|Hvor mange store turneringer (majors) vant Jack Nicklaus i golf?
+3|Hvor mange løp vant Ayrton Senna i Formel 1?
+3|Hvor mange løp vant Alain Prost i Formel 1?
+3|Hvor mange verdenscupseire i alpint fikk Aksel Lund Svindal?
+3|Hvor mange verdenscupseire i alpint fikk Hermann Maier?
+3|Hvor mange verdenscupseire i alpint fikk Ingemar Stenmark?
+3|Hvor mange verdenscupseire i alpint fikk Marcel Hirscher før han la opp i 2019?
+3|Hvor mange verdenscupseire i alpint fikk Lindsey Vonn før hun la opp i 2019?
+3|Hvor mange individuelle verdenscupseire i langrenn fikk Bjørn Dæhlie?
+3|Hvor mange landslagsmål scoret Jørgen Juve?
+3|Hvor mange landslagsmål scoret Ole Gunnar Solskjær?
+3|Hvor mange landslagsmål scoret Tore André Flo?
+3|Hvor mange landskamper spilte Ole Gunnar Solskjær?
+3|Hvor mange mål scoret Just Fontaine i fotball-VM i 1958?
+3|Hvor mange mål scoret Miroslav Klose til sammen i fotball-VM?
+3|Hvor mange landslagsmål scoret Diego Maradona for Argentina?
+3|Hvor mange landslagsmål scoret Pelé for Brasil?
+3|Hvor mange landslagsmål scoret Zlatan Ibrahimović for Sverige?
+3|Hvor mange landslagsmål scoret Gerd Müller for Vest-Tyskland?
+3|Hvor mange lag spilte i det første fotball-VM i 1930?
+3|Hvor mange poeng tok Arsenal i sesongen 2003/04 da de gikk ubeseiret?
+3|Hvor mange kamper på rad gikk Arsenal ubeseiret i ligaen i 2003 og 2004?
+3|Hvor mange ganger på rad vant Rosenborg serien fra 1992?
+3|Hvor mange mål scoret Haaland for Norge mot Honduras i U20-VM i 2019?
+3|Hvor mange landskamper spilte John Carew?

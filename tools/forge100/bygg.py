@@ -30,6 +30,27 @@ for l in lines('innsatt.txt'):
 seen = {}
 for r in rows:
     k = re.sub(r'\W+', ' ', r[1].lower()); assert k not in seen, ('dobbel', r[1]); seen[k] = 1
+# nivå: 1 lett, 2 middels, 3 vanskelig
+NIVA = {q: int(n) for n, q in (l.split('|', 1) for l in lines('niva.txt'))}
+bad = set(NIVA) - {r[1] for r in rows}; assert not bad, bad
+KJENT = {1814, 1905, 1914, 1918, 1939, 1940, 1945, 1969, 1066}
+LETT = {'hverdag', 'regning', 'bokstaver'}; TUNG = {'klubb', 'litpris'}
+def niva(r):
+    c, q, a, n, g, y = r
+    if q in NIVA: return NIVA[q]
+    if y:
+        m = re.search(r'\d{3,4}', n); yr = int(m.group()); assert yr % 100 == a, r
+        if g in TUNG: return 3
+        if g in ('verden', 'norge', 'produkt', 'sportaar', 'olsommer', 'olvinter', 'fotballvm'):
+            return 1 if yr in KJENT or yr >= 1989 else 2 if yr >= 1930 else 3
+        if g in ('film', 'tv', 'album', 'lat', 'bok', 'spill', 'esc'):
+            return 1 if yr >= 2008 else 2 if yr >= 1975 else 3
+        return 2 if yr >= 1989 else 3
+    if g in LETT: return 1
+    if g == 'atom': return 1 if a in (1, 2, 6, 7, 8) else 2 if a in (11, 17, 26, 79, 92) else 3
+    if g == 'landkode': return 1 if a in (45, 46, 47) else 2 if a in (44, 1, 49, 33, 34) else 3
+    return 2
+rows = [r + (niva(r),) if isinstance(r, tuple) else [*r, niva(r)] for r in rows]
 rows.sort(key=lambda r: r[0])
 bank = '\n'.join('|'.join(map(str, r)) for r in rows)
 p = ROOT / 'index.html'; h = p.read_text(encoding='utf-8')
@@ -37,3 +58,4 @@ h, n = re.subn(r'const BANK=`.*?`\.trim', lambda m: 'const BANK=`\n' + bank + '\
 p.write_text(h, encoding='utf-8')
 from collections import Counter
 print(len(rows), 'spørsmål,', sum(r[5] for r in rows), 'årstall'); print(Counter(r[0] for r in rows))
+print('nivå', Counter(r[6] for r in rows))
