@@ -1,8 +1,10 @@
 """Bygger spørsmålsbanken til Forge100. Kjør: python3 tools/forge100/bygg.py
 Leser fakta.txt, aar.txt, personer.txt, innsatt.txt og data.txt, skriver BANK-blokka i index.html.
 Kjør deretter: python3 tools/pwa.py --sw"""
-import re, pathlib, datetime as D
+import json, re, pathlib, datetime as D
 H = pathlib.Path(__file__).parent; ROOT = H.parent.parent
+import sys; sys.path.insert(0, str(H)); from forklar import forklar, LAND, TXT
+LIV = {}  # spørsmål -> (født, dato, hva)
 rows = []  # (kategori, spørsmål, svar, forklaring, gruppe, årstall?)
 def add(c, q, a, n='', g='', y=0):
     a = int(a); assert 0 <= a <= 100, (q, a)
@@ -23,10 +25,16 @@ def d(s): x = s.split('.'); return int(x[2]), int(x[1]), int(x[0])
 def age(a, b): a, b = d(a), d(b); return b[0] - a[0] - (b[1:] < a[1:])
 for l in lines('personer.txt'):
     n, a, b = l.split('|'); m = re.match(r'(.*?) \((.*)\)$', n)
+    LIV[f'Hvor gammel ble {m.group(1)}, {m.group(2)}?' if m else f'Hvor gammel ble {n}?'] = (a, b, 'død')
     add('Kjente personer', f'Hvor gammel ble {m.group(1)}, {m.group(2)}?' if m else f'Hvor gammel ble {n}?', age(a, b), f'{d(a)[0]} til {d(b)[0]}.', 'alder')
 for l in lines('innsatt.txt'):
     n, a, b, t = l.split('|'); f = n.split()[0] in ('Dronning', 'Margaret', 'Angela', 'Gro', 'Erna')
+    LIV[f'Hvor gammel var {n} da {"hun" if f else "han"} ble {t}?'] = (a, b, t)
     add('Kjente personer', f'Hvor gammel var {n} da {"hun" if f else "han"} ble {t}?', age(a, b), f'I {d(b)[0]}.', 'innsatt')
+for l in lines('grunnbank.txt'):  # de første personspørsmålene har datoene her
+    x = {'Mozart': ('27.01.1756', '05.12.1791'), 'Marilyn Monroe': ('01.06.1926', '04.08.1962'), 'Elvis Presley': ('08.01.1935', '16.08.1977'), 'Albert Einstein': ('14.03.1879', '18.04.1955'), 'Leonardo da Vinci': ('15.04.1452', '02.05.1519'),
+         'Winston Churchill': ('30.11.1874', '24.01.1965'), 'Charlie Chaplin': ('16.04.1889', '25.12.1977'), 'John F. Kennedy': ('29.05.1917', '22.11.1963')}.get(l.split('?')[0].replace('Hvor gammel ble ', ''))
+    if x: assert age(*x) == int(l.split('|')[1]), l; LIV[l.split('|')[0]] = (*x, 'død')
 seen = {}
 for r in rows:
     k = re.sub(r'\W+', ' ', r[1].lower()); assert k not in seen, ('dobbel', r[1]); seen[k] = 1
@@ -50,11 +58,17 @@ def niva(r):
     if g == 'atom': return 1 if a in (1, 2, 6, 7, 8) else 2 if a in (11, 17, 26, 79, 92) else 3
     if g == 'landkode': return 1 if a in (45, 46, 47) else 2 if a in (44, 1, 49, 33, 34) else 3
     return 2
-rows = [r + (niva(r),) if isinstance(r, tuple) else [*r, niva(r)] for r in rows]
+rows = [(*r, niva(r)) for r in rows]
+WHY = [forklar(r, LIV.get(r[1])) for r in rows]
+uten = [r[1] for r, w in zip(rows, WHY) if not w[0] and not w[1]]; assert not uten, ('mangler begrunnelse', len(uten), uten)
+bad = set(TXT) - {r[1] for r in rows}; assert not bad, ('begrunnelse uten spørsmål', bad)
+assert not any('|' in x or '`' in x or '${' in x or '\\' in x for w in WHY for x in w)
+rows = [(*r, *w) for r, w in zip(rows, WHY)]
 rows.sort(key=lambda r: r[0])
 bank = '\n'.join('|'.join(map(str, r)) for r in rows)
 p = ROOT / 'index.html'; h = p.read_text(encoding='utf-8')
 h, n = re.subn(r'const BANK=`.*?`\.trim', lambda m: 'const BANK=`\n' + bank + '\n`.trim', h, flags=re.S); assert n == 1
+h, n = re.subn(r'const LAND=.*?;/\*kart\*/', lambda m: 'const LAND=' + json.dumps(LAND, separators=(',', ':')) + ';/*kart*/', h); assert n == 1
 p.write_text(h, encoding='utf-8')
 from collections import Counter
 print(len(rows), 'spørsmål,', sum(r[5] for r in rows), 'årstall'); print(Counter(r[0] for r in rows))

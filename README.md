@@ -24,3 +24,7 @@ Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.
 
 Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og `niva.txt` overstyrer enkeltspørsmål. Trekningen i `index.html` (`draw1`) gir hvert spørsmål en vekt = nivå × tommel opp/ned × variasjon.
+
+### Begrunnelsen bak «i»-knappen
+
+Hvert spørsmål har en kort begrunnelse, og mange har en figur. `tools/forge100/forklar.py` lager dem når `bygg.py` kjøres: utregning, naboland, landkoder, breddegrader, atomnumre, alder og prosenter regnes ut. Resten står i `forklaring.txt` (`spørsmål|begrunnelse`), og byggingen stopper hvis et spørsmål mangler begrunnelse eller en begrunnelse ikke har noe spørsmål. Nye byer og steder på kartene legges i `steder.txt`. Kartgrensene (`kart.json`) er laget av `kart.js` fra Natural Earth, som er fritt å bruke.
