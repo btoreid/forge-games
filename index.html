@@ -1023,7 +1023,7 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .cats i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}#nh .cats [aria-pressed=true] i{background:currentColor}
 #nh .cats small{font-size:13px;font-weight:500}
 #nh .tb{background:none;width:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none;color:var(--mute)}#nh .tb.dn{justify-self:start}#nh .tb svg{width:20px;height:20px}
-#nh .tb[aria-pressed=true]{color:var(--ember)}#nh .tb[aria-pressed=true] svg{fill:currentColor}
+#nh .tb[aria-pressed=true]{color:var(--ember)}#nh .tb[aria-pressed=true]:not(.dn) svg{fill:currentColor}#nh .tb.dn[aria-pressed=true]{color:var(--ink)}
 /* svarsiden skal få plass uten rulling: skiven gir fra seg høyden som mangler */
 #nh .nhapp:has(.ans) svg.dial{flex:0 1 min(27vh,48vw);height:auto;min-height:64px;max-height:none;margin-top:0}#nh .nhapp:has(.ans) .top button{min-height:38px}
 #nh .ans .big{font-size:56px;margin:0}#nh .ans .ib{width:40px;min-height:44px}#nh .ans .ib i{width:24px;height:24px;font-size:15px;line-height:19px}
@@ -1136,7 +1136,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.65 · 25.12.2026 23:57</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.66 · 25.12.2026 23:58</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
