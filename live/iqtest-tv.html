@@ -54,7 +54,7 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 const $ = s => document.querySelector(s), M = $('#m'), GK = 'forge.iqtest.spill', N = Nett('tv'), B = Brukt(N); let me, P = {}, G, borte = new Set(), dl = 0, dirty = false, forrige = {};
 const STD = { n: 12, t: 30, lvl: 'mix', off: [], fart: true, auto: true, slov: true }, L = Lyd('forge.live.lyd');
 const rot = () => 'rooms/' + G.code;
-Bytt.tv('iqtest', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
+L.tv(); Bytt.tv('iqtest', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
 const LG = Logg('forge.iqtest.logg', { en: 'oppgave', flere: 'oppgaver', enhet: ' IQ' }), LV = LoggTv(LG);
 const loggfor = () => { const n = G.qs.filter(x => !x.strok).length; LV.for(tavle().map(p => p.sv?.some(v => v != null) ? p : { ...p, g: 0 }), { n, of: n + Math.max(0, (G.av || 0) - G.qs.length), niv: nivaNavn(G.opt.lvl) }, p => ({ r: rette(p), q: G.qs.filter((x, i) => !x.strok && p.sv?.[i] !== undefined).length })) };
 
