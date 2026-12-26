@@ -30,6 +30,8 @@ const MENY = (() => {
     /* Spørsmålene over «Vis svaret» og «Hopp over» i spillene med spørsmål. svart = () => [hvor mange som har svart, hvor mange som er med] */
     sikkerSvar: (svart, slutt, gjelder, gjor) => MENY.sikker({ t: 'Vise svaret nå?', p: () => { const [a, n] = svart(); return (a ? `${n - a} av ${n} har ikke svart ennå.` : 'Ingen har svart ennå.') + (slutt ? ' ' + slutt : '') }, ja: 'Vis svaret', nei: 'Vent på svar', gjelder, gjor }),
     sikkerHopp: (gjelder, gjor) => MENY.sikker({ t: 'Hoppe over spørsmålet?', p: () => 'Dere får et nytt spørsmål, og ingen får poeng for dette.', ja: 'Hopp over', nei: 'Behold spørsmålet', gjelder, gjor }),
+    /* Lukker innstillingene på TV-en. Står alltid sist i #inn, i sin egen bunnlinje */
+    ferdig: '<div class="ferdig"><button type="button" class="pri" data-lukk>Ferdig</button></div>',
     lyd: (t, on) => MENY.bryter(t, '', on, `data-k="lyd" data-v="${on ? 0 : 1}"`),
   };
 })();
