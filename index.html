@@ -40,7 +40,7 @@ const REGEL=[
 [/^forge(shapes\.fig|frost\.seen)$/,hver(maks)],[/^forgeassembly\.done$/,hver(hver(maks))],[/^forgechain\.fig$/,hver(felt({}))],
 [/^forgefrost\.best$/,hver(felt({st:hver(maks)}))],[/^forgefloor\.goals$/,hver(eller)],
 [/^forgefloor\.best$/,hver(felt({n:sum,w:sum}))],[/^forgecargo\.done$/,hver(felt({n:sum,s:sum}))],[/^forge(pairs|chain)\.done$/,hver((a,b,o,k)=>er(a)?felt({n:sum,b:minst})(a,b,o):sum(a,b,o))],
-[/^forgescratch\.ord$/,hver(sum)],[/^forgequiz\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
+[/^forgescratch\.ord$/,hver(sum)],[/^forge(quiz|rumble)\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
 [/^forgehammer\.day$/,best([x=>x.d,x=>x.q])],[/^forgemarch\.v1$/,best([x=>x.road,x=>x.lit,x=>x.best])]];
 const flettTekst=(k,a,b,o)=>{
   if(k=='forgegames.hjelp')return alle(a.split(','),b.split(',')).filter(Boolean).join(',');
@@ -1630,6 +1630,7 @@ body:not([data-view=hundre])>#nh{display:none}
 @media(prefers-reduced-motion:reduce){#nh #nhNeedle{transition:none}}
 #nh .big{display:block;font-family:Outfit,system-ui,sans-serif}
 #nh .note{font-size:15px;color:var(--mute)}
+@media(max-width:480px){#nh .bar.tre{gap:6px}#nh .bar.tre button{padding:0 8px;font-size:16px;white-space:nowrap;flex:1 1 auto}}
 #nh .go.wait{background:#2a2a2a;color:var(--ink)}
 #nh .rank.first small{color:#111}
 #nh{position:relative}
@@ -17309,16 +17310,20 @@ function board(){const nh=app.parentNode,el=nh.querySelector('#nhBoard'),idx=sho
 // logg: lagres av seg selv når en runde er ferdig eller avbrytes
 const LKEY='forge100.log';let LOG=[];try{const l=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(l))LOG=l.filter(x=>x&&x.id&&Array.isArray(x.p))}catch(e){}
 const putLog=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}};
-function log(done,idx){if(!S.players.length||!idx.length)return;const r=tally(idx);if(r.every(x=>x.m===idx.length))return;
-  S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,p:r.map(x=>({name:x.p.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}))};
-  if(old){if(S.logdel===S.rid)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
+// Bare den som er logget inn med Google på mobilen, føres med navn, likt som i TV-spillene. De andre telles som gjester. Eldre spill beholder navnene sine
+const MKEY='forge100.meg',ls1=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},inne=()=>ls1('forge.konto')?.u;
+const meg=()=>{const n=[ls1(MKEY),ls1('forge.live.navn')].filter(x=>typeof x==='string').map(x=>x.trim().toLowerCase());for(const x of n){const p=S.players.find(p=>p.name.trim().toLowerCase()===x);if(p)return p}};
+const hvemMeg=()=>inne()&&S.players.length&&!meg()?`<h2>Hvem av dere er du?</h2><p>Du er logget inn, så resultatet ditt kan lagres under «Tidligere spill». De andre blir bare talt.</p><div class="chips" role="group" aria-label="Hvem av dere er du?">${S.players.map(p=>`<button type="button" data-a="meg:${esc(p.name)}">${esc(p.name)}</button>`).join('')}</div>`:'';
+function log(done,idx){const jeg=inne()&&meg();if(!jeg||!idx.length)return;const r=tally(idx),x=r.find(x=>x.p===jeg);if(x.m===idx.length)return;
+  S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,gj:r.length-1,p:[{name:jeg.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}]};
+  if(old){if(S.logdel===S.rid||old.gj==null)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
 const names=()=>{const s=new Set(S.players.map(p=>p.name.toLowerCase())),o=[];for(const g of LOG)for(const x of g.p)if(!s.has(x.name.toLowerCase())){s.add(x.name.toLowerCase());o.push(x.name)}return o.slice(0,8)};
 const quick=()=>{const n=names();return n.length?`<div class="chips quick" role="group" aria-label="Har spilt før">${n.map(x=>`<button type="button" data-a="addn:${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:''};
-function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length>1&&x.k===1)k.w++}));
+function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length+(g.gj||0)>1&&x.k===1)k.w++}));
   const L=Object.values(P).filter(x=>x.q).sort((a,b)=>b.w-a.w||a.t/a.q-b.t/b.q);
   const D=t=>new Date(t).toLocaleString('nb-NO',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Tidligere spill</div>${LOG.length?`<h2 style="margin-top:0">Spillere</h2><table><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>Snitt per spørsmål</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.g}</td><td>${x.w}</td><td>${(x.t/x.q).toFixed(1).replace('.',',').replace('-','−')}</td></tr>`).join('')}</tbody></table><p class="note" style="text-align:left;margin-top:8px">Lavest snitt er best.</p>
-<h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
+<h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}${g.gj?`<div class="ln"><span></span><span>${g.gj} ${g.gj===1?'gjest':'gjester'} uten innlogging</span><span></span></div>`:''}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<p class="note">${inne()?'Nye spill lagres med resultatet ditt. De andre blir bare talt.':'Nye spill lagres bare når du er logget inn med Google på forsiden.'}</p><div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
 function result(){const r=tally(S.qs.map((_,i)=>i));
   const full=r.filter(x=>!x.m),plass=x=>1+full.filter(y=>y.t<x.t).length,bom=x=>Math.max(...S.qs.map((_,i)=>pts(x.p,i)||0));
   // sisteplassen er alltid én person: står flere likt, er det den med det største enkeltavviket
@@ -17329,9 +17334,9 @@ function result(){const r=tally(S.qs.map((_,i)=>i));
   // flere enn tre: sisteplassen får eget banner under pallen
   const ban=siste&&full.length>3?`<div class="finf"><strong>Finfin ${plass(siste)}. plass</strong><span><i class="dot" style="background:${COL[siste.p.c%8]}"></i><b>${esc(siste.p.name)}</b><em>${fmt(siste.t)} p</em></span></div>`:'';
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
-${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
+${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}${hvemMeg()}
 <h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<div class="far"><button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${ansTxt(Q(i))}</b></button>${iBtn(i)}</div>`).join('')}</div><div style="height:20px"></div>
-<div class="bar">${LOG.length?'<button class="sec" data-a="log">Tidligere spill</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
+<div class="bar${LOG.length?' tre':''}">${LOG.length?'<button class="sec" data-a="log">Tidligere spill</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
 color();let at=0;
 function render(top=true){WHY.close();if(S.phase==='result')log(true,S.qs.map((_,i)=>i));save();({setup,ask,reveal,result,log:logg,menu}[S.phase]||setup)();board();app.parentNode.classList.toggle('wide',!['ask','reveal'].includes(S.phase));if(top)app.scrollTo(0,0);at=Date.now();fit()}
 // dragbar kant på høyre side, og oppsett som får plass over tastaturet
@@ -17372,6 +17377,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='menu'){S.mback=S.phase;S.phase='menu'}if(a==='menuback'){S.phase=S.mback||'setup';if(S.dirty&&S.phase!=='setup')retune();S.dirty=0}
   if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
   if(a==='logdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å slette';return}LOG=LOG.filter(x=>x.id!==v);if(S.rid===v)S.logdel=v;putLog();render(false);return}
+  if(a==='meg'){try{localStorage.setItem(MKEY,JSON.stringify(v))}catch(e){}render(false);return}
   if(a==='addn'){S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:v});color();render(false);return}
   if(a==='setup')S.phase='setup';if(a==='start')start();
   if(a==='swap'){seen();const q=draw1(pool());if(q){S.qs[S.i]=q;S.players.forEach(p=>{if(S.g[p.id])delete S.g[p.id][S.i]})}}
