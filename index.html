@@ -949,6 +949,7 @@ body:not([data-view=hammer])>#hm{display:none}
 .hmrank i{grid-column:1/-1;height:6px;border-radius:3px;background:#333;overflow:hidden}
 .hmrank u{display:block;height:100%;background:var(--ember);transform-origin:0 0;transition:transform var(--motion-slow) var(--ease)}
 .hmup{padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#33260a;font-size:13px;line-height:1.4;color:var(--ink)}
+.hmup b+b,.hmup b:not(:first-child){margin-top:6px}
 .hmup b{display:block;color:var(--ember);font-size:15px}
 .hmscroll{overflow:auto;overscroll-behavior:contain;margin:0 0 14px;min-height:0}
 .hmscroll h3{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
@@ -964,11 +965,13 @@ body:not([data-view=hammer])>#hm{display:none}
 .hmmetals button:disabled i{opacity:.25}
 #hmEndOv .row button:not([data-home]){flex-basis:70px}
 .card.hmwall{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
-.hmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
-.hmgrid figure{margin:0;background:#101010;border-radius:12px;padding:6px 4px 8px;text-align:center}
-.hmgrid canvas{display:block;width:100%;height:92px}
-.hmgrid figcaption{font-size:12px;line-height:1.3;color:var(--mute);overflow-wrap:anywhere}
-.hmgrid figcaption b{display:block;color:var(--ink);font-weight:600}
+.hmgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px;}
+.hmgrid h4{grid-column:1/-1;display:flex;justify-content:space-between;margin:10px 2px 0;font-size:13px;font-weight:600;color:var(--ink)}
+.hmgrid h4 span{color:var(--mute);font-weight:400}
+.hmgrid h4.full,.hmgrid h4.full span{color:var(--ember)}
+.hmgrid button{padding:6px 4px 8px;border:0;border-radius:12px;background:#101010;color:var(--mute);font-size:12px;line-height:1.3;overflow-wrap:anywhere}
+.hmgrid canvas{display:block;width:100%;height:84px}
+.hmgrid b{display:block;color:var(--ink);font-weight:600}
 .tile .pic.hmpic{background:#0c0c0c}
 
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
@@ -1211,7 +1214,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wipic" id="picWilly"></span>
       <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.80">
+    <button type="button" class="tile" data-go="hammer" data-v="1.81">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
     </button>
@@ -1236,7 +1239,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.80 · 26.12.2026 03:00</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.81 · 26.12.2026 03:01</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -8708,7 +8711,7 @@ const loud=()=>ls.get('forgegames.sound','1')!=='0';
 function audio(){
   if(!loud())return null;
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();
-    if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;out.connect(ac.destination)}
+    if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;const g=ac.createGain();g.gain.value=2.6;out.connect(g).connect(ac.destination)}
     if(!noise){noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
     return ac}catch(e){return null}
 }
@@ -8717,7 +8720,7 @@ function hiss(type,f0,f1,v,len,at=0,q=.7){const a=audio();if(!a)return;const t=a
 const SCALE=[0,2,4,7,9,12,14,16];
 const snd={
   // hot steel is soft and dull, cold steel rings; a clean blow adds a bell that climbs with the row
-  hit(force,heat,row){const f=430*(1+Math.random()*.05),v=.05+.13*force,c=1-heat;hiss('lowpass',1500,180,v*2,.09);tone(110,v*1.6,.12);
+  hit(force,heat,row){const f=430*(1+Math.random()*.05),v=.16+.3*force,c=1-heat;hiss('lowpass',1500,180,v*2,.09);tone(110,v*1.6,.12);
     [[1,.5],[2.76,.35],[5.4,.2],[8.9,.1]].forEach(([m,a],i)=>tone(f*m,v*a*(.35+c),(.16+.5*c)/(1+i*.5)));
     if(row){const n=880*2**(SCALE[Math.min(row-1,7)]/12);tone(n,.07,.55,.01);tone(n*2.01,.03,.35,.01)}},
   fire(){hiss('bandpass',220,900,.16,.55);hiss('lowpass',300,120,.2,.7,.1)},
@@ -8733,6 +8736,8 @@ const xp=()=>+ls.get(XKEY,0)||0,rankOf=x=>{let r=0;RANKS.forEach((k,i)=>{if(x>=k
 const open=(i,r=rankOf(xp()))=>(C.ITEMS[i].r||0)<=r;
 const METALS=[{n:'Blankt stål',r:0,c:['#2f343a','#8d97a2','#eef2f5','#9aa4ae','#33383e']},{n:'Svartstål',r:1,c:['#0c0d0f','#33373c','#7d858d','#2d3135','#0a0b0c']},{n:'Blånet stål',r:2,c:['#10183a','#3a56a8','#b9ccff','#5a48a0','#1a1238']},{n:'Damaskus',r:4,c:['#24282d','#7c858f','#dfe4e8','#878f98','#282c31'],w:1},{n:'Rosegull',r:6,c:['#4a2018','#c97f68','#ffe1d3','#c07560','#451d16']},{n:'Stjernestål',r:7,c:['#0d1020','#3b4266','#cfd6ff','#363d60','#0b0e1c'],d:1}];
 const metal=()=>{const m=+ls.get(MKEY,0)||0;return METALS[m]&&METALS[m].r<=rankOf(xp())?m:0};
+// the collection is sorted in sets; a full set gives extra renown
+const SETS=[['Verkstedet','nagle meisel spade manual'],['Kjøkkenet','skje kjevle flaske kvern'],['Ridderens utstyr','dolk lanse sverd klubbe'],['Jakt og fiske','spyd pil fisk'],['Sjakksettet','bonde taarn loper dronning'],['Stasstua','klokke timeglass stake pokal'],['Lekestua','gulrot kjegle rakett kuleis snurr'],['By og kyst','paere mikro fyr kanon hydrant']].map(([n,i])=>({n,i:i.split(' ')}));
 // every round is an order: someone wants the thing, and has one wish
 const WHO={nagle:'Båtbyggeren',meisel:'Steinhuggeren',spyd:'Vikingen',skje:'Kokken',manual:'Vektløfteren',dolk:'Speideren',sverd:'Ridderen',pil:'Bueskytteren',spade:'Gartneren',flaske:'Kapteinen',kjevle:'Bakeren',bonde:'Sjakkmesteren',klubbe:'Trollet',timeglass:'Trollmannen',klokke:'Klokkeren',taarn:'Sjakkmesteren',stake:'Bestemor',pokal:'Vinneren',dronning:'Sjakkmesteren',loper:'Sjakkmesteren',snurr:'Lillebror',lanse:'Ridderen',gulrot:'Haren',kjegle:'Bowlinghallen',paere:'Oppfinneren',rakett:'Astronauten',kuleis:'Iskiosken',mikro:'Sangeren',fyr:'Fyrvokteren',kvern:'Kokken',fisk:'Fiskeren',kanon:'Festningen',hydrant:'Brannsjefen'};
 function wish(lv,R=Math.random){
@@ -8829,8 +8834,7 @@ function draw(now){
   const bar=flow(now),jolt=swing&&swing.hit&&!calm.matches?3*(1-Math.min(1,(now-swing.t)/swing.d)):0;
   const heat=S.heat,col=quench?mix(hot(heat),[150,160,170],quench):hot(heat);
   // light from the steel on the wall behind it
-  const len=bar.length*DX,mid=sx(len/2),R=Math.max(W*.62,len*u*.7);
-  const g0=c.createRadialGradient(mid,y0,10,mid,y0,R);g0.addColorStop(0,rgb(col,.05+.2*heat*(1-quench)));g0.addColorStop(1,rgb(col,0));c.fillStyle=g0;c.fillRect(0,0,W,H);
+  const g0=c.createRadialGradient(W/2,y0,10,W/2,y0,W/2);g0.addColorStop(0,rgb(col,.05+.2*heat*(1-quench)));g0.addColorStop(1,rgb(col,0));c.fillStyle=g0;c.fillRect(0,0,W,H);
   // wanted shape
   outline(c,S.T,DX,ax,y0,u);c.fillStyle='#050505';c.fill();c.lineWidth=2;c.lineJoin='round';c.strokeStyle=quench?'#F9A80000':'#F9A800';c.stroke();
   c.save();c.translate(0,jolt);
@@ -9005,8 +9009,9 @@ function finish(q){
   const x0=xp(),r0=rankOf(x0);S.kept=!!S.wish&&kept(S.wish,q);
   S.got=q<50?0:Math.round(q/10*(1+S.lv*.35))+(neu?8:0)+(S.rec?4:0)+(S.kept?8+S.lv*2:0);
   if(S.day){const d=dayOf(),first=d.d!=S.day;if(q>=50){if(first){S.got+=15;ls.set(DKEY,JSON.stringify({d:S.day,q,id,n:d.d==yesterday()?(d.n||1)+1:1}))}else if(q>d.q)ls.set(DKEY,JSON.stringify({...d,q}))}}
-  ls.set(XKEY,x0+S.got);S.up=rankOf(x0+S.got)>r0;S.x0=x0;
   if(win){const z=thin(C.polish(S.h,S.T));best[id]={q,h:z.h,s:z.s,c:S.cut,m:S.metal};ls.set(BKEY,JSON.stringify(best))}
+  const st=neu&&SETS.find(g=>g.i.includes(id)&&g.i.every(i=>best[i]));S.set=st?st.n:'';if(st)S.got+=40;
+  ls.set(XKEY,x0+S.got);S.up=rankOf(x0+S.got)>r0;S.x0=x0;
   if(S.tut){S.tut=0;S.first=1;ls.set(TKEY,1)}
   save();buzz([10,20,40]);snd.quench();
   const t0=performance.now(),len=S.h.length*DX;
@@ -9055,23 +9060,27 @@ function endCard(fresh){
   $('hmEndStats').innerHTML=`<div>${n}<b>${S.q} %</b></div><div>${S.rec?'Ny rekord':'Beste'}<b>${best[S.id]?best[S.id].q+' %':'–'}</b></div><div>Rene slag<b>${S.clean} av ${S.n}</b></div>`;
   $('hmRank').innerHTML=`<span><b>${RANKS[r][1]}</b>${S.got?` +${S.got}`:''}</span><span>${nx?`${nx[0]-x1} igjen til ${nx[1]}`:'Høyeste grad'}</span><i><u></u></i>`;
   const u=$('hmRank').querySelector('u'),pc=x=>nx?(Math.max(x,RANKS[r][0])-RANKS[r][0])/(nx[0]-RANKS[r][0]):1;u.style.transform=`scaleX(${pc(fresh?S.x0??x1:x1)})`;if(fresh)endT.push(setTimeout(()=>u.style.transform=`scaleX(${pc(x1)})`,700));
-  const up=$('hmUp');up.hidden=!S.up;if(S.up){const it=Object.values(C.ITEMS).filter(i=>i.r==r).map(i=>i.n.toLowerCase()),m=METALS.find(m=>m.r==r&&r);up.innerHTML=`<b>Ny grad: ${RANKS[r][1]}</b>${[it.length?'Nytt å smi: '+it.join(' og '):'',m?'Nytt metall: '+m.n.toLowerCase():''].filter(Boolean).join('. ')}`;if(fresh)endT.push(setTimeout(()=>{snd.rank();buzz([15,40,15,40,30])},800))}
+  const up=$('hmUp'),news=[];
+  if(S.set)news.push(`<b>Fullt sett: ${S.set}</b>40 ekstra i anseelse`);
+  if(S.up){const it=Object.values(C.ITEMS).filter(i=>i.r==r).map(i=>i.n.toLowerCase()),m=METALS.find(m=>m.r==r&&r);news.push(`<b>Ny grad: ${RANKS[r][1]}</b>${[it.length?'Nytt å smi: '+it.join(' og '):'',m?'Nytt metall: '+m.n.toLowerCase():''].filter(Boolean).join('. ')}`)}
+  up.hidden=!news.length;up.innerHTML=news.join('');if(news.length&&fresh)endT.push(setTimeout(()=>{snd.rank();buzz([15,40,15,40,30])},800));
   $('hmEndLvl').value=S.lv;$('hmLvlBox').classList.add('rnd');ticks('hmEndLvl','hmEndTicks');$('hmEndOv').hidden=false;
   const h=C.polish(S.h,S.T),me=S,show=p=>drawPiece($('hmPiece'),me.id,h,me.cut,DX,false,me.metal,p);show(-1);
   if(fresh&&!calm.matches&&s){const t0=performance.now()+300,f=t=>{if(S!=me||$('hmEndOv').hidden)return;const p=(t-t0)/M.slow;if(p>=1){show(-1);return}if(p>0)show(p);requestAnimationFrame(f)};requestAnimationFrame(f)}
 }
 function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
 function wall(){
-  const ids=Object.keys(C.ITEMS).sort((a,b)=>(C.ITEMS[a].r||0)-(C.ITEMS[b].r||0)),n=ids.filter(i=>best[i]).length,x=xp(),r=rankOf(x),nx=RANKS[r+1],d=dayOf(),t=today();
+  const ids=Object.keys(C.ITEMS).slice(),n=ids.filter(i=>best[i]).length,x=xp(),r=rankOf(x),nx=RANKS[r+1],d=dayOf(),t=today();
   $('hmWallText').innerHTML=`<span><b>${RANKS[r][1]}</b></span><span>${nx?`${nx[0]-x} igjen til ${nx[1]}`:'Høyeste grad'}</span><i><u style="transform:scaleX(${nx?(x-RANKS[r][0])/(nx[0]-RANKS[r][0]):1})"></u></i>`;
   const run=d.d==t||d.d==yesterday()?d.n||1:0;
   $('hmDay').innerHTML=`<span><b>Dagens smistykke</b>${d.d==t?`Smidd med ${d.q} %. ${run} ${run==1?'dag':'dager'} på rad.`:run?`${run} ${run==1?'dag':'dager'} på rad. Hold rekka i gang.`:'Det samme for alle, nytt hver dag.'}</span><em>${d.d==t?'Igjen':'Smi'}</em>`;
   const mt=metal();$('hmMetals').innerHTML=METALS.map((m,i)=>`<button type="button" role="radio" aria-checked="${i==mt}" data-m="${i}" ${m.r>r?'disabled':''} aria-label="${m.n}"><i style="background:linear-gradient(${m.c})"></i><span>${m.r>r?RANKS[m.r][1]:m.n}</span></button>`).join('');
-  $('hmCount').textContent=`Samlingen: ${n} av ${ids.length}`;
-  $('hmGrid').innerHTML=ids.map(i=>{const b=best[i],o=open(i,r);return`<figure><canvas></canvas><figcaption><b>${b||o?C.ITEMS[i].n:'?'}</b>${b?b.q+' %':o?LVN[C.ITEMS[i].l[0]]:RANKS[C.ITEMS[i].r][1]}</figcaption></figure>`}).join('');
+  $('hmCount').textContent=`Samlingen: ${n} av ${ids.length}. Trykk for å smi.`;
+  $('hmGrid').innerHTML=SETS.map(g=>{const k=g.i.filter(i=>best[i]).length;return`<h4 class="${k==g.i.length?'full':''}">${g.n}<span>${k} av ${g.i.length}</span></h4>`+g.i.map(i=>{const b=best[i],o=b||open(i,r);return`<button type="button" data-i="${i}" ${o?'':'disabled'}><canvas></canvas><b>${o?C.ITEMS[i].n:'?'}</b><span>${b?b.q+' %':o?LVN[C.ITEMS[i].l[0]]:RANKS[C.ITEMS[i].r][1]}</span></button>`}).join('')}).join('');
   $('hmWallSetOv').hidden=false;$('hmWallSetOv').querySelector('.hmscroll').scrollTop=0;
-  [...$('hmGrid').querySelectorAll('canvas')].forEach((c,k)=>{const i=ids[k],b=best[i];if(b)drawPiece(c,i,b.h,b.c,b.s,false,b.m);else drawPiece(c,i,C.shape(i,()=>.5),null,DX,true)});
+  for(const c of $('hmGrid').querySelectorAll('canvas')){const i=c.parentNode.dataset.i,b=best[i];if(b)drawPiece(c,i,b.h,b.c,b.s,false,b.m);else drawPiece(c,i,C.shape(i,()=>.5),null,DX,true)}
 }
+$('hmGrid').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const i=b.dataset.i,l=C.ITEMS[i].l,lv=l.includes(getLv())?getLv():l[0],T=C.shape(i);begin(lv,i,T,T.cut)};
 $('hmMetals').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ls.set(MKEY,b.dataset.m);for(const x of $('hmMetals').children)x.setAttribute('aria-checked',x==b);buzz(4);tone(660+90*b.dataset.m,.06,.4)};
 $('hmDay').onclick=()=>{const d=today(),R=C.rng(d),ids=Object.keys(C.ITEMS),id=ids[R()*ids.length|0],T=C.shape(id,R);begin(2,id,T,T.cut,{day:d})};
 
