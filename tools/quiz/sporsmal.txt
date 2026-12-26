@@ -569,7 +569,7 @@
 2|Hva het den første satellitten i bane rundt jorda?|Sputnik|Explorer|Apollo|Hubble|Sovjetunionen skjøt den opp i 1957.
 2|Hvilken farge får du når rødt, grønt og blått lys blandes på en skjerm?|Hvitt|Svart|Brunt|Lilla|Med maling blir det mørkt i stedet.
 2|Hva bruker et vindkraftverk til å lage strøm?|En generator|Et solcellepanel|En dampkjele|En transformator|
-@Verden
+@Geografi
 1|Hvilket land har flest innbyggere?|India|Kina|USA|Indonesia|India gikk forbi Kina i 2023.
 1|Hvilket land har størst areal?|Russland|Canada|Kina|USA|Det strekker seg over elleve tidssoner.
 1|Hva er verdens minste land?|Vatikanstaten|Monaco|San Marino|Nauru|Landet er under en halv kvadratkilometer og ligger inne i Roma.
@@ -642,3 +642,49 @@
 2|Hvilket tiår startet NRK med faste TV-sendinger?|1960-tallet|1930-tallet|1940-tallet|1980-tallet|Den offisielle åpningen var i august 1960.
 2|Hva skjedde først?|Norge fant olje i Nordsjøen|Internett kom til Norge|Mobilen kom|OL på Lillehammer|Ekofisk-funnet ble kjent rundt jul i 1969.
 1|I hvilket århundre levde Mozart?|1700-tallet|1600-tallet|1800-tallet|1500-tallet|Han ble født i 1756 og ble bare 35 år.
+@Allmennkunnskap
+1|I hvilken by ligger hovedkvarteret til FN?|New York|Genève|Washington|London|Bygningen ligger på Manhattan. Genève har også et stort FN-kontor.
+2|I hvilken by ligger hovedkvarteret til NATO?|Brussel|Paris|Washington|Berlin|NATO flyttet dit fra Paris i 1967.
+2|I hvilken by ligger Den internasjonale domstolen, som avgjør saker mellom land?|Haag|Strasbourg|Genève|Wien|Den holder til i Fredspalasset.
+3|I hvilken by ligger Den europeiske menneskerettsdomstolen?|Strasbourg|Haag|Brussel|Luxembourg|Den hører til Europarådet, ikke EU.
+2|I hvilken by ligger hovedkvarteret til Verdens helseorganisasjon (WHO)?|Genève|New York|København|Wien|
+1|Hvilken nobelpris deles ut i Oslo?|Fredsprisen|Litteraturprisen|Fysikkprisen|Medisinprisen|De andre deles ut i Stockholm.
+2|Hva fant Alfred Nobel opp?|Dynamitten|Kruttet|Telefonen|Dampmaskinen|Pengene fra oppfinnelsen betaler nobelprisene.
+1|Hva heter plaggene mange skotske menn går i til fest?|Kilt|Toga|Poncho|Sari|
+1|Hvilket dyr er symbol på fred?|Due|Ørn|Svane|Ugle|I Bibelen kommer dua til Noah med en olivenkvist.
+1|Hvilken plante er kjent for å gi lykke når den har fire blader?|Kløver|Bregne|Eføy|Løvetann|De fleste har bare tre blader.
+1|Hvilken farge har Røde Kors-merkets bakgrunn?|Hvit|Rød|Gul|Blå|Det er det sveitsiske flagget med fargene byttet om.
+2|Hva heter organisasjonen i muslimske land som tilsvarer Røde Kors?|Røde Halvmåne|Røde Stjerne|Grønne Halvmåne|Hvite Hjelmer|De to hører til den samme bevegelsen.
+2|Hvem grunnla Røde Kors etter å ha sett slaget ved Solferino?|Henri Dunant|Alfred Nobel|Florence Nightingale|Albert Schweitzer|Han fikk den første fredsprisen i 1901.
+1|Hvilket land kommer olympiske leker opprinnelig fra?|Hellas|Italia|Egypt|Frankrike|De gamle lekene ble holdt i Olympia.
+1|Hva heter FNs organisasjon for barn?|UNICEF|UNESCO|WHO|UNHCR|
+2|Hvilken FN-organisasjon lager verdensarvlista?|UNESCO|UNICEF|WHO|FAO|Den arbeider med utdanning, vitenskap og kultur.
+3|Hvilken FN-organisasjon hjelper flyktninger?|UNHCR|UNICEF|UNESCO|ILO|Fridtjof Nansen var flyktningkommissær for forløperen Folkeforbundet.
+2|Hva kalles nasjonalforsamlingen i Sverige?|Riksdagen|Folketinget|Stortinget|Alltinget|
+2|Hva kalles nasjonalforsamlingen i Danmark?|Folketinget|Riksdagen|Landstinget|Alltinget|
+3|Hva kalles nasjonalforsamlingen på Island?|Alltinget|Folketinget|Lagtinget|Riksdagen|Den ble grunnlagt på Tingvellir rundt år 930.
+1|Hva heter bygningen der presidenten i USA bor?|Det hvite hus|Kapitol|Pentagon|Downing Street 10|Adressen er 1600 Pennsylvania Avenue.
+1|Hva heter slottet i London der den britiske kongen holder til?|Buckingham Palace|Versailles|Tower of London|Westminster Abbey|
+2|Hva heter hovedkvarteret til forsvarsdepartementet i USA?|Pentagon|Kapitol|Langley|Det hvite hus|Navnet betyr femkant, og bygningen har fem sider.
+2|Hvilket parti har et esel som symbol i USA?|Demokratene|Republikanerne|De grønne|Libertarianerne|Republikanerne har en elefant.
+1|Hvilken religion har kirker og feirer påske til minne om Jesus?|Kristendommen|Jødedommen|Islam|Buddhismen|
+1|Hva kalles bygningen der muslimer ber sammen?|Moské|Synagoge|Pagode|Kapell|Jøder går i synagoge.
+2|Hvilken by er den helligste i islam?|Mekka|Medina|Jerusalem|Bagdad|Muslimer over hele verden vender seg mot Mekka når de ber.
+2|Hva heter hinduenes store lysfest om høsten?|Divali|Holi|Vesak|Id|På Holi kaster folk farget pulver på hverandre.
+2|Hvem er overhode for den katolske kirken?|Paven|Erkebiskopen|Patriarken|Kardinalen|Han bor i Vatikanstaten og velges av kardinalene.
+2|Hva måler Beauforts skala?|Vindstyrke|Jordskjelv|Temperatur|Saltinnhold|Den går fra stille til orkan.
+1|Hva kalles det internasjonale nødsignalet som ofte sendes med tre korte, tre lange og tre korte?|SOS|CQD|QRS|OBS|Signalet er lett å kjenne igjen i morse.
+2|Hva roper en flyger over radioen i livsfare?|Mayday|Roger|Over|Wilco|Ordet kommer av det franske «m'aidez», som betyr hjelp meg.
+2|Hva heter blindeskriften med opphøyde prikker?|Braille|Morse|Kyrillisk|Runer|Louis Braille laget den som tenåring på 1820-tallet.
+3|Hva heter det konstruerte språket som skulle bli felles for hele verden?|Esperanto|Latin|Klingon|Urdu|L.L. Zamenhof la det fram i 1887.
+1|Hvilket alfabet brukes i Russland?|Det kyrilliske|Det greske|Det latinske|Det arabiske|
+2|Hva heter den første bokstaven i det greske alfabetet?|Alfa|Omega|Beta|Delta|Ordet alfabet er satt sammen av alfa og beta.
+2|Hva betyr det latinske uttrykket «carpe diem»?|Grip dagen|Kom, så, vant|Tiden flyr|I vin er det sannhet|Det står i et dikt av Horats.
+3|Hva betyr det latinske uttrykket «alter ego»?|Et annet jeg|Den gamle|Stor stolthet|Stedfortredende far|
+2|Hva kalles en person som samler på frimerker?|Filatelist|Numismatiker|Ornitolog|Entomolog|En numismatiker samler på mynter.
+2|Hva er en ornitolog ekspert på?|Fugler|Insekter|Fisker|Slanger|
+2|Hva studerer en arkeolog?|Spor etter mennesker i fortiden|Stjerner og planeter|Vær og klima|Insekter|
+3|Hva kalles frykten for trange rom?|Klaustrofobi|Agorafobi|Araknofobi|Akrofobi|Araknofobi er frykt for edderkopper.
+1|Hvilken finger er ringfingeren?|Den ved siden av lillefingeren|Den ved siden av tommelen|Den lengste|Den minste|
+2|Hvilket stjernetegn er du født i hvis du har bursdag 1. januar?|Steinbukken|Vannmannen|Skytten|Fiskene|Steinbukken varer til rundt 20. januar.
+2|Hvilken edelstein er rød?|Rubin|Smaragd|Safir|Topas|Smaragd er grønn, og safir er oftest blå.

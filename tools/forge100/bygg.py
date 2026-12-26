@@ -64,6 +64,9 @@ uten = [r[1] for r, w in zip(rows, WHY) if not w[0] and not w[1]]; assert not ut
 bad = set(TXT) - {r[1] for r in rows}; assert not bad, ('begrunnelse uten spørsmål', bad)
 assert not any('|' in x or '`' in x or '${' in x or '\\' in x for w in WHY for x in w)
 rows = [(*r, *w) for r, w in zip(rows, WHY)]
+# Teksten spillerne ser. Alt over bruker den gamle teksten, og den følger med til TV-spillet (OMSKREVET), så brukte spørsmål fortsatt regnes som brukt
+OM = dict(l.split('|') for l in lines('omskrevet.txt')); bad = set(OM) - {r[1] for r in rows}; assert not bad, ('omskrevet uten spørsmål', bad)
+rows = [(r[0], OM.get(r[1], r[1]), *r[2:]) for r in rows]; assert len({r[1] for r in rows}) == len(rows), 'to spørsmål har fått samme tekst'
 rows.sort(key=lambda r: r[0])
 bank = '\n'.join('|'.join(map(str, r)) for r in rows)
 p = ROOT / 'index.html'; h = p.read_text(encoding='utf-8')
@@ -71,7 +74,7 @@ h, n = re.subn(r'const BANK=`.*?`\.trim', lambda m: 'const BANK=`\n' + bank + '\
 h, n = re.subn(r'const LAND=.*?;/\*kart\*/', lambda m: 'const LAND=' + json.dumps(LAND, separators=(',', ':')) + ';/*kart*/', h); assert n == 1
 p.write_text(h, encoding='utf-8')
 # samme bank til TV-spillet: kategori, spørsmål, svar, merknad, gruppe, årstall, nivå, begrunnelse, figurkode
-(ROOT / 'live/bank.js').write_text('/* Laget av tools/forge100/bygg.py */\nconst BANK=' + json.dumps([list(r[:9]) for r in rows], ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,a,n,g,y,l,e,v])=>({c,q,a,n,g,y,l,e,v}));\n', encoding='utf-8')
+(ROOT / 'live/bank.js').write_text('/* Laget av tools/forge100/bygg.py */\nconst BANK=' + json.dumps([list(r[:9]) for r in rows], ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,a,n,g,y,l,e,v])=>({c,q,a,n,g,y,l,e,v}));\nconst OMSKREVET=' + json.dumps({v: k for k, v in OM.items()}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 # figurene bak «i»-knappen (kart, periodesystem, tidslinje) hentes fra index.html, så TV-en tegner dem likt
 kode = re.search(r'const NAMN=new Intl.*?\n  return\'\'}\n', h, re.S).group(0)
 (ROOT / 'live/figur.js').write_text('/* Laget av tools/forge100/bygg.py fra index.html */\nconst figur=(()=>{let S;const LAND=' + json.dumps(LAND, separators=(',', ':')) + ';\nconst year=q=>{const m=q.y&&q.n.match(/\\d{3,4}/);return m?m[0]:\'\'},byQ=t=>BANK.find(b=>b.q===t);\n' + kode + 'return(q,qs,used)=>{S={qs,used};return figur(q)}})();\n', encoding='utf-8')

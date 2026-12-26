@@ -442,3 +442,27 @@
 1|Hvilket tall har Windows-versjonen som kom etter Windows 8.1?
 3|Hvor mange kilobyte arbeidsminne hadde datamaskinen om bord på Apollo 11?
 3|Hvor mange gigahertz-bånd bruker nyere Wi-Fi 6E og Wi-Fi 7?
+1|Hvor mange bærekraftsmål har FN satt opp for verden fram mot 2030?
+1|Hvor gammel er man når man ikke lenger regnes som barn i FNs barnekonvensjon?
+1|Hvor mange land er med i G7, gruppen av rike industriland?
+3|Hvor mange land er medlemmer av G20, når EU og Den afrikanske union ikke regnes med?
+3|Hvor mange grunnprinsipper har Røde Kors?
+1|Hvor mange ulike nobelpriser deles ut hvert år, når økonomiprisen regnes med?
+1|Hvor mange brystkompresjoner skal du ta før du blåser inn luft to ganger, når du gir hjerte- og lungeredning til en voksen?
+1|Hvor mange kuldegrader bør det minst være i en fryser?
+1|Hvor mange ulike norske mynter kan man betale med i dag?
+1|Hvor mange ulike norske sedler kan man betale med i dag?
+1|Hvor mange cent er en amerikansk «quarter» verdt?
+1|Hvor mange dyr er det i den kinesiske dyrekretsen, der hvert år har sitt dyr?
+3|Hvor mange perler er det på en vanlig katolsk rosenkrans?
+1|Hvor mange dødssynder er det i den kristne tradisjonen?
+1|Hvor mange bein har Odins hest Sleipner?
+1|Hvilket husnummer har den britiske statsministeren i Downing Street i London?
+3|Hvilket forsøk viser tallet i navnet på smøreoljen WD-40?
+3|Hvor mange land i verden har ingen kyst mot havet?
+3|Hvor mange land i Afrika har ingen kyst mot havet?
+3|Hvor mange land har bare naboland som selv mangler kyst mot havet?
+1|Hvor mange land regnes som baltiske land?
+1|Hvor mange land regnes som nordiske land?
+1|Hvilken breddegrad ligger Nordpolen på?
+3|Hvor mange lengdegrader dreier jorda på én time?

@@ -41,6 +41,10 @@ Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live
 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.
 
+Skal bare ordlyden på et spørsmål endres, legges linja `gammel tekst|ny tekst` i `omskrevet.txt`. Kildefilene beholder den gamle teksten. Den er nøkkelen i lista over brukte spørsmål (`OMSKREVET` i `live/bank.js`, brukt av `live/brukt.js`), så et spørsmål som er brukt, ikke kommer på nytt med nye ord. Spillerne ser bare selve spørsmålet, uten bilde: skriv inn det de trenger for å forstå hva som telles.
+
+Kategorien Verden ble 26.12.2026 delt i Geografi og Allmennkunnskap (Bjørns ønske). Allmennkunnskap er samfunn, organisasjoner, tro, skikker og uttrykk. Kategoriene i menyene kommer fra spørsmålene og trenger ingen egen liste.
+
 Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og `niva.txt` overstyrer enkeltspørsmål. Trekningen i `index.html` (`draw1`) gir hvert spørsmål en vekt = nivå × tommel opp/ned × variasjon.
 
 ### Begrunnelsen bak «i»-knappen

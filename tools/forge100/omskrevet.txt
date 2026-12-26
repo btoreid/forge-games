@@ -1,0 +1,623 @@
+# gammel tekst|teksten spillerne ser. De andre filene bruker den gamle teksten som navn på spørsmålet, så listen over brukte spørsmål fortsatt stemmer
+Hvor mange kromosomer har en hund?|Hvor mange kromosomer har en hund i hver kroppscelle?
+Hvor mange kromosomer har en hest?|Hvor mange kromosomer har en hest i hver kroppscelle?
+Hvor mange kromosomer har en sjimpanse?|Hvor mange kromosomer har en sjimpanse i hver kroppscelle?
+Hvor mange øyne har en bie?|Hvor mange øyne har en bie, når både de store fasettøynene og de små punktøynene telles?
+Hvor mange tenner har en gris?|Hvor mange tenner har en voksen gris, vanligvis?
+Hvor mange tenner har en ulv?|Hvor mange tenner har en voksen ulv, vanligvis?
+Hvor mange tenner har en kanin?|Hvor mange tenner har en voksen kanin, vanligvis?
+Hvor mange tenner har en ku?|Hvor mange tenner har en voksen ku, vanligvis?
+Hvor mange tenner har en løve?|Hvor mange tenner har en voksen løve, vanligvis?
+Hvor mange tenner har en rotte?|Hvor mange tenner har en voksen rotte, vanligvis?
+Hvor mange fortenner har en ku i overkjeven?|Hvor mange fortenner har en ku i overmunnen?
+Hvor mange kromosomer har en katt?|Hvor mange kromosomer har en katt i hver kroppscelle?
+Hvor mange kromosomer har en gris?|Hvor mange kromosomer har en gris i hver kroppscelle?
+Hvor mange kromosomer har en ku?|Hvor mange kromosomer har en ku i hver kroppscelle?
+Hvor mange kromosomer har en sau?|Hvor mange kromosomer har en sau i hver kroppscelle?
+Hvor mange kromosomer har en geit?|Hvor mange kromosomer har en geit i hver kroppscelle?
+Hvor mange kromosomer har et esel?|Hvor mange kromosomer har et esel i hver kroppscelle?
+Hvor mange kromosomer har et muldyr?|Hvor mange kromosomer har et muldyr i hver kroppscelle?
+Hvor mange kromosomer har en høne?|Hvor mange kromosomer har en høne i hver kroppscelle?
+Hvor mange kromosomer har en kanin?|Hvor mange kromosomer har en kanin i hver kroppscelle?
+Hvor mange kromosomer har en husmus?|Hvor mange kromosomer har en husmus i hver kroppscelle?
+Hvor mange kromosomer har en rotte?|Hvor mange kromosomer har en rotte i hver kroppscelle?
+Hvor mange kromosomer har en gorilla?|Hvor mange kromosomer har en gorilla i hver kroppscelle?
+Hvor mange kromosomer har en bananflue?|Hvor mange kromosomer har en bananflue i hver kroppscelle?
+Hvor mange kromosomer har en rødrev?|Hvor mange kromosomer har en rødrev i hver kroppscelle?
+Hvor mange kromosomer har en elefant?|Hvor mange kromosomer har en elefant i hver kroppscelle?
+Omtrent hvor mange dager ligger egget til en and til ruging?|Omtrent hvor mange dager tar det å ruge ut et andeegg?
+Omtrent hvor mange dager ruger en kjøttmeis?|Omtrent hvor mange dager må en kjøttmeis ruge før egget klekkes?
+Omtrent hvor mange dager ruger en due?|Omtrent hvor mange dager må en due ruge før egget klekkes?
+Omtrent hvor mange dager ruger en havørn?|Omtrent hvor mange dager må en havørn ruge før egget klekkes?
+Omtrent hvor mange dager ruger en keiserpingvin?|Omtrent hvor mange dager må en keiserpingvin ruge før egget klekkes?
+Hvor mange dager bruker en bie fra egg til ferdig arbeider?|Hvor mange dager bruker en arbeiderbie på å utvikle seg fra egg til ferdig bie?
+Hvor mange dager bruker en biedronning fra egg til ferdig dronning?|Hvor mange dager bruker en biedronning på å utvikle seg fra egg til ferdig bie?
+Hvor mange kilometer i timen kan en rev løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en rev løpe på det raskeste?
+Hvor mange kilometer i timen kan en elg løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en elg løpe på det raskeste?
+Hvor mange kilometer i timen kan en struts løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en struts løpe på det raskeste?
+Hvor mange kilometer i timen kan en veddeløpshest galoppere, omtrent?|Omtrent hvor mange kilometer i timen kan en veddeløpshest galoppere på det raskeste?
+Hvor mange kilometer i timen kan en mynde løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en mynde løpe på det raskeste?
+Hvor mange kilometer i timen kan en huskatt løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en huskatt løpe på det raskeste?
+Hvor mange kilometer i timen kan en flodhest løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en flodhest løpe på det raskeste?
+Hvor mange kilometer i timen kan en isbjørn løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en isbjørn løpe på det raskeste?
+Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?|Omtrent hvor mange kilometer i timen kan en spekkhogger svømme på det raskeste?
+Hvor mange tær har en vanlig katt til sammen?|Hvor mange tær har en vanlig katt på alle fire potene til sammen?
+Hvor mange arter store aper regnes det nå med i slekten orangutang?|Hvor mange arter orangutang regner forskerne med at det finnes i dag?
+Hvor mange store rovdyr regner norsk forvaltning med, når kongeørna ikke telles?|Hvor mange pattedyrarter regnes som de store rovdyrene i Norge?
+Hvor mange liter melk gir ei norsk ku omtrent per dag?|Omtrent hvor mange liter melk gir ei norsk melkeku per dag?
+Omtrent hvor mange prosent av dyreartene er virvelløse dyr?|Omtrent hvor mange prosent av alle dyreartene i verden er virvelløse dyr?
+Når kom filmen «Snøhvit og de syv dvergene»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Snøhvit og de syv dvergene»? Svar med de to siste sifrene.
+Når kom filmen «Pinocchio»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Pinocchio»? Svar med de to siste sifrene.
+Når kom filmen «Bambi»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Bambi»? Svar med de to siste sifrene.
+Når kom filmen «Askepott»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Askepott»? Svar med de to siste sifrene.
+Når kom filmen «Peter Pan»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Peter Pan»? Svar med de to siste sifrene.
+Når kom filmen «Lady og Landstrykeren»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Lady og Landstrykeren»? Svar med de to siste sifrene.
+Når kom filmen «Ben-Hur»? Svar med de to siste sifrene.|Når kom filmen «Ben-Hur» med Charlton Heston? Svar med de to siste sifrene.
+Når kom filmen «Psycho»? Svar med de to siste sifrene.|Når kom Alfred Hitchcocks film «Psycho»? Svar med de to siste sifrene.
+Når kom filmen «West Side Story»? Svar med de to siste sifrene.|Når kom filmen «West Side Story» med Natalie Wood? Svar med de to siste sifrene.
+Når kom filmen «Fuglene»? Svar med de to siste sifrene.|Når kom Alfred Hitchcocks film «Fuglene»? Svar med de to siste sifrene.
+Når kom filmen «Mary Poppins»? Svar med de to siste sifrene.|Når kom filmen «Mary Poppins» med Julie Andrews? Svar med de to siste sifrene.
+Når kom filmen «Goldfinger»? Svar med de to siste sifrene.|Når kom James Bond-filmen «Goldfinger»? Svar med de to siste sifrene.
+Når kom filmen «Jungelboken»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Jungelboken»? Svar med de to siste sifrene.
+Når kom filmen «Cabaret»? Svar med de to siste sifrene.|Når kom filmen «Cabaret» med Liza Minnelli? Svar med de to siste sifrene.
+Når kom filmen «Rocky»? Svar med de to siste sifrene.|Når kom den første «Rocky»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Superman»? Svar med de to siste sifrene.|Når kom filmen «Superman» med Christopher Reeve? Svar med de to siste sifrene.
+Når kom filmen «Alien»? Svar med de to siste sifrene.|Når kom den første filmen i serien, «Alien»? Svar med de to siste sifrene.
+Når kom filmen «Mad Max»? Svar med de to siste sifrene.|Når kom den første «Mad Max»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Gandhi»? Svar med de to siste sifrene.|Når kom filmen «Gandhi» med Ben Kingsley? Svar med de to siste sifrene.
+Når kom filmen «Scarface»? Svar med de to siste sifrene.|Når kom filmen «Scarface» med Al Pacino? Svar med de to siste sifrene.
+Når kom filmen «Ghostbusters»? Svar med de to siste sifrene.|Når kom den første «Ghostbusters»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Terminator»? Svar med de to siste sifrene.|Når kom den første «Terminator»-filmen? Svar med de to siste sifrene.
+Når kom filmen «The Karate Kid»? Svar med de to siste sifrene.|Når kom den første «The Karate Kid»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Tilbake til fremtiden»? Svar med de to siste sifrene.|Når kom den første «Tilbake til fremtiden»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Top Gun»? Svar med de to siste sifrene.|Når kom den første «Top Gun»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Aliens»? Svar med de to siste sifrene.|Når kom film nummer to i Alien-serien, «Aliens»? Svar med de to siste sifrene.
+Når kom filmen «Veiviseren»? Svar med de to siste sifrene.|Når kom Nils Gaups film «Veiviseren»? Svar med de to siste sifrene.
+Når kom filmen «Robocop»? Svar med de to siste sifrene.|Når kom den første «Robocop»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Predator»? Svar med de to siste sifrene.|Når kom den første «Predator»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Die Hard»? Svar med de to siste sifrene.|Når kom den første «Die Hard»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Batman»? Svar med de to siste sifrene.|Når kom filmen «Batman» med Michael Keaton? Svar med de to siste sifrene.
+Når kom filmen «Den lille havfruen»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Den lille havfruen»? Svar med de to siste sifrene.
+Når kom filmen «Hjemme alene»? Svar med de to siste sifrene.|Når kom den første «Hjemme alene»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Ghost»? Svar med de to siste sifrene.|Når kom filmen «Ghost» med Patrick Swayze og Demi Moore? Svar med de to siste sifrene.
+Når kom filmen «Skjønnheten og udyret»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Skjønnheten og udyret»? Svar med de to siste sifrene.
+Når kom filmen «Aladdin»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Aladdin»? Svar med de to siste sifrene.
+Når kom filmen «Bodyguard»? Svar med de to siste sifrene.|Når kom filmen «Bodyguard» med Whitney Houston? Svar med de to siste sifrene.
+Når kom filmen «Løvenes konge»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Løvenes konge»? Svar med de to siste sifrene.
+Når kom filmen «Speed»? Svar med de to siste sifrene.|Når kom filmen «Speed» med Keanu Reeves og Sandra Bullock? Svar med de to siste sifrene.
+Når kom filmen «Toy Story»? Svar med de to siste sifrene.|Når kom den første «Toy Story»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Seven»? Svar med de to siste sifrene.|Når kom filmen «Seven» med Brad Pitt og Morgan Freeman? Svar med de to siste sifrene.
+Når kom filmen «GoldenEye»? Svar med de to siste sifrene.|Når kom James Bond-filmen «GoldenEye»? Svar med de to siste sifrene.
+Når kom filmen «Mission: Impossible»? Svar med de to siste sifrene.|Når kom den første «Mission: Impossible»-filmen med Tom Cruise? Svar med de to siste sifrene.
+Når kom filmen «Men in Black»? Svar med de to siste sifrene.|Når kom den første «Men in Black»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Hercules»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Hercules»? Svar med de to siste sifrene.
+Når kom filmen «Mulan»? Svar med de to siste sifrene.|Når kom Disneys tegnefilm «Mulan»? Svar med de to siste sifrene.
+Når kom filmen «The Matrix»? Svar med de to siste sifrene.|Når kom den første «The Matrix»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Gladiator»? Svar med de to siste sifrene.|Når kom filmen «Gladiator» med Russell Crowe? Svar med de to siste sifrene.
+Når kom filmen «Shrek»? Svar med de to siste sifrene.|Når kom den første «Shrek»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Spider-Man»? Svar med de to siste sifrene.|Når kom filmen «Spider-Man» med Tobey Maguire? Svar med de to siste sifrene.
+Når kom filmen «Istid»? Svar med de to siste sifrene.|Når kom den første «Istid»-filmen? Svar med de to siste sifrene.
+Når kom filmen «De utrolige»? Svar med de to siste sifrene.|Når kom den første «De utrolige»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Madagaskar»? Svar med de to siste sifrene.|Når kom den første «Madagaskar»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Fritt vilt»? Svar med de to siste sifrene.|Når kom den første «Fritt vilt»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Casino Royale»? Svar med de to siste sifrene.|Når kom James Bond-filmen «Casino Royale» med Daniel Craig? Svar med de to siste sifrene.
+Når kom filmen «Biler»? Svar med de to siste sifrene.|Når kom den første «Biler»-filmen fra Pixar? Svar med de to siste sifrene.
+Når kom filmen «Mamma Mia!»? Svar med de to siste sifrene.|Når kom den første «Mamma Mia!»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Max Manus»? Svar med de to siste sifrene.|Når kom filmen om motstandsmannen Max Manus? Svar med de to siste sifrene.
+Når kom filmen «Twilight»? Svar med de to siste sifrene.|Når kom den første «Twilight»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Avatar»? Svar med de to siste sifrene.|Når kom den første «Avatar»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Se opp»? Svar med de to siste sifrene.|Når kom Pixar-filmen «Se opp», om huset med ballongene? Svar med de to siste sifrene.
+Når kom filmen «Kon-Tiki»? Svar med de to siste sifrene.|Når kom spillefilmen «Kon-Tiki» med Pål Sverre Hagen? Svar med de to siste sifrene.
+Når kom filmen «Skyfall»? Svar med de to siste sifrene.|Når kom James Bond-filmen «Skyfall»? Svar med de to siste sifrene.
+Når kom filmen «The Avengers»? Svar med de to siste sifrene.|Når kom den første «The Avengers»-filmen fra Marvel? Svar med de to siste sifrene.
+Når kom filmen «Frost»? Svar med de to siste sifrene.|Når kom den første «Frost»-filmen fra Disney? Svar med de to siste sifrene.
+Når kom filmen «Gravity»? Svar med de to siste sifrene.|Når kom filmen «Gravity» med Sandra Bullock? Svar med de to siste sifrene.
+Når kom filmen «Innsiden ut»? Svar med de to siste sifrene.|Når kom den første «Innsiden ut»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Børning»? Svar med de to siste sifrene.|Når kom den første «Børning»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Thelma»? Svar med de to siste sifrene.|Når kom Joachim Triers film «Thelma»? Svar med de to siste sifrene.
+Når kom filmen «Black Panther»? Svar med de to siste sifrene.|Når kom den første «Black Panther»-filmen? Svar med de to siste sifrene.
+Når kom filmen «Joker»? Svar med de to siste sifrene.|Når kom filmen «Joker» med Joaquin Phoenix? Svar med de to siste sifrene.
+Når hadde TV-serien «Star Trek» premiere? Svar med de to siste sifrene.|Når hadde den aller første «Star Trek»-serien premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Dallas» premiere? Svar med de to siste sifrene.|Når hadde den opprinnelige TV-serien «Dallas» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Dynastiet» premiere? Svar med de to siste sifrene.|Når hadde den opprinnelige TV-serien «Dynastiet» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «MacGyver» premiere? Svar med de to siste sifrene.|Når hadde den opprinnelige TV-serien «MacGyver» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Beverly Hills, 90210» premiere? Svar med de to siste sifrene.|Når hadde den opprinnelige TV-serien «Beverly Hills, 90210» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Frasier» premiere? Svar med de to siste sifrene.|Når hadde den opprinnelige TV-serien «Frasier» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «CSI» premiere? Svar med de to siste sifrene.|Når hadde den første «CSI»-serien premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «The Office (Storbritannia)» premiere? Svar med de to siste sifrene.|Når hadde den britiske TV-serien «The Office» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «24» premiere? Svar med de to siste sifrene.|Når hadde TV-serien «24» med agenten Jack Bauer premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «House» premiere? Svar med de to siste sifrene.|Når hadde TV-serien «House» med Hugh Laurie som lege premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Sherlock» premiere? Svar med de to siste sifrene.|Når hadde TV-serien «Sherlock» med Benedict Cumberbatch premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Borgen» premiere? Svar med de to siste sifrene.|Når hadde den danske TV-serien «Borgen» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Broen» premiere? Svar med de to siste sifrene.|Når hadde den dansk-svenske TV-serien «Broen» premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «House of Cards» premiere? Svar med de to siste sifrene.|Når hadde TV-serien «House of Cards» med Kevin Spacey premiere? Svar med de to siste sifrene.
+Når hadde TV-serien «Ragnarok» premiere? Svar med de to siste sifrene.|Når hadde den norske TV-serien «Ragnarok» premiere? Svar med de to siste sifrene.
+Hvor mange år sto Berlinmuren?|Hvor mange år sto Berlinmuren, fra den ble bygd til den falt?
+Hvor mange hele år satt dronning Elizabeth 2. på tronen?|Hvor mange hele år var Elizabeth 2. dronning av Storbritannia?
+Hvor mange sekunder varte brødrene Wrights første flytur?|Hvor mange sekunder varte den første flyturen med motorfly, som brødrene Wright gjorde i 1903?
+Hvor mange dager varte Cubakrisen etter vanlig regning?|Hvor mange dager regner man med at Cubakrisen i 1962 varte?
+Hvor mange dager varte Falklandskrigen, omtrent?|Omtrent hvor mange dager varte Falklandskrigen mellom Argentina og Storbritannia i 1982?
+Hvor mange år styrte dronning Victoria?|Omtrent hvor mange år var Victoria dronning av Storbritannia?
+Hvor mange år styrte Ludvig 14. Frankrike?|Omtrent hvor mange år var Ludvig 14. konge av Frankrike?
+Hvor mange år styrte Margaret Thatcher?|Omtrent hvor mange år var Margaret Thatcher statsminister i Storbritannia?
+Hvor mange år satt Angela Merkel som forbundskansler?|Hvor mange år var Angela Merkel forbundskansler i Tyskland?
+Hvor mange koner hadde Henrik 8.?|Hvor mange koner hadde kong Henrik 8. av England i løpet av livet?
+Hvor mange av konene fikk Henrik 8. halshogd?|Hvor mange av konene sine fikk kong Henrik 8. av England halshogd?
+Hvor mange var mannskapet på Kon-Tiki?|Hvor mange mann var om bord på flåten Kon-Tiki da den krysset Stillehavet i 1947, medregnet Heyerdahl?
+Hvor mange livbåter hadde Titanic med?|Hvor mange livbåter hadde Titanic med seg da skipet sank?
+Hvor mange underverker hadde oldtiden?|Hvor mange er oldtidens underverker, med pyramidene i Giza som det eldste?
+Hvor mange franske konger het Ludvig etter nummeret på den siste?|Hvilket nummer hadde den siste franske kongen som het Ludvig?
+Hvor mange paver har tatt navnet Johannes ifølge nummeret til den siste?|Hvilket nummer hadde den siste paven som het Johannes? Johannes Paul regnes ikke med.
+Hvor mange teser hengte Luther opp?|Hvor mange teser skrev Martin Luther mot avlatshandelen i 1517?
+Hvor mange kolonier erklærte seg uavhengige og ble til USA?|Hvor mange britiske kolonier erklærte seg uavhengige i 1776 og ble til USA?
+Hvor mange personer satt på tiltalebenken eller var tiltalt i hovedprosessen i Nürnberg?|Hvor mange personer ble tiltalt i hovedprosessen mot naziledere i Nürnberg etter andre verdenskrig?
+Hvor mange ble dømt til døden i hovedprosessen i Nürnberg?|Hvor mange naziledere ble dømt til døden i hovedprosessen i Nürnberg etter andre verdenskrig?
+Hvor mange ble henrettet i Norge etter krigsoppgjøret, nordmenn og utlendinger til sammen?|Hvor mange ble henrettet i Norge i oppgjøret etter andre verdenskrig, nordmenn og utlendinger til sammen?
+Hvor mange nordmenn ble henrettet etter landssvikoppgjøret?|Hvor mange nordmenn ble henrettet for landssvik i Norge etter andre verdenskrig?
+Hvor gammel var Malala da hun fikk fredsprisen?|Hvor gammel var Malala Yousafzai da hun fikk Nobels fredspris?
+Hvor gammel var Martin Luther King da han fikk fredsprisen?|Hvor gammel var Martin Luther King da han fikk Nobels fredspris?
+Hvor mange karat har rent gull?|Hvor mange karat er helt rent gull?
+Hvor mange kilo er 100 engelske pund, avrundet?|Hvor mange kilo er vekten 100 engelske pund, avrundet?
+Hvor mange uker er det i et år?|Hvor mange hele uker er det i et vanlig år?
+Hvor mange dager er det i et kvartal på det meste?|Hvor mange dager er det i det lengste kvartalet i året?
+Hvor mange måneder har 31 dager?|Hvor mange av årets måneder har 31 dager?
+Hvor mange prosent av et år er feriens fem uker, avrundet?|Hvor mange prosent av et år er fem ukers ferie, avrundet?
+Hvor mange centimeter er en yard, avrundet?|Hvor mange centimeter er lengdemålet yard, avrundet?
+Hvor mange gram er det i en unse, avrundet?|Hvor mange gram er en vanlig unse (oz), avrundet?
+Hvor mange er to snes og et dusin?|Hvor mye blir to snes og et dusin til sammen?
+Hvor mange ark var det i en bok papir etter gammelt mål?|Hvor mange ark var det i «en bok papir», den gamle måleenheten for skrivepapir?
+Hvor mange millimeter bredt er et vanlig fotografi i småbildeformat (film)?|Hvor mange millimeter bred er vanlig film til gamle fotoapparater (småbildefilm)?
+Hvor mange centimeter bred er en vanlig innerdør i modulmål M9?|Hvor mange centimeter er bredden på en innerdør som selges som modulmål M9?
+Hvor mange hertz har strømmen i norske stikkontakter?|Hvor mange hertz (svingninger i sekundet) har strømmen i norske stikkontakter?
+Hvor mange grader må man vaske på for å drepe støvmidd?|Hvor mange grader celsius må man minst vaske sengetøyet på for å drepe husstøvmidd?
+Hvor mange dager varer juletiden fra første juledag til og med trettende dag jul?|Hvor mange dager er det fra og med første juledag til og med 6. januar?
+Hvor mange bryllupsår er sølvbryllup?|Hvor mange år har man vært gift når man feirer sølvbryllup?
+Hvor mange bryllupsår er gullbryllup?|Hvor mange år har man vært gift når man feirer gullbryllup?
+Hvor mange bryllupsår er diamantbryllup?|Hvor mange år har man vært gift når man feirer diamantbryllup?
+Hvor mange bryllupsår er rubinbryllup?|Hvor mange år har man vært gift når man feirer rubinbryllup?
+Hvor mange bryllupsår er perlebryllup?|Hvor mange år har man vært gift når man feirer perlebryllup?
+Når ble Tupperware grunnlagt? Svar med de to siste sifrene.|Når ble plastbokseprodusenten Tupperware grunnlagt? Svar med de to siste sifrene.
+Når ble Norwegian Air Shuttle stiftet? Svar med de to siste sifrene.|Når ble flyselskapet Norwegian stiftet? Svar med de to siste sifrene.
+Når ble SAS stiftet? Svar med de to siste sifrene.|Når ble flyselskapet SAS stiftet? Svar med de to siste sifrene.
+Hvor gammel ble Ole Bull?|Hvor gammel ble fiolinisten Ole Bull?
+Hvor gammel ble Alexander Kielland?|Hvor gammel ble forfatteren Alexander Kielland?
+Hvor gammel ble Henrik Wergeland?|Hvor gammel ble dikteren Henrik Wergeland?
+Hvor gammel ble Camilla Collett?|Hvor gammel ble forfatteren Camilla Collett?
+Hvor gammel ble Gustav Vigeland?|Hvor gammel ble billedhuggeren Gustav Vigeland?
+Hvor gammel ble Max Manus?|Hvor gammel ble motstandsmannen Max Manus?
+Hvor gammel ble Einar Gerhardsen?|Hvor gammel ble statsminister Einar Gerhardsen?
+Hvor gammel ble Trygve Lie?|Hvor gammel ble Trygve Lie, FNs første generalsekretær?
+Hvor gammel ble Haakon 7.?|Hvor gammel ble kong Haakon 7.?
+Hvor gammel ble Olav 5.?|Hvor gammel ble kong Olav 5.?
+Hvor gammel ble Dronning Maud?|Hvor gammel ble dronning Maud?
+Hvor gammel ble Kronprinsesse Märtha?|Hvor gammel ble kronprinsesse Märtha?
+Hvor gammel ble Sonja Henie?|Hvor gammel ble kunstløperen Sonja Henie?
+Hvor gammel ble Grete Waitz?|Hvor gammel ble løperen Grete Waitz?
+Hvor gammel ble Jahn Teigen?|Hvor gammel ble artisten Jahn Teigen?
+Hvor gammel ble Wenche Foss?|Hvor gammel ble skuespilleren Wenche Foss?
+Hvor gammel ble Rolv Wesenlund?|Hvor gammel ble komikeren Rolv Wesenlund?
+Hvor gammel ble Kjell Aukrust?|Hvor gammel ble tegneren og forfatteren Kjell Aukrust?
+Hvor gammel ble Erik Bye?|Hvor gammel ble visesangeren og journalisten Erik Bye?
+Hvor gammel ble Niels Henrik Abel?|Hvor gammel ble matematikeren Niels Henrik Abel?
+Hvor gammel ble Louis Pasteur?|Hvor gammel ble forskeren Louis Pasteur?
+Hvor gammel ble Alexander Fleming?|Hvor gammel ble Alexander Fleming, mannen bak penicillinet?
+Hvor gammel ble Alan Turing?|Hvor gammel ble matematikeren Alan Turing?
+Hvor gammel ble Niels Bohr?|Hvor gammel ble fysikeren Niels Bohr?
+Hvor gammel ble Robert Oppenheimer?|Hvor gammel ble fysikeren Robert Oppenheimer?
+Hvor gammel ble Florence Nightingale?|Hvor gammel ble sykepleieren Florence Nightingale?
+Hvor gammel ble Jurij Gagarin?|Hvor gammel ble Jurij Gagarin, det første mennesket i rommet?
+Hvor gammel ble Henry Ford?|Hvor gammel ble bilprodusenten Henry Ford?
+Hvor gammel ble Ingvar Kamprad?|Hvor gammel ble IKEA-gründeren Ingvar Kamprad?
+Hvor gammel ble Malcolm X?|Hvor gammel ble borgerrettsforkjemperen Malcolm X?
+Hvor gammel ble Rosa Parks?|Hvor gammel ble borgerrettsforkjemperen Rosa Parks?
+Hvor gammel ble Indira Gandhi?|Hvor gammel ble Indias statsminister Indira Gandhi?
+Hvor gammel ble Pave Johannes Paul 2.?|Hvor gammel ble pave Johannes Paul 2.?
+Hvor gammel ble Olof Palme?|Hvor gammel ble Sveriges statsminister Olof Palme?
+Hvor gammel ble Dag Hammarskjöld?|Hvor gammel ble FNs generalsekretær Dag Hammarskjöld?
+Hvor gammel ble Dronning Victoria?|Hvor gammel ble dronning Victoria?
+Hvor gammel ble Dronning Elizabeth 2.?|Hvor gammel ble dronning Elizabeth 2.?
+Hvor gammel ble Prins Philip?|Hvor gammel ble prins Philip?
+Hvor gammel ble Prinsesse Diana?|Hvor gammel ble prinsesse Diana?
+Hvor gammel ble Marie Antoinette?|Hvor gammel ble Frankrikes dronning Marie Antoinette?
+Hvor gammel ble Henrik 8. av England?|Hvor gammel ble kong Henrik 8. av England?
+Hvor gammel ble Peter den store?|Hvor gammel ble den russiske tsaren Peter den store?
+Hvor gammel ble Katarina den store?|Hvor gammel ble den russiske keiserinnen Katarina den store?
+Hvor gammel ble Rembrandt?|Hvor gammel ble maleren Rembrandt?
+Hvor gammel ble Michelangelo?|Hvor gammel ble kunstneren Michelangelo?
+Hvor gammel ble Karen Blixen?|Hvor gammel ble forfatteren Karen Blixen?
+Hvor gammel ble Goethe?|Hvor gammel ble den tyske dikteren Goethe?
+Hvor gammel ble John Lennon?|Hvor gammel ble Beatles-medlemmet John Lennon?
+Hvor gammel ble George Harrison?|Hvor gammel ble Beatles-medlemmet George Harrison?
+Hvor gammel ble Prince?|Hvor gammel ble artisten Prince?
+Hvor gammel ble Janis Joplin?|Hvor gammel ble sangeren Janis Joplin?
+Hvor gammel ble Édith Piaf?|Hvor gammel ble sangeren Édith Piaf?
+Hvor gammel ble Leonard Cohen?|Hvor gammel ble sangeren Leonard Cohen?
+Hvor gammel ble George Michael?|Hvor gammel ble sangeren George Michael?
+Hvor gammel ble Luciano Pavarotti?|Hvor gammel ble operasangeren Luciano Pavarotti?
+Hvor gammel ble Maria Callas?|Hvor gammel ble operasangeren Maria Callas?
+Hvor gammel ble Buddy Holly?|Hvor gammel ble rockestjernen Buddy Holly?
+Hvor gammel ble Tupac Shakur?|Hvor gammel ble rapperen Tupac Shakur?
+Hvor gammel ble Avicii?|Hvor gammel ble den svenske DJ-en Avicii?
+Hvor gammel ble James Dean?|Hvor gammel ble skuespilleren James Dean?
+Hvor gammel ble Grace Kelly?|Hvor gammel ble skuespilleren og fyrstinnen Grace Kelly?
+Hvor gammel ble Heath Ledger?|Hvor gammel ble skuespilleren Heath Ledger?
+Hvor gammel ble Robin Williams?|Hvor gammel ble skuespilleren Robin Williams?
+Hvor gammel ble Stan Laurel?|Hvor gammel ble Stan Laurel, kjent som Helan?
+Hvor gammel ble Oliver Hardy?|Hvor gammel ble Oliver Hardy, kjent som Halvan?
+Hvor gammel ble Patrick Swayze?|Hvor gammel ble skuespilleren Patrick Swayze?
+Hvor gammel ble George Best?|Hvor gammel ble fotballspilleren George Best?
+Hvor gammel ble Johan Cruyff?|Hvor gammel ble fotballspilleren Johan Cruyff?
+Hvor gammel ble Kobe Bryant?|Hvor gammel ble basketspilleren Kobe Bryant?
+Hvor gammel ble Ayrton Senna?|Hvor gammel ble Formel 1-føreren Ayrton Senna?
+Hvor gammel ble Al Capone?|Hvor gammel ble gangsteren Al Capone?
+Hvor gammel ble Yasir Arafat?|Hvor gammel ble palestinernes leder Yasir Arafat?
+Hvor gammel ble Mata Hari?|Hvor gammel ble danseren og spionen Mata Hari?
+Hvor gammel ble Harry Houdini?|Hvor gammel ble utbryterkongen Harry Houdini?
+Hvor gammel ble Ernest Shackleton?|Hvor gammel ble polfareren Ernest Shackleton?
+Hvor gammel ble Robert Falcon Scott?|Hvor gammel ble polfareren Robert Falcon Scott?
+Hvor gammel ble James Cook?|Hvor gammel ble oppdageren James Cook?
+Hvor gammel var Vladimir Putin da han ble valgt president i Russland?|Hvor gammel var Vladimir Putin da han ble valgt president i Russland for første gang?
+Hvor gammel var Winston Churchill da han ble statsminister første gang?|Hvor gammel var Winston Churchill da han ble statsminister i Storbritannia for første gang?
+Hvor gammel var Margaret Thatcher da hun ble statsminister?|Hvor gammel var Margaret Thatcher da hun ble statsminister i Storbritannia?
+Hvor gammel var Tony Blair da han ble statsminister?|Hvor gammel var Tony Blair da han ble statsminister i Storbritannia for første gang?
+Hvor gammel var Christian Michelsen da han ble statsminister?|Hvor gammel var Christian Michelsen da han ble statsminister i Norge?
+Hvor gammel var Einar Gerhardsen da han ble statsminister?|Hvor gammel var Einar Gerhardsen da han ble statsminister i Norge for første gang?
+Hvor gammel var Per Borten da han ble statsminister?|Hvor gammel var Per Borten da han ble statsminister i Norge?
+Hvor gammel var Trygve Bratteli da han ble statsminister?|Hvor gammel var Trygve Bratteli da han ble statsminister i Norge for første gang?
+Hvor gammel var Odvar Nordli da han ble statsminister?|Hvor gammel var Odvar Nordli da han ble statsminister i Norge?
+Hvor gammel var Gro Harlem Brundtland da hun ble statsminister?|Hvor gammel var Gro Harlem Brundtland da hun ble statsminister i Norge for første gang?
+Hvor gammel var Kåre Willoch da han ble statsminister?|Hvor gammel var Kåre Willoch da han ble statsminister i Norge?
+Hvor gammel var Thorbjørn Jagland da han ble statsminister?|Hvor gammel var Thorbjørn Jagland da han ble statsminister i Norge?
+Hvor gammel var Kjell Magne Bondevik da han ble statsminister?|Hvor gammel var Kjell Magne Bondevik da han ble statsminister i Norge for første gang?
+Hvor gammel var Jens Stoltenberg da han ble statsminister?|Hvor gammel var Jens Stoltenberg da han ble statsminister i Norge for første gang?
+Hvor gammel var Erna Solberg da hun ble statsminister?|Hvor gammel var Erna Solberg da hun ble statsminister i Norge?
+Hvor gammel var Jonas Gahr Støre da han ble statsminister?|Hvor gammel var Jonas Gahr Støre da han ble statsminister i Norge?
+Hvor gammel var Dronning Elizabeth 2. da hun ble dronning?|Hvor gammel var dronning Elizabeth 2. da hun ble dronning av Storbritannia?
+Hvor gammel var Charles 3. da han ble konge?|Hvor gammel var Charles 3. da han ble konge av Storbritannia?
+Hvor gammel var Dronning Victoria da hun ble dronning?|Hvor gammel var dronning Victoria da hun ble dronning av Storbritannia?
+Hvor gammel var Dronning Margrethe 2. da hun ble dronning av Danmark?|Hvor gammel var dronning Margrethe 2. da hun ble dronning av Danmark?
+Hvor gammel var Pave Frans da han ble pave?|Hvor gammel var pave Frans da han ble pave?
+Hvor gammel var Pave Johannes Paul 2. da han ble pave?|Hvor gammel var pave Johannes Paul 2. da han ble pave?
+Hvor mange frie ryggvirvler har mennesket i korsryggen?|Hvor mange virvler er det i korsryggen (lendevirvlene), når korsbeinet ikke regnes med?
+Hvor mange ryggvirvler regnes et nyfødt barn å ha?|Hvor mange ryggvirvler har et nyfødt barn, når virvlene i korsbeinet og halebeinet telles hver for seg?
+Hvor mange kromosomer er det i en sædcelle?|Hvor mange kromosomer er det i en sædcelle fra et menneske?
+Hvor mange kamre har hjertet?|Hvor mange kamre har menneskehjertet, når både forkamre og hjertekamre telles?
+Hvor mange jeksler har en voksen med alle visdomstennene?|Hvor mange store jeksler (molarer) har en voksen, når visdomstennene regnes med?
+Hvor mange kromosomer har en person med Downs syndrom?|Hvor mange kromosomer har en person med Downs syndrom vanligvis i hver celle?
+Omtrent hvor mange prosent av nordmenn er Rh-positive?|Omtrent hvor mange prosent av nordmenn har en blodtype som er Rh-positiv, for eksempel A+ eller 0+?
+I hvilken svangerskapsuke gjøres den vanlige ultralyden i Norge, omtrent?|I hvilken svangerskapsuke tas den vanlige ultralyden midt i svangerskapet i Norge, omtrent?
+Hvor mange uker går det før et foster regnes som fullbårent?|Fra hvilken svangerskapsuke regnes et barn som fullbårent, altså ikke for tidlig født?
+Hvor mange aminosyrer er kroppens proteiner bygd av?|Hvor mange ulike aminosyrer er proteinene i kroppen bygd av?
+Omtrent hvor mange liter luft er det plass til i lungene?|Omtrent hvor mange liter luft er det plass til i begge lungene til en voksen til sammen?
+Omtrent hvor mange desibel er vanlig samtale?|Omtrent hvor mange desibel er lyden av en vanlig samtale?
+Hvor mange brikker står på sjakkbrettet når partiet starter?|Hvor mange sjakkbrikker står på brettet når partiet starter, hvite og svarte til sammen?
+Hvor mange brikker er det i et vanlig dominosett?|Hvor mange brikker er det i et vanlig dominosett, fra dobbel blank til dobbel sekser?
+Hvor mange øyne er det til sammen på en terning?|Hvor mange øyne (prikker) er det til sammen på alle sidene av en vanlig terning?
+Hvor mange nummererte lommer har et europeisk ruletthjul, medregnet null?|Hvor mange lommer kan kula lande i på et europeisk ruletthjul, medregnet null?
+Hvor mange fargede ruter har en vanlig Rubiks kube?|Hvor mange små fargede ruter er det til sammen på alle sidene av en vanlig Rubiks kube?
+Hva er den høyeste poengsummen med én dartpil?|Hvor mange poeng kan man høyst få med én pil i dart?
+Hvor mange dager skulle Phileas Fogg bruke på jorda rundt?|Hvor mange dager skulle Phileas Fogg bruke på reisen i «Jorden rundt på … dager»?
+Hvor mange luftballonger synger Nena om?|Hvor mange luftballonger synger Nena om i den kjente låta fra 1983?
+Hvor mange fingre har Homer Simpson til sammen, medregnet tomlene?|Hvor mange fingre har Homer Simpson på begge hendene til sammen, medregnet tomlene?
+Hvor mange hjerterkort er det i en kortstokk?|Hvor mange hjerterkort er det i en vanlig kortstokk?
+Hvor mange bildekort, altså knekt, dame og konge, er det i en kortstokk?|Hvor mange bildekort, altså knekt, dame og konge, er det til sammen i en kortstokk?
+Hvor mange trekanter er det på et backgammonbrett?|Hvor mange trekanter (felt til brikkene) er det til sammen på et backgammonbrett?
+Hvor mange brikker er det til sammen i Ludo?|Hvor mange brikker er det i vanlig Ludo, når alle fire fargene telles?
+Hvor mange bønder er det i sjakk til sammen når partiet starter?|Hvor mange bønder står på sjakkbrettet når partiet starter, hvite og svarte til sammen?
+Hvor mange tomter, stasjoner og verk kan kjøpes i Monopol?|Hvor mange felt kan kjøpes i Monopol, når gater, stasjoner og verk telles sammen?
+Hvor mange gater er det i Monopol?|Hvor mange gater kan kjøpes i Monopol, når stasjoner og verk ikke regnes med?
+Hvor mange personer er mistenkt i klassisk Cluedo?|Hvor mange personer er mistenkt for drapet i brettspillet Cluedo?
+Hvor mange rom er det i klassisk Cluedo, når midten av brettet ikke regnes med?|Hvor mange rom kan drapet ha skjedd i, i brettspillet Cluedo?
+Hvor mange land er det på brettet i Risk?|Hvor mange land (områder) er det på brettet i brettspillet Risk?
+Hvor mange ruter har et Sudoku-brett?|Hvor mange små ruter er det til sammen i et vanlig Sudoku-brett?
+Hvor mange oppgitte tall må et Sudoku minst ha for å få én løsning?|Hvor mange tall må minst være fylt ut på forhånd i en Sudoku for at den skal ha bare én løsning?
+Hvor mange brikker trengs på bordet i «Fire på rad» for å fylle brettet?|Hvor mange brikker er det plass til i stativet i spillet «Fire på rad»?
+Hvor mange tall er det på et norsk Lotto-kort å velge mellom?|Hvor mange tall kan man velge mellom i norsk Lotto?
+Hvor mange tall velger man mellom i Vikinglotto sin hovedrekke?|Hvor mange tall kan man velge mellom i Vikinglotto, når Vikingtallet ikke regnes med?
+Hvor mange kamper er det på en tippekupong?|Hvor mange fotballkamper er det på en vanlig tippekupong fra Norsk Tipping?
+Hva er høyeste sum i Yatzy for full hus med vanlige fem terninger?|Hvor mange poeng kan man høyst få for hus (tre like og to like) i vanlig Yatzy med fem terninger?
+Hva er maksimal poengsum på sjanse i vanlig Yatzy?|Hvor mange poeng kan man høyst få på Sjanse i vanlig Yatzy med fem terninger?
+Hvor mange poeng er bonusen i vanlig norsk Yatzy?|Hvor mange poeng er bonusen for den øverste delen i vanlig norsk Yatzy?
+Hvor mange poeng må man ha oppe for å få bonus i vanlig norsk Yatzy?|Hvor mange poeng må man minst ha fra enere til seksere for å få bonus i vanlig norsk Yatzy?
+Hvor mange strenger har en vanlig bluegrass-banjo?|Hvor mange strenger har en vanlig banjo av typen som brukes i bluegrass?
+Hvor mange pedaler har en stor konsertharpe?|Hvor mange fotpedaler har en stor konsertharpe?
+Hvor mange linjer har et notesystem?|Hvor mange linjer er det i et vanlig notesystem, der notene skrives?
+Hvor mange dager varer fasten før påske etter tradisjonen, når søndager ikke regnes med?|Hvor mange dager varer den kristne fasten før påske, når søndager ikke regnes med?
+Hvor mange søyler har islam?|Hvor mange er islams søyler, altså de viktigste pliktene for en muslim?
+Hvor mange armer har en menorah, tempellysestaken?|Hvor mange armer har den jødiske tempellysestaken, menoraen?
+Hvor mange lys, medregnet tjenerlyset, er det på en hanukkastake?|Hvor mange lys er det på den jødiske hanukkastaken, medregnet lyset som de andre tennes med?
+Hvor mange kasus har finsk?|Hvor mange kasus (bøyningsformer av substantiv) har språket finsk?
+Hvor mange kasus har tysk?|Hvor mange kasus (bøyningsformer av substantiv) har språket tysk?
+Hvor mange prikker har en full braillecelle i vanlig blindeskrift?|Hvor mange prikker er det plass til i ett tegn i vanlig blindeskrift (braille)?
+Hvor mange stavelser er det i et haiku-dikt?|Hvor mange stavelser er det til sammen i et klassisk haiku-dikt?
+Hvor mange medlemmer har Ringens brorskap?|Hvor mange medlemmer har Ringens brorskap i «Ringenes herre», når følget drar ut?
+Hvor mange røvere er det i eventyret om Ali Baba?|Hvor mange røvere er det i eventyret om Ali Baba og røverne?
+Hvor mange tusen mil under havet reiser kaptein Nemo?|Hvor mange tusen mil er det i tittelen på Jules Vernes bok om kaptein Nemo og ubåten Nautilus?
+Hvor mange norske Olsenbanden-filmer med voksne kom fra 1969 til 1999?|Hvor mange norske kinofilmer om Olsenbanden kom fra 1969 til 1999?
+Hvor mange spøkelser jager Pac-Man?|Hvor mange spøkelser jager Pac-Man i det klassiske arkadespillet?
+Hvor mange ulike brikker finnes i Tetris?|Hvor mange ulike former på brikkene finnes i Tetris?
+Hvilket nummer har Pikachu i Pokédexen?|Hvilket nummer har Pikachu i Pokédexen, listen over alle Pokémon?
+Når kom spillet The Legend of Zelda? Svar med de to siste sifrene.|Når kom det første The Legend of Zelda-spillet? Svar med de to siste sifrene.
+Når kom spillet SimCity? Svar med de to siste sifrene.|Når kom det første SimCity-spillet? Svar med de to siste sifrene.
+Når kom spillet Doom? Svar med de to siste sifrene.|Når kom det første Doom-spillet? Svar med de to siste sifrene.
+Når kom spillet Quake? Svar med de to siste sifrene.|Når kom det første Quake-spillet? Svar med de to siste sifrene.
+Når kom spillet Tomb Raider? Svar med de to siste sifrene.|Når kom det første Tomb Raider-spillet? Svar med de to siste sifrene.
+Når kom spillet Grand Theft Auto? Svar med de to siste sifrene.|Når kom det første Grand Theft Auto-spillet? Svar med de to siste sifrene.
+Når kom spillet Age of Empires? Svar med de to siste sifrene.|Når kom det første Age of Empires-spillet? Svar med de to siste sifrene.
+Når kom spillet Half-Life? Svar med de to siste sifrene.|Når kom det første Half-Life-spillet? Svar med de to siste sifrene.
+Når kom spillet The Sims? Svar med de to siste sifrene.|Når kom det første The Sims-spillet? Svar med de to siste sifrene.
+Når kom spillet Halo? Svar med de to siste sifrene.|Når kom det første Halo-spillet? Svar med de to siste sifrene.
+Når kom spillet Settlers fra Catan (brettspillet)? Svar med de to siste sifrene.|Når kom brettspillet Settlers fra Catan? Svar med de to siste sifrene.
+Når kom spillet UNO? Svar med de to siste sifrene.|Når kom kortspillet UNO? Svar med de to siste sifrene.
+Når kom spillet Risk (brettspillet)? Svar med de to siste sifrene.|Når kom brettspillet Risk? Svar med de to siste sifrene.
+Omtrent hvor mange prosent av helt egg er vann?|Omtrent hvor mange prosent av et helt hønseegg uten skall er vann?
+Omtrent hvor mange prosent av kylling uten skinn er vann?|Omtrent hvor mange prosent av rå kylling uten skinn er vann?
+Omtrent hvor mange prosent av laks er vann?|Omtrent hvor mange prosent av rå laks er vann?
+Omtrent hvor mange prosent av torsk er vann?|Omtrent hvor mange prosent av rå torsk er vann?
+Omtrent hvor mange prosent av erter er vann?|Omtrent hvor mange prosent av grønne erter er vann?
+Omtrent hvor mange prosent fett er det i vanlig Norvegia?|Omtrent hvor mange prosent fett er det i gulosten Norvegia?
+Omtrent hvor mange prosent fett er det i helt egg?|Omtrent hvor mange prosent fett er det i et helt hønseegg uten skall?
+Hvor mange prosent fett får vanlig karbonadedeig høyst ha?|Hvor mange prosent fett kan det høyst være i vanlig karbonadedeig?
+Omtrent hvor mange prosent protein er det i helt egg?|Omtrent hvor mange prosent protein er det i et helt hønseegg uten skall?
+Omtrent hvor mange gram veier et egg i størrelse M?|Omtrent hvor mange gram veier et hønseegg i størrelse M, medregnet skallet?
+Hvor mange prosent alkohol har Baileys?|Hvor mange prosent alkohol er det i kremlikøren Baileys?
+Hvor mange prosent alkohol har Jägermeister?|Hvor mange prosent alkohol er det i urtelikøren Jägermeister?
+Hvor mange prosent alkohol har Løiten Linie, avrundet?|Hvor mange prosent alkohol er det i akevitten Løiten Linie, avrundet?
+Hvor mange prosent alkohol har Captain Morgan Spiced Gold?|Hvor mange prosent alkohol er det i romdrikken Captain Morgan Spiced Gold?
+Hvor mange prosent alkohol har Jack Daniel's Old No. 7 i Europa?|Hvor mange prosent alkohol er det i whiskeyen Jack Daniel's Old No. 7 som selges i Europa?
+Hvor mange prosent alkohol har Cointreau?|Hvor mange prosent alkohol er det i appelsinlikøren Cointreau?
+Hva er høyeste alkoholprosent i drikke man lovlig kan selge i Norge?|Hvor mange prosent alkohol kan det høyst være i brennevin som selges lovlig i Norge?
+Hvor mange prosent alkohol har Aperol i Norge?|Hvor mange prosent alkohol er det i Aperol, den oransje drikken i Aperol Spritz?
+Hvor mange flasker champagne går det i en Nebukadnesar-flaske?|Hvor mange vanlige vinflasker rommer en champagneflaske i størrelsen Nebukadnesar?
+Hvor mange vanlige vinflasker rommer en Balthazar?|Hvor mange vanlige vinflasker rommer en champagneflaske i størrelsen Balthazar?
+Hvor mange vanlige vinflasker rommer en Jeroboam champagne?|Hvor mange vanlige vinflasker rommer en champagneflaske i størrelsen Jeroboam?
+Hvor mange milliliter er det i en spiseskje?|Hvor mange milliliter er én spiseskje i en oppskrift?
+Hvor mange teskjeer går det i en desiliter?|Hvor mange teskjeer (målskjeer fra oppskrifter) går det i en desiliter?
+Hvor mange kvikklunsj-striper er det i en vanlig Kvikk Lunsj?|Hvor mange staver kan en vanlig Kvikk Lunsj brytes opp i?
+Hvor mange grader celsius anbefales kjernetemperaturen på medium rare biff, omtrent?|Omtrent hvor mange grader celsius bør en medium rare biff ha i midten?
+Ved hvor mange grader pasteuriseres melk vanligvis i 15 sekunder?|Hvor mange grader celsius varmes melk vanligvis opp til når den pasteuriseres i 15 sekunder?
+Hvor mange krydder og urter sier KFC at det er i oppskriften?|Hvor mange urter og krydder sier KFC at det er i den hemmelige kyllingoppskriften?
+Hvor mange varianter lover Heinz på etiketten?|Hvor mange «varieties» (varianter) står det på ketchupflasken fra Heinz?
+Hvor mange prosent av vekten din på jorda ville en vekt vist på månen?|Hvor mange prosent av det du veier på jorda, ville badevekten vist på månen?
+Hvor mange prosent av vekten din på jorda ville en vekt vist på Mars?|Hvor mange prosent av det du veier på jorda, ville badevekten vist på Mars?
+Hvor mange store galileiske måner har Jupiter?|Hvor mange av månene rundt Jupiter oppdaget Galileo Galilei?
+Hvor mange prosent av vekten din på jorda ville en vekt vist på Merkur?|Hvor mange prosent av det du veier på jorda, ville badevekten vist på Merkur?
+Hvor mange prosent av vekten din på jorda ville en vekt vist på Venus?|Hvor mange prosent av det du veier på jorda, ville badevekten vist på Venus?
+Hvor mange stjernebilder er det i dyrekretsen, etter vanlig regning?|Hvor mange stjernetegn er det i dyrekretsen, som brukes i horoskoper?
+Hvor mange offisielle stjernebilder finnes det?|Hvor mange offisielle stjernebilder er hele himmelen delt inn i?
+Hvor mange dager tok hele turen med Apollo 11, avrundet?|Hvor mange dager tok hele den første månelandingsferden, Apollo 11, fra oppskyting til landing på jorda, avrundet?
+Omtrent hvor mange prosent av jordas ferskvann ligger i Antarktis? Tallet gjelder isen der.|Omtrent hvor mange prosent av alt ferskvann på jorda ligger som is i Antarktis?
+Omtrent hvor mange kilometer opp slutter troposfæren over Norge?|Omtrent hvor mange kilometer over bakken i Norge slutter troposfæren, det nederste laget i atmosfæren?
+Hvor mange kilometer opp begynner verdensrommet ved Kármán-linja?|Hvor mange kilometer over havet begynner verdensrommet, etter den vanligste grensen (Kármán-linja)?
+Hvor på Mohs hardhetsskala ligger diamant?|Hvilket tall har diamant på Mohs hardhetsskala, som viser hvor harde mineraler er?
+Hvor mange SI-grunnenheter finnes det?|Hvor mange grunnenheter har det internasjonale målesystemet SI? Meter og sekund er to av dem.
+Hvor mange grunnstoffer er flytende ved 20 grader?|Hvor mange grunnstoffer er flytende ved 20 grader celsius?
+Omtrent hvor mange grader står solskiva midt på dagen i Oslo ved midtsommer over horisonten?|Omtrent hvor mange grader over horisonten står sola midt på dagen i Oslo ved midtsommer?
+Hvor mange grader nord ligger polarsirkelen, avrundet?|Hvilken nordlig breddegrad ligger polarsirkelen på, avrundet?
+Hvor mange grader nord ligger Krepsens vendekrets, avrundet?|Hvilken nordlig breddegrad ligger Krepsens vendekrets på, avrundet? Der kan sola stå rett over hodet ved midtsommer.
+Hvor mange bokstaver bruker DNA-koden?|Hvor mange ulike bokstaver (baser) er DNA-koden skrevet med?
+Hvor mange kodoner (tre-bokstavsord) finnes i den genetiske koden?|Hvor mange ulike «ord» på tre bokstaver (kodoner) kan DNA-koden lage?
+Hvor mange kanter har en terning?|Hvor mange kanter, altså linjer der to sider møtes, har en vanlig terning?
+Hvor mange sider har et ikosaeder?|Hvor mange sideflater har et ikosaeder, en regelmessig romfigur av like trekanter?
+Hvor mange sider har et dodekaeder?|Hvor mange sideflater har et dodekaeder, en regelmessig romfigur av like femkanter?
+Hvor mange sømhjørner har en klassisk svart-hvit fotball?|Hvor mange punkter der tre lapper møtes, er det på en klassisk svart-hvit fotball?
+Hvor mange kanter har en klassisk svart-hvit fotball?|Hvor mange sømmer mellom to lapper er det på en klassisk svart-hvit fotball?
+Hvor mange kjente platonske legemer finnes det?|Hvor mange platonske legemer finnes det, altså romfigurer der alle sidene er like og regelmessige, som en terning?
+Hvor mange nivåer har Beauforts vindskala over null?|Hvilket tall har orkan på Beauforts vindskala, der null er stille?
+Hvor mange meter per sekund må vinden minst være for full orkan, avrundet?|Hvor mange meter i sekundet må det minst blåse for at det skal kalles orkan, avrundet?
+Hvor mange meter per sekund starter liten kuling på, avrundet?|Hvor mange meter i sekundet må det minst blåse for at det skal kalles liten kuling, avrundet?
+Hvor mange steder i Norge står på UNESCOs verdensarvliste?|Hvor mange steder i Norge står på verdensarvlisten til UNESCO?
+Hvor mange OL-medaljer vant Marit Bjørgen?|Hvor mange OL-medaljer vant Marit Bjørgen i karrieren, både gull, sølv og bronse?
+Hvor mange OL-gull vant Ole Einar Bjørndalen?|Hvor mange OL-gull vant skiskytteren Ole Einar Bjørndalen i karrieren?
+Hvor mange medaljer vant Norge i vinter-OL på Lillehammer?|Hvor mange medaljer vant Norge til sammen i vinter-OL på Lillehammer, både gull, sølv og bronse?
+Hvor mange medaljer vant Norge i vinter-OL i 2018?|Hvor mange medaljer vant Norge til sammen i vinter-OL i 2018, både gull, sølv og bronse?
+Hvor mange prosent stemte nei til EU i Norge i 1994, avrundet?|Hvor mange prosent stemte nei i folkeavstemningen om EU i Norge i 1994, avrundet?
+Hvor mange kilometer lang er Atlanterhavsveien, avrundet?|Hvor mange kilometer lang er Atlanterhavsveien på Nordmøre, avrundet?
+Hvor mange kilometer lang er Romeriksporten, avrundet?|Hvor mange kilometer lang er Romeriksporten, togtunnelen mellom Oslo og Lillestrøm, avrundet?
+Hvor mange kilometer lang er Ryfylketunnelen, avrundet?|Hvor mange kilometer lang er Ryfylketunnelen, veitunnelen under fjorden ved Stavanger, avrundet?
+Hvor mange prosent er sperregrensen ved stortingsvalg?|Hvor mange prosent av stemmene må et parti ha for å komme over sperregrensen ved stortingsvalg?
+Hvor gammel må man være for å bli straffet i Norge?|Hvor gammel må man være for å kunne straffes for et lovbrudd i Norge?
+Hvor mange prosent feriepenger har man etter ferieloven når man har fem uker ferie?|Hvor mange prosent av årslønna får man i feriepenger når man har fem uker ferie?
+Hvor mange virkedager ferie gir ferieloven, når lørdager regnes med?|Hvor mange virkedager ferie i året har alle rett til etter ferieloven, når lørdager regnes med?
+Hvor mange hele år satt Haakon 7. som konge?|Hvor mange hele år var Haakon 7. konge av Norge?
+Hvor mange år satt Olav 5. som konge?|Omtrent hvor mange år var Olav 5. konge av Norge?
+Hvor mange medaljer vant Norge i vinter-OL i 2022?|Hvor mange medaljer vant Norge til sammen i vinter-OL i 2022, både gull, sølv og bronse?
+Hvor mange medaljer vant Norge i vinter-OL i 2026?|Hvor mange medaljer vant Norge til sammen i vinter-OL i 2026, både gull, sølv og bronse?
+Hvor mange OL-gull hadde Johannes Høsflot Klæbo etter vinter-OL i 2026?|Hvor mange OL-gull hadde Johannes Høsflot Klæbo vunnet til sammen etter vinter-OL i 2026?
+Hvor mange gull vant Bjørn Dæhlie i OL?|Hvor mange OL-gull vant Bjørn Dæhlie i karrieren?
+Hvor mange OL-medaljer vant Bjørn Dæhlie?|Hvor mange OL-medaljer vant Bjørn Dæhlie i karrieren, både gull, sølv og bronse?
+Hvor mange OL-gull vant Marit Bjørgen?|Hvor mange OL-gull vant Marit Bjørgen i karrieren?
+Hvor mange VM-gull vant Marit Bjørgen?|Hvor mange VM-gull i langrenn vant Marit Bjørgen i karrieren?
+Hvilket nummer har europaveien mellom Oslo og Bergen over Filefjell?|Hvilket E-nummer har europaveien mellom Oslo og Bergen over Filefjell?
+Hvilket nummer har europaveien mellom Oslo og Kristiansand?|Hvilket E-nummer har europaveien mellom Oslo og Kristiansand?
+Hvilket nummer er siste luke i julekalenderen?|Hvilket tall står på den siste luka i en vanlig julekalender?
+Når var Menstadslaget? Svar med de to siste sifrene.|Når var Menstadslaget, sammenstøtet mellom arbeidere og politi ved Skien? Svar med de to siste sifrene.
+Når var Bravo-utblåsningen i Nordsjøen? Svar med de to siste sifrene.|Når var Bravo-utblåsningen, det store oljeutslippet på Ekofisk? Svar med de to siste sifrene.
+Når var Åsta-ulykken? Svar med de to siste sifrene.|Når var Åsta-ulykken, der to tog kolliderte på Rørosbanen? Svar med de to siste sifrene.
+Hvor mange OL-gull vant svømmeren Michael Phelps?|Hvor mange OL-gull vant svømmeren Michael Phelps i karrieren?
+Hvor mange minutter varer en rugbykamp?|Hvor mange minutter varer en vanlig rugbykamp med 15 spillere på hvert lag?
+Hvor mange spillere har et cricketlag?|Hvor mange spillere er det på et cricketlag?
+Hvor mange poeng må man ha for å vinne et vanlig sett i volleyball?|Hvor mange poeng må et lag minst ha for å vinne et vanlig sett i volleyball?
+Hvor mange poeng må man ha for å vinne et sett i badminton?|Hvor mange poeng må man minst ha for å vinne et sett i badminton?
+Hvor mange poeng må man ha for å vinne et sett i bordtennis?|Hvor mange poeng må man minst ha for å vinne et sett i bordtennis?
+Hvor mange kjegler er det i bowling?|Hvor mange kjegler skal veltes i bowling når alle står oppe?
+Hvor mange kast får man høyst i en bowlingserie?|Hvor mange kast kan én spiller høyst få i én bowlingserie, altså ti runder?
+Hvor mange kast på rad med strike gir perfekt bowlingserie?|Hvor mange strike på rad må man ha for å få full pott, 300 poeng, i en bowlingserie?
+Hvor mange fargede kuler, når hvit og røde ikke regnes med, er det i snooker?|Hvor mange fargede kuler er det i snooker, når den hvite og de røde ikke regnes med?
+Hvor mange felt er det rundt en dartskive?|Hvor mange nummererte felt, formet som kakestykker, er en dartskive delt inn i?
+Hvor mange poeng gir midten (bullseye) i dart?|Hvor mange poeng gir den innerste, røde sirkelen midt på dartskiven (bullseye)?
+Hvor mange poeng gir ytre bull i dart?|Hvor mange poeng gir den grønne ringen rett utenfor midten av dartskiven?
+Hvor mange piler er det i en perfekt runde i 501 i dart?|Hvor mange piler trenger man minst for å bli ferdig i dart når man starter på 501 poeng?
+Hvilket tall står øverst på dartskiven?|Hvilket tall står øverst, midt på, på en dartskive?
+Hvilket tall står nederst på dartskiven?|Hvilket tall står nederst, midt på, på en dartskive?
+Hvor mange øvelser er det i tikamp?|Hvor mange friidrettsøvelser er det i tikamp?
+Hvor mange hinder er det på 110 meter hekk?|Hvor mange hekker skal hver løper over på 110 meter hekk?
+Hvor mange hinder er det på 400 meter hekk?|Hvor mange hekker skal hver løper over på 400 meter hekk?
+Hvor mange faste hinder skal passeres på 3000 meter hinder, når vanngravene ikke regnes med?|Hvor mange ganger hopper en løper over et hinder på 3000 meter hinder, når vanngraven ikke regnes med?
+Hvor mange vanngraver er det på 3000 meter hinder?|Hvor mange ganger må en løper over vanngraven på 3000 meter hinder?
+Hvor mange runder løper man på 10 000 meter på vanlig bane?|Hvor mange runder på en vanlig friidrettsbane er 10 000 meter?
+Omtrent hvor mange skritt bruker Karsten Warholm mellom hekkene?|Omtrent hvor mange skritt tar Karsten Warholm mellom to hekker på 400 meter hekk?
+Hvor mange kilometer er Vasaloppet?|Hvor mange kilometer langt er skirennet Vasaloppet i Sverige?
+Hvor mange skudd skytes det i en normal individuell skiskytterkonkurranse?|Hvor mange skudd skyter hver løper på en vanlig individuell normaldistanse i skiskyting?
+Hvor mange skudd skytes det i en sprint i skiskyting?|Hvor mange skudd skyter hver løper i en sprint i skiskyting, uten strafferunder?
+Hvor mange meter er det til blinkene i skiskyting?|Hvor mange meter er det fra skytteren til blinkene i skiskyting?
+Hvor mange millimeter er diameteren på blinken i liggende skiskyting?|Hvor mange millimeter er diameteren på blinken når man skyter liggende i skiskyting?
+Hvor mange poeng høyst kan hver stildommer gi i hopp?|Hvor mange stilpoeng kan én dommer høyst gi for et hopp i skihopping?
+Hvor mange stildommere er det i hopp?|Hvor mange dommere gir stilpoeng i et vanlig hopprenn?
+Hvor mange hoppere er med i andre omgang i et vanlig verdenscuprenn?|Hvor mange skihoppere får være med i andre omgang i et vanlig verdenscuprenn?
+Hvor mange steiner spilles det i én ende i curling?|Hvor mange steiner spiller de to lagene til sammen i én omgang (ende) i curling?
+Hvor mange ender spilles i en olympisk curlingkamp?|Hvor mange omganger (ender) er det i en vanlig curlingkamp mellom to firemannslag i OL?
+Hvor mange meter er det fra målet til straffemerket i håndball?|Hvor mange meter fra målet tas straffekast i håndball?
+Hvor mange meter bred er en ishockeybane etter gamle internasjonale mål?|Hvor mange meter bred var en ishockeybane etter de gamle internasjonale målene, der banen er bredere enn i NHL?
+Hvor mange meter lang er en volleyballbane?|Hvor mange meter lang er en innendørs volleyballbane?
+Hvor mange OL-ringer er det?|Hvor mange ringer er det i OL-symbolet?
+Hvor mange medaljer vant Michael Phelps i OL?|Hvor mange OL-medaljer vant svømmeren Michael Phelps i karrieren, både gull, sølv og bronse?
+Hvor mange OL-gull vant Usain Bolt, etter at ett ble fratatt?|Hvor mange OL-gull har sprinteren Usain Bolt, etter at han mistet ett fordi en lagkamerat var dopet?
+Hvor mange OL-gull vant Carl Lewis?|Hvor mange OL-gull vant sprinteren og lengdehopperen Carl Lewis i karrieren?
+Hvor mange OL-gull vant Paavo Nurmi?|Hvor mange OL-gull vant den finske løperen Paavo Nurmi i karrieren?
+Hvor mange OL-gull vant svømmeren Mark Spitz i München?|Hvor mange OL-gull vant svømmeren Mark Spitz i München i 1972?
+Hvor mange ganger vant Nadal French Open i single?|Hvor mange ganger vant tennisspilleren Rafael Nadal French Open i single?
+Hvor mange ganger vant Federer Wimbledon i single?|Hvor mange ganger vant tennisspilleren Roger Federer Wimbledon i single?
+Hvor mange løp vant Michael Schumacher i Formel 1?|Hvor mange Formel 1-løp vant Michael Schumacher i hele karrieren?
+Hvor mange løp vant Ayrton Senna i Formel 1?|Hvor mange Formel 1-løp vant Ayrton Senna i hele karrieren?
+Hvor mange løp vant Alain Prost i Formel 1?|Hvor mange Formel 1-løp vant Alain Prost i hele karrieren?
+Hvor mange ganger vant Eddy Merckx Tour de France?|Hvor mange ganger vant syklisten Eddy Merckx Tour de France sammenlagt?
+Hvor mange landslagsmål scoret Jørgen Juve?|Hvor mange mål scoret Jørgen Juve for Norge i fotballandskamper?
+Hvor mange landslagsmål scoret Ole Gunnar Solskjær?|Hvor mange mål scoret Ole Gunnar Solskjær for Norge i fotballandskamper?
+Hvor mange landslagsmål scoret Tore André Flo?|Hvor mange mål scoret Tore André Flo for Norge i fotballandskamper?
+Hvor mange landskamper spilte Ole Gunnar Solskjær?|Hvor mange fotballandskamper spilte Ole Gunnar Solskjær for Norge?
+Hvor mange landslagsmål scoret Diego Maradona for Argentina?|Hvor mange mål scoret Diego Maradona for Argentina i fotballandskamper?
+Hvor mange landslagsmål scoret Pelé for Brasil?|Hvor mange mål scoret Pelé for Brasil i fotballandskamper?
+Hvor mange landslagsmål scoret Zlatan Ibrahimović for Sverige?|Hvor mange mål scoret Zlatan Ibrahimović for Sverige i fotballandskamper?
+Hvor mange landslagsmål scoret Gerd Müller for Vest-Tyskland?|Hvor mange mål scoret Gerd Müller for Vest-Tyskland i fotballandskamper?
+Hvor mange lag er med i Premier League?|Hvor mange lag er med hver sesong i den engelske fotballigaen Premier League?
+Hvor mange lag er med i Eliteserien i fotball?|Hvor mange lag er med hver sesong i Eliteserien i fotball for menn?
+Hvor mange kamper spiller hvert lag i Eliteserien?|Hvor mange seriekamper spiller hvert lag på en sesong i Eliteserien i fotball?
+Hvor mange kamper spiller hvert lag i Premier League?|Hvor mange seriekamper spiller hvert lag på en sesong i Premier League?
+Hvor mange poeng tok Arsenal i sesongen 2003/04 da de gikk ubeseiret?|Hvor mange poeng tok Arsenal i Premier League-sesongen 2003/04, da de ikke tapte en kamp?
+Hvor mange kamper på rad gikk Arsenal ubeseiret i ligaen i 2003 og 2004?|Hvor mange kamper på rad gikk Arsenal uten tap i Premier League i 2003 og 2004?
+Hvor mange ganger på rad vant Rosenborg serien fra 1992?|Hvor mange år på rad ble Rosenborg seriemester i fotball fra 1992?
+Hvor mange mål scoret Haaland for Norge mot Honduras i U20-VM i 2019?|Hvor mange mål scoret Erling Braut Haaland mot Honduras i én kamp i U20-VM i 2019?
+Hvor mange landskamper spilte John Carew?|Hvor mange fotballandskamper spilte John Carew for Norge?
+Når startet Premier League? Svar med de to siste sifrene.|Når startet Premier League i engelsk fotball? Svar med de to siste sifrene.
+Når scoret Maradona med «Guds hånd»? Svar med de to siste sifrene.|Når scoret Maradona med «Guds hånd» mot England i fotball-VM? Svar med de to siste sifrene.
+Når vant Vegard Ulvang tre OL-gull? Svar med de to siste sifrene.|Når vant skiløperen Vegard Ulvang tre OL-gull i samme OL? Svar med de to siste sifrene.
+Hvor mange diagonaler har en tikant?|Hvor mange diagonaler, altså linjer mellom hjørner som ikke er naboer, har en tikant?
+Hvor mange diagonaler har en sekskant?|Hvor mange diagonaler, altså linjer mellom hjørner som ikke er naboer, har en sekskant?
+Hvor mange diagonaler har en åttekant?|Hvor mange diagonaler, altså linjer mellom hjørner som ikke er naboer, har en åttekant?
+Hvor mange kamper må til i en cupturnering med 64 lag, uten bronsefinale?|Hvor mange kamper spilles i en cup med 64 lag, der taperen ryker ut og det ikke er bronsefinale?
+Omtrent hvor mange prosent sjanse er det for minst én sekser på fire terningkast?|Omtrent hvor mange prosent sjanse er det for å få minst én sekser når man kaster en terning fire ganger?
+Omtrent hvor mange prosent sjanse er det for at to av 23 personer har samme bursdag?|Omtrent hvor mange prosent sjanse er det for at minst to av 23 personer har bursdag på samme dato?
+Omtrent hvor mange prosent sjanse er det for å få samme side opp på to myntkast?|Hvor mange prosent sjanse er det for at to mynter lander med samme side opp?
+Hvor mange ulike utfall er det når man kaster to ulike terninger?|Hvor mange ulike utfall er det når man kaster en rød og en blå terning?
+Hvor mange nuller er det i en googol?|Hvor mange nuller er det i tallet googol?
+Hvor mange tall mellom 1 og 100 kan deles på 3?|Hvor mange av tallene fra 1 til 100 kan deles på 3 uten rest?
+Hvor mange tall mellom 1 og 100 kan deles på 7?|Hvor mange av tallene fra 1 til 100 kan deles på 7 uten rest?
+Hvor mange bit er det i en IPv4-adresse?|Hvor mange bit (enere og nuller) er det i en IPv4-adresse, som 192.168.0.1?
+Hvilken nettverksport bruker vanlig HTTP?|Hvilket portnummer bruker nettsider uten kryptering (HTTP)?
+Hvilken nettverksport bruker SSH?|Hvilket portnummer bruker SSH, som brukes til å logge inn på andre datamaskiner?
+Hvilken nettverksport bruker DNS, tjenesten som oversetter nettadresser?|Hvilket portnummer bruker DNS, tjenesten som oversetter nettadresser til IP-adresser?
+Hvor mange trykkfarger bruker en vanlig fargeskriver?|Hvor mange blekkfarger bruker en vanlig fargeskriver, medregnet svart?
+Hvor mange kontaktpunkter har en full USB-C-kontakt?|Hvor mange små metallkontakter (pinner) er det i en full USB-C-kontakt?
+Hvor mange ledere er det i en vanlig nettverkskabel?|Hvor mange tynne ledninger er det inni en vanlig nettverkskabel?
+Hvor mange store firkanter i hjørnene har en vanlig QR-kode?|Hvor mange store firkanter er det i hjørnene på en vanlig QR-kode?
+Hvor mange ruter bred er den minste vanlige QR-koden?|Hvor mange små ruter bred er den minste vanlige QR-koden (versjon 1)?
+Hvor mange minutter er det på hver side av en C90-kassett?|Hvor mange minutter musikk er det plass til på hver side av en C90-kassett?
+Hvor mange miner er det på det vanskeligste nivået i Minesveiper?|Hvor mange miner er det på det vanskeligste nivået i Minesveiper fra Windows?
+Hvor mange millioner bitcoin kan det høyst bli?|Hvor mange millioner bitcoin kan det høyst finnes, etter reglene i systemet?
+Hvor mange celler har et vanlig blybatteri i en bil?|Hvor mange celler på cirka 2 volt er det inni et vanlig bilbatteri?
+Hvor mange takter har motoren i en vanlig bensinbil?|Hvor mange takter har motoren i en vanlig bensinbil? I hver takt går stempelet én gang opp eller ned.
+Hvor mange hjul hadde transportflyet Antonov An-225?|Hvor mange hjul hadde Antonov An-225, transportflyet som var verdens største?
+Hvor mange av de fem partiene i Go vant dataprogrammet AlphaGo mot Lee Sedol i 2016?|Hvor mange av de fem partiene i brettspillet Go vant dataprogrammet AlphaGo mot mesteren Lee Sedol i 2016?
+Hvor mange kolonner hadde IBMs vanlige hullkort?|Hvor mange kolonner (tegn på rad) hadde de vanlige hullkortene fra IBM?
+Hvor mange nivåer av overskrifter finnes i HTML?|Hvor mange nivåer av overskrifter finnes i HTML, språket nettsider skrives i?
+Hvor mange gigahertz-bånd bruker nyere Wi-Fi 6E og Wi-Fi 7?|Hvor mange frekvensbånd (som 2,4 gigahertz) kan nyere Wi-Fi 6E og Wi-Fi 7 bruke?
+Når kom Kindle fra Amazon? Svar med de to siste sifrene.|Når kom det første lesebrettet Kindle fra Amazon? Svar med de to siste sifrene.
+Når kom Apple Watch? Svar med de to siste sifrene.|Når kom den første Apple Watch i salg? Svar med de to siste sifrene.
+Når kom Tamagotchi? Svar med de to siste sifrene.|Når kom det digitale kjæledyret Tamagotchi? Svar med de to siste sifrene.
+Når kom Firefox 1.0? Svar med de to siste sifrene.|Når kom versjon 1.0 av nettleseren Firefox? Svar med de to siste sifrene.
+Når kom Napster? Svar med de to siste sifrene.|Når kom fildelingstjenesten Napster? Svar med de to siste sifrene.
+Når kom Photoshop 1.0? Svar med de to siste sifrene.|Når kom den første versjonen av bilderedigeringsprogrammet Photoshop? Svar med de to siste sifrene.
+Når kom Linux? Svar med de to siste sifrene.|Når kom operativsystemet Linux? Svar med de to siste sifrene.
+Når kom Siri på iPhone? Svar med de to siste sifrene.|Når kom taleassistenten Siri på iPhone? Svar med de to siste sifrene.
+Når kom USB? Svar med de to siste sifrene.|Når kom den første USB-standarden? Svar med de to siste sifrene.
+Når ble Dell grunnlagt? Svar med de to siste sifrene.|Når ble dataprodusenten Dell grunnlagt? Svar med de to siste sifrene.
+Når ble Adobe grunnlagt? Svar med de to siste sifrene.|Når ble Adobe, selskapet bak Photoshop, grunnlagt? Svar med de to siste sifrene.
+Når slo AlphaGo Lee Sedol i Go? Svar med de to siste sifrene.|Når slo dataprogrammet AlphaGo mesteren Lee Sedol i brettspillet Go? Svar med de to siste sifrene.
+Hvor mange meter høy er Frihetsgudinnen, uten sokkelen?|Hvor mange meter høy er Frihetsgudinnen fra føttene til toppen av fakkelen, uten sokkelen?
+Hvor mange stråler er det på kronen til Frihetsgudinnen?|Hvor mange spisse stråler er det på kronen til Frihetsgudinnen?
+Hvor mange fylkeslignende provinser har Nederland?|Hvor mange provinser er Nederland delt inn i?
+Hvor mange land ligger i Sør-Amerika?|Hvor mange selvstendige land ligger i Sør-Amerika?
+Omtrent hvor mange kilometer er det over land på det smaleste i Panama?|Omtrent hvor mange kilometer bredt er landet Panama på det smaleste, fra hav til hav?
+Omtrent hvor mange meter over vannet er veibanen på Golden Gate-broen?|Omtrent hvor mange meter over vannet er veibanen på Golden Gate-broen i San Francisco?
+Omtrent hvor mange meter høy er Brandenburger Tor?|Omtrent hvor mange meter høy er byporten Brandenburger Tor i Berlin?
+Hvor mange søyler har Parthenon i ytterrekken?|Hvor mange søyler står i den ytterste rekken rundt Parthenon-tempelet i Athen?
+Hvor mange valgmenn har California etter folketellingen i 2020?|Hvor mange valgmenn har California når USA velger president, etter folketellingen i 2020?
+Hvor mange valgmenn har Texas etter folketellingen i 2020?|Hvor mange valgmenn har Texas når USA velger president, etter folketellingen i 2020?
+Hvor mange valgmenn har Florida etter folketellingen i 2020?|Hvor mange valgmenn har Florida når USA velger president, etter folketellingen i 2020?
+Hvor mange år har en president i USA i én periode?|Hvor mange år varer én presidentperiode i USA?
+Hvilket nummer har den kjente veien «Route» gjennom USA?|Hvilket nummer har «Route …», den kjente veien mellom Chicago og Los Angeles?
+Omtrent hvor mange kilometer langt er Bodensjøen?|Omtrent hvor mange kilometer lang er Bodensjøen, mellom Tyskland, Sveits og Østerrike?
+Omtrent hvor mange kilometer lang er Loch Ness, avrundet?|Omtrent hvor mange kilometer lang er innsjøen Loch Ness i Skottland?
+Hvor mange øyer hører til den greske øygruppen Dodekanesene, etter navnet?|Hvor mange øyer har den greske øygruppen Dodekanesene fått navnet sitt etter?
+Hvor mange hoveddeler (atoller) er Maldivene naturlig delt i, omtrent?|Omtrent hvor mange atoller, altså ringer av korallrev, består Maldivene av?
+Hvor mange høyder er Roma etter tradisjonen bygd på?|Hvor mange høyder (åser) sier man at Roma er bygd på?
+Omtrent hvor mange grader nord for ekvator ligger Oslo?|Omtrent hvor mange breddegrader nord for ekvator ligger Oslo?
+Omtrent hvor mange grader nord for ekvator ligger Stockholm?|Omtrent hvor mange breddegrader nord for ekvator ligger Stockholm?
+Omtrent hvor mange grader nord for ekvator ligger København?|Omtrent hvor mange breddegrader nord for ekvator ligger København?
+Omtrent hvor mange grader nord for ekvator ligger Reykjavik?|Omtrent hvor mange breddegrader nord for ekvator ligger Reykjavik?
+Omtrent hvor mange grader nord for ekvator ligger London?|Omtrent hvor mange breddegrader nord for ekvator ligger London?
+Omtrent hvor mange grader nord for ekvator ligger Paris?|Omtrent hvor mange breddegrader nord for ekvator ligger Paris?
+Omtrent hvor mange grader nord for ekvator ligger Berlin?|Omtrent hvor mange breddegrader nord for ekvator ligger Berlin?
+Omtrent hvor mange grader nord for ekvator ligger Roma?|Omtrent hvor mange breddegrader nord for ekvator ligger Roma?
+Omtrent hvor mange grader nord for ekvator ligger Madrid?|Omtrent hvor mange breddegrader nord for ekvator ligger Madrid?
+Omtrent hvor mange grader nord for ekvator ligger Lisboa?|Omtrent hvor mange breddegrader nord for ekvator ligger Lisboa?
+Omtrent hvor mange grader nord for ekvator ligger Athen?|Omtrent hvor mange breddegrader nord for ekvator ligger Athen?
+Omtrent hvor mange grader nord for ekvator ligger Dublin?|Omtrent hvor mange breddegrader nord for ekvator ligger Dublin?
+Omtrent hvor mange grader nord for ekvator ligger Wien?|Omtrent hvor mange breddegrader nord for ekvator ligger Wien?
+Omtrent hvor mange grader nord for ekvator ligger Praha?|Omtrent hvor mange breddegrader nord for ekvator ligger Praha?
+Omtrent hvor mange grader nord for ekvator ligger Warszawa?|Omtrent hvor mange breddegrader nord for ekvator ligger Warszawa?
+Omtrent hvor mange grader nord for ekvator ligger Moskva?|Omtrent hvor mange breddegrader nord for ekvator ligger Moskva?
+Omtrent hvor mange grader nord for ekvator ligger Istanbul?|Omtrent hvor mange breddegrader nord for ekvator ligger Istanbul?
+Omtrent hvor mange grader nord for ekvator ligger Kairo?|Omtrent hvor mange breddegrader nord for ekvator ligger Kairo?
+Omtrent hvor mange grader nord for ekvator ligger Tokyo?|Omtrent hvor mange breddegrader nord for ekvator ligger Tokyo?
+Omtrent hvor mange grader nord for ekvator ligger Beijing?|Omtrent hvor mange breddegrader nord for ekvator ligger Beijing?
+Omtrent hvor mange grader nord for ekvator ligger Seoul?|Omtrent hvor mange breddegrader nord for ekvator ligger Seoul?
+Omtrent hvor mange grader nord for ekvator ligger New Delhi?|Omtrent hvor mange breddegrader nord for ekvator ligger New Delhi?
+Omtrent hvor mange grader nord for ekvator ligger Bangkok?|Omtrent hvor mange breddegrader nord for ekvator ligger Bangkok?
+Omtrent hvor mange grader nord for ekvator ligger Hanoi?|Omtrent hvor mange breddegrader nord for ekvator ligger Hanoi?
+Omtrent hvor mange grader nord for ekvator ligger Manila?|Omtrent hvor mange breddegrader nord for ekvator ligger Manila?
+Omtrent hvor mange grader nord for ekvator ligger Singapore?|Omtrent hvor mange breddegrader nord for ekvator ligger Singapore?
+Omtrent hvor mange grader nord for ekvator ligger New York?|Omtrent hvor mange breddegrader nord for ekvator ligger New York?
+Omtrent hvor mange grader nord for ekvator ligger Los Angeles?|Omtrent hvor mange breddegrader nord for ekvator ligger Los Angeles?
+Omtrent hvor mange grader nord for ekvator ligger Miami?|Omtrent hvor mange breddegrader nord for ekvator ligger Miami?
+Omtrent hvor mange grader nord for ekvator ligger Chicago?|Omtrent hvor mange breddegrader nord for ekvator ligger Chicago?
+Omtrent hvor mange grader nord for ekvator ligger Mexico by?|Omtrent hvor mange breddegrader nord for ekvator ligger Mexico by?
+Omtrent hvor mange grader nord for ekvator ligger Havanna?|Omtrent hvor mange breddegrader nord for ekvator ligger Havanna?
+Omtrent hvor mange grader nord for ekvator ligger Bogotá?|Omtrent hvor mange breddegrader nord for ekvator ligger Bogotá?
+Omtrent hvor mange grader nord for ekvator ligger Dubai?|Omtrent hvor mange breddegrader nord for ekvator ligger Dubai?
+Omtrent hvor mange grader nord for ekvator ligger Teheran?|Omtrent hvor mange breddegrader nord for ekvator ligger Teheran?
+Omtrent hvor mange grader nord for ekvator ligger Bagdad?|Omtrent hvor mange breddegrader nord for ekvator ligger Bagdad?
+Omtrent hvor mange grader nord for ekvator ligger Jerusalem?|Omtrent hvor mange breddegrader nord for ekvator ligger Jerusalem?
+Omtrent hvor mange grader nord for ekvator ligger Kathmandu?|Omtrent hvor mange breddegrader nord for ekvator ligger Kathmandu?
+Omtrent hvor mange grader nord for ekvator ligger Anchorage?|Omtrent hvor mange breddegrader nord for ekvator ligger Anchorage?
+Omtrent hvor mange grader nord for ekvator ligger Vancouver?|Omtrent hvor mange breddegrader nord for ekvator ligger Vancouver?
+Omtrent hvor mange grader nord for ekvator ligger Addis Abeba?|Omtrent hvor mange breddegrader nord for ekvator ligger Addis Abeba?
+Omtrent hvor mange grader nord for ekvator ligger Lagos?|Omtrent hvor mange breddegrader nord for ekvator ligger Lagos?
+Omtrent hvor mange grader nord for ekvator ligger Tromsø?|Omtrent hvor mange breddegrader nord for ekvator ligger Tromsø?
+Omtrent hvor mange grader nord for ekvator ligger Trondheim?|Omtrent hvor mange breddegrader nord for ekvator ligger Trondheim?
+Omtrent hvor mange grader nord for ekvator ligger Bergen?|Omtrent hvor mange breddegrader nord for ekvator ligger Bergen?
+Omtrent hvor mange grader sør for ekvator ligger Sydney?|Omtrent hvor mange breddegrader sør for ekvator ligger Sydney?
+Omtrent hvor mange grader sør for ekvator ligger Cape Town?|Omtrent hvor mange breddegrader sør for ekvator ligger Cape Town?
+Omtrent hvor mange grader sør for ekvator ligger Buenos Aires?|Omtrent hvor mange breddegrader sør for ekvator ligger Buenos Aires?
+Omtrent hvor mange grader sør for ekvator ligger Rio de Janeiro?|Omtrent hvor mange breddegrader sør for ekvator ligger Rio de Janeiro?
+Omtrent hvor mange grader sør for ekvator ligger Lima?|Omtrent hvor mange breddegrader sør for ekvator ligger Lima?
+Omtrent hvor mange grader sør for ekvator ligger Wellington?|Omtrent hvor mange breddegrader sør for ekvator ligger Wellington?
+Omtrent hvor mange grader sør for ekvator ligger Santiago de Chile?|Omtrent hvor mange breddegrader sør for ekvator ligger Santiago de Chile?
+Omtrent hvor mange grader sør for ekvator ligger Johannesburg?|Omtrent hvor mange breddegrader sør for ekvator ligger Johannesburg?
+Når ble Magna Carta underskrevet? Svar med de to siste sifrene.|Når ble Magna Carta, avtalen som begrenset den engelske kongens makt, beseglet? Svar med de to siste sifrene.
+Når falt Konstantinopel? Svar med de to siste sifrene.|Når falt Konstantinopel, dagens Istanbul, for osmanene? Svar med de to siste sifrene.
+Når ble den spanske armada slått? Svar med de to siste sifrene.|Når ble den spanske armada, flåten som skulle invadere England, slått? Svar med de to siste sifrene.
+Når var D-dagen i Normandie? Svar med de to siste sifrene.|Når var D-dagen, da de allierte gikk i land i Normandie? Svar med de to siste sifrene.
+Når var Praha-våren? Svar med de to siste sifrene.|Når var Praha-våren, reformtiden i Tsjekkoslovakia som ble stoppet av sovjetiske stridsvogner? Svar med de to siste sifrene.
+Når var Lockerbie-ulykken? Svar med de to siste sifrene.|Når ble et Pan Am-fly sprengt over Lockerbie i Skottland? Svar med de to siste sifrene.

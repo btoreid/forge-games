@@ -747,3 +747,11 @@ Hvilket land har dette flagget?#jm|Jamaica|https://en.wikipedia.org/wiki/List_of
 Hvilket land har dette flagget?#cu|Cuba|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
 Hvilket land har dette flagget?#cl|Chile|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
 Hvilket land har dette flagget?#ma|Marokko|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+I hvilken by ligger hovedkvarteret til NATO?|Brussel|https://www.nato.int/cps/en/natohq/declassified_147200.htm
+I hvilken by ligger Den internasjonale domstolen, som avgjør saker mellom land?|Haag|https://www.icj-cij.org/practical-information
+I hvilken by ligger Den europeiske menneskerettsdomstolen?|Strasbourg|https://ijrcenter.org/european-court-of-human-rights
+I hvilken by ligger hovedkvarteret til Verdens helseorganisasjon (WHO)?|Genève|https://www.who.int/publications/m/item/modernizing-the-who-headquarters-in-geneva
+Hvem grunnla Røde Kors etter å ha sett slaget ved Solferino?|Henri Dunant|https://snl.no/Henri_Dunant
+Hva kalles nasjonalforsamlingen på Island?|Alltinget|https://snl.no/Alltinget
+Hva roper en flyger over radioen i livsfare?|Mayday|https://merriam-webster.com/wordplay/mayday-meaning-origin
+Hva heter det konstruerte språket som skulle bli felles for hele verden?|Esperanto|https://en.wikipedia.org/wiki/Unua_Libro

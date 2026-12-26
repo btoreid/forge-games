@@ -43,9 +43,9 @@ for g, re_, sp in (('lat', r'låta «(.+)» med (.+)\?', 'Hvem har låta «{}»?
 A = sorted([(re.search(r'atomnummer har (.+)\?', b[1])[1], b[2], b) for b in BANK if b[4] == 'atom'], key=lambda x: x[1])
 for n, a, b in A: legg('Naturvitenskap', min(3, b[6] + (a > 2)), f'Hvilket grunnstoff har atomnummer {a}?', n.capitalize(), [x[0].capitalize() for x in sorted(A, key=lambda x: abs(x[1] - a))[1:8]], '', 'atomnavn')
 T = [(re.search(r'landkode har (.+) på', b[1])[1], b[2], b) for b in BANK if b[4] == 'landkode']
-for n, a, b in T: legg('Verden', b[6], f'Hvilket land har landkode +{a} på telefonen?', n, [x[0] for x in sorted(T, key=lambda x: abs(x[1] - a))[1:8]], '', 'landnavn')
+for n, a, b in T: legg('Allmennkunnskap', b[6], f'Hvilket land har landkode +{a} på telefonen?', n, [x[0] for x in sorted(T, key=lambda x: abs(x[1] - a))[1:8]], '', 'landnavn')
 # Bildespørsmål. Koden etter # skiller dem fra hverandre i listen over brukte spørsmål, og vises aldri
-for k, n, l, _, w, e in FLAGG: legg('Verden', l, f'Hvilket land har dette flagget?#{k}', n, w, e, 'flagg')
+for k, n, l, _, w, e in FLAGG: legg('Geografi', l, f'Hvilket land har dette flagget?#{k}', n, w, e, 'flagg')
 (ROOT / 'live/flagg.js').write_text('/* Laget av tools/quiz/bygg.py fra tools/quiz/flagg.py. FLAGG(kode) gir flagget som svg. */\n\'use strict\';\nconst FLAGG=(F=>k=>F[k]?`<svg class="flagg" viewBox="0 0 60 40" role="img" aria-label="Et flagg">${F[k]}</svg>`:\'\')(' + json.dumps({f[0]: f[3] for f in FLAGG}, separators=(',', ':')) + ');\n', encoding='utf-8')
 (ROOT / 'live/quizbank.js').write_text('/* Laget av tools/quiz/bygg.py */\nconst QBANK=' + json.dumps(ut, ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,r,w,l,e,g])=>({c,q,r,w,l,e,g}));\n', encoding='utf-8')
 print(len(ut), 'flervalgsspørsmål', Counter(u[0] for u in ut).most_common()); print('nivå', Counter(u[4] for u in ut))
