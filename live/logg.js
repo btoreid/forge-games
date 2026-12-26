@@ -1,12 +1,12 @@
 /* Tidligere spill, likt i alle TV-spillene. Bare spillere som er logget inn med Google, kommer i loggen (Bjørn 26.12.2026).
    TV-loggen har navn på flere, så nøkkelen begynner med «forge.» og blir bare på den enheten. Loggen for den som spiller alene (forge<spill>.logg), følger Google-kontoen (REGEL i index.html).
    const LG = Logg(nøkkel, { en, flere, tittel, tall }); LG.skriv({ id, n, of, niv, gj: gjester, b: datasmeder, p: [{ n: navn, p: poeng, r: tallet i siste kolonne, k: plass, q: antall spørsmål }] }).
-   en og flere er ordet for en runde, tittel er navnet på siste kolonne, og tall gjør summen { r, q } om til { vis, sort }, der høyest sort er best.
+   en og flere er ordet for en runde, tittel er navnet på siste kolonne, enhet står bak poengene, og tall gjør summen { r, q } om til { vis, sort }, der høyest sort er best.
    På TV gir LoggTv(LG) vinduet, og innlogga(p, x) i innkomst ser hvem som er logget inn. På mobilen sender meldInn(N, sti) fra om innlogging, og loggTv(S.lg) er knappen. Krever felles.js og meny.css. */
 'use strict';
 const innlogget = () => !!les('forge.konto', null)?.u;
 const pst = (r, n) => n ? Math.round(r / n * 100) + ' %' : '–';
-function Logg(nokkel, { en = 'spørsmål', flere = 'spørsmål', tittel = 'Rette', tall = s => ({ vis: pst(s.r, s.q), sort: s.r / s.q }) } = {}) {
+function Logg(nokkel, { en = 'spørsmål', flere = 'spørsmål', tittel = 'Rette', enhet = ' p', tall = s => ({ vis: pst(s.r, s.q), sort: s.r / s.q }) } = {}) {
   const lager = () => { const d = les(nokkel, {}); return d && typeof d === 'object' ? d : {} }; // { id: spillet }
   const alle = () => Object.entries(lager()).filter(([, x]) => x && Array.isArray(x.p) && x.p.length).map(([id, x]) => ({ ...x, id })).sort((a, b) => b.t - a.t);
   const dato = t => new Date(t).toLocaleString('nb-NO', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' });
@@ -25,7 +25,7 @@ function Logg(nokkel, { en = 'spørsmål', flere = 'spørsmål', tittel = 'Rette
       const l = alle(), S = {}; if (!l.length) return '<p class="lgt">Ingen spill er lagret ennå. Spillere som er logget inn med Google på forsiden, kommer hit når en runde er ferdig.</p>';
       for (const g of l) for (const x of g.p) { const s = S[x.n.toLowerCase()] ??= { n: x.n, g: 0, w: 0, r: 0, q: 0 }; s.g++; s.r += x.r; s.q += x.q ?? g.n; if (seier(g, x)) s.w++ }
       const T = Object.values(S).sort((a, b) => b.w - a.w || tall(b).sort - tall(a).sort);
-      return `<table class="lgs"><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>${tittel}</th></tr></thead><tbody>${T.slice(0, kort ? 5 : 200).map(s => `<tr><td>${esc(s.n)}</td><td>${s.g}</td><td>${s.w}</td><td>${tall(s).vis}</td></tr>`).join('')}</tbody></table><div class="lgl">${l.slice(0, kort ? 3 : 200).map(g => `<section>${hode(g, antall(g))}${g.p.slice(0, kort ? 3 : 99).map(x => `<div class="lgn${x.k === 1 ? ' en' : ''}"><i>${x.k}</i><span>${esc(x.n)}</span><b>${fmt(x.p)} p</b></div>`).join('')}${kort && g.p.length > 3 ? `<div class="lgn"><i></i><span class="mute">og ${g.p.length - 3} til</span></div>` : ''}${g.gj ? `<p class="lgg">${g.gj} ${g.gj === 1 ? 'gjest' : 'gjester'} uten innlogging</p>` : ''}</section>`).join('')}</div>`;
+      return `<table class="lgs"><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>${tittel}</th></tr></thead><tbody>${T.slice(0, kort ? 5 : 200).map(s => `<tr><td>${esc(s.n)}</td><td>${s.g}</td><td>${s.w}</td><td>${tall(s).vis}</td></tr>`).join('')}</tbody></table><div class="lgl">${l.slice(0, kort ? 3 : 200).map(g => `<section>${hode(g, antall(g))}${g.p.slice(0, kort ? 3 : 99).map(x => `<div class="lgn${x.k === 1 ? ' en' : ''}"><i>${x.k}</i><span>${esc(x.n)}</span><b>${fmt(x.p)}${enhet}</b></div>`).join('')}${kort && g.p.length > 3 ? `<div class="lgn"><i></i><span class="mute">og ${g.p.length - 3} til</span></div>` : ''}${g.gj ? `<p class="lgg">${g.gj} ${g.gj === 1 ? 'gjest' : 'gjester'} uten innlogging</p>` : ''}</section>`).join('')}</div>`;
     },
     /* Én spiller: snittet øverst, så rundene */
     alene() {

@@ -1,7 +1,7 @@
 /* Lages av tools/pwa.py fra tools/nytt.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/nytt.js for hånd.
    Lastes sammen med siden, så UTGAVE er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
 'use strict';
-const UTGAVE = '1.179', NYTT = [["1.179", ["Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt."]], ["1.176", ["Går du ut av et TV-spill, kommer du inn igjen med samme navn og poeng.", "TV-en og mobilene henter ny versjon selv mellom spillene.", "Koden på TV-en er lettere å skanne."]], ["1.175", ["ForgeEscape er nytt: et rømningsrom der dere løser gåtene sammen på TV-en og mobilene."]], ["1.174", ["ForgeRumble: lettere å sikte."]], ["1.173", ["ForgeQuiz har spørsmål med bilder, og alle kategorier kan velges bort med ett trykk."]], ["1.172", ["ForgeRumble: hammeren slår så hardt som plassen på lista tilsier."]]];
+const UTGAVE = '1.179', NYTT = [["1.179", ["Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt."]], ["1.177", ["ForgeIQ er nytt: IQ-oppgaver og lurespørsmål på TV-en, der alle svarer på mobilen."]], ["1.176", ["Går du ut av et TV-spill, kommer du inn igjen med samme navn og poeng.", "TV-en og mobilene henter ny versjon selv mellom spillene.", "Koden på TV-en er lettere å skanne."]], ["1.175", ["ForgeEscape er nytt: et rømningsrom der dere løser gåtene sammen på TV-en og mobilene."]], ["1.174", ["ForgeRumble: lettere å sikte."]], ["1.173", ["ForgeQuiz har spørsmål med bilder, og alle kategorier kan velges bort med ett trykk."]]];
 (() => {
   const liste = NYTT.map(([v, l]) => `<section><h3>${v}</h3>${l.map(t => `<p>${t}</p>`).join('')}</section>`).join('');
   const hub = document.getElementById('verBtn');
