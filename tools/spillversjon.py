@@ -9,7 +9,7 @@ SPILL = {'duko': ('', ['const Engine=', '// Muted forge metals of similar lightn
          'puzzle': ('pz', ['---- Forge Puzzle pictures']), 'art': ('ar', ['---- ForgeArt pictures']), 'search': ('sr', ['---- ForgeSearch things']),
          'willy': ('fw', ['---- ForgeSmith art']), 'slide': ('fsl', ['// ForgeSlide:']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
 # Spill som ligger i egne filer og ikke i index.html
-FILER = {'quiz': ['quiz.html', 'quiz-tv.html', 'quizbank.js', 'quizvalg.js', 'quizfelles.js']}
+FILER = {'quiz': ['quiz.html', 'quiz-tv.html', 'quizbank.js', 'quizvalg.js', 'quizfelles.js'], 'rumble': ['rumble.html', 'rumble-tv.html', 'rumble.js', 'rumble-lyd.js']}
 
 def deler(html):
     ut, skript = {}, re.findall(r'<script>(.*?)</script>', html, re.S)
