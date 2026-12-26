@@ -31,11 +31,11 @@ const VALG = (() => {
     if (a >= 20 && a % 10 === 0) return rundt(a, a >= 50 ? 12 : 9, a >= 40 ? 10 : 5, maks, a >= 40 ? 10 : 5);
     return a >= 15 && a % 5 === 0 ? rundt(a, Math.max(5, a * .2), 5, maks, 5) : pst && a > 90 ? rundt(a, 4, min, maks) : rundt(a, Math.max(2.4, a * .17), min, maks);
   }
-  /* Gir { q, c, l, e, valg: [4 tekster], r: hvilken som er riktig, fl: flagget som vises, eller undefined } */
+  /* Gir { q, c, l, e, valg: [4 tekster], r: hvilken som er riktig, fl: flagget eller im: bildet som vises, hvis det er noe } */
   const fast = t => String(t).replace(/(\d) (?=\d{3}(?!\d))/g, '$1\u00a0');
   function lag(b, bank) { const x = bygg(b, bank); return { ...x, q: fast(x.q), e: fast(x.e), valg: x.valg.map(fast) } }
   function bygg(b, bank) {
-    if (b.w) { let valg = blandet([b.r, ...blandet(b.w).slice(0, 3)]); if (valg.every(x => /^\d[\d ]*( [a-zæøå%]+)?$/.test(x))) valg.sort((x, y) => parseInt(x.replace(/\s/g, '')) - parseInt(y.replace(/\s/g, ''))); const [q, fl] = b.q.split('#'); return { q, ...(fl ? { fl } : {}), c: b.c, l: b.l, g: b.g, e: b.e, valg, r: valg.indexOf(b.r) } }
+    if (b.w) { let valg = blandet([b.r, ...blandet(b.w).slice(0, 3)]); if (valg.every(x => /^\d[\d ]*( [a-zæøå%]+)?$/.test(x))) valg.sort((x, y) => parseInt(x.replace(/\s/g, '')) - parseInt(y.replace(/\s/g, ''))); const [q, fl] = b.q.split('#'); return { q, ...(!fl ? {} : fl.length > 5 ? { im: fl } : { fl }), c: b.c, l: b.l, g: b.g, e: b.e, valg, r: valg.indexOf(b.r) } }
     const a = helt(b), pst = PST.test(b.q) ? ' %' : '', valg = [a, ...tallene(b, bank)].sort((x, y) => x - y);
     return { q: b.q.replace(AAR, ''), c: b.c, l: b.l, g: b.g, e: b.e || b.n && !b.y && b.n || '', tall: 1, valg: valg.map(x => x + pst), r: valg.indexOf(a) };
   }
