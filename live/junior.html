@@ -6,7 +6,7 @@
 header{display:flex;align-items:center;gap:4px;min-height:48px;flex:none}header b{font:900 24px/1 Outfit,system-ui,sans-serif;color:var(--ember);margin-right:auto}header button{flex:none;width:48px;min-height:48px;padding:0;display:grid;place-items:center;background:none;color:var(--ink)}#ut{margin-left:-12px}
 main{flex:1;min-height:0;overflow:hidden auto;padding:0 5px;margin:0 -5px;display:flex;flex-direction:column;scrollbar-width:thin}main>*{flex:none}
 button{font:inherit;color:inherit;border:0;border-radius:16px;background:var(--panel);min-height:48px;padding:0 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale var(--fast) var(--ease),opacity var(--base) var(--ease)}button:active:not(:disabled){scale:.97}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.go{background:var(--ember);color:#111;font:900 24px/1 Outfit,system-ui,sans-serif;min-height:64px;width:100%}h1{font:900 32px/1.08 Outfit,system-ui,sans-serif;margin:10px 0 12px}p{margin:6px 0}a{color:var(--ember)}.mute{color:var(--mute)}
+.go,.mb{display:flex;align-items:center;justify-content:center;gap:10px}.mb .jb{font-size:30px}.go{background:var(--ember);color:#111;font:900 24px/1 Outfit,system-ui,sans-serif;min-height:64px;width:100%}h1{font:900 32px/1.08 Outfit,system-ui,sans-serif;margin:10px 0 12px}p{margin:6px 0}a{color:var(--ember)}.mute{color:var(--mute)}
 .nv{display:flex;align-items:center;gap:16px;width:100%;min-height:104px;margin-bottom:12px;padding:10px 18px 10px 12px;border-radius:22px;background:var(--kort);color:var(--blekk);text-align:left}.nv .jb{font-size:80px}.nv strong{display:block;font:900 30px/1.05 Outfit,system-ui,sans-serif}.nv small{font-size:15px;line-height:1.25;color:#5d5546}.nv>span{flex:1}.nv em{flex:none;font:900 20px/1 Outfit,system-ui,sans-serif;display:flex;align-items:center;gap:5px}.st{width:1.15em;height:1.15em;fill:var(--ember);stroke:#8a5a00;stroke-width:1.2;stroke-linejoin:round;flex:none}
 .bokk{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;border:2px solid #3a3833;background:none;text-align:left;font-weight:700;font-size:18px}.bokk .jb{font-size:46px}.bokk small{margin-left:auto;font-size:16px;color:var(--mute);white-space:nowrap}
 .fv{margin-top:18px}.lenk{margin:16px 0 8px;text-align:center}
@@ -29,6 +29,7 @@ button{font:inherit;color:inherit;border:0;border-radius:16px;background:var(--p
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), K = 'forgejunior.v1', L = Lyd('forge.live.lyd'), J = JUNIOR, NAVN = { j1: '5–6 år', j2: '7–8 år', j3: '9–10 år' };
 const ST = (k = '') => `<svg class="st ${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg>`;
+const SP = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
 const HO = '<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.500 8.500a5 5 0 0 1 0 7M19.300 5.700a9 9 0 0 1 0 12.600"/></svg>';
 const D = { sett: {}, ...les(K, {}) }; D.o = { n: 10, les: true, ...D.o }; const gem = () => lagre(K, D);
 /* Klistremerkene: dyr, kjøretøy og eventyr, i denne rekkefølgen i boka */
@@ -41,26 +42,26 @@ function vis(s, html) { side = s; clearTimeout(ur); J.ti(); M.innerHTML = html; 
 function hjem() {
   const s = stj(), kl = Object.keys(klistre()).filter(k => KL.includes(k)).length, B = { j1: ['kylling', 'Bilder og opplesing'], j2: ['rev', 'Korte ord, regning og klokka'], j3: ['rakett', 'Gangetabell, verden og rommet'] };
   vis('hjem', `<h1>Hvor gammel er du?</h1>${['j1', 'j2', 'j3'].map(k => `<button type="button" class="nv" data-nv="${k}">${J.bilde(B[k][0])}<span><strong>${NAVN[k]}</strong><small>${B[k][1]}</small></span>${s[k] ? `<em aria-label="${s[k]} stjerner">${ST()}${fmt(s[k])}</em>` : ''}</button>`).join('')}
-<button type="button" class="bokk" data-x="bok">${J.bilde('stjerne')}Klistremerkene mine<small>${kl} av ${KL.length}</small></button>
+<button type="button" class="bokk" data-x="bok">${J.bilde('stjerne')}Mine merker<small>${kl} av ${KL.length}</small></button>
 <div class="fv">${MENY.fold('voksne', 'For voksne', '', `${MENY.seg('Spørsmål i runden', 'n', [5, 10, 15], D.o.n)}${MENY.bryter('Les opp', J.stemme === false ? 'Fant ingen norsk stemme på denne enheten' : 'Bruker stemmen i telefonen', D.o.les, 'data-les')}`)}</div>
-<p class="lenk"><a href="quiz.html?junior">Spill sammen på TV</a></p>${G ? `<div class="nede"><button class="go" data-x="fortsett">Fortsett (${G.i + 1} av ${G.qs.length})</button></div>` : ''}`);
+<p class="lenk"><a href="quiz.html?junior">Spill sammen på TV</a></p>${G ? `<div class="nede"><button class="go" data-x="fortsett">${SP}Fortsett</button></div>` : ''}`);
 }
 function start(lvl) { G = D.runde = { lvl, qs: J.trekk(lvl, D.o.n, [], D.sett), i: 0, st: [] }; vakt(); L.fx('trykk'); sporr() }
 const pip = () => `<div class="pip" role="img" aria-label="Spørsmål ${G.i + 1} av ${G.qs.length}">${G.qs.map((_, i) => ST(G.st[i] !== undefined ? 's' + G.st[i] : i === G.i ? 'n' : '')).join('')}</div>`;
 function sporr() {
   const x = q(); bom = []; if (x.bank) D.sett[x.id] = Date.now(); gem(); const kl = x.vb ? 'vb' : x.valg.every(v => v.length < 4) ? 'vn' : 'vt';
   vis('spor', `${pip()}<div class="sp inn">${x.fl ? FLAGG(x.fl) : x.b ? `<div class="bk">${J.bilde(x.b, 1)}</div>` : ''}<div class="qr">${J.stemme === false ? '' : `<button type="button" class="hoyt" data-x="hor" aria-label="Hør spørsmålet">${HO}</button>`}<div class="q${x.q.length < 18 && !x.b ? ' k' : ''}">${esc(x.q)}</div></div></div>
-<div class="${kl} inn" id="vlg">${x.valg.map((t, i) => `<button type="button" class="v" data-n="${i}">${x.vb ? J.bilde(x.vb[i]) : ''}${x.vb && x.vb[i].includes('*') ? '' : `<span>${esc(t)}</span>`}</button>`).join('')}</div><div class="bn" id="bn" role="status"></div>`);
+<div class="${kl} inn" id="vlg">${x.valg.map((t, i) => `<button type="button" class="v" data-n="${i}">${x.vb ? J.bilde(x.vb[i]) : ''}${J.tekst(x, i) && `<span>${esc(t)}</span>`}</button>`).join('')}</div><div class="bn" id="bn" role="status"></div>`);
   si(J.tale(x));
 }
 const ROS = ['Riktig!', 'Bra!', 'Kjempebra!', 'Flott!', 'Ja, det stemmer!', 'Supert!'];
 function svar(v) {
   if (side !== 'spor' || bom.includes(v)) return; const x = q(), b = M.querySelector(`[data-n="${v}"]`);
-  if (v !== x.r) { bom.push(v); b.classList.add('gal'); b.disabled = true; L.fx('feil'); if (bom.length < 3) { $('#bn').innerHTML = '<p>Ikke den. Prøv en gang til!</p>'; return si('Prøv en gang til.') } } else L.fx('rett');
+  if (v !== x.r) { bom.push(v); b.classList.add('gal'); b.disabled = true; L.fx('feil'); if (bom.length < 3) { $('#bn').innerHTML = '<p>Prøv igjen!</p>'; return si('Prøv igjen!') } } else L.fx('rett');
   /* riktig, eller bare det riktige igjen: vis det */
   const s = v === x.r ? 3 - bom.length : 0, ros = v === x.r ? ROS[Math.random() * (bom.length ? 2 : ROS.length) | 0] : 'Her er svaret'; G.st[G.i] = s; gem(); side = 'svar'; if (s) navigator.vibrate?.(40);
   M.querySelectorAll('[data-n]').forEach(e => { e.disabled = true; e.classList.add(+e.dataset.n === x.r ? 'rik' : 'gal') }); M.querySelector('.pip').outerHTML = pip();
-  $('#bn').innerHTML = `<b class="inn">${ros}${ST().repeat(s)}</b>${x.e ? `<p class="inn">${esc(x.e)}</p>` : ''}`; lest = Date.now(); const g = G, i = G.i, videre = ms => { if (G === g && G.i === i && side === 'svar') vent(ms, neste) };
+  $('#bn').innerHTML = `<b class="inn">${ros}${ST().repeat(s)}</b>${x.e && !(G.qs[G.i].l === 1 && D.o.les && L.paa && J.stemme) ? `<p class="inn">${esc(x.e)}</p>` : ''}`; lest = Date.now(); const g = G, i = G.i, videre = ms => { if (G === g && G.i === i && side === 'svar') vent(ms, neste) };
   if (D.o.les && L.paa && J.stemme !== false) setTimeout(() => { if (G === g && G.i === i && side === 'svar') si(`${ros} ${x.e || (x.vb ? '' : x.valg[x.r])}`, () => videre(900)) }, 350); else videre(1600 + (x.e || '').length * 60);
 }
 function neste() { if (side !== 'svar' || Date.now() - lest < 500) return; if (G.i + 1 < G.qs.length) { G.i++; sporr() } else slutt() }
@@ -68,11 +69,11 @@ function slutt() {
   const { lvl, qs, st } = G, s = st.reduce((a, b) => a + b, 0), maks = qs.length * 3, h = klistre(), ny = KL.filter(k => !h[k]), S = stj(); S[lvl] = (S[lvl] || 0) + s; lagre('forgejunior.stj', S);
   const k = ny.length ? ny[Math.random() * Math.min(12, ny.length) | 0] : null; if (k) { h[k] = 1; lagre('forgejunior.klistre', h) } G = null; delete D.runde; gem(); L.fx('seier');
   const opp = s >= maks * .9 && { j1: 'j2', j2: 'j3' }[lvl];
-  vis('slutt', `<div class="midt" style="padding:10px 0"><h1>${s >= maks * .8 ? 'Kjempebra!' : 'Bra jobba!'}</h1><div class="sum">${ST()}${s}</div><p class="mute">av ${maks} stjerner</p>${k ? `<div class="nyk">${J.bilde(k)}</div><p><strong>Nytt klistremerke: ${esc(k)}</strong></p>` : '<p>Du har alle klistremerkene!</p>'}</div>
-<div class="nede"><button class="go" data-nv="${lvl}">Spill igjen</button>${opp ? `<button data-nv="${opp}">Prøv ${NAVN[opp]}</button>` : ''}<button data-x="bok">Klistremerkene mine</button></div>`);
-  setTimeout(() => side === 'slutt' && si(`Bra jobba! Du fikk ${s} stjerner${k ? `, og et nytt klistremerke: ${k}` : ''}.`), 1300);
+  vis('slutt', `<div class="midt" style="padding:10px 0"><h1>${s >= maks * .8 ? 'Kjempebra!' : 'Bra jobba!'}</h1><div class="sum">${ST()}${s}</div><p class="mute">av ${maks} stjerner</p>${k ? `<div class="nyk">${J.bilde(k)}</div><p><strong>Nytt merke!</strong></p>` : '<p>Du har alle merkene!</p>'}</div>
+<div class="nede"><button class="go" data-nv="${lvl}">${SP}Spill</button>${opp ? `<button data-nv="${opp}">Prøv ${NAVN[opp]}</button>` : ''}<button class="mb" data-x="bok">${J.bilde('stjerne')}Mine merker</button></div>`);
+  setTimeout(() => side === 'slutt' && si(`Bra jobba! Du fikk ${s} stjerner${k ? `, og et nytt merke: ${k}` : ''}.`), 1300);
 }
-function bok() { const h = klistre(); vakt(); vis('bok', `<h1>Klistremerkene mine</h1><p class="mute" style="margin:0 0 12px">Du får et nytt for hver runde du spiller ferdig.</p><div class="ark">${KL.map(k => `<span class="${h[k] ? '' : 'm'}"${h[k] ? ` role="button" tabindex="0" data-si="${k}"` : ' aria-label="Ikke funnet ennå"'}>${J.bilde(k)}</span>`).join('')}</div>`) }
+function bok() { const h = klistre(); vakt(); vis('bok', `<h1>Mine merker</h1><p class="mute" style="margin:0 0 12px">Du får et nytt for hver runde.</p><div class="ark">${KL.map(k => `<span class="${h[k] ? '' : 'm'}"${h[k] ? ` role="button" tabindex="0" data-si="${k}"` : ' aria-label="Ikke funnet ennå"'}>${J.bilde(k)}</span>`).join('')}</div>`) }
 /* Tilbake fører alltid til startsiden, og runden blir lagret. Derfra ut til alle spillene. */
 const vakt = () => { if (!history.state?.v) history.pushState({ v: 1 }, '') };
 addEventListener('popstate', () => { if (side !== 'hjem') hjem() });

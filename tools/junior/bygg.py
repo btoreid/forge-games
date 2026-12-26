@@ -15,6 +15,7 @@ for r in linjer('sporsmal.txt'):
     assert l in (1, 2, 3) and len(w) == 3 and len({a, *w}) == 4 and (q, a) not in sett, r
     assert not b or har(b), f'mangler bilde: {b}'
     alle = all(har(x) for x in [a, *w]); assert l > 1 or alle or all(x.isdigit() for x in [a, *w]), f'nivå 1 uten bilde: {r}'
+    assert l != 2 or all(len(o) <= 8 for x in [a, *w] for o in x.split()) and max(map(len, [a, *w])) <= 14, f'for lange ord for 7–8 år: {r}'
     sett.add((q, a)); ut.append([l, c, q, a, w, e, b, int(alle and l < 3)])
 (LIVE / 'juniorbank.js').write_text('/* Laget av tools/junior/bygg.py. Bildene er Fluent Emoji fra Microsoft (MIT, se tools/junior/LISENS.txt) */\nconst JBILDER=' + json.dumps([b[:4] for b in bilder], ensure_ascii=False, separators=(',', ':')) +
     ';\nconst JBANK=' + json.dumps(ut, ensure_ascii=False, separators=(',', ':')) + '.map(([l,c,q,r,w,e,b,vb])=>({l,c,q,r,w,e,b,vb}));\n', encoding='utf-8')

@@ -1,5 +1,6 @@
 # nivå (1 = 5–6 år, 2 = 7–8 år, 3 = 9–10 år)|kategori|spørsmål|riktig svar|galt; galt; galt|forklaring
 # Et svar som heter det samme som et bilde i bilder.txt, vises med bildet på nivå 1 og 2. På nivå 1 må alle svar ha bilde eller være tall.
+# På nivå 2 kan ingen ord i svarene ha mer enn 8 bokstaver. På nivå 1 viser spillet bare ord på høyst 6 bokstaver under bildene.
 # «#ku» sist i spørsmålet viser et bilde over svarene. Forklaringen leses opp for barna: hold den kort.
 
 # ---------- 5–6 år ----------
@@ -116,10 +117,10 @@
 1|Eventyr|Hva pynter vi til jul?|juletre|kaktus; palme; rose|Juletreet får lys og stjerne.
 
 # ---------- 7–8 år ----------
-2|Dyr|Hvilket dyr er det raskeste på land?|geparden|elefanten; skilpadda; kua|Geparden kan løpe over 100 kilometer i timen.
+2|Dyr|Hvem løper fortest?|hest|gris; and; snegle|Hesten kan løpe over 60 kilometer i timen.
 2|Dyr|Hvilket dyr sover hele vinteren?|bjørn|rev; elg; ulv|Bjørnen går i hi om vinteren.
-2|Dyr|Hvilket av disse dyrene er en fugl?|pingvin|flaggermus; sommerfugl; bie|Pingvinen har fjær og legger egg, så den er en fugl.
-2|Dyr|Hvilket av disse dyrene er et insekt?|maur|edderkopp; snegle; meitemark|Insekter har seks bein. Edderkoppen har åtte.
+2|Dyr|Hvem er en fugl?|pingvin|hund; bie; mus|Pingvinen har fjær og legger egg, så den er en fugl.
+2|Dyr|Hvem har seks bein?|maur|hund; snegle; and|Mauren er et insekt, og insekter har seks bein.
 2|Dyr|Hvor mange bein har en edderkopp?|8|6; 4; 10|Alle edderkopper har åtte bein.
 2|Dyr|Hvor mange bein har en marihøne?#marihøne|6|4; 8; 10|Marihøna er et insekt, og insekter har seks bein.
 2|Dyr|Hva heter ungen til hunden?#hund|valp|kattunge; føll; kalv|Hundeungen heter valp.
@@ -130,49 +131,49 @@
 2|Dyr|Hva heter ungen til grisen?#gris|grisunge|valp; lam; kje|Grisungen kalles også spedgris når den er helt liten.
 2|Dyr|Hva spiser pandaen mest av?#panda|bambus|fisk; epler; gress|Pandaen spiser bambus mange timer hver dag.
 2|Dyr|Hva spiser kua?#ku|gress|fisk; mus; kjøtt|Kua er en planteeter.
-2|Dyr|Hvilket dyr er en planteeter?|sjiraff|løve; ulv; krokodille|Sjiraffen spiser blader fra høye trær.
+2|Dyr|Hvem spiser bare planter?|sjiraff|løve; ulv; ørn|Sjiraffen spiser blader fra høye trær.
 2|Dyr|Hvilket dyr er et rovdyr?|ulv|sau; elg; kanin|Et rovdyr jakter på andre dyr.
 2|Dyr|Hvilket dyr puster med gjeller?|hai|hval; delfin; sel|Haien er en fisk. De andre må opp til overflata for å puste.
-2|Dyr|Hva er det største dyret i verden?|blåhvalen|elefanten; sjiraffen; haien|Blåhvalen kan bli rundt 30 meter lang.
-2|Dyr|Hvilket dyr kan skifte farge?|kameleonen|hesten; kaninen; elgen|Kameleonen kan skifte farge på huden.
+2|Dyr|Hvem er størst i hele verden?|hval|løve; hest; bjørn|Blåhvalen er det største dyret som finnes.
+2|Dyr|Hvem kan bytte ham?#slange|slange|katt; ku; and|Slangen vokser ut av huden og får en ny under.
 2|Dyr|Hvor bor isbjørnen?|i Arktis|i ørkenen; i jungelen; på Sydpolen|Isbjørnen bor i nord, blant annet på Svalbard.
-2|Dyr|Hvor bor pingvinene?#pingvin|på den sørlige halvkula|på Nordpolen; i Sverige; på Svalbard|Isbjørner og pingviner møtes aldri i naturen.
-2|Dyr|Hva bruker flaggermusa for å finne fram i mørket?#flaggermus|lyd|lommelykt; lukt; varme|Den lager høye lyder og lytter til ekkoet.
-2|Dyr|Hvem samler på nøtter til vinteren?|ekornet|fisken; reven; kua|Ekornet gjemmer nøtter mange steder.
+2|Dyr|Hvor er det mange pingviner?#pingvin|i sør|i Norge; i Sverige; på månen|Ville pingviner bor på den sørlige halvkula.
+2|Dyr|Hva hjelper flaggermusa å finne fram i mørket?#flaggermus|lyd|lys; lukt; varme|Den lager høye lyder og lytter til ekkoet.
+2|Dyr|Hvem samler på nøtter?|ekornet|fisken; reven; kua|Ekornet gjemmer nøtter mange steder.
 2|Dyr|Hvor mange armer har en blekksprut som denne?#blekksprut|8|6; 5; 12|Åttearmet blekksprut har åtte armer.
-2|Dyr|Hva er skallet til skilpadda en del av?#skilpadde|skjelettet|huset; håret; tennene|Skallet er vokst sammen med ribbeina og ryggen.
+2|Dyr|Hva er skallet til skilpadda laget av?#skilpadde|bein|tre; glass; papir|Skallet er en del av skjelettet, med et lag av horn utenpå.
 2|Natur|Hvor mange årstider har vi?|4|2; 3; 6|Vår, sommer, høst og vinter.
 2|Natur|Hvilken årstid kommer etter vinteren?#snømann|våren|sommeren; høsten; jula|Om våren smelter snøen.
-2|Natur|Når mister bjørketreet bladene?|om høsten|om våren; om sommeren; på nyttårsaften|Først blir bladene gule, og så faller de av.
+2|Natur|Når mister bjørka bladene?|høst|vår; sommer; vinter|Først blir bladene gule, og så faller de av.
 2|Natur|Hva trenger planter for å vokse?|vann og lys|melk og sukker; snø og is; musikk|Plantene lager mat av vann, luft og lys.
 2|Natur|Hva blir vann til når det fryser?|is|damp; sand; olje|Vann fryser til is ved null grader.
 2|Natur|Hva blir vann til når det koker?|damp|is; snø; stein|Vann koker ved 100 grader.
-2|Natur|Hva kommer først når det er tordenvær?#lyn|lynet, så smellet|smellet, så lynet; regnbuen; månen|Lys går mye fortere enn lyd.
+2|Natur|Hva kommer først når det er torden?#lyn|lyn|smell; snø; sol|Lys går mye fortere enn lyd. Derfor ser vi lynet før vi hører smellet.
 2|Natur|Hvilken farge er øverst i regnbuen?#regnbue|rød|blå; grønn; gul|Rød er ytterst og fiolett er innerst.
-2|Natur|Hva går jorda rundt?#jordkloden|sola|månen; Mars; Nordstjerna|Det tar ett år å gå rundt sola.
+2|Natur|Hva går jorda rundt?#jordkloden|sola|månen; Mars; Saturn|Det tar ett år å gå rundt sola.
 2|Natur|Hva går rundt jorda?#jordkloden|månen|sola; Mars; Saturn|Månen bruker omtrent en måned på en runde.
 2|Natur|Hva heter planeten vi bor på?|jorda|Mars; Venus; Jupiter|Vi bor på jorda, den tredje planeten fra sola.
 2|Natur|Hvilken planet er kjent for ringene sine?#Saturn|Saturn|Mars; Venus; Merkur|Ringene til Saturn er mest is og stein.
 2|Natur|Hva kommer ut av en vulkan?#vulkan|lava|melk; snø; sand|Lava er smeltet stein.
-2|Natur|Hva heter det grønne vi går på i skogen, som er mykt og ofte fuktig?|mose|asfalt; tang; teppe|Mose har ikke røtter som andre planter.
-2|Natur|Hvilken sopp er giftig?#sopp|rød fluesopp|kantarell; sjampinjong; steinsopp|Rød fluesopp har hvite prikker. Spis aldri sopp uten en voksen som kan sopp.
+2|Natur|Hva er mykt og grønt og vokser på bakken i skogen?|mose|asfalt; tang; sand|Mose har ikke røtter som andre planter.
+2|Natur|Kan du spise denne soppen?#sopp|nei|ja; bare rå; bare stekt|Rød fluesopp er giftig. Spis aldri sopp uten en voksen som kan sopp.
 2|Mat|Hva er brød laget av?#brød|mel|sand; ost; poteter|Mel er malt korn.
-2|Mat|Hva lager vi av poteter?#potet|pommes frites|sjokolade; ost; brunost|Pommes frites er poteter kuttet i staver og stekt.
+2|Mat|Hva lager vi av poteter?#potet|chips|ost; brød; is|Chips er tynne skiver av potet.
 2|Mat|Hva er rosiner?|tørkede druer|tørkede epler; små plommer; sorte bønner|Druer som tørker, blir til rosiner.
 2|Mat|Hva blir popkorn laget av?#popkorn|mais|ris; poteter; havre|Maiskornet sprekker når det blir varmt.
 2|Mat|Hvilken av disse er en grønnsak?|brokkoli|eple; banan; jordbær|Brokkoli er en grønnsak.
 2|Mat|Hvilken av disse er en frukt?|pære|gulrot; potet; brokkoli|Pæra vokser på et tre.
-2|Mat|Hva slags mat spiser mange på 17. mai?|is og pølser|pinnekjøtt; lutefisk; ribbe|På 17. mai er det is og pølser mange steder.
+2|Mat|Hva spiser mange barn på 17. mai?|is|ribbe; grøt; suppe|Hurra for 17. mai!
 2|Mat|Hvor kommer honningen fra?#honning|bier|maur; kuer; trær|Bier lager honning av nektar.
 2|Mat|Hva er ost laget av?#ost|melk|mel; egg; smør|Det trengs omtrent ti liter melk til en kilo gulost.
 2|Kroppen|Hvor mange fingre har de fleste på begge hender til sammen?#hånd|10|8; 5; 12|Fem på hver hånd blir ti.
 2|Kroppen|Hva pumper blodet rundt i kroppen?|hjertet|hjernen; magen; lungene|Hjertet slår omtrent 100 000 ganger om dagen.
 2|Kroppen|Hva tenker vi med?|hjernen|hjertet; magen; knærne|Hjernen styrer hele kroppen.
 2|Kroppen|Hva puster vi med?|lungene|magen; nyrene; hjernen|Lungene tar oksygen fra lufta.
-2|Kroppen|Hva kaller vi de første tennene vi får?#tann|melketenner|visdomstenner; jeksler; hoggtenner|Barn har vanligvis 20 melketenner.
-2|Kroppen|Hva heter fingeren ved siden av tommelen?#hånd|pekefinger|langfinger; ringfinger; lillefinger|Vi peker med pekefingeren.
-2|Kroppen|Hvor ofte bør vi pusse tennene?#tannbørste|to ganger om dagen|en gang i uka; bare på lørdager; en gang i måneden|Morgen og kveld.
-2|Kroppen|Hva heter alle beina i kroppen til sammen?#knokkel|skjelettet|huden; musklene; ryggsekken|Skjelettet holder kroppen oppe.
+2|Kroppen|Hva skjer med de første tennene dine?#tann|de faller ut|de blir blå; de synger; de smelter|Barn har vanligvis 20 melketenner.
+2|Kroppen|Hvor mange tommeler har du?|2|1; 5; 10|En på hver hånd.
+2|Kroppen|Når bør vi pusse tennene?#tannbørste|hver dag|hver uke; hver jul; aldri|To ganger om dagen, morgen og kveld.
+2|Kroppen|Hva er inni armen din?#knokkel|bein|stein; tre; plast|Alle beina i kroppen heter skjelettet.
 2|Kroppen|Hvor sitter kneet?|midt på beinet|på armen; på halsen; i ansiktet|Kneet gjør at beinet kan bøyes.
 2|Bokstaver|Hvor mange bokstaver er det i det norske alfabetet?|29|26; 24; 32|Engelsk har 26. Vi har æ, ø og å i tillegg.
 2|Bokstaver|Hvilken bokstav er den siste i alfabetet?|Å|Z; Ø; A|Alfabetet slutter med æ, ø, å.
@@ -199,17 +200,17 @@
 2|Hverdag|Hvor mange timer er det i et døgn?#klokke|24|12; 10; 60|Et døgn er en hel dag og en hel natt.
 2|Hverdag|Hvor mange minutter er det i en time?#klokke|60|100; 24; 30|En halv time er 30 minutter.
 2|Hverdag|Hvilken farge har mannen på trafikklyset når du kan gå?|grønn|rød; gul; blå|Se deg likevel for før du går.
-2|Hverdag|Hva betyr dette skiltet?#stoppskilt|stopp|kjør fort; her er det is; parkering|Biler må stoppe helt ved dette skiltet.
+2|Hverdag|Hva betyr dette skiltet?#stoppskilt|stopp|kjør; løp; hopp|Biler må stoppe helt ved dette skiltet.
 2|Hverdag|Hvilket nummer ringer du når det brenner?#brannbil|110|113; 112; 100|110 er brann, 112 er politi og 113 er ambulanse.
 2|Hverdag|Hvilken farge får du når du blander blått og gult?|grønn|rød; lilla; oransje|Blå og gul maling blir grønn.
 2|Hverdag|Hvilken farge får du når du blander rødt og gult?|oransje|grønn; lilla; blå|Rød og gul maling blir oransje.
 2|Hverdag|Hvilken farge får du når du blander rødt og hvitt?|rosa|brun; oransje; grå|Litt rødt i hvit maling blir rosa.
 2|Hverdag|Hva trekker en magnet til seg?#magnet|jern|tre; papir; plast|Prøv med en binders.
-2|Hverdag|Hva viser et kompass?#kompass|hvor nord er|hva klokka er; hvor varmt det er; hvor fort du går|Nåla peker mot nord.
-2|Hverdag|Hva slår smeden på ambolten med?|hammer|sag; øks; skiftenøkkel|Smeden former varmt jern med hammeren.
+2|Hverdag|Hva viser et kompass?#kompass|nord|klokka; varme; vekt|Nåla peker mot nord.
+2|Hverdag|Hva slår smeden med?|hammer|sag; øks; stige|Smeden former varmt jern med hammeren.
 2|Hverdag|Hva sager vi planker med?|sag|hammer; skrujern; stige|Saga har skarpe tenner.
-2|Norge|Hva heter hovedstaden i Norge?|Oslo|Bergen; Trondheim; Stavanger|Oslo er den største byen i Norge.
-2|Norge|Hvilke farger har det norske flagget?|rødt, hvitt og blått|gult og blått; rødt og hvitt; grønt og hvitt|Rødt, med et blått kors med hvit kant.
+2|Norge|Hva heter hovedstaden i Norge?|Oslo|Bergen; Bodø; Hamar|Oslo er den største byen i Norge.
+2|Norge|Hvilken farge er ikke i det norske flagget?|gul|rød; hvit; blå|Flagget er rødt, hvitt og blått.
 2|Norge|Når er Norges nasjonaldag?|17. mai|24. desember; 1. januar; 31. oktober|17. mai 1814 fikk Norge sin egen grunnlov.
 2|Norge|Hva heter myntene og pengene vi bruker i Norge?|kroner|euro; dollar; pund|Det er 100 øre i en krone.
 2|Norge|Hvilket land er rett øst for Norge?|Sverige|Danmark; Island; Spania|Grensa mot Sverige er over 1600 kilometer lang.
@@ -218,19 +219,19 @@
 2|Eventyr|Hva mistet Askepott på trappa?|skoen|ringen; krona; veska|Prinsen lette til han fant den som skoen passet til.
 2|Eventyr|Hvem lurte Rødhette?|ulven|reven; bjørnen; trollet|Ulven kledde seg ut som bestemor.
 2|Eventyr|Hvor mange dverger bodde Snøhvit hos?|7|5; 3; 10|De sju dvergene jobbet i gruva.
-2|Eventyr|Hva var huset til heksa i Hans og Grete laget av?|kaker og godteri|stein; is; halm|Barna fant huset dypt inne i skogen.
+2|Eventyr|Hva var huset til heksa i Hans og Grete laget av?|kake|stein; is; tre|Barna fant huset dypt inne i skogen.
 2|Eventyr|Hva skjer med trollene i eventyrene når sola står opp?#sol|de sprekker|de sovner; de vokser; de synger|Troll tåler ikke sollys. Da sprekker de og blir til stein.
 2|Musikk og sport|Hvilket instrument har tangenter?|piano|gitar; tromme; fløyte|Et vanlig piano har 88 tangenter.
 2|Musikk og sport|Hvilket instrument slår vi på?|tromme|fiolin; trompet; gitar|Tromma lager lyd når vi slår på den.
 2|Musikk og sport|Hvilket instrument blåser vi i?|trompet|piano; gitar; tromme|Leppene får lufta i trompeten til å svinge.
 2|Musikk og sport|Hvilket instrument spiller vi på med bue?|fiolin|gitar; fløyte; tromme|Buen strykes over strengene.
-2|Musikk og sport|Hvor mange spillere har et fotballag på banen i en vanlig kamp?#fotball|11|7; 9; 15|Voksne spiller 11 mot 11. Barn er ofte færre.
+2|Musikk og sport|Hvor mange er på hvert lag i en fotballkamp?#fotball|11|7; 9; 15|Voksne spiller 11 mot 11. Barn er ofte færre.
 2|Musikk og sport|Hvem har lov til å ta ballen med hendene i fotball?#fotball|keeperen|spissen; dommeren; alle|Keeperen kan bruke hendene i sitt eget straffefelt.
-2|Musikk og sport|Hva har vi på beina når vi går i løypa om vinteren?|ski|rulleskøyte; sko; støvel|Det sies at nordmenn er født med ski på beina.
+2|Musikk og sport|Hva har vi på beina når vi går i løypa om vinteren?|ski|sko; støvel; sokker|Det sies at nordmenn er født med ski på beina.
 2|Former|Hvor mange hjørner har en trekant?#trekant|3|4; 5; 2|Tre hjørner og tre sider.
 2|Former|Hvor mange sider har en sekskant?#sekskant|6|5; 8; 4|Bikaka til biene er full av sekskanter.
-2|Former|Hva heter denne formen?#rektangel|rektangel|sirkel; trekant; sekskant|Et rektangel har fire rette hjørner.
-2|Former|Hva heter denne formen?#sirkel|sirkel|kvadrat; trekant; rektangel|Sirkelen er helt rund.
+2|Former|Hvor mange sider har denne formen?#rektangel|4|3; 5; 6|Formen heter rektangel. Den har fire sider.
+2|Former|Hva heter denne formen?#sirkel|sirkel|trekant; firkant; stjerne|Sirkelen er helt rund.
 2|Former|Hvor mange prikker er det til sammen på en vanlig terning?#terning|21|12; 18; 36|1 + 2 + 3 + 4 + 5 + 6 = 21.
 
 # ---------- 9–10 år ----------

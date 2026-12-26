@@ -39,8 +39,8 @@ const JUNIOR = (() => {
       pluss() { const a = rnd(1, 3), b = rnd(1, 2); return tall({ q: `Hva er ${a} + ${b}?`, c: 'Tall', e: `${a} + ${b} = ${a + b}` }, a + b, 1, 1) },
     },
     2: {
-      les() { const g = en(GR), l = av(g).filter(x => x.n.length < 11), a = en(l); return bb({ q: 'Hva er dette?', c: 'Les', b: a.n, e: '' }, a, andre(a, l), false) },
-      bokstav() { const l = av('dyr', 'mat', 'kjøretøy', 'ting').filter(x => x.n.length < 11), a = en(l), s = a.n[0]; return bb({ q: `Hvilket ord begynner på ${s.toUpperCase()}?`, c: 'Bokstaver', e: '' }, a, bland(l.filter(x => x.n[0] !== s)).slice(0, 3)) },
+      les() { const kort = g => av(g).filter(x => x.n.length < 8), g = en(GR.filter(g => kort(g).length > 3)), l = kort(g), a = en(l); return bb({ q: 'Hva er dette?', c: 'Les', b: a.n, e: '' }, a, andre(a, l), false) },
+      bokstav() { const l = av('dyr', 'mat', 'kjøretøy', 'ting').filter(x => x.n.length < 8), a = en(l), s = a.n[0]; return bb({ q: `Hvilket ord begynner på ${s.toUpperCase()}?`, c: 'Bokstaver', e: '' }, a, bland(l.filter(x => x.n[0] !== s)).slice(0, 3)) },
       mangler() { const a = en(av('dyr', 'mat', 'kjøretøy').filter(x => /^[a-zæøå]{3,7}$/.test(x.n))), i = rnd(0, a.n.length - 1), r = a.n[i].toUpperCase(), vok = 'AEIOUYÆØÅ', L = [...(vok.includes(r) ? vok : 'BDFGHJKLMNPRSTV')].filter(x => x !== r), ord = [...a.n.toUpperCase()].map((x, j) => j === i ? '_' : x).join(' '); return bv({ q: `Hvilken bokstav mangler? ${ord}`, t: 'Hvilken bokstav mangler?', c: 'Bokstaver', b: a.n, e: a.n.toUpperCase() }, r, bland(L).slice(0, 3)) },
       pluss() { const a = rnd(2, 12), b = rnd(2, Math.min(9, 20 - a)); return tall({ q: `Hva er ${a} + ${b}?`, c: 'Tall', e: `${a} + ${b} = ${a + b}` }, a + b, 1) },
       minus() { const a = rnd(5, 18), b = rnd(1, Math.min(9, a - 1)); return tall({ q: `Hva er ${a} − ${b}?`, c: 'Tall', e: `${a} − ${b} = ${a - b}` }, a - b, 1) },
@@ -59,6 +59,9 @@ const JUNIOR = (() => {
     },
   };
   const VEKT = { finn: 2.2, tell: 1.6, les: 1.6, flagg: 1.6, gange: 1.6 };
+
+  /* Teksten på et svar. De yngste kan ikke lese lange ord, så der står det bare korte ord under bildene, og ellers bare bildet */
+  const tekst = (x, i) => x.vb && (x.vb[i].includes('*') || x.l === 1 && x.valg.some(v => v.length > 6)) ? '' : x.valg[i];
 
   /* Et spørsmål fra banken, med svarene i tilfeldig rekkefølge. Tall sorteres. */
   function fraBank(b) {
@@ -96,5 +99,5 @@ const JUNIOR = (() => {
   }
   /* Det som skal leses: spørsmålet, og svarene når de er ord uten bilder */
   const tale = x => (x.t || x.q) + (x.valg && !x.vb && !x.valg.every(v => /^(\d+|.)$/.test(v)) && !/^Hva er dette/.test(x.q) ? ' ' + x.valg.slice(0, 3).join(', ') + ' eller ' + x.valg[3] + '?' : '');
-  return { NIVAA, trekk, bilde, si, ti, tale, LAG, fraBank, B, get stemme() { return S ? stemme ? true : lastet ? false : null : false } };
+  return { NIVAA, trekk, bilde, si, ti, tale, LAG, fraBank, tekst, B, get stemme() { return S ? stemme ? true : lastet ? false : null : false } };
 })();
