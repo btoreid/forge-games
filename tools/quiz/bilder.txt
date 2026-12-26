@@ -1,0 +1,201 @@
+# Bildespørsmål til ForgeQuiz: bilde|nivå|spørsmål|riktig|galt|galt|galt|forklaring. Bildene og opphavet står i bildekilder.tsv.
+@Dyr
+b0d5280d7|2|Hvilket dyr er dette?|Okapi|Sebra|Bongo|Gnu|Den er i slekt med sjiraffen, selv om stripene ligner på en sebra.
+b34cdfe61|2|Hvilket dyr er dette?|Aksolotl|Olm|Lungefisk|Slimål|Det er en salamander fra Mexico. Mister den et bein, vokser det ut igjen.
+b91db488d|1|Hvilket dyr er dette?|Beltedyr|Skjelldyr|Maurpinnsvin|Landskilpadde|Skallet er av bein, dekket av horn.
+bacd5da5f|1|Hvilket dyr er dette?|Dovendyr|Lemur|Koala|Vaskebjørn|Den henger det meste av livet i trærne i Mellom- og Sør-Amerika.
+b75bc789c|2|Hvilket dyr er dette?|Tapir|Maursluker|Dvergflodhest|Villsvin|De nærmeste slektningene er hest og neshorn.
+bb05b76a4|1|Hvilket dyr er dette?|Kapybara|Bever|Marsvin|Murmeldyr|Den er verdens største gnager.
+b0238b89d|2|Hvilket dyr er dette?|Sjøku|Hvalross|Sel|Nise|Den beiter på vannplanter, og er i slekt med elefanten.
+bf50dd260|1|Hvilken fugl er dette?|Lunde|Alke|Lomvi|Tukan|Den fargerike delen av nebbet felles etter hekketida.
+b3429369b|2|Hvilken fugl er dette?|Neshornfugl|Tukan|Pelikan|Gribb|Hos mange arter murer hunnen seg inne i et hult tre mens hun ruger.
+b2f1fe492|2|Hvilken fugl er dette?|Kasuar|Emu|Struts|Påfugl|Den kan ikke fly, og har en lang og skarp klo på hver fot.
+beeab5149|1|Hvilket insekt er dette?|Kneler|Gresshoppe|Vandrende pinne|Øyenstikker|Den fanger byttet med forbeina, som den holder foldet.
+b22e9a547|1|Hvilket insekt er dette?|Vandrende pinne|Kneler|Stankelbein|Maurløve|Den står stille om dagen og ligner på en kvist.
+b31ef396e|3|Hvilket dyr er dette?|Nautilus|Eremittkreps|Kongesnegl|Ammonitt|Den er i slekt med blekksprutene. Ammonittene ligner, men døde ut sammen med dinosaurene.
+ba33cd6ed|2|Hvilket dyr er dette?|Vombat|Koala|Bever|Kapybara|Den australske graveren er kjent for å bæsje terninger.
+b12d27799|2|Hvilket dyr er dette?|Tasmansk djevel|Jerv|Grevling|Vombat|Den er det største rovpungdyret som lever i dag.
+b0d2e04cc|1|Hvilket dyr er dette?|Surikat|Ilder|Murmeldyr|Præriehund|Noen i flokken står vakt mens de andre leter etter mat.
+bdda90a67|2|Hvilket dyr er dette?|Maurpinnsvin|Pinnsvin|Hulepinnsvin|Maursluker|Det er et pattedyr som legger egg, slik nebbdyret gjør.
+b7014d47f|3|Hvilket dyr er dette?|Kvokka|Vombat|Murmeldyr|Kapybara|Pungdyret lever vest i Australia, særlig på øya Rottnest.
+b76408f63|1|Hvilket dyr er dette?|Rødpanda|Vaskebjørn|Rev|Lemur|Den spiser mest bambus, men er ikke nær slekt med kjempepandaen.
+bdaacc47b|2|Hvilket dyr er dette?|Vaskebjørn|Mårhund|Grevling|Rødpanda|Den kommer fra Nord-Amerika, og kjenner på maten med forpotene.
+bd046e49a|1|Hvilket dyr er dette?|Gaupe|Karakal|Villkatt|Serval|Gaupa er det eneste ville kattedyret i Norge.
+b64eb210c|2|Hvilket dyr er dette?|Alpakka|Lama|Dromedar|Angorageit|Den er mindre enn lamaen, og holdes for den myke ullas skyld.
+b3d43bdf8|1|Hvilket dyr er dette?|Hvalross|Elefantsel|Sjøløve|Sjøku|Både hanner og hunner har støttenner.
+baa144dc5|2|Hvilken fugl er dette?|Emu|Struts|Kasuar|Kalkun|Den står i riksvåpenet til Australia sammen med en kenguru.
+b879cd858|1|Hvilket dyr er dette?|Kameleon|Leguan|Gekko|Salamander|Den kan bevege øynene hver for seg.
+b9d798f58|1|Hva slags dyr er dette?|Fisk|Krepsdyr|Reptil|Bløtdyr|Sjøhesten er en fisk som svømmer oppreist.
+b466679f5|1|Hva er dette?|Kråkebolle|Sjøanemone|Korall|Sjøpølse|Den er i slekt med sjøstjernene.
+bf3ba2744|1|Hvilket dyr er dette?|Stinkdyr|Grevling|Jerv|Ilder|Det spruter en illeluktende væske mot den som truer det.
+bedf1b23b|1|Hvilket dyr er dette?|Grevling|Vaskebjørn|Stinkdyr|Jerv|Den bor i hi som kan brukes i mange generasjoner.
+b624261d1|1|Hvilket dyr er dette?|Lemur|Vaskebjørn|Gibbon|Surikat|Lemurene lever vilt bare på Madagaskar.
+b177df97f|1|Hvilket dyr er dette?|Hyene|Sjakal|Afrikansk villhund|Leopard|Den er nærmere i slekt med katter enn med hunder.
+b60b15292|2|Hvilket dyr er dette?|Murmeldyr|Bever|Kapybara|Lemen|Det sover gjennom hele vinteren.
+b08f62301|3|Hvilket dyr er dette?|Oryks|Gaselle|Gnu|Steinbukk|Antilopen lever i tørre strøk og klarer seg lenge uten å drikke.
+bcb7d39eb|2|Hvilket dyr er dette?|Steinbukk|Gemse|Moskus|Elgokse|Den klatrer i bratte fjell, blant annet i Alpene.
+b438b8b66|3|Hvilket dyr er dette?|Serval|Gepard|Leopard|Jaguar|Den afrikanske katten har lange bein og store ører, og hopper høyt etter byttet.
+b242082ba|3|Hvilket dyr er dette?|Karakal|Gaupe|Puma|Serval|Den kjennes på de lange, svarte øretuppene.
+b22fc7412|2|Hvilken fugl er dette?|Isfugl|Kolibri|Blåmeis|Bieter|Den stuper ned i vannet etter småfisk.
+b9507e90a|2|Hvilken fugl er dette?|Hærfugl|Nøtteskrike|Hakkespett|Kakadue|Den reiser fjærtoppen når den blir skremt eller lander.
+b99dceda3|2|Hvilken fugl er dette?|Skjestork|Flamingo|Ibis|Trane|Den sveiper det flate nebbet fram og tilbake i vannet etter mat.
+b2b498047|3|Hvilken fugl er dette?|Treskonebb|Pelikan|Marabustork|Hegre|Den lever i sumper i Afrika og kan stå helt stille lenge.
+b9ff771a7|2|Hvilken fugl er dette?|Tårnugle|Snøugle|Hubro|Kattugle|Det hjerteformede ansiktet leder lyden inn til ørene.
+b62ac34b4|3|Hva er dette?|Sjøpølse|Korall|Nakensnegl|Svamp|Den er i slekt med sjøstjerner og kråkeboller.
+b0acb5836|3|Hvilket dyr er dette?|Dolkhale|Eremittkreps|Rokke|Skilpadde|Blodet er blått. Dyret er nærmere i slekt med edderkopper enn med krabber.
+b60736c2f|1|Hvilket dyr er dette?|Eremittkreps|Strandkrabbe|Hummer|Reke|Den flytter inn i tomme sneglehus, og bytter til et større når den vokser.
+b0cfb4143|2|Hvilket dyr er dette?|Murene|Steinbit|Sjøslange|Breiflabb|Den er en fisk, og har et ekstra sett kjever nede i svelget.
+be83ff3c0|1|Hvilket dyr er dette?|Havoter|Sel|Bever|Sjøløve|Den bruker steiner til å knuse skjell.
+bfc00b0af|1|Hvilket dyr er dette?|Bison|Moskus|Yak|Vannbøffel|Den er det største landdyret i Nord-Amerika.
+b512afba8|1|Hvilken fugl er dette?|Pelikan|Stork|Albatross|Svane|Posen under nebbet brukes som håv.
+@Mat og drikke
+bea2fafcd|1|Hvilken frukt er dette?|Dragefrukt|Pasjonsfrukt|Fiken|Litchi|Den vokser på en kaktus.
+b0dbf3422|2|Hvilken frukt er dette?|Rambutan|Litchi|Durian|Kastanje|Navnet kommer av det malayiske ordet for hår.
+b2ef0f199|2|Hvilken frukt er dette?|Litchi|Rambutan|Mangostan|Jordbærguava|Skallet er sprøtt og kjøttet hvitt og saftig.
+ba7471abb|2|Hvilken frukt er dette?|Durian|Jackfrukt|Rambutan|Ananas|Den lukter så sterkt at den er forbudt på mange hoteller.
+bf6446580|2|Hva heter denne frukten?|Karambola|Tamarillo|Kiwano|Physalis|Den kalles også stjernefrukt.
+bb5a9906a|3|Hvilken frukt er dette?|Kiwano|Pasjonsfrukt|Papaya|Karambola|Den kalles også hornmelon, og er i slekt med agurken.
+b0cc73423|3|Hvilken frukt er dette?|Jackfrukt|Durian|Papaya|Vannmelon|Det er den største frukten som vokser på trær.
+bb2757e98|2|Hvilken frukt er dette?|Persimon|Tomat|Nektarin|Mandarin|Den kalles også kaki eller sharon.
+b7f3bc845|3|Hvilken frukt er dette?|Kvede|Guava|Pomelo|Mango|Den er for hard og sur til å spises rå, men god i gelé.
+b72dd7d23|1|Hvilken frukt er dette?|Papaya|Mango|Avokado|Guava|De svarte frøene smaker litt av pepper.
+b277b6330|3|Hvilken frukt er dette?|Physalis|Kumkvat|Plomme|Stikkelsbær|Hvert bær vokser inne i et tørt, tynt hylster.
+be5501eea|2|Hvilken frukt er dette?|Kumkvat|Sitron|Physalis|Aprikos|Den lille sitrusfrukten spises med skallet på.
+b43a7cee9|2|Hvilken frukt er dette?|Pomelo|Grapefrukt|Honningmelon|Kvede|Den er den største sitrusfrukten.
+baa24b37f|1|Hvilken frukt er dette?|Pasjonsfrukt|Fiken|Granateple|Guava|
+b79383a75|3|Hvilken frukt er dette?|Mangostan|Plomme|Litchi|Fiken|Bare det hvite i midten spises.
+b4a012e48|1|Hvilken grønnsak er dette?|Fennikel|Stangselleri|Purre|Løk|Den smaker mildt av anis.
+b2a8b2cbe|2|Hvilken grønnsak er dette?|Romanesco|Rosenkål|Artisjokk|Grønnkål|Hver topp er bygd opp av små kopier av seg selv.
+bc14d028b|3|Hvilken grønnsak er dette?|Knutekål|Kålrot|Nepe|Rødbete|Knollen er en oppsvulmet stilk som vokser over bakken.
+bff487ac1|2|Hvilken grønnsak er dette?|Okra|Sukkererter|Squash|Sylteagurk|Den gjør gryteretter tykkere, som i gumbo.
+b12fd86be|3|Hva er dette?|Gurkemeie|Ingefær|Jordskokk|Pepperrot|Den gir karri den gule fargen.
+b2993625a|1|Hvilken grønnsak er dette?|Pastinakk|Kålrot|Nepe|Asparges|
+b635562ad|1|Hva er dette?|Rabarbra|Rødbete|Stangselleri|Rød asparges|Stilkene kan spises, men bladene er giftige.
+b183a8c60|1|Hva er dette?|Artisjokk|Kongle|Rosenkål|Romanesco|Det er en blomsterknopp som spises før den åpner seg.
+b6ba0ad51|1|Hvilken frukt er dette?|Granateple|Pasjonsfrukt|Blodappelsin|Fiken|
+b119d6e37|1|Hvilken frukt er dette?|Fiken|Plomme|Daddel|Mangostan|
+b5d5bdac7|2|Hva lager man av frøene i denne frukten?|Sjokolade|Kaffe|Karri|Lakris|Det er en kakaofrukt, og frøene kalles kakaobønner.
+be24c767c|3|Hvilket krydder er dette, før det tørkes?|Vanilje|Kardemomme|Kanel|Tamarind|Vaniljen er frukten til en orkidé.
+b6173fd3c|1|Hvilket krydder er dette?|Stjerneanis|Nellik|Muskat|Kardemomme|
+bb18cd144|2|Hvilket krydder er dette?|Kardemomme|Fennikel|Laurbær|Kapers|Det er de små frøene inni som brukes i hveteboller.
+bb166c14f|3|Hvilket krydder får vi av denne frukten?|Muskat|Kanel|Nellik|Vanilje|Frøet er muskatnøtten. Det røde nettet rundt er også et krydder.
+b5e891cb7|3|Hvilken nøtt vokser nederst på disse fruktene?|Cashew|Mandel|Pistasj|Valnøtt|Én nøtt henger under hver frukt.
+b091b7fdb|2|Hva brukes denne planten mest til?|Å gi smak til øl|Å farge klær|Å lage parfyme|Å lage papir|Det er humle, som gir ølet den bitre smaken.
+be21651e0|1|Hvilken sopp er dette?|Kantarell|Steinsopp|Fluesopp|Morkel|Den kalles skogens gull.
+b69519a79|2|Hvilken sopp er dette?|Morkel|Trøffel|Kantarell|Steinsopp|
+b97723923|2|Hva er dette?|Trøffel|Sjokoladekake|Søtpotet|Valnøtt|Soppen vokser under bakken, og letes opp med hunder.
+b4499bb9f|2|Hva heter denne skotske retten?|Haggis|Shepherd’s pie|Fish and chips|Black pudding|Den lages av innmat fra sau, løk og havre.
+b5bbbd49d|1|Hva heter denne retten?|Paella|Risotto|Lasagne|Biryani|Den kommer fra området rundt Valencia i Spania.
+b253576e9|2|Hva heter denne kaka?|Baklava|Tiramisu|Cannoli|Churros|Den lages av tynne lag med deig, nøtter og sukkerlake.
+bf318e195|1|Hva heter disse franske kakene?|Macarons|Madeleines|Eclairs|Profiteroles|De lages av mandelmel, eggehvite og sukker.
+be6e68253|1|Hva lager man i denne?|Kaffe|Popkorn|Risgrøt|Ostesaus|Det er en mokkakanne. Vannet presses opp gjennom kaffen.
+b52c6a507|2|Hvilken rett lager man i denne?|Fondue|Paella|Gulasj|Lasagne|Navnet kommer av det franske ordet for smeltet.
+@Musikk
+b3121402e|2|Hvilket instrument er dette?|Didgeridoo|Alpehorn|Vuvuzela|Fagott|Urfolk i Australia lager det av trestammer som termitter har hult ut.
+b2fe3d17c|2|Hvilket instrument er dette?|Sitar|Banjo|Balalaika|Lutt|Den kommer fra India, og George Harrison spilte den på flere Beatles-låter.
+b1264a02d|1|Hvilket instrument er dette?|Balalaika|Mandolin|Banjo|Sitar|Den russiske balalaikaen har tre strenger.
+beeb20b37|2|Hvilket instrument er dette?|Mandolin|Ukulele|Banjo|Balalaika|Den har åtte strenger, stemt i par.
+bcb80042e|3|Hvilket instrument er dette?|Lutt|Banjo|Bratsj|Sitar|Den var svært populær i Europa på 1500-tallet.
+b390315b5|1|Hvilket instrument er dette?|Panfløyte|Blokkfløyte|Sekkepipe|Xylofon|
+bf8ad222a|3|Hvilket instrument er dette?|Marimba|Cembalo|Harmonium|Hackbrett|Den ligner på en xylofon, men er større og har en mykere klang.
+ba6ae3bf6|2|Hvilket instrument er dette?|Pauke|Skarptromme|Tamburin|Gong|Den kan stemmes, så den spiller bestemte toner.
+b668dc327|1|Hvilket instrument er dette?|Tamburin|Gong|Banjo|Cymbal|
+b24679d0b|1|Hva brukes disse til?|Å spille musikk|Å pynte juletreet|Å stampe poteter|Å oppbevare krydder|Det er maracas, som ristes i takt.
+b31ee6474|2|Hvilket instrument er dette?|Bongotrommer|Pauker|Skarptrommer|Tamburiner|De kommer fra Cuba og spilles med hendene.
+b42cb5b2f|3|Hvilket instrument er dette?|Djembe|Pauke|Skarptromme|Stortromme|Den kommer fra Vest-Afrika og spilles med hendene.
+baeacdeec|2|Hvilket instrument er dette?|Fagott|Obo|Klarinett|Tverrfløyte|Røret er over to meter langt, men brettet dobbelt.
+b0dc1044c|2|Hvilket instrument er dette?|Klarinett|Fagott|Tverrfløyte|Saksofon|
+be3712962|1|Hvilket instrument er dette?|Alpehorn|Didgeridoo|Vuvuzela|Trombone|Gjeterne brukte det til å gi beskjed fra fjell til fjell.
+bce17098e|2|Hvilket instrument er dette?|Tuba|Trompet|Trombone|Saksofon|Dette er en sousafon, en tuba som bæres over skulderen.
+b0c718f99|1|Hvilket instrument er dette?|Trekkspill|Munnspill|Sekkepipe|Cembalo|
+b627fbece|1|Hvilket instrument er dette?|Harpe|Siter|Cembalo|Lutt|
+b63df4c05|2|Hvilket instrument er dette?|Cembalo|Flygel|Kirkeorgel|Trekkspill|Strengene klimpres. I et piano blir de slått på.
+b6eb3a988|2|Hvilket instrument er dette?|Valthorn|Tuba|Trompet|Saksofon|
+b9355294e|1|Hvilket instrument er dette?|Trombone|Trompet|Tuba|Valthorn|Man skifter tone ved å skyve et rør ut og inn.
+b2d745c32|2|Hvilken gruppe hører dette instrumentet til?|Treblåsere|Messingblåsere|Strykere|Slagverk|Saksofonen er av messing, men lyden lages med et rørblad.
+bb1debe08|3|Hvilket instrument er dette?|Hackbrett|Harpe|Lutt|Balalaika|Man slår på strengene med to små klubber.
+bf8f25e19|2|Hvilket instrument er dette?|Melodika|Trekkspill|Cembalo|Synthesizer|Man blåser i den mens man spiller på tangentene.
+b68cea4da|1|Hvilket instrument er dette?|Munnspill|Panfløyte|Trekkspill|Okarina|
+b5925add2|1|Hvilket instrument er dette?|Ukulele|Banjo|Mandolin|Balalaika|Den har fire strenger og er kjent fra Hawaii.
+@Hverdag
+b8d76947c|1|Hva brukes dette til?|Å smi på|Å stryke klær|Å slipe kniver|Å fortøye båter|Det er en ambolt.
+bcdc8636b|1|Hvilket verktøy er dette?|Skyvelære|Vater|Passer|Vinkelhake|Det måler tykkelse og diameter nøyaktig.
+bfa8ef01f|2|Hva måler man med dette?|Tykkelse|Temperatur|Trykk|Vekt|Et mikrometer måler med en nøyaktighet på en hundredels millimeter.
+b90caf9cc|2|Hvilket redskap er dette?|Sigd|Ljå|Øks|Hakke|Den ble brukt til å skjære korn med én hånd.
+b8a68bee8|1|Hvilket verktøy er dette?|Stemjern|Skrutrekker|Sparkel|Syl|Det brukes til å hogge ut hakk og spor i tre.
+bfafb4efc|1|Hva brukes dette til?|Å knuse krydder|Å piske egg|Å varme melk|Å presse appelsiner|Det er en morter.
+b524af997|3|Hva brukes dette til?|Å lage sitronstrimler|Å åpne østers|Å fjerne skjell på fisk|Å ta steiner ut av kirsebær|Hullene skjærer tynne strimler av skallet.
+bdae69452|1|Hva brukes dette til?|Å rive ost og sitronskall|Å file negler|Å sage is|Å skrape av maling|
+b2db33bc1|1|Hva er dette?|Stigbøyler|Hestesko|Dørhåndtak|Bokstøtter|Rytteren har føttene i dem.
+b2027507e|2|Hva er dette?|Trykkoker|Fonduegryte|Riskoker|Vannkoker|Høyt trykk gjør at vannet koker ved over 100 grader, så maten blir fortere ferdig.
+b788c7060|2|Hva brukes dette til?|Å male kaffebønner|Å spille musikk|Å oppbevare sigarer|Å kverne kjøtt|Den malte kaffen havner i skuffen.
+b530ac606|1|Hva brukes dette til?|Å pynte kaker|Å bære vann|Å sile ost|Å varme melk|Det er en sprøytepose.
+b1b6af47c|2|Hva brukes dette til?|Å åpne brev|Å skrelle poteter|Å smøre brød|Å klippe negler|
+b288f8c14|2|Hva er slike glasskuler laget for?|Å holde papirer på plass|Å spå framtida|Å spille bowling|Å lyse opp i mørket|Det er en brevpresse.
+b9c32382d|1|Hva er dette?|Fyllepenn|Kulepenn|Fjærpenn|Tusj|
+be399a92d|2|Hva brukes dette til?|Å hekle|Å strikke|Å brodere|Å veve|Det er en stor heklenål.
+bc512c43c|1|Hva heter dette verktøyet?|Baufil|Løvsag|Stikksag|Motorsag|Bladet er laget for å sage i metall.
+b0a3f8352|1|Hva heter dette verktøyet?|Skiftenøkkel|Fastnøkkel|Unbrakonøkkel|Rørtang|Åpningen kan stilles, så den passer til mange muttere.
+bcd8d82eb|1|Hva brukes dette til?|Å øse mat opp av vann|Å piske krem|Å rive ost|Å måle opp mel|Det er en hullsleiv. Vannet renner ut gjennom hullene.
+bce4248b6|1|Hva er dette?|Bikube|Postkasse|Kompostkasse|Hundehus|
+b7af92ad0|1|Hva er dette?|Truger|Tennisracketer|Fiskehåver|Teppebankere|Man fester dem under skoene for ikke å synke ned i snøen.
+beb6ee952|1|Hva er dette?|Vindspill|Dørklokke|Fuglemater|Lysekrone|Rørene klinger når det blåser.
+b4decbed9|3|Hva heter denne typen sluk?|Wobbler|Pilk|Spinner|Skjesluk|Skjeen foran får den til å dykke og vrikke som en fisk.
+bf163dabb|1|Hvilket verktøy er dette?|Vinkelsliper|Stikksag|Motorsag|Limpistol|Skiva kan kutte både metall og stein.
+bb51d3ec3|1|Hva brukes dette til?|Å klippe over bolter|Å klippe hekken|Å bøye rør|Å trekke ut spiker|Det er en boltekutter.
+b83358447|2|Hvilken maskin er dette?|Dreiebenk|Symaskin|Trykkpresse|Pakkemaskin|Emnet snurrer rundt mens et skjær former det.
+b44b84441|2|Hvilken maskin er dette?|Søylebormaskin|Symaskin|Mikroskop|Stansemaskin|Den borer hull som er helt rette.
+@Naturvitenskap
+bd141b4a9|1|Hva brukes dette til?|Å vise klokka|Å måle regn|Å finne nord|Å måle vind|Det er et solur. Skyggen peker på tida.
+b80cceeb4|2|Hva måler den runde måleren?|Luftfuktighet|Lufttrykk|Vindstyrke|Høyde over havet|Den viser prosent. Den smale til venstre er et termometer.
+ba2061b24|1|Hva måler dette instrumentet?|Lufttrykk|Luftfuktighet|Vindstyrke|Hastighet|Synker trykket, er det ofte dårlig vær på vei.
+b6029bca8|2|Hva måler dette instrumentet?|Vind|Regn|Lufttrykk|Solskinn|Skålene snurrer fortere jo mer det blåser.
+b989a482a|1|Hva måler dette?|Hvor mye det regner|Hvor fuktig lufta er|Hvor varmt det er|Hvor mye det blåser|
+b85b1609c|1|Hva viser dette?|Hvor vinden kommer fra|Hvor høyt taket er|Hvor varmt det er|Hvor mange hjort det er i skogen|Pila peker mot vinden.
+bb695c1f5|3|Hva måler dette?|Temperatur|Lufttrykk|Luftfuktighet|Tid|Kulene synker én etter én når væsken blir varmere. Det kalles et galileitermometer.
+b41303ccd|1|Hva brukes dette til?|Å lytte på hjertet|Å ta temperaturen|Å se inn i øret|Å teste synet|Det er et stetoskop.
+bedc7ab3c|2|Hva er dette?|Oscilloskop|Geigerteller|Ekkolodd|Mikrobølgeovn|Det viser hvordan en elektrisk spenning svinger over tid.
+b42f63945|1|Hva finner du vanligvis i en slik kuppel?|Et stort teleskop|Et kirkeorgel|En svømmehall|En isbane|Det er et observatorium. Kuppelen kan åpnes og dreies.
+bd59a6ba0|1|Hvilken blomst er dette?|Liljekonvall|Snøklokke|Blåklokke|Hvitveis|Den er giftig, og er nasjonalblomsten i Finland.
+bcc74c826|2|Hvilken blomst er dette?|Snøklokke|Liljekonvall|Hvitveis|Krokus|Den er en av de første blomstene om våren.
+b9aeb828e|1|Hvilken blomst er dette?|Revebjelle|Blåklokke|Lupin|Orkidé|Den er giftig, men har gitt oss et viktig hjertemedikament.
+bc2267a3a|2|Hvilket land har denne blomsten som symbol?|Skottland|Irland|Wales|Østerrike|Det er en tistel.
+b921bc65b|3|Hvilket land har denne som nasjonalblomst?|Sør-Afrika|Australia|Brasil|Mexico|Det er en kongeprotea, som også har gitt navn til landets cricketlag.
+b93c9cefe|1|Hvilken plante er dette?|Bomull|Myrull|Løvetann|Lin|
+b7dbf4f9e|1|Hva kalles slike små trær i potte?|Bonsai|Ikebana|Origami|Kokedama|Ordet er japansk og betyr omtrent «plantet i skål».
+b0218e59d|1|Hva fanger denne planten?|Insekter|Regnvann|Pollen|Småfisk|Det er en venusfluefanger. Bladene klapper igjen når noe rører hårene inni.
+bc2e76612|2|Hva har denne planten kannene til?|Å fange insekter|Å samle vann til fugler|Å spre frø|Å lage honning|Insektene sklir ned i en væske som løser dem opp.
+b159e3dd0|1|Hvilken blomst er dette?|Edelweiss|Hvitveis|Prestekrage|Snøklokke|Den vokser høyt til fjells, blant annet i Alpene.
+b0ea9758b|2|Hvilken blomst er dette?|Lotus|Tulipan|Magnolia|Orkidé|Den er hellig både for hinduer og buddhister.
+@Teknologi
+b62a5f99e|2|Hva brukes dette til?|Å lodde elektronikk|Å blåse opp ballonger|Å pusse tenner|Å lime papir|Det er en loddebolt. Spissen blir varm nok til å smelte metall.
+b580c0d7e|2|Hva brukte folk dette til?|Å regne|Å tegne kart|Å måle skostørrelse|Å stemme piano|Regnestaven ble vanlig å bruke før kalkulatoren kom på 1970-tallet.
+b3957c0dd|2|Hvilken elektronisk del er dette?|Motstand|Batteri|Bryter|Høyttaler|Fargestripene viser hvor stor motstanden er.
+b0fb40a6a|2|Hva er dette?|Radiorør|Lyspærer|Batterier|Prøverør|De ble brukt i radioer og de første datamaskinene, før transistoren.
+b1fa9e2b1|1|Hva er dette?|Tennplugg|Sikring|Lyspære|Batteri|Den lager gnisten som tenner bensinen i motoren.
+b6cf59d26|3|Hvilken del av en motor er dette?|Veivaksel|Dynamo|Forgasser|Eksosmanifold|Den gjør bevegelsen opp og ned i stemplene om til rotasjon.
+ba9e20561|1|Hva ser du inn i her?|En flymotor|En vaskemaskin|En høyttaler|En kaffekvern|
+b9e69472f|1|Hva brukes dette til?|Å betale for parkering|Å lade elbiler|Å måle luftkvaliteten|Å poste brev|Det er et parkometer.
+b2bc82669|1|Hva brukes dette til?|Å gi brannvesenet vann|Å lade elbiler|Å betale for parkering|Å kaste søppel|Det er en brannhydrant.
+bd5b6548f|1|Hvorfor er denne satt opp?|For å stoppe biler|For å lade mobiler|For å måle støy|For å vanne planter|Det er en pullert. Mange av dem kan senkes ned i bakken.
+b54e41c88|1|Hva viser dette?|Vindretning og vindstyrke|At flyplassen er stengt|Hvor kaldt det er|Hvor høyt over havet du er|Det er en vindpølse.
+bb9fe7911|2|Hvilket fartøy er dette?|Luftputebåt|Vannscooter|Undervannsbåt|Isbryter|Den svever på en pute av luft, og kan kjøre både på vann og land.
+bce1fb066|1|Hva brukes en slik maskin til?|Å gjøre veier jevne|Å pløye åkeren|Å trekke godstog|Å rydde snø|Det er en gammel dampveivals.
+bad9b3d12|1|Hvilken maskin er dette?|Skurtresker|Gravemaskin|Snøfreser|Veivals|Den skjærer kornet og skiller det fra halmen i samme slengen.
+be921784d|3|Hva slags luftfartøy er dette?|Gyrokopter|Seilfly|Luftskip|Hangglider|Rotoren på toppen snurrer av seg selv når farkosten drives framover.
+bf0bdf786|1|Hva kalles en slik sykkel?|Veltepetter|Tandem|Trehjulssykkel|Liggesykkel|Et stort forhjul ga høy fart, før sykkelen fikk kjede.
+bcc77560c|1|Hva kalles dette kjøretøyet?|Tuktuk|Golfbil|Gokart|Segway|Det er vanlig som drosje i Thailand.
+bf8be3ad6|2|Hvilken norsk bane er av denne typen?|Fløibanen|Flåmsbana|Rørosbanen|Raumabanen|En kabelbane trekkes opp bakken av en vaier.
+b3c23d972|1|Hva er dette?|Hangglider|Fallskjerm|Seilfly|Luftskip|Piloten ligger under vingen og styrer ved å flytte kroppen.
+@Historie
+b1862dd4e|1|Hva lagde man med denne?|Garn|Smør|Mel|Kurver|Det er en rokk.
+b2ec01784|1|Hva er dette?|Vev|Rokk|Trykkpresse|Strikkemaskin|
+b060f5641|2|Hva ble dette brukt til på gamle skip?|Å heise ankeret|Å lagre drikkevann|Å lage mat|Å styre skipet|Det er et gangspill. Mannskapet gikk rundt og dyttet på lange stenger.
+b6faedd80|2|Hva brant man oftest i slike lamper?|Parafin|Bensin|Kull|Ved|
+bd6ab1eb4|1|Hvilket våpen er dette?|Armbrøst|Langbue|Muskett|Spyd|Den skjøt korte piler med stor kraft.
+b472205b4|2|Hva brukte man dette til i middelalderen?|Å kaste stein mot borger|Å heise vann|Å løfte tømmer|Å henge opp fisk|Det er en blide. En tung motvekt slynger steinen av gårde.
+bb2e8a34e|1|Hva er dette?|Ringbrynje|Fiskegarn|Hengekøye|Høynett|Tusenvis av ringer av jern beskyttet mot sverdhogg.
+b128529ce|1|Hva kalles en slik søyle?|Totempæle|Obelisk|Bauta|Maistang|De ble skåret ut av urfolk langs vestkysten av Nord-Amerika.
+@Geografi
+b555a392f|1|Hva kalles et slikt telt?|Jurt|Tipi|Lavvo|Iglo|Nomader i Mongolia og Sentral-Asia bor i slike.
+b49b9532b|1|Hvilken by er kjent for disse båtene?|Venezia|Amsterdam|Brugge|Stockholm|Det er en gondol.

@@ -15,11 +15,21 @@ const sekunder = ms => (ms / 1000).toFixed(1).replace('.', ',') + '\u00a0s';
    Aldri mer enn halve avstanden til den som leder, så bonusen alene gir aldri ledelsen. l = poengene til alle før spørsmålet, jeg = mine */
 const innhenting = (l, jeg, rk) => { const b = rk > 1 && l.filter(t => t > jeg).length * 2 >= l.length ? Math.min(150, (rk - 1) * 50, Math.floor((Math.max(...l) - jeg) / 2)) : 0; return b < 10 ? 0 : b };
 const GLOD = '<svg class="stj" viewBox="0 0 24 24" aria-label="Innhentingsbonus"><path d="M12.500 1.500c.6 4-1.700 5.700-3.500 8-1 1.300-.9 2.600-.5 3.800C7 12.700 6.300 11.300 6.200 9.800 4.500 11.500 3.500 13.600 3.500 15.500a8.500 7.500 0 0 0 17 0c0-5.500-4.500-7.500-8-14z"/></svg>';
+/* Bilder (Bjørn 26.12.2026): omtrent 30 prosent av spørsmålene har et bilde eller et flagg. Plassene er tilfeldige, men antallet i en runde er fast.
+   vilBilde sier om neste plass skal ha bilde. qs = de som er med, n = antall til slutt */
+const BILDEANDEL = .3, medBilde = b => !!(b.im || b.fl || b.w && b.q.includes('#')), vilBilde = (qs, n) => Math.random() * (n - qs.length) < Math.round(n * BILDEANDEL) - qs.filter(medBilde).length;
+/* Navnet på fotografen vises først sammen med svaret, for lisensen (CC BY 2.0) krever det */
+const foto = x => `<div class="foto"><img src="bilder/${esc(x.im)}.webp" alt="Bildet spørsmålet handler om"></div>`, fotograf = x => x.im && FOTO[x.im] ? `<p class="fotograf">Foto: ${esc(FOTO[x.im])}, CC BY 2.0</p>` : '';
+/* Henter bildene i lista på forhånd, og gir dem som ikke kom innen ms. harBilde: spørsmålet kan vises uten nett */
+const HENTET = {}, hentBilder = async (l, ms) => { const im = l.map(x => x.im).filter(Boolean);
+  await Promise.race([Promise.all(im.map(k => HENTET[k] || new Promise(f => { const i = new Image; i.onload = () => { HENTET[k] = i; f() }; i.onerror = f; i.src = `bilder/${k}.webp` }))), new Promise(f => setTimeout(f, ms))]); return im.filter(k => !HENTET[k]) }, harBilde = b => !/#b/.test(b.q) || b.q.split('#')[1].length < 6 || !!HENTET[b.q.split('#')[1]];
+/* Trekker en runde og henter bildene. Kommer ikke alle, trekkes den på nytt med bare de bildene som er kommet */
+async function medBilder(trekk, ms) { const l = trekk(false); return (await hentBilder(l, ms)).length ? trekk(true) : l }
 /* Velger ett spørsmål fra lista f: riktig nivå, og sjelden samme gruppe eller kategori som dem som er med fra før */
 const LVW = { easy: [1, .05, .002], mix: [1, 1, .6], hard: [.002, .12, 1] };
 function plukk(f, qs, lvl, tommel = {}) {
   const g = {}, k = {}, st = {}; qs.forEach(b => { g[b.g] = (g[b.g] || 0) + 1; k[b.c] = (k[b.c] || 0) + 1 }); f.forEach(b => st[b.c] = (st[b.c] || 0) + 1);
-  const w = f.map(b => LVW[lvl][b.l - 1] * .08 ** (g[b.g] || 0) * .4 ** (k[b.c] || 0) * (tommel[b.q] ? 2 : 1) * (b.g === 'flagg' ? 10 : 1) / Math.sqrt(st[b.c])); let x = Math.random() * w.reduce((a, b) => a + b, 0);
+  const w = f.map(b => LVW[lvl][b.l - 1] * .08 ** (g[b.g] || 0) * .4 ** (k[b.c] || 0) * (tommel[b.q] ? 2 : 1) / Math.sqrt(st[b.c])); let x = Math.random() * w.reduce((a, b) => a + b, 0);
   for (let j = 0; j < f.length; j++) if ((x -= w[j]) < 0) return f[j]; return f[f.length - 1];
 }
 const nivaNavn = l => l === 'jalle' ? '5–10 år' : l[0] === 'j' ? JUNIOR.NIVAA.find(x => x[0] === l)[1] + ' år' : NIVAA.find(x => x[0] === l)[1];
