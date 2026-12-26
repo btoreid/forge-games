@@ -1,0 +1,211 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ForgeQuiz på TV</title><meta name="robots" content="noindex">
+<link rel="icon" href="../icons/favicon-64.png"><link rel="stylesheet" href="../fonts.css"><style>
+:root{color-scheme:dark;--fast:120ms;--base:200ms;--slow:300ms;--ease:cubic-bezier(.2,0,0,1);--bg:#0F0F0F;--panel:#1A1A1A;--ink:#F5F5F2;--mute:#A3A39C;--ember:#F9A800}
+*{box-sizing:border-box}html{font-size:min(1.25vw,2.2222vh);height:100%}body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 1.5rem/1.25 Inter,system-ui,sans-serif;overflow:hidden}
+#a{position:fixed;inset:0;padding:1.6rem 2.6rem;display:flex;flex-direction:column}
+header{white-space:nowrap;display:flex;align-items:center;gap:1.4rem;flex:none;height:3rem}header h1{font:900 2.2rem/1 Outfit,system-ui,sans-serif;color:var(--ember);margin:0}header span{color:var(--mute)}#hv{min-width:0;overflow:hidden;text-overflow:ellipsis}#kn,header .r{flex:none}header .r{margin-left:1rem;color:var(--ink)}header .r b{letter-spacing:.12em;color:var(--ember)}
+#m{flex:1;min-height:0;display:grid;gap:2.4rem;margin-top:1rem}.to{grid-template-columns:minmax(0,1fr) 35rem}
+.lob{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4rem!important}.qr{background:#fff;padding:1.2rem;border-radius:1.2rem;width:27rem;height:27rem}.qr svg{display:block;width:100%;height:100%}
+.lob h2{font:900 3.6rem/1.05 Outfit,system-ui,sans-serif;margin:0 0 1rem}.lob p{margin:.5rem 0;font-size:1.7rem}.kode{font:900 7rem/1 Outfit,system-ui,sans-serif;letter-spacing:.12em;color:var(--ember);margin:1rem 0}
+.fl{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}.fl span{display:flex;align-items:center;gap:.6rem;background:var(--panel);border-radius:2rem;padding:.45rem 1.1rem .45rem .5rem;font-size:1.5rem}.fl .bort{opacity:.4}
+.bo{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font:700 1.15rem Outfit,system-ui,sans-serif;color:#fff;font-style:normal}
+.fl.svar span{color:var(--mute)}.fl .sm{padding:.35rem;opacity:.45}.fl .sm.ok,.fl p.sm{opacity:1}.fl p.sm{width:100%;text-align:center;margin:0;color:var(--ink)}.fl.svar .ok{color:#111;background:var(--ember)}
+.spm{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 23rem;gap:1.4rem 2.4rem!important}.spm.fas{grid-template-columns:minmax(0,1fr) 34rem}
+.top{grid-column:1/-1;text-align:center;min-height:9.4rem;display:flex;flex-direction:column;justify-content:center;align-items:center}.kat{color:var(--mute);font-size:1.5rem}.q{font-weight:700;font-size:3.3rem;line-height:1.14;margin:.4rem 0 0;text-wrap:balance;max-width:68rem;overflow-wrap:break-word}.q.l{font-size:2.6rem}.fas .top{min-height:7rem}.fas .q{font-size:2.5rem}.fas .q.l{font-size:2.1rem}
+.vlg{display:flex;flex-direction:column;gap:.9rem;min-height:0}.v{flex:1 1 0;min-height:0;max-height:8.4rem;display:flex;align-items:center;gap:1.4rem;border-radius:1.2rem;padding:.4rem 1.6rem;background:var(--f);color:var(--t);font-size:2.6rem;font-weight:700;line-height:1.1;transition:opacity var(--base) var(--ease)}
+.v0{--f:#0B7A7A;--t:#fff}.v1{--f:#7447C6;--t:#fff}.v2{--f:#B84E14;--t:#fff}.v3{--f:#D9DDE2;--t:#111}.v .smi{flex:none;font-size:4.4rem}.v>b{flex:none;width:2.4rem;text-align:center;font:900 3.4rem/1 Outfit,system-ui,sans-serif}.v>span{flex:1 1 0;min-width:0;hyphens:auto}.v .hv{flex:0 1 auto;max-width:44%;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:.35rem;font-size:1.25rem}.hv i{font-style:normal;display:flex;align-items:center;gap:.4rem;background:#0009;color:#fff;border-radius:1.4rem;padding:.2rem .8rem .2rem .2rem}.hv .bo{padding:0;width:1.8rem;height:1.8rem;font-size:1rem;display:grid}.hv.sma i:not(.bo){padding:.2rem}
+.fas .v{font-size:2.1rem;max-height:7.2rem;gap:1rem;padding-inline:1.2rem}.fas .v .smi{font-size:3.2rem}.fas .v>b{font-size:2.6rem}.fas .lang{font-size:1.6rem}.v.lang{font-size:2.3rem}.fas .v.lang{font-size:1.6rem}.gal{--f:#262626;--t:#A3A39C}.gal .hv i{background:#0f0f0f}.spm .tab{justify-content:flex-start}.rik{outline:.35rem solid var(--ember);outline-offset:.15rem}.hk{flex:none;width:3rem;height:3rem;border-radius:50%;background:var(--ember);color:#111;display:grid;place-items:center}.hk svg{width:70%;fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.hk path{stroke-dasharray:30;animation:hk var(--slow) var(--ease)}@keyframes hk{from{stroke-dashoffset:30}}
+.e{margin:0;font-size:1.6rem;line-height:1.3;color:var(--ink);text-align:center;text-wrap:balance}.les{flex:1;display:grid;place-items:center;font-size:1.9rem;color:var(--mute)}.inn{animation:inn var(--base) var(--ease)}@keyframes inn{from{opacity:0}}.les .sla{font-size:2.2rem}.mld .sla{font-size:2rem}
+.sde{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-height:0;overflow:hidden}.ur{font:900 8rem/1 Outfit,system-ui,sans-serif;font-variant-numeric:tabular-nums}.ur.s{color:var(--ember)}.bar{width:100%;height:1rem;border-radius:1rem;background:#2a2a2a;overflow:hidden;margin:.8rem 0 1.2rem;flex:none}.bar i{display:block;height:100%;background:var(--ember);transform-origin:left}
+.tab{display:flex;flex-direction:column;gap:.5rem;justify-content:center;min-height:0}.tab div{display:flex;align-items:center;gap:.7rem;background:var(--panel);border-radius:.9rem;padding:.5rem .9rem;min-height:3.2rem}.tab .n1{background:var(--ember);color:#111}.tab .nr{width:1.7rem;font-weight:900}.tab .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tab small{font-size:1.15rem;opacity:.85}.tab b{font-weight:900;font-size:1.8rem;font-variant-numeric:tabular-nums;min-width:3rem;text-align:right}.tab.tett{gap:.3rem;font-size:1.2rem}.tab.tett div{min-height:0;padding:.18rem .8rem}.tab.tett b{font-size:1.3rem}.tab.tett .bo{width:1.6rem;height:1.6rem;font-size:.9rem}
+.slutt{grid-template-columns:minmax(0,1fr) 26rem}.pw{display:flex;flex-direction:column;justify-content:flex-end;min-height:0;padding-bottom:1rem}.pw h2{font:900 4.4rem/1.05 Outfit,system-ui,sans-serif;color:var(--ember);text-align:center;margin:0 0 auto}
+.pall{display:flex;justify-content:center;align-items:flex-end;gap:1rem}.pall>div{flex:0 1 15rem;min-width:0;display:flex;flex-direction:column;align-items:center}.pall .bo{width:5rem;height:5rem;font-size:2.4rem;border:.3rem solid var(--k)}.pall b{font-size:1.8rem;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:.4rem}.pall span{margin-bottom:.5rem}.pall>div>div{align-self:stretch;height:var(--h);background:var(--k);color:#111;border-radius:1rem 1rem 0 0;text-align:center;padding-top:.8rem;font:900 4rem/1 Outfit,system-ui,sans-serif;transform-origin:bottom;animation:opp var(--slow) var(--d) var(--ease) backwards}
+.p1{--k:var(--ember);--h:14rem;--d:.9s}.p2{--k:#c9ccd1;--h:10.5rem;--d:.5s}.p3{--k:#cf9060;--h:8rem;--d:.1s}@keyframes opp{from{transform:scaleY(0)}}
+.finf{background:var(--panel);border-radius:0 0 1.2rem 1.2rem;text-align:center;padding:.9rem;align-self:center;width:min(100%,47rem)}.finf strong{display:block;font:900 2.6rem/1.1 Outfit,system-ui,sans-serif}
+.pau{position:fixed;inset:5.4rem 0 0;background:#0f0f0fe6;display:grid;place-items:center;font:900 7rem Outfit,system-ui,sans-serif;color:var(--ember)}#nett{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);background:#7a1f1f;padding:.5rem 1.2rem;border-radius:1rem;font-size:1.3rem}[hidden]{display:none!important}
+.mld{align-self:center;justify-self:center;text-align:center;max-width:46rem;font-size:1.9rem}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+#kn{margin-left:auto;display:flex;gap:.6rem;z-index:3;align-items:center;transition:opacity var(--slow) var(--ease)}#kn.gjemt{opacity:0}#lyd{padding:.2rem .7rem;display:grid;place-items:center}button{font:700 1.3rem Inter,system-ui,sans-serif;color:var(--ink);background:#2a2a2a;border:0;border-radius:.8rem;padding:.55rem 1.1rem;min-height:2.8rem;cursor:pointer}button:hover{background:#3a3a3a}.pri,[aria-pressed=true]{background:var(--ember);color:#111}.pri:hover,[aria-pressed=true]:hover{background:#ffbd33}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;padding:1.8rem 2.2rem;width:60rem;max-width:94vw;max-height:92vh;overflow:auto}dialog::backdrop{background:#000b}dialog h2{font:900 2.2rem/1 Outfit,system-ui,sans-serif;margin:0 0 .6rem}dialog h3{font-size:1.4rem;margin:1.2rem 0 .5rem}dialog div{display:flex;flex-wrap:wrap;gap:.5rem}dialog button[aria-pressed=false]{color:var(--mute)}
+.tab .hode{background:none;min-height:0;padding-block:0;color:var(--mute);font-size:1.15rem}.tab .hode b{font-size:inherit;font-weight:500}.tab.rund div{gap:.5rem}.tab p{margin:0 0 .6rem;font-size:1.5rem;text-align:center}.tab.tett p{margin:0 0 .2rem;font-size:1.3rem}.tab.rund{padding-right:2.4rem}.tab.rund div{position:relative}.tab.rund .n1{background:var(--panel);color:inherit}.tab.rund .nr{font-size:1.15rem;font-weight:500;width:1.3rem;color:var(--mute)}
+.tab .sv{flex:none;width:5rem;font:900 2.7rem/1 Outfit,system-ui,sans-serif;color:var(--ember);text-align:center;font-variant-numeric:tabular-nums}.tab .rp,.tab.rund b{flex:none;width:7.4rem;min-width:0;text-align:right;font-size:1.35rem;font-weight:500;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.tab.rund .rp{color:var(--ink);font-weight:700}.tab.rund .null{color:var(--mute);font-weight:500}.tab.rund b{width:5.4rem}.tab .hode .sv,.tab .hode .rp,.tab.rund .hode b{font:500 1.15rem Inter,system-ui,sans-serif;color:var(--mute)}
+.tab .fasit{background:var(--ember);color:#111;font-weight:700}.tab .fasit .sv{color:#111}.tab .fasit::after{content:"";flex:none;width:9.5rem}.stj{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.25em;fill:var(--ember)}.tab .fl0{position:absolute;right:-2.2rem;top:50%;margin-top:-.7rem;width:1.4rem;height:1.4rem;fill:var(--ember);stroke:var(--ember);stroke-width:2;stroke-linejoin:round}.fl0.ned{fill:none}.tab .fork{margin:.3rem 0 0;font-size:1.2rem;color:var(--mute)}
+.tab.tett div:not(.hode) .sv{font-size:1.6rem}.tab.tett .rp,.tab.tett.rund b{font-size:1.15rem}.tab.tett .fork{margin:0;font-size:1rem}
+.rgl{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.rgl span{border:.12rem solid #444;border-radius:.8rem;padding:.35rem .9rem;font-size:1.35rem}
+</style></head><body><div id="a"><header><h1>ForgeQuiz</h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
+<script src="config.js"></script><script src="felles.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script src="quizbank.js"></script><script src="quizvalg.js"></script><script src="quizfelles.js"></script><script src="qr.js"></script><script>
+'use strict';
+const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set([...QBANK, ...BANK].map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = 'forge.quiz.spill', UK = 'forge.quiz.brukt', TK = 'forge.quiz.tommel';
+const N = Nett('tv'); let me, P = {}, G, brukt = les(UK, []), tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
+const STD = { n: 10, t: 20, lvl: 'mix', off: [], fart: true, rekke: true }, L = Lyd('forge.live.lyd');
+const rot = () => 'rooms/' + G.code;
+const gem = () => lagre(GK, { ...G, lagra: Date.now() });
+
+/* Trekning: har = spørsmål som allerede er med, n = antall til slutt. Høyst hvert tredje spørsmål har tall som svar. */
+const LVW = { easy: [1, .05, .002], mix: [1, 1, .6], hard: [.002, .12, 1] };
+function trekk(har = [], n = G.opt.n, ikke) {
+  const o = G.opt, ok = b => !o.off.includes(b.c) && b.q !== ikke && tommel[b.q] !== -1, ord = QBANK.filter(ok), tall = BANK.filter(ok), qs = [...har];
+  while (qs.length < n) {
+    const i = new Set(qs.map(b => b.id)), ny = l => l.filter(b => !i.has(b.q) && !brukt.includes(b.q)), nt = qs.filter(b => b.tall).length;
+    let f = [], T = (nt + 1) * 3 <= n && Math.random() < .33 ? [tall, ord] : [ord, tall]; for (const l of T) if (!f.length) f = ny(l);
+    if (!f.length) { const s = new Set([...ord, ...tall].map(b => b.q)); if (!brukt.some(q => s.has(q))) break; brukt = brukt.filter(q => !s.has(q)); continue }
+    const g = {}, k = {}; qs.forEach(b => { g[b.g] = (g[b.g] || 0) + 1; k[b.c] = (k[b.c] || 0) + 1 }); const st = {}; f.forEach(b => st[b.c] = (st[b.c] || 0) + 1);
+    const w = f.map(b => LVW[o.lvl][b.l - 1] * .08 ** (g[b.g] || 0) * .4 ** (k[b.c] || 0) * (tommel[b.q] ? 2 : 1) / Math.sqrt(st[b.c])); let x = Math.random() * w.reduce((a, b) => a + b, 0), v = f[f.length - 1]; for (let j = 0; j < f.length; j++) if ((x -= w[j]) < 0) { v = f[j]; break }
+    qs.push({ ...VALG.lag(v, BANK), id: v.q });
+  }
+  return qs;
+}
+const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
+const spillere = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p }));
+const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
+const total = p => (p.start || 0) + p.pt.reduce((a, b) => a + (b ?? 0), 0);
+const tavle = () => { const l = spillere().map(p => ({ ...p, tot: total(p) })).sort((a, b) => b.tot - a.tot); l.forEach(p => p.r = 1 + l.filter(x => x.tot > p.tot).length); return l };
+
+function send() { dirty = true; setTimeout(utsending, 20) }
+async function utsending() {
+  if (!dirty || send.i) return; dirty = false; send.i = true;
+  const T = tavle(), vis = G.ph === 'reveal' || G.ph === 'end', s = { spill: 'quiz', ph: G.ph, i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), pause: !!G.pause, lyd: L.paa, pl: {} };
+  for (const p of T) s.pl[p.u] = { n: p.n, c: p.c, d: p.v != null, tot: p.tot, r: p.r, ...(vis ? { v: p.v ?? -1, p: p.pt[G.i] ?? 0, b: p.bn?.[G.i] || 0, rk: p.rk || 0 } : {}) };
+  if (G.ph === 'ask' || G.ph === 'reveal') Object.assign(s, { q: q().q, c: q().c, valg: q().valg, t: G.t });
+  if (G.ph === 'ask' && !G.pause) s.dl = Math.round(dl);
+  if (G.ph !== 'lobby') { const L = spillere(), m = G.ph === 'ask' ? G.i : G.i + 1; s.tm = tommel[q().id] || 0; s.svart = L.filter(p => p.v != null).length; // historikken brukes når den som styrer, retter et svar
+    if (m && (G.pause || G.ph !== 'ask')) s.h = G.qs.slice(0, m).map((x, i) => ({ q: x.q, r: x.r, a: x.valg[x.r], x: !!x.strok, v: Object.fromEntries(L.filter(p => p.sv?.[i] !== undefined).map(p => ['s' + p.c, p.sv[i] ?? -1])) })) }
+  if (G.ph === 'reveal') Object.assign(s, { a: q().r, e: q().e || '', x: !!q().strok });
+  try { await N.put(rot() + '/s', s) } catch (e) { dirty = true; if (e.nei) nyttRom() } finally { send.i = false; setTimeout(utsending, 60) }
+}
+
+/* Først kan alle lese spørsmålet i noen sekunder, så kommer svarene og klokka går */
+const fra = () => dl - G.t * 1000;
+function sporr() { G.ph = 'ask'; G.pause = 0; G.t = G.opt.t; for (const p of Object.values(G.pl)) { p.v = null; p.ms = null } dl = N.tid() + G.t * 1000 + Math.min(5000, 1700 + q().q.length * 38); brukt.push(q().id); lagre(UK, brukt.slice(-3200)); vis(); send(); gem() }
+function avslor() {
+  if (G.ph !== 'ask') return; forrige = !G.i ? {} : Object.fromEntries(tavle().map(p => [p.u, p.r]));
+  Object.assign(q(), { f: G.opt.fart, rk: G.opt.rekke, t: G.t }); for (const p of Object.values(G.pl)) { (p.sv ||= [])[G.i] = p.v ?? null; (p.od ||= [])[G.i] = p.ms ?? null }
+  G.pause = 0; G.ph = 'reveal'; regn(); vis(); send(); gem(); L.fx('slag');
+}
+/* Regner alle poeng på nytt, så en retting også flytter bonusen: 100 for riktig, opptil 100 for fart, og 10 mer for hver rette på rad (høyst 50) */
+function regn() {
+  const m = G.ph === 'ask' || G.ph === 'lobby' ? G.i : G.i + 1;
+  for (const p of Object.values(G.pl)) { p.pt = []; p.bn = []; p.rk = 0;
+    for (let i = 0; i < m; i++) { const x = G.qs[i], v = p.sv?.[i]; if (v === undefined) continue; p.pt[i] = p.bn[i] = 0; if (x.strok) continue; if (v !== x.r) { p.rk = 0; continue }
+      p.rk++; if (x.rk) p.bn[i] = Math.min(50, (p.rk - 1) * 10); p.pt[i] = 100 + p.bn[i] + (x.f && p.od[i] != null ? Math.round(100 * (1 - Math.min(1, p.od[i] / x.t / 1000))) : 0) } }
+}
+/* Hopper over spørsmålet: et nytt kommer i stedet, og ingen får poeng */
+function hopp() { if (G.ph !== 'ask') return; const r = G.qs.filter((_, i) => i !== G.i), n = trekk(r, r.length + 1, q().id)[r.length]; G.h = (G.h || 0) + 1; G.pause = 0; if (n) G.qs[G.i] = n; else G.qs.splice(G.i, 1); if (G.i < G.qs.length) sporr(); else kommando('slutt') }
+/* Den som styrer, retter svar i et spørsmål som er vist: s = [[fargenummer, valg eller null], …], x = stryk spørsmålet eller ta det med igjen */
+function rett(v) {
+  let o; try { o = JSON.parse(v) } catch (e) { return } const m = G.ph === 'ask' ? G.i : G.ph === 'lobby' ? 0 : G.i + 1; if (!Number.isInteger(o?.i) || o.i < 0 || o.i >= m) return;
+  if (typeof o.x === 'boolean') G.qs[o.i].strok = o.x;
+  for (const [c, n] of Array.isArray(o.s) ? o.s : []) { const p = Object.values(G.pl).find(p => p.c === c); if (p?.sv?.[o.i] === undefined || !(n === null || [0, 1, 2, 3].includes(n))) continue; p.sv[o.i] = n; if (o.i === G.i && G.ph !== 'ask') p.v = n }
+  regn(); send(); gem(); if (G.ph !== 'ask') vis();
+}
+function start() { const qs = trekk(); if (!qs.length || !Object.keys(G.pl).length) return; Object.assign(G, { qs, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.start = p.rk = 0 } forrige = {}; sporr() }
+function neste() { if (G.ph === 'ask') avslor(); else if (G.ph === 'reveal') { if (G.i + 1 < G.qs.length) { G.i++; sporr() } else { G.ph = 'end'; vis(); send(); gem(); L.fx('seier') } } }
+function lobby() { G.ph = 'lobby'; G.qs = []; G.i = 0; G.pause = 0; for (const [u, p] of Object.entries(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.start = p.rk = 0; p.v = null; if (!P[u]) delete G.pl[u] } vis(); send(); gem() }
+function pause() { if (G.ph !== 'ask') return; if (G.pause) { dl = N.tid() + G.pause; G.pause = 0 } else G.pause = Math.max(1000, dl - N.tid()); $('#pau').hidden = !G.pause; knapper(); musikk(); send(); gem() }
+function kommando(k, v) {
+  if (['next', 'hopp', 'tom'].includes(k) && typeof v === 'string') { const [a, b, c] = v.split('|'); if (a !== qk() || b !== G.ph) return; v = c } // gjaldt et spørsmål som er forbi
+  if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) start(); else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp(); else if (k === 'rett') rett(v);
+  else if (k === 'tom' && G.qs[G.i]) { const t = v === '1' ? 1 : v === '-1' ? -1 : 0; if (t) tommel[q().id] = t; else delete tommel[q().id]; lagre(TK, tommel); send() }
+  else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
+  else if (k === 'lobby') lobby(); else if (k === 'lyd') { L.sett(v === '1'); knapper(); send() }
+  else if (k === 'slutt' && G.ph !== 'lobby') { if (G.ph === 'ask') { G.qs.length = G.i; for (const p of Object.values(G.pl)) { for (const l of [p.sv, p.od]) if (l) l.length = Math.min(l.length, G.i); p.v = null } G.i = Math.max(0, G.i - 1) } else G.qs.length = G.i + 1; $('#pau').hidden = true; G.pause = 0; if (!G.qs.length) lobby(); else { G.ph = 'end'; regn(); vis(); send(); gem(); L.fx('seier') } }
+  else if (k === 'kast' && G.pl[v]) { G.ut[v] = 1; delete G.pl[v]; N.del(rot() + '/p/' + v).catch(() => {}); vis(); send(); gem() }
+  else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: QN.includes(o.n) ? o.n : 10, t: QT.includes(o.t) ? o.t : 20, lvl: LVW[o.lvl] ? o.lvl : 'mix', fart: !!o.fart, rekke: !!o.rekke, off: (o.off || []).filter(c => KATS.includes(c)) }; if (n.off.length < KATS.length) {
+    const f = G.opt, i = G.i + 1; G.opt = n;
+    if ((G.ph === 'ask' || G.ph === 'reveal') && (f.n !== n.n || f.lvl !== n.lvl || f.off.join() !== n.off.join())) G.qs = trekk(G.qs.slice(0, i), Math.max(i, f.n !== n.n ? n.n : G.qs.length)); // resten av spørsmålene trekkes på nytt
+    send(); gem(); if (G.ph === 'lobby') vis(); else { hode(); knapper() } } }
+}
+const husk = () => G.husk ||= {}; // plassen i køen for å styre, så den som startet får styringen tilbake
+/* Alt mobilene skriver kommer inn her */
+function innkomst(d) {
+  P = d || {}; let ny = false; for (const u of borte) if (P[u]) delete P[u]; else borte.delete(u);
+  for (const [u, x] of Object.entries(P).sort((a, b) => a[1].t - b[1].t)) {
+    if (G.ut[u] || !x.n || !P[u]) continue; let p = G.pl[u];
+    if (!p) { // samme navn fra en annen nettleser mens den gamle er borte: samme spiller, som beholder poeng og styring
+      const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !paa(w));
+      if (g) { p = G.pl[u] = g[1]; p.cid = 0; delete G.pl[g[0]]; husk()[u] = p.nr; if (P[g[0]]) { delete P[g[0]]; borte.add(g[0]); N.del(rot() + '/p/' + g[0]).catch(() => {}) } ny = true }
+    }
+    if (!p) { if (Object.keys(G.pl).length >= 24) continue; const b = Object.values(G.pl).map(z => z.c); let c = 0; while (b.includes(c)) c++; const T = tavle();
+      p = G.pl[u] = { n: '', c, v: null, pt: [], start: 0, nr: husk()[u] ??= G.nr++, cid: 0 }; if (G.ph !== 'lobby' && T.length) { const gj = G.ph === 'ask' ? G.i : G.i + 1; if (gj) p.start = Math.min(...T.map(z => z.tot)) } ny = true }
+    const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true }
+    if (G.ph === 'ask' && !G.pause && p.v == null && x.a?.k === qk() && [0, 1, 2, 3].includes(x.a.v) && N.tid() > fra() - 500) { p.ms = Math.max(0, Math.min(G.t * 1000, x.t - fra())); p.v = x.a.v; ny = true }
+  }
+  if (G.ph === 'lobby') for (const u in G.pl) if (!P[u]) { delete G.pl[u]; ny = true }
+  if (styrer()) ny = true;
+  if (ny) { send(); gem(); G.ph === 'ask' ? svart() : vis() }
+  for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
+}
+/* Den som kom først styrer. Er mobilen borte, overtar neste. */
+function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
+
+const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}</i>`;
+const STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="Bonus"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
+/* Plasseringen siden forrige spørsmål: fylt trekant opp, omriss ned, prikk uendret */
+const flyttet = f => `<svg class="fl0${f < 0 ? ' ned' : ''}" viewBox="0 0 24 24" role="img" aria-label="${f > 0 ? 'Opp' : f < 0 ? 'Ned' : 'Samme plass'}"><path d="${f > 0 ? 'M12 4l9 16H3z' : f < 0 ? 'M12 20L3 4h18z' : 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z'}"/></svg>`;
+function liste(T, runde) { return `<div class="tab${T.length > 9 ? ' tett' : ''}${runde ? ' rund' : ''}">${runde ? '<div class="hode"><span class="nm"></span><span class="rp">Poeng</span><b>Totalt</b></div>' : ''}${T.slice(0, 18).map(p => { const f = runde && forrige[p.u] ? forrige[p.u] - p.r : null, x = p.pt[G.i] ?? 0, b = p.bn?.[G.i]; return `<div data-u="${p.u}" class="n${p.r}"><span class="nr">${p.r}</span>${boks(p)}<span class="nm">${esc(p.n)}</span>${runde ? `<span class="rp${x ? '' : ' null'}">${b ? STJ : ''}${x ? '+' + fmt(x) : '0'}</span>` : ''}<b>${fmt(p.tot)}</b>${f == null ? '' : flyttet(f)}</div>` }).join('')}${runde && T.some(p => p.bn?.[G.i]) ? `<p class="fork">${STJ}Bonus for flere rette på rad er med</p>` : ''}</div>` }
+/* De fire svarene. Når fasiten vises, står navnene på det svaret de valgte. */
+function rader(fasit) { const P = spillere(); return q().valg.map((t, i) => { const L = P.filter(p => p.v === i), sma = L.length > 2 || t.length > 16 && L.length > 1; return `<div class="v v${i}${t.length > 24 ? ' lang' : ''}${fasit ? i === q().r ? ' rik' : ' gal' : ''}">${SMIE.ikon(i)}<b>${BOK[i]}</b><span>${esc(t)}</span>${fasit ? `<div class="hv${sma ? ' sma' : ''}">${L.map(p => `<i>${boks(p)}${sma ? '' : esc(p.n)}</i>`).join('')}</div>${i === q().r ? '<div class="hk"><svg viewBox="0 0 24 24" aria-label="Riktig"><path d="M5 12.5l5 5L19 7"/></svg></div>' : ''}` : ''}</div>` }).join('') }
+/* Svarene kommer når lesetiden er over */
+function apne() { const e = $('#vlg'); if (!e || G.ph !== 'ask' || G.pause || e.dataset.o || N.tid() < fra()) return; e.dataset.o = 1; e.className = 'vlg inn'; e.innerHTML = rader(false) }
+const musikk = () => L.musikk(G.pause || G.ph === 'reveal' ? null : G.ph === 'ask' ? 'spill' : 'lobby', () => 1 - (dl - N.tid()) / 1000 / G.t);
+function svart() { const e = $('#sv'), l = spillere(), sma = l.length > 8; if (e) e.innerHTML = l.map(p => `<span class="${p.v != null ? 'ok' : ''}${paa(p.u) ? '' : ' bort'}${sma ? ' sm' : ''}">${boks(p)}${sma ? '' : esc(p.n)}${p.v != null && !sma ? ' ✓' : ''}</span>`).join('') + (sma ? `<p class="sm">${l.filter(p => p.v != null).length} av ${l.length} har svart</p>` : '') }
+/* Styring fra PC: knapper øverst for mus og tastatur. Vises ikke på Chromecast og TV-er uten mus. */
+const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/CrKey/.test(navigator.userAgent);
+function knapper() {
+  if (!PC) return; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
+  k.innerHTML = (f === 'ask' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : '') + b('Vis svaret', 'next') : f === 'reveal' ? b(G.i + 1 < G.qs.length ? 'Neste spørsmål' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + `<button type="button" id="lyd" data-k="lyd" aria-label="${L.paa && L.klar ? 'Slå av lyden' : 'Slå på lyden'}">${HOYT(!(L.paa && L.klar))}</button>` + b('Innstillinger', 'inn') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm', 'full') : '');
+  if (f === 'lobby') k.querySelector('.pri').disabled = !Object.keys(G.pl).length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
+}
+let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'ask' || G.ph === 'reveal') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
+function panel() {
+  const o = G.opt, d = $('#inn'), pr = (l, on, v) => `<button type="button" aria-pressed="${on}" data-o="${esc(v)}">${esc(l)}</button>`, fok = document.activeElement?.dataset?.o, rull = d.scrollTop, spill = G.ph === 'ask' || G.ph === 'reveal';
+  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}<h3>Antall spørsmål</h3><div>${QN.map(n => pr(n, o.n === n, 'n:' + n)).join('')}</div><h3>Sekunder per spørsmål</h3><div>${QT.map(n => pr(n, o.t === n, 't:' + n)).join('')}</div><h3>Vanskelighetsgrad</h3><div>${NIVAA.map(([k, l]) => pr(l, o.lvl === k, 'lvl:' + k)).join('')}</div><h3>Ekstra regler</h3><div>${QREGEL.map(([k, l]) => pr(l, o[k], k + ':')).join('')}</div><h3>Kategorier</h3><div>${KATS.map(k => pr(k, !o.off.includes(k), 'kat:' + k)).join('')}</div>${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${spill ? '<button type="button" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
+  d.scrollTop = rull; if (fok) d.querySelector(`[data-o="${CSS.escape(fok)}"]`)?.focus();
+}
+addEventListener('pointermove', rort); addEventListener('focusin', rort); document.addEventListener('fullscreenchange', () => G && knapper());
+$('#kn').onclick = e => { const b = e.target.closest('button'), k = b?.dataset.k; if (!k) return; if (e.detail) b.blur(); if (k === 'inn') { panel(); $('#inn').showModal() } else if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); else if (k === 'lyd') { kommando('lyd', L.paa && paaFor ? '0' : '1'); setTimeout(knapper, 250) } else kommando(k) };
+let paaFor = false; $('#kn').addEventListener('pointerdown', () => paaFor = L.klar, true); $('#kn').addEventListener('keydown', () => paaFor = L.klar, true); // første trykk vekker lyden, og skal ikke slå den av
+$('#inn').onclick = e => {
+  const d = $('#inn'), b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b) return; const x = b.dataset, sikker = t => x.s ? true : (x.s = 1, b.textContent = t, false);
+  if (x.kast) { if (sikker(`Ta ut ${b.textContent}?`)) kommando('kast', x.kast) } else if ('slutt' in x) { if (sikker('Trykk igjen for å avslutte')) { d.close(); kommando('slutt') } }
+  else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (k === 'fart' || k === 'rekke') o[k] = !o[k]; else o.off = o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
+};
+const LENKE = () => new URL('quiz.html#' + G.code, location.href).href, ADR = () => new URL('./', location.href).href; // koden virker fra forsiden også
+function hode() { $('#hv').textContent = G.ph === 'ask' || G.ph === 'reveal' ? `Spørsmål ${G.i + 1} av ${G.qs.length}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
+function vis() { knapper(); musikk();
+  const flytt = Object.fromEntries([...document.querySelectorAll('.tab [data-u]')].map(e => [e.dataset.u, e.getBoundingClientRect().top]));
+  $('#pau').hidden = !G.pause; $('#hh').innerHTML = `Kode <b>${G.code}</b>`; hode();
+  const T = tavle();
+  if (G.ph === 'lobby') {
+    const c = qrcode(0, 'M'); c.addData(LENKE()); c.make(); const m = G.pl[G.master]; M.className = 'lob';
+    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 0 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(ADR().replace(/^https?:\/\//, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
+<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${qregler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div><div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div></div>`;
+  } else if (G.ph === 'ask') {
+    M.className = 'spm'; M.innerHTML = `<div class="top"><div class="kat">${esc(q().c)}</div><div class="q${q().q.length > 85 ? ' l' : ''}">${esc(q().q)}</div></div><div class="vlg" id="vlg"><div class="les">${SMIE.laster('Les spørsmålet')}</div></div><div class="sde"><div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div><div class="fl svar" id="sv" style="justify-content:center;margin:0"></div></div>`; svart(); apne(); klokke();
+  } else if (G.ph === 'reveal') {
+    M.className = 'spm fas'; M.innerHTML = `<div class="top"><div class="kat">${q().strok ? 'Spørsmålet er strøket og gir ingen poeng' : esc(q().c)}</div><div class="q${q().q.length > 85 ? ' l' : ''}">${esc(q().q)}</div></div><div class="vlg">${rader(true)}${q().e ? `<p class="e">${esc(q().e)}</p>` : ''}</div>${liste(T, true)}`;
+  } else {
+    const sis = T.length > 3 && T[T.length - 1].tot < T[0].tot ? T[T.length - 1] : null, v = T.filter(p => p.r === 1); M.className = 'slutt';
+    M.innerHTML = `<div class="pw"><h2>${T.length > 1 ? v.slice(0, 3).map(p => esc(p.n)).join(' og ') + ' vant' : 'Resultat'}</h2><div class="pall">${[1, 0, 2].map(i => T[i]).filter(Boolean).map(p => `<div class="p${Math.min(3, p.r)}">${boks(p)}<b>${esc(p.n)}</b><span>${fmt(p.tot)} p</span><div>${p.r}.</div></div>`).join('')}</div>${sis ? `<div class="finf"><strong>Finfin ${sis.r}. plass</strong>${esc(sis.n)}, ${fmt(sis.tot)} p</div>` : ''}</div>${liste(T, false)}`;
+  }
+  if (G.ph === 'reveal') document.querySelectorAll('.tab [data-u]').forEach(e => { const f = flytt[e.dataset.u]; if (f != null) { const d = f - e.getBoundingClientRect().top; if (d) e.animate?.([{ transform: `translateY(${d}px)` }, { transform: 'none' }], { duration: matchMedia('(prefers-reduced-motion:reduce)').matches ? 0 : 300, easing: 'cubic-bezier(.2,0,0,1)' }) } });
+}
+function klokke() { const u = $('#ur'); if (!u || G.pause) return; const v = Math.max(0, dl - N.tid()), s = Math.min(G.t, Math.ceil(v / 1000)); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / G.t)})` }
+setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'ask') vis() } if (G.ph !== 'ask' || G.pause) return; apne(); klokke();
+  const E = Object.entries(G.pl), her = E.filter(([u]) => paa(u)); // ferdig når alle som er til stede har svart, eller 1,2 s etter at tiden er ute
+  if (N.tid() > dl + 1200 || (E.some(([, p]) => p.v != null) && her.every(([, p]) => p.v != null))) avslor() }, 200);
+
+let av; async function nyttRom() {
+  av?.(); const g = les(GK, null); me = await N.uid();
+  if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; if (G.ph === 'ask') { const x = await N.put('rooms/' + g.code + '/t', SV).catch(() => 0); N.stillKlokka(x); dl = N.tid() + (G.pause || G.t * 1000); } }
+  else for (let k = 0; ; k++) {
+    if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {});
+    const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
+    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, r: '0', qs: [], opt: g?.opt || STD, pl: {}, ut: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
+  }
+  nyttRom.n = 1; av = N.lytt(rot() + '/p', innkomst, ok => $('#nett').hidden = ok); vis(); send(); utsending(); gem();
+}
+setInterval(utsending, 3000);
+addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() });
+if (!KLAR) { M.innerHTML = '<p class="mld">TV-spillet er ikke satt opp ennå. Firebase-verdiene mangler i live/config.js.</p>' } else { vaaken(); M.innerHTML = `<div class="mld">${SMIE.laster('Lager et rom …')}</div>`; const go = () => nyttRom().catch(e => { M.innerHTML = `<div class="mld">${SMIE.laster('Får ikke kontakt med spilltjeneren. Prøver igjen …')}</div>`; setTimeout(go, 4000) }); go() }
+</script></body></html>

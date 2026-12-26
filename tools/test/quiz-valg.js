@@ -1,0 +1,6 @@
+// Tester at alle spørsmål i ForgeQuiz får fire ulike valg med ett riktig, og at riktig svar ikke røper seg på plasseringen
+const fs=require('fs'),path=require('path'),L=path.join(__dirname,'../../live/');const les=(f,n)=>new Function(fs.readFileSync(L+f,'utf8')+';return '+n)();
+const BANK=les('bank.js','BANK'),QBANK=les('quizbank.js','QBANK'),VALG=require(L+'quizvalg.js');let feil=0;const pl={ord:[0,0,0,0],tall:[0,0,0,0]};
+for(const b of [...BANK,...QBANK])for(let i=0;i<20;i++){const x=VALG.lag(b,BANK);if(x.valg.length!==4||new Set(x.valg).size!==4||x.r<0||/NaN|undefined/.test(x.valg)||x.tall&&x.valg.some(v=>parseFloat(v)<0||/%/.test(v)&&parseFloat(v)>100&&b.a<=100)||/siste sifrene/.test(x.q)){if(feil++<10)console.log('ERR',b.q,x.valg)}pl[x.tall?'tall':'ord'][x.r]++}
+for(const k in pl){const s=pl[k].reduce((a,b)=>a+b);console.log(k,pl[k].map(n=>Math.round(n/s*100)+' %').join(' '));if(pl[k].some(n=>n/s<.17||n/s>.34))console.log('ERR skjev plassering')}
+console.log(BANK.length+QBANK.length,'spørsmål');if(process.argv[2])for(let i=0;i<+process.argv[2];i++){const b=(i%3?BANK:QBANK),x=VALG.lag(b[Math.random()*b.length|0],BANK);console.log(x.q,'→',x.valg.map((v,j)=>j===x.r?'*'+v:v).join(' / '))}process.exit(feil?1:0)

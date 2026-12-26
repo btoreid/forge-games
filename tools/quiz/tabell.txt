@@ -1,0 +1,37 @@
+# Tabeller som blir til flere spørsmål. @kategori|nivå|spørsmål med {}|forklaring med {} og {=} (kan være tom), så én linje per gruppe:
+# navn=svar; navn=svar … De gale svarene hentes fra samme linje, så de blir troverdige. * foran navnet gjør spørsmålet ett nivå vanskeligere.
+@Verden|1|Hva er hovedstaden i {}?|
+Norge=Oslo; Sverige=Stockholm; Danmark=København; Finland=Helsingfors; Island=Reykjavik; Estland=Tallinn; *Latvia=Riga; *Litauen=Vilnius
+Tyskland=Berlin; Østerrike=Wien; Nederland=Amsterdam; Belgia=Brussel; Polen=Warszawa; Tsjekkia=Praha; Ungarn=Budapest; *Sveits=Bern; *Slovakia=Bratislava
+Spania=Madrid; Portugal=Lisboa; Italia=Roma; Hellas=Athen; Kroatia=Zagreb; *Slovenia=Ljubljana; *Serbia=Beograd; *Bulgaria=Sofia; *Romania=Bucuresti; *Albania=Tirana
+Frankrike=Paris; Storbritannia=London; Irland=Dublin; Skottland=Edinburgh; Wales=Cardiff; Nord-Irland=Belfast
+Japan=Tokyo; Kina=Beijing; Sør-Korea=Seoul; Thailand=Bangkok; *Vietnam=Hanoi; *Filippinene=Manila; *Mongolia=Ulan Bator; *Nepal=Katmandu
+India=New Delhi; *Pakistan=Islamabad; Iran=Teheran; Irak=Bagdad; *Afghanistan=Kabul; *Libanon=Beirut; *Syria=Damaskus; *Saudi-Arabia=Riyadh; Tyrkia=Ankara
+Egypt=Kairo; *Marokko=Rabat; *Tunisia=Tunis; *Kenya=Nairobi; *Etiopia=Addis Abeba; *Ghana=Accra; *Senegal=Dakar; *Nigeria=Abuja; *Uganda=Kampala
+USA=Washington, D.C.; Canada=Ottawa; Mexico=Mexico by; Cuba=Havanna; *Jamaica=Kingston; *Panama=Panama by; *Costa Rica=San José
+Argentina=Buenos Aires; *Brasil=Brasília; *Chile=Santiago; *Peru=Lima; *Colombia=Bogotá; *Venezuela=Caracas; *Uruguay=Montevideo; *Ecuador=Quito
+Australia=Canberra; New Zealand=Wellington; *Fiji=Suva; *Papua Ny-Guinea=Port Moresby
+@Naturvitenskap|2|Hvilket grunnstoff har symbolet {}?|
+Au=Gull; Ag=Sølv; Cu=Kobber; Pb=Bly; Hg=Kvikksølv; Sn=Tinn; Fe=Jern; Zn=Sink; Al=Aluminium
+Na=Natrium; K=Kalium; Ca=Kalsium; Mg=Magnesium; Li=Litium; *Sr=Strontium
+N=Nitrogen; O=Oksygen; H=Hydrogen; He=Helium; Ne=Neon; *Ar=Argon; Cl=Klor; F=Fluor
+C=Karbon; S=Svovel; P=Fosfor; Si=Silisium; B=Bor; I=Jod
+@Dyr|2|Hvilken gruppe dyr hører {} til?|
+delfinen=Pattedyr; pingvinen=Fugler; skilpadden=Reptiler; frosken=Amfibier; haien=Fisker; blekkspruten=Bløtdyr; krabben=Krepsdyr; sommerfuglen=Insekter
+@Dyr|1|Hva heter ungen til {}?|
+kua=Kalv; hesten=Føll; sauen=Lam; geita=Kje; hunden=Valp; grisen=Grisunge; høna=Kylling
+@Norge|2|Hvilket fylke ligger {} i?|
+Ålesund=Møre og Romsdal; Bodø=Nordland; Alta=Finnmark; Harstad=Troms; Levanger=Trøndelag; Hamar=Innlandet; Kristiansand=Agder; Haugesund=Rogaland; Førde=Vestland
+Drammen=Buskerud; Fredrikstad=Østfold; Lillestrøm=Akershus; Skien=Telemark; Larvik=Vestfold; Gjøvik=Innlandet; *Kragerø=Telemark; *Halden=Østfold; *Kongsberg=Buskerud; *Sandefjord=Vestfold
+@Norge|2|I hvilken by ligger {}?|
+Nidarosdomen=Trondheim; Akershus festning=Oslo; Bryggen=Bergen; Ishavskatedralen=Tromsø; Norsk Oljemuseum=Stavanger; Norsk Luftfartsmuseum=Bodø; *Fredriksten festning=Halden; *Dyreparken=Kristiansand
+@Sport|2|Hvilket land kommer fotballklubben {} fra?|
+Ajax=Nederland; Benfica=Portugal; Juventus=Italia; Bayern München=Tyskland; Celtic=Skottland; Galatasaray=Tyrkia; *Anderlecht=Belgia; *Olympiakos=Hellas; *Malmö FF=Sverige; *Brøndby=Danmark; Boca Juniors=Argentina; Flamengo=Brasil
+@Sport|2|Hvilken idrett drev {}?|
+Muhammad Ali=Boksing; Michael Jordan=Basketball; Pelé=Fotball; Björn Borg=Tennis; Michael Phelps=Svømming; Tiger Woods=Golf; Michael Schumacher=Formel 1; Grete Waitz=Langdistanseløp; *Bjørn Wirkola=Skihopp; *Ingemar Stenmark=Alpint; *Nadia Comaneci=Turn
+@Kultur og spill|2|Hvilken by ligger museet {} i?|
+Louvre=Paris; Prado=Madrid; Uffizi=Firenze; Rijksmuseum=Amsterdam; Eremitasjen=St. Petersburg; Tate Modern=London; *MoMA=New York; *Vasamuseet=Stockholm; *Louisiana=Humlebæk ved København
+@Mat og drikke|2|Hvilket land forbinder vi først med {}?|
+croissant=Frankrike; tzatziki=Hellas; gulasj=Ungarn; taco=Mexico; borsjtsj=Ukraina; wienerschnitzel=Østerrike; pad thai=Thailand; tikka masala=India; haggis=Skottland; pastéis de nata=Portugal; smørrebrød=Danmark; ramen=Japan
+@Kjente personer|2|Hvilket land kommer {} fra?|
+Nelson Mandela=Sør-Afrika; Mahatma Gandhi=India; Frida Kahlo=Mexico; Pablo Picasso=Spania; Diego Maradona=Argentina; Björn Ulvaeus=Sverige; Roger Federer=Sveits; Bono=Irland; Bob Marley=Jamaica; Celine Dion=Canada; Margrethe 2.=Danmark; Shakira=Colombia; Luciano Pavarotti=Italia; *Björk=Island; *Linus Torvalds=Finland; *Marie Curie=Polen; *Sigmund Freud=Østerrike; *Rembrandt=Nederland
