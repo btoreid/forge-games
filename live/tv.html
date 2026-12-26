@@ -104,6 +104,11 @@ function rett(v) {
   poeng(o.i); send(); gem(); if (G.ph !== 'ask') vis();
 }
 async function start() { if (start.i) return; start.i = true; await B.hent(1500); start.i = false; if (G.ph !== 'lobby' && G.ph !== 'end') return; LV.vis(false); const qs = trekk(); if (!qs.length || !Object.keys(G.pl).length) return; Object.assign(G, { qs, av: 0, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.start = 0 } forrige = {}; sporr() }
+/* Knappene og tastene på TV-en spør først, akkurat som mobilen */
+function spor(k) {
+  const v = qk(), svart = () => { const l = spillere(); return [l.filter(p => p.v != null).length, l.length] }, gjelder = () => G.ph === 'ask' && qk() === v, [a, n] = svart();
+  if (G.ph === 'ask' && k === 'hopp') MENY.sikkerHopp(gjelder, () => kommando(k)); else if (G.ph === 'ask' && k === 'next' && a < n) MENY.sikkerSvar(svart, '', gjelder, () => kommando(k)); else kommando(k);
+}
 function neste() { if (G.ph === 'ask') avslor(); else if (G.ph === 'reveal') { if (G.i + 1 < G.qs.length) { G.i++; sporr() } else { G.ph = 'end'; vis(); send(); gem(); L.fx('seier') } } }
 function lobby() { G.ph = 'lobby'; G.qs = []; G.i = 0; G.pause = 0; for (const [u, p] of Object.entries(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.start = 0; p.v = null; if (!P[u]) delete G.pl[u] } vis(); send(); gem() }
 function pause() { if (G.ph !== 'ask') return; if (G.pause) { if (!G.fri) dl = N.tid() + G.pause; G.pause = 0 } else G.pause = G.fri ? 1 : Math.max(1000, dl - N.tid()); $('#pau').hidden = !G.pause; knapper(); musikk(); send(); gem() }
@@ -186,7 +191,7 @@ function panel() {
   d.scrollTop = rull; if (fok) d.querySelector(`[data-o="${CSS.escape(fok)}"]`)?.focus();
 }
 addEventListener('pointermove', rort); addEventListener('focusin', rort); document.addEventListener('fullscreenchange', () => G && knapper());
-$('#kn').onclick = e => { const b = e.target.closest('button'), k = b?.dataset.k; if (!k) return; if (e.detail) b.blur(); if (k === 'spill') Bytt.vindu(); else if (k === 'inn') { panel(); $('#inn').showModal() } else if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); else if (k === 'lyd') { kommando('lyd', L.paa && paaFor ? '0' : '1'); setTimeout(knapper, 250) } else kommando(k) };
+$('#kn').onclick = e => { const b = e.target.closest('button'), k = b?.dataset.k; if (!k) return; if (e.detail) b.blur(); if (k === 'spill') Bytt.vindu(); else if (k === 'inn') { panel(); $('#inn').showModal() } else if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); else if (k === 'lyd') { kommando('lyd', L.paa && paaFor ? '0' : '1'); setTimeout(knapper, 250) } else spor(k) };
 let paaFor = false; for (const e of ['pointerdown', 'keydown']) $('#kn').addEventListener(e, () => paaFor = L.klar, true); // første trykk vekker lyden, og skal ikke slå den av
 /* Rolig musikk før og etter runden, og musikk som bygger seg opp mens tiden går. Stille mens svaret vises. */
 const musikk = () => L.musikk(G.ph === 'ask' ? G.pause ? null : 'spill' : G.ph === 'reveal' ? null : 'lobby', () => G.fri ? 0 : 1 - (dl - N.tid()) / 1000 / tt());
@@ -252,7 +257,7 @@ let av; async function nyttRom() {
   nyttRom.n = 1; if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, nettet); vis(); send(); utsending(); gem(); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
 }
 setInterval(utsending, 3000);
-addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() });
+addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : spor('next') } else if (e.key === 'p') pause() });
 /* På Chromecast: si fra til mobilen som castet hvilken kode den skal bruke */
 if (CFG.castAppId && /CrKey/.test(navigator.userAgent)) { const s = document.createElement('script'); s.src = 'https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js'; s.onload = () => { const c = cast.framework.CastReceiverContext.getInstance(), ns = 'urn:x-cast:no.forge.live'; c.addCustomMessageListener(ns, async e => { while (!G) await new Promise(f => setTimeout(f, 200)); c.sendCustomMessage(ns, e.senderId, { kode: G.code }) }); c.start({ disableIdleTimeout: true, customNamespaces: { [ns]: 'JSON' } }) }; document.head.append(s) }
 if (!KLAR) { M.innerHTML = '<p class="mld">TV-spillet er ikke satt opp ennå. Firebase-verdiene mangler i live/config.js.</p>' } else { vaaken(); M.innerHTML = `<div class="mld">${SMIE.laster('Lager et rom …')}</div>`; const go = () => nyttRom().catch(e => { M.innerHTML = `<div class="mld">${SMIE.laster('Får ikke kontakt med spilltjeneren. Prøver igjen …')}</div>`; setTimeout(go, 4000) }); go() }

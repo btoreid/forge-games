@@ -67,6 +67,8 @@ Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*
 
 `live/quiz-tv.html` er skjermen og `live/quiz.html` er mobilen: fire svar, med A, B, C og D, farge og smieikon. Rommene, reglene i databasen og `felles.js` er de samme som i Forge0-100, og mobilen svarer med 0 til 3 i `a.v`. Rommet har `s.spill = 'quiz'`. `live/index.html` sender koden videre til `live/<spill>.html`, så én kodeside virker for alle spillene.
 
+«Vis svaret» og «Hopp over» i ForgeQuiz, ForgeJunior og Forge0-100 spør først (`MENY.sikker` i `live/meny.js`), både på mobilen og på TV-en, fordi «Neste spørsmål» nettopp sto på samme sted. Den som ikke rakk å svare før svaret ble vist, beholder rekken sin (`kort`). Test: `sikker`.
+
 Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
 
 Innhentingsbonusen (`innhenting` i `quizfelles.js`, bryteren `opt.hent`, på fra start, også i ForgeJunior på TV) gir den som ligger i nederste halvdel 50, 100 eller 150 ekstra for to, tre eller flere rette på rad. Den er aldri mer enn halve avstanden til den som leder, så den gir aldri ledelsen alene. `regn()` regner den ut fra stillingen før hvert spørsmål, så en retting flytter den riktig. Hvor fort hver spiller svarte (`p.od`), gir både tidsbonusen, kolonnen «Svarte» på TV-en og forklaringen på mobilen (`forklar`). Endrer noen svaret, teller det siste. Test: `quiz-hent`.
