@@ -29,6 +29,10 @@ Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. 
 
 Tester: `enspiller`, `dag`, `kopi` og `forside`.
 
+## Menyer
+
+Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
+
 ## Spørsmålene i Forge0-100
 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.
@@ -67,9 +71,21 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 
 `live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres.
 
+`live/rumble3d.js` tegner smedene, platene og smelta i 3D med WebGL2, uten biblioteker og bildefiler. `Rumble3D` er tegneren og formene, og `RumbleFilm` gjør fysikken om til bevegelser. Mangler WebGL2, eller er maskinen for treg, går spillet trinnvis ned til den flate tegningen (`enklere`). `localStorage['forge.rumble.flat'] = '1'` tvinger den fram.
+
+`live/rumble-tv.html?alene` er spillet for én person mot datasmeder på egen mobil (`live/rumble-alene.js`). Det bruker de samme reglene og sender ikke noe til databasen. Et spill i `live/` som kan spilles alene, får `data-solo` på flisa og filene sine i `SOLO` i `tools/pwa.py`, så det virker uten nett.
+
 ## ForgeFrost
 
 Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøres i node), tegning og knapper i samme skript under «the view». Et nytt brett er en linje i `MAPS`: veien som punkter, siste punkt er smia. Plassene til våpnene regnes ut fra veien. `KM` sier hvor seig isen er på hvert brett.
+
+## Google-konto
+
+Innlogging er frivillig og tar vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
+
+Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
+
+Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
 
 ## Tester
 

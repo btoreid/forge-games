@@ -1,5 +1,17 @@
 {
   "rules": {
+    "lagring": {
+      "$u": {
+        ".read": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com'",
+        ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com' && (!newData.exists() || newData.child('f').val() === (data.exists() ? data.child('r').val() : ''))",
+        ".validate": "newData.hasChildren(['r', 'f', 'z', 't'])",
+        "r": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
+        "f": { ".validate": "newData.isString() && newData.val().length <= 20" },
+        "z": { ".validate": "newData.isString() && newData.val().length <= 2000000" },
+        "t": { ".validate": "newData.val() === now" },
+        "$x": { ".validate": false }
+      }
+    },
     "brukt": {
       ".read": "auth != null",
       "$id": {

@@ -7,7 +7,7 @@ header{display:flex;align-items:center;gap:4px;min-height:44px;flex:none}header 
 main{flex:1;min-height:0;overflow:hidden auto;padding:0 5px;margin:0 -5px;display:flex;flex-direction:column;scrollbar-width:thin}main>*{flex:none}
 button{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--panel);min-height:48px;padding:0 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:scale var(--fast) var(--ease),opacity var(--base) var(--ease)}button:active:not(:disabled){scale:.97}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .go{background:var(--ember);color:#111;font-weight:700;font-size:20px;min-height:56px;width:100%}h1{font:900 34px/1.08 Outfit,system-ui,sans-serif;margin:14px 0 6px}h2{font-size:18px;margin:20px 0 8px}p{margin:6px 0}a{color:var(--ember)}.mute{color:var(--mute)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px}.chips [aria-pressed=true]{background:var(--ember);color:#111;font-weight:700}summary{font-size:18px;font-weight:700;min-height:44px;display:flex;align-items:center;cursor:pointer;margin-top:12px}summary::after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-2px,-2px);margin-left:12px}details[open]>summary::after{transform:rotate(-135deg) translate(-3px,-3px)}
+.innst{margin-top:14px;border-top:1px solid #2b2b2a}
 .nede{margin-top:auto;padding-top:12px;position:sticky;bottom:0;background:var(--bg);display:flex;flex-direction:column;gap:8px}.lenker{display:flex;justify-content:center;gap:24px}.lenker a{min-height:44px;display:grid;place-items:center}
 .rek{display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:14px;padding:10px 16px;margin-top:10px}.rek b{margin-left:auto;font:900 30px/1 Outfit,system-ui,sans-serif;color:var(--ember)}
 .pip{display:flex;gap:4px;margin:4px 0 6px}.pip i{flex:1;height:6px;border-radius:3px;background:#333}.pip .r{background:var(--ember)}.pip .f{background:#8d8d88}.pip .n{background:#F5F5F2}
@@ -16,18 +16,18 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--p
 .vlg{flex:0 1 auto!important;display:flex;flex-direction:column;gap:8px}.v{min-height:clamp(48px,9.6vh,84px);width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:var(--f);color:var(--t);font-size:clamp(17px,5vw,21px);font-weight:700;line-height:1.15;padding:6px 14px}.v:disabled{cursor:default}
 .v0{--f:#0B7A7A;--t:#fff}.v1{--f:#7447C6;--t:#fff}.v2{--f:#B84E14;--t:#fff}.v3{--f:#D9DDE2;--t:#111}.v .smi{flex:none;font-size:clamp(28px,5.4vh,40px)}.v b{flex:none;width:24px;text-align:center;font:900 26px/1 Outfit,system-ui,sans-serif}.v span{min-width:0;overflow-wrap:break-word;flex:1}.v em{flex:none;font:600 14px/1 Inter,system-ui,sans-serif}.v.gal{opacity:.32}.v.din{opacity:.75}.v.rik{outline:4px solid var(--ember);outline-offset:-1px}
 .svar{min-height:164px;display:flex;flex-direction:column;justify-content:flex-end;padding-top:8px}.svar .o{white-space:nowrap;font:900 24px/1.1 Outfit,system-ui,sans-serif;margin:0 0 6px;display:flex;align-items:baseline;gap:8px}.svar .o span{margin-left:auto}.svar .ja{color:var(--ember)}.svar p{margin:0 0 8px;font-size:15px;line-height:1.3}.svar small{font:600 15px/1 Inter,system-ui,sans-serif;color:var(--ink)}.svar .info{text-align:center;margin:auto 0;color:var(--mute)}
-.inn{animation:inn var(--base) var(--ease)}@keyframes inn{from{opacity:0}}.midt{margin:auto 0;text-align:center}.stor{font:900 84px/1 Outfit,system-ui,sans-serif;color:var(--ember)}.stj{width:1.1em;height:1.1em;vertical-align:-.18em;fill:var(--ember)}
-.gikk{background:var(--panel);border-radius:14px;padding:10px 14px;margin-bottom:8px}.gikk p{margin:0}.gikk b{color:var(--ember)}.to{display:flex;gap:8px}.to>*{flex:1}@media(max-height:660px){#a{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.pip{margin:0 0 4px}.q{font-size:18px;line-height:1.2;padding:4px 0}.ur{margin-bottom:8px;height:6px}.v{min-height:46px;padding-block:3px;font-size:16.5px}.vlg{gap:6px}.flagg{height:52px;margin-top:2px}.svar{min-height:128px;padding-top:6px}.svar .o{font-size:21px}.svar p{margin-bottom:5px;font-size:14px;line-height:1.25}.svar .go{min-height:48px;font-size:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head><body><div id="a"><header><a href="../" id="ut" aria-label="Alle spillene"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><b>ForgeQuiz</b><button id="lyd" type="button"></button><button id="pa" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></header><main id="m"></main></div>
-<script src="config.js"></script><script src="felles.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="quizbank.js"></script><script src="flagg.js"></script><script src="quizvalg.js"></script><script src="quizfelles.js"></script><script>
+.gaa{position:relative;overflow:hidden;background:none;color:var(--mute);width:100%;min-height:52px;font-size:15px}.gaa i{position:absolute;left:25%;right:25%;bottom:4px;height:4px;border-radius:4px;background:#5a5a56;transform:scaleX(0);transform-origin:left}.inn{animation:inn var(--base) var(--ease)}@keyframes inn{from{opacity:0}}.midt{margin:auto 0;text-align:center}.stor{font:900 84px/1 Outfit,system-ui,sans-serif;color:var(--ember)}.stj{width:1.1em;height:1.1em;vertical-align:-.18em;fill:var(--ember)}
+.gikk{background:var(--panel);border-radius:14px;padding:10px 14px;margin-bottom:8px}.gikk p{margin:0}.gikk b{color:var(--ember)}.to{display:flex;gap:8px}.to>*{flex:1}@media(max-height:660px){#a{padding-top:max(2px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}.pip{margin:0 0 4px}.q{font-size:18px;line-height:1.2;padding:4px 0}.ur{margin-bottom:8px;height:6px}.v{min-height:46px;padding-block:3px;font-size:16.5px}.vlg{gap:6px}.flagg{height:52px;margin-top:2px}.svar{min-height:128px;padding-top:6px}.svar .o{font-size:21px}.svar p{margin-bottom:5px;font-size:14px;line-height:1.25}.gaa{min-height:44px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><link rel="stylesheet" href="meny.css"></head><body><div id="a"><header><a href="../" id="ut" aria-label="Alle spillene"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><b>ForgeQuiz</b><button id="lyd" type="button"></button><button id="pa" type="button" aria-label="Pause" hidden><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg></button></header><main id="m"></main></div>
+<script src="config.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="quizbank.js"></script><script src="flagg.js"></script><script src="quizvalg.js"></script><script src="quizfelles.js"></script><script>
 /* ForgeQuiz for én spiller på én mobil: spørsmål og svar på samme skjerm. Virker uten nett.
    Alt ligger i localStorage under forgequiz.v1: valgene, spørsmålene som er vist, rekordene og en runde som ikke er ferdig.
    Skriver aldri til den felles listen over brukte spørsmål (se forSolo i quizfelles.js). */
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), K = 'forgequiz.v1', L = Lyd('forge.live.lyd'), STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="På rad"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
-const D = { sett: {}, best: {}, tv: [], ...les(K, {}) }, KATS = [...new Set(QBANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), TID = [[10, '10 sek'], [20, '20 sek'], [30, '30 sek'], [0, 'Uten tid']];
+const D = { sett: {}, best: {}, tv: [], ...les(K, {}) }, KATS = [...new Set(QBANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), TID = [[10, '10'], [20, '20'], [30, '30'], [0, 'Uten tid']];
 D.o = { n: 10, t: 20, lvl: 'mix', off: [], ...D.o }; const gem = () => lagre(K, D);
-let G = D.runde || null, side = 'hjem', fraTid = 0, tikk = 0; // fraTid = når klokka gikk sist, 0 når den står
+let G = D.runde || null, side = 'hjem', fraTid = 0, tikk = 0, visFra = 0, visTid = 0, laas = 0; // fraTid = når klokka gikk sist, 0 når den står
 const q = () => G.qs[G.i], sum = () => G.pt.reduce((a, b) => a + b, 0), lese = () => 900 + q().q.length * 45; // tid til å lese før klokka går
 const gatt = () => G.ms + (fraTid ? Date.now() - fraTid : 0), brukt = () => Math.max(0, gatt() - lese());
 const rekNokkel = o => [o.n, o.t, o.lvl, KATS.filter(k => o.off.includes(k)).join('|')].join();
@@ -48,12 +48,10 @@ function trekk(o) {
 async function hentTv() { if (!KLAR || nye({ ...D.o, off: [], lvl: 'mix' }).length > 120) return; try { const d = await Nett('mobil').get('brukt'), l = QBANK.map(b => qid(b.q)).filter(i => d?.[i]); if (l.length > D.tv.length) { D.tv = l; gem(); if (side === 'hjem') hjem(M.scrollTop) } } catch (e) {} }
 
 function vis(s, html, rull = 0) { side = s; $('#ut').hidden = s !== 'hjem' && s !== 'slutt'; $('#pa').hidden = s !== 'spor' && s !== 'svar'; M.innerHTML = html; M.scrollTop = rull }
-const pr = (l, on, d) => `<button type="button" aria-pressed="${on}" data-o="${esc(d)}">${esc(l)}</button>`;
-function hjem(rull = 0, apen = !!$('details')?.open) {
+function hjem(rull = 0) {
   const o = D.o, r = D.best[rekNokkel(o)], n = nye(o).length; L.musikk(null);
   vis('hjem', `<h1>Spill alene</h1><p class="mute">Fire svar, ett er riktig. Raske svar og flere rette på rad gir mer.</p>${r ? `<div class="rek"><span>Rekorden din med disse valgene</span><b>${fmt(r)}</b></div>` : ''}
-<h2>Antall spørsmål</h2><div class="chips">${QN.map(n => pr(n, o.n === n, 'n:' + n)).join('')}</div><h2>Tid per spørsmål</h2><div class="chips">${TID.map(([t, l]) => pr(l, o.t === t, 't:' + t)).join('')}</div><h2>Vanskelighetsgrad</h2><div class="chips">${NIVAA.map(([k, l]) => pr(l, o.lvl === k, 'lvl:' + k)).join('')}</div>
-<details${apen ? ' open' : ''}><summary>${o.off.length ? `${KATS.length - o.off.length} av ${KATS.length} kategorier` : 'Alle kategorier'}</summary><div class="chips">${KATS.map(k => pr(k, !o.off.includes(k), 'kat:' + k)).join('')}</div></details>
+<div class="innst">${MENY.seg('Spørsmål', 'n', QN, o.n)}${MENY.seg('Sekunder', 't', TID, o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.kategorier(KATS, o.off)}</div>
 <p class="mute" style="margin-top:14px">${n >= o.n ? `${fmt(n)} spørsmål igjen som du ikke har fått her.` : 'Du har vært gjennom nesten alt med disse valgene, så noen spørsmål kommer igjen.'}</p><p style="margin-bottom:14px"><a href="quiz.html">Spill sammen med andre på TV</a></p>
 <div class="nede">${G ? `<button class="go" data-x="fortsett">Fortsett runden (${G.i + 1} av ${G.qs.length})</button><button data-x="start">Start en ny runde</button>` : '<button class="go" data-x="start">Start</button>'}</div>`, rull);
 }
@@ -74,12 +72,13 @@ function svar(v) {
   G.sv[G.i] = v; G.pt[G.i] = p; G.b = b; gem(); L.musikk(null); L.fx(ja ? 'rett' : 'feil'); navigator.vibrate?.(ja ? 40 : [30, 60, 30]); fasit();
 }
 function fasit(vent = 350) {
-  const x = q(), v = G.sv[G.i], ja = v === x.r, siste = G.i + 1 >= G.qs.length;
+  const x = q(), v = G.sv[G.i], ja = v === x.r;
   vis('svar', `${topp()}${G.o.t ? '<div class="ur"></div>' : ''}<div class="vlg">${x.valg.map((t, i) => `<button type="button" disabled class="v v${i} ${i === x.r ? 'rik' : i === v ? 'din' : 'gal'}">${SMIE.ikon(i)}<b>${BOK[i]}</b><span>${esc(t)}</span>${i === v && !ja ? '<em>Ditt svar</em>' : ''}</button>`).join('')}</div>
-<div class="svar inn" role="status"><p class="o${ja ? ' ja' : ''}">${ja ? 'Riktig!' : v < 0 ? 'Tiden er ute' : 'Feil'}${ja ? `${G.b ? `<small>${STJ} ${G.rk} på rad</small>` : ''}<span>+${fmt(G.pt[G.i])}</span>` : `<small>Riktig svar er ${BOK[x.r]}</small>`}</p>${x.e ? `<p class="mute">${esc(x.e)}</p>` : ''}<button class="go" data-x="neste">${siste ? 'Se resultatet' : 'Neste spørsmål'}</button></div>`);
-  const b = $('.go'); b.disabled = true; setTimeout(() => { b.disabled = false; b.focus({ preventScroll: true }) }, vent); // et dobbelttrykk på et svar skal ikke gå videre
+<div class="svar inn" role="status"><p class="o${ja ? ' ja' : ''}">${ja ? 'Riktig!' : v < 0 ? 'Tiden er ute' : 'Feil'}${ja ? `${G.b ? `<small>${STJ} ${G.rk} på rad</small>` : ''}<span>+${fmt(G.pt[G.i])}</span>` : `<small>Riktig svar er ${BOK[x.r]}</small>`}</p>${x.e ? `<p class="mute">${esc(x.e)}</p>` : ''}<button class="gaa" data-x="neste">Trykk for å gå videre<i id="vb"></i></button></div>`);
+  /* Går videre av seg selv når svaret og forklaringen er lest. Et trykk hvor som helst går videre med en gang, men ikke et dobbelttrykk på svaret. */
+  visFra = Date.now(); laas = visFra + vent; visTid = 1600 + (x.e || '').length * 50 + (ja ? 0 : 1200); klokke();
 }
-function neste() { if (G.i + 1 < G.qs.length) { G.i++; G.ms = 0; sporr() } else slutt() }
+function neste() { if (side !== 'svar' || Date.now() < laas) return; if (G.i + 1 < G.qs.length) { G.i++; G.ms = 0; sporr() } else slutt() }
 function slutt() {
   const s = sum(), n = G.sv.filter((v, i) => v === G.qs[i].r).length, k = rekNokkel(G.o), for0 = D.best[k] || 0, ny = s > for0, feil = G.qs.filter((x, i) => G.sv[i] !== x.r), alt = n === G.qs.length; let lengst = 0, r = 0; G.qs.forEach((x, i) => lengst = Math.max(lengst, r = G.sv[i] === x.r ? r + 1 : 0));
   if (ny) D.best[k] = s; G = null; delete D.runde; gem(); L.fx(ny || alt ? 'seier' : 'slag');
@@ -94,6 +93,7 @@ function pause() {
 }
 function fortsett() { vakt(); if (G.sv[G.i] !== undefined) fasit(0); else sporr() }
 function klokke() {
+  if (side === 'svar') { const g = (Date.now() - visFra) / visTid, u = $('#vb'); if (u) u.style.transform = `scaleX(${Math.min(1, g)})`; if (g >= 1) neste(); return }
   if (side !== 'spor' || !G.o.t || !fraTid) return; const igjen = 1 - brukt() / G.o.t / 1000, u = $('#ub'); if (u) u.style.transform = `scaleX(${Math.max(0, igjen)})`;
   const s = Math.ceil(igjen * G.o.t); if (s <= 3 && s > 0 && s !== tikk) { tikk = s; L.fx('tikk') } if (igjen <= 0) svar(-1);
 }
@@ -103,13 +103,13 @@ $('#lyd').onclick = () => { L.sett(!L.paa); if (L.paa) { L.fx('trykk'); if (side
 /* Tilbakeknappen: fra spørsmålet til pausen, derfra til start, og først derfra ut */
 const vakt = () => { if (!history.state?.v) history.pushState({ v: 1 }, '') };
 addEventListener('popstate', () => { if (side === 'spor' || side === 'svar') { pause(); vakt() } else if (side !== 'hjem') hjem() });
-document.addEventListener('visibilitychange', () => { if (document.hidden && side === 'spor') pause() });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause() });
 M.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (side === 'svar') return neste(); const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.n) return svar(+d.n);
   if (d.x) return ({ start, neste, fortsett, hjem: () => history.state?.v ? history.back() : hjem() })[d.x]();
   if (d.o) { const [k, ...r] = d.o.split(':'), v = r.join(':'), o = D.o; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else { const off = o.off.includes(v) ? o.off.filter(x => x !== v) : [...o.off, v]; if (off.length < KATS.length) o.off = off } gem(); hjem(M.scrollTop); [...M.querySelectorAll('[data-o]')].find(x => x.dataset.o === d.o)?.focus({ preventScroll: true }) }
 });
-addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return; const i = 'abcd1234'.indexOf(e.key.toLowerCase()); if (i >= 0) svar(i % 4) });
+addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (side === 'svar' && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('header')) { e.preventDefault(); return neste() } if ( e.key.length !== 1) return; const i = 'abcd1234'.indexOf(e.key.toLowerCase()); if (i >= 0) svar(i % 4) });
 if (G && !(G.qs?.[G.i]?.valg)) { G = null; delete D.runde } hjem(); hentTv();
 </script></body></html>

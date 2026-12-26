@@ -1,0 +1,14 @@
+// 3D-tegningen i ForgeRumble: at den kommer i gang, tegner alle platene uten feil, og går over til flat tegning når den ikke kan brukes
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
+const side=async(w,h,u,flat)=>{const c=await b.newContext({viewport:{width:w,height:h},serviceWorkers:'block'});c.setDefaultTimeout(20000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>{if(/GL_INVALID|INVALID_|shader/i.test(m.text()))err.push(m.text().slice(0,200))});if(flat)await p.addInitScript(()=>localStorage.setItem('forge.rumble.flat','1'));await p.goto('http://localhost:8123/live/'+u);return p};
+const p=await side(320,480,'rumble-tv.html?alene');await p.waitForSelector('[data-a=start]');await p.evaluate(()=>{enklere=()=>{}});krev('3D er i gang',await p.evaluate(()=>!!R3&&!document.querySelector('#g').hidden));
+await p.click('[data-a=start]');await p.waitForFunction(()=>G.ph==='aim');
+const tegnet=()=>p.evaluate(()=>{tegn(performance.now());const g=R3.gl,b=new Uint8Array(4*16);g.readPixels(g.drawingBufferWidth/2|0,g.drawingBufferHeight/2|0,4,4,g.RGBA,g.UNSIGNED_BYTE,b);return{f:g.getError(),lys:b.reduce((a,c)=>a+c,0)-16*255}});
+for(const id of await p.evaluate(()=>B.PLATER.map(x=>x.id))){await p.evaluate(id=>{G.map=id;G.vri=null;G.ph='aim';G.sh=0;G.h=(G.h||0)+1;const L=alle(),s=B.plasser(plata(),.82,L.length,10);G.pk=L.map((p,i)=>({id:p.u,x:s[i][0],y:s[i][1],malm:0}));sikte();ropStopp()},id);const r=await tegnet();krev(`${id} tegnes (${r.lys})`,!r.f&&r.lys>0)}
+// en nettleser som slipper til sjelden, skal ikke få enklere tegning, men en treg maskin skal
+krev('skiller treg maskin fra skjult vindu',await p.evaluate(()=>{const k=R3.kostnad,e=enklere;let n=0;enklere=()=>n++;const kjoer=ms=>{R3.kostnad=()=>ms;n=0;treg=50;sisteBilde=performance.now()-900;bilde();return n};const r=kjoer(5)===0&&kjoer(200)===1;R3.kostnad=k;enklere=e;return r&&k(()=>tegn(performance.now()))>0}));
+// det man trykker på i bildet, er samme punkt på plata
+krev('trykk treffer riktig',await p.evaluate(()=>[[0,0],[50,-30],[-60,40]].every(([x,y])=>{const[a,c]=R3.pek(x,y,0),[u,v]=R3.treff(a,c);return Math.hypot(u-x,v-y)<.5})));
+await p.evaluate(()=>{utenTre();tegn(performance.now())});krev('flat tegning tar over',await p.evaluate(()=>!R3&&document.querySelector('#g').hidden));await p.screenshot({path:D+'r3-flat.png'});
+const f=await side(320,480,'rumble-tv.html?alene',true);await f.waitForSelector('[data-a=start]');krev('kan tvinges flat',await f.evaluate(()=>!R3));
+console.log('feil',err);await b.close();process.exit(err.length?1:0)})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
