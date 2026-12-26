@@ -914,6 +914,8 @@ body:not([data-view=hammer])>#hm{display:none}
 .hmmsg{position:absolute;left:8px;right:8px;top:4px;margin:0;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);pointer-events:none;transition:opacity var(--motion-base) var(--ease)}
 .hmmsg.good{color:var(--ember);font-weight:700}
 .hmmsg.off{opacity:0}
+#hmWallSetOv{z-index:6}
+@media(max-height:520px){#hm{--pw:min(calc(100vw - 16px),900px)}#hm .bottom{grid-template-columns:1fr 1fr!important}.hmkit button{height:48px}}
 #hm .bottom{flex:none;min-height:0;display:grid;gap:8px}
 .hmkit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#161616}
 .hmkit button{height:48px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -1209,7 +1211,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wipic" id="picWilly"></span>
       <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.79">
+    <button type="button" class="tile" data-go="hammer" data-v="1.80">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
     </button>
@@ -1234,7 +1236,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.79 · 26.12.2026 02:56</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.80 · 26.12.2026 03:00</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -8737,7 +8739,7 @@ function wish(lv,R=Math.random){
   const k=R()*4|0;
   if(k==1&&lv<3)return{k:'fires',v:lv};
   if(k==2)return{k:'clean',v:4+lv+(R()*2|0)};
-  if(k==3)return{k:'time',v:[45,55,65,75][lv]};
+  if(k==3)return{k:'time',v:[60,65,75,85][lv]};
   return{k:'q',v:[80,80,75,70][lv]+5*(R()*3|0)};
 }
 const wishText=w=>w.k=='q'?`minst ${w.v} %`:w.k=='fires'?(w.v?`den med høyst ${w.v==1?'én oppvarming':w.v+' oppvarminger'}`:'den smidd uten oppvarming'):w.k=='clean'?`minst ${w.v} rene slag`:`den på ${w.v} sekunder`;
@@ -8824,16 +8826,18 @@ function off(l){let n=0,s=0;for(let i=l.a;i<Math.min(l.b,S.T.length);i++){s+=l.y
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function draw(now){
   const c=cx;c.setTransform(P,0,0,P,0,0);c.clearRect(0,0,W,H);if(!S)return;
+  const bar=flow(now),jolt=swing&&swing.hit&&!calm.matches?3*(1-Math.min(1,(now-swing.t)/swing.d)):0;
   const heat=S.heat,col=quench?mix(hot(heat),[150,160,170],quench):hot(heat);
   // light from the steel on the wall behind it
-  const len=S.h.length*DX,mid=sx(len/2),R=Math.max(W*.62,len*u*.7);
+  const len=bar.length*DX,mid=sx(len/2),R=Math.max(W*.62,len*u*.7);
   const g0=c.createRadialGradient(mid,y0,10,mid,y0,R);g0.addColorStop(0,rgb(col,.05+.2*heat*(1-quench)));g0.addColorStop(1,rgb(col,0));c.fillStyle=g0;c.fillRect(0,0,W,H);
   // wanted shape
   outline(c,S.T,DX,ax,y0,u);c.fillStyle='#050505';c.fill();c.lineWidth=2;c.lineJoin='round';c.strokeStyle=quench?'#F9A80000':'#F9A800';c.stroke();
+  c.save();c.translate(0,jolt);
   // steel: soft glow, then the body
-  outline(c,S.h,DX,ax,y0,u);
+  outline(c,bar,DX,ax,y0,u);
   if(heat>.1&&!quench){c.globalCompositeOperation='lighter';for(let w=32;w>1;w-=5){c.lineWidth=w;c.strokeStyle=rgb(col,.046*heat);c.stroke()}c.globalCompositeOperation='source-over'}
-  const mx=Math.max(...S.h)*u/2,g=c.createLinearGradient(0,y0-mx,0,y0+mx),lo=mix(col,quench?[60,64,70]:[196,40,4],.55),hi=mix(col,[255,244,205],.62*heat+.3*quench);
+  const mx=Math.max(...bar)*u/2,g=c.createLinearGradient(0,y0-mx,0,y0+mx),lo=mix(col,quench?[60,64,70]:[196,40,4],.55),hi=mix(col,[255,244,205],.62*heat+.3*quench);
   g.addColorStop(0,rgb(lo));g.addColorStop(.3,rgb(col));g.addColorStop(.5,rgb(hi));g.addColorStop(.7,rgb(col));g.addColorStop(1,rgb(lo));
   c.fillStyle=g;c.fill();
   c.save();c.clip();
@@ -8841,13 +8845,14 @@ function draw(now){
   if(flash){const t=(now-flash.t)/M.slow;if(t<1){c.fillStyle=`rgba(255,255,240,${.55*(1-t)})`;c.fillRect(sx(flash.a),0,(flash.b-flash.a)*u,H)}else flash=null}
   c.restore();
   // the outline again on top of the steel, dark so it shows on the glow
-  if(!quench){c.save();outline(c,S.h,DX,ax,y0,u);c.clip();outline(c,S.T,DX,ax,y0,u);c.lineWidth=2;c.strokeStyle='rgba(20,6,0,.8)';c.stroke();c.restore()}
+  if(!quench){c.save();outline(c,bar,DX,ax,y0,u);c.clip();outline(c,S.T,DX,ax,y0,u);c.lineWidth=2;c.strokeStyle='rgba(20,6,0,.8)';c.stroke();c.restore()}
+  c.restore();
   // tongs hold the left end
-  const th=S.h[0]*u/2;c.fillStyle='#5b6067';
+  const th=bar[0]*u/2;c.fillStyle='#5b6067';
   for(const s of[-1,1]){c.beginPath();c.moveTo(-4,y0+s*7);c.lineTo(ax-20,y0+s*(th+9));c.lineTo(ax+9,y0+s*(th+9));c.lineTo(ax+9,y0+s*th);c.lineTo(ax-13,y0+s*th);c.lineTo(-4,y0-s*1);c.closePath();c.fill()}
   if(!quench&&!S.done)gear(c,now);
   // sparks and steam
-  if(sparks.length){c.lineCap='round';sparks=sparks.filter(p=>{const t=(now-p.t)/p.l;if(t>=1)return false;const d=t*p.l/1000,x=p.x+p.vx*d,y=p.y+p.vy*d+520*d*d;c.strokeStyle=`rgba(255,${200-90*t|0},${110-90*t|0},${1-t})`;c.lineWidth=p.w;c.beginPath();c.moveTo(x,y);c.lineTo(x-p.vx*.022,y-(p.vy+1040*d)*.022);c.stroke();return true})}
+  if(sparks.length){c.lineCap='round';sparks=sparks.filter(p=>{const t=(now-p.t)/p.l;if(t>=1)return false;if(t<0)return true;const d=t*p.l/1000,x=p.x+p.vx*d,y=p.y+p.vy*d+520*d*d;c.strokeStyle=`rgba(255,${200-90*t|0},${110-90*t|0},${1-t})`;c.lineWidth=p.w;c.beginPath();c.moveTo(x,y);c.lineTo(x-p.vx*.022,y-(p.vy+1040*d)*.022);c.stroke();return true})}
   if(steam.length)steam=steam.filter(p=>{const t=(now-p.t)/p.l;if(t>=1)return false;if(t<0)return true;c.fillStyle=`rgba(210,215,220,${.16*(1-t)})`;c.beginPath();c.arc(p.x,p.y-t*70,p.r*(.6+t),0,7);c.fill();return true});
 }
 // hammer above, anvil below, and the line where the face will stop
@@ -8897,16 +8902,25 @@ function loop(now){
 const wake=()=>{dirty=true;if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 
 // ---------- the blow ----------
-let blowAt=null;
+let blowAt=null,old=null;
+// the steel runs out to the right during the blow instead of jumping there
+function flow(now){
+  if(!old||!swing||!swing.hit||calm.matches)return S.h;
+  const n=S.h.length-old.h.length,q=Math.min(1,(now-swing.t)/swing.d),k=Math.round(n*(1-(1-q)**2));
+  if(n<1||q>=1)return S.h;
+  return S.h.slice(0,old.b+k).concat(S.h.slice(old.b+n));
+}
 function release(){
   if(!press)return;const l=lineNow();const on=press.on;press=null;
   if(!on||!l||l.d<.4){if(S.tut)say('Hold fingeren nede litt lenger, og slipp når streken blir grønn.',0,1);return}
-  blowAt={x:hx,t:tool,y:l.y,d:l.d};
+  // close enough counts as on the outline: what looks right to the eye must also land right
+  const o=off(l);let y=l.y;if(Math.abs(o)<[1,1,.6,.35][S.lv]&&(l.up||y-o>1.6))y-=o;
+  blowAt={x:hx,t:tool,y,d:l.d};
   swing={t:performance.now(),d:calm.matches?1:70,from:26+34*Math.min(1,l.d/C.maxDepth(1,tool)),hit:false};
 }
 function land(now){
   const{x,t,y,d}=blowAt,L=C.LEVELS[S.lv],k=C.touch(S.h,S.T,x,t);
-  const nb=C.blow({h:S.h,r:S.r},S.T,x,t,y);S.h=nb.h;S.r=nb.r;S.n++;S.on=true;const led=!!tip;tip=null;twice=0;
+  const nb=C.blow({h:S.h,r:S.r},S.T,x,t,y);old=C.TOOLS[t].up?null:{h:S.h,b:Math.min(k.b,S.h.length)};S.h=nb.h;S.r=nb.r;S.n++;S.on=true;const led=!!tip;tip=null;twice=0;
   ls.set(NKEY,+ls.get(NKEY,0)+1);snd.hit(Math.min(1,d/12),S.heat,0);
   swing={t:now,d:calm.matches?1:M.fast,hit:true};flash={t:now,a:k.a*DX,b:Math.min(k.b,S.h.length)*DX};
   // a clean blow lands on the outline and keeps the heat in the steel
@@ -8938,7 +8952,7 @@ stage.addEventListener('pointerdown',e=>{
 });
 stage.addEventListener('pointermove',e=>{
   if(!press||e.pointerId!=press.id)return;
-  const th=press.on?9:4;
+  const th=!press.on?4:press.p>.15?22:10; // a finger always slides a little when it lets go: do not lose a charged blow to that
   if(Math.abs(e.clientX-press.ax)>th){press.ax=e.clientX;press.t=performance.now();press.on=false;press.p=0;moveTo(press.h0+(e.clientX-press.x0)/u);if(tip&&Math.abs(tip.x-hx)>.4)tip=null}
 });
 const lift=e=>{if(press&&e.pointerId==press.id)release()};
@@ -8973,7 +8987,8 @@ $('hmFire').onclick=()=>{
   if(!S||S.done||quench||!S.fires)return;
   if(S.heat>.92&&!S.on){say('Stålet er allerede varmt.');return}
   if(S.tut&&S.tut!=3)return;
-  S.fires--;S.used++;snd.fire();press=null;S.row=0;const a=S.heat,t0=performance.now();buzz([6,30,6,30,10]);say('');
+  S.fires--;S.used++;snd.fire();press=null;
+  if(!calm.matches){const t=performance.now(),L=S.h.length*DX;for(let i=0;i<34;i++)sparks.push({x:sx(Math.random()*L),y:y0+S.h[0]*u*.3,vx:(Math.random()-.5)*90,vy:-180-Math.random()*260,l:M.slow*(.6+Math.random()*.4),t:t+Math.random()*120,w:1+Math.random()*1.6})}S.row=0;const a=S.heat,t0=performance.now();buzz([6,30,6,30,10]);say('');
   const f=t=>{if(!S)return;const p=calm.matches?1:Math.min(1,Math.max(0,t-t0)/M.slow);S.heat=a+(1-a)*(1-(1-p)**3);dirty=true;wake();if(p<1)requestAnimationFrame(f);else{hud();save();if(S.tut==3){S.tut=4;teach()}}};requestAnimationFrame(f);
 };
 $('hmDone').onclick=()=>{
@@ -8992,7 +9007,7 @@ function finish(q){
   if(S.day){const d=dayOf(),first=d.d!=S.day;if(q>=50){if(first){S.got+=15;ls.set(DKEY,JSON.stringify({d:S.day,q,id,n:d.d==yesterday()?(d.n||1)+1:1}))}else if(q>d.q)ls.set(DKEY,JSON.stringify({...d,q}))}}
   ls.set(XKEY,x0+S.got);S.up=rankOf(x0+S.got)>r0;S.x0=x0;
   if(win){const z=thin(C.polish(S.h,S.T));best[id]={q,h:z.h,s:z.s,c:S.cut,m:S.metal};ls.set(BKEY,JSON.stringify(best))}
-  if(S.tut){S.tut=0;ls.set(TKEY,1)}
+  if(S.tut){S.tut=0;S.first=1;ls.set(TKEY,1)}
   save();buzz([10,20,40]);snd.quench();
   const t0=performance.now(),len=S.h.length*DX;
   if(!calm.matches)for(let i=0;i<26;i++)steam.push({x:sx(Math.random()*len),y:y0-Math.random()*20,r:14+Math.random()*22,t:t0+Math.random()*250,l:M.slow*2});
@@ -9033,7 +9048,7 @@ let endT=[];
 function endCard(fresh){
   const n=C.ITEMS[S.id].n,s=C.stars(S.q),t=$('hmEndTitle'),x1=xp(),r=rankOf(x1),nx=RANKS[r+1];
   t.textContent=WORD.find(w=>S.q>=w[0])[1];t.classList.toggle('won',s>0);
-  const w=S.wish&&WHO[S.id];$('hmEndText').textContent=S.day?`Dagens smistykke. ${S.q>=50?`${dayOf().n||1} ${(dayOf().n||1)==1?'dag':'dager'} på rad.`:'Prøv igjen, du har hele dagen.'}`:!w?'Ditt første smistykke.':S.kept?`${w} fikk det som ønsket.`:S.q>=50?`${w} tok den, men ville ha ${wishText(S.wish)}.`:`${w} takket nei.`;
+  const w=S.wish&&WHO[S.id];$('hmEndText').textContent=S.day?`Dagens smistykke. ${S.q>=50?`${dayOf().n||1} ${(dayOf().n||1)==1?'dag':'dager'} på rad.`:'Prøv igjen, du har hele dagen.'}`:S.first?'Ditt første smistykke. Trykk Neste, så venter en kunde.':!w?'':S.kept?`${w} fikk det som ønsket.`:S.q>=50?`${w} tok den, men ville ha ${wishText(S.wish)}.`:`${w} takket nei.`;
   endT.forEach(clearTimeout);endT=[];
   $('hmStars').innerHTML=[0,1,2].map(i=>STAR).join('');$('hmStars').setAttribute('aria-label',s+' av 3 stjerner');
   for(let i=0;i<s;i++){const on=()=>{$('hmStars').children[i]?.classList.add('on');if(fresh)snd.star(i)};if(fresh)endT.push(setTimeout(on,250+i*160));else on()}
