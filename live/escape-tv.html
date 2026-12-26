@@ -23,7 +23,7 @@ button{font:700 1.3rem Inter,system-ui,sans-serif;color:var(--ink);background:#2
 dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;padding:1.8rem 2.2rem;width:56rem;max-width:94vw;max-height:92vh;overflow:auto}dialog::backdrop{background:#000b}dialog h2{font-size:2.2rem;line-height:1;margin:0 0 .6rem}dialog h3{font-size:1.4rem;margin:1.2rem 0 .5rem}dialog div{display:flex;flex-wrap:wrap;gap:.5rem}
 @media(prefers-reduced-motion:reduce){*{animation-duration:var(--motion-fast)!important;transition:none!important}}
 </style><link rel="stylesheet" href="meny.css"></head><body><canvas id="g"></canvas><canvas id="c"></canvas><div id="lab"></div><div id="slor"></div><div id="a"><header><h1>Forge<b>Escape</b></h1><span id="hv"></span><div id="kn" hidden></div><span id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="versjon.js"></script><script src="oppdater.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="qr.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="escape-lyd.js"></script><script src="escape.js"></script><script src="three.js"></script><script src="escape3d.js"></script><script>
+<script src="config.js"></script><script src="versjon.js"></script><script src="oppdater.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="qr.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="escape-lyd.js"></script><script src="escape-gater.js"></script><script src="escape.js"></script><script src="three.js"></script><script src="escape3d-rom.js"></script><script src="escape3d.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), GK = 'forge.live.escape', N = Nett('tv'), LYD = Lyd('forge.live.lyd'), { GATER, ROM, NIVA, TID, PLATE } = ESC;
 const STD = { rom: 'smia', niva: 1, tid: true, lyd: true }, MAKS = 24, HINT = 30;
@@ -63,23 +63,23 @@ function start() {
   Vekk.glem(); if (!folk().length) return; LV.vis(false); ELYD.vekk(); const min = TID[G.opt.niva]; Object.assign(G, { ph: 'intro', i: 0, r: Date.now().toString(36), q: null, t: '', plater: [], kort: null, not: [], hint: 0, hintT: '', mer: 0, pause: false, venter: 0, dl: 0, tid: min * 60000, igjen: min * 60000, brukt: 0, res: null, lost: 0 }); for (const p of Object.values(G.pl)) { p.st = nullst(); p.klar = '' } E3?.rom(G.opt.rom); E3?.gate(''); vis(); send(); gem();
 }
 function gaate() {
-  const t = gaater()[G.i], n = antall(); G.t = t; G.q = GATER[t].lag({ n, niva: G.opt.niva, plater: G.plater, rom: G.opt.rom }); G.kort = { p: G.kort?.p }; G.hintT = G.tipsT = ''; G.venter = 0; G.ph = 'spill'; for (const p of Object.values(G.pl)) p.lx = undefined; del(); const f = () => { if (G.t !== t || !G.q) return; E3?.gate(t, G.q); $('#slor').classList.remove('p') }; if (G.opt.rom === 'smia' && G.i) f(); else { $('#slor').classList.add('p'); setTimeout(f, 380) } gaa(); vis(); send(); gem();
+  const t = gaater()[G.i], n = antall(); G.t = t; G.q = GATER[t].lag({ n, niva: G.opt.niva, plater: G.plater, rom: G.opt.rom }); G.kort = { p: G.kort?.p }; G.hintT = G.tipsT = ''; G.venter = 0; G.ph = 'spill'; for (const p of Object.values(G.pl)) p.lx = undefined; del(); const f = () => { if (G.t !== t || !G.q) return; E3?.gate(t, G.q); $('#slor').classList.remove('p') }; if (G.i && !['gruva', 'tarnet'].includes(G.opt.rom)) f(); else { $('#slor').classList.add('p'); setTimeout(f, 380) } gaa(); vis(); send(); gem();
 }
 let tikkSist = 0, fase = 0;
 function tikk() {
   const naa = performance.now(), dt = Math.min(.25, (naa - tikkSist) / 1000); tikkSist = naa; if (!G) return;
   if (G.ph === 'intro' || G.ph === 'lost') { const L = tilstede(); if (G.ph === 'lost') G.vent -= dt; if (L.length && L.every(p => p.klar === nk() + G.ph) || G.ph === 'lost' && G.vent <= 0) return videre() }
   if (G.venter) { G.venter -= dt; if (G.venter <= 0) { G.venter = 0; ferdig() } return } if (!gaar()) return; G.brukt += dt;
-  const hen = [], T = tilstede(), c = { dt, asp: innerWidth / innerHeight, hd: G.hd, n: T.length, lys: T.map(p => lysAv(p.u)).filter(Boolean), sted: id => E3?.iro && E3.id === G.t ? E3.sted(id) : null, hold: T.filter(p => P[p.u]?.a?.k === nk() + 'h' && P[p.u].a.v === 1).map(p => p.u) }; GA().tikk(G.q, c, hen); hendelser(hen);
+  const hen = [], T = tilstede(), c = { dt, asp: innerWidth / innerHeight, hd: G.hd, n: T.length, lys: T.map(p => lysAv(p.u)).filter(Boolean), hold: T.filter(p => P[p.u]?.a?.k === nk() + 'h' && P[p.u].a.v === 1).map(p => p.u) }; GA().tikk(G.q, c, hen); hendelser(hen);
   if (G.ph === 'spill' && G.opt.tid && !G.venter && igjen() <= 0) { stans(); G.ph = 'tom'; ELYD.spill('tom'); vis(); send(); gem() }
 }
-const LYDER = { funn: 'funn', lodd: 'dunk', av: 'klikk', paa: 'dunk', opptatt: 'feil', krasj: 'krasj', kjor: 'rull', nokkel: 'funn', stengt: 'feil', skru: 'skru', feil: 'feil', vri: 'klikk', rune: 'sten', tall: 'klikk', delvis: 'delvis' };
+const LYDER = { snu: 'klikk', slipp: 'dunk', spak: 'dunk', funn: 'funn', lodd: 'dunk', av: 'klikk', paa: 'dunk', opptatt: 'feil', krasj: 'krasj', kjor: 'rull', nokkel: 'funn', stengt: 'feil', skru: 'skru', feil: 'feil', vri: 'klikk', rune: 'sten', tall: 'klikk', delvis: 'delvis' };
 function hendelser(L, u) {
   if (!L.length) return; let struktur = false;
   for (const h of L) {
     if (E3?.id === G.t) E3.hendelse(h, G.q); if (h.e === 'syng' || h.e === 'slag') h.i < 0 ? ELYD.spill('mork') : ELYD.tone(h.i); else if (LYDER[h.e]) ELYD.spill(LYDER[h.e]);
     if (h.e === 'funn') for (const w of h.u) if (G.pl[w]) G.pl[w].st.funn++; if (h.e === 'straff') straff(h.s); if (h.e === 'nytt') struktur = true;
-    if (h.e === 'ferdig') { stans(); G.venter = G.t === 'dor' ? 4 : 2.2; G.hintT = ''; ELYD.spill(G.t === 'dor' ? 'dor' : G.t === 'lykter' ? 'lys' : 'ferdig'); struktur = true }
+    if (h.e === 'ferdig') { stans(); G.venter = G.t === 'dor' ? 4 : 2.2; G.hintT = ''; ELYD.spill(G.t === 'dor' ? 'dor' : G.t === 'kabler' ? 'lys' : 'ferdig'); struktur = true }
   }
   if (struktur) { if (L.some(h => h.e === 'nytt')) { G.hintT = ''; G.kort.s = null; if (G.t === 'vekt') G.kort.h = null } del(); vis(); gem() } else tekster(); send();
 }
@@ -101,7 +101,8 @@ function grep(u, k, v) {
   if (k === 'igjen') { if (G.t === 'takt' && gaar() && v === nk() && G.q.fase === 'svar') { GATER.takt.igjen(G.q); tekster(); send() } return true }
   if (k === 'n') { const t = String(v).replace(/\s+/g, ' ').trim().slice(0, 80); if (t && G.ph !== 'lobby' && G.ph !== 'end') { (G.not ||= []).unshift({ id: G.nid = (G.nid || 0) + 1, u, n: G.pl[u].n, t }); G.not.length = Math.min(24, G.not.length); send(); gem() } return true }
   if (k === 'nx') { const l = (G.not || []).filter(x => x.id !== v || x.u !== u && u !== G.master); if (l.length !== G.not?.length) { G.not = l; send(); gem() } return true }
-  if (k !== 'g') return false; if (!Array.isArray(v) || v[0] !== nk() || !gaar() || !GA().gjor || !(G.hd[v[1]] || []).includes(u)) return true; const hen = []; if (GA().gjor(G.q, v[1], v[2], hen, u, N.tid())) { G.pl[u].st.grep++; hendelser(hen, u); if (G.t !== 'lykter') gemSnart() } else { hendelser(hen, u); send() } return true;
+  if (k === 'pek') { if (Array.isArray(v) && v[0] === nk() && gaar() && GA().pekt) { const hen = []; GA().pekt(G.q, u, ESC.pakkUt(+v[1] || 0), GA().delt(G.q) ? G.hd : G.sd, hen); if (hen.length) { G.pl[u].st.grep++; hendelser(hen, u); gemSnart() } } return true }
+  if (k !== 'g') return false; if (!Array.isArray(v) || v[0] !== nk() || !gaar() || !GA().gjor || !(G.hd[v[1]] || []).includes(u)) return true; const hen = []; if (GA().gjor(G.q, v[1], v[2], hen, u, N.tid())) { G.pl[u].st.grep++; hendelser(hen, u); gemSnart() } else { hendelser(hen, u); send() } return true;
 }
 let gs; const gemSnart = () => { clearTimeout(gs); gs = setTimeout(gem, 800) };
 /* Det bare den som styrer, kan gjøre */
@@ -131,7 +132,7 @@ function innkomst(d) {
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste */
 function styrer() { const l = folk(), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
-const lysAv = u => { const a = P[u]?.a; return a && a.k === nk() && ['lykter', 'stjerner'].includes(G.t) ? { u, ...ESC.pakkUt(a.v) } : null };
+const lysAv = u => { const a = P[u]?.a; return a && a.k === nk() && GA().pek ? { u, ...ESC.pakkUt(a.v) } : null };
 
 /* ---- Skjermen ---- */
 const boks = p => `<i class="bo" style="background:${farge(p)}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`, STJ = p => `<svg viewBox="0 0 64 64" class="${p ? 'p' : ''}" aria-hidden="true"><path d="${ESC.TEGN.stjerne[1]}"/></svg>`;
@@ -172,14 +173,10 @@ const eiere = i => folk().length > 1 && G.hd?.[i] ? G.hd[i].filter(u => G.pl[u])
 /* ---- Tegningen ---- */
 const C = $('#c'), X = C.getContext('2d'); let W, H, kval = 1, treg = 0, trapp = 0, t0 = performance.now(), sist = t0;
 function storrelse() { const d = Math.min(1.5, devicePixelRatio || 1); W = C.width = Math.round(innerWidth * d); H = C.height = Math.round(innerHeight * d); E3?.storrelse(Math.round(W * kval), Math.round(H * kval)) }
-/* Mørket i smia: et svart lag med hull der lyktene lyser. Rommet under er tegnet i fullt lys */
-let lysAlt = 0;
+/* Hvor hver spiller peker */
 function overlegg(dt) {
-  X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, W, H); if (G?.ph !== 'spill' || !['lykter', 'stjerner'].includes(G.t)) { lysAlt = 0; return } const L = folk().filter(p => her(p.u)).map(p => { const a = lysAv(p.u), q = G.pl[p.u]; if (!a) return null; q.lx ??= a.x; q.ly ??= a.y; const k = Math.min(1, dt * 14); q.lx += (a.x - q.lx) * k; q.ly += (a.y - q.ly) * k; return { p, x: q.lx * W, y: q.ly * H } }).filter(Boolean), r = H * .15, em = H / 45;
-  if (G.t === 'lykter') { lysAlt = Math.min(1, lysAlt + (G.q.ferdig ? dt / .9 : 0)); const a = 1 - lysAlt; if (a > 0) { X.fillStyle = `rgba(3,4,8,${.965 * a})`; X.fillRect(0, 0, W, H); X.globalCompositeOperation = 'destination-out'; for (const l of L) { const g = X.createRadialGradient(l.x, l.y, 0, l.x, l.y, r * 1.5); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(.5, 'rgba(0,0,0,.94)'); g.addColorStop(.72, 'rgba(0,0,0,.4)'); g.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(l.x - r * 1.5, l.y - r * 1.5, r * 3, r * 3) } for (const m of G.q.m) if (!m.f && (m.g || m.p > .05)) { const s = E3.sted(m.id), g = X.createRadialGradient(s.x * W, s.y * H, 0, s.x * W, s.y * H, r * .5); g.addColorStop(0, `rgba(0,0,0,${.6})`); g.addColorStop(1, 'rgba(0,0,0,0)'); X.fillStyle = g; X.fillRect(s.x * W - r, s.y * H - r, r * 2, r * 2) } X.globalCompositeOperation = 'source-over' }
-    for (const m of G.q.m) if (m.to && !m.f && m.n) { const s = E3.sted(m.id); X.lineWidth = em * .18; X.strokeStyle = '#ffc93c'; X.beginPath(); X.arc(s.x * W, s.y * H, em * 2.2, 0, 7); X.stroke(); if (m.n < 2) skriv('Trenger to lykter', s.x * W, s.y * H - em * 3.2, em * 1.2, '#ffc93c') } }
-  if (!G.q.ferdig) for (const { p, x, y } of L) { const f = farge(p), rr = G.t === 'lykter' ? r : H * .055; X.lineWidth = em * .16; X.strokeStyle = f; X.globalAlpha = .9; X.beginPath(); X.arc(x, y, rr, 0, 7); X.stroke(); X.globalAlpha = 1; X.fillStyle = f; X.beginPath(); X.arc(x, y, em * .28, 0, 7); X.fill(); X.font = `700 ${em * 1.15}px Inter,sans-serif`; const w = X.measureText(p.n).width + em; X.beginPath(); X.roundRect(x - w / 2, y + rr + em * .3, w, em * 1.6, em * .5); X.fill(); skriv(p.n, x, y + rr + em * 1.13, em * 1.15, '#fff', false) }
-  if (G.t === 'lykter' && !G.q.ferdig && !L.length) skriv('Dra med fingeren på mobilen for å lyse', W / 2, H * .5, em * 2, '#F5F5F2');
+  X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, W, H); if (G?.ph !== 'spill' || GA().pek !== 'pek') return; const L = folk().filter(p => her(p.u)).map(p => { const a = lysAv(p.u), q = G.pl[p.u]; if (!a) return null; q.lx ??= a.x; q.ly ??= a.y; const k = Math.min(1, dt * 14); q.lx += (a.x - q.lx) * k; q.ly += (a.y - q.ly) * k; return { p, x: q.lx * W, y: q.ly * H } }).filter(Boolean), em = H / 45;
+  if (!G.q.ferdig) for (const { p, x, y } of L) { const f = farge(p), rr = H * .055; X.lineWidth = em * .16; X.strokeStyle = f; X.globalAlpha = .9; X.beginPath(); X.arc(x, y, rr, 0, 7); X.stroke(); X.globalAlpha = 1; X.fillStyle = f; X.beginPath(); X.arc(x, y, em * .28, 0, 7); X.fill(); X.font = `700 ${em * 1.15}px Inter,sans-serif`; const w = X.measureText(p.n).width + em; X.beginPath(); X.roundRect(x - w / 2, y + rr + em * .3, w, em * 1.6, em * .5); X.fill(); skriv(p.n, x, y + rr + em * 1.13, em * 1.15, '#fff', false) }
 }
 const skriv = (t, x, y, s, f, kant = true) => { X.font = `700 ${s}px Inter,sans-serif`; X.textAlign = 'center'; X.textBaseline = 'middle'; if (kant) { X.lineJoin = 'round'; X.lineWidth = s * .28; X.strokeStyle = '#0b0b0b'; X.strokeText(t, x, y) } X.fillStyle = f; X.fillText(t, x, y) };
 function bilde() {

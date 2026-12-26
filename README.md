@@ -130,11 +130,13 @@ Tester: `iq-oppgaver` (lager tusenvis og sjekker at nøyaktig ett svar er riktig
 
 Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en, og `live/escape.html` er mobilen med sporene og håndtakene som bare den spilleren har. Rommet har `s.spill = 'escape'`.
 
-`live/escape.js` har alle reglene uten skjerm: `ROM` (tre rom med tre gåter og en dør) og `GATER`. En gåte har `lag`, `hender` (det spillerne kan gjøre), `spor` (det bare én får lese), `tlf` (det mobilen får se), `gjor`, `tikk` og `hint`. `fordel` deler ut håndtak og spor, og deler på nytt når noen kommer, går eller legger bort mobilen. Alle gåter lages tilfeldig, og `node tools/test/escape-regler.js` løser 3600 av dem. TV-en eier tilstanden; svaret sendes aldri til mobilene.
+`live/escape.js` har alle reglene uten skjerm: `ROM` (seks rom med tre gåter og en dør) og `GATER`. En gåte har `lag`, `hender` (det spillerne kan gjøre), `spor` (det bare én får lese), `tlf` (det mobilen får se), `gjor`, `tikk` og `hint`. `fordel` deler ut håndtak og spor, og deler på nytt når noen kommer, går eller legger bort mobilen. Alle gåter lages tilfeldig, og `node tools/test/escape-regler.js` løser alle typene. Kortene blir hos eieren (`ESC.hold`) og lånes bare bort mens eieren er borte. Det første hintet er gratis og forklarer hvordan man skal tenke. Notatene deles av alle mobilene.
 
-`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+`live/escape-gater.js` har gåtene som kan brukes i alle rom. **Ingen gåte skal kunne løses på måfå:** `node tools/test/escape-flaks.js` lar en robot trykke tilfeldig og krever at den nesten aldri klarer det. Vanlig grep: flere valg som må stemme samtidig, en spak som sjekker alt på en gang, og seks sekunders sperre etter feil svar. `T=navn GANG=300` prøver bare én gåte. TV-en eier tilstanden; svaret sendes aldri til mobilene.
 
-Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (lykt, stjerner) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
+`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js`, der `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+
+Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
 
 ## ForgeFrost
 

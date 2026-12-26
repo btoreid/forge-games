@@ -24,12 +24,6 @@ const ESC = (() => {
   };
   const LODD = { jern: ['jern', '#7d858e'], kobber: ['kobber', '#c8743c'], messing: ['messing', '#d9a62e'] };
   const KRY = { rod: ['rød', 'røde', '#ff4d4d'], bla: ['blå', 'blå', '#4aa3ff'], gronn: ['grønn', 'grønne', '#3ddc84'], gul: ['gul', 'gule', '#ffc93c'], lilla: ['lilla', 'lilla', '#b57bff'], hvit: ['hvit', 'hvite', '#f2f6ff'] };
-  const STED = {
-    belg: ['Ved blåsebelgen', 'Ved den som puster uten lunger'], ambolt: ['Ved ambolten', 'Ved den som får juling hver dag og aldri klager'], botte: ['Ved vannbøtta', 'Der glødende jern hveser'],
-    vindu: ['Ved vinduet', 'Der månen kikker inn'], tonne: ['Ved tønnene', 'Ved dem som er runde i begge ender'], tavle: ['På verktøytavla', 'Blant dem som alltid henger på jobb'],
-    bjelke: ['Oppe under taket', 'Høyt oppe, der bare edderkoppen arbeider'], esse: ['I essa', 'Der det pleier å være varmest'], kiste: ['Ved kista', 'Ved noe med lokk og hengsler, men uten dør'],
-    slip: ['Ved slipesteinen', 'Ved steinen som snurrer og gjør andre skarpe'], hylle: ['På hylla med krukker', 'Mellom dem som står på rekke og holder tett'], klokke: ['Ved klokka', 'Ved den som går hele døgnet uten å komme noen vei'],
-  };
   /* Stjernebildene: punkter i en rute fra -1 til 1, og strekene mellom dem */
   const BILDER = {
     Hammeren: [[[-.9, -.7], [.3, -.8], [.9, -.4], [0, -.6], [0, .1], [0, .9]], [[0, 3], [3, 1], [1, 2], [3, 4], [4, 5]]],
@@ -69,23 +63,10 @@ const ESC = (() => {
   const G = {};
   const HOLD = (s, ok, dt, tid, hen) => { s.ro = ok ? (s.ro || 0) + dt : 0; if (s.ro >= tid && !s.ferdig) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } };
 
-  /* Lykter: rommet er mørkt, og hver mobil er en lommelykt. Noen sikringer sitter fast og trenger to lykter */
-  G.lykter = {
-    navn: 'Strømmen er gått', oppdrag: s => `Finn ${s.m.length} sikringer i mørket. Mobilen er lommelykten din.`, kort: s => `${s.m.filter(x => x.f).length} av ${s.m.length} sikringer`,
-    lag({ n, niva }) { const k = mel(4, 7, n + 2 + (niva > 1 ? 1 : 0)), S = stokk(Object.keys(STED)).slice(0, k); return { niva, m: S.map((id, i) => ({ id, to: n > 1 && i < (niva ? 2 : 1) ? 1 : 0, p: 0, f: 0 })) } },
-    hender: () => 0, spor: s => s.m.length, tlf: s => ({ sp: s.m.map(x => ({ t: STED[x.id][s.niva ? 1 : 0] + (x.to ? '. Den sitter fast: to må lyse på den samtidig.' : '.'), f: x.f })) }),
-    tikk(s, c, hen) {
-      for (const [i, m] of s.m.entries()) { if (m.f) continue; const p = c.sted(m.id), L = p ? c.lys.filter(l => Math.hypot((l.x - p.x) * c.asp, l.y - p.y) < .085) : [], ok = L.length >= (m.to ? 2 : 1); m.n = L.length; m.p = mel(0, 1, m.p + (ok ? c.dt / 1.1 : -c.dt)); if (m.p >= 1) { m.f = 1; hen.push({ e: 'funn', i, u: L.map(l => l.u) }) } }
-      if (!s.ferdig && s.m.every(m => m.f)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) }
-    },
-    tips: () => 'Del rommet mellom dere, og les sporene høyt. Hold lyset stille på en sikring til den er løs. Noen trenger to lykter samtidig.',
-    hint(s) { const m = s.m.find(x => !x.f && !x.g) || s.m.find(x => !x.f); m.g = 1; return `Se etter et svakt gult skinn. ${STED[m.id][0]} ligger det en sikring.` },
-  };
-
   /* Vekta: lodd med tall på mobilene, en klump på TV-en. Senere er ett metall merket feil, og det står på en annens mobil */
   const veier = (s, l) => l.kg + (s.feil[l.met] || 0);
   function vektrunde(s) {
-    const r = s.r, k = mel(5, 8, s.n + 2), met = Object.keys(LODD); s.feil = {}; if (r) for (const m of stokk(met).slice(0, r > 1 ? 2 : 1)) s.feil[m] = en([-2, 2, 3]);
+    const r = s.r, k = mel(7, 9, s.n + 2), met = Object.keys(LODD); s.feil = {}; if (r) for (const m of stokk(met).slice(0, r > 1 ? 2 : 1)) s.feil[m] = en([-2, 2, 3]);
     prov(400, () => {
       s.l = stokk(Array.from({ length: 11 }, (_, i) => i + 2)).slice(0, k).map((kg, i) => ({ kg, met: met[i % 3], paa: 0 })); if (s.l.some(l => veier(s, l) < 1)) return false;
       const m = tal(3, k - 2); s.fasit = stokk(s.l.map((_, i) => i)).slice(0, m); s.W = s.fasit.reduce((a, i) => a + veier(s, s.l[i]), 0);
@@ -93,29 +74,31 @@ const ESC = (() => {
     });
   }
   G.vekt = {
-    navn: 'Vekta', oppdrag: s => `Legg lodd på vekta til den står helt i vater.`, kort: s => `Klump ${s.r + 1} av ${s.R}`,
+    navn: 'Vekta', oppdrag: s => `Legg lodd på vekta til den står helt i vater, og lås den.`, kort: s => `Klump ${s.r + 1} av ${s.R}`,
     lag({ n, niva }) { const s = { r: 0, R: niva > 1 ? 3 : 2, n }; vektrunde(s); return s },
     diff: s => s.l.reduce((a, l) => a + (l.paa ? veier(s, l) : 0), 0) - s.W,
-    hender: s => s.l.length, spor: s => s.r ? 1 + Object.keys(s.feil).length : 0,
-    tlf: s => ({ hd: s.l.map(l => ({ kg: l.kg, met: l.met, paa: l.paa })), sp: s.r ? [{ t: `Klumpen veier nøyaktig ${s.W} kilo.` }, ...Object.entries(s.feil).map(([m, d]) => ({ t: `Loddene av ${LODD[m][0]} er merket feil. Hvert av dem veier ${Math.abs(d)} kilo ${d > 0 ? 'mer' : 'mindre'} enn det som står.` }))] : [] }),
-    gjor(s, i, v, hen) { const l = s.l[i]; if (!l || s.vent) return false; l.paa = v ? 1 : 0; hen.push({ e: 'lodd', i, paa: l.paa }); return true },
+    hender: s => s.l.length + 1, spor: s => s.r ? 1 + Object.keys(s.feil).length : 0,
+    tlf: s => ({ l: Math.ceil(s.sperr || 0), hd: [...s.l.map(l => ({ kg: l.kg, met: l.met, paa: l.paa })), { spak: 1, klar: s.l.some(l => l.paa) ? 1 : 0 }], sp: s.r ? [{ t: `Klumpen veier nøyaktig ${s.W} kilo.` }, ...Object.entries(s.feil).map(([m, d]) => ({ t: `Loddene av ${LODD[m][0]} er merket feil. Hvert av dem veier ${Math.abs(d)} kilo ${d > 0 ? 'mer' : 'mindre'} enn det som står.` }))] : [] }),
+    gjor(s, i, v, hen) {
+      if (s.vent || s.ferdig || s.sperr > 0) return false; if (i === s.l.length) { if (this.diff(s)) { s.sperr = 6; for (const l of s.l) l.paa = 0; hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } else if (s.r + 1 < s.R) { s.vent = 2; hen.push({ e: 'delvis' }) } else { s.ferdig = 1; hen.push({ e: 'ferdig' }) } return true }
+      const l = s.l[i]; if (!l) return false; l.paa = v ? 1 : 0; hen.push({ e: 'lodd', i, paa: l.paa }); return true;
+    },
     tikk(s, c, hen) {
       if (s.vent) { s.vent -= c.dt; if (s.vent <= 0) { s.vent = 0; s.r++; vektrunde(s); hen.push({ e: 'nytt' }) } return }
-      s.ro = this.diff(s) === 0 ? (s.ro || 0) + c.dt : 0; if (s.ro < 1.3 || s.ferdig) return; s.ro = 0;
-      if (s.r + 1 < s.R) { s.vent = 2; hen.push({ e: 'delvis' }) } else { s.ferdig = 1; hen.push({ e: 'ferdig' }) }
+      if (s.sperr > 0) s.sperr -= c.dt;
     },
     tips: s => s.r ? 'Noen lodd er merket feil. Les sporene høyt, regn ut hva loddene egentlig veier, og finn en sum som er lik klumpen.' : 'Den tyngste siden synker. Begynn med store lodd, og bytt til mindre når dere nærmer dere.',
-    hint(s) { const i = s.l.findIndex((l, i) => !l.paa === s.fasit.includes(i)); if (i < 0) return 'Vekta er snart i vater. Vent litt.'; const l = s.l[i]; return `Loddet av ${LODD[l.met][0]} som er merket ${l.kg} kilo, skal ${l.paa ? 'ikke ligge' : 'ligge'} på vekta.` },
+    hint(s) { const i = s.l.findIndex((l, i) => !l.paa === s.fasit.includes(i)); if (i < 0) return 'Vekta er i vater. Lås den.'; const l = s.l[i]; return `Loddet av ${LODD[l.met][0]} som er merket ${l.kg} kilo, skal ${l.paa ? 'ikke ligge' : 'ligge'} på vekta.` },
   };
 
   /* Tannhjul: hvert hjul passer bare der avstanden stemmer */
   const RAD = [.72, 1, 1.32, 1.7], TENN = [10, 14, 18, 24];
   const avst = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   G.hjul = {
-    navn: 'Tannhjulene', oppdrag: () => 'Sett hjulene på riktig aksel, så kraften når helt fram til låsen.', kort: s => `${s.h.filter(h => h.a >= 0).length} av ${s.h.length} hjul henger oppe`,
+    navn: 'Tannhjulene', oppdrag: () => 'Sett hjulene på riktig aksel, så kraften når helt fram til låsen. Dra så i spaken.', kort: s => `${s.h.filter(h => h.a >= 0).length} av ${s.h.length} hjul henger oppe`,
     lag({ n, niva }) {
-      const k = mel(4, 7, n + 1 + (niva > 0 ? 1 : 0));
-      return prov(4000, () => {
+      const k = mel(niva ? 6 : 5, 7, n + 1 + (niva ? 1 : 0));
+      return prov(6000, () => {
         const T = Array.from({ length: k }, () => tal(0, 3)); if (new Set(T).size < 3) return null; const P = [{ x: 0, y: 0, r: 1 }], alleR = [...T.map(t => RAD[t]), 1]; let v = R() * 1.4 - .7;
         for (const r of alleR) { const q = P[P.length - 1]; v = mel(-1.35, 1.35, -Math.sign(v || 1) * (.2 + R() * 1.1)); const d = q.r + r; P.push({ x: q.x + Math.cos(v) * d, y: q.y + Math.sin(v) * d, r }) }
         for (let i = 0; i < P.length; i++) for (let j = i + 2; j < P.length; j++) if (avst(P[i], P[j]) < P[i].r + P[j].r + .3) return null;
@@ -131,32 +114,35 @@ const ESC = (() => {
       const gaar = { [-1]: 1 }, ko = [0], ledd = []; while (ko.length) { const i = ko.pop(); for (const j of N[i]) if (gaar[L[j].id] === undefined) { gaar[L[j].id] = 1; ledd.push([L[i].id, L[j].id, Math.atan2(L[j].y - L[i].y, L[j].x - L[i].x)]); ko.push(j) } }
       return { klem, ledd, gaar: klem.length ? {} : gaar, hel: !klem.length && gaar[-2] !== undefined };
     },
-    hender: s => s.h.length, spor: () => 0, tlf: s => ({ n: s.ak.length, tatt: s.ak.map((_, a) => s.h.findIndex(h => h.a === a)), hd: s.h.map(h => ({ t: h.t, a: h.a })) }),
-    gjor(s, i, v, hen, u) { const h = s.h[i]; if (!h || s.ferdig) return false; if (v < 0) { h.a = -1; hen.push({ e: 'av' }); return true } if (!s.ak[v] || s.h.some((x, j) => j !== i && x.a === v)) { hen.push({ e: 'opptatt', u }); return false } h.a = v; hen.push({ e: 'paa', i, klem: this.gang(s).klem.length > 0 }); return true },
-    tikk(s, c, hen) { HOLD(s, this.gang(s).hel, c.dt, 1.6, hen) },
+    hender: s => s.h.length + 1, spor: () => 0, tlf: s => ({ l: Math.ceil(s.sperr || 0), n: s.ak.length, tatt: s.ak.map((_, a) => s.h.findIndex(h => h.a === a)), hd: [...s.h.map(h => ({ t: h.t, a: h.a })), { spak: 1, klar: s.h.every(h => h.a >= 0) ? 1 : 0 }] }),
+    gjor(s, i, v, hen, u) {
+      if (s.ferdig || s.sperr > 0) return false; if (i === s.h.length) { if (s.h.some(h => h.a < 0)) { hen.push({ e: 'opptatt', u }); return false } if (this.gang(s).hel) { s.gaar = 1; hen.push({ e: 'spak' }) } else { s.sperr = 6; hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } return true }
+      const h = s.h[i]; if (!h || s.gaar) return false; if (v < 0) { h.a = -1; hen.push({ e: 'av' }); return true } if (!s.ak[v] || s.h.some((x, j) => j !== i && x.a === v)) { hen.push({ e: 'opptatt', u }); return false } h.a = v; hen.push({ e: 'paa', i, klem: this.gang(s).klem.length > 0 }); return true;
+    },
+    tikk(s, c, hen) { if (s.sperr > 0) s.sperr -= c.dt; HOLD(s, !!s.gaar, c.dt, 1.6, hen) },
     tips: () => 'Store hjul passer der det er langt mellom akslene, små der det er kort. Begynn ved drivhjulet, og gå mot låsen. Tennene skal så vidt møtes.',
-    hint(s) { const i = s.h.findIndex(h => h.a < 0 || h.a !== h.rett && RAD[h.t] !== RAD[s.h.find(x => x.rett === h.a)?.t]); if (i < 0) return 'Alle hjulene henger riktig.'; return `Et hjul med ${TENN[s.h[i].t]} tenner passer på aksel ${'ABCDEFG'[s.h[i].rett]}.` },
+    hint(s) { const i = s.h.findIndex(h => h.a < 0 || h.a !== h.rett && RAD[h.t] !== RAD[s.h.find(x => x.rett === h.a)?.t]); if (i < 0) return 'Alle hjulene henger riktig. Dra i spaken.'; return `Et hjul med ${TENN[s.h[i].t]} tenner passer på aksel ${'ABCDEFG'[s.h[i].rett]}.` },
   };
 
   /* Vogna: hver mobil har sin retning og sin bit av kartet. Veggene på TV-en ses først når vogna har truffet dem */
   G.vogn = {
-    navn: 'Vogna i mørket', oppdrag: s => s.nk.some(k => !k.t) ? 'Kjør vogna til begge nøklene. Veggene ser dere bare på mobilene.' : 'Kjør vogna til porten.', kort: s => `${s.nk.filter(k => k.t).length} av ${s.nk.length} nøkler`,
+    navn: 'Vogna i mørket', oppdrag: s => s.nk.some(k => !k.t) ? 'Kjør vogna til begge nøklene. Veggene ser dere bare på mobilene. Treffer dere en vegg, må dere begynne på nytt.' : 'Kjør vogna til porten.', kort: s => `${s.nk.filter(k => k.t).length} av ${s.nk.length} nøkler`,
     lag({ n, niva }) {
       const w = 7 + (niva > 1 ? 1 : 0), h = niva ? 5 : 4, H = Array(w * h).fill(1), V = Array(w * h).fill(1), sett = new Set([0]), sti = [0]; // H = vegg til høyre, V = vegg under
       while (sti.length) { const c = sti[sti.length - 1], x = c % w, y = c / w | 0, l = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => x + a >= 0 && x + a < w && y + b >= 0 && y + b < h && !sett.has(c + a + b * w)); if (!l.length) { sti.pop(); continue } const [a, b] = en(l), d = c + a + b * w; if (a) H[a > 0 ? c : d] = 0; else V[b > 0 ? c : d] = 0; sett.add(d); sti.push(d) }
       for (let i = 0; i < (niva ? 3 : 5); i++) { const c = tal(0, w * h - 1); if (R() < .5 && c % w < w - 1) H[c] = 0; else if (c < w * (h - 1)) V[c] = 0 }
       const start = (h >> 1) * w, ut = tal(0, h - 1) * w + w - 1, D = this.avstander({ w, h, H, V }, start), l = stokk(Array.from({ length: w * h }, (_, i) => i).filter(i => i !== ut && i !== start && D[i] > 3)), a = l[0], b = l.find(i => Math.abs(i % w - a % w) + Math.abs((i / w | 0) - (a / w | 0)) > 3) ?? l[1];
-      const m = mel(2, 4, n); return { w, h, H, V, v: start, ut, nk: [{ c: a, t: 0 }, { c: b, t: 0 }], sett: [], kart: Array.from({ length: m }, (_, i) => [Math.round(w * i / m), Math.round(w * (i + 1) / m)]) };
+      const m = mel(2, 4, n); return { w, h, H, V, v: start, start, ut, nk: [{ c: a, t: 0 }, { c: b, t: 0 }], sett: [], kart: Array.from({ length: m }, (_, i) => [Math.round(w * i / m), Math.round(w * (i + 1) / m)]) };
     },
     aapen(s, c, d) { const x = c % s.w, y = c / s.w | 0; return d === 0 ? y > 0 && !s.V[c - s.w] : d === 1 ? x < s.w - 1 && !s.H[c] : d === 2 ? y < s.h - 1 && !s.V[c] : x > 0 && !s.H[c - 1] },
     steg: (s, c, d) => c + [-s.w, 1, s.w, -1][d],
     avstander(s, fra) { const D = Array(s.w * s.h).fill(99), k = [fra]; D[fra] = 0; for (const c of k) for (let d = 0; d < 4; d++) if (this.aapen(s, c, d)) { const e = this.steg(s, c, d); if (D[e] > D[c] + 1) { D[e] = D[c] + 1; k.push(e) } } return D },
     hender: () => 4, spor: s => s.kart.length, tlf: s => ({ w: s.w, h: s.h, v: s.v, ut: s.ut, nk: s.nk.map(k => k.t ? -1 : k.c), hd: [0, 1, 2, 3].map(d => ({ d })), sp: s.kart.map(([a, b]) => ({ a, b, H: s.H.filter((_, i) => i % s.w >= a && i % s.w < b).join(''), V: s.V.filter((_, i) => i % s.w >= a && i % s.w < b).join(''), L: a ? s.H.filter((_, i) => i % s.w === a - 1).join('') : '1'.repeat(s.h) })) }),
     gjor(s, d, v, hen) {
-      if (s.ferdig || d < 0 || d > 3) return false; if (!this.aapen(s, s.v, d)) { const k = s.v + ':' + d, ny = !s.sett.includes(k); if (ny) s.sett.push(k); hen.push({ e: 'krasj', d }); if (ny) hen.push({ e: 'straff', s: 5 }); return true }
-      s.v = this.steg(s, s.v, d); hen.push({ e: 'kjor', d }); const k = s.nk.find(k => !k.t && k.c === s.v); if (k) { k.t = 1; hen.push({ e: 'nokkel' }) } if (s.v === s.ut) { if (s.nk.every(k => k.t)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } else hen.push({ e: 'stengt' }) } return true;
+      if (s.ferdig || s.sperr > 0 || d < 0 || d > 3) return false; if (!this.aapen(s, s.v, d)) { const k = s.v + ':' + d, ny = !s.sett.includes(k); if (ny) s.sett.push(k); hen.push({ e: 'krasj', d }); if (ny) hen.push({ e: 'straff', s: 5 }); s.v = s.fra ?? s.start; s.sperr = 1.2; return true } // tilbake til forrige nøkkel, så ingen kommer fram ved å prøve seg
+      s.v = this.steg(s, s.v, d); hen.push({ e: 'kjor', d }); const k = s.nk.find(k => !k.t && k.c === s.v); if (k) { k.t = 1; s.fra = s.v; hen.push({ e: 'nokkel' }) } if (s.v === s.ut) { if (s.nk.every(k => k.t)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } else hen.push({ e: 'stengt' }) } return true;
     },
-    tikk() {},
+    tikk(s, c) { if (s.sperr > 0) s.sperr -= c.dt },
     tips: () => 'Mobilene har hver sin bit av kartet. Bruk bokstavene og tallene, og bli enige om hele veien til nøkkelen før dere kjører.',
     hint(s) { const mal = s.nk.filter(k => !k.t).map(k => k.c), D = this.avstander(s, s.v), til = mal.length ? mal.sort((a, b) => D[a] - D[b])[0] : s.ut, F = this.avstander(s, til), L = []; let c = s.v; while (c !== til && L.length < 5) { const d = [0, 1, 2, 3].find(d => this.aapen(s, c, d) && F[this.steg(s, c, d)] < F[c]); L.push(['opp', 'høyre', 'ned', 'venstre'][d]); c = this.steg(s, c, d) } return `Herfra: ${L.join(', ')}.` },
   };
@@ -166,7 +152,7 @@ const ESC = (() => {
   G.trykk = {
     navn: 'Pumpene', oppdrag: () => 'Skru på ventilene til alle tre målerne viser riktig tall. Tallene har dere på mobilene.', kort: s => `${this_ok(s)} av 3 målere står riktig`,
     lag({ n, niva }) {
-      const k = mel(3, 6, n + (niva ? 1 : 0) + (n < 2 ? 1 : 0));
+      const k = mel(niva ? 5 : 4, 6, n + (niva ? 1 : 0));
       return prov(3000, () => {
         const w = Array.from({ length: k }, () => { const a = [0, 0, 0], [x, y] = stokk([0, 1, 2]); a[x] = en([1, 2]); a[y] = niva ? en([-1, 1, -2]) : en([-1, 1]); return a }), f = w.map(() => tal(0, 4)), b = [0, 1, 2].map(() => tal(2, 8)), v = w.map(() => 0), s = { w, f, b, v }, m = this.les(s, f, 1);
         if (new Set(w.map(String)).size < k || [0, 1, 2].some(j => w.filter(a => a[j]).length < 2) || f.filter(x => x).length < Math.min(k, 3) || m.some((x, j) => x < 1 || x > 11 || Math.abs(x - b[j]) < 1)) return null; return { ...s, mal: m, niva };
@@ -201,7 +187,7 @@ const ESC = (() => {
 
   /* Stjernene: mobilen viser et stjernebilde, og på TV-en er det bare prikker */
   G.stjerner = {
-    navn: 'Stjernekartet', oppdrag: s => `Finn ${s.b.length} stjernebilder på himmelen. Mobilen peker.`, kort: s => `${s.b.filter(b => b.f).length} av ${s.b.length} stjernebilder`,
+    navn: 'Stjernekartet', pek: 'pek', oppdrag: s => `Finn ${s.b.length} stjernebilder på himmelen. Pek med mobilen, og trykk når dere er sikre.`, kort: s => `${s.b.filter(b => b.f).length} av ${s.b.length} stjernebilder`,
     lag({ n, niva }) {
       const k = mel(3, 7, n + (n < 4 ? 1 : 0) + (n < 2 ? 1 : 0)), N = stokk(Object.keys(BILDER)).slice(0, k), st = .105;
       return prov(500, () => {
@@ -212,21 +198,23 @@ const ESC = (() => {
     punkter: (s, b) => BILDER[b.id][0].map(([x, y]) => { const c = Math.cos(b.v), z = Math.sin(b.v); return [b.x + (x * c - y * z) * s.st / 1.78, b.y + (x * z + y * c) * s.st] }),
     /* På middels og vanskelig har én bildet, og en annen må peke. finn = utdelingen av hvem som peker */
     delt: s => s.niva > 0 && s.n > 1, hender: s => G.stjerner.delt(s) ? s.b.length : 0, spor: s => s.b.length,
-    tlf: s => ({ delt: G.stjerner.delt(s) ? 1 : 0, hd: G.stjerner.delt(s) ? s.b.map(b => ({ id: b.id, f: b.f })) : [], sp: s.b.map(b => ({ id: b.id, f: b.f })) }),
-    tikk(s, c, hen) {
-      for (const [i, b] of s.b.entries()) { if (b.f) continue; const L = c.lys.filter(l => Math.hypot((l.x - b.x) * 1.78, l.y - b.y) < .06 && (!this.delt(s) || !c.hd?.[i]?.length || c.hd[i].includes(l.u))); b.p = mel(0, 1, b.p + (L.length ? c.dt / 1.2 : -c.dt * 1.5)); if (b.p >= 1) { b.f = 1; hen.push({ e: 'funn', i, u: L.map(l => l.u) }) } }
-      if (!s.ferdig && s.b.every(b => b.f)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) }
+    tlf: s => ({ delt: G.stjerner.delt(s) ? 1 : 0, sperr: Object.fromEntries(Object.entries(s.sperr || {}).map(([u, t]) => [u, Math.ceil(t)])), hd: G.stjerner.delt(s) ? s.b.map(b => ({ id: b.id, f: b.f })) : [], sp: s.b.map(b => ({ id: b.id, f: b.f })) }),
+    /* u trykker på (x, y). Bare den som har bildet, eller den som skal lete, kan svare, og et galt svar gir en pause */
+    pekt(s, u, { x, y }, eier, hen) {
+      if (s.ferdig || s.sperr?.[u] > 0) return false; const i = s.b.findIndex((b, i) => !b.f && (eier[i] || []).includes(u) && Math.hypot((x - b.x) * 1.78, y - b.y) < .06);
+      if (i < 0) { (s.sperr ||= {})[u] = 8; hen.push({ e: 'feil' }, { e: 'straff', s: 5 }); return true } s.b[i].f = s.b[i].p = 1; hen.push({ e: 'funn', i, u: [u] }); if (s.b.every(b => b.f)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } return true;
     },
-    tips: s => G.stjerner.delt(s) ? 'Den som har bildet, forklarer formen. Den som leter, holder midt i stjernebildet på TV-en til det lyser. Det kan stå litt på skrå.' : 'Finn de samme prikkene på TV-en som på mobilen, og hold midt i stjernebildet til det lyser.',
+    tikk(s, c) { for (const u in s.sperr) if ((s.sperr[u] -= c.dt) <= 0) delete s.sperr[u] },
+    tips: s => G.stjerner.delt(s) ? 'Den som har bildet, forklarer formen. Den som leter, peker midt i stjernebildet og trykker. Det kan stå litt på skrå.' : 'Finn de samme prikkene på TV-en som på mobilen. Pek midt i stjernebildet, og trykk når du er sikker.',
     hint(s) { const b = s.b.find(b => !b.f && !b.g) || s.b.find(b => !b.f); b.g = 1; return `${b.id} står ${b.y < .42 ? 'høyt' : b.y > .62 ? 'lavt' : 'midt på himmelen'}${b.y < .42 || b.y > .62 ? ' på himmelen' : ''}, ${b.x < .36 ? 'til venstre' : b.x > .64 ? 'til høyre' : 'nær midten'}. Den blinker nå.` },
   };
 
   /* Speilene: 8 retninger. Et speil i stilling k sender retning d videre i k - d */
   const DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
   G.speil = {
-    navn: 'Lysstrålen', oppdrag: () => 'Vri speilene til strålen treffer riktig krystall. Mobilene sier hvilke det ikke er.', kort: () => '4 krystaller, én er riktig', W: 9, H: 5,
+    navn: 'Lysstrålen', oppdrag: () => 'Send strålen innom alle speilene og inn i riktig krystall. Mobilene sier hvilke det ikke er.', kort: s => `Strålen treffer ${this_innom(s)} av ${s.sp.length} speil`, W: 9, H: 5,
     lag({ n, niva }) {
-      const k = mel(3, 6, n + 1 + (niva > 1 ? 1 : 0)), { W, H } = this;
+      const k = mel(4, 6, n + 1 + (niva > 1 ? 1 : 0)), { W, H } = this;
       return prov(20000, () => {
         const y0 = tal(1, H - 2), sp = [], opptatt = new Set(), vei = new Set(); let x = -1, y = y0, d = 0;
         for (let i = 0; i <= k; i++) { let L = []; for (let j = 1, a = x + DX[d], b = y + DY[d]; a >= 0 && a < W && b >= 0 && b < H && !opptatt.has(a + b * W); j++, a += DX[d], b += DY[d]) L.push([a, b]); if (i || 1) L = L.filter(([a, b], j) => !vei.has(a + b * W) && (j > 0 || i)); if (!L.length) return null; const [a, b] = en(L); for (let p = x + DX[d], q = y + DY[d]; p !== a || q !== b; p += DX[d], q += DY[d]) vei.add(p + q * W); opptatt.add(a + b * W); x = a; y = b; if (i === k) break; const e = en([1, 2, 3, 5, 6, 7].map(z => (d + z) % 8)); sp.push({ x: a, y: b, f: (d + e) % 8 }); d = e }
@@ -244,10 +232,12 @@ const ESC = (() => {
     },
     hender: s => s.sp.length, spor: s => s.led.length, tlf: s => ({ hd: s.sp.map(p => ({ k: p.k })), sp: s.led.map(t => ({ t })) }),
     gjor(s, i, v, hen) { const p = s.sp[i]; if (!p || s.ferdig) return false; p.k = (p.k + (v > 0 ? 1 : 7)) % 8; hen.push({ e: 'vri', i }); return true },
-    tikk(s, c, hen) { const t = this.straale(s).treff; if (t !== s.sistT) { s.sistT = t; s.gal = 0; s.ro = 0 } if (t >= 0 && t !== s.mal) { const f = s.gal; s.gal += c.dt; if (f < 1.6 && s.gal >= 1.6) hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } HOLD(s, t === s.mal, c.dt, 1.5, hen) },
-    tips: () => 'Les alle sporene, så er det bare én krystall igjen. Følg strålen fra lampa, og vri ett speil om gangen til den går mot det neste.',
+    tikk(s, c, hen) { const S = this.straale(s), t = S.treff; if (t !== s.sistT) { s.sistT = t; s.gal = 0; s.ro = 0 } if (t >= 0 && t !== s.mal) { const f = s.gal; s.gal += c.dt; if (f < 1.6 && s.gal >= 1.6) hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } HOLD(s, t === s.mal && S.truffet.length === s.sp.length, c.dt, 1.5, hen) },
+    tips: () => 'Les alle sporene, så er det bare én krystall igjen. Følg strålen fra lampa, og vri ett speil om gangen til den går mot det neste. Alle må brukes.',
     hint(s) { const L = this.straale(s).truffet, i = L.find(i => s.sp[i].k !== s.sp[i].f) ?? s.sp.findIndex(p => p.k !== p.f); if (i < 0) return 'Alle speilene står riktig.'; const v = ((s.sp[i].f - s.sp[i].k) % 8 + 8) % 8; return `Speil ${i + 1} skal vris ${v > 4 ? 8 - v : v} hakk mot ${v > 4 ? 'venstre' : 'høyre'}.` },
   };
+
+  const this_innom = s => G.speil.straale(s).truffet.length;
 
   /* Runene: rekkefølgen kan bare regnes ut når alle leser opp det de har */
   const REGEL = { rett: ([a, b]) => p => p.indexOf(b) === p.indexOf(a) + 1, for: ([a, b]) => p => p.indexOf(a) < p.indexOf(b), nr: ([a, n]) => p => p[n] === a, ikke: ([a, n]) => p => p[n] !== a, mellom: ([a, n]) => p => Math.abs(p.indexOf(a) - p.indexOf(n)) === 2 };
@@ -255,7 +245,7 @@ const ESC = (() => {
   G.runer = {
     navn: 'Runesteinene', oppdrag: s => `Trykk de ${s.k.length} runene i riktig rekkefølge. Alle har en bit av svaret.`, kort: s => `${s.tr.length} av ${s.k.length} runer lyser`,
     lag({ n, niva }) {
-      const k = mel(5, 6, n + 2 + (niva > 1 ? 1 : 0)), sym = stokk(Object.keys(TEGN)).slice(0, k), fas = stokk(sym.map((_, i) => i)), ant = mel(3, 7, n + 1);
+      const k = 6, sym = stokk(Object.keys(TEGN)).slice(0, k), fas = stokk(sym.map((_, i) => i)), ant = mel(3, 7, n + 1);
       const T = i => TEGN[sym[i]][0], alle = perm(sym.map((_, i) => i)), por = i => ['først', 'som nummer to', 'som nummer tre', 'som nummer fire', 'som nummer fem', 'som nummer seks'][i];
       const lag = ([r, a]) => [r, a, r === 'rett' ? `${T(a[0])} kommer rett før ${T(a[1]).toLowerCase()}.` : r === 'for' ? `${T(a[0])} kommer en gang før ${T(a[1]).toLowerCase()}.` : r === 'nr' ? `${T(a[0])} kommer ${a[1] === k - 1 ? 'sist' : por(a[1])}.` : r === 'ikke' ? `${T(a[0])} kommer ikke ${a[1] === k - 1 ? 'sist' : por(a[1])}.` : `Det er én rune mellom ${T(a[0]).toLowerCase()} og ${T(a[1]).toLowerCase()}.`];
       return prov(300, () => {
@@ -267,8 +257,8 @@ const ESC = (() => {
       });
     },
     hender: s => s.k.length, spor: s => s.led.length, tlf: s => ({ hd: s.k.map((id, i) => ({ id, nr: s.tr.indexOf(i) })), sp: s.led.map(t => ({ t })), feil: s.feil }),
-    gjor(s, i, v, hen) { if (s.ferdig || s.vent || !(i in s.k)) return false; const j = s.tr.indexOf(i); if (j >= 0) { s.tr.splice(j, 1); hen.push({ e: 'av', i }); return true } s.tr.push(i); s.feil = null; hen.push({ e: 'rune', i, nr: s.tr.length }); if (s.tr.length === s.k.length) s.vent = 1; return true },
-    tikk(s, c, hen) { if (!s.vent || s.ferdig) return; s.vent -= c.dt; if (s.vent > 0) return; s.vent = 0; const r = s.tr.filter((x, i) => x === s.fas[i]).length; if (r === s.k.length) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } else { s.feil = r; s.tr = []; hen.push({ e: 'feil', r }, { e: 'straff', s: 10 }) } },
+    gjor(s, i, v, hen) { if (s.ferdig || s.vent || s.sperr > 0 || !(i in s.k)) return false; const j = s.tr.indexOf(i); if (j >= 0) { s.tr.splice(j, 1); hen.push({ e: 'av', i }); return true } s.tr.push(i); s.feil = null; hen.push({ e: 'rune', i, nr: s.tr.length }); if (s.tr.length === s.k.length) s.vent = 1; return true },
+    tikk(s, c, hen) { if (s.sperr > 0) s.sperr -= c.dt; if (!s.vent || s.ferdig) return; s.vent -= c.dt; if (s.vent > 0) return; s.vent = 0; const r = s.tr.filter((x, i) => x === s.fas[i]).length; if (r === s.k.length) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } else { s.feil = r; s.tr = []; s.sperr = 6; hen.push({ e: 'feil', r }, { e: 'straff', s: 10 }) } },
     tips: () => 'Les opp alle sporene. Sett først runen som har fast plass, og så de andre rundt den. Vent med å trykke til hele rekken er klar.',
     hint(s) { const i = s.tr.findIndex((x, i) => x !== s.fas[i]), n = i < 0 ? s.tr.length : i; return `${TEGN[s.k[s.fas[n]]][0]} kommer ${n ? 'som nummer ' + (n + 1) : 'først'}${n + 1 < s.k.length ? `, og så kommer ${TEGN[s.k[s.fas[n + 1]]][0].toLowerCase()}` : ''}.` },
   };
@@ -291,10 +281,16 @@ const ESC = (() => {
     hint(s) { if (s.fase === 'hold') return 'Alle som er med, må holde fingeren på knappen til bolten er helt ute.'; const i = s.h.findIndex(h => h.v !== h.m); return i < 0 ? 'Alle hjulene står riktig.' : `Hjulet med ${TEGN[s.ik[i]][0].toLowerCase()} skal stå på ${s.h[i].m}.` },
   };
 
+  /* Gåtene som kan stå i hvilket som helst rom, ligger i escape-gater.js */
+  (typeof module === 'object' ? require('./escape-gater.js') : ESCMER)(G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd: () => R() });
+
   const ROM = {
-    smia: { navn: 'Smia', gater: ['lykter', 'vekt', 'hjul', 'dor'], om: 'Den første kvelden som lærling', telle: ['hestesko', 'hestesko', 0], tekst: ['Mester Grim låste døra og gikk hjem. Han så ikke at dere sto bak kullhaugen.', 'Når tårnklokka slår, kommer nattevakta med hunden. Kom dere ut før det.'], klar: 'Døra står åpen. Hunden får nøye seg med kjøttbeinet sitt.' },
+    smia: { navn: 'Smia', gater: ['kabler', 'vekt', 'hjul', 'dor'], om: 'Den første kvelden som lærling', telle: ['hestesko', 'hestesko', 0], tekst: ['Mester Grim låste døra og gikk hjem. Han så ikke at dere sto bak kullhaugen.', 'Når tårnklokka slår, kommer nattevakta med hunden. Kom dere ut før det.'], klar: 'Døra står åpen. Hunden får nøye seg med kjøttbeinet sitt.' },
     gruva: { navn: 'Gruva', gater: ['vogn', 'takt', 'trykk', 'dor'], om: 'Heisen har stoppet, og vannet stiger', telle: ['lykt', 'lykter', 0], tekst: ['Heisen stoppet på det dypeste nivået, og nå stiger vannet i gangene.', 'Få vogna fram, få krystallene til å synge og pumpene til å gå. Så åpner porten seg.'], klar: 'Porten går opp, og heisen tar dere med til dagslyset.' },
     tarnet: { navn: 'Stjernetårnet', gater: ['stjerner', 'runer', 'speil', 'dor'], om: 'Tårnet låser seg ved midnatt', telle: ['stearinlys', 'stearinlys', 0], tekst: ['Stjernetyderen forsvant for hundre år siden. Ingen har vært i tårnet siden.', 'Ved midnatt låser det seg igjen, og da åpner det ikke før om hundre nye.'], klar: 'Luka glir opp, og trappa ligger badet i månelys.' },
+    kjeller: { navn: 'Alkymistens kjeller', gater: ['eliksir', 'ror', 'masker', 'dor'], om: 'Noe putrer der nede, og lemmen har gått i lås', telle: ['grønn flaske', 'grønne flasker', 0], tekst: ['Alkymisten Fendrik lovte å lage gull. I stedet laget han en røyk som låser alle dører.', 'Bland motgiften, få vannet til å renne, og gi maskene det de venter på.'], klar: 'Røyken letter, og døra svinger opp mot en stjerneklar natt.' },
+    skuta: { navn: 'Skuta', gater: ['tau', 'kule', 'skatt', 'dor'], om: 'Innelåst i lasterommet på et skip uten mannskap', telle: ['livbøye', 'livbøyer', 0], tekst: ['Dere våknet i lasterommet på Den siste måka. Kapteinen er borte, og skuta driver.', 'Han var redd for tyver, så alt om bord er en felle. Også kartet.'], klar: 'Døra går opp mot sol, sand og en strand uten et eneste spor.' },
+    hvelvet: { navn: 'Bankhvelvet', gater: ['vitner', 'bolger', 'safe', 'dor'], om: 'Tyven låste dere inne og stakk', telle: ['gullbarre', 'gullbarrer', 0], tekst: ['Noen tok kronjuvelen, og døra smalt igjen bak dere. Politiet tror det var dere.', 'Finn tyven, få liv i alarmen og åpne safen med beviset før lufta blir dårlig.'], klar: 'Døra ruller opp. Beviset er sikret, og dere er fri.' },
   };
   const NIVA = ['Lett', 'Middels', 'Vanskelig'], TID = [20, 15, 12];
   /* Stjerner for rommet: alle tre krever at en tredel av tiden er igjen, og høyst ett hint */
@@ -302,6 +298,6 @@ const ESC = (() => {
   const poeng = ({ lost, igjen, hint, ute }) => Math.max(0, lost * 100 + (ute ? Math.floor(igjen / 1000) : 0));
   /* Siktet pakkes i ett tall fra 0 til 100, som databasen tar imot: tusendeler av bredden og høyden */
   const pakk = (x, y) => Math.round(mel(0, 1, x) * 999) / 10 + Math.round(mel(0, 1, y) * 999) / 10000, pakkUt = v => { const n = Math.round(v * 10000), a = Math.floor(n / 1000); return { x: a / 999, y: (n - a * 1000) / 999 } };
-  return { GATER: G, ROM, NIVA, TID, TEGN, KRY, LODD, STED, BILDER, RAD, TENN, PLATE, MALER, fordel, hold, stjerner, poeng, pakk, pakkUt, veier, tal, mel, stokk, fro(f) { R = f || Math.random } };
+  return { GATER: G, ROM, NIVA, TID, TEGN, KRY, LODD, BILDER, RAD, TENN, PLATE, MALER, fordel, hold, stjerner, poeng, pakk, pakkUt, veier, tal, mel, stokk, fro(f) { R = f || Math.random } };
 })();
 if (typeof module === 'object') module.exports = ESC;
