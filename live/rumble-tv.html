@@ -57,7 +57,7 @@ function send() { dirty = true; setTimeout(utsending, 20) }
 async function utsending() {
   if (!dirty || send.i) return; dirty = false; send.i = true;
   const o = { spill: 'rumble', ph: G.ph, k: nk(), i: G.i, n: G.n || G.opt.n, sh: G.sh || 0, master: G.master || '', opt: G.opt, pause: !!G.pause, ...(LV?.apen() ? { lg: true } : {}), pl: {} };
-  for (const p of tavle()) { const q = pk(p.u); o.pl[p.u] = { n: p.n, c: p.bot ? -1 : p.c, tot: p.sum, r: p.r, ...(p.bot ? { bot: 1 } : {}), ...(p.barn ? { barn: 1 } : {}), ...(q ? { x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10, s: R(q), u: q.ute ? 1 : 0, ...(q.av ? { av: hvem(q.av)?.n || '' } : {}) } : { u: 1 }), ...(G.ph === 'aim' ? { d: !!p.klar } : {}), ...(G.ph === 'round' ? { p: runde(p.u), rp: G.rp[p.u] || {} } : {}), ...(G.ph === 'end' ? { st: p.st } : {}) } }
+  for (const p of tavle()) { const q = pk(p.u); o.pl[p.u] = { n: p.n, c: p.bot ? -1 : p.c, tot: p.sum, r: p.r, ...(p.bot ? { bot: 1 } : {}), ...(p.barn ? { barn: 1 } : {}), ...(q ? { x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10, s: R(q), u: q.ute ? 1 : 0, ...(q.av ? { av: hvem(q.av)?.n || '' } : {}) } : { u: 1 }), ...(G.ph === 'aim' ? { d: !!p.klar } : {}), ...(G.ph === 'round' ? { ...(!p.bot && rundeklar(p.u) ? { d: true } : {}), p: runde(p.u), rp: G.rp[p.u] || {} } : {}), ...(G.ph === 'end' ? { st: p.st } : {}) } }
   if (RP) o.rep = 1; if (G.ph === 'aim' || G.ph === 'run') { o.map = G.map; o.sek = sek(); if (G.vri) o.vri = G.vri; o.malm = G.malm.map(m => m.join(' ')).join('|'); if (G.ph === 'aim' && !G.pause) o.dl = Math.round(dl) }
   try { await N.put(rot() + '/s', o) } catch (e) { dirty = true; if (e.nei) nyttRom() } finally { send.i = false; setTimeout(utsending, 60) }
 }
@@ -173,11 +173,12 @@ function innkomst(d) {
     const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true }
     innlogga(p, x);
     if ((p.f || '') !== bildeOk(x.f)) { p.f = bildeOk(x.f); ny = true }
-    if (G.ph === 'aim' && !G.pause) { const s = x.a?.k === nk() ? B.pakkUt(x.a.v) : null, k = !!s?.klar; if (k !== !!p.klar) { p.klar = k; st = true; if (k) RLYD.klar() } }
+    if (G.ph === 'aim' && !G.pause && lesKlar(u)) st = true;
   }
   if (G.ph === 'lobby') for (const u in G.pl) if (!P[u]) { delete G.pl[u]; ny = true }
   if (styrer()) ny = true;
   if (ny) { send(); gem(); G.ph === 'aim' || G.ph === 'run' ? status() : vis() } else if (st) { send(); status() }
+  if (G.ph === 'round') { const t = rundetall(); if (t !== innkomst.t) { innkomst.t = t; hode(); send() } }
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
@@ -209,7 +210,11 @@ $('#inn').onclick = e => {
 const LENKE = () => new URL('./rumble.html#' + G.code, location.href).href, KORT = () => new URL('./', location.href).href.replace(/^https?:\/\//, '');
 let ropT; const rop = (h, ms) => { const e = $('#rop'); e.innerHTML = h; e.classList.add('paa'); clearTimeout(ropT); ropT = setTimeout(ropStopp, ms) }, ropStopp = () => $('#rop').classList.remove('paa');
 const vriTekst = () => { const v = B.vri(G.vri.id), n = G.vri.u && hvem(G.vri.u) ? hvem(G.vri.u).n : ''; return v.id === 'dusor' && n ? `+5 til den som dytter ut ${ALENE ? AL.deg(esc(n)) : esc(n)}.` : v.id === 'kjempe' && n ? `${esc(n)} er blitt kjempestor.` : v.om };
-function hode() { if (ALENE) return; $('#hv').textContent = ['aim', 'run', 'round'].includes(G.ph) ? `Runde ${G.i + 1} av ${G.n}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
+/* De som er med akkurat nå. Mobilen melder seg hvert 12. sekund, så en som er borte, holder ikke igjen de andre lenge */
+const tilstede = () => folk().filter(p => her(p.u) && N.tid() - P[p.u].t < 27000);
+const lesKlar = u => { const p = G.pl[u], s = P[u]?.a?.k === nk() ? B.pakkUt(P[u].a.v) : null, k = !!s?.klar; if (k === !!p.klar) return false; p.klar = k; if (k) RLYD.klar(); return true };
+const rundeklar = u => P[u]?.a?.k === nk() + 'r', rundetall = () => { const L = tilstede(), n = L.filter(p => rundeklar(p.u)).length; return n ? ` · ${n} av ${L.length} er klare` : '' };
+function hode() { if (ALENE) return; $('#hv').textContent = ['aim', 'run', 'round'].includes(G.ph) ? `Runde ${G.i + 1} av ${G.n}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}${G.ph === 'round' ? rundetall() : ''}` : '' }
 /* Oppdaterer listen og hendelsene midt i et støt uten å tegne resten på nytt */
 function status() {
   if (ALENE) { tegn.ny = true; return AL.status() }
@@ -243,11 +248,16 @@ function klokke() {
   if (ALENE) return AL.klokke();
   const u = $('#ur'); if (!u) return; if (G.ph === 'run') { u.hidden = true; $('#sv').textContent = 'Der gikk støtet!'; $('#ub').style.transform = 'scaleX(0)'; return }
   const v = Math.max(0, G.pause || dl - N.tid()), s = Math.min(sek(), Math.ceil(v / 1000)); if (!G.pause && s <= 5 && s && s + '' !== u.textContent) RLYD.tikk(s); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / sek())})`;
-  const L = folk(); $('#sv').textContent = `${L.filter(p => p.klar).length} av ${L.length} er klare`;
+  const L = tilstede(), igjen = L.filter(p => !p.klar); $('#sv').textContent = L.length > 2 && igjen.length === 1 ? `Venter på ${igjen[0].n}` : `${L.length - igjen.length} av ${L.length} er klare`;
 }
-setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'aim' && G.ph !== 'run') vis() } if (G.ph !== 'aim' || G.pause) return; if (tenker.length) tenkEn(); klokke();
-  const L = Object.entries(G.pl), paa = L.filter(([u]) => her(u)); // støter når alle folk som er til stede er klare (datasmeder som ikke har tenkt ferdig, gjør det i avfyr), eller et øyeblikk etter at tiden er ute
-  if (N.tid() > dl + 900 || (paa.length && paa.every(([, p]) => p.klar))) avfyr() }, 200);
+setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'aim' && G.ph !== 'run') vis() } if (G.ph === 'round' && !$('#inn').open) { const L = tilstede().filter(p => p.u !== G.master); if (L.length && L.every(p => rundeklar(p.u))) return neste() } if (G.ph !== 'aim' || G.pause) return; if (tenker.length) tenkEn(); klokke();
+  if (N.tid() > dl + 900) return avfyr(); // et øyeblikk etter at tiden er ute
+  let st = false; const L = tilstede(); for (const p of L) if (lesKlar(p.u)) st = true; if (st) { send(); status() }
+  /* Alle på plata er klare: støt med en gang. En hammer som bare er plassert, brukes der den står. Mangler en hammer helt, får den tre sekunder */
+  const klar = p => G.pl[p.u].klar, inne = L.filter(p => pk(p.u) && !pk(p.u).ute), ute = L.filter(p => !inne.includes(p));
+  if (!L.length || !inne.every(klar)) return; if (ute.every(p => klar(p) || inne.length && P[p.u].a?.k === nk())) return avfyr();
+  if (inne.length && hast !== nk()) { hast = nk(); dl = Math.min(dl, N.tid() + 3000); send() } }, 200);
+let hast = '';
 
 /* ---- Tegningen ---- */
 const C = $('#c'), X = C.getContext('2d'); let W, H, px, mx, my, lava, kval = 1, treg = 0, trappe = 0;
