@@ -9,6 +9,10 @@ const fmt = n => String(n).replace('-', '−').replace(/\B(?=(\d{3})+$)/g, ' ');
 const COL = ['#d9405f', '#1f7ae0', '#12a06a', '#f27a1a', '#8a3ffc', '#0097a5', '#d64cae', '#7a5a3a', '#5b6ee1', '#a16207', '#c2410c', '#4d7c0f'];
 const les = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } };
 const lagre = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
+/* Profilbildet fra Google-kontoen på forsiden. Bare adressen sendes til rommet, og bare når spilleren ikke har skrudd det av. På TV-en ligger det oppå bokstaven, som er der hvis bildet ikke kan hentes. */
+const BILDE = /^https:\/\/lh\d\.googleusercontent\.com\/[\w\/=.-]{1,400}$/, bildeOk = u => typeof u === 'string' && BILDE.test(u) ? u : '';
+const mittBilde = () => bildeOk(les('forge.konto', null)?.b), visBilde = () => les('forge.live.bilde', true) !== false;
+const bildeAv = p => p.f ? `<img src="${esc(p.f)}" alt="" referrerpolicy="no-referrer" decoding="sync" onerror="this.remove()">` : '';
 const SV = { '.sv': 'timestamp' };
 /* Reglene for runden i korte ord, til forsiden på TV-en og mobilene */
 const regler = (o, av, k) => [o.n + ' spørsmål', o.t ? o.t + ' sekunder' : 'Uten tid', 'Nivå: ' + NIVAA.find(x => x[0] === o.lvl)[1].toLowerCase(), av.length === k ? 'Ingen kategorier valgt' : av.length ? `${k - av.length} av ${k} kategorier` : 'Alle kategorier', ...(o.bull ? ['Helt riktig gir −10 poeng'] : []), ...(o.fart ? ['Tempo teller'] : [])];

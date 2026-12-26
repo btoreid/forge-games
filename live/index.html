@@ -44,7 +44,7 @@ async function blimed(kode, navn) {
   const b = $('#f .go'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
   try {
     me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.'); if (/^[a-z]{3,12}$/.test(s.spill || "")) { lagre(`forge.${s.spill}.rom`, { R: kode, t: Date.now() }); return location.replace(`${s.spill}.html#${kode}`) } // koden hører til et annet TV-spill: <spill>.html
-    const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t);
+    const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t); Inngang.bilde(N, `rooms/${kode}/p/${me}`);
   } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
   R = kode; medlem = false; pane = ''; vm = null; S = null; sk = ''; side = ''; lagre(RK, { R, t: Date.now() }); history.replaceState(history.state, '', '#' + kode); vakt(); vaaken();
   av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`;

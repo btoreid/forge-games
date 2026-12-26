@@ -24,7 +24,7 @@ Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. 
 - **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med i sikkerhetskopien. Lagre aldri HTML.
+- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen, og i sikkerhetskopien der innlogging ikke er mulig (`#omKopi`, i den installerte appen). Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
 
 Tester: `enspiller`, `dag`, `kopi` og `forside`.
@@ -86,6 +86,8 @@ Innlogging er frivillig og tar vare på framgangen. `forgeSky` i `<head>` slår 
 Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
 
 Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
+
+Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øverst til høyre på forsiden. På TV-en vises det i `.bo` ved navnet: mobilen skriver adressen i `rooms/<kode>/p/<uid>/f`, som bare TV-en kan lese, og den skal ikke videre til `s`. Et nytt TV-spill bruker `Inngang.bilde` på mobilen, og `bildeOk` og `bildeAv` på TV-en. Spilleren kan skru det av (`forge.live.bilde`). Test: `tv-bilde`.
 
 ## Bare for inviterte
 

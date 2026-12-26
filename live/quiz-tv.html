@@ -8,7 +8,7 @@ header{white-space:nowrap;display:flex;align-items:center;gap:1.4rem;flex:none;h
 .lob{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4rem!important}.qr{background:#fff;padding:1.2rem;border-radius:1.2rem;width:27rem;height:27rem}.qr svg{display:block;width:100%;height:100%}
 .lob h2{font:900 3.6rem/1.05 Outfit,system-ui,sans-serif;margin:0 0 1rem}.lob p{margin:.5rem 0;font-size:1.7rem}.kode{font:900 7rem/1 Outfit,system-ui,sans-serif;letter-spacing:.12em;color:var(--ember);margin:1rem 0}
 .fl{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.4rem}.fl span{display:flex;align-items:center;gap:.6rem;background:var(--panel);border-radius:2rem;padding:.45rem 1.1rem .45rem .5rem;font-size:1.5rem}.fl .bort{opacity:.4}
-.bo{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font:700 1.15rem Outfit,system-ui,sans-serif;color:#fff;font-style:normal}
+.bo{position:relative}.bo img{position:absolute;inset:.12em;width:calc(100% - .24em);height:calc(100% - .24em);border-radius:50%;object-fit:cover}.bo{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font:700 1.15rem Outfit,system-ui,sans-serif;color:#fff;font-style:normal}
 .fl.svar span{color:var(--mute)}.fl .sm{padding:.35rem;opacity:.45}.fl .sm.ok,.fl p.sm{opacity:1}.fl p.sm{width:100%;text-align:center;margin:0;color:var(--ink)}.fl.svar .ok{color:#111;background:var(--ember)}
 .spm{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 23rem;gap:1.4rem 2.4rem!important}.spm.fas{grid-template-columns:minmax(0,1fr) 34rem}
 .top{grid-column:1/-1;text-align:center;min-height:9.4rem;display:flex;flex-direction:column;justify-content:center;align-items:center}.kat{color:var(--mute);font-size:1.5rem}.q{font-weight:700;font-size:3.3rem;line-height:1.14;margin:.4rem 0 0;text-wrap:balance;max-width:68rem;overflow-wrap:break-word}.q.l{font-size:2.6rem}.fas .top{min-height:7rem}.fas .q{font-size:2.5rem}.fas .q.l{font-size:2.1rem}
@@ -137,6 +137,7 @@ function innkomst(d) {
     if (!p) { if (Object.keys(G.pl).length >= 24) continue; const b = Object.values(G.pl).map(z => z.c); let c = 0; while (b.includes(c)) c++; const T = tavle();
       p = G.pl[u] = { n: '', c, v: null, pt: [], start: 0, nr: husk()[u] ??= G.nr++, cid: 0 }; if (G.ph !== 'lobby' && T.length) { const gj = G.ph === 'ask' ? G.i : G.i + 1; if (gj) p.start = Math.min(...T.map(z => z.tot)) } ny = true }
     const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true }
+    if ((p.f || '') !== bildeOk(x.f)) { p.f = bildeOk(x.f); ny = true }
     if (G.ph === 'ask' && !G.pause && p.v == null && x.a?.k === qk() && [0, 1, 2, 3].includes(x.a.v) && N.tid() > fra() - 500) { p.ms = Math.max(0, Math.min(G.t * 1000, x.t - fra())); p.v = x.a.v; ny = true }
   }
   if (G.ph === 'lobby') for (const u in G.pl) if (!P[u]) { delete G.pl[u]; ny = true }
@@ -147,7 +148,7 @@ function innkomst(d) {
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
 function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
 
-const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}</i>`;
+const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
 const STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="Bonus"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
 /* Plasseringen siden forrige spørsmål: fylt trekant opp, omriss ned, prikk uendret */
 const flyttet = f => `<svg class="fl0${f < 0 ? ' ned' : ''}" viewBox="0 0 24 24" role="img" aria-label="${f > 0 ? 'Opp' : f < 0 ? 'Ned' : 'Samme plass'}"><path d="${f > 0 ? 'M12 4l9 16H3z' : f < 0 ? 'M12 20L3 4h18z' : 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z'}"/></svg>`;
