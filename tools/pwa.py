@@ -55,11 +55,18 @@ import spillversjon
 html = spillversjon.oppdater(html)
 (root / 'index.html').write_text(html, encoding='utf-8')
 
+# Versjonen av TV-spillene: følger innholdet i live/, så TV-en og mobilene ser når det ligger en ny ute (live/oppdater.js)
+lv = hashlib.sha256()
+for p in sorted((root / 'live').iterdir()):
+    if p.suffix in ('.html', '.js', '.css') and p.name != 'versjon.js':
+        lv.update(p.name.encode()); lv.update(p.read_bytes())
+(root / 'live' / 'versjon.js').write_text(f"/* Laget av tools/pwa.py --sw */\nconst VERSJON = '{lv.hexdigest()[:10]}';\n", encoding='utf-8')
+
 # Service worker
 files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
         sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())
 # Solospillene i live/ skal virke uten nett. Resten av live/ trenger nett uansett.
-SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'felles.js', 'meny.js', 'meny.css', 'logg.js', 'bytt.js', 'brukt.js', 'smie.js', 'lyd.js', 'quizbank.js', 'flagg.js', 'quizbilder.js', 'quizvalg.js', 'quizfelles.js', 'junior.html', 'juniorbank.js', 'juniorvalg.js', 'junior.webp',
+SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'versjon.js', 'oppdater.js', 'felles.js', 'meny.js', 'meny.css', 'logg.js', 'bytt.js', 'brukt.js', 'smie.js', 'lyd.js', 'quizbank.js', 'flagg.js', 'quizbilder.js', 'quizvalg.js', 'quizfelles.js', 'junior.html', 'juniorbank.js', 'juniorvalg.js', 'junior.webp',
                               'rumble-tv.html', 'rumble.js', 'rumble3d.js', 'rumble-alene.js', 'rumble-lyd.js', 'qr.js')]
 files += SOLO
 h = hashlib.sha256(html.encode())
