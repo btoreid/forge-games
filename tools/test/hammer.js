@@ -7,7 +7,13 @@ const navn=()=>p.innerText('#hmName'),form=async()=>{await p.waitForTimeout(500)
 const hold=async(x,ms)=>{await p.mouse.move(x,r.y+r.height*.8);await p.mouse.down();await p.waitForTimeout(110+ms);await p.mouse.up();await p.waitForTimeout(260)};
 await p.screenshot({path:D+'hammer-1.png'});krev('ingen sideveis rulling',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 await p.click('#hmDone');krev('Herd uten slag avslutter ikke',await p.locator('#hmEndOv').isHidden());
-await hold(r.x+80,500);await hold(r.x+80,500);const f1=await form(),n1=await navn();
+await hold(r.x+80,500);const f0=await form();await hold(r.x+80,500);
+krev('angre: 2 igjen på Middels',await p.innerText('#hmUndoN')==='2');await p.click('#hmUndo');krev('angre gir forrige form',await form()===f0&&await p.innerText('#hmUndoN')==='1');
+await hold(r.x+80,500);const f1=await form(),n1=await navn();
+await p.click('#hmSetBtn');krev('én lydbryter',await p.locator('#hmSetOv [data-lyd]').count()===1);krev('innstillingene får plass',await p.evaluate(()=>{const k=document.querySelector('#hmSetOv .card').getBoundingClientRect();return k.top>=0&&k.bottom<=innerHeight}));
+await p.click('#hmSetOv .hjknapp');await p.waitForSelector('#hjelpSetOv:not([hidden])');await p.waitForTimeout(400).then(()=>p.screenshot({path:D+'hammer-hjelp.png'}));
+const varme=()=>p.evaluate(()=>+document.querySelector('#hmHeat').style.transform.slice(7,-1)),v0=await varme();await p.waitForTimeout(900);krev('stålet kjølner ikke bak hjelpen',await varme()===v0);
+await p.click('#hjelpOk');await p.waitForTimeout(900);krev('stålet kjølner igjen etterpå',await varme()<v0);
 await p.reload();await p.waitForSelector('#hmName span');krev('runden er der etter omlasting',await navn()===n1&&await form()===f1);
 await p.click('#hmHint');krev('hint viser stiplet linje',/stiplede/.test(await p.innerText('#hmMsg')));
 // et nesten ferdig sverd: gå om forsiden, legg inn runden, og herd
