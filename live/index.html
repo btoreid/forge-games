@@ -56,7 +56,7 @@ document.addEventListener('visibilitychange', () => { if (!R || !medlem) return;
 function ut(feil) { av?.(); av = null; clearInterval(puls); R = S = null; medlem = false; lagre(RK, null); hjem(feil) }
 function inn(s) {
   if (Bytt.folg(s, '', RK, R)) return;
-  if (!s) return ut('Spillet er avsluttet på TV-en.'); if (s.ph === 'reveal' && S?.ph === 'ask' && S.k === s.k && !RO) { vent = Date.now() + 1500; setTimeout(() => S?.ph === 'reveal' && !pane && tegn(), 1520) } S = s; if (jeg()) medlem = true; else if (medlem) return ut('Du er tatt ut av spillet.'); else return;
+  if (!s) return ut('Spillet er avsluttet på TV-en.'); if (s.ph === 'reveal' && S?.ph === 'ask' && S.k === s.k && !RO) { vent = Date.now() + 1500; setTimeout(() => S?.ph === 'reveal' && !pane && tegn(), 1520) } if (medlem && S && !s.pl?.[me] && s.vk?.[me]) return slag(); S = s; if (jeg()) medlem = true; else if (medlem) return ut('Du er tatt ut av spillet.'); else return;
   if (S.k !== sk) { sk = S.k; tall = ''; sendt = null; pane = '' }
   if (vm === false && sjef()) { beskjed('Nå er det du som styrer spillet.'); navigator.vibrate?.([60, 80, 60]) } if (vm && !sjef() && S.pl[S.master]) beskjed(`Nå er det ${S.pl[S.master].n} som styrer spillet.`); vm = sjef(); if (!vm) pane = '';
   if (S.ph === 'ask' && vm) { if (S.pause) pane ||= 'meny'; else pane = '' } else if (S.ph === 'lobby' && pane !== 'innst' && pane !== 'styr' && pane !== 'bytt') pane = ''; tegn();

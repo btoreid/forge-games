@@ -66,7 +66,7 @@ function trekk(har = [], n = G.opt.n, ikke) {
 }
 const nye = () => { if (JR) return; const o = G.opt; return B.ledige([...TVBANK, ...TALL].filter(b => !o.off.includes(b.c) && LVW[o.lvl][b.l - 1] >= .5 && tommel[b.q] !== -1)) };
 const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
-const spillere = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p }));
+const spillere = () => Object.entries(G.pl).filter(([, p]) => !p.vk).map(([u, p]) => ({ u, ...p }));
 const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
 const total = p => (p.start || 0) + p.pt.reduce((a, b) => a + (b ?? 0), 0);
 const tavle = () => { const l = spillere().map(p => ({ ...p, tot: total(p) })).sort((a, b) => b.tot - a.tot); l.forEach(p => p.r = 1 + l.filter(x => x.tot > p.tot).length); return l };
@@ -74,7 +74,7 @@ const tavle = () => { const l = spillere().map(p => ({ ...p, tot: total(p) })).s
 function send() { dirty = true; setTimeout(utsending, 20) }
 async function utsending() {
   if (!dirty || send.i) return; dirty = false; send.i = true;
-  const T = tavle(), vis = G.ph === 'reveal' || G.ph === 'end', dob = q()?.dob, s = { spill: 'quiz', ...(JR ? { jr: true } : {}), ph: G.ph, ...(G.ph === 'reveal' && dob ? { x2: 1 } : {}), i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', ...(G.ph === 'ask' ? {} : { ny: nye() }), opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), an: true, pause: !!G.pause, lyd: L.paa, ...(LV.apen() ? { lg: true } : {}), pl: {} };
+  const T = tavle(), vis = G.ph === 'reveal' || G.ph === 'end', dob = q()?.dob, s = { spill: 'quiz', ...(JR ? { jr: true } : {}), ph: G.ph, ...(G.ph === 'reveal' && dob ? { x2: 1 } : {}), i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', ...(G.ph === 'ask' ? {} : { ny: nye() }), opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), an: true, pause: !!G.pause, lyd: L.paa, ...(LV.apen() ? { lg: true } : {}), ...Vekk.liste(), pl: {} };
   for (const p of T) s.pl[p.u] = { n: p.n, c: p.c, d: p.v != null, tot: p.tot, r: p.r, ...(vis ? { v: p.v ?? -1, rt: rette(p), p: p.pt[G.i] ?? 0, b: p.bn?.[G.i] || 0, ib: p.ib?.[G.i] || 0, tb: p.tb?.[G.i] || 0, ms: p.od?.[G.i] ?? -1, nr: svarnr(p) || 0, rk: p.rk || 0 } : {}) };
   if (G.ph === 'ask' || G.ph === 'reveal') Object.assign(s, { q: q().q, c: q().c, valg: q().valg, t: G.t, ...(q().b ? { b: q().b } : {}), ...(q().vb ? { vb: q().vb } : {}), ...(JR ? { l: q().l || 2 } : {}), ...(JR && q().t ? { tt: q().t } : {}), ...(q().fl ? { fl: q().fl } : {}), ...(dobler() ? { dob: true } : {}), ...(G.intro ? { intro: true } : {}), ...(G.ph === 'reveal' && G.auto ? { au: true } : {}) });
   if (G.ph === 'ask' && !G.pause) s.dl = Math.round(dl);
@@ -116,7 +116,7 @@ function rett(v) {
   for (const [c, n] of Array.isArray(o.s) ? o.s : []) { const p = Object.values(G.pl).find(p => p.c === c); if (p?.sv?.[o.i] === undefined || !(n === null || [0, 1, 2, 3].includes(n))) continue; p.sv[o.i] = n; if (o.i === G.i && G.ph !== 'ask') p.v = n }
   regn(); send(); gem(); if (G.ph !== 'ask') vis();
 }
-async function start() { if (start.i) return; start.i = true; await B.hent(1500); start.i = false; if (G.ph !== 'lobby' && G.ph !== 'end') return; LV.vis(false); const qs = trekk(); if (!qs.length || !Object.keys(G.pl).length) return; Object.assign(G, { qs, av: 0, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.ib = []; p.tb = []; p.start = p.rk = 0 } forrige = {}; sporr() }
+async function start() { if (start.i) return; start.i = true; await B.hent(1500); start.i = false; if (G.ph !== 'lobby' && G.ph !== 'end') return; LV.vis(false); const qs = trekk(); Vekk.glem(); if (!qs.length || !spillere().length) return; Object.assign(G, { qs, av: 0, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.ib = []; p.tb = []; p.start = p.rk = 0 } forrige = {}; sporr() }
 /* Knappene og tastene på TV-en spør først, akkurat som mobilen */
 function spor(k) {
   const v = qk(), svart = () => { const l = spillere(); return [l.filter(p => p.v != null).length, l.length] }, gjelder = () => G.ph === 'ask' && qk() === v, [a, n] = svart();
@@ -152,7 +152,7 @@ function innkomst(d) {
       const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !paa(w));
       if (g) { p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[g[0]]; husk()[u] = p.nr; if (P[g[0]]) { delete P[g[0]]; borte.add(g[0]); N.del(rot() + '/p/' + g[0]).catch(() => {}) } ny = true }
     }
-    if (!p) { if (Object.keys(G.pl).length >= 24) continue; const b = Object.values({ ...G.arv, ...G.pl }).map(z => z.c); let c = 0; while (b.includes(c)) c++; const T = tavle();
+    if (!p) { if (!Vekk.fersk(x) || spillere().length >= 24) continue; const b = Object.values({ ...G.arv, ...G.pl }).map(z => z.c); let c = 0; while (b.includes(c)) c++; const T = tavle();
       p = G.pl[u] = { n: '', c, v: null, pt: [], start: 0, nr: husk()[u] ??= G.nr++, cid: 0, ...G.arv?.[u] }; if (G.ph !== 'lobby' && T.length) { const gj = G.ph === 'ask' ? G.i : G.i + 1; if (gj) p.start = Math.min(...T.map(z => z.tot)) } ny = true }
     const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true }
     innlogga(p, x);
@@ -161,6 +161,7 @@ function innkomst(d) {
     if (G.ph === 'ask' && !G.pause && (p.v == null || p.v !== x.a?.v) && x.a?.k === qk() && [0, 1, 2, 3].includes(x.a.v) && N.tid() > fra() - 500) { p.ms = Math.max(0, Math.min(G.t * 1000, x.t - fra())); p.v = x.a.v; ny = true }
   }
   if (G.ph === 'lobby') for (const u in G.pl) if (!P[u]) { delete G.pl[u]; ny = true }
+  if (Vekk.rydd()) ny = true;
   if (styrer()) ny = true;
   if (ny) { send(); gem(); G.ph === 'ask' ? svart() : vis() }
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
@@ -187,7 +188,7 @@ const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/C
 function knapper() {
   if (!PC) return; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
   k.innerHTML = (f === 'ask' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : '') + b(G.intro ? 'Hopp over reglene' : 'Vis svaret', 'next') : f === 'reveal' ? b(G.i + 1 < G.qs.length ? 'Neste spørsmål' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + `<button type="button" id="lyd" data-k="lyd" aria-label="${L.paa && L.klar ? 'Slå av lyden' : 'Slå på lyden'}">${HOYT(!(L.paa && L.klar))}</button>` + b('Innstillinger', 'inn') + (f === 'lobby' || f === 'end' ? Bytt.knapp + LV.knapp : '') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm', 'full') : '');
-  if (f === 'lobby') k.querySelector('.pri').disabled = !Object.keys(G.pl).length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
+  if (f === 'lobby') k.querySelector('.pri').disabled = !spillere().length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
 }
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'ask' || G.ph === 'reveal') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
 function panel() {
@@ -238,13 +239,13 @@ function vis() { knapper(); musikk();
 function autoBar() { const e = $('.auto i'); if (e) e.style.transform = `scaleX(${Math.max(0, Math.min(1, (G.auto - N.tid()) / (7000 + Math.min(6000, (q().e || '').length * 50))))})` }
 function klokke() { const u = $('#ur'); if (!u || G.pause) return; const v = Math.max(0, dl - N.tid()), s = Math.min(G.t, Math.ceil(v / 1000)); if (s < +u.textContent && s && s <= 5) L.fx('tikk'); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / G.t)})` }
 let alleT = 0; // når alle hadde svart
-setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'ask') vis() } if (G.ph === 'reveal' && G.auto) { autoBar(); if (N.tid() > G.auto) neste(); return } if (G.ph !== 'ask' || G.pause) return; if (G.intro) { if (N.tid() >= fra() - G.les) introSlutt(); return } apne(); klokke();
+setInterval(() => { if (!G) return; if (Vekk.rydd()) { styrer(); send(); gem(); if (G.ph === 'ask') svart(); else vis() } if (styrer()) { send(); if (G.ph !== 'ask') vis() } if (G.ph === 'reveal' && G.auto) { autoBar(); if (N.tid() > G.auto) neste(); return } if (G.ph !== 'ask' || G.pause) return; if (G.intro) { if (N.tid() >= fra() - G.les) introSlutt(); return } apne(); klokke();
   const E = Object.entries(G.pl), her = E.filter(([u]) => paa(u)); // ferdig når alle som er til stede har svart og har hatt to sekunder til å angre, eller 1,2 s etter at tiden er ute
   alleT = E.some(([, p]) => p.v != null) && her.every(([, p]) => p.v != null) ? alleT || Date.now() : 0;
   if (N.tid() > dl + 1200 || (alleT && Date.now() - alleT > 2000)) { alleT = 0; avslor() } }, 200);
 
 /* Klokka står mens TV-en er uten nett, så ingen mister spørsmålet */
-function nettet(ok) { $('#nett').hidden = ok; if (!ok && G.ph === 'ask' && !G.pause) { G.np = 1; pause() } else if (ok && G.np) { G.np = 0; if (G.pause) pause() } }
+function nettet(ok) { $('#nett').hidden = ok; Vekk.nett(ok); if (!ok && G.ph === 'ask' && !G.pause) { G.np = 1; pause() } else if (ok && G.np) { G.np = 0; if (G.pause) pause() } }
 const nyG = g => ({ uid: me, ph: 'lobby', i: 0, r: '0', qs: [], opt: { ...STD, ...g?.opt }, pl: {}, nr: 0, master: '' }); // et nytt spill i lobbyen, med valgene fra sist
 let av; async function nyttRom() {
   av?.(); const g = les(GK, null); me = await N.uid(); const h = nyttRom.n ? null : await Bytt.arv(me);

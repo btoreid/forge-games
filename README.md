@@ -127,6 +127,18 @@ Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder 
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.
 
+## Når en spiller går ut av et TV-spill
+
+Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne komme inn i spillet igjen. Ingen som tas ut, skal sperres. Reglene er like i alle TV-spillene og ligger i `Vekk` i `live/felles.js`:
+
+- Ett minutt uten livstegn tar spilleren av lista. «Forlat spillet» gjør det med en gang. En låst skjerm eller et raskt blikk på en annen app endrer ingenting, og spillet venter uansett bare på mobiler som er i bruk.
+- Spilleren blir liggende i `G.pl` med `vk`, så navn, farge og poeng står. Spørsmål de ikke er med på, regnes som ubesvart. Når mobilen melder seg, er de med igjen av seg selv. Starter et nytt spill imens, blir de med der som andre som kommer sent.
+- Går den som styrer, overtar neste. Den første får styringen tilbake.
+- Lista på sluttskjermen røres ikke. Har TV-en sovet eller vært uten nett, får mobilene tid til å melde seg først.
+- «Ta ut en spiller» (`taUt`) er noe annet: da er poengene borte, men de kan bli med på nytt.
+
+Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. Testene er `vekk` og `tatt-ut`.
+
 ## Bytte TV-spill i samme rom
 
 `live/bytt.js`: den som styrer, velger «Bytt spill» på mobilen (lobbyen, menyen, sluttskjermen) eller på PC-en. Rommet, koden, spillerne, fargene og hvem som styrer, blir med. TV-en går til siden for det nye spillet og overtar rommet (`Bytt.arv` i `nyttRom`), og mobilene går etter når `s.spill` skifter (`Bytt.folg` i `inn`). Åpnes et annet TV-spill fra forsiden på samme skjerm mens mobilene er med, overtar det rommet også. En runde som ikke er ferdig, avsluttes uten resultat. Et nytt TV-spill legges i `SPILL` og kaller de fem funksjonene som står øverst i filen. Test: `bytt`.
