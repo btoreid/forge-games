@@ -17,7 +17,7 @@ label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54
 .ditt{margin-top:14px}.ditt b{font:900 44px/1 Outfit,system-ui,sans-serif}.reg{font-weight:700;font-size:20px;color:#7ddc8a}.reg.v{color:var(--mute)}form h1{font-size:28px;margin:4px 0 0}form label{margin-top:10px}.rad>b{padding-right:8px;font-variant-numeric:tabular-nums}.rad input{width:84px;height:44px;text-align:center;font-weight:700}label.rad{margin:0 0 6px;font-weight:500}.sv{padding:8px 4px 8px 12px}.sv span{font-size:15px}.sv small{flex:0 0 46px;text-align:center;font-size:12px;color:var(--mute)}.sv b{display:block;font-size:20px;color:var(--ink)}.sv span+small b{color:var(--ember)}.kol{display:flex;flex-direction:column;gap:8px;margin-top:18px}.to [aria-pressed=true]{background:var(--ember)}.to [data-tom]{flex:0 0 60px;font-size:22px}.bla{align-items:center;text-align:center}.bla button{flex:0 0 56px}
 .rgl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rgl span{border:2px solid #444;border-radius:12px;padding:6px 12px}#besk{position:fixed;left:16px;right:16px;top:32%;pointer-events:none;background:#2f7d3b;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;z-index:5}#nett{position:fixed;left:16px;right:16px;bottom:90px;background:#7a1f1f;border-radius:14px;padding:10px 14px;text-align:center}[hidden]{display:none!important}google-cast-launcher{--connected-color:#F9A800;--disconnected-color:#111;width:28px;height:28px;display:inline-block;vertical-align:middle}
 </style></head><body><div id="a"><header><b>Forge0-100</b><span id="hv"></span><button id="hb" hidden></button></header><main id="m"></main></div><div id="besk" role="status" hidden></div><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script>
+<script src="config.js"></script><script src="felles.js"></script><script src="smie.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), N = Nett('mobil'), RK = 'forge.live.rom', NK = 'forge.live.navn';
 let me, R = null, S = null, av = null, tall = '', sendt = null, sk = '', side = '', pane = '', rq = 0, vm = null, medlem = false, puls;
@@ -39,11 +39,11 @@ function hjem(feil = '') {
 async function blimed(kode, navn) {
   const b = $('#f button'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
   try {
-    me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.');
+    me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.'); if (/^[a-z]{3,12}$/.test(s.spill || "")) { lagre(`forge.${s.spill}.rom`, { R: kode, t: Date.now() }); return location.replace(`${s.spill}.html#${kode}`) } // koden hører til et annet TV-spill: <spill>.html
     const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t);
   } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
   R = kode; medlem = false; pane = ''; vm = null; S = null; sk = ''; side = ''; lagre(RK, { R, t: Date.now() }); history.replaceState(history.state, '', '#' + kode); vakt(); vaaken();
-  av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = '<div class="midt"><p>Kobler til …</p></div>';
+  av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`;
 }
 const slag = async () => { if (!R || document.hidden || !medlem) return; try { N.stillKlokka((await N.patch(`rooms/${R}/p/${me}`, { t: SV, b: false }))?.t) } catch (e) {} };
 document.addEventListener('visibilitychange', () => { if (!R || !medlem) return; if (document.hidden) N.patch(`rooms/${R}/p/${me}`, { b: true, t: SV }).catch(() => {}); else slag() });
@@ -148,5 +148,5 @@ if (KLAR && CFG.castAppId) { window.__onGCastApiAvailable = ok => { if (!ok) ret
   const s = document.createElement('script'); s.src = 'https://www.gstatic.com/cv/js/sender/v1/cast_sender.js?loadCastFramework=1'; document.head.append(s) }
 function castKnapp() { const e = $('#cast'); if (!e || !castOk) return; e.innerHTML = '<button class="go" type="button">Cast til TV</button>'; e.firstChild.onclick = () => cast.framework.CastContext.getInstance().requestSession().catch(() => {}) }
 if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillet er ikke satt opp. <a href="../#forge-100">Spill Forge0-100 på én mobil</a> så lenge.</p></div>';
-else { const r = les(RK, null), n = les(NK, ''); if (r && n && Date.now() - r.t < 108e5 && (!minKode() || minKode() === r.R)) { M.innerHTML = '<div class="midt"><p>Kobler til …</p></div>'; blimed(r.R, n) } else hjem() }
+else { const r = les(RK, null), n = les(NK, ''); if (r && n && Date.now() - r.t < 108e5 && (!minKode() || minKode() === r.R)) { M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`; blimed(r.R, n) } else hjem() }
 </script></body></html>

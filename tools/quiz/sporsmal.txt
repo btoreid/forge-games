@@ -1,0 +1,462 @@
+# Flervalgsspørsmål til ForgeQuiz. Linje: nivå (1 lett, 2 middels, 3 vanskelig)|spørsmål|riktig|feil|feil|feil|forklaring (kan være tom)
+# @Kategori gjelder til neste @. Kjør python3 tools/quiz/bygg.py etterpå.
+@Dyr
+1|Hva kalles en hunngris?|Purke|Hoppe|Binne|Søye|Hannen heter råne og ungen grisunge.
+1|Hva kalles en hunnhest?|Hoppe|Purke|Søye|Tispe|Hannen heter hingst.
+1|Hvilket dyr er det største som noen gang har levd?|Blåhval|Spermhval|Tyrannosaurus rex|Afrikansk elefant|En blåhval kan bli rundt 30 meter lang.
+1|Hvilket landdyr løper raskest?|Gepard|Løve|Struts|Gaupe|Geparden kan komme over 100 kilometer i timen, men bare i korte spurter.
+1|Hva spiser en koala nesten bare?|Eukalyptusblader|Bambus|Gress|Maur|Bladene er giftige for de fleste andre dyr.
+1|Hva spiser kjempepandaen mest av?|Bambus|Eukalyptus|Fisk|Nøtter|Den spiser i mange timer hver dag, for bambus gir lite næring.
+2|Hvilket pattedyr kan fly på ordentlig?|Flaggermus|Flygeekorn|Flygelemur|Nebbdyr|Flygeekorn og flygelemurer glir bare gjennom lufta.
+2|Hvilket av disse dyrene legger egg?|Nebbdyr|Beltedyr|Pinnsvin|Dovendyr|Bare nebbdyr og maurpinnsvin er pattedyr som legger egg.
+1|Hva kalles ungen til en kenguru når den ligger i pungen?|Joey|Bambi|Kid|Valp|Joey er det engelske ordet, og det brukes om alle pungdyrunger.
+2|Hvilket dyr har fingeravtrykk som ligner mest på menneskets, bortsett fra apene?|Koala|Vaskebjørn|Katt|Bjørn|Avtrykkene er så like at de er vanskelige å skille i mikroskop.
+2|Hvor lever pingviner i naturen?|På den sørlige halvkule|I Arktis|På Grønland|På Svalbard|Noen få lever helt oppe ved ekvator, på Galápagos.
+2|Hvilken fugl kan fly baklengs?|Kolibri|Svale|Albatross|Falk|Vingene beveger seg i et åttetall.
+2|Hvilken fugl stuper raskest?|Vandrefalk|Kongeørn|Hubro|Havørn|Den er målt til over 300 kilometer i timen.
+2|Hva heter Norges nasjonalfugl?|Fossekall|Kjøttmeis|Rype|Havørn|Den ble valgt i 1960 og dykker etter mat i rennende vann.
+1|Hvilket dyr kalles skogens konge i Norge?|Elg|Bjørn|Ulv|Hjort|
+2|Hva er en narhval kjent for?|En lang støttann|Tre hjerter|Å lyse i mørket|Å bygge rede|Tannen kan bli over to meter lang.
+2|Hvilken gruppe dyr hører edderkopper til?|Edderkoppdyr|Insekter|Krepsdyr|Bløtdyr|De har åtte bein, mens insekter har seks.
+2|Hva slags dyr er en salamander?|Amfibium|Reptil|Fisk|Pattedyr|Den trenger vann for å formere seg, som frosken.
+3|Hvilket dyr er en okapi nærmest i slekt med?|Sjiraff|Sebra|Hest|Antilope|Den er stripet på beina som en sebra, men har blå sjirafftunge.
+2|Hvilken farge har isbjørnens hud under pelsen?|Svart|Hvit|Rosa|Grå|Pelshårene er egentlig gjennomsiktige.
+2|Hvilket sjødyr får hannen til å gå gravid?|Sjøhest|Delfin|Blekksprut|Hai|Hunnen legger eggene i en lomme på magen hans.
+3|Hva kalles frykten for edderkopper?|Araknofobi|Klaustrofobi|Agorafobi|Akrofobi|
+1|Hvilket dyr lager honning?|Bie|Veps|Humle|Maur|En arbeidsbie lager bare en brøkdel av en teskje i løpet av livet.
+2|Hva heter hannen hos sauen?|Vær|Bukk|Råne|Hingst|Bukk er hannen hos geita.
+2|Hvor mange pukler har en dromedar?|Én|To|Tre|Ingen|Kamelen med to pukler lever i Sentral-Asia.
+3|Hvilket dyr har den største hjernen?|Spermhval|Blåhval|Elefant|Delfin|Den veier rundt 8 kilo.
+2|Hvilken hunderase er kjent for å redde folk i Alpene?|Sankt bernhard|Dalmatiner|Grand danois|Dachshund|Rasen er oppkalt etter et fjellpass mellom Sveits og Italia.
+@Film og TV
+1|Hva heter løveungen i «Løvenes konge»?|Simba|Mufasa|Scar|Nala|Mufasa er faren og Scar er onkelen.
+1|Hva heter snømannen i «Frost»?|Olaf|Sven|Kristoff|Hans|Sven er reinsdyret.
+1|Hvilken fisk leter faren etter i en kjent Pixar-film?|Nemo|Doris|Flipper|Willy|
+1|Hva heter skolen Harry Potter går på?|Galtvort|Durmstrang|Beauxbatons|Narnia|På engelsk heter den Hogwarts.
+1|Hvem er Luke Skywalkers far?|Darth Vader|Obi-Wan Kenobi|Han Solo|Yoda|Det avsløres i «Imperiet slår tilbake» fra 1980.
+1|Hvilken by bor familien Simpson i?|Springfield|Quahog|South Park|Shelbyville|
+1|Hva heter skipet i filmen der Leonardo DiCaprio spiller Jack?|Titanic|Lusitania|Britannic|Poseidon|
+2|Hvem spilte Jack Sparrow i «Pirates of the Caribbean»?|Johnny Depp|Orlando Bloom|Brad Pitt|Hugh Jackman|
+2|Hvem spilte Forrest Gump?|Tom Hanks|Tom Cruise|Kevin Costner|Bill Murray|
+2|Hvem regisserte «Jurassic Park»?|Steven Spielberg|James Cameron|George Lucas|Ridley Scott|
+2|Hvem regisserte «Titanic»?|James Cameron|Steven Spielberg|Martin Scorsese|Peter Jackson|
+2|Hvem regisserte «Ringenes herre»-filmene?|Peter Jackson|Guillermo del Toro|Christopher Nolan|Tim Burton|De ble spilt inn på New Zealand.
+2|Hvem regisserte «Pulp Fiction»?|Quentin Tarantino|Martin Scorsese|David Lynch|Joel Coen|
+2|Hva heter kafeen i «Friends»?|Central Perk|Monk's Café|MacLaren's|Cheers|
+1|Hvilket yrke har Walter White når «Breaking Bad» begynner?|Kjemilærer|Lege|Politimann|Advokat|
+1|Hvem lagde bilen Il Tempo Gigante?|Reodor Felgen|Rudolf Blodstrupmoen|Ben Redic Fy Fazan|Emanuel Desperados|«Flåklypa Grand Prix» kom i 1975.
+2|Hvem lagde dukkefilmen «Flåklypa Grand Prix»?|Ivo Caprino|Kjell Aukrust|Arne Skouen|Erik Løchen|Figurene var Kjell Aukrusts.
+2|Hvem er lederen i Olsenbanden?|Egon|Benny|Kjell|Valborg|Egon har alltid en plan når han kommer ut fra Botsen.
+2|Hvilket land kommer TV-serien «Squid Game» fra?|Sør-Korea|Japan|Kina|Thailand|
+2|Hvilken film vant Oscar for beste film som den første på et annet språk enn engelsk?|Parasitt|Roma|Livet er herlig|Amélie|Den sørkoreanske filmen vant i 2020.
+2|Hva heter hovedstaden i Panem i «The Hunger Games»?|Capitol|Distrikt 1|Mordor|Asgard|
+1|Hva heter superheltens hjemland i «Black Panther»?|Wakanda|Genovia|Zamunda|Latveria|
+1|Hvem er Batmans butler?|Alfred|Jarvis|Watson|Robin|
+2|Hvilken bil kjører Marty McFly tilbake i tid med?|DeLorean|Ford Mustang|Cadillac|Pontiac|
+2|Hvem spilte Wolverine i «X-Men»-filmene?|Hugh Jackman|Chris Hemsworth|Ryan Reynolds|Russell Crowe|
+2|Hvilken by foregår TV-serien «Lilyhammer» i?|Lillehammer|Oslo|Tromsø|Hamar|Steven Van Zandt spilte hovedrollen.
+3|Hvem lagde musikken til «Star Wars»?|John Williams|Hans Zimmer|Ennio Morricone|Howard Shore|
+3|Hvem regisserte «Psycho» fra 1960?|Alfred Hitchcock|Stanley Kubrick|Orson Welles|Billy Wilder|
+2|Hvilken farge har pillen Neo tar i «The Matrix»?|Rød|Blå|Grønn|Hvit|Den blå ville latt ham glemme alt.
+@Historie
+1|Hvem var den første som gikk på månen?|Neil Armstrong|Buzz Aldrin|Jurij Gagarin|Michael Collins|Buzz Aldrin fulgte etter rundt 20 minutter senere.
+1|Hvem var det første mennesket i verdensrommet?|Jurij Gagarin|Neil Armstrong|Alan Shepard|John Glenn|Turen i 1961 varte i 108 minutter.
+2|Hvem var den første kvinnen i verdensrommet?|Valentina Teresjkova|Sally Ride|Jessica Meir|Svetlana Savitskaja|Hun fløy i 1963.
+1|Hvem ledet den første ekspedisjonen til Sørpolen?|Roald Amundsen|Robert Falcon Scott|Ernest Shackleton|Fridtjof Nansen|De kom fram 14. desember 1911, fem uker før Scott.
+1|Hvilket land bygde pyramidene i Giza?|Egypt|Mexico|Hellas|Irak|
+2|Hva het skipet Fridtjof Nansen lot fryse fast i isen?|Fram|Gjøa|Maud|Belgica|Amundsen brukte det senere på vei til Sørpolen.
+2|Hvilket språk snakket romerne?|Latin|Italiensk|Gresk|Etruskisk|
+2|Hvilken by ble begravd av vulkanen Vesuv i år 79?|Pompeii|Troja|Kartago|Korint|Byen Herculaneum ble også begravd.
+2|Hvem var den første presidenten i USA?|George Washington|Abraham Lincoln|Thomas Jefferson|John Adams|
+2|Hvilken president avskaffet slaveriet i USA?|Abraham Lincoln|George Washington|Ulysses S. Grant|Andrew Jackson|
+2|Hvor ble Napoleon endelig slått i 1815?|Waterloo|Austerlitz|Trafalgar|Leipzig|Stedet ligger i dagens Belgia.
+2|Hvilken øy døde Napoleon på?|Sankt Helena|Elba|Korsika|Malta|Han ble født på Korsika og rømte fra Elba.
+2|Hvem malte taket i Det sixtinske kapell?|Michelangelo|Leonardo da Vinci|Rafael|Botticelli|
+2|Hvilket folk bygde Machu Picchu?|Inkaene|Aztekerne|Mayaene|Olmekerne|
+2|Hvilken sykdom kalles svartedauden?|Pest|Kopper|Kolera|Tyfus|Den kom til Norge i 1349.
+2|Hvem var Norges statsminister da krigen kom i 1940?|Johan Nygaardsvold|Einar Gerhardsen|Vidkun Quisling|Christian Michelsen|
+1|Hvilket land overfalt Norge 9. april 1940?|Tyskland|Sovjetunionen|Sverige|Italia|
+2|Hvilken krysser ble senket i Oslofjorden 9. april 1940?|Blücher|Bismarck|Tirpitz|Scharnhorst|Den ble truffet av kanoner og torpedoer fra Oscarsborg.
+2|Hvor produserte tyskerne tungtvann i Norge?|Vemork ved Rjukan|Odda|Mo i Rana|Kirkenes|
+2|Hvem oppdaget Vinland rundt år 1000?|Leiv Eiriksson|Eirik Raude|Olav Tryggvason|Harald Hårfagre|
+2|Hvem grunnla mongolriket?|Djengis Khan|Kublai Khan|Attila|Tamerlan|
+2|Hvem var den siste tsaren i Russland?|Nikolaj 2.|Aleksander 3.|Peter den store|Ivan den grusomme|
+2|Hvilken hendelse utløste første verdenskrig?|Skuddene i Sarajevo|Angrepet på Pearl Harbor|Invasjonen av Polen|Senkingen av Titanic|Erkehertug Franz Ferdinand ble drept 28. juni 1914.
+2|Hvilket land ga Frihetsgudinnen til USA?|Frankrike|Storbritannia|Spania|Italia|
+3|Hvilken dronning var den siste faraoen i Egypt?|Kleopatra|Nefertiti|Hatsjepsut|Nefertari|
+3|Hvem skrev de 95 tesene i 1517?|Martin Luther|Jean Calvin|Erasmus av Rotterdam|Huldrych Zwingli|
+2|Hvilken union gikk Norge ut av i 1905?|Unionen med Sverige|Unionen med Danmark|Kalmarunionen|EFTA|
+2|Hvilken by var delt av en mur fra 1961 til 1989?|Berlin|Wien|Praha|Warszawa|
+@Hverdag
+1|Hvor mange minutter er det i halvannen time?|90|75|80|100|
+1|Hvilken farge får du når du blander blå og gul maling?|Grønn|Lilla|Oransje|Brun|
+1|Hvilken farge får du når du blander rød og gul maling?|Oransje|Grønn|Lilla|Rosa|
+1|Hvilken måned har færrest dager?|Februar|April|Juni|November|
+1|Hvilken dag er skuddårsdagen?|29. februar|31. desember|30. februar|1. mars|
+2|Hvilket nummer ringer du til politiet i Norge i en nødsituasjon?|112|110|113|116|110 er brann og 113 er ambulanse.
+1|Hvilket nummer ringer du til ambulansen i Norge?|113|110|112|117|
+1|Hvilket nummer ringer du til brannvesenet i Norge?|110|112|113|118|
+2|Hvilken av disse er en knute?|Pålestikk|Korssting|Kjedesting|Vaffelsøm|Den lager en løkke som ikke glir.
+2|Hvilket vaskesymbol viser at plagget kan strykes?|Strykejern|Trekant|Firkant med sirkel|Vaskebalje|Trekanten gjelder bleking, og firkanten med sirkel tørketrommel.
+2|Hva betyr en trekant på vaskelappen i klærne?|Bleking|Stryking|Tørketrommel|Kjemisk rens|
+2|Hvilken bryllupsdag kalles sølvbryllup?|25 år|10 år|40 år|50 år|
+2|Hvilken bryllupsdag kalles gullbryllup?|50 år|25 år|40 år|60 år|Diamantbryllup er 60 år.
+1|Hva står forkortelsen «mva.» for?|Merverdiavgift|Mellomvareavtale|Månedlig vareandel|Minste verdiansats|
+2|Hvilken advarsel gir et trekantet trafikkskilt med rød kant?|Fare|Forbud|Påbud|Parkering|Forbudsskilt er runde.
+2|Hva betyr et rundt, blått trafikkskilt med hvit pil?|Påbudt kjøreretning|Forbud mot å svinge|Anbefalt fart|Gågate|
+1|Hvilken side av veien kjører man på i Storbritannia?|Venstre|Høyre|Den som er ledig|Midten|
+1|Hva er vanlig å drive med kjevle?|Baking|Snekring|Fiske|Strikking|
+2|Hvilket materiale lages av leire som brennes?|Keramikk|Glass|Betong|Plast|Glass lages mest av sand.
+2|Hva lages glass mest av?|Sand|Leire|Kalk|Salt|
+2|Hva er hovedingrediensen i papir?|Trefiber|Bomull|Plast|Halm|
+2|Hvilken papirstørrelse er dobbelt så stor som A4?|A3|A5|A2|B4|
+@Kjente personer
+1|Hvem har skrevet bøkene om Harry Hole?|Jo Nesbø|Jørn Lier Horst|Unni Lindell|Gunnar Staalesen|
+1|Hvem har skrevet bøkene om Harry Potter?|J.K. Rowling|J.R.R. Tolkien|Roald Dahl|Philip Pullman|
+1|Hvem malte «Skrik»?|Edvard Munch|Harald Sohlberg|Theodor Kittelsen|Christian Krohg|
+1|Hvem malte «Mona Lisa»?|Leonardo da Vinci|Michelangelo|Rembrandt|Rafael|Hun henger i Louvre i Paris.
+2|Hvem malte «Guernica»?|Pablo Picasso|Salvador Dalí|Joan Miró|Henri Matisse|
+2|Hvem malte «Stjernenatt»?|Vincent van Gogh|Claude Monet|Paul Cézanne|Paul Gauguin|
+2|Hvem malte «Vinternatt i Rondane»?|Harald Sohlberg|Edvard Munch|J.C. Dahl|Nikolai Astrup|
+2|Hvem malte «Pike med perleøredobb»?|Johannes Vermeer|Rembrandt|Frans Hals|Jan van Eyck|
+1|Hvem står bak relativitetsteorien?|Albert Einstein|Isaac Newton|Niels Bohr|Stephen Hawking|
+2|Hvem formulerte loven om tyngdekraften og er kjent for historien om et eple?|Isaac Newton|Galileo Galilei|Albert Einstein|Johannes Kepler|
+2|Hvem er kjent for evolusjonsteorien?|Charles Darwin|Gregor Mendel|Louis Pasteur|Carl von Linné|
+2|Hvem oppdaget penicillinet?|Alexander Fleming|Louis Pasteur|Marie Curie|Robert Koch|
+2|Hvem fikk Nobelpris i både fysikk og kjemi?|Marie Curie|Albert Einstein|Niels Bohr|Rosalind Franklin|
+2|Hvem krysset Stillehavet på flåten Kon-Tiki?|Thor Heyerdahl|Helge Ingstad|Roald Amundsen|Erling Kagge|
+2|Hvem var Norges første kvinnelige statsminister?|Gro Harlem Brundtland|Erna Solberg|Kåre Willoch|Eva Kolstad|
+2|Hvem grunnla IKEA?|Ingvar Kamprad|Erling Persson|Olav Thon|Stefan Persson|I og K er initialene hans.
+2|Hvem grunnla Microsoft sammen med Paul Allen?|Bill Gates|Steve Jobs|Larry Ellison|Steve Ballmer|
+2|Hvem grunnla Amazon?|Jeff Bezos|Elon Musk|Larry Page|Jack Ma|
+2|Hvem grunnla Apple sammen med Steve Jobs?|Steve Wozniak|Bill Gates|Tim Cook|Jony Ive|
+2|Hvem er kjent for ordene «I have a dream»?|Martin Luther King jr.|Malcolm X|Nelson Mandela|Barack Obama|
+2|Hvem satt 27 år i fengsel og ble president i Sør-Afrika?|Nelson Mandela|Desmond Tutu|F.W. de Klerk|Jacob Zuma|
+2|Hvem skapte Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Charles Dickens|
+2|Hvem skapte Hercule Poirot?|Agatha Christie|Arthur Conan Doyle|Dorothy L. Sayers|Georges Simenon|
+1|Hvem skapte Mikke Mus sammen med Ub Iwerks?|Walt Disney|Carl Barks|Hergé|Charles M. Schulz|
+2|Hvem tegnet Tintin?|Hergé|Goscinny|Franquin|Peyo|Han het egentlig Georges Remi.
+3|Hvem fant opp papirbindersen etter det mange nordmenn har lært?|Johan Vaaler|Ole Evinrude|Rolf Stranger|Erik Rotheim|Den vanlige Gem-bindersen er ikke hans, og den kom før patentet hans.
+3|Hvilken nordmann fant opp sprayboksen?|Erik Rotheim|Johan Vaaler|Thor Bjørklund|Ole Evinrude|Han tok patent på 1920-tallet.
+2|Hvilken nordmann fant opp ostehøvelen?|Thor Bjørklund|Erik Rotheim|Johan Vaaler|Jo Benkow|Han var snekker på Lillehammer.
+@Kropp
+1|Hvilket organ pumper blodet rundt i kroppen?|Hjertet|Leveren|Lungene|Nyrene|
+1|Hva er kroppens største organ?|Huden|Leveren|Hjernen|Lungene|Leveren er det største inne i kroppen.
+1|Hvilken del av kroppen brukes til å puste?|Lungene|Nyrene|Milten|Magesekken|
+2|Hva er kroppens lengste knokkel?|Lårbeinet|Skinnebeinet|Overarmsbeinet|Ryggraden|
+2|Hvor i kroppen ligger den minste knokkelen?|I øret|I nesen|I lilletåa|I hånda|Den heter stigbøylen og er rundt tre millimeter.
+2|Hvilket organ lager insulin?|Bukspyttkjertelen|Leveren|Nyrene|Milten|
+2|Hvilket organ renser blodet og lager urin?|Nyrene|Lungene|Milten|Galleblæra|
+2|Hvilket vitamin lager huden når sola skinner på den?|Vitamin D|Vitamin C|Vitamin A|Vitamin K|
+2|Hvilken sykdom får man av for lite vitamin C?|Skjørbuk|Rakitt|Malaria|Gikt|Den rammet mange sjøfolk på lange reiser.
+2|Hvilken del av øyet bestemmer øyefargen?|Iris|Pupillen|Hornhinna|Netthinna|
+2|Hva heter fargestoffet i huden?|Melanin|Hemoglobin|Keratin|Karoten|
+2|Hva frakter oksygen i blodet?|Røde blodceller|Hvite blodceller|Blodplater|Plasma|
+2|Hvilke celler bekjemper infeksjoner?|Hvite blodceller|Røde blodceller|Nerveceller|Fettceller|
+3|Hvilken blodtype kan i en nødsituasjon gis til nesten alle?|0 negativ|AB positiv|A positiv|B negativ|
+2|Hva er negler og hår laget av?|Keratin|Kalk|Kollagen|Brusk|
+2|Hvor sitter akillessenen?|Bak på ankelen|I kneet|I albuen|I skulderen|
+2|Hvor sitter trommehinna?|I øret|I øyet|I halsen|I nesen|
+3|Hva heter muskelen under lungene som brukes når du puster?|Mellomgulvet|Biceps|Trapesmuskelen|Triceps|
+2|Hvor starter fordøyelsen av maten?|I munnen|I magesekken|I tynntarmen|I tykktarmen|Spyttet begynner å bryte ned stivelse.
+3|Hva heter det harde, ytterste laget på tennene?|Emalje|Dentin|Pulpa|Brusk|Det er det hardeste stoffet i kroppen.
+2|Hvilket hormon forbindes med stress og spenning?|Adrenalin|Insulin|Melatonin|Østrogen|
+2|Hvilket hormon hjelper deg å bli søvnig om kvelden?|Melatonin|Adrenalin|Insulin|Testosteron|
+@Kultur og spill
+1|Hvilken farge har Super Marios lue?|Rød|Grønn|Blå|Gul|Broren Luigi har grønn.
+1|Hva heter broren til Super Mario?|Luigi|Wario|Toad|Yoshi|
+1|Hva heter prinsessen Super Mario redder?|Peach|Zelda|Daisy|Rosalina|
+2|Hva heter helten i «The Legend of Zelda»?|Link|Zelda|Ganon|Mario|
+1|Hvilken brikke i sjakk kan hoppe over andre?|Springeren|Løperen|Tårnet|Dronningen|
+1|Hvilken brikke må beskyttes i sjakk?|Kongen|Dronningen|Tårnet|Bonden|
+2|Hvordan beveger løperen seg i sjakk?|På skrå|Rett fram|I en L|Ett felt om gangen|
+2|Hvem skrev «Et dukkehjem»?|Henrik Ibsen|Bjørnstjerne Bjørnson|Alexander Kielland|Jonas Lie|
+2|Hvem skrev «Sult»?|Knut Hamsun|Henrik Ibsen|Sigrid Undset|Arne Garborg|
+2|Hvem skrev «Kristin Lavransdatter»?|Sigrid Undset|Amalie Skram|Cora Sandel|Selma Lagerlöf|
+2|Hvem skrev «Romeo og Julie»?|William Shakespeare|Charles Dickens|Molière|Oscar Wilde|
+2|Hvilken by foregår «Romeo og Julie» i?|Verona|Venezia|Roma|Firenze|
+2|Hvem skrev «Don Quijote»?|Miguel de Cervantes|Gabriel García Márquez|Pablo Neruda|Dante Alighieri|
+2|Hvem skrev «Forbrytelse og straff»?|Fjodor Dostojevskij|Lev Tolstoj|Anton Tsjekhov|Nikolaj Gogol|
+2|Hvem skrev «Krig og fred»?|Lev Tolstoj|Fjodor Dostojevskij|Aleksandr Pusjkin|Ivan Turgenjev|
+2|Hvem skrev «Den stygge andungen»?|H.C. Andersen|Brødrene Grimm|Astrid Lindgren|Asbjørnsen og Moe|
+1|Hvem skrev om Pippi Langstrømpe?|Astrid Lindgren|Tove Jansson|Anne-Cath. Vestly|Selma Lagerlöf|
+1|Hvem skapte Mummitrollet?|Tove Jansson|Astrid Lindgren|Elsa Beskow|Thorbjørn Egner|
+1|Hvem skrev «Folk og røvere i Kardemomme by»?|Thorbjørn Egner|Anne-Cath. Vestly|Alf Prøysen|Inger Hagerup|
+1|Hvem er ikke en av røverne i Kardemomme by?|Bastian|Kasper|Jesper|Jonatan|Bastian er politimesteren.
+2|Hvem skrev om Teskjekjerringa?|Alf Prøysen|Thorbjørn Egner|Anne-Cath. Vestly|Haakon Bugge Mahrt|
+1|Hvem kappåt Askeladden med?|Et troll|En bjørn|En konge|En rev|
+2|Hvem er tordenguden i norrøn mytologi?|Tor|Odin|Loke|Balder|
+2|Hva heter hammeren til Tor?|Mjølner|Gungne|Draupne|Gram|Gungne er spydet til Odin.
+2|Hvor mange bein har hesten til Odin?|Åtte|Fire|Seks|Tolv|Den heter Sleipner.
+2|Hvem er havguden i gresk mytologi?|Poseidon|Zevs|Hades|Apollon|
+2|Hva heter den romerske krigsguden?|Mars|Jupiter|Neptun|Merkur|Hos grekerne het han Ares.
+2|Hvor henger maleriet «Mona Lisa»?|Louvre|Prado|Uffizi|British Museum|
+2|Hva er høytiden hanukka en del av?|Jødedommen|Islam|Hinduismen|Buddhismen|
+2|Hvilken måned faster mange muslimer?|Ramadan|Muharram|Sjaban|Safar|
+2|Hva heter den hellige boka i islam?|Koranen|Toraen|Vedaene|Bibelen|
+2|I hvilket brettspill kjøper du gater og bygger hoteller?|Monopol|Risk|Ludo|Cluedo|
+2|I hvilket brettspill skal du finne ut hvem som er morderen?|Cluedo|Risk|Catan|Yatzy|
+@Mat og drikke
+1|Hva er hovedingrediensen i guacamole?|Avokado|Agurk|Brokkoli|Erter|
+1|Hva lages hummus av?|Kikerter|Linser|Erter|Bønner|
+1|Hvilket land kommer sushi fra?|Japan|Kina|Vietnam|Korea|
+1|Hvilket land kommer pizza fra?|Italia|USA|Hellas|Spania|
+2|Hvilket land kommer paella fra?|Spania|Portugal|Mexico|Italia|
+2|Hvilket land kommer kimchi fra?|Korea|Japan|Thailand|India|
+2|Hva er tofu laget av?|Soyabønner|Ris|Melk|Hvete|
+2|Hva lages brunost av?|Myse|Rømme|Kjernemelk|Surmelk|Den blir brun når melkesukkeret i mysa kokes inn.
+1|Hva er rosiner?|Tørkede druer|Tørkede plommer|Tørkede fikener|Tørkede bær|
+1|Hva er svisker?|Tørkede plommer|Tørkede druer|Tørkede dadler|Tørkede aprikoser|
+2|Hvilket krydder er dyrest per kilo?|Safran|Vanilje|Kardemomme|Kanel|Det er de tørkede arrene i en krokus.
+2|Hva gir gulrøtter den oransje fargen?|Karoten|Klorofyll|Melanin|Karamell|
+2|Hvilken frukt er det i en tarte tatin?|Eple|Pære|Plomme|Sitron|
+2|Hvilket kjøtt er det i tradisjonell fårikål?|Sau eller lam|Svin|Storfe|Rein|Fårikål er kåret til Norges nasjonalrett.
+2|Hva lages lutefisk vanligvis av?|Tørrfisk|Sild|Makrell|Laks|
+2|Hva er pinnekjøtt laget av?|Ribbe av lam eller sau|Svineribbe|Reinkjøtt|Oksebryst|
+2|Hvilken fisk brukes i gravlaks?|Laks|Torsk|Sild|Makrell|
+2|Hva er tapenade laget av?|Oliven|Tomat|Aubergine|Paprika|
+2|Hvilken nøtt brukes i marsipan?|Mandel|Hasselnøtt|Valnøtt|Peanøtt|
+2|Hva er sake laget av?|Ris|Hvete|Poteter|Mais|
+2|Hva lages norsk akevitt vanligvis av?|Poteter|Epler|Ris|Druer|Spriten smaksettes med karve eller dill.
+2|Hvilket krydder gir akevitt den typiske smaken?|Karve|Kanel|Ingefær|Muskat|Dill brukes også.
+2|Hvilken ost brukes tradisjonelt i gresk salat?|Feta|Mozzarella|Brie|Cheddar|
+2|Hvilken ost er tradisjonelt på pizza margherita?|Mozzarella|Parmesan|Feta|Gouda|
+2|Hvilken pasta er formet som sommerfugler?|Farfalle|Penne|Fusilli|Rigatoni|
+2|Hvilken pasta er formet som en skrue?|Fusilli|Farfalle|Tagliatelle|Penne|
+2|Hva betyr «al dente» når du koker pasta?|Med litt tyggemotstand|Helt mør|Uten salt|Med saus|Direkte oversatt er det «til tannen».
+2|Hva er forskjellen på grønn og svart te?|Bladene er behandlet ulikt|De kommer fra ulike planter|Svart te er brent|Grønn te er urter|Svart te er oksidert, grønn te er det ikke.
+3|Hvilket land dyrker mest kaffe?|Brasil|Colombia|Vietnam|Etiopia|
+3|Hvor kommer kaffeplanten arabica opprinnelig fra?|Etiopia|Brasil|India|Tyrkia|
+@Musikk
+1|Hvem ledet Wailers og sang «No Woman, No Cry»?|Bob Marley|Jimmy Cliff|Peter Tosh|Shaggy|
+1|Hvilket land kommer ABBA fra?|Sverige|Danmark|Norge|Finland|
+1|Hvilket band sang «Take On Me»?|a-ha|Duran Duran|Europe|Roxette|
+1|Hvilken by kommer The Beatles fra?|Liverpool|London|Manchester|Birmingham|
+2|Hvilket instrument spilte Ringo Starr i The Beatles?|Trommer|Bass|Gitar|Piano|
+2|Hvilket instrument er Ole Bull kjent for?|Fiolin|Klaver|Fløyte|Cello|
+2|Hvem komponerte «I Dovregubbens hall»?|Edvard Grieg|Johan Svendsen|Christian Sinding|Johan Halvorsen|Den er fra musikken til «Peer Gynt».
+2|Hvem komponerte «Skjebnesymfonien»?|Ludwig van Beethoven|Wolfgang Amadeus Mozart|Johann Sebastian Bach|Franz Schubert|Det er den femte symfonien hans.
+2|Hvem komponerte «De fire årstidene»?|Antonio Vivaldi|Johann Sebastian Bach|Georg Friedrich Händel|Joseph Haydn|
+2|Hvem komponerte «Svanesjøen»?|Pjotr Tsjajkovskij|Igor Stravinskij|Sergej Prokofjev|Frédéric Chopin|
+2|Hvem komponerte «Tryllefløyten»?|Wolfgang Amadeus Mozart|Giuseppe Verdi|Richard Wagner|Giacomo Puccini|
+2|Hvem skrev teksten til «Ja, vi elsker»?|Bjørnstjerne Bjørnson|Henrik Wergeland|Rikard Nordraak|Henrik Ibsen|Rikard Nordraak lagde melodien.
+1|Hvor mange strenger har en vanlig gitar?|6|4|5|8|
+2|Hvilket band hadde Freddie Mercury som vokalist?|Queen|Genesis|Pink Floyd|Led Zeppelin|
+2|Hvilket band lagde albumet «The Dark Side of the Moon»?|Pink Floyd|Led Zeppelin|The Who|Genesis|
+2|Hvilket band var Kurt Cobain vokalist i?|Nirvana|Pearl Jam|Soundgarden|Foo Fighters|
+1|Hvem er vokalist i The Rolling Stones?|Mick Jagger|Keith Richards|Roger Daltrey|Rod Stewart|
+1|Hvem kalles «The King of Pop»?|Michael Jackson|Elvis Presley|Prince|James Brown|
+2|Hvilken norsk artist vant Eurovision med «Fairytale»?|Alexander Rybak|Elisabeth Andreassen|KEiiNO|Jahn Teigen|
+2|Hvilken gruppe vant Eurovision for Norge med «La det swinge»?|Bobbysocks|Secret Garden|Dollie de Luxe|Ketil Stokkan|
+2|Hvem vant Eurovision for Norge med «Nocturne»?|Secret Garden|Bobbysocks|Alexander Rybak|Sissel Kyrkjebø|
+2|Hvilken familie hører saksofonen til?|Treblåserne|Messingblåserne|Strykerne|Slagverket|Den er av messing, men har rørblad som klarinetten.
+2|Hva betyr «forte» i noter?|Sterkt|Svakt|Fort|Sakte|
+2|Hva betyr «piano» i noter?|Svakt|Sterkt|Fort|Lyst|
+2|Hvem er DJ-en bak «Firestone»?|Kygo|Alan Walker|Matoma|Avicii|
+2|Hvem står bak låta «Faded»?|Alan Walker|Kygo|Cashmere Cat|K-391|
+2|Hvem sang «Wake Me Up» sammen med Avicii, uten å stå på omslaget?|Aloe Blacc|Dan Tyminski|Chris Martin|Sam Smith|
+2|Hvilken artist het Stefani Germanotta fra fødselen?|Lady Gaga|Madonna|Katy Perry|Sia|
+@Naturvitenskap
+1|Hva er vannets kjemiske formel?|H₂O|CO₂|O₂|NaCl|
+1|Hva er vanlig bordsalt kjemisk?|Natriumklorid|Kaliumnitrat|Kalsiumkarbonat|Natriumhydroksid|
+1|Hvilken planet er nærmest sola?|Merkur|Venus|Mars|Jorda|
+1|Hvilken planet er størst i solsystemet?|Jupiter|Saturn|Neptun|Uranus|
+1|Hvilken planet kalles den røde planeten?|Mars|Venus|Jupiter|Merkur|Fargen kommer av rust i støvet.
+2|Hvilken planet er varmest?|Venus|Merkur|Mars|Jupiter|Den tykke atmosfæren holder på varmen, rundt 460 grader.
+2|Hvilken gass tar plantene opp når de lager næring?|Karbondioksid|Oksygen|Nitrogen|Hydrogen|De slipper ut oksygen.
+2|Hvilken gass er det mest av i lufta?|Nitrogen|Oksygen|Karbondioksid|Argon|
+2|Hvilken gass er det i ballonger som svever?|Helium|Oksygen|Neon|Karbondioksid|
+2|Hva er diamanter laget av?|Karbon|Silisium|Kvarts|Kalsium|Blyanten har også karbon, men i form av grafitt.
+2|Hva måles i hertz?|Frekvens|Lydstyrke|Kraft|Spenning|
+2|Hva måles i ohm?|Motstand|Spenning|Strøm|Effekt|
+2|Hva måles i volt?|Spenning|Strømstyrke|Motstand|Energi|
+2|Hva måles i newton?|Kraft|Trykk|Energi|Fart|
+2|Hva måles i pascal?|Trykk|Kraft|Varme|Lys|
+2|Hvilket metall er flytende ved romtemperatur?|Kvikksølv|Bly|Tinn|Sink|
+2|Hva er bronse en blanding av?|Kobber og tinn|Kobber og sink|Jern og karbon|Sølv og bly|Kobber og sink gir messing.
+2|Hva er messing en blanding av?|Kobber og sink|Kobber og tinn|Jern og nikkel|Gull og sølv|
+2|Hva heter grønnfargen i blader?|Klorofyll|Karoten|Melanin|Kaffein|
+2|Hva kalles forskeren som studerer fossiler og fortidens liv?|Paleontolog|Arkeolog|Meteorolog|Ornitolog|
+2|Hva studerer en ornitolog?|Fugler|Insekter|Fisk|Orkideer|
+2|Hva studerer en entomolog?|Insekter|Fugler|Ord|Stjerner|
+2|Hva kaller vi smeltet stein når den fortsatt er nede i jorda?|Magma|Lava|Basalt|Mantel|Når den kommer ut, heter den lava.
+2|Hva måler Richters skala?|Jordskjelv|Vind|Syrlighet|Varme|
+2|Hva måler pH-verdien?|Hvor surt noe er|Hvor salt noe er|Hvor varmt noe er|Hvor hardt noe er|7 er nøytralt, og lavere tall er surere.
+2|Hva forårsaker flo og fjære mest?|Månen|Vinden|Jordskjelv|Golfstrømmen|
+2|Hvor lang tid bruker jorda på å gå rundt sola?|Ett år|Ett døgn|En måned|Ti år|
+2|Omtrent hvor lang tid bruker lyset fra sola til jorda?|8 minutter|1 sekund|8 timer|1 døgn|
+3|Hva heter det nærmeste stjernesystemet utenfor solsystemet?|Alfa Centauri|Sirius|Betelgeuse|Andromeda|
+2|Hva heter galaksen vi bor i?|Melkeveien|Andromeda|Sombrerogalaksen|Karlsvogna|
+3|Hvilken partikkel har negativ ladning?|Elektronet|Protonet|Nøytronet|Fotonet|
+@Norge
+1|Hva er Norges høyeste fjell?|Galdhøpiggen|Glittertind|Snøhetta|Gaustatoppen|Det er 2 469 meter høyt.
+1|Hva er Norges lengste elv?|Glomma|Tana|Gudbrandsdalslågen|Drammenselva|
+1|Hva er Norges største innsjø?|Mjøsa|Femunden|Røssvatnet|Randsfjorden|
+2|Hva er Norges lengste fjord?|Sognefjorden|Hardangerfjorden|Trondheimsfjorden|Oslofjorden|Den er rundt 200 kilometer lang.
+2|Hva er Norges dypeste innsjø?|Hornindalsvatnet|Mjøsa|Tinnsjå|Femunden|Den er 514 meter dyp.
+2|Hva er Norges største isbre på fastlandet?|Jostedalsbreen|Svartisen|Folgefonna|Hardangerjøkulen|
+2|Hvilken by kalles Nordens Paris?|Tromsø|Bergen|Ålesund|Bodø|
+2|Hvilken by brant i 1904 og ble bygd opp igjen i jugendstil?|Ålesund|Molde|Kristiansund|Trondheim|
+2|Hvilken by kalles rosenes by?|Molde|Ålesund|Lillesand|Halden|
+1|Hvor ligger Nidarosdomen?|Trondheim|Oslo|Bergen|Stavanger|
+1|Hvor ligger Bryggen?|Bergen|Trondheim|Stavanger|Ålesund|
+2|Hvor ligger Preikestolen?|Rogaland|Vestland|Møre og Romsdal|Agder|Toppen er 604 meter over Lysefjorden.
+2|Hvor ligger Trollstigen?|Møre og Romsdal|Vestland|Innlandet|Nordland|
+2|Hva heter Norges sørligste punkt på fastlandet?|Lindesnes|Lista|Nordkapp|Stad|
+2|Hva er hovedstedet på Svalbard?|Longyearbyen|Barentsburg|Ny-Ålesund|Hammerfest|
+2|Hvilken norsk by har flest innbyggere etter Oslo?|Bergen|Trondheim|Stavanger|Drammen|
+1|Hvem ble konge av Norge i 1991?|Harald 5.|Olav 5.|Haakon 7.|Haakon Magnus|
+1|Når feirer samene nasjonaldagen sin?|6. februar|17. mai|1. mai|14. januar|Den minnes det første samiske landsmøtet, i Trondheim i 1917.
+2|Hvor ble Grunnloven skrevet i 1814?|Eidsvoll|Oslo|Bergen|Lillehammer|
+2|Hvem grunnla Trondheim i 997, etter sagaen?|Olav Tryggvason|Olav den hellige|Harald Hårfagre|Harald Hardråde|
+2|Hva heter parken med Gustav Vigelands skulpturer?|Frognerparken|Slottsparken|Ekebergparken|Tøyenparken|
+2|Hvilket fylke ligger Lofoten i?|Nordland|Troms|Finnmark|Trøndelag|
+2|Hva heter den største av de norske øyene utenom Svalbard?|Hinnøya|Senja|Langøya|Sørøya|
+2|Hvilken dal går fra Lillehammer mot Dombås?|Gudbrandsdalen|Østerdalen|Hallingdalen|Valdres|
+2|Hvor går Flåmsbana fra, øverst?|Myrdal|Finse|Voss|Geilo|
+2|Hvilken by er endestasjon for Nordlandsbanen?|Bodø|Narvik|Tromsø|Fauske|
+2|Hvilken norsk by går det tog til bare via Sverige?|Narvik|Bodø|Halden|Kongsvinger|
+@Sport
+1|Hvilken sport er Magnus Carlsen kjent for?|Sjakk|Poker|Bridge|Go|
+1|Hvilken sport er Marit Bjørgen kjent for?|Langrenn|Alpint|Skiskyting|Skøyter|
+1|Hvilken sport er Ole Einar Bjørndalen kjent for?|Skiskyting|Langrenn|Kombinert|Hopp|
+1|Hvilken sport er Casper Ruud kjent for?|Tennis|Golf|Bordtennis|Squash|
+2|Hvilken distanse satte Karsten Warholm verdensrekord på?|400 meter hekk|400 meter|800 meter|110 meter hekk|Han løp på 45,94 i OL i Tokyo.
+2|Hvilken distanse vant Jakob Ingebrigtsen OL-gull på i Tokyo?|1500 meter|5000 meter|800 meter|10 000 meter|I Paris vant han 5000 meter.
+1|Hvilken by er fotballklubben Rosenborg fra?|Trondheim|Oslo|Bergen|Molde|
+2|Hvilken by kommer Erling Braut Haaland opprinnelig fra i Norge?|Bryne|Molde|Sandnes|Stavanger|Han ble født i Leeds og vokste opp på Bryne.
+1|Hvor mange spillere har et fotballag på banen fra start?|11|9|10|12|
+1|Hvor mange spillere har et håndballag på banen, med keeper?|7|6|8|11|
+2|Hvor mange spillere har et ishockeylag på isen, med keeper?|6|5|7|8|
+1|Hvilket land har vunnet fotball-VM for menn flest ganger?|Brasil|Tyskland|Italia|Argentina|Brasil har fem titler.
+2|Hvilket land vant fotball-VM for menn i 2022?|Argentina|Frankrike|Kroatia|Marokko|De slo Frankrike på straffer.
+2|Hvilket land vant fotball-EM for menn i 1992 etter å ha kommet inn i siste liten?|Danmark|Sverige|Hellas|Tsjekkoslovakia|De tok plassen til Jugoslavia.
+2|I hvilken sport bruker man ordene «eagle» og «birdie»?|Golf|Tennis|Cricket|Baseball|Birdie er ett slag under par og eagle to.
+2|Hva er poengene 15, 30 og 40 brukt i?|Tennis|Badminton|Volleyball|Bordtennis|
+2|I hvilken sport konkurrerer man om Stanley Cup?|Ishockey|Amerikansk fotball|Basketball|Baseball|
+2|I hvilken sport konkurrerer man om Super Bowl?|Amerikansk fotball|Baseball|Basketball|Ishockey|
+2|Hvilken farge har ledertrøya i Tour de France?|Gul|Grønn|Rosa|Hvit|Den rosa trøya hører til Giro d'Italia.
+2|Hvilken farge har ledertrøya i Giro d'Italia?|Rosa|Gul|Rød|Grønn|
+2|Hvilken nordmann vant grønn trøye i Tour de France to ganger?|Thor Hushovd|Alexander Kristoff|Edvald Boasson Hagen|Kurt Asle Arvesen|
+2|Hvilken by hadde vinter-OL i 1994?|Lillehammer|Nagano|Albertville|Oslo|
+2|Hvilken by hadde vinter-OL i 1952?|Oslo|Lillehammer|Cortina d'Ampezzo|Innsbruck|
+2|Hvor mange ringer er det i OL-symbolet?|5|4|6|7|
+2|Hvilken klubb spilte Ole Gunnar Solskjær for da han avgjorde Champions League-finalen i 1999?|Manchester United|Liverpool|Arsenal|Chelsea|
+2|Hvilken fotballklubb spiller hjemmekampene på Anfield?|Liverpool|Everton|Manchester City|Tottenham|
+2|Hvilken fotballklubb spiller hjemmekampene på Camp Nou?|Barcelona|Real Madrid|Valencia|Atlético Madrid|
+2|Hvilken fotballklubb spiller hjemmekampene på Old Trafford?|Manchester United|Manchester City|Leeds|Aston Villa|
+2|Hvem er kjent som verdens raskeste mann med 9,58 på 100 meter?|Usain Bolt|Carl Lewis|Tyson Gay|Yohan Blake|
+2|Hvilken idrett drev Oddvar Brå da han brakk staven i 1982?|Langrenn|Alpint|Hopp|Skiskyting|Det skjedde i VM-stafetten i Holmenkollen.
+2|Hvilken idrett er Hjalmar «Hjallis» Andersen kjent for?|Skøyter|Langrenn|Hopp|Boksing|Han tok tre gull i OL i Oslo i 1952.
+1|Hvilket skirenn går fra Rena til Lillehammer?|Birkebeinerrennet|Holmenkollmarsjen|Skarverennet|Grenaderløpet|Løperne har med seg en sekk på 3,5 kilo.
+@Tall og regning
+1|Hva kalles en trekant der alle sidene er like lange?|Likesidet|Rettvinklet|Likebeint|Stump|
+1|Hva kalles en figur med fem kanter?|Femkant|Sekskant|Åttekant|Firkant|
+2|Hva kalles en figur med åtte kanter på gresk?|Oktagon|Heksagon|Pentagon|Dekagon|Et stoppskilt er et oktagon.
+2|Hva kalles avstanden rundt en sirkel?|Omkrets|Diameter|Radius|Areal|
+2|Hva er forholdet mellom omkretsen og diameteren i en sirkel?|Pi|Det gylne snitt|Kvadratroten av 2|e|
+2|Hvem er setningen om rettvinklede trekanter oppkalt etter?|Pytagoras|Arkimedes|Evklid|Tales|
+2|Hvilket tall er et primtall?|29|27|33|39|27 = 3 · 9, 33 = 3 · 11 og 39 = 3 · 13.
+2|Hvilket tall er ikke et primtall?|51|47|53|59|51 = 3 · 17.
+2|Hvilken brøk er størst?|3/4|2/3|5/8|7/10|
+2|Hvilken brøk er det samme som 0,125?|1/8|1/6|1/12|1/4|
+1|Hva er en firedel i prosent?|25 %|20 %|40 %|75 %|
+2|Hva er 20 % av 350?|70|35|50|75|
+2|Hvor mange nuller er det i en milliard?|9|6|8|12|
+2|Hva er 1 000 delt på 8?|125|120|135|150|
+2|Hva er 15 ganger 15?|225|215|235|255|
+2|Hva er 12 ganger 12?|144|124|132|156|
+3|Hvilket tall kommer etter 1, 1, 2, 3, 5, 8?|13|11|12|16|Hvert tall er summen av de to foran. Rekka heter Fibonacci.
+2|Hvilket tall kommer etter 1, 4, 9, 16?|25|20|24|32|Det er kvadrattallene.
+2|Hvor mange sekunder er det i en time?|3 600|360|6 000|2 400|
+2|Hvor mange timer er det i en uke?|168|144|148|172|
+2|En vare til 400 kroner blir 30 % billigere. Hva koster den?|280 kroner|270 kroner|370 kroner|320 kroner|
+2|Hva er 7 + 3 · 2?|13|20|12|17|Ganging kommer før pluss.
+2|Hvilket romertall er 50?|L|C|D|M|C er 100, D er 500 og M er 1 000.
+2|Hvilket romertall er 500?|D|L|C|M|
+@Teknologi
+1|Hvilket firma lager iPhone?|Apple|Samsung|Google|Sony|
+1|Hvilket firma står bak Android?|Google|Apple|Microsoft|Nokia|
+1|Hvilket firma lager PlayStation?|Sony|Nintendo|Microsoft|Sega|
+1|Hvilket firma lager Xbox?|Microsoft|Sony|Nintendo|Atari|
+2|Hva står «www» for?|World Wide Web|World Web Works|Wide World Web|Web Wide World|
+2|Hva står forkortelsen CPU for?|Central Processing Unit|Computer Personal Unit|Central Power Unit|Core Program Utility|
+2|Hva står GPS for?|Global Positioning System|General Position Satellite|Global Path Search|Geographic Point System|
+2|Hva står PDF for?|Portable Document Format|Printed Document File|Public Data Format|Personal Document Folder|
+2|Hva står USB for?|Universal Serial Bus|United System Board|Universal Storage Box|User Serial Base|
+2|Hvem lager ChatGPT?|OpenAI|Google|Anthropic|Meta|
+2|Hvilket land kommer Spotify fra?|Sverige|USA|Storbritannia|Tyskland|
+2|Hvilket land kommer Nokia fra?|Finland|Sverige|Japan|Danmark|
+2|Hvilket land kommer LEGO fra?|Danmark|Sverige|Tyskland|Nederland|Navnet kommer av «leg godt».
+2|Hvilket land kommer bilmerket Volvo opprinnelig fra?|Sverige|Tyskland|Kina|Danmark|
+2|Hvilket land kommer bilmerket Skoda fra?|Tsjekkia|Polen|Tyskland|Ungarn|
+2|Hvilket land kommer bilmerket Hyundai fra?|Sør-Korea|Japan|Kina|Taiwan|
+2|Hvilket land kommer bilmerket Renault fra?|Frankrike|Italia|Spania|Belgia|
+2|Hvilket land kommer bilmerket Ferrari fra?|Italia|Frankrike|Spania|Tyskland|
+2|Hvilket bilmerke har fire ringer i logoen?|Audi|BMW|Opel|Toyota|
+2|Hvilket bilmerke har en hoppende hest på gul bunn i logoen?|Ferrari|Ford|Lamborghini|Jaguar|Lamborghini har en okse.
+2|Hvem er teknologien Bluetooth oppkalt etter?|En dansk konge|En tysk ingeniør|En engelsk admiral|En svensk oppfinner|Harald Blåtann samlet Danmark på 900-tallet.
+2|Hvilket språk brukes til å lage strukturen på nettsider?|HTML|Python|SQL|Java|
+2|Hvilket programmeringsspråk er oppkalt etter en britisk komikergruppe?|Python|Java|Ruby|Pascal|Monty Python.
+2|Hvor mange bit er det i en byte?|8|4|10|16|
+2|Hvilken er størst?|Terabyte|Gigabyte|Megabyte|Kilobyte|
+2|Hva heter hurtigtasten for å kopiere på en Windows-PC?|Ctrl + C|Ctrl + V|Ctrl + X|Ctrl + K|
+2|Hva gjør Ctrl + Z på en Windows-PC?|Angrer|Lagrer|Limer inn|Lukker|
+3|Hvem regnes ofte som verdens første programmerer?|Ada Lovelace|Grace Hopper|Alan Turing|Charles Babbage|
+2|Hva heter teknologien i kontaktløs betaling?|NFC|GPS|FM|HDMI|
+2|Hva kalles strømmen i stikkontakten hjemme?|Vekselstrøm|Likestrøm|Svakstrøm|Lynstrøm|
+@Verden
+1|Hvilket land har flest innbyggere?|India|Kina|USA|Indonesia|India gikk forbi Kina i 2023.
+1|Hvilket land har størst areal?|Russland|Canada|Kina|USA|
+2|Hva er verdens minste land?|Vatikanstaten|Monaco|San Marino|Nauru|
+1|Hva er verdens høyeste fjell?|Mount Everest|K2|Kilimanjaro|Mont Blanc|
+2|Hva er det høyeste fjellet i Afrika?|Kilimanjaro|Mount Kenya|Atlasfjellene|Taffelberget|Det ligger i Tanzania.
+2|Hva er det største havet?|Stillehavet|Atlanterhavet|Indiahavet|Nordishavet|
+2|Hvilken verdensdel er størst?|Asia|Afrika|Europa|Nord-Amerika|
+2|Hvilken elv renner gjennom London?|Themsen|Seinen|Donau|Rhinen|
+2|Hvilken elv renner gjennom Paris?|Seinen|Loire|Rhône|Themsen|
+2|Hvilken elv renner gjennom Wien og Budapest?|Donau|Rhinen|Elben|Volga|
+2|Hvilken elv renner gjennom Kairo?|Nilen|Eufrat|Kongo|Niger|
+2|Hvilket land ligger både i Europa og Asia, med Istanbul som største by?|Tyrkia|Hellas|Georgia|Kypros|
+2|Hvilket land er formet som en støvel?|Italia|Spania|Hellas|Kroatia|
+2|Hvilken by har kallenavnet «Det store eplet»?|New York|Los Angeles|Chicago|Boston|
+2|Hvilken by ligger Eiffeltårnet i?|Paris|Lyon|Brussel|Marseille|
+2|Hvilken by ligger Colosseum i?|Roma|Athen|Napoli|Firenze|
+2|Hvilken by ligger Akropolis i?|Athen|Roma|Istanbul|Kairo|
+2|Hvilken by ligger Sagrada Família i?|Barcelona|Madrid|Sevilla|Lisboa|Kirken er tegnet av Antoni Gaudí.
+2|Hvilket land ligger Taj Mahal i?|India|Pakistan|Iran|Bangladesh|
+2|Hvilket land ligger Angkor Wat i?|Kambodsja|Thailand|Vietnam|Laos|Templet er på landets flagg.
+2|Hvilket land ligger Petra i?|Jordan|Egypt|Syria|Israel|
+2|Hvilket land hører Grønland til?|Danmark|Norge|Island|Canada|
+2|Hvilket land hører Færøyene til?|Danmark|Norge|Storbritannia|Island|
+2|Hvilket land hører Madeira til?|Portugal|Spania|Italia|Frankrike|
+2|Hvilket land hører Kanariøyene til?|Spania|Portugal|Marokko|Italia|
+2|Hvilket land hører Bali til?|Indonesia|Thailand|Filippinene|Malaysia|
+2|Hvilket land har et rødt lønneblad i flagget?|Canada|Japan|Østerrike|Libanon|Libanon har et sedertre.
+2|Hvilket land har et hvitt kors på rød bunn i et kvadratisk flagg?|Sveits|Danmark|Georgia|Østerrike|
+2|Hva er det offisielle språket i Brasil?|Portugisisk|Spansk|Brasiliansk|Engelsk|
+2|Hvilket språk snakkes i Østerrike?|Tysk|Østerriksk|Ungarsk|Fransk|
+2|Hva er myntenheten i Sveits?|Franc|Euro|Krone|Pund|
+2|Hva er myntenheten i Japan?|Yen|Yuan|Won|Ringgit|
+2|Hva er myntenheten i Polen?|Zloty|Euro|Forint|Koruna|
+2|Hva er myntenheten i India?|Rupi|Rial|Baht|Yuan|
+2|Hvilken kanal går mellom Middelhavet og Rødehavet?|Suezkanalen|Panamakanalen|Kielkanalen|Korintkanalen|
+2|Hvilket sund skiller Spania og Marokko?|Gibraltarstredet|Bosporos|Beringstredet|Øresund|
+3|Hvilken er den største varme ørkenen i verden?|Sahara|Gobi|Kalahari|Atacama|
+3|Hvilket land har flest øyer?|Sverige|Norge|Indonesia|Filippinene|Sverige regner med over 200 000.
+@Årstall
+2|Hva kom først?|Telefonen|Radioen|Fjernsynet|Internett|Bell fikk patent på telefonen i 1876.
+2|Hva kom først av disse filmene?|Star Wars|E.T.|Jurassic Park|Titanic|«Star Wars» kom i 1977.
+2|Hva kom først på markedet?|Game Boy|PlayStation|iPod|Nintendo Wii|Game Boy kom i 1989.
+2|Hva kom først?|Facebook|YouTube|Instagram|TikTok|Facebook startet i 2004, YouTube i 2005.
+3|Hva kom sist?|Instagram|YouTube|Twitter|Facebook|Instagram kom i 2010.
+2|Hva skjedde først?|Den franske revolusjonen|Den russiske revolusjonen|Første verdenskrig|Unionen med Sverige ble oppløst|Den begynte i 1789.
+2|Hva skjedde først?|Svartedauden kom til Norge|Columbus kom til Amerika|Luther skrev tesene|Danmark mistet Norge|Svartedauden kom i 1349.
+2|Hva skjedde først?|Månelandingen|Berlinmuren falt|Tsjernobyl-ulykken|Olof Palme ble drept|Månelandingen var i 1969.
+2|Hva skjedde i 1945?|Andre verdenskrig tok slutt|Første verdenskrig tok slutt|Kong Haakon døde|Norge ble med i NATO|
+2|Hva skjedde i 1986?|Tsjernobyl-ulykken|Berlinmuren falt|Titanic ble funnet|Lillehammer hadde OL|
+2|Hva skjedde i 1989?|Berlinmuren falt|Sovjetunionen ble oppløst|Tsjernobyl-ulykken|Tyskland ble samlet|
+3|Hvem levde først?|Leonardo da Vinci|William Shakespeare|Isaac Newton|Ludwig van Beethoven|Leonardo ble født i 1452.
+2|Hvilket tiår hadde moonwalk, Pac-Man og VHS?|1980-tallet|1960-tallet|1950-tallet|2000-tallet|
+2|Hvilket århundre var 1814 i?|1800-tallet|1700-tallet|1900-tallet|1600-tallet|
+2|Hvilken oppfinnelse er eldst?|Boktrykkerkunsten|Dampmaskinen|Lyspæra|Bilen|Gutenberg trykte Bibelen rundt 1455.
