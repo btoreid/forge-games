@@ -1,5 +1,12 @@
 {
   "rules": {
+    "brukt": {
+      ".read": "auth != null",
+      "$id": {
+        ".write": "auth != null && newData.exists()",
+        ".validate": "$id.matches(/^[a-z0-9]{11}$/) && newData.val() === now"
+      }
+    },
     "rooms": {
       "$r": {
         ".write": "auth != null && $r.matches(/^[A-Z]{4}$/) && (newData.child('host').val() === auth.uid || (!newData.exists() && data.child('host').val() === auth.uid)) && (!data.exists() || data.child('host').val() === auth.uid || data.child('t').val() < now - 43200000)",

@@ -1,0 +1,28 @@
+# Varsler Bjørn med en sak på GitHub når det er lite igjen av ubrukte spørsmål i live-spillene.
+name: Ubrukte spørsmål
+on:
+  schedule:
+    - cron: '17 8 * * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  tell:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eo pipefail
+          node tools/live/sporsmal-vakt.js | tee ut.txt | tee -a "$GITHUB_STEP_SUMMARY"
+          (grep '^lite=' ut.txt || true) | cut -d= -f2- | while read -r navn; do
+            tittel="På tide med nye spørsmål i $navn"
+            apne=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json title --jq '.[].title')
+            if grep -qxF "$tittel" <<< "$apne"; then echo "Varselet er sendt før: $tittel"; continue; fi
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$tittel" --assignee "$GITHUB_REPOSITORY_OWNER" --body "$(grep -v '^lite=' ut.txt)
+
+          Be Claude om å lage nye spørsmål i ForgeGames-prosjektet. Lukk saken når de er lagt ut."
+          done

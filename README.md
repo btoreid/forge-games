@@ -54,3 +54,7 @@ Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 to
 ## Tester
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.
+
+## Brukte spørsmål i live-spillene
+
+`live/brukt.js` holder en felles liste i databasen (`brukt/<id>`), så et spørsmål som er vist på én TV, ikke kommer igjen på en annen. Id-en er en hash av spørsmålsteksten. `.github/workflows/sporsmal.yml` teller hver dag og oppretter en sak på GitHub når mindre enn 15 prosent av en spørsmålsbank er ubrukt. Da er det på tide å lage nye spørsmål.
