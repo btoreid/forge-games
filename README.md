@@ -125,6 +125,10 @@ Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder 
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.
 
+## Bytte TV-spill i samme rom
+
+`live/bytt.js`: den som styrer, velger «Bytt spill» på mobilen (lobbyen, menyen, sluttskjermen) eller på PC-en. Rommet, koden, spillerne, fargene og hvem som styrer, blir med. TV-en går til siden for det nye spillet og overtar rommet (`Bytt.arv` i `nyttRom`), og mobilene går etter når `s.spill` skifter (`Bytt.folg` i `inn`). Åpnes et annet TV-spill fra forsiden på samme skjerm mens mobilene er med, overtar det rommet også. En runde som ikke er ferdig, avsluttes uten resultat. Et nytt TV-spill legges i `SPILL` og kaller de fem funksjonene som står øverst i filen. Test: `bytt`.
+
 ## Brukte spørsmål i live-spillene
 
 `live/brukt.js` holder en felles liste i databasen (`brukt/<id>`), så et spørsmål som er vist på én TV, ikke kommer igjen på en annen. Id-en er en hash av spørsmålsteksten. `.github/workflows/sporsmal.yml` teller hver dag og oppretter en sak på GitHub når mindre enn 15 prosent av en spørsmålsbank er ubrukt. Da er det på tide å lage nye spørsmål. ForgeQuiz tar ubrukte tallspørsmål fra Forge0-100 når ordspørsmålene er brukt opp, og først når alt er brukt, kommer de eldste igjen.

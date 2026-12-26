@@ -32,14 +32,14 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 .tab.tett div:not(.hode) .sv{font-size:1.6rem}.tab.tett .rp,.tab.tett.rund b{font-size:1.15rem}.tab.tett .fork{margin:0;font-size:1rem}
 .lob.mange{grid-template-rows:auto auto;align-content:center;gap:1.4rem 3rem!important}.mange .qr{width:21rem;height:21rem}.mange h2{font-size:2.6rem;margin-bottom:.4rem}.mange .kode{font-size:4.6rem;margin:.4rem 0}.lob.mange p{font-size:1.45rem;margin:.3rem 0}.mange .rgl{margin-top:.6rem;gap:.35rem}.mange .rgl span{font-size:1.1rem;padding:.2rem .6rem}.mange>.fl{grid-column:1/3;margin:0;gap:.5rem;justify-content:center}.mange .fl span{font-size:1.3rem;padding-block:.25rem;padding-right:.8rem}.lob .ide{font-size:1.9rem;font-weight:700;margin:1rem 0 0;text-wrap:balance}.lob .lite{color:var(--ember);font-size:1.4rem;margin:.9rem 0 0}.rgl{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.rgl span{border:.12rem solid #444;border-radius:.8rem;padding:.35rem .9rem;font-size:1.35rem}
 </style><link rel="stylesheet" href="meny.css"></head><body><div id="a"><header><h1>Forge0-100</h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="tilbake.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script>window.KARTSTR = 1.36 /* større navn på kartene, så de kan leses fra sofaen */</script><script src="figur.js"></script><script src="qr.js"></script><script>
+<script src="config.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script>window.KARTSTR = 1.36 /* større navn på kartene, så de kan leses fra sofaen */</script><script src="figur.js"></script><script src="qr.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set(BANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = 'forge.live.spill', TK = 'forge.live.tommel';
 const N = Nett('tv'); let me, P = {}, G, B = Brukt(N, 'forge.live.brukt'), tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
 const L = Lyd('forge.live.lyd'), RO = matchMedia('(prefers-reduced-motion:reduce)').matches, SPENN = 1500; // SPENN: ms nålen bruker på å finne svaret
 const STD = { n: 10, t: 30, lvl: 'mix', off: [], bull: false, fart: false, hel: false };
 const rot = () => 'rooms/' + G.code;
-const gem = () => lagre(GK, { ...G, lagra: Date.now() });
+Bytt.tv('hundre', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
 /* Loggen skrives når resultatet vises, og på nytt når et svar rettes der. Lavest snitt per spørsmål er best. */
 const LG = Logg('forge.live.logg', { tittel: 'Snitt', tall: s => ({ vis: s.q ? (s.r / s.q).toFixed(1).replace('.', ',').replace('-', '−') : '–', sort: s.q ? -s.r / s.q : -1e9 }) }), LV = LoggTv(LG);
 const loggfor = () => LV.for(tavle().map(p => p.sv?.some(v => v != null) ? p : { ...p, g: 0 }), { n: G.qs.length, of: Math.max(G.av || 0, G.qs.length), niv: NIVAA.find(x => x[0] === G.opt.lvl)[1] }, p => ({ r: p.sv.reduce((a, v, i) => a + (v === undefined ? 0 : p.pt[i] ?? 0), 0), q: G.qs.filter((_, i) => p.sv[i] !== undefined).length }));
@@ -109,7 +109,7 @@ function lobby() { G.ph = 'lobby'; G.qs = []; G.i = 0; G.pause = 0; for (const [
 function pause() { if (G.ph !== 'ask') return; if (G.pause) { if (!G.fri) dl = N.tid() + G.pause; G.pause = 0 } else G.pause = G.fri ? 1 : Math.max(1000, dl - N.tid()); $('#pau').hidden = !G.pause; knapper(); musikk(); send(); gem() }
 function kommando(k, v) {
   if (['next', 'hopp', 'tom'].includes(k) && typeof v === 'string') { const [a, b, c] = v.split('|'); if (a !== qk() || b !== G.ph) return; v = c } // gjaldt et spørsmål som er forbi
-  if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) { if (!tomt()) start() } else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp(); else if (k === 'rett') rett(v);
+  if (k === 'bytt') Bytt.til(v); else if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) { if (!tomt()) start() } else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp(); else if (k === 'rett') rett(v);
   else if (k === 'tom' && G.qs[G.i]) { const t = v === '1' ? 1 : v === '-1' ? -1 : 0; if (t) tommel[q().q] = t; else delete tommel[q().q]; lagre(TK, tommel); send() }
   else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
   else if (k === 'logg' && (G.ph === 'lobby' || G.ph === 'end')) LV.vis(v === undefined ? !LV.apen() : v === '1'), send();
@@ -133,8 +133,8 @@ function innkomst(d) {
       const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !paa(w));
       if (g) { p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[g[0]]; husk()[u] = p.nr; if (P[g[0]]) { delete P[g[0]]; borte.add(g[0]); N.del(rot() + '/p/' + g[0]).catch(() => {}) } ny = true }
     }
-    if (!p) { if (Object.keys(G.pl).length >= 24) continue; const b = Object.values(G.pl).map(z => z.c); let c = 0; while (b.includes(c)) c++; const T = tavle();
-      p = G.pl[u] = { n: '', c, v: null, pt: [], start: 0, nr: husk()[u] ??= G.nr++, cid: 0 }; if (G.ph !== 'lobby' && T.length) { const gj = G.ph === 'ask' ? G.i : G.i + 1; if (gj) p.start = Math.round(T.reduce((a, z) => a + z.tot, 0) / T.length); if (G.ph !== 'ask') p.pt[G.i] = 0 } ny = true }
+    if (!p) { if (Object.keys(G.pl).length >= 24) continue; const b = Object.values({ ...G.arv, ...G.pl }).map(z => z.c); let c = 0; while (b.includes(c)) c++; const T = tavle();
+      p = G.pl[u] = { n: '', c, v: null, pt: [], start: 0, nr: husk()[u] ??= G.nr++, cid: 0, ...G.arv?.[u] }; if (G.ph !== 'lobby' && T.length) { const gj = G.ph === 'ask' ? G.i : G.i + 1; if (gj) p.start = Math.round(T.reduce((a, z) => a + z.tot, 0) / T.length); if (G.ph !== 'ask') p.pt[G.i] = 0 } ny = true }
     const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true }
     innlogga(p, x);
     if ((p.f || '') !== bildeOk(x.f)) { p.f = bildeOk(x.f); ny = true }
@@ -176,17 +176,17 @@ function svart() { const e = $('#sv'); if (e) e.innerHTML = spillere().map(p => 
 const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/CrKey/.test(navigator.userAgent);
 function knapper() {
   if (!PC) return; $('#hv').hidden = !!G.pause; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
-  k.innerHTML = (f === 'ask' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : '') + b('Vis svaret', 'next') : f === 'reveal' ? b(G.i + 1 < G.qs.length ? 'Neste spørsmål' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + `<button type="button" id="lyd" data-k="lyd" aria-label="${L.paa && L.klar ? 'Slå av lyden' : 'Slå på lyden'}">${HOYT(!(L.paa && L.klar))}</button>` + b('Innstillinger', 'inn') + (f === 'lobby' || f === 'end' ? LV.knapp : '') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm', 'full') : '');
+  k.innerHTML = (f === 'ask' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : '') + b('Vis svaret', 'next') : f === 'reveal' ? b(G.i + 1 < G.qs.length ? 'Neste spørsmål' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + `<button type="button" id="lyd" data-k="lyd" aria-label="${L.paa && L.klar ? 'Slå av lyden' : 'Slå på lyden'}">${HOYT(!(L.paa && L.klar))}</button>` + b('Innstillinger', 'inn') + (f === 'lobby' || f === 'end' ? Bytt.knapp + LV.knapp : '') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm', 'full') : '');
   if (f === 'lobby' || f === 'end') k.querySelector('.pri').disabled = !Object.keys(G.pl).length || tomt(); if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
 }
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'ask' || G.ph === 'reveal') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
 function panel() {
   const o = G.opt, d = $('#inn'), fok = document.activeElement?.dataset?.o, rull = d.scrollTop, spill = G.ph === 'ask' || G.ph === 'reveal';
-  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', [5, 10, 15, 20], o.n)}${MENY.seg('Sekunder', 't', [15, 30, 45, 60, [0, 'Av']], o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.bryter('Bonus for helt riktig', '10 poeng mindre når du treffer blink', o.bull, 'data-o="bull:"')}${MENY.bryter('Tempo teller', 'Ett poeng mer for hver som svarte før deg', o.fart, 'data-o="fart:"')}${MENY.bryter('Årstall teller hele veien', '97 mot 1 blir 96 feil, ikke 4', o.hel, 'data-o="hel:"')}${MENY.kategorier(KATS, o.off, true)}${spillere().length > 1 ? `<h3>Hvem styrer fra mobilen?</h3><div>${spillere().map(p => `<button type="button" data-gi="${p.u}" aria-pressed="${p.u === G.master}">${esc(p.n)}</button>`).join('')}</div>` : ''}${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${spill ? '<button type="button" class="avsl" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
+  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', [5, 10, 15, 20], o.n)}${MENY.seg('Sekunder', 't', [15, 30, 45, 60, [0, 'Av']], o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.bryter('Bonus for helt riktig', '10 poeng mindre når du treffer blink', o.bull, 'data-o="bull:"')}${MENY.bryter('Tempo teller', 'Ett poeng mer for hver som svarte før deg', o.fart, 'data-o="fart:"')}${MENY.bryter('Årstall teller hele veien', '97 mot 1 blir 96 feil, ikke 4', o.hel, 'data-o="hel:"')}${MENY.kategorier(KATS, o.off, true)}${spillere().length > 1 ? `<h3>Hvem styrer fra mobilen?</h3><div>${spillere().map(p => `<button type="button" data-gi="${p.u}" aria-pressed="${p.u === G.master}">${esc(p.n)}</button>`).join('')}</div>` : ''}${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${Bytt.knapp}${spill ? '<button type="button" class="avsl" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
   d.scrollTop = rull; if (fok) d.querySelector(`[data-o="${CSS.escape(fok)}"]`)?.focus();
 }
 addEventListener('pointermove', rort); addEventListener('focusin', rort); document.addEventListener('fullscreenchange', () => G && knapper());
-$('#kn').onclick = e => { const b = e.target.closest('button'), k = b?.dataset.k; if (!k) return; if (e.detail) b.blur(); if (k === 'inn') { panel(); $('#inn').showModal() } else if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); else if (k === 'lyd') { kommando('lyd', L.paa && paaFor ? '0' : '1'); setTimeout(knapper, 250) } else kommando(k) };
+$('#kn').onclick = e => { const b = e.target.closest('button'), k = b?.dataset.k; if (!k) return; if (e.detail) b.blur(); if (k === 'spill') Bytt.vindu(); else if (k === 'inn') { panel(); $('#inn').showModal() } else if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); else if (k === 'lyd') { kommando('lyd', L.paa && paaFor ? '0' : '1'); setTimeout(knapper, 250) } else kommando(k) };
 let paaFor = false; for (const e of ['pointerdown', 'keydown']) $('#kn').addEventListener(e, () => paaFor = L.klar, true); // første trykk vekker lyden, og skal ikke slå den av
 /* Rolig musikk før og etter runden, og musikk som bygger seg opp mens tiden går. Stille mens svaret vises. */
 const musikk = () => L.musikk(G.ph === 'ask' ? G.pause ? null : 'spill' : G.ph === 'reveal' ? null : 'lobby', () => G.fri ? 0 : 1 - (dl - N.tid()) / 1000 / tt());
@@ -201,7 +201,7 @@ let soker; function spenn(y) {
   requestAnimationFrame(steg); setTimeout(slutt, SPENN);
 }
 $('#inn').onclick = e => {
-  const d = $('#inn'), b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b) return; const x = b.dataset, sikker = t => x.s ? true : (x.s = 1, b.textContent = t, false);
+  const d = $('#inn'), b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b) return; if (b.dataset.k === 'spill') { d.close(); return Bytt.vindu() } const x = b.dataset, sikker = t => x.s ? true : (x.s = 1, b.textContent = t, false);
   if (x.gi) { kommando('gi', x.gi); panel() } else if (x.kast) { if (sikker(`Ta ut ${b.textContent}?`)) kommando('kast', x.kast) } else if ('slutt' in x) { if (sikker('Trykk igjen for å avslutte')) { d.close(); kommando('slutt') } }
   else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (k === 'bull' || k === 'fart' || k === 'hel') o[k] = !o[k]; else o.off = v === '*' ? [] : v === '-' ? [...KATS] : o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
 };
@@ -238,19 +238,21 @@ setInterval(() => { if (!G) return; lydtips(); if (styrer()) { send(); if (G.ph 
 
 /* Mister TV-en nettet, venter spørsmålet til den er tilbake, så ingen mister et svar de har sendt */
 let nede = false; function nettet(ok) { $('#nett').hidden = ok; if (ok && nede && G.ph === 'ask' && !G.pause && dl < N.tid() + 5000) { dl = N.tid() + 5000; send() } nede = !ok }
+const nyG = g => ({ uid: me, ph: 'lobby', i: 0, r: '0', qs: [], opt: g?.opt || STD, pl: {}, nr: 0, master: '' }); // et nytt spill i lobbyen, med valgene fra sist
 let av; async function nyttRom() {
-  av?.(); const g = les(GK, null); me = await N.uid();
-  if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; if (G.ph === 'ask') { dl = G.fri ? Infinity : N.tid() + (G.pause || tt() * 1000); } }
+  av?.(); const g = les(GK, null); me = await N.uid(); const h = nyttRom.n ? null : await Bytt.arv(me);
+  if (h) { if (g?.uid === me && g.code !== h.G.code) N.del('rooms/' + g.code).catch(() => {}); G = { ...nyG(g), ...h.G } }
+  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; if (G.ph === 'ask') { dl = G.fri ? Infinity : N.tid() + (G.pause || tt() * 1000); } }
   else for (let k = 0; ; k++) {
     if (!k) await tilgang(N, M);
     if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {});
     const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
-    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, r: '0', qs: [], opt: g?.opt || STD, pl: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
+    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { ...nyG(g), code }; break } catch (e) { if (k > 6) throw e }
   }
-  nyttRom.n = 1; av = N.lytt(rot() + '/p', innkomst, nettet); vis(); send(); utsending(); gem(); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
+  nyttRom.n = 1; if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, nettet); vis(); send(); utsending(); gem(); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
 }
 setInterval(utsending, 3000);
-addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() });
+addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() });
 /* På Chromecast: si fra til mobilen som castet hvilken kode den skal bruke */
 if (CFG.castAppId && /CrKey/.test(navigator.userAgent)) { const s = document.createElement('script'); s.src = 'https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js'; s.onload = () => { const c = cast.framework.CastReceiverContext.getInstance(), ns = 'urn:x-cast:no.forge.live'; c.addCustomMessageListener(ns, async e => { while (!G) await new Promise(f => setTimeout(f, 200)); c.sendCustomMessage(ns, e.senderId, { kode: G.code }) }); c.start({ disableIdleTimeout: true, customNamespaces: { [ns]: 'JSON' } }) }; document.head.append(s) }
 if (!KLAR) { M.innerHTML = '<p class="mld">TV-spillet er ikke satt opp ennå. Firebase-verdiene mangler i live/config.js.</p>' } else { vaaken(); M.innerHTML = `<div class="mld">${SMIE.laster('Lager et rom …')}</div>`; const go = () => nyttRom().catch(e => { M.innerHTML = `<div class="mld">${SMIE.laster('Får ikke kontakt med spilltjeneren. Prøver igjen …')}</div>`; setTimeout(go, 4000) }); go() }
