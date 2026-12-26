@@ -168,6 +168,26 @@ function tegnHammer(c, x, y, z = 1, farge = '#F9A800', lft = 0, hr = HR) { // lf
   c.save(); c.translate(x, y); c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, hr, 0, TAU); c.fillStyle = farge + '22'; c.fill(); c.setLineDash([4, 3]); c.lineWidth = 1.1; c.strokeStyle = farge; c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
   c.scale(z, z); c.translate(0, -lft * 26); c.rotate(-lft * .5); c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.fillStyle = farge; c.beginPath(); c.rect(-8, -13, 16, 13); c.fill(); c.stroke(); c.fillStyle = '#6b4a2a'; c.beginPath(); c.rect(8, -9, 19, 5); c.fill(); c.stroke(); c.restore();
 }
-return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, spor, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, HT, slagPiler, styrke, merker, TAU };
+/* Å sikte med fingeren. Pila starter alltid i smeden, og fingeren kan dra hvor som helst på plata. Første drag strekker pila lenger enn fingeren går.
+   Neste drag tar tak i pila der den er, med roligere bevegelse, så den kan rettes på. Starter draget på smeden selv, begynner pila på nytt.
+   mu = hvor mye lenger et støt rekker på plata. glatt() gir pila som skal tegnes: den glir mykt etter fingeren */
+function Trekk() {
+  const FORST = 1.9, RETT = 1.2, ro = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion:reduce)').matches; let V = [0, 0], p = [0, 0], fra = p, i = false, ny = true, M = 1, H = [], W = null, sist = 0;
+  const ut = () => ({ m: 'dytt', a: Math.atan2(V[1], V[0]), l: Math.max(4, Math.min(MAKS, Math.hypot(V[0], V[1]) / M)) });
+  return {
+    ned([x, y], q, sikt, mu = 1) { M = mu; const l = sikt?.m === 'dytt' ? sikt.l * M : 0; ny = !l || l > q.r * 2.6 && Math.hypot(x - q.x, y - q.y) < q.r * 1.3; V = ny ? [0, 0] : [Math.cos(sikt.a) * l, Math.sin(sikt.a) * l]; p = fra = [x, y]; i = false; H = [] },
+    flytt([x, y], t = performance.now()) {
+      if (!i && Math.hypot(x - fra[0], y - fra[1]) < (ny ? 3 : 1.5)) return null; i = true; const k = ny ? FORST : RETT; V = [V[0] + (x - p[0]) * k, V[1] + (y - p[1]) * k]; p = [x, y];
+      const l = Math.hypot(V[0], V[1]), m = MAKS * M; if (l > m) V = [V[0] * m / l, V[1] * m / l]; H.push([t, V]); if (H.length > 40) H.shift(); return ut();
+    },
+    /* Fingeren vrir seg litt idet den løftes. Et lite hopp de siste 60 ms teller derfor ikke */
+    opp(t = performance.now()) { if (!i) return null; const g = H.filter(h => t - h[0] >= 60).pop(), s = g && H.filter(h => t - h[0] < 60); if (g && s.length && Math.hypot(V[0] - g[1][0], V[1] - g[1][1]) < 6) V = g[1]; return ut() },
+    glatt(sikt, t) {
+      if (sikt?.m !== 'dytt') { W = null; return sikt } const X = Math.cos(sikt.a) * sikt.l, Y = Math.sin(sikt.a) * sikt.l; if (!W) { W = [0, 0]; sist = t - 16 } const k = ro() ? 1 : 1 - Math.exp(-Math.max(0, Math.min(100, t - sist)) / 45); sist = t; W = [W[0] + (X - W[0]) * k, W[1] + (Y - W[1]) * k];
+      if (Math.hypot(X - W[0], Y - W[1]) < .3) { W = [X, Y]; return sikt } return { m: 'dytt', a: Math.atan2(W[1], W[0]), l: Math.hypot(W[0], W[1]), glir: true };
+    }
+  };
+}
+return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, spor, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, HT, slagPiler, styrke, merker, Trekk, TAU };
 })();
 if (typeof module !== 'undefined') module.exports = Rumble;
