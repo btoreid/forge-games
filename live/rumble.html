@@ -69,6 +69,10 @@ $('#hb').onclick = () => { if (pane) lukk(); else if (S.ph === 'aim') kmd('pause
 const vakt = () => { if (R && !history.state?.v) history.pushState({ v: 1 }, '') };
 addEventListener('popstate', () => { if (!R || !S) return; if (pane) { lukk(); vakt() } else { beskjed('Trykk tilbake en gang til for å gå ut.'); setTimeout(vakt, 3000) } });
 const plass = () => `${jeg().r}. av ${Object.keys(S.pl).length}`;
+/* Etter runden: når alle de andre har trykket Klar, går TV-en videre av seg selv */
+const rundetekst = () => { const L = Object.entries(S.pl).filter(([, q]) => !q.bot), n = L.filter(([u, q]) => q.d || u === me && rk === S.k).length; return n ? `${n} av ${L.length} er klare` : sjef() ? '' : `${esc(S.pl[S.master]?.n || 'Den som styrer')} kan også gå videre.` };
+const rundeknapp = t => `<div class="nede"><p class="mute" id="rkt" style="text-align:center;min-height:1.35em;margin:0 0 8px">${rundetekst()}</p>${sjef() ? `<button class="go" data-k="next">${t}</button>` : `<button class="go" data-s="rk"${rk === S.k ? ' disabled' : ''}>${rk === S.k ? 'Klar!' : 'Klar'}</button>`}</div>`;
+let rk = '';
 const styr = t => `<div class="nede">${sjef() ? `<button class="go" data-k="next">${t}</button>` : `<p class="mute" style="text-align:center">${esc(S.pl[S.master]?.n || 'Den som styrer')} går videre.</p>`}</div>`;
 const REGLER = `<div class="rgl"><div><b>Dra</b> fra smeden din dit du vil støte. Pila viser hvor du stopper hvis du ikke treffer noen.</div><div>Ingen ser hva du sikter på. Alle støter <b>samtidig</b> på TV-en.</div><div>Den <b>stripete</b> kanten faller av etter støtet.</div><div>Er du ute, styrer du <b>hammeren</b> og kan dytte de andre ut.</div><div><b>+2</b> for hver du dytter ut, <b>+1</b> per gullklump og <b>+5</b> til den som står igjen. Gull gjør deg også større og tyngre.</div></div>`;
 const minSmed = u => { const c = $('.smed'); if (c && R3) return portrett(c, u); if (c) B.tegnSmed(c.getContext('2d'), 110, 104, 78, farge(jeg()), { ute: u }) };
@@ -79,10 +83,11 @@ function tegn() {
   if (pane === 'regler') { M.className = ''; if (side !== ny) M.innerHTML = `<h1>Slik spiller dere</h1>${REGLER}<div class="nede"><button class="go" data-x="lukk">Skjønner</button></div>`; side = ny; return }
   if (S.ph === 'lobby') { M.className = ''; const k = ny + sjef() + p.c; if (side !== k || !$('#ov')) forside(); side = k; return forsidetekst() }
   if (S.ph === 'aim') { if (side !== ny || !$('#fl')) sikteside(); side = ny; return oppdater() }
+  if (S.ph === 'round' && side === ny && $('#rkt') && !!M.querySelector('[data-k=next]') === sjef()) { $('#rkt').innerHTML = rundetekst(); return }
   side = ny; M.className = '';
   if (S.rep) { M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1>Kampens støt</h1><p class="mute">Se på TV-en. Resultatet kommer etterpå.</p></div>${sjef() ? '<div class="nede"><button class="go" data-k="next">Se resultatet</button></div>' : ''}`; return minSmed() }
   if (S.ph === 'run') M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1>Se på TV-en</h1><p class="mute">${p.u ? 'Hammeren faller.' : 'Alle støter nå.'}</p></div>`;
-  else if (S.ph === 'round') { const x = p.rp || {}, d = x.d || 1, k = [['På plata til slutt', x.sist], [`Dyttet ut ${x.dytt}`, x.dytt * 2], ['Dusør', (x.dusor || 0) * 3], [x.malm === 1 ? '1 gullklump' : `${x.malm} gullklumper`, x.malm]].filter(([, n]) => n); M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1 style="margin-top:4px">${x.sist ? 'Du sto igjen!' : p.av ? `${esc(p.av)} dyttet deg ut` : 'Du havnet i smelta'}</h1>${k.map(([t, n]) => `<div class="kort"><span>${t}</span><b>+${n * d}</b></div>`).join('') || '<p class="mute">Ingen poeng denne runden.</p>'}${d > 1 && k.length ? '<p class="mute">Siste runde teller dobbelt.</p>' : ''}<p style="margin-top:14px">${fmt(p.tot)} poeng totalt, ${plass()}.</p></div>${styr(S.i + 1 < S.n ? 'Neste runde' : 'Se resultatet')}` }
+  else if (S.ph === 'round') { const x = p.rp || {}, d = x.d || 1, k = [['På plata til slutt', x.sist], [`Dyttet ut ${x.dytt}`, x.dytt * 2], ['Dusør', (x.dusor || 0) * 3], [x.malm === 1 ? '1 gullklump' : `${x.malm} gullklumper`, x.malm]].filter(([, n]) => n); M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1 style="margin-top:4px">${x.sist ? 'Du sto igjen!' : p.av ? `${esc(p.av)} dyttet deg ut` : 'Du havnet i smelta'}</h1>${k.map(([t, n]) => `<div class="kort"><span>${t}</span><b>+${n * d}</b></div>`).join('') || '<p class="mute">Ingen poeng denne runden.</p>'}${d > 1 && k.length ? '<p class="mute">Siste runde teller dobbelt.</p>' : ''}<p style="margin-top:14px">${fmt(p.tot)} poeng totalt, ${plass()}.</p></div>${rundeknapp(S.i + 1 < S.n ? 'Neste runde' : 'Se resultatet')}` }
   else { const s = p.st || {}; M.innerHTML = `<div class="midt"><p class="mute">Du kom på</p><div class="stor">${p.r}.</div><h1 style="margin-top:4px">${p.r === 1 ? 'Du vant!' : 'plass'}</h1><div class="kort"><span>Poeng</span><b>${fmt(p.tot)}</b></div><div class="kort"><span>Dyttet ut</span><b>${s.dytt || 0}</b></div><div class="kort"><span>Gullklumper</span><b>${s.malm || 0}</b></div><div class="kort"><span>Ganger i smelta</span><b>${s.ut || 0}</b></div></div>${sjef() ? loggTv(S.lg) : ''}<div class="nede">${sjef() ? '<button class="go" data-k="start">Spill igjen</button><div class="to"><button data-k="lobby">Tilbake til start</button><button data-x="innst">Innstillinger</button></div>' + (andre().length ? '<button class="link" data-x="styr">La en annen styre</button>' : '') : ''}<button class="link" data-x="hjem">Til Forge Games</button></div>` }
   minSmed(S.ph !== 'end' && p.u); M.scrollTop = rull;
 }
@@ -166,7 +171,10 @@ function flytt(e) {
   male();
 }
 function opp(e) { if (!drar || drar.id !== e.pointerId) return; drar = null; if (sikt) sendSikt(); oppdater() }
-function sendSikt() { if (!sikt || S?.ph !== 'aim') return; const k = S.k, v = B.pakk(sikt, klar); if (sendt === v) return; sendt = v; N.patch(`rooms/${R}/p/${me}`, { a: { k, v }, t: SV, b: false }).catch(() => { if (S?.k === k && S.ph === 'aim') { sendt = null; klar = false; nett(false); oppdater() } }) }
+/* To sendinger tett på hverandre kan komme fram i feil rekkefølge. Da ville det første siktet lagt seg over «Klar», og TV-en ventet til tiden var ute. Blir en eldre sending ferdig etter en nyere, sendes den nyeste på nytt */
+let sendNr = 0;
+async function sendA(a) { const nr = ++sendNr, rom = R, ut = () => N.patch(`rooms/${rom}/p/${me}`, { a, t: SV, b: false }); sendA.siste = ut; try { await ut() } finally { if (nr < sendNr && rom === R) sendA.siste().catch(() => {}) } }
+function sendSikt() { if (!sikt || S?.ph !== 'aim') return; const k = S.k, v = B.pakk(sikt, klar); if (sendt === v) return; sendt = v; const nr = sendNr + 1; sendA({ k, v }).catch(() => { if (nr === sendNr && S?.k === k && S.ph === 'aim') { sendt = null; klar = false; nett(false); oppdater() } }) }
 function klokke() { if (S?.ph !== 'aim' || S.pause || !S.dl) return; const v = S.dl - N.tid(), u = $('#ub'); if (u) u.style.transform = `scaleX(${Math.max(0, Math.min(1, v / 1000 / (S.sek || S.opt.t)))})`; if (v < 100 && drar && sikt) { drar = null; sendSikt(); oppdater() } }
 setInterval(klokke, 200); addEventListener('resize', () => maal()); document.fonts?.ready.then(() => male());
 
@@ -188,6 +196,7 @@ M.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, sikker = t => d.sikker ? true : (d.sikker = 1, b.textContent = t, false);
   if (d.hv) { ny0 = d.hv; return overlat() }
   if (d.s === 'fast') { sikt = sikt?.m === 'fast' ? null : { m: 'fast' }; if (sikt) sendSikt(); rist(15); oppdater() }
+  else if (d.s === 'rk') { const k = rk = S.k; b.disabled = true; b.textContent = 'Klar!'; rist(20); $('#rkt').innerHTML = rundetekst(); sendA({ k: k + 'r', v: 1 }).catch(() => { if (S?.k === k && S.ph === 'round') { rk = ''; nett(false); side = ''; tegn() } }) }
   else if (d.s === 'klar') { klar = !klar; rist(20); sendSikt(); oppdater() }
   else if (d.k) { if (d.k === 'slutt' && !sikker('Trykk igjen for å avslutte')) return; b.disabled = true; setTimeout(() => b.disabled = false, 1500); if (d.k === 'slutt' || d.k === 'hopp') pane = ''; kmd(d.k, d.k === 'next' || d.k === 'hopp' ? naa() : d.v) }
   else if (d.x === 'tilbake') tilbake(); else if (d.x === 'innst' || d.x === 'styr' || d.x === 'lukk' || d.x === 'regler') { ny0 = ''; pane = d.x === 'lukk' ? '' : d.x; side = ''; tegn() }
