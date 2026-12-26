@@ -2,7 +2,7 @@
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
 1.181|Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt.
 1.181|ForgeIQ: 3-2-1 før alt som skal huskes, og lurespørsmål røpes ikke før svaret vises.
-1.181|ForgeEscape: tre nye rom, Alkymistens kjeller, Skuta og Bankhvelvet, og ingen gåter kan løses med flaks.
+1.181|ForgeEscape: ti nye rom, fra ubåt til spøkelseshotell, og ingen gåter kan løses med flaks.
 1.181|«Ferdig» i innstillingene er nå en egen gul knapp nederst.
 1.181|Færre omlastinger: TV-en og mobilene henter ny versjon bare når noen starter et spill.
 1.181|50 nye låter i TV-spillene, og egen stemning i hvert rom i ForgeEscape.
