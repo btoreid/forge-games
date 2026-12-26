@@ -1558,7 +1558,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic fzpic" id="picFrost"></span>
       <span><h2>Forge<b>Frost</b></h2><p>Tårnforsvar. Sett smidde våpen langs veien og smelt isen før den slukker essa.</p><span class="st" id="stFrost"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.122" data-kat="action">
+    <button type="button" class="tile" data-go="hammer" data-v="1.125" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd og sjakkbrikker.</p><span class="st" id="stHammer"></span></span>
     </button>
@@ -1583,7 +1583,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.124 · 26.12.2026 04:23</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.125 · 26.12.2026 04:23</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -9965,10 +9965,23 @@ function hud(){
 }
 const WORD=[[97,'Mesterverk!'],[90,'Smidd som en mester'],[75,'Godt håndverk'],[50,'Den holder'],[0,'Skrapjern']];
 let endT=[];
+// what cost the most, said the way the finished thing stands on the card
+function lesson(){
+  if(S.q>=97||S.first)return'';
+  const T=S.T,h=S.h,n=Math.max(T.length,h.length),e=[0,0,0],up=LOOK[S.id].up;
+  for(let i=0;i<n;i++)e[Math.min(2,i/T.length*3|0)]+=(h[i]||0)-(T[i]||0);
+  const a=[0,0,0];for(let i=0;i<n;i++)a[Math.min(2,i/T.length*3|0)]+=Math.abs((h[i]||0)-(T[i]||0));
+  const k=a.indexOf(Math.max(...a)),d=(h.length-T.length)*DX;
+  if(k==2&&Math.abs(d)>5)return d>0?'Den ble for lang: stålet er for tynt et sted.':'Den ble for kort: press mer stål utover.';
+  const where=(up?['nederst','på midten','øverst']:['til venstre','på midten','til høyre'])[up<0?2-k:k];
+  // thick and thin in the same place: the corners are what is missing
+  return Math.abs(e[k])<a[k]*.45?`Mest å hente: skarpere kanter ${where}.`:`Mest å hente: for ${e[k]>0?'tykk':'tynn'} ${where}.`;
+}
 function endCard(fresh){
   const n=C.ITEMS[S.id].n,s=C.stars(S.q),t=$('hmEndTitle'),x1=xp(),r=rankOf(x1),nx=RANKS[r+1];
   t.textContent=WORD.find(w=>S.q>=w[0])[1];t.classList.toggle('won',s>0);
   const w=S.wish&&WHO[S.id];$('hmEndText').textContent=S.day?`Dagens smistykke. ${S.q>=50?`${dayOf().n||1} ${(dayOf().n||1)==1?'dag':'dager'} på rad.`:'Prøv igjen, du har hele dagen.'}`:S.first?'Ditt første smistykke. Trykk Neste, så venter en kunde.':!w?'':S.kept?`${w} fikk det som ønsket.`:S.q>=50?`${w} tok den, men ville ha ${wishText(S.wish)}.`:`${w} takket nei.`;
+  const ls1=lesson();if(ls1)$('hmEndText').append(' '+ls1);
   endT.forEach(clearTimeout);endT=[];
   $('hmStars').innerHTML=[0,1,2].map(i=>STAR).join('');$('hmStars').setAttribute('aria-label',s+' av 3 stjerner');
   for(let i=0;i<s;i++){const on=()=>{$('hmStars').children[i]?.classList.add('on');if(fresh)snd.star(i)};if(fresh)endT.push(setTimeout(on,250+i*160));else on()}
