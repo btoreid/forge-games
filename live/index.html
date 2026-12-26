@@ -142,7 +142,7 @@ function innstillinger(rull = 0) {
   side = M.dataset.p = 'innst'; const av = avslaatt(), K = S.kat.split('|');
   M.innerHTML = `${S.ph === 'lobby' ? '<h1>Spillere og lyd</h1>' : `<h1>Innstillinger</h1><p class="mute">Gjelder fra neste spørsmål.</p>${valg()}${nyeNaa()}`}
 <h2>Spillere</h2>${Object.entries(S.pl).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => `<div class="rad"><i class="dot" style="background:${COL[p.c % COL.length]}"></i><span>${esc(p.n)}</span>${u === me ? '' : `<button class="link" data-kast="${esc(u)}" aria-label="Ta ut ${esc(p.n)}">Ta ut</button>`}</div>`).join('')}
-<h2>Lyd</h2>${MENY.lyd('Lyd på TV-en', S.lyd)}<div class="nede"><button class="go" data-x="tilbake">Ferdig</button></div>`; M.scrollTop = rull;
+<h2>Lyd</h2>${MENY.lyd('Lyd på TV-en', S.lyd)}<div class="nede ferdig"><button class="go" data-x="tilbake">Ferdig</button></div>`; M.scrollTop = rull;
 }
 M.addEventListener('pointerdown', e => { const b = e.target.closest('[data-n]'); if (b && !b.disabled && e.button === 0) { e.preventDefault(); tast(b.dataset.n) } });
 M.addEventListener('click', e => {
