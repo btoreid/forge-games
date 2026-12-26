@@ -52,7 +52,7 @@ const AL = (() => {
   const klar = () => !!G.pl[MEG]?.klar, skriv = k => { P[MEG] = { n: 'Du', t: N.tid(), a: sikt ? { k: nk(), v: B.pakk(sikt, k) } : null } };
   /* Plata midt mellom stripa øverst og knappene */
   function bane1(z = 1) { const d = W / innerWidth, l = LIGG(), t = l ? 50 : G.ph === 'lobby' ? 50 : 168, n = l ? 10 : 84, w = l ? innerWidth - Math.min(innerWidth * .46, 380) - 30 : innerWidth, h = innerHeight - t - n; px = Math.min(w / (R3 ? 209 : 222), h / (R3 ? l ? 196 : 212 : 222)) * z * d; mx = w / 2 * d; my = (t + h / 2) * d; if (!R3) X.setTransform(px, 0, 0, px, mx, my) }
-  const T = B.Trekk();
+  const T = Rumble.Trekk();
   function tegn1(naa) {
     const ekte = sikt; { const sikt = T.glatt(G.ph === 'aim' ? ekte : null, naa); if (sikt?.glir) tegn.igjen = true; tegn2(naa, sikt) }
   }
