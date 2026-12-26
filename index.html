@@ -1414,7 +1414,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic prpic" id="picPairs"></span>
       <span><h2>Forge<b>Pairs</b></h2><p>To halvdeler blir én ting. Finn delene som er løse i haugen, og sett dem sammen til alt er borte.</p><span class="st" id="stPairs"></span></span>
     </button>
-    <button type="button" class="tile" data-go="march" data-v="1.98" data-kat="action">
+    <button type="button" class="tile" data-go="march" data-v="1.99" data-kat="action">
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Dra følget sidelengs, smi deg sterkere i farten og knus rusten. Hver vei ender ved en varde som skal tennes.</p><span class="st" id="stMarch"></span></span>
     </button>
@@ -1443,7 +1443,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.98 · 26.12.2026 03:15</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.99 · 26.12.2026 03:17</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -10697,7 +10697,7 @@ const UP={folk:{max:30},kraft:{max:150},varme:{max:12},herd:{max:20}};
 const cost=(k,l)=>{const[b,g,m,d]=k=='kraft'?[14,1.13,24,24]:[18,1.2,11,26];return Math.round(b*Math.pow(g,Math.min(l,m))+d*Math.max(0,l-m))}; // dearer and dearer, then evenly
 // what can be forged at the smithy between the stretches
 const MODS={spyd:{},slegge:{},kniv:{},tung:{},odd:{},belg:{},skinn:{},folk:{},hand:{},kile:{}};
-const KIND={flak:{hp:2.7,v:2.3,bite:1,r:.42,ore:0},skall:{hp:3.4,v:1.7,bite:2,r:.5,ore:1,shell:7},klump:{hp:70,v:1.25,bite:10,r:1,ore:3},skrot:{hp:34,v:0,bite:7,r:.95,ore:3}};
+const KIND={flak:{hp:2.7,v:2.3,bite:1,r:.42,ore:0},skall:{hp:3.4,v:1.7,bite:2,r:.5,ore:1,shell:7},klump:{hp:70,v:1.25,bite:10,r:1,ore:3},skrot:{hp:34,v:0,bite:7,r:.95,ore:3},hjul:{hp:62,v:7.5,bite:9,r:.85,ore:3}};
 const THEMES=['flak','skall','klump','blandet'];
 
 // power a normal player has at road r, stretch l (0-3): the yardstick for hp and for how much hammering a step takes
@@ -10728,7 +10728,8 @@ function leg(r,l){ // things on the road, z measured from the start of the stret
     // between the anvils: hearth and trough, a rust pool, scrap
     const q=R(),s=R()<.5?-1:1;
     if(r>1&&(i==1||(i==3&&q<.6)))out.push({z:z+22,t:'esse',x:2.4*s},...(r>2||l>1?[{z:z+22,t:'vann',x:-2.4*s}]:[]));
-    else if(r>1&&q<.5)out.push({z:z+21,t:'dam',x:2.1*s,w:1.9,d:3.4});
+    else if(r>3&&q<.34)out.push({z:z+27,t:'hjul',x:1.9*s},...(r>8&&q<.2?[{z:z+32,t:'hjul',x:-1.9*s}]:[]));
+    else if(r>1&&q<.6)out.push({z:z+21,t:'dam',x:2.1*s,w:1.9,d:3.4});
     else if(q<.85)out.push({z:z+20,t:'skrot',x:1.9*s});
     const ox=(R()-.5)*5.6;for(let j=0;j<4;j++)out.push({z:z+5+j*1.7,t:'malm',x:clamp(ox+(R()-.5)*.5,-3.4,3.4)});
   }
@@ -10789,9 +10790,10 @@ function step(S,dt){
     const b=S.boss;if(b?.on&&s.z>b.z-1.2&&Math.abs(s.x-b.x)<2.3){b.hp-=s.d*(1+.9*(S.mods.kile||0));b.flash=.1;s.dead=true;S.ev.push({t:'treff',x:s.x,z:b.z-1.4})}}
   // the rust comes closer
   for(const f of S.foes){if(f.dead)continue;f.fl=Math.max(0,f.fl-dt);f.ph+=dt;
-    if(f.v&&(f.z-S.z<25||S.phase=='boss')){f.z-=f.v*dt;if(f.z-S.z<15&&f.z>S.z){const w=S.x+f.off*R*.9-f.x;f.x+=clamp(w,-1,1)*(f.t=='klump'?1:1.7)*dt}}
+    if(f.t=='hjul'){if(f.go||f.z-S.z<30){if(!f.go){f.go=true;S.ev.push({t:'ruller'})}f.z-=f.v*dt}}
+    else if(f.v&&(f.z-S.z<25||S.phase=='boss')){f.z-=f.v*dt;if(f.z-S.z<15&&f.z>S.z){const w=S.x+f.off*R*.9-f.x;f.x+=clamp(w,-1,1)*(f.t=='klump'?1:1.7)*dt}}
     const ex=f.r+R*.92,ez=f.r+R*.55;
-    if(Math.abs(f.x-S.x)<ex&&f.z-S.z<ez&&f.z-S.z>-ez){const K=KIND[f.t],big=f.t=='klump'||f.t=='skrot';
+    if(Math.abs(f.x-S.x)<ex&&f.z-S.z<ez&&f.z-S.z>-ez){const K=KIND[f.t],big=f.t=='klump'||f.t=='skrot'||f.t=='hjul';
       f.dead=true;S.ev.push({t:'bitt',k:f.t,x:f.x,z:f.z});lose(S,big?Math.max(1,K.bite*f.hp/f.max):K.bite,f.x,f.z);if(S.phase=='tapt')return}
     else if(f.z<S.z-7)f.dead=true}
   // things on the road
@@ -10819,6 +10821,7 @@ function step(S,dt){
           S.ev.push({t:'slag',zones:b.hit.z});b.hit=null;b.cd=b.wait;b.wait=Math.max(1.5,b.wait*.93);if(f>.06)lose(S,Math.min(1,f)*(3+S.n*.38),S.x,S.z)}}
       else if(b.cd<=0){b.n++;const z=b.k==0?[[clamp(S.x,-2.6,2.6),1.5]]:b.k==1?[[b.n%2?-2:2,2]]:[[-3,1.05],[clamp(S.x,-.4,.4),1.05]].concat(b.n%2?[]:[]);
         b.hit={t:Math.max(.85,1.35-.03*b.n),z,T:Math.max(.85,1.35-.03*b.n)};S.ev.push({t:'sikter'});
+        if(b.k==2&&S.road>3&&b.n%2==0)foe(S,{t:'hjul',x:clamp(S.x,-2.6,2.6),z:b.z-S.base-1});
         const m=Math.round(3+mean(S.road,2)*4);for(let i=0;i<m;i++)foe(S,{t:S.road>5&&i%4==3?'skall':'flak',x:(Math.random()-.5)*7,z:b.z-S.base-2-Math.random()*2})}}}
   else if(S.z>=S.end&&!S.foes.some(f=>!f.dead&&f.z>S.z)){S.leg++;S.phase=S.leg<=2?'smie':'march';if(S.leg==3)enter(S);S.ev.push({t:'strekning'})}
   const live=a=>{let j=0;for(const o of a)if(!o.dead&&!o.gone)a[j++]=o;a.length=j};live(S.shots);live(S.foes);live(S.items)}
@@ -10946,6 +10949,7 @@ klump(){const s=Shape();for(const d of[-1,1])s.box(.42,.6,.5,d*.42,.3,0,'#4a2012
   s.turn([[.001,.05],[.34,.05],[.36,0],[.34,-.05]],16,0,1.25,-.76,'#6b7178',{gear:.8,r:[-1.57,0,0],flat:1}).turn([[.001,.09],[.13,.07],[.14,0]],10,0,1.25,-.8,'#7ff5dc',{e:.8,r:[-1.57,0,0]});return s},
 skrot(){const s=Shape();s.rock(.5,31,-.35,.32,.1,RUST).rock(.42,32,.45,.3,-.1,RUST).box(.2,1.9,.24,-.1,.75,.05,STEEL,{r:[.25,.3,.75]}).box(.2,1.5,.2,.25,.7,.2,'#7a3018',{r:[-.4,0,-.5]});
   s.turn([[.001,.08],[.55,.08],[.58,0],[.55,-.08],[.001,-.08]],20,.35,.62,-.35,'#80868d',{gear:.84,r:[-1.2,0,.2],flat:1}).turn([[.001,.05],[.3,.05],[.32,-.05]],14,-.6,.75,-.32,'#a94c20',{gear:.8,r:[-1.3,0,-.3],flat:1});return s},
+hjul(){const s=Shape();s.turn([[.6,-.34],[.9,-.34],[.97,0],[.9,.34],[.6,.34]],22,0,0,0,'#c05a28',{gear:.84,r:[0,0,1.5708],flat:1}).turn([[.58,-.3],[.62,0],[.58,.3]],16,0,0,0,'#5a2a16',{r:[0,0,1.5708]});for(let i=0;i<3;i++)s.box(.16,1.36,.2,0,0,0,'#a94c20',{r:[i*1.047,0,0],b:.03});s.turn([[.001,-.42],[.24,-.39],[.24,.39],[.001,.42]],12,0,0,0,'#7ff5dc',{e:.9,r:[0,0,1.5708]});return s},
 kropp(){const s=Shape();for(const d of[-1,1])s.box(1.05,1.5,1.2,d*.95,.75,.1,'#3a1a10',{b:.18}).box(1.2,.4,1.5,d*.95,.2,-.05,STEEL,{b:.1}).turn([[.001,.22],[.85,.22],[.92,0],[.85,-.22],[.001,-.22]],20,d*1.75,3.75,0,'#70777f',{gear:.84,r:[0,0,d*1.35],flat:1});
   s.rock(1.9,77,0,2.7,.05,RUST,{sy:.86,sz:.72,j:.35}).rock(.85,78,0,4.55,-.25,RUST,{j:.4});
   s.box(1.3,.34,.5,0,4.28,-.72,STEEL,{b:.08});for(const d of[-1,1])s.box(.4,.2,.12,d*.32,4.66,-1.02,'#7ff5dc',{e:1.2,b:.04,r:[0,0,d*.25]});
@@ -11080,7 +11084,7 @@ function events(){for(const e of S.ev){switch(e.t){
   case'treff':spark(e.x,.7,e.z,1,EMB,2.5,.25,.09);snd('treff');break;
   case'klang':spark(e.x,.7,e.z-.5,2,[.35,1,.8],3,.3,.08);snd('klang');break;
   case'skallknus':for(let i=0;i<4;i++)spark(e.x,.7,e.z-.4,2,[.35,1,.8],4,.4,.1);snd('klang');break;
-  case'knust':{const b=e.k=='klump'||e.k=='skrot';crumble(e.x,e.z,b?14:4,b?2:1,b?4:2.6);if(b){spark(e.x,1,e.z,14,EMB,6,.6,.13);snd('stor');buzz(14)}else snd('knust');if(e.ore>1)pop('+'+e.ore,e.x,1.6,e.z);break}
+  case'knust':{const b=e.k!='flak'&&e.k!='skall';crumble(e.x,e.z,b?14:4,b?2:1,b?4:2.6);if(b){spark(e.x,1,e.z,14,EMB,6,.6,.13);snd('stor');buzz(14)}else snd('knust');if(e.ore>1)pop('+'+e.ore,e.x,1.6,e.z);break}
   case'bitt':crumble(e.x,e.z,e.k=='flak'?4:9,e.k=='flak'?1:1.8);spark(e.x,.6,e.z,4,[1,.25,.08],4,.4,.12);break;
   case'tap':snd('tap');buzz(e.n>3?30:12);hurtN+=e.n;hurtT=.25;break;
   case'malm':snd('malm');spark(e.x,.6,e.z,3,ORE,2.5,.3,.08);break;
@@ -11091,6 +11095,7 @@ function events(){for(const e of S.ev){switch(e.t){
   case'sikter':snd('sikter');break;
   case'slag':for(const[c,w]of e.zones){for(let i=0;i<7;i++)crumble(c+rnd(-w,w),S.z+rnd(-1.5,2.5),1,1.2,3);smoke(c,.2,S.z,5,[.35,.22,.15],1.3)}armS=1;snd('slag');buzz(24);break;
   case'fall':bossFall=.001;crumble(e.x,e.z,40,2.6,6);for(let i=0;i<4;i++)spark(e.x+rnd(-1.5,1.5),rnd(1,4),e.z-.5,14,EMB,8,1,.16);snd('stor');buzz([40,60,40]);pop('+'+e.ore+' malm',e.x,3,e.z-2);break;
+  case'ruller':snd('sikter');break;
   case'strekning':if(S.phase=='smie')openForge();else ls.set(RKEY,JSON.stringify(C.pack(S)));break;
   case'slutt':waitEnd=S.phase=='vunnet'?2.6:1.1;if(S.phase=='tapt'){snd('tapt');buzz(60)}ls.del(RKEY);bank();break;
   }}S.ev.length=0}
@@ -11121,6 +11126,7 @@ function draw(dt){
   for(const f of S.foes){const z=f.z-z0;if(z>58||z<-10)continue;const fl=f.fl*7,bob=Math.abs(Math.sin(f.ph*7))*.1,ya=f.v?Math.sin(f.ph*3.5)*.12:f.off;
     if(f.t=='flak'||f.t=='skall'){R.put('flak',f.x,bob,z,f.t=='skall'?1.12:1.05,ya,0,1,f.ph*9,f.t=='skall'?[.28,.2,.17,.6]:null,1.3,fl*.4,1);if(f.sh>0)R.put('skjell',f.x,bob*.6,z,1.02,ya,0,1,0,null,1,fl*.5);R.spot(2,f.x,.012,z,.62,.8,0,0,0,0,.6);R.spot(0,f.x,.5+bob,z-.4,.42,.7,0,.3,1,.82,.42,1)}
     else if(f.t=='klump'){R.put('klump',f.x,bob*.6,z,1.08,ya*.6,0,1,f.ph*5,null,1.4,fl*.14,1);R.spot(2,f.x,.012,z,1.6,.8,0,0,0,0,.65)}
+    else if(f.t=='hjul'){R.put('hjul',f.x,.95,z,1.05,0,f.go?-T*8:0,1,0,null,1.2,fl*.3);R.spot(2,f.x,.012,z,1,1.1,0,0,0,0,.6);if(f.go&&z>1){const len=Math.min(z,24);R.spot(4,f.x,.03,z-len/2,.95,len/1.9,1,1,.2,.08,.42)}if(f.go&&Math.random()<.5)spark(f.x,.1,f.z,1,EMB,3,.35,.1)}
     else{R.put('skrot',f.x,0,z,1.12,f.off*.6,0,1,0,null,1,fl*.14);R.spot(2,f.x,.012,z,1.5,.9,0,0,0,0,.65)}}
   // things along the road
   for(const i of S.items){const z=i.z-z0;if(z>58)continue;
@@ -11150,7 +11156,7 @@ function draw(dt){
         const y=-f*4.4+Math.sin(T*2)*.05,ya=C.clamp((S.x-b.x)*-.05,-.25,.25),wr=armS>0?-.3:0,fl=b.flash*1.2;
         R.put('kropp',b.x,y,z,bs,ya,wr*.3+f*.3,1,0,c,1.3,fl);
         for(const d of[-1,1]){const side=b.k==1&&b.hit?(Math.sign(b.hit.z[0][0])==d?1:.12):1,up=arms*side*2.5+Math.sin(T*2+d)*.06-(armS>.45?(armS-.45)*2.2*side:0);
-          R.put('arm',b.x+d*2.2*bs,y+3.7*bs,z-.15,bs*(b.k==1&&d==1?1.12:1),ya,up,1,0,c,1.2,fl+aim*.18*side)}
+          R.put('arm',b.x+d*2.2*bs,y+3.7*bs,z-.15,bs*(b.k==1?d==1?1.38:.8:b.k==2?.92:1),ya,up,1,0,c,1.2,fl+aim*.18*side)}
         R.spot(2,b.x,.012,z,3.4*(1-f),.8,0,0,0,0,.7);if(L.length<5)L.push([[b.x,3.4,z-3,7],[.12,.55,.46]])}
       if(b.hit){const t=1-b.hit.t/b.hit.T;for(const[cx,w]of b.hit.z)R.spot(4,cx,.03,1.2,w,6.4/w*.62,t,1,.2,.08,.62+.2*Math.sin(T*14))}}}
   // sparks and pieces
