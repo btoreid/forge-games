@@ -213,21 +213,32 @@ const IQ = (() => {
   /* Et svar som er en figur. Mobilen får den fra rommet, så bare figurene som kan være svar, tegnes */
   const svarfigur = t => { try { const f = JSON.parse(t); return !f.k || f.k === 'brikke' || f.k === 'ark' ? tegn(f) : '' } catch (e) { return '' } };
   /* Tegnet for hver del, laget av de samme figurene som oppgavene */
-  const ikon = d => d === 'monster' ? sv(212, 212, [{ f: 'sirkel', c: 0 }, { f: 'trekant', c: 2 }, { f: 'kvadrat', c: 2 }].map((c, i) => `<g transform="translate(${i % 2 * 112} ${(i >> 1) * 112})">${celle(c)}</g>`).join('') + `<g transform="translate(112 112)"><rect x="3" y="3" width="94" height="94" rx="10" fill="#151515" stroke="#F9A800" stroke-width="4" stroke-dasharray="9 7"/>${tkst(50, 71, 60, '?', '#F9A800')}</g>`, '')
-    : d === 'rekker' ? tegn({ k: 'rekke', t: [2, 4, 8] }) : d === 'rom' ? klosstegn({ h: '321-210-100' }) : d === 'husk' ? lysrute(0b0100001010000010) : d === 'logikk' ? sv(240, 200, '<g fill="none" stroke="#8b949d" stroke-width="7"><path d="M60 50L180 50M60 50L120 150M180 50L120 150"/></g>' + [[60, 50, 0], [180, 50, 2], [120, 150, 1]].map(([x, y, c]) => `<g transform="translate(${x} ${y})">${form({ f: 'sirkel', c }, 1.25)}</g>`).join(''), '') : sv(200, 200, plate(200) + tkst(72, 148, 140, '?', 'url(#iqg)') + tkst(142, 148, 140, '!', '#F5F5F2'), '');
+  /* Merket til hver del. Skal ikke ligne en oppgave: da begynner folk å løse den før skjermen skifter */
+  const MERKE = {
+    monster: [0, 1, 2, 3].map(i => `<rect x="${48 + i % 2 * 54}" y="${48 + (i >> 1) * 54}" width="48" height="48" rx="9" fill="${i % 3 ? '#8b949d' : 'url(#iqg)'}"/>`).join(''),
+    rekker: '<g fill="url(#iqg)"><rect x="42" y="112" width="26" height="42" rx="6"/><rect x="78" y="86" width="26" height="68" rx="6"/><rect x="114" y="60" width="26" height="94" rx="6"/></g><path d="M48 92l50-46M74 44h26v26" fill="none" stroke="#F5F5F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
+    rom: '<path d="M100 40l54 30-54 30-54-30z" fill="#ffc35a"/><path d="M46 74l51 29v58l-51-29z" fill="#F9A800"/><path d="M154 74l-51 29v58l51-29z" fill="#a86a00"/>',
+    husk: '<path d="M30 100c18-34 42-50 70-50s52 16 70 50c-18 34-42 50-70 50s-52-16-70-50z" fill="#F5F5F2"/><circle cx="100" cy="100" r="33" fill="url(#iqg)"/><circle cx="100" cy="100" r="15" fill="#111"/><circle cx="111" cy="89" r="6" fill="#fff"/>',
+    logikk: '<path d="M100 34a48 48 0 0 0-27 88c6 4 8 9 8 15h38c0-6 2-11 8-15a48 48 0 0 0-27-88z" fill="url(#iqg)"/><g fill="#8b949d"><rect x="80" y="143" width="40" height="9" rx="4.500"/><rect x="85" y="157" width="30" height="9" rx="4.500"/></g><path d="M78 78a24 24 0 0 1 20-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>',
+    lure: tkst(72, 148, 140, '?', 'url(#iqg)') + tkst(142, 148, 140, '!', '#F5F5F2') };
+  const ikon = d => sv(200, 200, plate(200) + MERKE[d], '');
   /* Tallene kommer ett og ett. ms = tid siden figuren kom */
   const sifferNaa = (f, ms) => { const i = Math.floor((ms - 500) / 950); return ms > 500 && i < f.s.length && (ms - 500) % 950 < 800 ? f.s[i] : '' };
   /* Figuren slik den vises sammen med fasiten */
   const fasit = q => !q.fig ? null : q.fig.k === 'nett' ? { ...q.fig, svar: JSON.parse(q.valg[q.r]) } : q.fig.k === 'rekke' ? { ...q.fig, svar: q.valg[q.r] } : q.fig.k === 'setning' ? { ...q.fig, vis: 1 } : q.fig;
 
   /* ---- IQ-en ---- */
-  const VEKT = [0, 1, 1.5, 2];
-  /* Alle starter på 100. Oppgavene deler 40 poeng etter hvor vanskelige de er, så alt riktig gir 140 og alt feil 60. Raske riktige svar gir opptil en femdel ekstra. */
-  const steg = (qs, i0 = 0) => { let igjen = 40 - qs.slice(0, i0).reduce((a, q) => a + (q.st || 0), 0); const L = qs.slice(i0), s = L.reduce((a, q) => a + VEKT[q.l], 0); L.forEach(q => q.st = igjen * VEKT[q.l] / s) };
-  const endring = (q, v, ms, fart) => { const r = rett(q, v); return q.st * ((2 * r - 1) + (r === 1 && fart && ms != null ? .2 * (1 - Math.min(1, ms / q.t / 1000)) : 0)) };
+  /* 100 er et vanlig resultat. KLARER = så mange det er regnet med at klarer en oppgave på hvert nivå. Rett svar gir verdien ganger dem som bommer, og feil svar trekker verdien ganger dem som klarer den.
+     Den som treffer akkurat som ventet, blir stående på 100: en lett oppgave gir lite og koster mye, en vanskelig gir mest. Verdien settes så spredningen blir omtrent 15 IQ-poeng, som på en ekte IQ-skala.
+     For «Lettere» er det regnet med yngre spillere. Raske rette svar gir opptil en femdel ekstra. Test: iq-poeng */
+  const VEKT = [0, 1, 1.5, 2], KLARER = { easy: [0, .8, .65, .5], mix: [0, .85, .75, .6], hard: [0, .85, .75, .6] };
+  const steg = (qs, lvl = 'mix') => { const K = KLARER[lvl] || KLARER.mix, k = Math.min(9, 15 / Math.sqrt(qs.reduce((a, q) => a + VEKT[q.l] ** 2 * K[q.l] * (1 - K[q.l]), 0) || 1)); qs.forEach(q => { q.st = k * VEKT[q.l]; q.kl = K[q.l] }) };
+  /* Hva rett svar gir og feil svar trekker, i hele IQ-poeng og uten farten. Rett svar gir alltid minst 1, og trekket følger av det, så snittet blir liggende */
+  const verdi = q => { const opp = Math.max(1, Math.round(q.st * (1 - q.kl))); return [opp, Math.round(opp * q.kl / (1 - q.kl))] };
+  const endring = (q, v, ms, fart) => { const r = rett(q, v), [opp, ned] = verdi(q); return r === 1 ? opp + (fart && ms != null ? Math.round(.2 * q.st * (1 - q.kl) * (1 - Math.min(1, ms / q.t / 1000))) : 0) : Math.round(r * opp - (1 - r) * ned) || 0 };
   const TITTEL = [[130, 'Mestersmed'], [118, 'Skarp som en nyslipt kniv'], [106, 'Godt smidd'], [95, 'Helt vanlig stål'], [82, 'Trenger litt sliping'], [0, 'Sløv, men sterk']], tittel = iq => TITTEL.find(x => iq >= x[0])[1];
   /* Andelen av folk som ligger under, på en normalfordeling med 100 i midten og 15 i spredning */
   const bedreEnn = iq => { const z = (iq - 100) / 15, t = 1 / (1 + .2316419 * Math.abs(z)), p = .3989423 * Math.exp(-z * z / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return Math.round(100 * (z > 0 ? 1 - p : p)) };
-  return { DELER, OM, TYPER, FRA, lag, trekk, tegn, svarfigur, fasit, sifferNaa, pakk, pakkUt, rett, bits, tekst, steg, endring, tittel, bedreEnn, lysrute, ikon, TING, SETN, samme };
+  return { DELER, OM, TYPER, FRA, lag, trekk, tegn, svarfigur, fasit, sifferNaa, pakk, pakkUt, rett, bits, tekst, steg, endring, verdi, tittel, bedreEnn, lysrute, ikon, TING, SETN, samme };
 })();
 if (typeof module !== 'undefined') module.exports = IQ;
