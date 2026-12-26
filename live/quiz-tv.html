@@ -31,12 +31,12 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 .tab .sv{flex:none;width:5rem;font:900 2.7rem/1 Outfit,system-ui,sans-serif;color:var(--ember);text-align:center;font-variant-numeric:tabular-nums}.tab .rp,.tab.rund b{flex:none;width:7.4rem;min-width:0;text-align:right;font-size:1.35rem;font-weight:500;color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}.tab.rund .rp{color:var(--ink);font-weight:700}.tab.rund .null{color:var(--mute);font-weight:500}.tab.rund b{width:5.4rem}.tab .hode .sv,.tab .hode .rp,.tab.rund .hode b{font:500 1.15rem Inter,system-ui,sans-serif;color:var(--mute)}
 .tab .fasit{background:var(--ember);color:#111;font-weight:700}.tab .fasit .sv{color:#111}.tab .fasit::after{content:"";flex:none;width:9.5rem}.stj{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.25em;fill:var(--ember)}.tab .fl0{position:absolute;right:-2.2rem;top:50%;margin-top:-.7rem;width:1.4rem;height:1.4rem;fill:var(--ember);stroke:var(--ember);stroke-width:2;stroke-linejoin:round}.fl0.ned{fill:none}.tab .fork{margin:.3rem 0 0;font-size:1.2rem;color:var(--mute)}
 .tab.tett div:not(.hode) .sv{font-size:1.6rem}.tab.tett .rp,.tab.tett.rund b{font-size:1.15rem}.tab.tett .fork{margin:0;font-size:1rem}
-.rgl{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.rgl span{border:.12rem solid #444;border-radius:.8rem;padding:.35rem .9rem;font-size:1.35rem}
+.lob .lite{color:var(--ember);font-size:1.4rem;margin:.9rem 0 0}.rgl{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.rgl span{border:.12rem solid #444;border-radius:.8rem;padding:.35rem .9rem;font-size:1.35rem}
 </style></head><body><div id="a"><header><h1>ForgeQuiz</h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script src="quizbank.js"></script><script src="quizvalg.js"></script><script src="quizfelles.js"></script><script src="qr.js"></script><script>
+<script src="config.js"></script><script src="felles.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script src="quizbank.js"></script><script src="quizvalg.js"></script><script src="quizfelles.js"></script><script src="qr.js"></script><script>
 'use strict';
-const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set([...QBANK, ...BANK].map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = 'forge.quiz.spill', UK = 'forge.quiz.brukt', TK = 'forge.quiz.tommel';
-const N = Nett('tv'); let me, P = {}, G, brukt = les(UK, []), tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
+const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set([...QBANK, ...BANK].map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = 'forge.quiz.spill', TK = 'forge.quiz.tommel';
+const N = Nett('tv'), B = Brukt(N, 'forge.quiz.brukt'); let me, P = {}, G, tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
 const STD = { n: 10, t: 20, lvl: 'mix', off: [], fart: true, rekke: true }, L = Lyd('forge.live.lyd');
 const rot = () => 'rooms/' + G.code;
 const gem = () => lagre(GK, { ...G, lagra: Date.now() });
@@ -46,15 +46,17 @@ const LVW = { easy: [1, .05, .002], mix: [1, 1, .6], hard: [.002, .12, 1] };
 function trekk(har = [], n = G.opt.n, ikke) {
   const o = G.opt, ok = b => !o.off.includes(b.c) && b.q !== ikke && tommel[b.q] !== -1, ord = QBANK.filter(ok), tall = BANK.filter(ok), qs = [...har];
   while (qs.length < n) {
-    const i = new Set(qs.map(b => b.id)), ny = l => l.filter(b => !i.has(b.q) && !brukt.includes(b.q)), nt = qs.filter(b => b.tall).length;
-    let f = [], T = (nt + 1) * 3 <= n && Math.random() < .33 ? [tall, ord] : [ord, tall]; for (const l of T) if (!f.length) f = ny(l);
-    if (!f.length) { const s = new Set([...ord, ...tall].map(b => b.q)); if (!brukt.some(q => s.has(q))) break; brukt = brukt.filter(q => !s.has(q)); continue }
+    const i = new Set(qs.map(b => b.id)), ledig = l => l.filter(b => !i.has(b.q)), nt = qs.filter(b => b.tall).length;
+    let f = [], T = (nt + 1) * 3 <= n && Math.random() < .33 ? [tall, ord] : [ord, tall]; for (const l of T) if (!f.length) f = ledig(l).filter(b => !B.har(b.q));
+    for (const l of T) if (!f.length) f = B.velg(ledig(l)); // alt er brukt, så de eldste kommer igjen
+    if (!f.length) break;
     const g = {}, k = {}; qs.forEach(b => { g[b.g] = (g[b.g] || 0) + 1; k[b.c] = (k[b.c] || 0) + 1 }); const st = {}; f.forEach(b => st[b.c] = (st[b.c] || 0) + 1);
     const w = f.map(b => LVW[o.lvl][b.l - 1] * .08 ** (g[b.g] || 0) * .4 ** (k[b.c] || 0) * (tommel[b.q] ? 2 : 1) / Math.sqrt(st[b.c])); let x = Math.random() * w.reduce((a, b) => a + b, 0), v = f[f.length - 1]; for (let j = 0; j < f.length; j++) if ((x -= w[j]) < 0) { v = f[j]; break }
     qs.push({ ...VALG.lag(v, BANK), id: v.q });
   }
   return qs;
 }
+const nye = () => { const o = G.opt; return B.ledige([...QBANK, ...BANK].filter(b => !o.off.includes(b.c) && LVW[o.lvl][b.l - 1] >= .5 && tommel[b.q] !== -1)) };
 const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
 const spillere = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p }));
 const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
@@ -64,7 +66,7 @@ const tavle = () => { const l = spillere().map(p => ({ ...p, tot: total(p) })).s
 function send() { dirty = true; setTimeout(utsending, 20) }
 async function utsending() {
   if (!dirty || send.i) return; dirty = false; send.i = true;
-  const T = tavle(), vis = G.ph === 'reveal' || G.ph === 'end', s = { spill: 'quiz', ph: G.ph, i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), pause: !!G.pause, lyd: L.paa, pl: {} };
+  const T = tavle(), vis = G.ph === 'reveal' || G.ph === 'end', s = { spill: 'quiz', ph: G.ph, i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', ...(G.ph === 'ask' ? {} : { ny: nye() }), opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), pause: !!G.pause, lyd: L.paa, pl: {} };
   for (const p of T) s.pl[p.u] = { n: p.n, c: p.c, d: p.v != null, tot: p.tot, r: p.r, ...(vis ? { v: p.v ?? -1, p: p.pt[G.i] ?? 0, b: p.bn?.[G.i] || 0, rk: p.rk || 0 } : {}) };
   if (G.ph === 'ask' || G.ph === 'reveal') Object.assign(s, { q: q().q, c: q().c, valg: q().valg, t: G.t });
   if (G.ph === 'ask' && !G.pause) s.dl = Math.round(dl);
@@ -76,7 +78,7 @@ async function utsending() {
 
 /* Først kan alle lese spørsmålet i noen sekunder, så kommer svarene og klokka går */
 const fra = () => dl - G.t * 1000;
-function sporr() { G.ph = 'ask'; G.pause = 0; G.t = G.opt.t; for (const p of Object.values(G.pl)) { p.v = null; p.ms = null } dl = N.tid() + G.t * 1000 + Math.min(5000, 1700 + q().q.length * 38); brukt.push(q().id); lagre(UK, brukt.slice(-3200)); vis(); send(); gem() }
+function sporr() { G.ph = 'ask'; G.pause = 0; G.t = G.opt.t; for (const p of Object.values(G.pl)) { p.v = null; p.ms = null } dl = N.tid() + G.t * 1000 + Math.min(5000, 1700 + q().q.length * 38); B.merk(q().id); vis(); send(); gem() }
 function avslor() {
   if (G.ph !== 'ask') return; forrige = !G.i ? {} : Object.fromEntries(tavle().map(p => [p.u, p.r]));
   Object.assign(q(), { f: G.opt.fart, rk: G.opt.rekke, t: G.t }); for (const p of Object.values(G.pl)) { (p.sv ||= [])[G.i] = p.v ?? null; (p.od ||= [])[G.i] = p.ms ?? null }
@@ -98,7 +100,7 @@ function rett(v) {
   for (const [c, n] of Array.isArray(o.s) ? o.s : []) { const p = Object.values(G.pl).find(p => p.c === c); if (p?.sv?.[o.i] === undefined || !(n === null || [0, 1, 2, 3].includes(n))) continue; p.sv[o.i] = n; if (o.i === G.i && G.ph !== 'ask') p.v = n }
   regn(); send(); gem(); if (G.ph !== 'ask') vis();
 }
-function start() { const qs = trekk(); if (!qs.length || !Object.keys(G.pl).length) return; Object.assign(G, { qs, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.start = p.rk = 0 } forrige = {}; sporr() }
+async function start() { if (start.i) return; start.i = true; await B.hent(1500); start.i = false; if (G.ph !== 'lobby' && G.ph !== 'end') return; const qs = trekk(); if (!qs.length || !Object.keys(G.pl).length) return; Object.assign(G, { qs, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.start = p.rk = 0 } forrige = {}; sporr() }
 function neste() { if (G.ph === 'ask') avslor(); else if (G.ph === 'reveal') { if (G.i + 1 < G.qs.length) { G.i++; sporr() } else { G.ph = 'end'; vis(); send(); gem(); L.fx('seier') } } }
 function lobby() { G.ph = 'lobby'; G.qs = []; G.i = 0; G.pause = 0; for (const [u, p] of Object.entries(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.start = p.rk = 0; p.v = null; if (!P[u]) delete G.pl[u] } vis(); send(); gem() }
 function pause() { if (G.ph !== 'ask') return; if (G.pause) { dl = N.tid() + G.pause; G.pause = 0 } else G.pause = Math.max(1000, dl - N.tid()); $('#pau').hidden = !G.pause; knapper(); musikk(); send(); gem() }
@@ -179,7 +181,7 @@ function vis() { knapper(); musikk();
   if (G.ph === 'lobby') {
     const c = qrcode(0, 'M'); c.addData(LENKE()); c.make(); const m = G.pl[G.master]; M.className = 'lob';
     M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 0 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(ADR().replace(/^https?:\/\//, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
-<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${qregler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div><div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div></div>`;
+<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${qregler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div>${fåNye(nye(), G.opt.n) ? `<p class="lite">${fåNye(nye(), G.opt.n)}</p>` : ''}<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div></div>`;
   } else if (G.ph === 'ask') {
     M.className = 'spm'; M.innerHTML = `<div class="top"><div class="kat">${esc(q().c)}</div><div class="q${q().q.length > 85 ? ' l' : ''}">${esc(q().q)}</div></div><div class="vlg" id="vlg"><div class="les">${SMIE.laster('Les spørsmålet')}</div></div><div class="sde"><div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div><div class="fl svar" id="sv" style="justify-content:center;margin:0"></div></div>`; svart(); apne(); klokke();
   } else if (G.ph === 'reveal') {
@@ -203,7 +205,7 @@ let av; async function nyttRom() {
     const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
     try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, r: '0', qs: [], opt: g?.opt || STD, pl: {}, ut: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
   }
-  nyttRom.n = 1; av = N.lytt(rot() + '/p', innkomst, ok => $('#nett').hidden = ok); vis(); send(); utsending(); gem();
+  nyttRom.n = 1; av = N.lytt(rot() + '/p', innkomst, ok => $('#nett').hidden = ok); vis(); send(); utsending(); gem(); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
 }
 setInterval(utsending, 3000);
 addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() });
