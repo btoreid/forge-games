@@ -374,7 +374,7 @@ Hvor mange år varte unionen mellom Norge og Sverige?|91
 Hvor mange prosent stemte for å velge prins Carl til norsk konge i 1905, avrundet?|79
 Hvor mange ganger har Norge vunnet Eurovision?|3
 Hvilket nummer er siste luke i julekalenderen?|24
-@Verden|verdenfakta
+@Geografi|verdenfakta
 Hvor mange fylkeslignende provinser har Nederland?|12
 Hvor mange autonome regioner har Spania?|17
 Hvor mange regioner har Italia?|20
@@ -395,24 +395,6 @@ Hvor mange bydeler har New York?|5
 Hvor mange bydeler har Berlin?|12
 Hvor mange bydeler har Wien?|23
 Hvor mange bydeler har Oslo, når Sentrum og Marka ikke regnes med?|15
-Hvor mange stjerner er det i det kinesiske flagget?|5
-Hvor mange stjerner er det i det australske flagget?|6
-Hvor mange stjerner er det i det newzealandske flagget?|4
-Hvor mange stjerner er det i delstaten Alaskas flagg?|8
-Hvor mange eiker har hjulet i det indiske flagget?|24
-Hvor mange striper har flagget til Malaysia?|14
-Hvor mange striper har det greske flagget?|9
-Hvor mange stråler har sola i flagget til Argentina?|32
-Hvor mange takker har lønnebladet i Canadas flagg?|11
-Hvor mange faste medlemmer har FNs sikkerhetsråd?|5
-Hvor mange medlemsland har FNs sikkerhetsråd til sammen?|15
-Hvor mange land bruker euro som medlem av eurosonen etter at Bulgaria kom med i 2026?|21
-Hvor mange land var med på å stifte NATO i 1949?|12
-Hvor mange land var med på å stifte EU-forløperen EF i 1957?|6
-Hvor mange land er med i Den arabiske liga?|22
-Hvor mange land er med i Samveldet av nasjoner?|56
-Hvor mange land er medlemmer av Europarådet etter at Russland ble utestengt i 2022?|46
-Hvor mange land er medlemmer av OECD etter at Costa Rica kom med i 2021?|38
 Hvor mange land er helt omringet av Sør-Afrika?|1
 Hvor mange land grenser til Kaspihavet?|5
 Hvor mange land renner Donau gjennom eller langs?|10
@@ -452,6 +434,37 @@ Omtrent hvor mange prosent av verdens befolkning bor i Afrika?|19
 Omtrent hvor mange prosent av verdens befolkning bor i Europa?|9
 Omtrent hvor mange prosent av verdens befolkning bor i byer?|58
 Omtrent hvor mange prosent av regnskogen i Amazonas ligger i Brasil?|60
+Hvilket nummer var Alaska i rekken av delstater som ble med i USA?|49
+Omtrent hvor mange kilometer langt er Bodensjøen?|63
+Omtrent hvor mange kilometer lang er Loch Ness, avrundet?|36
+Omtrent hvor mange kilometer lang er øya Manhattan?|22
+Omtrent hvor mange kilometer lang er Liechtenstein fra nord til sør?|25
+Hvor mange øyer hører til den greske øygruppen Dodekanesene, etter navnet?|12
+Hvor mange hoveddeler (atoller) er Maldivene naturlig delt i, omtrent?|26
+Hvor mange store øyer regnes som Hawaiis hovedøyer?|8
+Hvor mange bebodde øyer er det blant Kanariøyenes hovedøyer, medregnet La Graciosa?|8
+Hvor mange øyer har Færøyene?|18
+Hvor mange tårn har Tower Bridge?|2
+Hvor mange høyder er Roma etter tradisjonen bygd på?|7
+@Allmennkunnskap|samfunn
+Hvor mange stjerner er det i det kinesiske flagget?|5
+Hvor mange stjerner er det i det australske flagget?|6
+Hvor mange stjerner er det i det newzealandske flagget?|4
+Hvor mange stjerner er det i delstaten Alaskas flagg?|8
+Hvor mange eiker har hjulet i det indiske flagget?|24
+Hvor mange striper har flagget til Malaysia?|14
+Hvor mange striper har det greske flagget?|9
+Hvor mange stråler har sola i flagget til Argentina?|32
+Hvor mange takker har lønnebladet i Canadas flagg?|11
+Hvor mange faste medlemmer har FNs sikkerhetsråd?|5
+Hvor mange medlemsland har FNs sikkerhetsråd til sammen?|15
+Hvor mange land bruker euro som medlem av eurosonen etter at Bulgaria kom med i 2026?|21
+Hvor mange land var med på å stifte NATO i 1949?|12
+Hvor mange land var med på å stifte EU-forløperen EF i 1957?|6
+Hvor mange land er med i Den arabiske liga?|22
+Hvor mange land er med i Samveldet av nasjoner?|56
+Hvor mange land er medlemmer av Europarådet etter at Russland ble utestengt i 2022?|46
+Hvor mange land er medlemmer av OECD etter at Costa Rica kom med i 2021?|38
 Hvor mange år gammel må man være for å kjøpe alkohol i USA?|21
 Hvor gammel må man være for å stille til valg i Senatet i USA?|30
 Hvor gammel må man være for å stille til valg i Representantenes hus i USA?|25
@@ -468,19 +481,7 @@ Hvilket nummer i rekken av USAs presidenter var Richard Nixon?|37
 Hvilket nummer i rekken av USAs presidenter var Ronald Reagan?|40
 Hvilket nummer i rekken av USAs presidenter var Franklin D. Roosevelt?|32
 Hvilket nummer i rekken av USAs presidenter var Bill Clinton?|42
-Hvilket nummer var Alaska i rekken av delstater som ble med i USA?|49
 Hvilket nummer har den kjente veien «Route» gjennom USA?|66
-Omtrent hvor mange kilometer langt er Bodensjøen?|63
-Omtrent hvor mange kilometer lang er Loch Ness, avrundet?|36
-Omtrent hvor mange kilometer lang er øya Manhattan?|22
-Omtrent hvor mange kilometer lang er Liechtenstein fra nord til sør?|25
-Hvor mange øyer hører til den greske øygruppen Dodekanesene, etter navnet?|12
-Hvor mange hoveddeler (atoller) er Maldivene naturlig delt i, omtrent?|26
-Hvor mange store øyer regnes som Hawaiis hovedøyer?|8
-Hvor mange bebodde øyer er det blant Kanariøyenes hovedøyer, medregnet La Graciosa?|8
-Hvor mange øyer har Færøyene?|18
-Hvor mange tårn har Tower Bridge?|2
-Hvor mange høyder er Roma etter tradisjonen bygd på?|7
 @Historie|histfakta
 Hvor mange år varte hundreårskrigen lenger enn 100 år?|16|1337 til 1453.
 Hvor mange år varte trettiårskrigen?|30
@@ -936,3 +937,55 @@ Hvor mange kilobyte arbeidsminne hadde datamaskinen om bord på Apollo 11?|4
 Hvor mange gigahertz-bånd bruker nyere Wi-Fi 6E og Wi-Fi 7?|3
 Hvor mange gigabyte lagring hadde den første iPoden som kom i salg?|5
 Hvor mange megapiksler hadde kameraet på den første iPhonen?|2
+@Allmennkunnskap|allmenn
+Hvor mange artikler har FNs barnekonvensjon?|54
+Hvor mange artikler har FNs verdenserklæring om menneskerettigheter fra 1948?|30
+Hvor mange bærekraftsmål har FN satt opp for verden fram mot 2030?|17
+Hvor mange offisielle språk har FN?|6
+Hvor mange av de 15 landene i FNs sikkerhetsråd må stemme ja for at et vedtak skal gå gjennom?|9
+Hvor gammel er man når man ikke lenger regnes som barn i FNs barnekonvensjon?|18
+Hvor mange offisielle språk har EU?|24
+Hvor mange land er med i Schengen-samarbeidet, der man reiser uten vanlig grensekontroll?|29
+Hvor mange land i verden har atomvåpen?|9
+Hvor mange land er med i G7, gruppen av rike industriland?|7
+Hvor mange land er medlemmer av G20, når EU og Den afrikanske union ikke regnes med?|19
+Hvor mange grunnprinsipper har Røde Kors?|7
+Hvor mange ulike nobelpriser deles ut hvert år, når økonomiprisen regnes med?|6
+Hvor mange personer kan høyst dele én nobelpris?|3
+Hvor mange brystkompresjoner skal du ta før du blåser inn luft to ganger, når du gir hjerte- og lungeredning til en voksen?|30
+Hvor mange brystkompresjoner i minuttet skal du minst holde når du gir hjerte- og lungeredning?|100
+Hvor mange kuldegrader bør det minst være i en fryser?|18
+Hvor mange ulike norske mynter kan man betale med i dag?|4
+Hvor mange ulike norske sedler kan man betale med i dag?|5
+Hvor mange ulike euromynter finnes det, når både cent og euro telles?|8
+Hvor mange cent er en amerikansk «quarter» verdt?|25
+Hvor mange cent er en amerikansk «dime» verdt?|10
+Hvor mange ganger kan fredag den 13. høyst falle i ett og samme år?|3
+Hvor mange dyr er det i den kinesiske dyrekretsen, der hvert år har sitt dyr?|12
+Hvor mange perler er det på en vanlig katolsk rosenkrans?|59
+Hvor mange plager ble Egypt rammet av i Bibelen før Moses fikk føre folket ut?|10
+Hvor mange dødssynder er det i den kristne tradisjonen?|7
+Hvor mange ledd har buddhismens vei til å bli fri fra lidelse?|8
+Hvor mange bein har Odins hest Sleipner?|8
+Hvor mange verdener er det i den norrøne mytologien?|9
+Hvor mange store oppgaver måtte helten Herakles (Herkules) løse i de greske mytene?|12
+Hvor mange muser, gudinnene for kunst og vitenskap, er det i gresk mytologi?|9
+Hvor mange bud har Janteloven?|10
+Hvilket husnummer har den britiske statsministeren i Downing Street i London?|10
+Hvor mange presidenter er hogd inn i fjellet Mount Rushmore i USA?|4
+Hvilket forsøk viser tallet i navnet på smøreoljen WD-40?|40
+Hvor gamle var Jimi Hendrix, Janis Joplin, Kurt Cobain og Amy Winehouse da de døde?|27
+Hva er svaret på det store spørsmålet om livet, universet og alt mulig i «Haikerens guide til galaksen»?|42
+Hvilket nummer har det hemmelige militærområdet i Nevada som mange forbinder med ufoer?|51
+Hvilken artikkel i NATO-avtalen sier at et angrep på ett land er et angrep på alle?|5
+Hvilken paragraf i Grunnloven handler om ytringsfriheten?|100
+@Geografi|geografi
+Hvor mange land i verden har ingen kyst mot havet?|44
+Hvor mange land i Afrika har ingen kyst mot havet?|16
+Hvor mange land har bare naboland som selv mangler kyst mot havet?|2
+Hvor mange land ligger i Mellom-Amerika, mellom Mexico og Colombia?|7
+Omtrent hvor mange kvadratkilometer stort er San Marino?|61
+Hvor mange land regnes som baltiske land?|3
+Hvor mange land regnes som nordiske land?|5
+Hvilken breddegrad ligger Nordpolen på?|90
+Hvor mange lengdegrader dreier jorda på én time?|15

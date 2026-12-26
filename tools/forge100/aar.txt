@@ -820,7 +820,7 @@ ble Lionel Messi født=1987
 ble Cristiano Ronaldo født=1985
 ble Marit Bjørgen født=1980
 ble Bjørn Dæhlie født=1967
-@Verden|selvst|Når ble {} selvstendig?
+@Historie|selvst|Når ble {} selvstendig?
 Haiti=1804
 Hellas erklært under oppstanden mot osmanene=1821
 Brasil=1822
@@ -869,7 +869,7 @@ Eritrea=1993
 Montenegro fra Serbia=2006
 Kosovo erklært=2008
 Sør-Sudan=2011
-@Verden|eunato|Når ble {}?
+@Allmennkunnskap|eunato|Når ble {}?
 Danmark med i EF=1973
 Storbritannia med i EF=1973
 Hellas med i EF=1981

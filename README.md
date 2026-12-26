@@ -35,9 +35,15 @@ Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live
 
 `live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior og ForgeRumble. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
+**Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
+
 ## Spørsmålene i Forge0-100
 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.
+
+Skal bare ordlyden på et spørsmål endres, legges linja `gammel tekst|ny tekst` i `omskrevet.txt`. Kildefilene beholder den gamle teksten. Den er nøkkelen i lista over brukte spørsmål (`OMSKREVET` i `live/bank.js`, brukt av `live/brukt.js`), så et spørsmål som er brukt, ikke kommer på nytt med nye ord. Spillerne ser bare selve spørsmålet, uten bilde: skriv inn det de trenger for å forstå hva som telles.
+
+Kategorien Verden ble 26.12.2026 delt i Geografi og Allmennkunnskap (Bjørns ønske). Allmennkunnskap er samfunn, organisasjoner, tro, skikker og uttrykk. Kategoriene i menyene kommer fra spørsmålene og trenger ingen egen liste.
 
 Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og `niva.txt` overstyrer enkeltspørsmål. Trekningen i `index.html` (`draw1`) gir hvert spørsmål en vekt = nivå × tommel opp/ned × variasjon.
 
@@ -60,6 +66,8 @@ Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*
 `live/quiz-tv.html` er skjermen og `live/quiz.html` er mobilen: fire svar, med A, B, C og D, farge og smieikon. Rommene, reglene i databasen og `felles.js` er de samme som i Forge0-100, og mobilen svarer med 0 til 3 i `a.v`. Rommet har `s.spill = 'quiz'`. `live/index.html` sender koden videre til `live/<spill>.html`, så én kodeside virker for alle spillene.
 
 Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
+
+Innhentingsbonusen (`innhenting` i `quizfelles.js`, bryteren `opt.hent`, på fra start, også i ForgeJunior på TV) gir den som ligger i nederste halvdel 50, 100 eller 150 ekstra for to, tre eller flere rette på rad. Den er aldri mer enn halve avstanden til den som leder, så den gir aldri ledelsen alene. `regn()` regner den ut fra stillingen før hvert spørsmål, så en retting flytter den riktig. Hvor fort hver spiller svarte (`p.od`), gir både tidsbonusen, kolonnen «Svarte» på TV-en og forklaringen på mobilen (`forklar`). Endrer noen svaret, teller det siste. Test: `quiz-hent`.
 
 `live/quiz-solo.html` er ForgeQuiz for én spiller på én mobil, uten TV og uten nett. Hvert tredje ordspørsmål (`forSolo` i `quizfelles.js`) er satt av til solospillet og vises aldri på TV, og solospillet skriver aldri til den felles listen over brukte spørsmål. Rekorder, valg og en påbegynt runde ligger i `forgequiz.v1` på mobilen. En flis på forsiden får knappen «Alene på mobilen» med `data-solo="adresse"`, og filene som skal virke uten nett, står i `SOLO` i `tools/pwa.py`.
 
@@ -105,6 +113,7 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 - `eier` = uid-en til den som godkjenner. Settes for hånd i Firebase-konsollen.
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
+- Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
 

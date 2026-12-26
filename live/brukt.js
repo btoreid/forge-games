@@ -1,8 +1,9 @@
 /* Hvilke spørsmål som er brukt. Listen er felles for alle rom og alle live-spill og ligger i databasen under brukt/<id> = tidspunkt.
    Bruk: const B = Brukt(N, 'gammel nøkkel i localStorage'); await B.hent() før en runde trekkes, B.velg(liste) gir de ubrukte, B.merk(q) når spørsmålet vises.
-   id er en hash av spørsmålsteksten, så nye spørsmål forskyver ingenting, og samme tekst i to spill regnes som ett spørsmål. */
+   id er en hash av spørsmålsteksten, så nye spørsmål forskyver ingenting, og samme tekst i to spill regnes som ett spørsmål.
+   Er et spørsmål skrevet om, brukes den gamle teksten (OMSKREVET i bank.js), så det ikke kommer på nytt. */
 'use strict';
-const QID = {}, qid = t => QID[t] ??= (() => { let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677) }
+const QID = {}, qid = t => QID[t] ??= (() => { if (typeof OMSKREVET !== 'undefined') t = OMSKREVET[t] || t; let a = 0xdeadbeef, b = 0x41c6ce57; for (let i = 0; i < t.length; i++) { const c = t.charCodeAt(i); a = Math.imul(a ^ c, 2654435761); b = Math.imul(b ^ c, 1597334677) }
   a = Math.imul(a ^ a >>> 16, 2246822507) ^ Math.imul(b ^ b >>> 13, 3266489909); b = Math.imul(b ^ b >>> 16, 2246822507) ^ Math.imul(a ^ a >>> 13, 3266489909); return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36).padStart(11, '0') })();
 function Brukt(N, gammel) {
   const K = 'forge.live.sett', L = les(K, {}); let ko = les(K + '.ko', []), sender = null, henter = null;

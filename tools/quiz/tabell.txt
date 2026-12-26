@@ -1,6 +1,6 @@
 # Tabeller som blir til flere spørsmål. @kategori|nivå|spørsmål med {}|forklaring med {} og {=} (kan være tom), så én linje per gruppe:
 # navn=svar; navn=svar … De gale svarene hentes fra samme linje, så de blir troverdige. * foran navnet gjør spørsmålet ett nivå vanskeligere.
-@Verden|1|Hva er hovedstaden i {}?|
+@Geografi|1|Hva er hovedstaden i {}?|
 Norge=Oslo; Sverige=Stockholm; Danmark=København; Finland=Helsingfors; Island=Reykjavik; Estland=Tallinn; *Latvia=Riga; *Litauen=Vilnius
 Tyskland=Berlin; Østerrike=Wien; Nederland=Amsterdam; Belgia=Brussel; Polen=Warszawa; Tsjekkia=Praha; Ungarn=Budapest; *Sveits=Bern; *Slovakia=Bratislava
 Spania=Madrid; Portugal=Lisboa; Italia=Roma; Hellas=Athen; Kroatia=Zagreb; *Slovenia=Ljubljana; *Serbia=Beograd; *Bulgaria=Sofia; *Romania=Bucuresti; *Albania=Tirana

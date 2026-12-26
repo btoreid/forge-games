@@ -1,5 +1,5 @@
 # laget av datasett (world-countries, city-timezones, periodic-table)
-@Verden|naboland
+@Geografi|naboland
 Hvor mange land grenser Argentina til på land?|5
 Hvor mange land grenser Østerrike til på land?|8
 Hvor mange land grenser Belgia til på land?|4
@@ -45,7 +45,7 @@ Hvor mange land grenser Paraguay til på land?|3
 Hvor mange land grenser Mali til på land?|7
 Hvor mange land grenser Laos til på land?|5
 Hvor mange land grenser Nepal til på land?|2
-@Verden|landkode
+@Allmennkunnskap|landkode
 Hvilken landkode har Sverige på telefonen?|46
 Hvilken landkode har Danmark på telefonen?|45
 Hvilken landkode har Storbritannia på telefonen?|44
@@ -72,7 +72,7 @@ Hvilken landkode har Brasil på telefonen?|55
 Hvilken landkode har Argentina på telefonen?|54
 Hvilken landkode har Mexico på telefonen?|52
 Hvilken landkode har Ungarn på telefonen?|36
-@Verden|breddegrad
+@Geografi|breddegrad
 Omtrent hvor mange grader nord for ekvator ligger Oslo?|60
 Omtrent hvor mange grader nord for ekvator ligger Stockholm?|59
 Omtrent hvor mange grader nord for ekvator ligger København?|56

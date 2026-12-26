@@ -64,18 +64,12 @@ Hvor mange medaljer vant Norge i vinter-OL på Lillehammer?|26
 Hvor mange medaljer vant Norge i vinter-OL i 2018?|39
 Hvor mange gull vant Norge i vinter-OL i 2022?|16
 Hvor gammel var kong Harald da han ble konge i januar 1991?|53|Han fylte 54 måneden etter.
-@Verden|landkode
+@Allmennkunnskap|landkode
 Hvilken landkode har Norge på telefonen?|47
 Hvilken landkode har Japan på telefonen?|81
 Hvilken landkode har Frankrike på telefonen?|33
-@Verden|verdenfakta
+@Geografi|verdenfakta
 Hvor mange delstater har USA?|50
-Hvor mange striper har USAs flagg?|13
-Hvor mange land er med i EU?|27
-Hvor mange stjerner er det i EU-flagget?|12
-Hvor mange land er med i NATO?|32
-Hvor mange av FNs medlemsland ligger i Afrika?|54
-Hvor mange land var med da FN ble stiftet?|51
 Hvor mange delstater har Tyskland?|16
 Hvor mange kantoner har Sveits?|26
 Hvor mange prefekturer har Japan?|47
@@ -87,10 +81,17 @@ Hvor mange meter høy er Frihetsgudinnen, uten sokkelen?|46
 Hvor mange stråler er det på kronen til Frihetsgudinnen?|7
 Omtrent hvor mange kilometer lang er Panamakanalen?|82
 Omtrent hvor mange kilometer lang er tunnelen under Den engelske kanal?|50
-Hvor mange stjerner er det i Brasils flagg?|27
 Omtrent hvor mange prosent av verdens befolkning bor nord for ekvator?|88
+@Allmennkunnskap|samfunn
+Hvor mange striper har USAs flagg?|13
+Hvor mange land er med i EU?|27
+Hvor mange stjerner er det i EU-flagget?|12
+Hvor mange land er med i NATO?|32
+Hvor mange av FNs medlemsland ligger i Afrika?|54
+Hvor mange land var med da FN ble stiftet?|51
+Hvor mange stjerner er det i Brasils flagg?|27
 Hvor gammel må man minst være for å bli president i USA?|35
-@Verden|naboland
+@Geografi|naboland
 Hvor mange land grenser Tyskland til?|9
 Hvor mange land grenser Russland til på land?|14|Medregnet Kaliningrads grenser til Polen og Litauen.
 @Historie|histfakta

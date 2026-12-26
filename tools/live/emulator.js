@@ -3,7 +3,7 @@
 const http = require('http'), fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const rot = path.join(__dirname, '../..'), mappe = process.argv[2], jar = fs.readdirSync(mappe).find(f => /^firebase-database.*jar$/.test(f));
 const j = spawn('java', ['-jar', path.join(mappe, jar), '--port', '9000', '--host', '127.0.0.1'], { stdio: 'ignore' });
-const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url'), tok = u => { const t = Date.now() / 1000 | 0; return `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: u, user_id: u, ...(u[0] === 'g' ? { email: u.slice(1) + '@test.no' } : {}), iat: t, auth_time: t, exp: t + 3600, aud: 'forge', iss: 'https://securetoken.google.com/forge', firebase: { sign_in_provider: u[0] === 'g' ? 'google.com' : 'anonymous', identities: {} }, provider_id: u[0] === 'g' ? 'google.com' : 'anonymous' })}.` };
+const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url'), tok = u => { const t = Date.now() / 1000 | 0; return `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: u, user_id: u, ...(u[0] === 'g' ? { email: u.slice(1) + '@test.no', name: 'Test ' + u.slice(1) } : {}), iat: t, auth_time: t, exp: t + 3600, aud: 'forge', iss: 'https://securetoken.google.com/forge', firebase: { sign_in_provider: u[0] === 'g' ? 'google.com' : 'anonymous', identities: {} }, provider_id: u[0] === 'g' ? 'google.com' : 'anonymous' })}.` };
 const cors = { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*' }; let n = 0;
 const a = http.createServer((q, s) => { let d = ''; q.on('data', x => d += x).on('end', () => { if (q.method === 'OPTIONS') { s.writeHead(204, cors); return s.end() }
   /* Google-konto: brukeren er g + navnet i e-postadressen i det liksom-id_token testen lager */
