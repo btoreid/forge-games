@@ -2,7 +2,7 @@
    Plata ligger rundt (0,0) og er omtrent 100 enheter fra midten til kanten. Bare TV-en regner ut støtene. */
 'use strict';
 const Rumble = (() => {
-const TAU = Math.PI * 2, MU = 65, MAKS = 105, KRYMP = [1, .92, .84, .76, .67, .57, .46], HR = 46; // MAKS = lengste støt, HR = hvor langt hammerslaget når
+const TAU = Math.PI * 2, MU = 65, MAKS = 105, KRYMP = [1, .92, .84, .76, .67, .57, .46], HR = 34, SLAG = 65, HT = .3; // MAKS = lengste støt, HR = hvor langt hammerslaget når, SLAG = hvor hardt, HT = når det treffer
 const polar = (f, n = 96) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, r = f(a); return [r * Math.cos(a), r * Math.sin(a)] });
 const naglar = (n, r, s, a0 = 0) => Array.from({ length: n }, (_, i) => ({ x: r * Math.cos(a0 + i / n * TAU), y: r * Math.sin(a0 + i / n * TAU), r: s }));
 const firkant = (a, b, e = 6) => t => (Math.abs(Math.cos(t) / a) ** e + Math.abs(Math.sin(t) / b) ** e) ** (-1 / e);
@@ -27,7 +27,7 @@ const VRIER = [
   { id: 'vind', navn: 'Vind', om: 'Alt som er i fart, blåser samme vei som pilene.' },
   { id: 'dusor', navn: 'Dusør', om: '+5 til den som dytter ut lederen.' },
   { id: 'kjempe', navn: 'Kjempen', om: 'Den som ligger sist, er blitt kjempestor.' },
-  { id: 'storhammer', navn: 'Storhammer', om: 'Hammeren når mye lenger.' },
+  { id: 'storhammer', navn: 'Storhammer', om: 'Hammeren når mye lenger.', hr: 58 },
 ];
 const vri = id => VRIER.find(v => v.id === id);
 const plate = id => PLATER.find(p => p.id === id) || PLATER[0];
@@ -52,15 +52,20 @@ function plasser(p, s, n, r, opptatt = []) {
   return ut;
 }
 
+/* Farten hammeren gir en smed: d = avstand fra slaget, m = tyngden */
+const slagFart = (d, r, hr, m) => SLAG * Math.max(.35, 1 - Math.max(0, d - r) / hr) / Math.max(.8, m);
+/* Hvor hver smed i ringen dyttes hvis hammeren slår i x, y: [[fra x, fra y, til x, til y], …]. Bare til å vise mens man sikter */
+const slagPiler = (p, L, x, y, hr) => L.flatMap(q => { let dx = q.x - x, dy = q.y - y, d = Math.hypot(dx, dy); if (d > hr + q.r) return []; const v = slagFart(d, q.r, hr, (q.r / 9) ** 2); if (d < 1) { dx = q.x || 1; dy = q.y; d = Math.hypot(dx, dy) } const l = q.r + 11 + v * v / 2 / (p.mu || MU); dx /= d; dy /= d; return [[q.x + dx * q.r, q.y + dy * q.r, q.x + dx * l, q.y + dy * l]] });
 /* Et støt. pk: [{id,x,y,r,sikt}], sikt = {m:'dytt',a,l} | {m:'fast'} | null. slag: [{id,x,y}].
    src følger dyttet: treffer A B og B dytter C ut, er det A som får æren. */
 function stoet(p, s, pk, malm, slag = [], v = {}) { // v: vind = retning, hr = hvor langt hammeren når
   const K = pk.map(q => { const f = q.sikt?.m === 'fast', d = q.sikt?.m === 'dytt', v = d ? Math.sqrt(2 * MU * q.sikt.l) : 0; return { id: q.id, x: q.x, y: q.y, r: q.r, m: (q.r / 9) ** 2 * (f ? 3 : 1) * (q.barn ? 1.1 : 1), fast: f, vx: d ? v * Math.cos(q.sikt.a) : 0, vy: d ? v * Math.sin(q.sikt.a) : 0, src: q.id, ute: false } });
   const M = malm.map((m, i) => ({ x: m[0], y: m[1], i, tatt: false })), N = naglene(p, s), mu = p.mu || MU, blas = v.vind, S = { K, M, t: 0, ferdig: false, step };
-  const hr = v.hr || HR, styrke = 105 / Math.sqrt(Math.max(1, slag.length / 2));
-  for (const h of slag) for (const q of K) { let dx = q.x - h.x, dy = q.y - h.y, d = Math.hypot(dx, dy); if (d > hr + q.r) continue; if (d < 1) { dx = q.x || 1; dy = q.y; d = Math.hypot(dx, dy) } const v = styrke * Math.max(.35, 1 - Math.max(0, d - q.r) / hr) / Math.max(.8, q.m); q.vx += dx / d * v; q.vy += dy / d * v; q.src = h.id }
+  const hr = v.hr || HR; let igjen = [...slag];
+  /* Hammeren treffer mens alle glir (HT sekunder ut i støtet), så det er lov å komme seg unna. Sterkest i midten, svakt ute ved ringen */
+  const slaa = h => { const treff = []; for (const q of K) { if (q.ute) continue; let dx = q.x - h.x, dy = q.y - h.y, d = Math.hypot(dx, dy); if (d > hr + q.r) continue; if (d < 1) { dx = q.x || 1; dy = q.y; d = Math.hypot(dx, dy) } const v = slagFart(Math.hypot(q.x - h.x, q.y - h.y), q.r, hr, q.m); if (v > Math.hypot(q.vx, q.vy) * .5) q.src = h.id; q.vx += dx / d * v; q.vy += dy / d * v; treff.push(q.id) } return { e: 'hammer', id: h.id, x: h.x, y: h.y, treff } };
   function step(dt) {
-    const E = []; S.t += dt; let fart = false;
+    const E = []; S.t += dt; let fart = false; if (igjen.length && S.t >= HT) { E.push(...igjen.map(slaa)); igjen = []; fart = true }
     for (const q of K) {
       if (q.ute) continue; let v = Math.hypot(q.vx, q.vy); if (!v) continue;
       if (p.magnet) { const d = Math.hypot(q.x, q.y); if (d > 14) { const g = 34 * dt; q.vx -= q.x / d * g; q.vy -= q.y / d * g; v = Math.hypot(q.vx, q.vy) } }
@@ -75,7 +80,7 @@ function stoet(p, s, pk, malm, slag = [], v = {}) { // v: vind = retning, hr = h
         const va = a.vx * nx + a.vy * ny, vb = b.vx * nx + b.vy * ny, rel = va - vb; if (rel <= 0) continue; const J = 1.55 * rel / sum; a.vx -= J * ma * nx; a.vy -= J * ma * ny; b.vx += J * mb * nx; b.vy += J * mb * ny; fart = true;
         if (rel > 4) { const sa = a.src, sb = b.src; if (va > -vb) b.src = sa; else a.src = sb } if (rel > 6) E.push({ e: 'smell', x: a.x + nx * a.r, y: a.y + ny * a.r, v: rel }) } }
     for (const q of K) { if (q.ute) continue; for (const m of M) if (!m.tatt && Math.hypot(m.x - q.x, m.y - q.y) < q.r + 4) { m.tatt = true; E.push({ e: 'malm', id: q.id, x: m.x, y: m.y }) } if (!paa(p, s, q.x, q.y)) { q.ute = true; q.t = S.t; E.push({ e: 'ut', id: q.id, av: q.src === q.id ? null : q.src, x: q.x, y: q.y }) } }
-    S.ferdig = !fart || S.t > 9; return E;
+    S.ferdig = !fart && !igjen.length || S.t > 9; return E;
   }
   return S;
 }
@@ -160,6 +165,6 @@ function tegnHammer(c, x, y, z = 1, farge = '#F9A800', lft = 0, hr = HR) { // lf
   c.save(); c.translate(x, y); c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, hr, 0, TAU); c.fillStyle = farge + '22'; c.fill(); c.setLineDash([4, 3]); c.lineWidth = 1.1; c.strokeStyle = farge; c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
   c.scale(z, z); c.translate(0, -lft * 26); c.rotate(-lft * .5); c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.fillStyle = farge; c.beginPath(); c.rect(-8, -13, 16, 13); c.fill(); c.stroke(); c.fillStyle = '#6b4a2a'; c.beginPath(); c.rect(8, -9, 19, 5); c.fill(); c.stroke(); c.restore();
 }
-return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, spor, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, TAU };
+return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, spor, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, HT, slagPiler, TAU };
 })();
 if (typeof module !== 'undefined') module.exports = Rumble;
