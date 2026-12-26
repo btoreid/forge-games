@@ -75,7 +75,7 @@ p.write_text(h, encoding='utf-8')
 # figurene bak «i»-knappen (kart, periodesystem, tidslinje) hentes fra index.html, så TV-en tegner dem likt
 kode = re.search(r'const NAMN=new Intl.*?\n  return\'\'}\n', h, re.S).group(0)
 (ROOT / 'live/figur.js').write_text('/* Laget av tools/forge100/bygg.py fra index.html */\nconst figur=(()=>{let S;const LAND=' + json.dumps(LAND, separators=(',', ':')) + ';\nconst year=q=>{const m=q.y&&q.n.match(/\\d{3,4}/);return m?m[0]:\'\'},byQ=t=>BANK.find(b=>b.q===t);\n' + kode + 'return(q,qs,used)=>{S={qs,used};return figur(q)}})();\n', encoding='utf-8')
-css = [l for l in h.split('\n') if re.match(r'#nhWhy (svg|\.(kart|per|hun|ter|liv|tid))\b', l)]; assert len(css) >= 9
+css = [l for l in h.split('\n') if re.match(r'#nhWhy (svg|\.(kart|per|kake|ter|liv|tid))\b', l)]; assert len(css) >= 9
 (ROOT / 'live/figur.css').write_text('/* Laget av tools/forge100/bygg.py fra index.html */\n' + '\n'.join(css).replace('#nhWhy', '.fig') + '\n', encoding='utf-8')
 from collections import Counter
 print(len(rows), 'spørsmål,', sum(r[5] for r in rows), 'årstall'); print(Counter(r[0] for r in rows))

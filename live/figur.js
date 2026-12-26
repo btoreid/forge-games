@@ -22,7 +22,7 @@ function figur(q){const v=q.v||'',t=v[0],r=v.slice(1);
   if(t==='N'||t==='V'){const[k,...n]=r.split(';'),b=storst(k);if(!b)return'';return kart(rom(boks(b),(b=>b[2]-b[0]>900)(boks(b))?1.25:t==='N'?1.7:2.4,k==='LU'?32:60),k,n,[])}
   if(t==='B'){const p=punkt(r);return kart([-1700,-780,1800,580],'','',[p],(X,Y)=>`<path d="M0 ${Y(0)}H400" class="ek"/><path d="M0 ${Y(-p[1]*10)}H400" class="br"/><text x="6" y="${Y(0)-4}" class="ekt">Ekvator</text>`)}
   if(t==='K'){const[s,m]=r.split('*'),p=s.split('~').map(punkt),b=boks(p.map(x=>[x[2]*10,-x[1]*10]));return kart(rom(b,2,p.length>1?50:+m*10||200),'','',p)}
-  if(t==='P')return`<div class="hun" role="img" aria-label="${q.a} av 100 ruter er fylt">${Array.from({length:100},(_,i)=>`<i${i<q.a?' class="on"':''}></i>`).join('')}</div>`;
+  if(t==='P'){const v=q.a/50*Math.PI,x=60+56*Math.sin(v),y=60-56*Math.cos(v);return`<svg class="kake" viewBox="0 0 120 120" role="img" aria-label="Kakediagram som viser ${q.a} prosent"><circle cx="60" cy="60" r="56"/>${q.a>99?'<circle class="on" cx="60" cy="60" r="56"/>':`<path class="on" d="M60 60V4A56 56 0 ${q.a>50?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)}z"/>`}</svg>`}
   if(t==='A'){let s='';for(let z=1;z<=118;z++){let c,o;if(z===1||z===2){o=0;c=z===1?0:17}else if(z<=18){o=z<=10?1:2;c=z-(z<=10?3:11);if(c>1)c+=10}else if(z<=54){o=z<=36?3:4;c=z-(z<=36?19:37)}else{o=z<=86?5:6;c=z-(z<=86?55:87);if(c>=2&&c<=16){o+=2.4}else if(c>16)c-=14}
       s+=`<rect x="${c*22+3}" y="${o*22+2}" width="20" height="20" rx="3"${z===q.a?' class="on"':''}/>`;if(z===q.a)s+=`<text x="${c*22+13}" y="${o*22+17}" text-anchor="middle">${esc(r)}</text>`}
     return`<svg class="per" viewBox="0 0 400 209" role="img" aria-label="Periodesystemet">${s}</svg>`}

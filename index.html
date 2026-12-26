@@ -1065,7 +1065,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 #nhWhy .kart text{paint-order:stroke;stroke:#101a22;stroke-width:3px;stroke-linejoin:round}#nhWhy .kart text.on{fill:#111;stroke:#F9A800}#nhWhy .kart circle{fill:#F9A800;stroke:#101a22;stroke-width:2}#nhWhy .kart text.pt{font-size:14px;font-weight:700}
 #nhWhy .kart path.ek{stroke:#8b9aa5;stroke-dasharray:4 4;fill:none}#nhWhy .kart path.br{stroke:#F9A800;stroke-width:1.5;fill:none}#nhWhy .kart text.ekt{fill:#b9c5cd}
 #nhWhy .per rect{fill:#3a3a3a}#nhWhy .per rect.on{fill:#F9A800}#nhWhy .per text{fill:#111;font-weight:900}#nhWhy .per{border-radius:0}
-#nhWhy .hun{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;width:min(100%,220px);margin:0 auto}#nhWhy .hun i{aspect-ratio:1;border-radius:3px;background:#3a3a3a}#nhWhy .hun .on{background:#F9A800}
+#nhWhy .kake{width:min(100%,220px);margin:0 auto;border-radius:0;fill:#3a3a3a}#nhWhy .kake .on{fill:#F9A800;stroke:#1a1a1a;stroke-width:1.5}
 #nhWhy .ter .bg{fill:#3a3a3a}#nhWhy .ter .fg{fill:#F9A800}#nhWhy .ter path{stroke:#9a9a96;stroke-width:2}#nhWhy .ter .on{font-size:19px;font-weight:900}
 #nhWhy .liv{display:flex;align-items:center;gap:10px}#nhWhy .liv span{flex:1;background:#F9A800;color:#111;font-weight:700;text-align:center;border-radius:8px;padding:8px}
 #nhWhy .tid{list-style:none;margin:0;padding:0 0 0 20px;position:relative}#nhWhy .tid::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:2px;background:#555}
@@ -1140,12 +1140,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.67">
+    <button type="button" class="tile" data-go="hundre" data-v="1.71">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.70 · 26.12.2026 00:56</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.71 · 26.12.2026 01:12</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -11511,7 +11511,7 @@ function figur(q){const v=q.v||'',t=v[0],r=v.slice(1);
   if(t==='N'||t==='V'){const[k,...n]=r.split(';'),b=storst(k);if(!b)return'';return kart(rom(boks(b),(b=>b[2]-b[0]>900)(boks(b))?1.25:t==='N'?1.7:2.4,k==='LU'?32:60),k,n,[])}
   if(t==='B'){const p=punkt(r);return kart([-1700,-780,1800,580],'','',[p],(X,Y)=>`<path d="M0 ${Y(0)}H400" class="ek"/><path d="M0 ${Y(-p[1]*10)}H400" class="br"/><text x="6" y="${Y(0)-4}" class="ekt">Ekvator</text>`)}
   if(t==='K'){const[s,m]=r.split('*'),p=s.split('~').map(punkt),b=boks(p.map(x=>[x[2]*10,-x[1]*10]));return kart(rom(b,2,p.length>1?50:+m*10||200),'','',p)}
-  if(t==='P')return`<div class="hun" role="img" aria-label="${q.a} av 100 ruter er fylt">${Array.from({length:100},(_,i)=>`<i${i<q.a?' class="on"':''}></i>`).join('')}</div>`;
+  if(t==='P'){const v=q.a/50*Math.PI,x=60+56*Math.sin(v),y=60-56*Math.cos(v);return`<svg class="kake" viewBox="0 0 120 120" role="img" aria-label="Kakediagram som viser ${q.a} prosent"><circle cx="60" cy="60" r="56"/>${q.a>99?'<circle class="on" cx="60" cy="60" r="56"/>':`<path class="on" d="M60 60V4A56 56 0 ${q.a>50?1:0} 1 ${x.toFixed(2)} ${y.toFixed(2)}z"/>`}</svg>`}
   if(t==='A'){let s='';for(let z=1;z<=118;z++){let c,o;if(z===1||z===2){o=0;c=z===1?0:17}else if(z<=18){o=z<=10?1:2;c=z-(z<=10?3:11);if(c>1)c+=10}else if(z<=54){o=z<=36?3:4;c=z-(z<=36?19:37)}else{o=z<=86?5:6;c=z-(z<=86?55:87);if(c>=2&&c<=16){o+=2.4}else if(c>16)c-=14}
       s+=`<rect x="${c*22+3}" y="${o*22+2}" width="20" height="20" rx="3"${z===q.a?' class="on"':''}/>`;if(z===q.a)s+=`<text x="${c*22+13}" y="${o*22+17}" text-anchor="middle">${esc(r)}</text>`}
     return`<svg class="per" viewBox="0 0 400 209" role="img" aria-label="Periodesystemet">${s}</svg>`}
