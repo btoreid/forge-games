@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = '3cdfb5a184';
+const VERSION = 'ec2d96d5d9';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -21,6 +21,8 @@ const FILES = [
   'icons/maskable-512.png',
   'live/quiz-solo.html',
   'live/config.js',
+  'live/versjon.js',
+  'live/oppdater.js',
   'live/felles.js',
   'live/meny.js',
   'live/meny.css',
@@ -46,7 +48,7 @@ const FILES = [
   'live/qr.js'
 ];
 const BILDER = 'forge-bilder'; // bildene i ForgeQuiz blir liggende når spillet oppdateres
-const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/felles.js', 'live/meny.js', 'live/meny.css', 'live/logg.js', 'live/bytt.js', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizbilder.js', 'live/quizvalg.js', 'live/quizfelles.js', 'live/junior.html', 'live/juniorbank.js', 'live/juniorvalg.js', 'live/junior.webp', 'live/rumble-tv.html', 'live/rumble.js', 'live/rumble3d.js', 'live/rumble-alene.js', 'live/rumble-lyd.js', 'live/qr.js'];
+const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/versjon.js', 'live/oppdater.js', 'live/felles.js', 'live/meny.js', 'live/meny.css', 'live/logg.js', 'live/bytt.js', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizbilder.js', 'live/quizvalg.js', 'live/quizfelles.js', 'live/junior.html', 'live/juniorbank.js', 'live/juniorvalg.js', 'live/junior.webp', 'live/rumble-tv.html', 'live/rumble.js', 'live/rumble3d.js', 'live/rumble-alene.js', 'live/rumble-lyd.js', 'live/qr.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

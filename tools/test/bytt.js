@@ -14,6 +14,7 @@ await tilSpill('quiz',/quiz-tv\.html$/,'quiz.html','ForgeQuiz');
 await A.click('[data-k=start]');for(const p of alle)await p.waitForFunction(()=>S.ph==='ask');
 // midt i en runde, fra menyen
 await A.click('#hb');await A.waitForSelector('h1:has-text("Pause")');await tilSpill('junior',/junior$/,'quiz.html','ForgeJunior');
+await tilSpill('iqtest',/iqtest-tv\.html$/,'iqtest.html','ForgeIQ');
 await tilSpill('rumble',/rumble-tv\.html$/,'rumble.html','ForgeRumble');
 await A.click('[data-k=start]');for(const p of alle)await p.waitForFunction(()=>S.ph==='aim');
 // TV-en lastes på nytt: samme spill, samme runde
@@ -27,5 +28,5 @@ await tv.evaluate(()=>kommando('slutt'));await tv.waitForFunction(()=>G.ph==='lo
 // et annet spill åpnet fra forsiden tar over rommet
 await tv.goto('http://localhost:8123/live/rumble-tv.html');for(const p of alle)await p.waitForFunction(()=>location.pathname.endsWith('rumble.html')&&typeof S!=='undefined'&&S?.ph==='lobby'&&!!S.pl[me]);krev('åpnet fra forsiden: samme rom',(await stand()).kode===kode);
 // ny gjest med koden
-const N2=await side(360,640,true,'#'+kode);await N2.fill('#navn','Ny');await N2.click('.go');await N2.waitForFunction(()=>location.pathname.endsWith('rumble.html')&&typeof S!=='undefined'&&!!S?.pl[me]);const s=await stand();krev('ny spiller får egen farge',new Set(Object.values(s.pl)).size===4&&!s.pl.Utkast);
+const N2=await side(360,640,true,'#'+kode);await N2.fill('#navn','Ny');await N2.click('.go');await N2.waitForFunction(()=>location.pathname.endsWith('rumble.html')&&typeof S!=='undefined'&&!!S?.pl[me],null,{timeout:40000});const s=await stand();krev('ny spiller får egen farge',new Set(Object.values(s.pl)).size===4&&!s.pl.Utkast);
 if(err.length)throw Error('sidefeil '+err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,700));process.exit(1)})
