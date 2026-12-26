@@ -46,21 +46,19 @@ const rot = () => 'rooms/' + G.code;
 const gem = () => lagre(GK, { ...G, lagra: Date.now() });
 
 /* Trekning: har = spørsmål som allerede er med, n = antall til slutt. Høyst hvert tredje spørsmål har tall som svar. */
-const LVW = { easy: [1, .05, .002], mix: [1, 1, .6], hard: [.002, .12, 1] };
+const TVBANK = QBANK.filter(b => !forSolo(b)), SOLOQ = new Set(QBANK.filter(forSolo).map(b => b.q)), TALL = BANK.filter(b => !SOLOQ.has(b.q)); // noen få står i begge bankene
 function trekk(har = [], n = G.opt.n, ikke) {
-  const o = G.opt, ok = b => !o.off.includes(b.c) && b.q !== ikke && tommel[b.q] !== -1, ord = QBANK.filter(ok), tall = BANK.filter(ok), qs = [...har];
+  const o = G.opt, ok = b => !o.off.includes(b.c) && b.q !== ikke && tommel[b.q] !== -1, ord = TVBANK.filter(ok), tall = TALL.filter(ok), qs = [...har];
   while (qs.length < n) {
     const i = new Set(qs.map(b => b.id)), ledig = l => l.filter(b => !i.has(b.q)), nt = qs.filter(b => b.tall).length;
     let f = [], T = (nt + 1) * 3 <= n && Math.random() < .33 ? [tall, ord] : [ord, tall]; for (const l of T) if (!f.length) f = ledig(l).filter(b => !B.har(b.q));
     for (const l of T) if (!f.length) f = B.velg(ledig(l)); // alt er brukt, så de eldste kommer igjen
     if (!f.length) break;
-    const g = {}, k = {}; qs.forEach(b => { g[b.g] = (g[b.g] || 0) + 1; k[b.c] = (k[b.c] || 0) + 1 }); const st = {}; f.forEach(b => st[b.c] = (st[b.c] || 0) + 1);
-    const w = f.map(b => LVW[o.lvl][b.l - 1] * .08 ** (g[b.g] || 0) * .4 ** (k[b.c] || 0) * (tommel[b.q] ? 2 : 1) * (b.g === 'flagg' ? 10 : 1) / Math.sqrt(st[b.c])); let x = Math.random() * w.reduce((a, b) => a + b, 0), v = f[f.length - 1]; for (let j = 0; j < f.length; j++) if ((x -= w[j]) < 0) { v = f[j]; break }
-    qs.push({ ...VALG.lag(v, BANK), id: v.q });
+    const v = plukk(f, qs, o.lvl, tommel); qs.push({ ...VALG.lag(v, BANK), id: v.q });
   }
   return qs;
 }
-const nye = () => { const o = G.opt; return B.ledige([...QBANK, ...BANK].filter(b => !o.off.includes(b.c) && LVW[o.lvl][b.l - 1] >= .5 && tommel[b.q] !== -1)) };
+const nye = () => { const o = G.opt; return B.ledige([...TVBANK, ...TALL].filter(b => !o.off.includes(b.c) && LVW[o.lvl][b.l - 1] >= .5 && tommel[b.q] !== -1)) };
 const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
 const spillere = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p }));
 const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
@@ -97,7 +95,7 @@ function regn() {
   const m = G.ph === 'ask' || G.ph === 'lobby' ? G.i : G.i + 1;
   for (const p of Object.values(G.pl)) { p.pt = []; p.bn = []; p.rk = 0;
     for (let i = 0; i < m; i++) { const x = G.qs[i], v = p.sv?.[i]; if (v === undefined) continue; p.pt[i] = p.bn[i] = 0; if (x.strok) continue; if (v !== x.r) { p.rk = 0; continue }
-      p.rk++; if (x.rk) p.bn[i] = Math.min(50, (p.rk - 1) * 10); p.pt[i] = 100 + p.bn[i] + (x.f && p.od[i] != null ? Math.round(100 * (1 - Math.min(1, p.od[i] / x.t / 1000))) : 0); if (x.dob) { p.pt[i] *= 2; p.bn[i] *= 2 } } }
+      [p.pt[i], p.bn[i]] = poengFor(x, ++p.rk, p.od[i]) } }
 }
 /* Hopper over spørsmålet: et nytt kommer i stedet, og ingen får poeng */
 function hopp() { if (G.ph !== 'ask') return; const r = G.qs.filter((_, i) => i !== G.i), n = trekk(r, r.length + 1, q().id)[r.length]; G.h = (G.h || 0) + 1; G.pause = 0; if (n) G.qs[G.i] = n; else G.qs.splice(G.i, 1); if (G.i < G.qs.length) sporr(); else kommando('slutt') }
