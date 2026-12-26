@@ -50,7 +50,7 @@ FLAGG = [
     ('tr', 'Tyrkia', 1, r(0, 0, 60, 40, '#E30A17') + rund(21, 20, 10, '#fff') + rund(23.5, 20, 8, '#E30A17') + stjerne(34, 20, 5, '#fff', -90), ['Tunisia', 'Marokko', 'Pakistan'], ''),
     ('vn', 'Vietnam', 1, r(0, 0, 60, 40, '#DA251D') + stjerne(30, 20.5, 12, '#FF0'), ['Kina', 'Marokko', 'Thailand'], ''),
     ('cn', 'Kina', 1, r(0, 0, 60, 40, '#EE1C25') + stjerne(10, 10, 6, '#FF0') + stjerne(20, 4, 2, '#FF0', 23) + stjerne(24, 8, 2, '#FF0', 46) + stjerne(24, 14, 2, '#FF0', 70) + stjerne(20, 18, 2, '#FF0', 21), ['Vietnam', 'Japan', 'Mongolia'], ''),
-    ('jm', 'Jamaica', 2, r(0, 0, 60, 40, '#009B3A') + '<path fill="#000" d="M0 0L30 20L0 40zM60 0L30 20L60 40z"/><path stroke="#FED100" stroke-width="7" d="M0 0L60 40M60 0L0 40"/>', ['Sør-Afrika', 'Etiopia', 'Brasil'], 'Et av få flagg uten rødt, hvitt eller blått.'),
+    ('jm', 'Jamaica', 2, r(0, 0, 60, 40, '#009B3A') + '<path fill="#000" d="M0 0L30 20L0 40zM60 0L30 20L60 40z"/><path stroke="#FED100" stroke-width="7" d="M0 0L60 40M60 0L0 40"/>', ['Sør-Afrika', 'Etiopia', 'Brasil'], 'Det eneste flagget til et land uten rødt, hvitt eller blått.'),
     ('gb', 'Storbritannia', 1, UK, ['Australia', 'New Zealand', 'USA'], 'Det er korsene til England, Skottland og Irland lagt oppå hverandre.'),
     ('en', 'England', 2, r(0, 0, 60, 40, '#fff') + r(26, 0, 8, 40, '#CE1124') + r(0, 16, 60, 8, '#CE1124'), ['Danmark', 'Sveits', 'Skottland'], 'Det er korset til Sankt Georg.'),
     ('sc', 'Skottland', 2, r(0, 0, 60, 40, '#005EB8') + '<path stroke="#fff" stroke-width="8" d="M0 0L60 40M60 0L0 40"/>', ['Finland', 'Island', 'Wales'], 'Det er korset til Sankt Andreas.'),

@@ -46,7 +46,7 @@ function plasser(p, s, n, r, opptatt = []) {
   const ut = [], N = naglene(p, s), ok = (x, y) => { for (let a = 0; a < 8; a++) if (!paa(p, s, x + r * 1.5 * Math.cos(a * TAU / 8), y + r * 1.5 * Math.sin(a * TAU / 8))) return false; return N.every(b => Math.hypot(b.x - x, b.y - y) > b.r + r + 2) };
   for (let i = 0; i < n; i++) {
     let b = null, bd = -1;
-    for (let k = 0; k < 60; k++) { const x = (Math.random() * 2 - 1) * 98 * s, y = (Math.random() * 2 - 1) * 98 * s; if (!ok(x, y)) continue; const d = Math.min(999, ...[...ut, ...opptatt].map(q => Math.hypot(q[0] - x, q[1] - y))); if (d > bd) { bd = d; b = [x, y] } }
+    for (let k = 0; k < 60 || !b && k < 600; k++) { const x = (Math.random() * 2 - 1) * 98 * s, y = (Math.random() * 2 - 1) * 98 * s; if (!ok(x, y)) continue; const d = Math.min(999, ...[...ut, ...opptatt].map(q => Math.hypot(q[0] - x, q[1] - y))); if (d > bd) { bd = d; b = [x, y] } }
     if (b && (bd > r * 2.1 || !opptatt.length)) ut.push(b.map(v => Math.round(v * 10) / 10));
   }
   return ut;

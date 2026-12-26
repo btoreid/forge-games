@@ -19,6 +19,17 @@ Skriptet bytter Google Fonts mot fontene i `fonts/`, legger til manifest og serv
 
 Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. `pwa.py` setter det selv (`tools/spillversjon.py`), så «Versjon» nederst på forsiden må økes før `pwa.py` kjøres. Et nytt spill må legges inn i `SPILL`.
 
+## Nytt enspillerspill: det som er felles
+
+- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle.
+- **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
+- **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
+- **Dagens oppgave:** `forgeDag.reg('id', d => …)`. `d` er datoen, eller `null` for spillerens egen runde. De to lagres hver for seg. Lag brettet med `forgeDag.seed('id', d, lagBrett)`, så blir det likt for alle, og meld fra med `forgeDag.done('id', d, '3:12')`. Navnet på flisa står i `NAVN` i skriptet for dagens oppgaver.
+- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med i sikkerhetskopien. Lagre aldri HTML.
+- **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
+
+Tester: `enspiller`, `dag`, `kopi` og `forside`.
+
 ## Spørsmålene i Forge0-100
 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.
@@ -45,7 +56,7 @@ Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*
 
 Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
 
-Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året.
+Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året. `tools/quiz/kontrollert.txt` viser hvilke spørsmål som er slått opp, og hvor.
 
 Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsmål teller dobbelt, og spillet kan gå videre av seg selv (`dobbel` og `auto` i valgene). Klokka står når TV-en er uten nett, og mobilen sender et svar på nytt til det kommer fram.
 
@@ -54,6 +65,10 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 ## ForgeRumble på TV
 
 `live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres.
+
+## ForgeFrost
+
+Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøres i node), tegning og knapper i samme skript under «the view». Et nytt brett er en linje i `MAPS`: veien som punkter, siste punkt er smia. Plassene til våpnene regnes ut fra veien. `KM` sier hvor seig isen er på hvert brett.
 
 ## Tester
 

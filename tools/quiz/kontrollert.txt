@@ -1,0 +1,749 @@
+# Spørsmål i ForgeQuiz som er slått opp i en kilde. Linje: spørsmål|riktig svar|kilde. Kontrollert 26.12.2026.
+# Resten er regning, ordforklaringer og allmennkunnskap som bare er lest gjennom. bygg.py skriver hvor mange det er.
+# Spørsmål om rekorder, mestere, konger, folketall og «størst» må slås opp igjen hvert år.
+# «m.fl.» betyr at svaret er funnet i flere lister og artikler, ikke nødvendigvis akkurat den siden.
+Hvilket dyr er det største som noen gang har levd?|Blåhval|https://en.wikipedia.org/wiki/Blue_whale
+Hvilket landdyr løper raskest?|Gepard|https://en.wikipedia.org/wiki/Cheetah
+Hva spiser en koala nesten bare?|Eukalyptusblader|https://en.wikipedia.org/wiki/Koala
+Hvilket av disse dyrene legger egg?|Nebbdyr|https://en.wikipedia.org/wiki/Monotreme
+Hvilket dyr har fingeravtrykk som ligner mest på menneskets, bortsett fra apene?|Koala|https://livescience.com/14007-koalas-human-fingerprints.html
+Hvor lever pingviner i naturen?|På den sørlige halvkule|https://en.wikipedia.org/wiki/Penguin
+Hvilken fugl kan fly baklengs?|Kolibri|https://en.wikipedia.org/wiki/Hummingbird
+Hvilken fugl stuper raskest?|Vandrefalk|https://en.wikipedia.org/wiki/Peregrine_falcon
+Hva heter Norges nasjonalfugl?|Fossekall|https://snl.no/fossekall
+Hva er en narhval kjent for?|En lang støttann|https://en.wikipedia.org/wiki/Narwhal
+Hvilket dyr er en okapi nærmest i slekt med?|Sjiraff|https://en.wikipedia.org/wiki/Okapi
+Hvilken farge har isbjørnens hud under pelsen?|Svart|https://en.wikipedia.org/wiki/Polar_bear
+Hvilket sjødyr får hannen til å gå gravid?|Sjøhest|https://en.wikipedia.org/wiki/Seahorse
+Hvilket dyr har den største hjernen?|Spermhval|https://en.wikipedia.org/wiki/Sperm_whale
+Hvilken hunderase er kjent for å redde folk i Alpene?|Sankt bernhard|https://en.wikipedia.org/wiki/St._Bernard_(dog_breed)
+Hvor mange armer har en blekksprut av typen akkar, når fangarmene regnes med?|10|https://en.wikipedia.org/wiki/Squid
+Hva er spesielt med hjertet til en blekksprut?|Den har tre hjerter|https://en.wikipedia.org/wiki/Octopus
+Hvilken farge har blodet til en blekksprut?|Blått|https://en.wikipedia.org/wiki/Octopus
+Hvilket dyr har firkantet bæsj?|Vombat|https://en.wikipedia.org/wiki/Wombat
+Hvilket dyr skifter fra brun til hvit pels om vinteren i Norge?|Røyskatt|https://snl.no/røyskatt
+Hva heter løveungen i «Løvenes konge»?|Simba|https://en.wikipedia.org/wiki/The_Lion_King
+Hva heter snømannen i «Frost»?|Olaf|https://en.wikipedia.org/wiki/Frozen_(2013_film)
+Hvilken fisk leter faren etter i en kjent Pixar-film?|Nemo|https://en.wikipedia.org/wiki/Finding_Nemo
+Hvem er Luke Skywalkers far?|Darth Vader|https://en.wikipedia.org/wiki/The_Empire_Strikes_Back
+Hvem spilte Forrest Gump?|Tom Hanks|https://en.wikipedia.org/wiki/Tom_Hanks
+Hvem regisserte «Jurassic Park»?|Steven Spielberg|https://en.wikipedia.org/wiki/Steven_Spielberg_filmography
+Hvem lagde bilen Il Tempo Gigante?|Reodor Felgen|https://en.wikipedia.org/wiki/The_Pinchcliffe_Grand_Prix
+Hvem lagde dukkefilmen «Flåklypa Grand Prix»?|Ivo Caprino|https://en.wikipedia.org/wiki/The_Pinchcliffe_Grand_Prix
+Hvem er lederen i Olsenbanden?|Egon|https://en.wikipedia.org/wiki/Olsenbanden
+Hvilket land kommer TV-serien «Squid Game» fra?|Sør-Korea|https://en.wikipedia.org/wiki/Squid_Game
+Hvilken film vant Oscar for beste film som den første på et annet språk enn engelsk?|Parasitt|https://en.wikipedia.org/wiki/Parasite_(2019_film)
+Hvilken by foregår TV-serien «Lilyhammer» i?|Lillehammer|https://en.wikipedia.org/wiki/Lilyhammer
+Hvem lagde musikken til «Star Wars»?|John Williams|https://en.wikipedia.org/wiki/John_Williams
+Hvem regisserte «Psycho» fra 1960?|Alfred Hitchcock|https://en.wikipedia.org/wiki/Psycho_(1960_film)
+Hvilken norsk film vant Oscar for beste internasjonale film i 2026?|Affeksjonsverdi|https://en.wikipedia.org/wiki/Sentimental_Value
+Hvem har regissert «Affeksjonsverdi» og «Verdens verste menneske»?|Joachim Trier|https://en.wikipedia.org/wiki/Sentimental_Value
+Hvilken hemmelig agent har kodenummer 007?|James Bond|https://en.wikipedia.org/wiki/James_Bond
+Hvem spilte James Bond i «Skyfall»?|Daniel Craig|https://en.wikipedia.org/wiki/Skyfall
+Hvilken film handler om en hai som skremmer badegjester på Amity Island?|Haisommer|https://en.wikipedia.org/wiki/Steven_Spielberg_filmography
+Hvilken film har replikken «I'll be back»?|The Terminator|https://en.wikipedia.org/wiki/I'll_be_back
+Hvem spiller faren og regissøren i «Affeksjonsverdi»?|Stellan Skarsgård|https://en.wikipedia.org/wiki/Sentimental_Value
+Hvilken skole går elevene på i «Skam»?|Hartvig Nissens skole|https://en.wikipedia.org/wiki/Skam_(TV_series)
+Hvem var den første som gikk på månen?|Neil Armstrong|https://en.wikipedia.org/wiki/Apollo_11
+Hvem var det første mennesket i verdensrommet?|Jurij Gagarin|https://en.wikipedia.org/wiki/Yuri_Gagarin
+Hvem var den første kvinnen i verdensrommet?|Valentina Teresjkova|https://en.wikipedia.org/wiki/Valentina_Tereshkova
+Hvem ledet den første ekspedisjonen som nådde Sørpolen?|Roald Amundsen|https://en.wikipedia.org/wiki/Amundsen's_South_Pole_expedition
+Hvilket land bygde pyramidene i Giza?|Egypt|https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
+Hva het skipet Fridtjof Nansen lot fryse fast i isen?|Fram|https://snl.no/Fridtjof_Nansen
+Hvilken by ble begravd av vulkanen Vesuv i år 79?|Pompeii|https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD
+Hvilken president avskaffet slaveriet i USA?|Abraham Lincoln|https://en.wikipedia.org/wiki/American_Civil_War
+Hvor ble Napoleon endelig slått i 1815?|Waterloo|https://en.wikipedia.org/wiki/Napoleon
+Hvilken øy døde Napoleon på?|Sankt Helena|https://en.wikipedia.org/wiki/Napoleon
+Hvem malte taket i Det sixtinske kapell?|Michelangelo|https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling
+Hvilket folk bygde Machu Picchu?|Inkaene|https://en.wikipedia.org/wiki/Machu_Picchu
+Hvilken sykdom kalles svartedauden?|Pest|https://snl.no/svartedauden
+Hvem var Norges statsminister da krigen kom i 1940?|Johan Nygaardsvold|https://snl.no/Johan_Nygaardsvold
+Hvilket land overfalt Norge 9. april 1940?|Tyskland|https://en.wikipedia.org/wiki/German_cruiser_Blücher
+Hvilken krysser ble senket i Oslofjorden 9. april 1940?|Blücher|https://en.wikipedia.org/wiki/German_cruiser_Blücher
+Hvor produserte tyskerne tungtvann i Norge?|Vemork ved Rjukan|https://en.wikipedia.org/wiki/Norwegian_heavy_water_sabotage
+Hvem gikk i land i Vinland rundt år 1000?|Leiv Eiriksson|https://en.wikipedia.org/wiki/Leif_Erikson
+Hvem var den siste tsaren i Russland?|Nikolaj 2.|https://en.wikipedia.org/wiki/Nicholas_II
+Hvilken hendelse utløste første verdenskrig?|Skuddene i Sarajevo|https://en.wikipedia.org/wiki/Assassination_of_Archduke_Franz_Ferdinand
+Hvilket land ga Frihetsgudinnen til USA?|Frankrike|https://en.wikipedia.org/wiki/Statue_of_Liberty
+Hvilken dronning var den siste faraoen i Egypt?|Kleopatra|https://en.wikipedia.org/wiki/Cleopatra
+Hvem skrev de 95 tesene i 1517?|Martin Luther|https://en.wikipedia.org/wiki/Ninety-five_Theses
+Hvilken union gikk Norge ut av i 1905?|Unionen med Sverige|https://snl.no/Unionsoppløsningen_i_1905
+Hvilken by var delt av en mur fra 1961 til 1989?|Berlin|https://en.wikipedia.org/wiki/Berlin_Wall
+Hvilken romferd tok mennesker rundt månen i 2026?|Artemis II|https://en.wikipedia.org/wiki/Artemis_II
+Hvilken romferd landet på månen i 1969?|Apollo 11|https://en.wikipedia.org/wiki/Apollo_11
+Hvilken by lå under aske i vulkanutbruddet sammen med Pompeii?|Herculaneum|https://en.wikipedia.org/wiki/Eruption_of_Mount_Vesuvius_in_79_AD
+Hva het skipet som sank etter å ha truffet et isfjell i 1912?|Titanic|https://en.wikipedia.org/wiki/Titanic
+Hvilken borgerkrig sto mellom nordstater og sørstater?|Den amerikanske|https://en.wikipedia.org/wiki/American_Civil_War
+Hvilken mur bygde romerne tvers over Nord-England?|Hadrians mur|https://en.wikipedia.org/wiki/Hadrian's_Wall
+Hvor døde Olav den hellige i 1030?|Stiklestad|https://snl.no/Stiklestad
+Hvilket slag knyttes til at Harald Hårfagre samlet Norge?|Hafrsfjord|https://snl.no/slaget_i_Hafrsfjord
+Hvilken konge falt ved Stamford Bridge i 1066?|Harald Hardråde|https://en.wikipedia.org/wiki/Battle_of_Stamford_Bridge
+Hvilken fransk dronning ble henrettet under revolusjonen?|Marie Antoinette|https://en.wikipedia.org/wiki/Marie_Antoinette
+Hvem ble brent på bålet i Rouen i 1431?|Jeanne d'Arc|https://en.wikipedia.org/wiki/Joan_of_Arc
+Hva het flyet som slapp atombomben over Hiroshima?|Enola Gay|https://en.wikipedia.org/wiki/Enola_Gay
+Hva hette de tre skipene til Columbus i 1492? Santa María, Niña og …|Pinta|https://en.wikipedia.org/wiki/Voyages_of_Christopher_Columbus
+Hvilket nummer ringer du til politiet i Norge i en nødsituasjon?|112|https://snl.no/nødnummer
+Hvilket nummer ringer du til ambulansen i Norge?|113|https://snl.no/nødnummer
+Hvilket nummer ringer du til brannvesenet i Norge?|110|https://snl.no/nødnummer
+Hvilket vaskesymbol viser at plagget kan strykes?|Strykejern|https://en.wikipedia.org/wiki/Laundry_symbol
+Hva betyr en trekant på vaskelappen i klærne?|Bleking|https://en.wikipedia.org/wiki/Laundry_symbol
+Hvilken bryllupsdag kalles sølvbryllup?|25 år|https://snl.no/bryllupsdag
+Hvilken bryllupsdag kalles gullbryllup?|50 år|https://snl.no/bryllupsdag
+Hva feirer vi 8. mai i Norge?|Frigjøringen i 1945|https://snl.no/8._mai
+Når på året stilles klokka én time fram?|I mars|https://snl.no/sommertid
+Hvor mange dager varer advent på det lengste?|28|https://snl.no/advent
+Hvilke land står bak miljømerket Svanen?|De nordiske|https://norden.org/no/organisation/miljomerket-svanen
+Hvor mange er et snes?|20|https://snl.no/snes
+Hvem har skrevet bøkene om Harry Hole?|Jo Nesbø|https://en.wikipedia.org/wiki/Jo_Nesbø
+Hvem har skrevet bøkene om Harry Potter?|J.K. Rowling|https://en.wikipedia.org/wiki/List_of_best-selling_books
+Hvem malte «Skrik»?|Edvard Munch|https://en.wikipedia.org/wiki/The_Scream
+Hvem malte «Mona Lisa»?|Leonardo da Vinci|https://en.wikipedia.org/wiki/Leonardo_da_Vinci
+Hvem malte «Guernica»?|Pablo Picasso|https://en.wikipedia.org/wiki/Guernica_(Picasso)
+Hvem malte «Stjernenatt»?|Vincent van Gogh|https://en.wikipedia.org/wiki/Vincent_van_Gogh
+Hvem malte «Vinternatt i Rondane»?|Harald Sohlberg|https://snl.no/Harald_Sohlberg
+Hvem malte «Pike med perleøredobb»?|Johannes Vermeer|https://en.wikipedia.org/wiki/Girl_with_a_Pearl_Earring
+Hvem oppdaget penicillinet?|Alexander Fleming|https://en.wikipedia.org/wiki/Alexander_Fleming
+Hvem fikk Nobelpris i både fysikk og kjemi?|Marie Curie|https://en.wikipedia.org/wiki/Marie_Curie
+Hvem krysset Stillehavet på flåten Kon-Tiki?|Thor Heyerdahl|https://en.wikipedia.org/wiki/Kon-Tiki_expedition
+Hvem var Norges første kvinnelige statsminister?|Gro Harlem Brundtland|https://snl.no/Gro_Harlem_Brundtland
+Hvem grunnla IKEA?|Ingvar Kamprad|https://en.wikipedia.org/wiki/Ingvar_Kamprad
+Hvem grunnla Amazon?|Jeff Bezos|https://en.wikipedia.org/wiki/Amazon_(company)
+Hvem grunnla Apple sammen med Steve Jobs?|Steve Wozniak|https://en.wikipedia.org/wiki/Apple_Inc.
+Hvem er kjent for ordene «I have a dream»?|Martin Luther King jr.|https://en.wikipedia.org/wiki/I_Have_a_Dream
+Hvem satt 27 år i fengsel og ble president i Sør-Afrika?|Nelson Mandela|https://en.wikipedia.org/wiki/Nelson_Mandela
+Hvem skapte Mikke Mus sammen med Ub Iwerks?|Walt Disney|https://en.wikipedia.org/wiki/Mickey_Mouse
+Hvem tegnet Tintin?|Hergé|https://en.wikipedia.org/wiki/Hergé
+Hvem fant opp papirbindersen etter det mange nordmenn har lært?|Johan Vaaler|https://snl.no/Johan_Vaaler
+Hvilken nordmann fant opp sprayboksen?|Erik Rotheim|https://snl.no/Erik_Rotheim
+Hvilken nordmann fant opp ostehøvelen?|Thor Bjørklund|https://snl.no/Thor_Bjørklund
+Hvem ble konge av Norge i 2026?|Haakon 8.|https://snl.no/Haakon_8.
+Hvem fikk Nobels fredspris i 2026?|Navi Pillay|https://nobelpeaceprize.org
+Hvilken sykepleier ble kalt «damen med lampen»?|Florence Nightingale|https://en.wikipedia.org/wiki/Florence_Nightingale
+Hvem kom til Sørpolen etter Amundsen og døde på vei hjem?|Robert Falcon Scott|https://en.wikipedia.org/wiki/Robert_Falcon_Scott
+Hvem gikk først på ski over Grønland, i 1888?|Fridtjof Nansen|https://snl.no/Fridtjof_Nansen
+Hvem skrev «Terje Vigen»?|Henrik Ibsen|https://snl.no/Terje_Vigen
+Hvem har skrevet bøkene om Ringenes herre?|J.R.R. Tolkien|https://en.wikipedia.org/wiki/List_of_best-selling_books
+Hvem malte seg selv med bandasjert øre?|Vincent van Gogh|https://en.wikipedia.org/wiki/Vincent_van_Gogh
+Hvem fløy alene over Atlanterhavet uten stopp i 1927?|Charles Lindbergh|https://en.wikipedia.org/wiki/Charles_Lindbergh
+Hvilken nordmann fløy først over Nordsjøen, i 1914?|Tryggve Gran|https://snl.no/Tryggve_Gran
+Hvilket organ pumper blodet rundt i kroppen?|Hjertet|https://en.wikipedia.org/wiki/Heart
+Hvor i kroppen ligger den minste knokkelen?|I øret|https://en.wikipedia.org/wiki/Stapes
+Hvilken blodtype kan i en nødsituasjon gis til nesten alle?|0 negativ|https://en.wikipedia.org/wiki/Blood_type
+Hva heter det harde, ytterste laget på tennene?|Emalje|https://en.wikipedia.org/wiki/Tooth_enamel
+Hva heter det største leddet i kroppen?|Kneleddet|https://en.wikipedia.org/wiki/Knee
+Hvilket organ lager galle?|Leveren|https://en.wikipedia.org/wiki/Bile
+Hva er det som gjør at du blir støl etter trening?|Små skader i musklene|https://en.wikipedia.org/wiki/Delayed_onset_muscle_soreness
+Hvilken farge har Super Marios lue?|Rød|https://en.wikipedia.org/wiki/Mario
+Hva heter broren til Super Mario?|Luigi|https://en.wikipedia.org/wiki/Mario
+Hva heter prinsessen Super Mario redder?|Peach|https://en.wikipedia.org/wiki/Mario
+Hvem skrev «Et dukkehjem»?|Henrik Ibsen|https://en.wikipedia.org/wiki/Bokklubben_World_Library
+Hvem skrev «Sult»?|Knut Hamsun|https://en.wikipedia.org/wiki/Bokklubben_World_Library
+Hvem skrev «Kristin Lavransdatter»?|Sigrid Undset|https://en.wikipedia.org/wiki/List_of_Nobel_laureates_in_Literature
+Hvem skrev om Pippi Langstrømpe?|Astrid Lindgren|https://en.wikipedia.org/wiki/List_of_best-selling_books
+Hvor mange bein har hesten til Odin?|Åtte|https://en.wikipedia.org/wiki/Odin
+Hvor henger maleriet «Mona Lisa»?|Louvre|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvem ble verdensmester i sjakk i desember 2026?|Javokhir Sindarov|https://chess.com/news/view/sindarov-world-champion-gukesh-11-conclusions
+Hvilket spill går ut på å bygge med klosser og passe seg for creepere?|Minecraft|https://en.wikipedia.org/wiki/Minecraft
+Hvilket spill har fallende klosser i sju former?|Tetris|https://en.wikipedia.org/wiki/Tetris
+Hvem tegnet mange av trollene vi kjenner fra eventyrbøkene?|Theodor Kittelsen|https://snl.no/Theodor_Kittelsen
+Hva heter ulven som skal svelge Odin i Ragnarok?|Fenrisulven|https://en.wikipedia.org/wiki/Fenrir
+Hvilken gresk helt drepte Medusa?|Persevs|https://en.wikipedia.org/wiki/Perseus
+Hva er hovedingrediensen i guacamole?|Avokado|https://en.wikipedia.org/wiki/Guacamole
+Hvilket land kommer kimchi fra?|Korea|https://en.wikipedia.org/wiki/National_dish
+Hva lages brunost av?|Myse|https://snl.no/brunost
+Hvilket krydder er dyrest per kilo?|Safran|https://en.wikipedia.org/wiki/Saffron
+Hvilket kjøtt er det i tradisjonell fårikål?|Sau eller lam|https://snl.no/fårikål
+Hva lages lutefisk vanligvis av?|Tørrfisk|https://snl.no/lutefisk
+Hva er pinnekjøtt laget av?|Ribbe av lam eller sau|https://snl.no/pinnekjøtt
+Hva er tapenade laget av?|Oliven|https://en.wikipedia.org/wiki/Tapenade
+Hva lages norsk akevitt vanligvis av?|Poteter|https://snl.no/akevitt
+Hvilket krydder gir akevitt den typiske smaken?|Karve|https://snl.no/akevitt
+Hvilken pasta er formet som sommerfugler?|Farfalle|https://en.wikipedia.org/wiki/List_of_pasta
+Hvilken pasta er formet som en skrue?|Fusilli|https://en.wikipedia.org/wiki/List_of_pasta
+Hvilket land dyrker mest kaffe?|Brasil|https://en.wikipedia.org/wiki/List_of_countries_by_coffee_production
+Hvor kommer kaffeplanten arabica opprinnelig fra?|Etiopia|https://en.wikipedia.org/wiki/Coffea_arabica
+Hvilken ost har mugg i seg med vilje?|Roquefort|https://en.wikipedia.org/wiki/Roquefort
+Hvilket land kommer halloumi fra?|Kypros|https://en.wikipedia.org/wiki/Halloumi
+Hva er bacalao laget av?|Klippfisk|https://snl.no/bacalao
+Hva heter fisken som er gjæret i lake og er populær i Valdres?|Rakfisk|https://snl.no/rakfisk
+Hvor på jorda vokser kakaotreet best?|Nær ekvator|https://en.wikipedia.org/wiki/Cocoa_bean
+Hvilket band sang «Take On Me»?|a-ha|https://en.wikipedia.org/wiki/List_of_Billboard_Hot_100_number-one_singles_of_the_1980s
+Hvem komponerte «I Dovregubbens hall»?|Edvard Grieg|https://en.wikipedia.org/wiki/Peer_Gynt_(Grieg)
+Hvem skrev teksten til «Ja, vi elsker»?|Bjørnstjerne Bjørnson|https://snl.no/Ja,_vi_elsker_dette_landet
+Hvilket band lagde albumet «The Dark Side of the Moon»?|Pink Floyd|https://en.wikipedia.org/wiki/List_of_best-selling_albums
+Hvilken norsk artist vant Eurovision med «Fairytale»?|Alexander Rybak|https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners
+Hvilken gruppe vant Eurovision for Norge med «La det swinge»?|Bobbysocks|https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners
+Hvem vant Eurovision for Norge med «Nocturne»?|Secret Garden|https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners
+Hvilken familie hører saksofonen til?|Treblåserne|https://en.wikipedia.org/wiki/Saxophone
+Hvem er DJ-en bak «Firestone»?|Kygo|https://en.wikipedia.org/wiki/Kygo
+Hvem står bak låta «Faded»?|Alan Walker|https://en.wikipedia.org/wiki/Faded_(Alan_Walker_song)
+Hvem sang «Wake Me Up» sammen med Avicii, uten å stå på omslaget?|Aloe Blacc|https://en.wikipedia.org/wiki/Wake_Me_Up_(Avicii_song)
+Hvilken artist het Stefani Germanotta fra fødselen?|Lady Gaga|https://en.wikipedia.org/wiki/Lady_Gaga
+Hvilket land vant Eurovision i 2026?|Bulgaria|https://en.wikipedia.org/wiki/List_of_Eurovision_Song_Contest_winners
+Hvem komponerte musikken til «Peer Gynt»?|Edvard Grieg|https://en.wikipedia.org/wiki/Peer_Gynt_(Grieg)
+Hvilket instrument har 88 tangenter?|Piano|https://en.wikipedia.org/wiki/Piano
+Hva har hardingfela som en vanlig fiolin ikke har?|Ekstra strenger under|https://en.wikipedia.org/wiki/Hardanger_fiddle
+Hvilken komponist mistet hørselen?|Ludwig van Beethoven|https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)
+Hvilket band sang «Smells Like Teen Spirit»?|Nirvana|https://en.wikipedia.org/wiki/List_of_Spotify_streaming_records
+Hvilken planet er nærmest sola?|Merkur|https://en.wikipedia.org/wiki/Solar_System
+Hvilken planet er størst i solsystemet?|Jupiter|https://en.wikipedia.org/wiki/Solar_System
+Hvilken planet er varmest?|Venus|https://en.wikipedia.org/wiki/Solar_System
+Hvilken gass er det mest av i lufta?|Nitrogen|https://en.wikipedia.org/wiki/Atmosphere_of_Earth
+Hva måles i hertz?|Frekvens|https://en.wikipedia.org/wiki/SI_derived_unit
+Hva måles i ohm?|Motstand|https://en.wikipedia.org/wiki/SI_derived_unit
+Hva måles i volt?|Spenning|https://en.wikipedia.org/wiki/SI_derived_unit
+Hva måles i newton?|Kraft|https://en.wikipedia.org/wiki/SI_derived_unit
+Hva måles i pascal?|Trykk|https://en.wikipedia.org/wiki/SI_derived_unit
+Hva er bronse en blanding av?|Kobber og tinn|https://en.wikipedia.org/wiki/List_of_alloys
+Hva er messing en blanding av?|Kobber og sink|https://en.wikipedia.org/wiki/List_of_alloys
+Hva heter det nærmeste stjernesystemet utenfor solsystemet?|Alfa Centauri|https://en.wikipedia.org/wiki/List_of_nearest_stars
+Hva heter galaksen vi bor i?|Melkeveien|https://en.wikipedia.org/wiki/Milky_Way
+Hvilken planet har de mest synlige ringene?|Saturn|https://en.wikipedia.org/wiki/Solar_System
+Hva slags bergart er marmor laget av?|Kalkstein|https://en.wikipedia.org/wiki/Marble
+Hva kalles det når et fast stoff går rett over til gass?|Sublimasjon|https://en.wikipedia.org/wiki/Dry_ice
+Hva er tørris?|Frossen karbondioksid|https://en.wikipedia.org/wiki/Dry_ice
+Hva er nordlys skapt av?|Partikler fra sola|https://en.wikipedia.org/wiki/Aurora
+Hva er Norges høyeste fjell?|Galdhøpiggen|https://snl.no/Galdhøpiggen
+Hva er Norges lengste elv?|Glomma|https://snl.no/Glomma
+Hva er Norges største innsjø?|Mjøsa|https://snl.no/Mjøsa
+Hva er Norges lengste fjord?|Sognefjorden|https://snl.no/Sognefjorden
+Hva er Norges dypeste innsjø?|Hornindalsvatnet|https://snl.no/Hornindalsvatnet
+Hva er Norges største isbre på fastlandet?|Jostedalsbreen|https://snl.no/Jostedalsbreen
+Hvilken by kalles Nordens Paris?|Tromsø|https://en.wikipedia.org/wiki/Paris_of_the_North
+Hvilken by brant i 1904 og ble bygd opp igjen i jugendstil?|Ålesund|https://snl.no/Ålesund
+Hvilken by kalles rosenes by?|Molde|https://snl.no/Molde
+Hvor ligger Preikestolen?|Rogaland|https://snl.no/Preikestolen
+Hvor ligger Trollstigen?|Møre og Romsdal|https://snl.no/Trollstigen
+Hva heter Norges sørligste punkt på fastlandet?|Lindesnes|https://snl.no/Lindesnes
+Hva er hovedstedet på Svalbard?|Longyearbyen|https://snl.no/Longyearbyen
+Hvilken norsk by har flest innbyggere etter Oslo?|Bergen|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvem ble konge av Norge i 1991?|Harald 5.|https://snl.no/Harald_5.
+Når feirer samene nasjonaldagen sin?|6. februar|https://snl.no/samenes_nasjonaldag
+Hvem grunnla Trondheim i 997, etter sagaen?|Olav Tryggvason|https://en.wikipedia.org/wiki/Trondheim
+Hvilket fylke ligger Lofoten i?|Nordland|https://snl.no/Lofoten
+Hva heter den største av de norske øyene utenom Svalbard?|Hinnøya|https://snl.no/Hinnøya
+Hvilken dal går fra Lillehammer mot Dombås?|Gudbrandsdalen|https://snl.no/Gudbrandsdalen
+Hvor går Flåmsbana fra, øverst?|Myrdal|https://snl.no/Flåmsbana
+Hvilken by er endestasjon for Nordlandsbanen?|Bodø|https://snl.no/Nordlandsbanen
+Hvilken norsk by går det tog til bare via Sverige?|Narvik|https://snl.no/Ofotbanen
+Hva heter Norges nordligste punkt på fastlandet?|Kinnarodden|https://snl.no/Kinnarodden
+Hvilken by regnes som Norges eldste etter Snorre?|Tønsberg|https://snl.no/Tønsberg
+Hvilken by ligger ved munningen av Nidelva i Trøndelag?|Trondheim|https://en.wikipedia.org/wiki/Trondheim
+Hvilken kjent foss ligger i Eidfjord?|Vøringsfossen|https://snl.no/Vøringsfossen
+Hvilken verdensarv finner du på Røros?|Den gamle bergstaden|https://snl.no/Røros
+Hvilken stavkirke står på UNESCOs verdensarvliste?|Urnes|https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Norway
+Hvor i Norge finner du kjente helleristninger på verdensarvlista?|Alta|https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Norway
+Hvor ligger Sametinget i Norge?|Karasjok|https://snl.no/Sametinget
+Hvilket fylke ligger Atlanterhavsveien i?|Møre og Romsdal|https://snl.no/Atlanterhavsveien
+Hvilket dyr er på det norske riksvåpenet?|En løve|https://snl.no/Norges_riksvåpen
+Hvilken sport er Marit Bjørgen kjent for?|Langrenn|https://en.wikipedia.org/wiki/Marit_Bjørgen
+Hvilken sport er Casper Ruud kjent for?|Tennis|https://en.wikipedia.org/wiki/Casper_Ruud
+Hvilken distanse vant Karsten Warholm OL-gull på i Tokyo?|400 meter hekk|https://en.wikipedia.org/wiki/Karsten_Warholm
+Hvilken distanse vant Jakob Ingebrigtsen OL-gull på i Tokyo?|1500 meter|https://en.wikipedia.org/wiki/Jakob_Ingebrigtsen
+Hvilken by kommer Erling Braut Haaland opprinnelig fra i Norge?|Bryne|https://en.wikipedia.org/wiki/Erling_Haaland
+Hvor mange spillere har et ishockeylag på isen, med keeper?|6|https://en.wikipedia.org/wiki/Ice_hockey
+Hvilket land har vunnet fotball-VM for menn flest ganger?|Brasil|https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals
+Hvilket land vant fotball-VM for menn i 2022?|Argentina|https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals
+Hvilket land vant fotball-EM for menn i 1992 etter å ha kommet inn i siste liten?|Danmark|https://en.wikipedia.org/wiki/List_of_UEFA_European_Championship_finals
+Hvilken farge har ledertrøya i Giro d'Italia?|Rosa|https://en.wikipedia.org/wiki/Giro_d'Italia
+Hvilken nordmann vant grønn trøye i Tour de France to ganger?|Thor Hushovd|https://en.wikipedia.org/wiki/Points_classification_in_the_Tour_de_France
+Hvilken by hadde vinter-OL i 1994?|Lillehammer|https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities
+Hvilken by hadde vinter-OL i 1952?|Oslo|https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities
+Hvor mange ringer er det i OL-symbolet?|5|https://en.wikipedia.org/wiki/Olympic_symbols
+Hvilken klubb spilte Ole Gunnar Solskjær for da han avgjorde Champions League-finalen i 1999?|Manchester United|https://en.wikipedia.org/wiki/1999_UEFA_Champions_League_final
+Hvilken fotballklubb spiller hjemmekampene på Camp Nou?|Barcelona|https://en.wikipedia.org/wiki/Camp_Nou
+Hvem er kjent som verdens raskeste mann med 9,58 på 100 meter?|Usain Bolt|https://en.wikipedia.org/wiki/Usain_Bolt
+Hvilken idrett drev Oddvar Brå da han brakk staven i 1982?|Langrenn|https://en.wikipedia.org/wiki/Oddvar_Brå
+Hvilken idrett er Hjalmar «Hjallis» Andersen kjent for?|Skøyter|https://en.wikipedia.org/wiki/Hjalmar_Andersen
+Hvilket skirenn går fra Rena til Lillehammer?|Birkebeinerrennet|https://en.wikipedia.org/wiki/Birkebeinerrennet
+Hvem vant fotball-VM for menn i 2026?|Spania|https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals
+Hvilket lag slo Norge ut av fotball-VM i 2026?|England|https://en.wikipedia.org/wiki/2026_FIFA_World_Cup
+Hvilket lag slo Norge 2–1 i åttedelsfinalen i fotball-VM i 2026?|Brasil|https://en.wikipedia.org/wiki/Erling_Haaland
+Hvor mange gull vant Johannes Høsflot Klæbo i OL i 2026?|6|https://en.wikipedia.org/wiki/Johannes_Høsflot_Klæbo
+Hvilket land kommer Alison dos Santos fra, som tok verdensrekorden på 400 meter hekk fra Warholm?|Brasil|https://en.wikipedia.org/wiki/Karsten_Warholm
+Hva var spesielt med maratonløpet til Sabastian Sawe i London i 2026?|Første under to timer|https://en.wikipedia.org/wiki/Sabastian_Sawe
+Hvilken øvelse er Armand «Mondo» Duplantis best i verden i?|Stavsprang|https://en.wikipedia.org/wiki/Armand_Duplantis
+Hvilken by hadde sommer-OL i 2024?|Paris|https://en.wikipedia.org/wiki/List_of_Olympic_Games_host_cities
+Hva er det høyeste du kan få med tre piler i dart?|180|https://en.wikipedia.org/wiki/Darts
+Hvilket firma lager iPhone?|Apple|https://en.wikipedia.org/wiki/Apple_Inc.
+Hvem lager ChatGPT?|OpenAI|https://en.wikipedia.org/wiki/ChatGPT
+Hvilket land kommer Spotify fra?|Sverige|https://en.wikipedia.org/wiki/Spotify
+Hvilket land kommer LEGO fra?|Danmark|https://en.wikipedia.org/wiki/Lego
+Hvem er teknologien Bluetooth oppkalt etter?|En dansk konge|https://en.wikipedia.org/wiki/Bluetooth
+Hvilket programmeringsspråk er oppkalt etter en britisk komikergruppe?|Python|https://en.wikipedia.org/wiki/Python_(programming_language)
+Hvem regnes ofte som verdens første programmerer?|Ada Lovelace|https://en.wikipedia.org/wiki/Ada_Lovelace
+Hvem fant opp World Wide Web?|Tim Berners-Lee|https://en.wikipedia.org/wiki/World_Wide_Web
+Hva heter roveren som landet på Mars i februar 2021?|Perseverance|https://en.wikipedia.org/wiki/Perseverance_(rover)
+Hva het den første satellitten i bane rundt jorda?|Sputnik|https://en.wikipedia.org/wiki/Sputnik_1
+Hvilket land har flest innbyggere?|India|https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population
+Hvilket land har størst areal?|Russland|https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area
+Hva er verdens minste land?|Vatikanstaten|https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_area
+Hva er verdens høyeste fjell?|Mount Everest|https://en.wikipedia.org/wiki/Mount_Everest
+Hvilken by ligger Eiffeltårnet i?|Paris|https://en.wikipedia.org/wiki/Eiffel_Tower
+Hvilken by ligger Colosseum i?|Roma|https://en.wikipedia.org/wiki/Colosseum
+Hvilket land ligger Angkor Wat i?|Kambodsja|https://en.wikipedia.org/wiki/Angkor_Wat
+Hva er myntenheten i Sveits?|Franc|https://en.wikipedia.org/wiki/List_of_circulating_currencies
+Hva er myntenheten i Japan?|Yen|https://en.wikipedia.org/wiki/List_of_circulating_currencies
+Hva er myntenheten i Polen?|Zloty|https://en.wikipedia.org/wiki/List_of_circulating_currencies
+Hva er myntenheten i India?|Rupi|https://en.wikipedia.org/wiki/List_of_circulating_currencies
+Hvilken kanal går mellom Middelhavet og Rødehavet?|Suezkanalen|https://en.wikipedia.org/wiki/Suez_Canal
+Hvilken er den største varme ørkenen i verden?|Sahara|https://en.wikipedia.org/wiki/Sahara
+Hvilket land har flest øyer?|Sverige|https://en.wikipedia.org/wiki/List_of_countries_by_number_of_islands
+Hvilke to land deler verdens lengste landegrense?|USA og Canada|https://en.wikipedia.org/wiki/Canada–United_States_border
+Hvilket land har flest pyramider?|Sudan|https://en.wikipedia.org/wiki/Nubian_pyramids
+Hvilket hav er så salt at du flyter uten å svømme?|Dødehavet|https://en.wikipedia.org/wiki/Dead_Sea
+Hvilken innsjø er verdens dypeste?|Bajkalsjøen|https://en.wikipedia.org/wiki/Lake_Baikal
+I hvilket land er det høyeste punktet bare 171 meter over havet?|Danmark|https://en.wikipedia.org/wiki/Møllehøj
+Hva kom først?|Telefonen|https://en.wikipedia.org/wiki/Alexander_Graham_Bell
+Hva kom først av disse filmene?|Star Wars|https://en.wikipedia.org/wiki/Star_Wars_(film)
+Hva kom først på markedet?|Game Boy|https://en.wikipedia.org/wiki/Game_Boy
+Hva kom sist?|Instagram|https://en.wikipedia.org/wiki/Instagram
+Hva skjedde først?|Den franske revolusjonen|https://en.wikipedia.org/wiki/French_Revolution
+Hva skjedde først?|Svartedauden kom til Norge|https://snl.no/svartedauden
+Hva skjedde først?|Månelandingen|https://en.wikipedia.org/wiki/Apollo_11
+Hva skjedde i 1986?|Tsjernobyl-ulykken|https://en.wikipedia.org/wiki/Chernobyl_disaster
+Hva skjedde i 1989?|Berlinmuren falt|https://en.wikipedia.org/wiki/Berlin_Wall
+Hvem levde først?|Leonardo da Vinci|https://en.wikipedia.org/wiki/Leonardo_da_Vinci
+Hvilket tiår var det store for Pac-Man, VHS og Michael Jacksons moonwalk?|1980-tallet|https://en.wikipedia.org/wiki/Pac-Man
+Hvilken oppfinnelse er eldst?|Boktrykkerkunsten|https://en.wikipedia.org/wiki/Gutenberg_Bible
+Hva skjedde i 2026?|Norge fikk ny konge|https://snl.no/Haakon_8.
+Hva skjedde i 1905?|Unionen med Sverige tok slutt|https://snl.no/Unionsoppløsningen_i_1905
+Hva kom først?|Sykkelen|https://en.wikipedia.org/wiki/Bicycle
+Hva kom sist av disse?|TikTok|https://en.wikipedia.org/wiki/TikTok
+Hva skjedde først?|Pyramidene i Giza ble bygd|https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza
+Hvem ble født først?|Henrik Ibsen|https://en.wikipedia.org/wiki/Henrik_Ibsen
+Hvilket tiår startet NRK med faste TV-sendinger?|1960-tallet|https://en.wikipedia.org/wiki/NRK
+Hva skjedde først?|Norge fant olje i Nordsjøen|https://snl.no/Ekofisk
+I hvilket århundre levde Mozart?|1700-tallet|https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart
+Hva er hovedstaden i Norge?|Oslo|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Sverige?|Stockholm|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Danmark?|København|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Finland?|Helsingfors|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Island?|Reykjavik|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Estland?|Tallinn|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Latvia?|Riga|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Litauen?|Vilnius|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Tyskland?|Berlin|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Østerrike?|Wien|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Nederland?|Amsterdam|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Belgia?|Brussel|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Polen?|Warszawa|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Tsjekkia?|Praha|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Ungarn?|Budapest|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Sveits?|Bern|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Slovakia?|Bratislava|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Spania?|Madrid|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Portugal?|Lisboa|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Italia?|Roma|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Hellas?|Athen|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Kroatia?|Zagreb|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Slovenia?|Ljubljana|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Serbia?|Beograd|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Bulgaria?|Sofia|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Romania?|Bucuresti|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Albania?|Tirana|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Frankrike?|Paris|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Storbritannia?|London|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Irland?|Dublin|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Skottland?|Edinburgh|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Wales?|Cardiff|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Nord-Irland?|Belfast|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Japan?|Tokyo|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Kina?|Beijing|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Sør-Korea?|Seoul|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Thailand?|Bangkok|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Vietnam?|Hanoi|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Filippinene?|Manila|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Mongolia?|Ulan Bator|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Nepal?|Katmandu|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i India?|New Delhi|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Pakistan?|Islamabad|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Iran?|Teheran|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Irak?|Bagdad|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Afghanistan?|Kabul|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Libanon?|Beirut|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Syria?|Damaskus|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Saudi-Arabia?|Riyadh|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Tyrkia?|Ankara|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Egypt?|Kairo|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Marokko?|Rabat|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Tunisia?|Tunis|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Kenya?|Nairobi|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Etiopia?|Addis Abeba|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Ghana?|Accra|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Senegal?|Dakar|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Nigeria?|Abuja|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Uganda?|Kampala|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i USA?|Washington, D.C.|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Canada?|Ottawa|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Mexico?|Mexico by|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Cuba?|Havanna|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Jamaica?|Kingston|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Panama?|Panama by|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Costa Rica?|San José|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Argentina?|Buenos Aires|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Brasil?|Brasília|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Chile?|Santiago|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Peru?|Lima|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Colombia?|Bogotá|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Venezuela?|Caracas|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Uruguay?|Montevideo|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Ecuador?|Quito|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Australia?|Canberra|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i New Zealand?|Wellington|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Fiji?|Suva|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hva er hovedstaden i Papua Ny-Guinea?|Port Moresby|https://en.wikipedia.org/wiki/List_of_national_capitals
+Hvilket grunnstoff har symbolet Au?|Gull|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Ag?|Sølv|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Cu?|Kobber|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Pb?|Bly|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Hg?|Kvikksølv|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Sn?|Tinn|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Fe?|Jern|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Zn?|Sink|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Al?|Aluminium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Na?|Natrium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet K?|Kalium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Ca?|Kalsium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Mg?|Magnesium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Li?|Litium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Sr?|Strontium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet N?|Nitrogen|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet O?|Oksygen|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet H?|Hydrogen|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet He?|Helium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Ne?|Neon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Ar?|Argon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Cl?|Klor|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet F?|Fluor|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet C?|Karbon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet S?|Svovel|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet P?|Fosfor|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet Si?|Silisium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet B?|Bor|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har symbolet I?|Jod|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilken gruppe dyr hører blekkspruten til?|Bløtdyr|https://en.wikipedia.org/wiki/Octopus
+Hvilket fylke ligger Ålesund i?|Møre og Romsdal|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Bodø i?|Nordland|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Alta i?|Finnmark|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Harstad i?|Troms|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Levanger i?|Trøndelag|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Hamar i?|Innlandet|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Kristiansand i?|Agder|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Haugesund i?|Rogaland|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Førde i?|Vestland|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Drammen i?|Buskerud|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Fredrikstad i?|Østfold|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Lillestrøm i?|Akershus|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Skien i?|Telemark|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Larvik i?|Vestfold|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Gjøvik i?|Innlandet|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Kragerø i?|Telemark|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Halden i?|Østfold|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Kongsberg i?|Buskerud|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+Hvilket fylke ligger Sandefjord i?|Vestfold|https://en.wikipedia.org/wiki/List_of_municipalities_of_Norway
+I hvilken by ligger Nidarosdomen?|Trondheim|https://en.wikipedia.org/wiki/Trondheim
+I hvilken by ligger Bryggen?|Bergen|https://en.wikipedia.org/wiki/List_of_World_Heritage_Sites_in_Norway
+I hvilken by ligger Ishavskatedralen?|Tromsø|https://snl.no/Tromsø
+I hvilken by ligger Norsk Luftfartsmuseum?|Bodø|https://snl.no/Norsk_Luftfartsmuseum
+I hvilken by ligger Fredriksten festning?|Halden|https://snl.no/Fredriksten_festning
+Hvilket land kommer fotballklubben Ajax fra?|Nederland|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Benfica fra?|Portugal|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Juventus fra?|Italia|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Bayern München fra?|Tyskland|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Celtic fra?|Skottland|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Galatasaray fra?|Tyrkia|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Anderlecht fra?|Belgia|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Olympiakos fra?|Hellas|https://en.wikipedia.org/wiki/List_of_UEFA_club_competition_winners
+Hvilket land kommer fotballklubben Brøndby fra?|Danmark|https://en.wikipedia.org/wiki/Brøndby_IF
+Hvilket land kommer fotballklubben Boca Juniors fra?|Argentina|https://en.wikipedia.org/wiki/Copa_Libertadores
+Hvilket land kommer fotballklubben Flamengo fra?|Brasil|https://en.wikipedia.org/wiki/Copa_Libertadores
+Hvilken idrett drev Bjørn Wirkola?|Skihopp|https://en.wikipedia.org/wiki/Bjørn_Wirkola
+Hvilken by ligger museet Louvre i?|Paris|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvilken by ligger museet Prado i?|Madrid|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvilken by ligger museet Uffizi i?|Firenze|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvilken by ligger museet Rijksmuseum i?|Amsterdam|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvilken by ligger museet Eremitasjen i?|St. Petersburg|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvilken by ligger museet Tate Modern i?|London|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvilken by ligger museet MoMA i?|New York|https://en.wikipedia.org/wiki/List_of_most-visited_art_museums
+Hvilken by ligger museet Vasamuseet i?|Stockholm|https://en.wikipedia.org/wiki/Vasa_Museum
+Hvilken by ligger museet Louisiana i?|Humlebæk ved København|https://en.wikipedia.org/wiki/Louisiana_Museum_of_Modern_Art
+Hvilket land forbinder vi først med taco?|Mexico|https://en.wikipedia.org/wiki/National_dish
+Hvilket land forbinder vi først med borsjtsj?|Ukraina|https://en.wikipedia.org/wiki/National_dish
+Hvilket land forbinder vi først med wienerschnitzel?|Østerrike|https://en.wikipedia.org/wiki/National_dish
+Hvilket land forbinder vi først med pad thai?|Thailand|https://en.wikipedia.org/wiki/National_dish
+Hvilket land forbinder vi først med haggis?|Skottland|https://en.wikipedia.org/wiki/National_dish
+Hvilket land forbinder vi først med smørrebrød?|Danmark|https://en.wikipedia.org/wiki/National_dish
+Hvilket land kommer Nelson Mandela fra?|Sør-Afrika|https://en.wikipedia.org/wiki/Nelson_Mandela
+Hvilket land kommer Linus Torvalds fra?|Finland|https://en.wikipedia.org/wiki/Linus_Torvalds
+Hvilket land kommer Marie Curie fra?|Polen|https://en.wikipedia.org/wiki/Marie_Curie
+Hvilket land kommer Sigmund Freud fra?|Østerrike|https://en.wikipedia.org/wiki/Sigmund_Freud
+Hvem har låta «Heartbreak Hotel»?|Elvis Presley|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Jailhouse Rock»?|Elvis Presley|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Johnny B. Goode»?|Chuck Berry|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «I Want to Hold Your Hand»?|The Beatles|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Yesterday»?|The Beatles|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Satisfaction»?|The Rolling Stones|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Like a Rolling Stone»?|Bob Dylan|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Good Vibrations»?|The Beach Boys|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Respect»?|Aretha Franklin|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Hey Jude»?|The Beatles|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «What a Wonderful World»?|Louis Armstrong|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Space Oddity»?|David Bowie|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «My Way»?|Frank Sinatra|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Bridge over Troubled Water»?|Simon & Garfunkel|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Imagine»?|John Lennon|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «American Pie»?|Don McLean|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Smoke on the Water»?|Deep Purple|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Bohemian Rhapsody»?|Queen|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Dancing Queen»?|ABBA|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Stayin' Alive»?|Bee Gees|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Wuthering Heights»?|Kate Bush|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Y.M.C.A.»?|Village People|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Roxanne»?|The Police|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «I Will Survive»?|Gloria Gaynor|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «The Winner Takes It All»?|ABBA|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Tainted Love»?|Soft Cell|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Eye of the Tiger»?|Survivor|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Africa»?|Toto|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Every Breath You Take»?|The Police|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Sweet Dreams»?|Eurythmics|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Girls Just Want to Have Fun»?|Cyndi Lauper|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Do They Know It's Christmas?»?|Band Aid|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Last Christmas»?|Wham!|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Forever Young»?|Alphaville|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «We Are the World»?|USA for Africa|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «The Final Countdown»?|Europe|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Livin' on a Prayer»?|Bon Jovi|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Never Gonna Give You Up»?|Rick Astley|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Don't Worry, Be Happy»?|Bobby McFerrin|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Fast Car»?|Tracy Chapman|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Like a Prayer»?|Madonna|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Another Day in Paradise»?|Phil Collins|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Nothing Compares 2 U»?|Sinéad O'Connor|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Vogue»?|Madonna|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Losing My Religion»?|R.E.M.|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Tears in Heaven»?|Eric Clapton|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Creep»?|Radiohead|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «All That She Wants»?|Ace of Base|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «What Is Love»?|Haddaway|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Zombie»?|The Cranberries|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «All I Want for Christmas Is You»?|Mariah Carey|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Wonderwall»?|Oasis|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Gangsta's Paradise»?|Coolio|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Wannabe»?|Spice Girls|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Barbie Girl»?|Aqua|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Bitter Sweet Symphony»?|The Verve|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Torn»?|Natalie Imbruglia|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «My Heart Will Go On»?|Céline Dion|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Believe»?|Cher|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «...Baby One More Time»?|Britney Spears|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Mambo No. 5»?|Lou Bega|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Can't Get You Out of My Head»?|Kylie Minogue|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Lose Yourself»?|Eminem|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Crazy in Love»?|Beyoncé|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Hey Ya!»?|Outkast|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Umbrella»?|Rihanna|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «I Kissed a Girl»?|Katy Perry|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Poker Face»?|Lady Gaga|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Rolling in the Deep»?|Adele|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Gangnam Style»?|PSY|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «The Fox»?|Ylvis|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Happy»?|Pharrell Williams|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Take Me to Church»?|Hozier|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Uptown Funk»?|Mark Ronson og Bruno Mars|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Hello»?|Adele|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Despacito»?|Luis Fonsi|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Shape of You»?|Ed Sheeran|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har låta «Blinding Lights»?|The Weeknd|https://en.wikipedia.org/wiki/List_of_UK_singles_chart_number_ones_m.fl.
+Hvem har laget albumet «Sgt. Pepper's Lonely Hearts Club Band»?|The Beatles|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Abbey Road»?|The Beatles|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Let It Be»?|The Beatles|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «The Rise and Fall of Ziggy Stardust»?|David Bowie|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «The Dark Side of the Moon»?|Pink Floyd|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Wish You Were Here»?|Pink Floyd|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Born to Run»?|Bruce Springsteen|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «A Night at the Opera»?|Queen|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Hotel California»?|Eagles|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Rumours»?|Fleetwood Mac|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Never Mind the Bollocks»?|Sex Pistols|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «The Wall»?|Pink Floyd|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Off the Wall»?|Michael Jackson|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «London Calling»?|The Clash|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Back in Black»?|AC/DC|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «The Number of the Beast»?|Iron Maiden|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Born in the U.S.A.»?|Bruce Springsteen|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Purple Rain»?|Prince|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Like a Virgin»?|Madonna|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Brothers in Arms»?|Dire Straits|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Hunting High and Low»?|a-ha|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Graceland»?|Paul Simon|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Master of Puppets»?|Metallica|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «The Joshua Tree»?|U2|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Bad»?|Michael Jackson|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Appetite for Destruction»?|Guns N' Roses|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Nevermind»?|Nirvana|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Ten»?|Pearl Jam|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Achtung Baby»?|U2|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Dangerous»?|Michael Jackson|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Automatic for the People»?|R.E.M.|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Definitely Maybe»?|Oasis|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Dookie»?|Green Day|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Jagged Little Pill»?|Alanis Morissette|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «(What's the Story) Morning Glory?»?|Oasis|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Spice»?|Spice Girls|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «OK Computer»?|Radiohead|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Come On Over»?|Shania Twain|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Californication»?|Red Hot Chili Peppers|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «The Marshall Mathers LP»?|Eminem|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Hybrid Theory»?|Linkin Park|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Melody A.M.»?|Röyksopp|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Come Away with Me»?|Norah Jones|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Elephant»?|The White Stripes|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «American Idiot»?|Green Day|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Back to Black»?|Amy Winehouse|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «The Fame»?|Lady Gaga|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «21»?|Adele|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Random Access Memories»?|Daft Punk|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «1989»?|Taylor Swift|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «25»?|Adele|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «Lemonade»?|Beyoncé|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem har laget albumet «When We All Fall Asleep, Where Do We Go?»?|Billie Eilish|https://en.wikipedia.org/wiki/1001_Albums_You_Must_Hear_Before_You_Die_m.fl.
+Hvem skrev boka «Frankenstein»?|Mary Shelley|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Oliver Twist»?|Charles Dickens|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Moby Dick»?|Herman Melville|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Alice i Eventyrland»?|Lewis Carroll|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Skatten på sjørøverøya»?|Robert Louis Stevenson|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Dracula»?|Bram Stoker|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Peter Kanin»?|Beatrix Potter|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Markens grøde»?|Knut Hamsun|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Ulysses»?|James Joyce|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Den store Gatsby»?|F. Scott Fitzgerald|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Ole Brumm»?|A.A. Milne|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Alberte og Jakob»?|Cora Sandel|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Mord på Orientekspressen»?|Agatha Christie|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Hobbiten»?|J.R.R. Tolkien|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Den lille prinsen»?|Antoine de Saint-Exupéry|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Pippi Langstrømpe»?|Astrid Lindgren|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Animal Farm»?|George Orwell|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Nittenåttifire»?|George Orwell|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Karius og Baktus»?|Thorbjørn Egner|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Forbudt for barn»?|J.D. Salinger|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Den gamle mannen og havet»?|Ernest Hemingway|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Fluenes herre»?|William Golding|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Drep ikke en sangfugl»?|Harper Lee|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Charlie og sjokoladefabrikken»?|Roald Dahl|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Den lille larven Aldrimett»?|Eric Carle|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Brødrene Løvehjerte»?|Astrid Lindgren|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Rosens navn»?|Umberto Eco|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Ronja Røverdatter»?|Astrid Lindgren|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Alkymisten»?|Paulo Coelho|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Matilda»?|Roald Dahl|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Sofies verden»?|Jostein Gaarder|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Da Vinci-koden»?|Dan Brown|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Ut og stjæle hester»?|Per Petterson|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Doppler»?|Erlend Loe|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Naiv. Super.»?|Erlend Loe|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Snømannen»?|Jo Nesbø|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Min kamp 1»?|Karl Ove Knausgård|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvem skrev boka «Bienes historie»?|Maja Lunde|https://en.wikipedia.org/wiki/List_of_best-selling_books_m.fl.
+Hvilket grunnstoff har atomnummer 1?|Hydrogen|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 2?|Helium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 3?|Litium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 6?|Karbon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 7?|Nitrogen|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 8?|Oksygen|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 9?|Fluor|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 10?|Neon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 11?|Natrium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 12?|Magnesium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 13?|Aluminium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 14?|Silisium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 15?|Fosfor|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 16?|Svovel|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 17?|Klor|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 18?|Argon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 19?|Kalium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 20?|Kalsium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 22?|Titan|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 24?|Krom|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 25?|Mangan|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 26?|Jern|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 27?|Kobolt|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 28?|Nikkel|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 29?|Kobber|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 30?|Sink|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 33?|Arsen|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 35?|Brom|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 36?|Krypton|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 38?|Strontium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 47?|Sølv|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 48?|Kadmium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 50?|Tinn|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 53?|Jod|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 54?|Xenon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 55?|Cesium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 56?|Barium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 74?|Wolfram|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 78?|Platina|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 79?|Gull|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 80?|Kvikksølv|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 82?|Bly|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 86?|Radon|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 88?|Radium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 90?|Thorium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 92?|Uran|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket grunnstoff har atomnummer 94?|Plutonium|https://en.wikipedia.org/wiki/List_of_chemical_elements
+Hvilket land har landkode +47 på telefonen?|Norge|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +81 på telefonen?|Japan|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +33 på telefonen?|Frankrike|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +46 på telefonen?|Sverige|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +45 på telefonen?|Danmark|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +44 på telefonen?|Storbritannia|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +49 på telefonen?|Tyskland|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +34 på telefonen?|Spania|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +39 på telefonen?|Italia|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +31 på telefonen?|Nederland|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +32 på telefonen?|Belgia|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +41 på telefonen?|Sveits|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +43 på telefonen?|Østerrike|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +48 på telefonen?|Polen|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +30 på telefonen?|Hellas|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +90 på telefonen?|Tyrkia|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +20 på telefonen?|Egypt|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +27 på telefonen?|Sør-Afrika|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +91 på telefonen?|India|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +86 på telefonen?|Kina|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +82 på telefonen?|Sør-Korea|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +66 på telefonen?|Thailand|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +84 på telefonen?|Vietnam|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +61 på telefonen?|Australia|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +64 på telefonen?|New Zealand|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +55 på telefonen?|Brasil|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +54 på telefonen?|Argentina|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +52 på telefonen?|Mexico|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har landkode +36 på telefonen?|Ungarn|https://en.wikipedia.org/wiki/List_of_telephone_country_codes
+Hvilket land har dette flagget?#no|Norge|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#fi|Finland|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#is|Island|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#nl|Nederland|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#at|Østerrike|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#hu|Ungarn|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#bg|Bulgaria|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#ee|Estland|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#lv|Latvia|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#lt|Litauen|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#ru|Russland|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#co|Colombia|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#th|Thailand|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#ie|Irland|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#be|Belgia|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#ng|Nigeria|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#pe|Peru|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#gr|Hellas|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#cz|Tsjekkia|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#vn|Vietnam|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#jm|Jamaica|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#cu|Cuba|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#cl|Chile|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
+Hvilket land har dette flagget?#ma|Marokko|https://en.wikipedia.org/wiki/List_of_national_flags_of_sovereign_states
