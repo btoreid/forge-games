@@ -38,7 +38,7 @@ const STD = { n: 5, t: 20, bot: 4, skarp: 1, vri: true, lyd: true };
 const SKARP = [0, .35, .9], NIVA = ['Snille', 'Middels', 'Skarpe'];
 const VALG = { n: [3, 5, 7, 10], t: [10, 15, 20, 30], bot: [0, 4, 6, 8] };
 let me, P = {}, G, borte = new Set(), dl = 0, dirty = false, A = null, forrige = {};
-const rot = () => 'rooms/' + G.code, gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); if (!ALENE) Bytt.husk() }; if (!ALENE) Bytt.tv('rumble', GK);
+const rot = () => 'rooms/' + G.code, gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); if (!ALENE) Bytt.husk() }; if (!ALENE) { LYD.tv(); Bytt.tv('rumble', GK) }
 /* Loggen skrives når resultatet vises, og på nytt når poeng rettes der. G.av = runder som ble spilt ferdig */
 const LG = Logg(ALENE ? 'forgerumble.logg' : 'forge.rumble.logg', { en: 'runde', flere: 'runder', tittel: 'Dyttet ut', tall: s => ({ vis: s.r, sort: s.r }) }), LV = ALENE ? null : LoggTv(LG);
 const motst = () => { const b = Object.keys(G.bot || {}).length; return { b, niv: b ? `${b} ${NIVA[G.opt.skarp].toLowerCase()} datasmed${b > 1 ? 'er' : ''}` : '' } };
