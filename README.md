@@ -39,6 +39,14 @@ Svarene ligger i `rooms/<kode>/p/<uid>` og kan bare leses av TV-en og den som sv
 
 Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*.jar>`, og åpne `http://localhost:8123/live/tv.html`.
 
+## ForgeQuiz på TV
+
+`live/quiz-tv.html` er skjermen og `live/quiz.html` er mobilen: fire svar, med A, B, C og D, farge og smieikon. Rommene, reglene i databasen og `felles.js` er de samme som i Forge0-100, og mobilen svarer med 0 til 3 i `a.v`. Rommet har `s.spill = 'quiz'`. `live/index.html` sender koden videre til `live/<spill>.html`, så én kodeside virker for alle spillene.
+
+Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
+
+`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`.
+
 ## Tester
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.

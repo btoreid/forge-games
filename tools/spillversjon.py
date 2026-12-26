@@ -8,6 +8,8 @@ SPILL = {'duko': ('', ['const Engine=', '// Muted forge metals of similar lightn
          'sol': ('so', ['---- Forge Solitaire:']), 'rummy': ('fr', ['---- Forge Rummy:']), 'assembly': ('fa', ['---- Forge Assembly: the things', '---- Forge Assembly: build']),
          'puzzle': ('pz', ['---- Forge Puzzle pictures']), 'art': ('ar', ['---- ForgeArt pictures']), 'search': ('sr', ['---- ForgeSearch things']),
          'willy': ('fw', ['---- ForgeSmith art']), 'slide': ('fsl', ['// ForgeSlide:']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
+# Spill som ligger i egne filer og ikke i index.html
+FILER = {'quiz': ['quiz.html', 'quiz-tv.html', 'quizbank.js', 'quizvalg.js', 'quizfelles.js']}
 
 def deler(html):
     ut, skript = {}, re.findall(r'<script>(.*?)</script>', html, re.S)
@@ -20,6 +22,8 @@ def deler(html):
         if sec:
             d.append(re.search(rf'<section id="{sec}".*?</section>', html, re.S)[0])
         ut[go] = d
+    for go, f in FILER.items():
+        ut[go] = [(FIL.parent.parent / 'live' / x).read_text(encoding='utf-8') for x in f]
     return ut
 
 def oppdater(html):
