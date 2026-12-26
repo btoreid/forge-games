@@ -888,6 +888,11 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .filter::-webkit-scrollbar{display:none}
 .filter button{flex:1 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--edge);background:transparent;color:#CFCFC8;font:600 14px/1 Inter,system-ui,sans-serif;white-space:nowrap}
 .filter button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#111}
+#hub .filter .velg{position:sticky;right:0;flex:none;display:grid;place-items:center;width:44px;padding:0;z-index:1}
+#hub .filter .velg::before{content:"";position:absolute;z-index:-1;inset:-3px -17px -3px -25px;background:linear-gradient(90deg,transparent,var(--bg) 20px)}
+#hub .filter .velg::after{content:"";position:absolute;inset:-1px;border:1px solid var(--edge);border-radius:22px}
+.filter .velg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#katListe small{display:block;margin-top:3px;color:var(--mute);font-size:13px}#katListe .sw:disabled{opacity:.5}
 #hub .skjul{display:none}
 #hub .omknapp{flex:none;width:auto;min-height:44px;margin-top:-14px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 .om p{line-height:1.45}.om a{color:var(--ember)}
@@ -897,18 +902,6 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .om .row button{flex-basis:100px}
 .om button:disabled{opacity:.45}
 .om .omsvar{min-height:1.45em;margin:12px 0;color:var(--ink)}
-#dag h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px}
-#dag h3 b{font-weight:600;letter-spacing:0;text-transform:none;color:var(--ember)}
-#dag .dagrad{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(92px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:1px 16px}
-#dag .dagrad::-webkit-scrollbar{display:none}
-#dag .dagrad button{position:relative;display:grid;justify-items:center;gap:6px;min-width:0;padding:10px 4px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font:600 14px/1.2 Inter,system-ui,sans-serif}
-#dag .dagrad button.ok{border-color:var(--ember)}
-#dag .dagrad small{color:var(--mute);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
-#dag .ok small{color:var(--ember)}
-#dag .lite{width:56px;height:56px;overflow:hidden;border-radius:8px}
-#dag .lite .tile{display:block;padding:0;transform:scale(.6364);transform-origin:0 0}
-#dag .hake{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--ember);padding:3px}
-#dag .del{width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:transparent;color:var(--ember);font:600 14px/1 Inter,system-ui,sans-serif}
 
 /* ---- ForgeSlide (slide bars sideways, full rows melt, a new row pushes up) ---- */
 body:not([data-view=slide])>#fsl{display:none}
@@ -1670,7 +1663,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.133 · 26.12.2026 05:48</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.134 · 26.12.2026 10:47</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -2972,6 +2965,15 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 
+<div class="ov" id="katSetOv" hidden>
+  <div class="card" role="dialog" aria-labelledby="katTittel">
+    <h2 id="katTittel">Kategorier</h2>
+    <p>Velg hva forsiden skal vise. Favorittene dine vises alltid.</p>
+    <div id="katListe"></div>
+    <div class="row"><button type="button" class="pri" id="katFerdig">Ferdig</button></div>
+  </div>
+</div>
+
 <div class="ov" id="omSetOv" hidden>
   <div class="card om" role="dialog" aria-modal="true" aria-labelledby="omTittel">
     <h2 id="omTittel">Om Forge Games</h2>
@@ -3123,6 +3125,7 @@ for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){
 }
 
 // ---------- today's puzzles ----------
+// Not in use: Bjørn 2026-12-26 wanted them off the front page, so nothing opens them. The games still know how to run one.
 // The same board for everyone, new at midnight: the generator runs with Math.random seeded by date and game.
 // A game joins with forgeDag.reg(go, fn): fn(d) is called when the game opens, d = '2026-12-26' for today's board or null for the
 // player's own round. The two live in separate saves, so neither is lost. forgeDag.done(go,d,text) when it is solved.
@@ -16242,7 +16245,6 @@ if(window.forgeDag)forgeDag.aapne=(v,bytt)=>{forgeDag.vil(v);document.querySelec
 addEventListener('hashchange',()=>{const v=VIEWS[location.hash]||'hub';if(v=='hub')inApp=false;fade(v)});
 document.addEventListener('click',e=>{
   const h=e.target.closest('[data-home]');if(h){e.preventDefault();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);go('hub');return}
-  const g=e.target.closest('[data-dag]');if(g){window.forgeDag.aapne(g.dataset.dag);return}
   const t=e.target.closest('[data-go]');if(t?.dataset.live){location.href=t.dataset.live;return}if(t)go(t.dataset.go);
 });
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('h1[data-home]')){e.preventDefault();go('hub')}});
@@ -16260,7 +16262,6 @@ const bl=[-1,-1,-1,4,4, 2,-1,-1,-1,4, 2,2,-1,6,6, 'y','y','y','y','y', 5,-1,0,0,
   $('picBlast').style.display='block';$('picBlast').appendChild(cv);window.forgeStyles.picture(cv,bl.map(v=>v=='y'?0:v),5)}
 const LV=['Lett','Middels','Vanskelig','Ekspert'];
 function stats(){
-  window.forgeDag?.vis?.();
   let l=null;try{const x=localStorage.getItem('forgeduko.v1.lvl');if(x!==null)l=LV[+x]}catch(e){}
   $('stDuko').textContent=l?'Nivå: '+l:'';
   const b=window.forgeBlast?.best()||0;$('stBlast').textContent=b?'Rekord: '+b:'';
@@ -16317,7 +16318,9 @@ favs.className='tiles favs';hFav.classList.add('hf');
 // Bjørn 2026-12-26: the children's games (data-barn) have their own category
 const hBarn=document.createElement('h3'),barn=document.createElement('div');hBarn.className='tilehd hb';hBarn.textContent='For barn';barn.className='tiles barn';
 all.before(hFav,favs,hBarn,barn,hAll);
-const hjem=t=>'barn'in t.dataset?barn:all;
+// Bjørn 2026-12-26: the player chooses which categories the front page shows. SKEY holds the ones switched off
+const SKEY='forgegames.skjulkat',av=new Set(get(SKEY)||[]);
+const hjem=t=>'barn'in t.dataset&&!av.has('barn')?barn:all;
 const lives=[...all.querySelectorAll(':scope>.tile[data-live]')];
 if(lives.length){
   const h=document.createElement('h3'),box=document.createElement('div');h.className='tilehd hs';h.textContent='Spill sammen';box.className='tiles felles';hFav.before(h,box);
@@ -16343,20 +16346,32 @@ const FIL='forgegames.filter',nav=document.createElement('div');nav.className='f
 // a tile says where it belongs: data-barn, data-live, or data-kat="hjerne kort action" (one or more). A button only shows when it has games.
 const KAT=[['','Alle',()=>true],['favs','Favoritter',t=>favSet.has(t.dataset.go)],['barn','For barn',t=>'barn'in t.dataset],['sammen','Sammen',t=>'live'in t.dataset],
   ...[['hjerne','Hjernetrim'],['kort','Kort og terninger'],['action','Action']].map(([k,n])=>[k,n,t=>(t.dataset.kat||'').split(' ').includes(k)])];
-nav.innerHTML=KAT.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');
+nav.innerHTML=KAT.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('')+'<button type="button" class="velg" aria-label="Velg kategorier"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>';
+// what can be switched off: every category except Alle and Favoritter. A game shows as long as one of its categories is on, or it has a heart
+const VALG=KAT.filter(([k])=>k&&k!='favs'),paa=t=>{const m=VALG.filter(([,,f])=>f(t));return favSet.has(t.dataset.go)||!m.length||m.some(([k])=>!av.has(k))};
 document.querySelector('#hub h1').after(nav);
 let fil='';try{fil=localStorage.getItem(FIL)||''}catch(e){}
 function filt(){
   const ts=[...lives,...allTiles()];
-  if(!KAT.some(([k,,f])=>k==fil&&ts.some(f)))fil='';
-  const vis=KAT.find(([k])=>k==fil)[2];
-  KAT.forEach(([k,,f],i)=>{nav.children[i].hidden=!ts.some(f);nav.children[i].setAttribute('aria-pressed',k==fil)});
+  const med=([k,,f])=>!av.has(k)&&ts.some(f);if(!KAT.some(q=>q[0]==fil&&med(q)))fil='';
+  const kat=KAT.find(([k])=>k==fil)[2],vis=t=>kat(t)&&paa(t);
+  KAT.forEach((q,i)=>{const[k]=q;nav.children[i].hidden=!med(q);nav.children[i].setAttribute('aria-pressed',k==fil)});
   for(const t of ts){const ja=vis(t);t.classList.toggle('skjul',!ja);if('live'in t.dataset)t.nextElementSibling?.classList.toggle('skjul',!ja)}
-  document.getElementById('dag')?.classList.toggle('skjul',fil!='');
   // a heading goes with its list
   for(const b of document.querySelectorAll('#hub .tiles')){const tom=![...b.children].some(t=>t.matches('.tile:not(.skjul)'));b.classList.toggle('skjul',tom);b.previousElementSibling?.classList.toggle('skjul',tom||fil!='')}
 }
-nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;fil=b.dataset.k;try{localStorage.setItem(FIL,fil)}catch(_){}filt();document.getElementById('hub').scrollTop=0;window.forgeSound?.play('tick')};
+nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!('k'in b.dataset)){velg();return}fil=b.dataset.k;try{localStorage.setItem(FIL,fil)}catch(_){}filt();document.getElementById('hub').scrollTop=0;window.forgeSound?.play('tick')};
+// the card with one switch for each category. The last one that is on can not be switched off
+const kOv=document.getElementById('katSetOv'),kLukk=()=>{kOv.hidden=true},kLaas=()=>{const s=[...kOv.querySelectorAll('.sw')],n=s.filter(i=>i.checked);for(const i of s)i.disabled=n.length==1&&i.checked};
+function velg(){
+  const ts=[...lives,...allTiles()].filter(t=>!t.hidden);
+  document.getElementById('katListe').innerHTML=VALG.filter(([,,f])=>ts.some(f)).map(([k,n,f])=>{const m=ts.filter(f).length;return`<label class="set"><span>${n}<small>${m} spill</small></span><input type="checkbox" class="sw" data-k="${k}"${av.has(k)?'':' checked'}></label>`}).join('');
+  kLaas();kOv.hidden=false;window.forgeSound?.play('tick');
+}
+kOv.onchange=e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)av.delete(k);else av.add(k);try{localStorage.setItem(SKEY,JSON.stringify([...av]))}catch(_){}
+  kLaas();window.forgeSound?.play('tick');for(const t of allTiles())if(!favSet.has(t.dataset.go))hjem(t).appendChild(t);heads()};
+kOv.onclick=e=>{if(e.target==kOv)kLukk()};document.getElementById('katFerdig').onclick=kLukk;
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!kOv.hidden){e.stopImmediatePropagation();kLukk()}},true);
 function heads(){const n=tiles(favs).length;hFav.hidden=favs.hidden=!n;hBarn.hidden=barn.hidden=!tiles(barn).length;hAll.hidden=!tiles(all).length;hAll.textContent=n||lives.length||!barn.hidden?'Flere spill':'Alle spill';filt()}
 {
   const ts=allTiles();ts.forEach(deck);
@@ -16440,43 +16455,6 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('#hub .tfav');if(f&&(e.key=='Enter'||e.key==' ')){e.preventDefault();e.stopPropagation();toggleFav(f.closest('.tile'))}},true);
 hub.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
 }
-}
-
-</script>
-<script>
-// ---- hub: today's puzzles (forgeDag) ----
-{
-const hub=document.getElementById('hub'),NAVN={duko:'Duko',place:'Placement',water:'Water',hammer:'Hammer',chain:'Chain',pairs:'Pairs'},LV=['Lett','Middels','Vanskelig'];
-const ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
-// ForgeHammer has had its own piece of the day all along; it joins once the player has been through the tutorial
-if(window.forgeHammer&&document.getElementById('hmDay')){
-  forgeDag.reg('hammer',d=>{if(d&&ls('forgehammer.v1')?.day!=+d.replaceAll('-',''))document.getElementById('hmDay').click()});
-  forgeDag.skjult=g=>g=='hammer'&&!localStorage.getItem('forgehammer.taught');
-}
-const boks=document.createElement('section');boks.id='dag';boks.setAttribute('aria-label','Dagens oppgaver');
-hub.querySelector('.filter')?.after(boks);
-boks.classList.toggle('skjul',!!hub.querySelector('.filter [aria-pressed=true]')?.dataset.k); // the chosen category is already in place
-const bilde=go=>{const s=hub.querySelector(`[data-go="${go}"] .pic`),k=s.cloneNode(true),c=s.querySelectorAll('canvas');k.removeAttribute('id');k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
-  k.querySelectorAll('canvas').forEach((e,i)=>e.getContext('2d').drawImage(c[i],0,0));const w=document.createElement('span');w.className='tile';w.append(k);return w};
-let vist='';
-forgeDag.vis=()=>{
-  const d=forgeDag.naa(),h=ls('forgehammer.day');
-  if(h?.d==+d.replaceAll('-','')&&!forgeDag.les()[d]?.hammer)forgeDag.done('hammer',d,h.q+' %');
-  const f=forgeDag.les()[d]||{},n=forgeDag.rekke(),ny=JSON.stringify([d,f,n,forgeDag.igjen()]);if(ny==vist)return;vist=ny;
-  boks.innerHTML=`<h3 class="tilehd">Dagens oppgaver${n?`<b>${forgeDag.tekst()}</b>`:''}</h3><div class="dagrad"></div>`;
-  for(const g of forgeDag.spill()){if(forgeDag.skjult?.(g))continue;
-    const b=document.createElement('button');b.type='button';b.dataset.dag=g;b.className=f[g]?'ok':'';
-    b.innerHTML=`<span class="lite"></span><span>${NAVN[g]}</span><small></small>`+(f[g]?'<svg class="hake" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-label="Løst"><path d="M5 13l4.500 4.500L19 7"/></svg>':'');
-    b.firstChild.append(bilde(g));b.querySelector('small').textContent=f[g]||(g=='hammer'?'Smistykke':LV[forgeDag.lv(d)]);boks.lastChild.append(b)}
-  if(!forgeDag.igjen().length){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='Del resultatet';b.onclick=()=>forgeDag.del(b);boks.append(b)}
-};
-forgeDag.del=async b=>{
-  const d=forgeDag.naa(),f=forgeDag.les()[d]||{};
-  const text=`Forge Games ${new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}\n`+Object.entries(f).map(([g,t])=>`Forge${NAVN[g]||g}: ${t}`).join('\n')+`\n${forgeDag.tekst()}`;
-  try{if(navigator.share){await navigator.share({text});return}await navigator.clipboard.writeText(text);b.textContent='Kopiert'}catch(e){if(e.name!='AbortError')b.textContent='Kunne ikke dele'}
-};
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.dataset.view=='hub')forgeDag.vis()});
-forgeDag.vis();
 }
 
 </script>
