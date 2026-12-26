@@ -77,5 +77,25 @@ function Nett(rolle) {
   return { uid: async () => { await token(); return A.u }, put: (p, b) => kall('PUT', p, b), patch: (p, b) => kall('PATCH', p, b), get: p => kall('GET', p), del: p => kall('DELETE', p), lytt,
     tid: () => Date.now() + skeiv, stillKlokka: t => { if (typeof t === 'number') skeiv = t - Date.now() } };
 }
+/* Er siden bare for inviterte (stengt i databasen), må skjermen godkjennes én gang før den kan lage rom. Håndheves av regler.json; dette er bare
+   spørsmålet på skjermen. Kommer tilbake når skjermen har lov. Gjester med kode trenger det ikke. */
+async function tilgang(N, M) {
+  if (await N.get('stengt').catch(() => 0) !== true) return;
+  const me = await N.uid(), SK = 'forge.live.sokt', bokstav = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
+  const sok = async n => { await N.put('soknad/' + me, { h: 'tv', n, k: bokstav(), t: SV }); lagre(SK, me) };
+  for (let vist = '', bedt; ;) {
+    const m = await N.get('medlem/' + me); if (m?.t && !m.av) { lagre(SK, null); return }
+    let s = await N.get('soknad/' + me);
+    if (!s && !m && !vist && /CrKey/.test(navigator.userAgent)) { await sok('Chromecast'); continue } // ingen tastatur der
+    const nei = !!m?.av || (!s && les(SK, null) === me), nå = s ? s.k : nei ? 'nei' : 'spør';
+    if (nå !== vist) { vist = nå;
+      M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Spillet starter av seg selv når denne skjermen er godkjent.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
+        : m?.av ? '<div class="mld til"><h2>Denne skjermen har ikke lenger tilgang</h2></div>'
+        : `<form class="mld til"><h2>${nei ? 'Forespørselen ble ikke godkjent' : 'Bare for inviterte'}</h2><p>Skjermen må godkjennes én gang før den kan starte spill. De som skanner koden på skjermen, trenger ikke spørre.</p><label for="tiln">Hvem spør?</label><input id="tiln" maxlength="30" autocomplete="off" required placeholder="Navnet ditt"><button class="pri">Be om tilgang</button><p class="feil" role="alert"></p></form>`;
+      const f = M.querySelector('form'); if (f) { f.querySelector('input').focus({ preventScroll: true }); f.onsubmit = async e => { e.preventDefault(); const n = f.querySelector('input').value.trim(); if (!n || f.sender) return; f.sender = 1; try { await sok(n); bedt?.() } catch (x) { f.sender = 0; f.querySelector('.feil').textContent = 'Fikk ikke sendt. Prøv igjen.' } } }
+    }
+    await new Promise(r => { bedt = r; setTimeout(r, 4000) });
+  }
+}
 /* Skjermen skal ikke sovne midt i en runde */
 function vaaken() { let l; const f = async () => { try { if (!document.hidden) l = await navigator.wakeLock?.request('screen') } catch (e) {} }; document.addEventListener('visibilitychange', f); addEventListener('pointerdown', f, { once: true }); f() }

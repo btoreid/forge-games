@@ -87,6 +87,17 @@ Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-ga
 
 Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
 
+## Bare for inviterte
+
+`stengt: true` i databasen gjør at bare godkjente kan lagre på Google-konto og lage TV-rom. Reglene håndhever det. Spillfilene er åpne for alle med lenken, og gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
+
+- `eier` = uid-en til den som godkjenner. Settes for hånd i Firebase-konsollen.
+- `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
+- Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
+- `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
+
+Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder nettsiden. Test: `tilgang`.
+
 ## Tester
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.

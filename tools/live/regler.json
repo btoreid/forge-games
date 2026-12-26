@@ -1,56 +1,159 @@
 {
   "rules": {
+    "eier": {
+      ".read": "auth != null && data.val() === auth.uid"
+    },
+    "stengt": {
+      ".read": true,
+      ".write": "auth != null && root.child('eier').val() === auth.uid",
+      ".validate": "newData.val() === true"
+    },
+    "soknad": {
+      ".read": "auth != null && root.child('eier').val() === auth.uid",
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && ((auth.uid === $u && (!newData.exists() || !data.exists())) || (root.child('eier').val() === auth.uid && !newData.exists()))",
+        ".validate": "newData.hasChildren(['h', 't']) && (newData.child('h').val() === 'google' ? newData.hasChild('e') : newData.hasChildren(['n', 'k']))",
+        "h": {
+          ".validate": "newData.val() === 'google' ? auth.token.firebase.sign_in_provider === 'google.com' : newData.val() === 'tv'"
+        },
+        "e": {
+          ".validate": "newData.isString() && newData.val().length <= 254 && (newData.val() === auth.token.email || root.child('eier').val() === auth.uid)"
+        },
+        "n": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{4}$/)"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
+    "medlem": {
+      ".read": "auth != null && root.child('eier').val() === auth.uid",
+      "$u": {
+        ".read": "auth != null && auth.uid === $u",
+        ".write": "auth != null && (root.child('eier').val() === auth.uid || (auth.uid === $u && data.child('av').val() !== true && (!newData.exists() || (!data.exists() && newData.child('h').val() === 'google' && auth.token.firebase.sign_in_provider === 'google.com' && root.child('lagring/' + auth.uid).exists()))))",
+        ".validate": "newData.hasChildren(['h', 't'])",
+        "h": {
+          ".validate": "newData.val() === 'google' || newData.val() === 'tv'"
+        },
+        "e": {
+          ".validate": "newData.isString() && newData.val().length <= 254 && (newData.val() === auth.token.email || root.child('eier').val() === auth.uid)"
+        },
+        "n": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{4}$/)"
+        },
+        "t": {
+          ".validate": "newData.val() === now || newData.val() === data.val()"
+        },
+        "av": {
+          ".validate": "newData.val() === true && root.child('eier').val() === auth.uid"
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
     "lagring": {
       "$u": {
         ".read": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com'",
-        ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com' && (!newData.exists() || newData.child('f').val() === (data.exists() ? data.child('r').val() : ''))",
+        ".write": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com' && (!newData.exists() || (root.child('stengt').val() !== true || (root.child('medlem/' + auth.uid + '/t').exists() && root.child('medlem/' + auth.uid + '/av').val() !== true))) && (!newData.exists() || newData.child('f').val() === (data.exists() ? data.child('r').val() : ''))",
         ".validate": "newData.hasChildren(['r', 'f', 'z', 't'])",
-        "r": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
-        "f": { ".validate": "newData.isString() && newData.val().length <= 20" },
-        "z": { ".validate": "newData.isString() && newData.val().length <= 2000000" },
-        "t": { ".validate": "newData.val() === now" },
-        "$x": { ".validate": false }
+        "r": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+        },
+        "f": {
+          ".validate": "newData.isString() && newData.val().length <= 20"
+        },
+        "z": {
+          ".validate": "newData.isString() && newData.val().length <= 2000000"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$x": {
+          ".validate": false
+        }
       }
     },
     "brukt": {
       ".read": "auth != null",
       "$id": {
-        ".write": "auth != null && newData.exists()",
+        ".write": "auth != null && newData.exists() && (root.child('stengt').val() !== true || (root.child('medlem/' + auth.uid + '/t').exists() && root.child('medlem/' + auth.uid + '/av').val() !== true))",
         ".validate": "$id.matches(/^[a-z0-9]{11}$/) && newData.val() === now"
       }
     },
     "rooms": {
       "$r": {
-        ".write": "auth != null && $r.matches(/^[A-Z]{4}$/) && (newData.child('host').val() === auth.uid || (!newData.exists() && data.child('host').val() === auth.uid)) && (!data.exists() || data.child('host').val() === auth.uid || data.child('t').val() < now - 43200000)",
-        "host": { ".validate": "newData.isString()" },
-        "t": { ".validate": "newData.val() === now || newData.val() === data.val()" },
-        "s": { ".read": "auth != null" },
+        ".write": "auth != null && $r.matches(/^[A-Z]{4}$/) && (newData.child('host').val() === auth.uid || (!newData.exists() && data.child('host').val() === auth.uid)) && (!data.exists() || data.child('host').val() === auth.uid || data.child('t').val() < now - 43200000) && (!newData.exists() || data.child('host').val() === auth.uid || (root.child('stengt').val() !== true || (root.child('medlem/' + auth.uid + '/t').exists() && root.child('medlem/' + auth.uid + '/av').val() !== true)))",
+        "host": {
+          ".validate": "newData.isString()"
+        },
+        "t": {
+          ".validate": "newData.val() === now || newData.val() === data.val()"
+        },
+        "s": {
+          ".read": "auth != null"
+        },
         "p": {
           ".read": "auth != null && data.parent().child('host').val() === auth.uid",
           "$u": {
             ".read": "auth != null && auth.uid === $u",
             ".write": "auth != null && auth.uid === $u && data.parent().parent().child('host').exists()",
             ".validate": "newData.hasChildren(['n', 't'])",
-            "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20" },
-            "t": { ".validate": "newData.isNumber()" },
-            "b": { ".validate": "newData.isBoolean()" },
+            "n": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 20"
+            },
+            "t": {
+              ".validate": "newData.isNumber()"
+            },
+            "b": {
+              ".validate": "newData.isBoolean()"
+            },
             "a": {
               ".validate": "newData.hasChildren(['k', 'v'])",
-              "k": { ".validate": "newData.isString() && newData.val().length <= 40" },
-              "v": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100" },
-              "$x": { ".validate": false }
+              "k": {
+                ".validate": "newData.isString() && newData.val().length <= 40"
+              },
+              "v": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+              },
+              "$x": {
+                ".validate": false
+              }
             },
             "c": {
               ".validate": "newData.hasChildren(['id', 'k'])",
-              "id": { ".validate": "newData.isNumber()" },
-              "k": { ".validate": "newData.isString() && newData.val().length <= 12" },
-              "v": { ".validate": "newData.isString() && newData.val().length <= 800" },
-              "$x": { ".validate": false }
+              "id": {
+                ".validate": "newData.isNumber()"
+              },
+              "k": {
+                ".validate": "newData.isString() && newData.val().length <= 12"
+              },
+              "v": {
+                ".validate": "newData.isString() && newData.val().length <= 800"
+              },
+              "$x": {
+                ".validate": false
+              }
             },
-            "$x": { ".validate": false }
+            "$x": {
+              ".validate": false
+            }
           }
         },
-        "$x": { ".validate": false }
+        "$x": {
+          ".validate": false
+        }
       }
     }
   }
