@@ -65,6 +65,7 @@ function trekk(har = [], n = G.opt.n, ikke) {
   return qs;
 }
 const nye = () => { if (JR) return; const o = G.opt; return B.ledige([...TVBANK, ...TALL].filter(b => !o.off.includes(b.c) && LVW[o.lvl][b.l - 1] >= .5 && tommel[b.q] !== -1)) };
+const tomt = () => !JR && G.opt.off.length >= KATS.length, lite = () => tomt() ? 'Velg minst én kategori for å starte.' : fåNye(nye(), G.opt.n);
 const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
 const spillere = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p }));
 const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
@@ -128,16 +129,16 @@ function pause() { if (G.ph !== 'ask') return; JUNIOR.ti(); if (G.pause) { dl = 
 function kommando(k, v) {
   if (['next', 'hopp', 'tom'].includes(k) && typeof v === 'string') { const [a, b, c] = v.split('|'); if (a !== qk() || b !== (G.intro ? 'intro' : G.ph)) return; v = c } // gjaldt et spørsmål som er forbi
   if (G.auto && ['vent', 'rett', 'tom', 'opt'].includes(k)) { G.auto = 0; $('.auto')?.remove(); send() } // den som styrer, holder på med noe
-  if (k === 'bytt') Bytt.til(v); else if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) start(); else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp(); else if (k === 'rett') rett(v);
+  if (k === 'bytt') Bytt.til(v); else if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) { if (!tomt()) start() } else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp(); else if (k === 'rett') rett(v);
   else if (k === 'tom' && G.qs[G.i]) { const t = v === '1' ? 1 : v === '-1' ? -1 : 0; if (t) tommel[q().id] = t; else delete tommel[q().id]; lagre(TK, tommel); send() }
   else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
   else if (k === 'lobby') lobby(); else if (k === 'lyd') { L.sett(v === '1'); if (!L.paa) JUNIOR.ti(); knapper(); send() }
   else if (k === 'logg' && (G.ph === 'lobby' || G.ph === 'end')) LV.vis(v === undefined ? !LV.apen() : v === '1'), send();
   else if (k === 'slutt' && G.ph !== 'lobby') { G.av = G.qs.length; if (G.ph === 'ask') { G.qs.length = G.i; for (const p of Object.values(G.pl)) { for (const l of [p.sv, p.od]) if (l) l.length = Math.min(l.length, G.i); p.v = null } G.i = Math.max(0, G.i - 1) } else G.qs.length = G.i + 1; $('#pau').hidden = true; G.pause = 0; if (!G.qs.length) lobby(); else { G.ph = 'end'; regn(); vis(); send(); gem(); L.fx('seier') } }
   else if (k === 'kast' && G.pl[v]) { delete G.pl[v]; taUt(v); vis(); send(); gem() }
-  else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: QN.includes(o.n) ? o.n : 10, t: QT.includes(o.t) ? o.t : 20, lvl: JR ? JUNIOR.NIVAA.some(x => x[0] === o.lvl) ? o.lvl : 'j2' : LVW[o.lvl] ? o.lvl : 'mix', ...(JR ? { les: !!o.les } : {}), fart: !!o.fart, rekke: !!o.rekke, hent: o.hent !== false, dobbel: !!o.dobbel, auto: !!o.auto, off: (o.off || []).filter(c => KATS.includes(c)) }; if (JR || n.off.length < KATS.length) {
+  else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: QN.includes(o.n) ? o.n : 10, t: QT.includes(o.t) ? o.t : 20, lvl: JR ? JUNIOR.NIVAA.some(x => x[0] === o.lvl) ? o.lvl : 'j2' : LVW[o.lvl] ? o.lvl : 'mix', ...(JR ? { les: !!o.les } : {}), fart: !!o.fart, rekke: !!o.rekke, hent: o.hent !== false, dobbel: !!o.dobbel, auto: !!o.auto, off: (o.off || []).filter(c => KATS.includes(c)) }; {
     const f = G.opt, i = G.i + 1; G.opt = n;
-    if ((G.ph === 'ask' || G.ph === 'reveal') && (f.n !== n.n || f.lvl !== n.lvl || f.off.join() !== n.off.join())) G.qs = trekk(G.qs.slice(0, i), Math.max(i, f.n !== n.n ? n.n : G.qs.length)); // resten av spørsmålene trekkes på nytt
+    if (!tomt() && (G.ph === 'ask' || G.ph === 'reveal') && (f.n !== n.n || f.lvl !== n.lvl || f.off.join() !== n.off.join())) G.qs = trekk(G.qs.slice(0, i), Math.max(i, f.n !== n.n ? n.n : G.qs.length)); // resten av spørsmålene trekkes på nytt
     send(); gem(); if (G.ph === 'lobby') vis(); else { hode(); knapper() } } }
 }
 const husk = () => G.husk ||= {}; // plassen i køen for å styre, så den som startet får styringen tilbake
@@ -187,12 +188,12 @@ const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/C
 function knapper() {
   if (!PC) return; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
   k.innerHTML = (f === 'ask' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : '') + b(G.intro ? 'Hopp over reglene' : 'Vis svaret', 'next') : f === 'reveal' ? b(G.i + 1 < G.qs.length ? 'Neste spørsmål' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + `<button type="button" id="lyd" data-k="lyd" aria-label="${L.paa && L.klar ? 'Slå av lyden' : 'Slå på lyden'}">${HOYT(!(L.paa && L.klar))}</button>` + b('Innstillinger', 'inn') + (f === 'lobby' || f === 'end' ? Bytt.knapp + LV.knapp : '') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm', 'full') : '');
-  if (f === 'lobby') k.querySelector('.pri').disabled = !Object.keys(G.pl).length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
+  if (f === 'lobby' || f === 'end') k.querySelector('.pri').disabled = !Object.keys(G.pl).length || tomt(); if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
 }
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'ask' || G.ph === 'reveal') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
 function panel() {
   const o = G.opt, d = $('#inn'), fok = document.activeElement?.dataset?.o, rull = d.scrollTop, spill = G.ph === 'ask' || G.ph === 'reveal';
-  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', QN, o.n)}${MENY.seg('Sekunder', 't', QT, o.t)}${nivaRad(o)}${regelRader(o).map(([k, l]) => MENY.bryter(l, '', o[k], `data-o="${k}:"`)).join('')}${JR ? '' : MENY.kategorier(KATS, o.off)}${spillere().length > 1 ? `<h3>Hvem styrer fra mobilen?</h3><div>${spillere().map(p => `<button type="button" data-gi="${p.u}" aria-pressed="${p.u === G.master}">${esc(p.n)}</button>`).join('')}</div>` : ''}${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${Bytt.knapp}${spill ? '<button type="button" class="avsl" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
+  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', QN, o.n)}${MENY.seg('Sekunder', 't', QT, o.t)}${nivaRad(o)}${regelRader(o).map(([k, l]) => MENY.bryter(l, '', o[k], `data-o="${k}:"`)).join('')}${JR ? '' : MENY.kategorier(KATS, o.off, true)}${spillere().length > 1 ? `<h3>Hvem styrer fra mobilen?</h3><div>${spillere().map(p => `<button type="button" data-gi="${p.u}" aria-pressed="${p.u === G.master}">${esc(p.n)}</button>`).join('')}</div>` : ''}${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${Bytt.knapp}${spill ? '<button type="button" class="avsl" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
   d.scrollTop = rull; if (fok) d.querySelector(`[data-o="${CSS.escape(fok)}"]`)?.focus();
 }
 addEventListener('pointermove', rort); addEventListener('focusin', rort); document.addEventListener('fullscreenchange', () => G && knapper());
@@ -201,7 +202,7 @@ let paaFor = false; $('#kn').addEventListener('pointerdown', () => paaFor = L.kl
 $('#inn').onclick = e => {
   const d = $('#inn'), b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b) return; if (b.dataset.k === 'spill') { d.close(); return Bytt.vindu() } const x = b.dataset, sikker = t => x.s ? true : (x.s = 1, b.textContent = t, false);
   if (x.gi) { kommando('gi', x.gi); panel() } else if (x.kast) { if (sikker(`Ta ut ${b.textContent}?`)) kommando('kast', x.kast) } else if ('slutt' in x) { if (sikker('Trykk igjen for å avslutte')) { d.close(); kommando('slutt') } }
-  else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (JREGEL.some(r => r[0] === k)) o[k] = !o[k]; else o.off = o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
+  else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (JREGEL.some(r => r[0] === k)) o[k] = !o[k]; else o.off = v === '*' ? [] : v === '-' ? [...KATS] : o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
 };
 const LENKE = () => new URL('quiz.html#' + G.code, location.href).href, ADR = () => new URL('./', location.href).href; // koden virker fra forsiden også
 function hode() { $('#hv').textContent = (G.ph === 'ask' && !G.intro) || G.ph === 'reveal' ? `Spørsmål ${G.i + 1} av ${G.qs.length}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
@@ -222,7 +223,7 @@ function vis() { knapper(); musikk();
     const fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`;
     const c = qrcode(0, 'M'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], n = spillere().length; M.className = 'lob' + (n > 4 ? ' mange' : '') + (n > 14 ? ' svml' : '');
     M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 0 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(ADR().replace(/^https?:\/\//, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
-<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${qregler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div>${fåNye(nye(), G.opt.n) ? `<p class="lite">${fåNye(nye(), G.opt.n)}</p>` : ''}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
+<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${qregler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div>${lite() ? `<p class="lite">${lite()}</p>` : ''}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
   } else if (G.ph === 'ask' && G.intro) { M.className = 'intro'; M.innerHTML = intro();
   } else if (G.ph === 'ask') {
     M.className = 'spm'; M.innerHTML = `${topp(esc(q().c) + dob())}<div class="vlg" id="vlg"><div class="les">${SMIE.laster('Les spørsmålet')}</div></div><div class="sde"><div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div><div class="fl svar" id="sv" style="justify-content:center;margin:0"></div></div>`; svart(); apne(); klokke();
