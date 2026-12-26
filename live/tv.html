@@ -39,7 +39,7 @@ const N = Nett('tv'); let me, P = {}, G, B = Brukt(N, 'forge.live.brukt'), tomme
 const L = Lyd('forge.live.lyd'), RO = matchMedia('(prefers-reduced-motion:reduce)').matches, SPENN = 1500; // SPENN: ms nålen bruker på å finne svaret
 const STD = { n: 10, t: 30, lvl: 'mix', off: [], bull: false, fart: false, hel: false };
 const rot = () => 'rooms/' + G.code;
-Bytt.tv('hundre', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
+L.tv(); Bytt.tv('hundre', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
 /* Loggen skrives når resultatet vises, og på nytt når et svar rettes der. Lavest snitt per spørsmål er best. */
 const LG = Logg('forge.live.logg', { tittel: 'Snitt', tall: s => ({ vis: s.q ? (s.r / s.q).toFixed(1).replace('.', ',').replace('-', '−') : '–', sort: s.q ? -s.r / s.q : -1e9 }) }), LV = LoggTv(LG);
 const loggfor = () => LV.for(tavle().map(p => p.sv?.some(v => v != null) ? p : { ...p, g: 0 }), { n: G.qs.length, of: Math.max(G.av || 0, G.qs.length), niv: NIVAA.find(x => x[0] === G.opt.lvl)[1] }, p => ({ r: p.sv.reduce((a, v, i) => a + (v === undefined ? 0 : p.pt[i] ?? 0), 0), q: G.qs.filter((_, i) => p.sv[i] !== undefined).length }));
