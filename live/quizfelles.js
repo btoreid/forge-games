@@ -8,8 +8,9 @@ const JREGEL = [['les', 'TV-en leser opp'], ...QREGEL];
 const nivaRad = o => o.lvl[0] === 'j' ? MENY.seg('Alder', 'lvl', JUNIOR.NIVAA, o.lvl) : MENY.seg('Nivå', 'lvl', NIVAA, o.lvl), regelRader = o => o.lvl[0] === 'j' ? JREGEL : QREGEL;
 /* Hvert tredje ordspørsmål er satt av til den som spiller alene, og vises aldri på TV. Da bruker ingen opp spørsmålene for de andre, og ingen har sett svaret før. Trenger qid fra brukt.js. */
 const forSolo = b => parseInt(qid(b.q).slice(-4), 36) % 3 === 0;
-/* Poeng for et riktig svar: rk = rette på rad med dette, ms = tid brukt eller null. x har f (rask teller), t (sekunder), rk (bonus på rad) og dob. Gir [poeng, bonusen av dem] */
-const poengFor = (x, rk, ms) => { const g = x.dob ? 2 : 1, b = x.rk ? Math.min(50, (rk - 1) * 10) : 0; return [g * (100 + b + (x.f && ms != null ? Math.round(100 * (1 - Math.min(1, ms / x.t / 1000))) : 0)), g * b] };
+/* Poeng for et riktig svar: rk = rette på rad med dette, ms = tid brukt eller null. x har f (rask teller), t (sekunder), rk (bonus på rad) og dob. Gir [poeng, bonus på rad av dem, tidsbonus av dem] */
+const poengFor = (x, rk, ms) => { const g = x.dob ? 2 : 1, b = x.rk ? Math.min(50, (rk - 1) * 10) : 0; const f = x.f && ms != null ? Math.round(100 * (1 - Math.min(1, ms / x.t / 1000))) : 0; return [g * (100 + b + f), g * b, g * f] };
+const sekunder = ms => (ms / 1000).toFixed(1).replace('.', ',') + '\u00a0s';
 /* Innhentingsbonusen (Bjørn 26.12.2026): den som ligger i nederste halvdel og har minst to rette på rad, får 50 ekstra for to på rad, 100 for tre og 150 for fire eller flere.
    Aldri mer enn halve avstanden til den som leder, så bonusen alene gir aldri ledelsen. l = poengene til alle før spørsmålet, jeg = mine */
 const innhenting = (l, jeg, rk) => { const b = rk > 1 && l.filter(t => t > jeg).length * 2 >= l.length ? Math.min(150, (rk - 1) * 50, Math.floor((Math.max(...l) - jeg) / 2)) : 0; return b < 10 ? 0 : b };
