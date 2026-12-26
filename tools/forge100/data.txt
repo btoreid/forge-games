@@ -77,7 +77,7 @@ Omtrent hvor mange grader nord for ekvator ligger Oslo?|60
 Omtrent hvor mange grader nord for ekvator ligger Stockholm?|59
 Omtrent hvor mange grader nord for ekvator ligger København?|56
 Omtrent hvor mange grader nord for ekvator ligger Reykjavik?|64
-Omtrent hvor mange grader nord for ekvator ligger London?|51
+Omtrent hvor mange grader nord for ekvator ligger London?|52
 Omtrent hvor mange grader nord for ekvator ligger Paris?|49
 Omtrent hvor mange grader nord for ekvator ligger Berlin?|53
 Omtrent hvor mange grader nord for ekvator ligger Roma?|42

@@ -70,7 +70,7 @@
 1|Hvor mange koner hadde Henrik 8.?
 1|Hvor mange skorsteiner hadde Titanic?
 1|Hvor mange underverker hadde oldtiden?
-1|Hvilket nummer hadde den siste norske kongen som het Haakon?
+1|Hvilket nummer har kong Haakon, som ble konge i 2026?
 1|Hvor mange teser hengte Luther opp?
 1|Hvor mange kolonier erklærte seg uavhengige og ble til USA?
 1|Hvor mange år sto Berlinmuren?

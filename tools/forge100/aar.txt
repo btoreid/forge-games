@@ -396,6 +396,8 @@ Måneskin med «Zitti e buoni»=2021
 Kalush Orchestra med «Stefania»=2022
 Loreen med «Tattoo»=2023
 Nemo med «The Code»=2024
+JJ med «Wasted Love»=2025
+Dara med «Bangaranga»=2026
 @Kultur og spill|bok|Når kom boka «{}» ut?
 Frankenstein» av Mary Shelley=1818
 Oliver Twist» av Charles Dickens=1838
@@ -732,6 +734,7 @@ Vancouver=2010
 Sotsji=2014
 Pyeongchang=2018
 Beijing=2022
+Milano og Cortina d'Ampezzo=2026
 @Sport|fotballvm|Når ble fotball-VM for menn spilt i {}?
 Uruguay=1930
 Sveits=1954
@@ -745,6 +748,7 @@ Sør-Korea og Japan=2002
 Sør-Afrika=2010
 Russland=2018
 Qatar=2022
+USA, Canada og Mexico=2026
 @Sport|klubb|Når ble fotballklubben {} stiftet?
 Brann=1908
 Rosenborg=1917
@@ -924,6 +928,7 @@ Abiy Ahmed=2019
 Verdens matvareprogram=2020
 Narges Mohammadi=2023
 Nihon Hidankyo=2024
+María Corina Machado=2025
 @Kultur og spill|litpris|Når fikk {} Nobelprisen i litteratur?
 Bjørnstjerne Bjørnson=1903
 Rudyard Kipling=1907
@@ -946,6 +951,7 @@ Bob Dylan=2016
 Kazuo Ishiguro=2017
 Jon Fosse=2023
 Han Kang=2024
+László Krasznahorkai=2025
 @Sport|sportaar|Når {}?
 brakk Oddvar Brå staven i VM på ski i Oslo=1982
 spilte Casper Ruud sin første Grand Slam-finale=2022

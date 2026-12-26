@@ -12,6 +12,8 @@ const lagre = (k, v) => { try { v == null ? localStorage.removeItem(k) : localSt
 const SV = { '.sv': 'timestamp' };
 /* Reglene for runden i korte ord, til forsiden på TV-en og mobilene */
 const regler = (o, av, k) => [o.n + ' spørsmål', o.t + ' sekunder', 'Nivå: ' + NIVAA.find(x => x[0] === o.lvl)[1].toLowerCase(), av.length ? `${k - av.length} av ${k} kategorier` : 'Alle kategorier', ...(o.bull ? ['Helt riktig gir −10 poeng'] : []), ...(o.fart ? ['Tempo teller'] : [])];
+/* Forge0-100 på én linje, for den som aldri har spilt før */
+const IDE = 'Alle svar er tall fra 0 til 100. Bommer du med 7, får du 7 poeng. Lavest sum vinner.';
 /* Varsel når det er lite igjen av ubrukte spørsmål. ny = antall ubrukte med valgene som er gjort, n = spørsmål i runden */
 const fåNye = (ny, n) => ny == null || ny >= 3 * n ? '' : ny ? `Bare ${ny} ${ny === 1 ? 'nytt' : 'nye'} spørsmål igjen med disse valgene.` : 'Alle spørsmål med disse valgene er brukt. De som er lengst siden, kommer igjen.';
 /* Spørsmålet uten svarhjelpen, til bruk når fasiten er vist */
@@ -67,9 +69,10 @@ function Nett(rolle) {
       x.onerror = () => { if (x !== es) return; feil++; status(false); igjen(Math.min(8000, 400 * 2 ** feil)) };
     }
     const vakt = setInterval(() => { if (es && Date.now() - sist > 65000) igjen(0) }, 5000);
-    const synlig = () => { if (!document.hidden && Date.now() - sist > 3000) igjen(0) };
-    document.addEventListener('visibilitychange', synlig); addEventListener('online', synlig);
-    opne(); return () => { stopp = true; es?.close(); clearInterval(vakt); clearTimeout(plan); document.removeEventListener('visibilitychange', synlig); removeEventListener('online', synlig) };
+    const synlig = e => { if (!document.hidden && (e?.type === 'online' || Date.now() - sist > 3000)) igjen(0) };
+    const borte = () => { status(false); igjen(3000) };
+    document.addEventListener('visibilitychange', synlig); addEventListener('online', synlig); addEventListener('offline', borte);
+    opne(); return () => { stopp = true; es?.close(); clearInterval(vakt); clearTimeout(plan); document.removeEventListener('visibilitychange', synlig); removeEventListener('online', synlig); removeEventListener('offline', borte) };
   }
   return { uid: async () => { await token(); return A.u }, put: (p, b) => kall('PUT', p, b), patch: (p, b) => kall('PATCH', p, b), get: p => kall('GET', p), del: p => kall('DELETE', p), lytt,
     tid: () => Date.now() + skeiv, stillKlokka: t => { if (typeof t === 'number') skeiv = t - Date.now() } };
