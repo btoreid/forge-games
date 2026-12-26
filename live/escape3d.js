@@ -120,7 +120,7 @@ function Escape3D(lerret) {
   /* ================ Smia ================ */
   const SETT = {};
   SETT.smia = () => {
-    const g = new T.Group(), S = { g, st: {}, sted: {}, gaa: [], tid: null }; scene.fog = new T.FogExp2(0x120c08, .012); scene.background = new T.Color(0x0a0706); scene.environment = omgiv(0xffa050, 0x6f8fc0, 0x1a120d); scene.environmentIntensity = .5;
+    const g = new T.Group(), S = { g, st: {}, gaa: [], tid: null }; scene.fog = new T.FogExp2(0x120c08, .012); scene.background = new T.Color(0x0a0706); scene.environment = omgiv(0xffa050, 0x6f8fc0, 0x1a120d); scene.environmentIntensity = .5;
     const st = new T.Group(); g.add(st);
     til(st, boks(16, .2, 17, m.gulv, 3.2), 0, -.1, 2.5); til(st, boks(16, 6, .3, m.mur, 3), 0, 3, -5.15); til(st, boks(.3, 6, 17, m.mur, 3), -8, 3, 2.5); til(st, boks(.3, 6, 17, m.mur, 3), 8, 3, 2.5); til(st, boks(16, 6, .3, m.mur, 3), 0, 3, 11.1);
     til(st, boks(16, .15, 17, m.morkt, 2), 0, 5.6, 2.5); for (let z = -4; z < 11; z += 2.9) til(st, boks(16, .34, .3, m.tre), 0, 5.2, z); til(st, boks(.36, .4, 17, m.tre), -3, 4.85, 2.5); til(st, boks(.36, .4, 17, m.tre), 3.2, 4.85, 2.5); for (const [x, z] of [[-7.7, -4.8], [7.7, -4.8], [-7.7, 9], [7.7, 9], [7.7, 0]]) til(st, boks(.36, 5.4, .36, m.tre), x, 2.7, z);
@@ -141,7 +141,7 @@ function Escape3D(lerret) {
     const hy = new T.Group(); til(hy, boks(2, .08, .42, m.tre), 0, 0, 0); for (const x of [-.8, .8]) til(hy, boks(.07, .35, .36, m.morkt), x, -.2, 0); [[-.75, .42, .15, m.kobber], [-.38, .3, .13, m.laer], [0, .5, .14, m.messing], [.38, .34, .15, m.jern], [.75, .44, .13, m.kobber]].forEach(([x, h, r, ma]) => til(hy, krukke(h, r, ma), x, .04, 0)); sett(hy, 6.35, 2.75, -4.72); st.add(hy);
     const kl = new T.Group(); til(kl, syl(.46, .46, .12, m.messing, 32), 0, 0, 0, Math.PI / 2); const sk = skilt(.8, .8, lapp(1, 1, (x, w) => { x.fillStyle = '#f3ead2'; x.beginPath(); x.arc(w / 2, w / 2, w * .49, 0, 7); x.fill(); x.strokeStyle = '#1a1206'; for (let i = 0; i < 12; i++) { x.save(); x.translate(w / 2, w / 2); x.rotate(i * TAU / 12); x.lineWidth = i % 3 ? 5 : 11; x.beginPath(); x.moveTo(0, -w * .44); x.lineTo(0, -w * .36); x.stroke(); x.restore() } }, 256)); til(kl, sk, 0, 0, .07); const v1 = til(kl, fri(gruppe(sett(boks(.035, .3, .02, m.svart), 0, .13, 0))), 0, 0, .1), v2 = til(kl, fri(gruppe(sett(boks(.05, .22, .02, m.svart), 0, .09, 0))), 0, 0, .09); sett(kl, -.95, 3.3, -4.92); g.add(kl); S.klokke = b => { v1.rotation.z = -b * TAU + TAU * .25; v2.rotation.z = -b * TAU / 12 + TAU / 48 };
     for (let i = 0; i < 9; i++) til(st, stein(mellom(.14, .3), m.kull, .5, 1), -6.7 + mellom(-.6, .6), .12, -.0 + mellom(-.5, .7)); til(st, ror([[2.1, 4.7, -3.2], [2.1, 3.9, -3.2]], .02, m.tau, 6)); const lam = lykt(); sett(lam, 2.1, 3.42, -3.2); g.add(lam); const lam2 = lykt(); sett(lam2, 2.6, 3.7, 4.2); g.add(lam2); til(st, ror([[2.6, 4.7, 4.2], [2.6, 4.15, 4.2]], .02, m.tau, 6));
-    Object.assign(S.sted, { belg: V(-5.35, 1.55, -3.35), ambolt: V(-1.3, .72, -1.15), botte: V(.95, .22, -1.2), vindu: V(.45, 2.26, -4.65), tonne: V(6.05, 1.02, -3.35), tavle: V(4.5, 2.05, -4.72), bjelke: V(-3, 4.55, -2.6), esse: V(-3, 1.22, -3.45), kiste: V(2.72, .3, -1.8), slip: V(-5.1, .3, -.75), hylle: V(6.5, 2.92, -4.45), klokke: V(-.95, 2.74, -4.8) });
+    S.plass = { kabler: skaler(sett(fri(new T.Group()), 7.42, 2.42, 8.5, 0, -Math.PI / 2), .62) }; g.add(S.plass.kabler);
 
     /* Tannhjulveggen, til venstre */
     const hv = fri(new T.Group()); sett(hv, -7.72, 2.45, 3.6, 0, Math.PI / 2); g.add(hv); const pl = new T.Group(); til(pl, boks(7.6, 3.5, .12, m.morkt, 1.8), 0, 0, 0); til(pl, boks(7.9, .16, .3, m.kobber), 0, 1.82, .05); til(pl, boks(7.9, .16, .3, m.kobber), 0, -1.82, .05); for (const x of [-3.87, 3.87]) til(pl, boks(.16, 3.8, .3, m.kobber), x, 0, .05); for (let i = 0; i < 13; i++) for (const y of [-1.82, 1.82]) til(pl, kule(.045, m.messing, 8), -3.7 + i * .617, y, .22); hv.add(pl); bakI(pl); S.hv = hv;
@@ -155,7 +155,7 @@ function Escape3D(lerret) {
     /* Lyset */
     til(g, new T.HemisphereLight(0x8fa4c8, 0x3a2414, .55)); const maa = til(g, new T.SpotLight(0x9dbcff, 60, 22, .62, .6, 1.4), 2.6, 5.1, 4.6); maa.target.position.set(-.8, .4, -3.2); g.add(maa.target); skyggelys(maa); const il = S.il = til(g, new T.PointLight(0xff7a2a, 26, 13, 1.7), -3.4, 1.9, -2.9); til(g, new T.PointLight(0xffb35c, 13, 9, 1.7), 2.1, 3.3, -2.7); const l3 = til(g, new T.PointLight(0xffc27a, 26, 12, 1.6), 1.2, 3.9, 4.2); til(g, new T.PointLight(0xffd0a0, 16, 9, 1.6), 0, 3.6, 7.4); til(g, new T.PointLight(0xffe2c0, 34, 9, 1.5), -4.3, 4, 3.6);
     const sx = til(g, stov(90, [7, 5, 4.6], 0xffb070)); sx.position.z = .5; S.gaa.push((dt, t) => { sx.userData.gaa(dt, t); il.intensity = 25 + Math.sin(t * 9) * 2.5 + Math.sin(t * 23) * 2; glomat.emissiveIntensity = 2 + Math.sin(t * 3) * .5 });
-    S.st.lykter = { p: V(0, 2.55, 4.7), m: V(0, 2.1, -4), f: 50 }; S.st.lobby = { p: V(1.6, 2.2, 3.4), m: V(-2, 1.6, -4), f: 46 }; S.st.vekt = { p: V(.6, 2.65, 3.9), m: V(6, 2.12, 3.9), f: 40 }; S.st.hjul = { p: V(-1, 2.6, 3.6), m: V(-7.7, 2.28, 3.6), f: 40 }; S.st.dor = { p: V(0, 2.3, 3.6), m: V(0, 2.12, 10.7), f: 42 }; S.lager = [l3]; return S;
+    S.st.kabler = { p: V(3.5, 2.5, 8.5), m: V(7.5, 2.4, 8.5), f: 40 }; S.st.lobby = { p: V(1.6, 2.2, 3.4), m: V(-2, 1.6, -4), f: 46 }; S.st.vekt = { p: V(.6, 2.65, 3.9), m: V(6, 2.12, 3.9), f: 40 }; S.st.hjul = { p: V(-1, 2.6, 3.6), m: V(-7.7, 2.28, 3.6), f: 40 }; S.st.dor = { p: V(0, 2.3, 3.6), m: V(0, 2.12, 10.7), f: 42 }; S.lager = [l3]; return S;
   };
   const skyggelys = l => { l.castShadow = true; l.shadow.mapSize.set(kval.skygge, kval.skygge); l.shadow.bias = -.0006; l.shadow.normalBias = .03; l.shadow.camera.near = .5; l.shadow.camera.far = 26; l.shadow.radius = 3 };
   const kval = { skygge: 2048 };
@@ -166,7 +166,7 @@ function Escape3D(lerret) {
   };
   const stotte = (b, h) => gruppe(sett(boks(.28, h, .28, m.tre), -b / 2, h / 2, 0, 0, 0, -.05), sett(boks(.28, h, .28, m.tre), b / 2, h / 2, 0, 0, 0, .05), sett(boks(b + .8, .3, .32, m.tre), 0, h, 0));
   SETT.gruva = () => {
-    const g = new T.Group(), S = { g, st: {}, sted: {}, gaa: [] }; scene.fog = new T.FogExp2(0x05080a, .03); scene.background = new T.Color(0x030506); scene.environment = omgiv(0xffb060, 0x3f8a96, 0x0b1012); scene.environmentIntensity = .5; const st = new T.Group(); g.add(st);
+    const g = new T.Group(), S = { g, st: {}, gaa: [] }; scene.fog = new T.FogExp2(0x05080a, .03); scene.background = new T.Color(0x030506); scene.environment = omgiv(0xffb060, 0x3f8a96, 0x0b1012); scene.environmentIntensity = .5; const st = new T.Group(); g.add(st);
     const fl = [[0, 0], [40, 0], [80, 0], [120, 0]]; // vogn, takt, trykk, dor
     /* 1: gulvet vogna kjører på */
     const vg = S.vogn = fri(new T.Group()); g.add(vg); til(st, hule(12, 8, 0, 0, m.bergmork)); til(st, syl(13, 13, .4, m.bergmork, 40), 0, -.55, 0);
@@ -188,7 +188,7 @@ function Escape3D(lerret) {
 
   /* ================ Stjernetårnet ================ */
   SETT.tarnet = () => {
-    const g = new T.Group(), S = { g, st: {}, sted: {}, gaa: [] }; scene.fog = new T.FogExp2(0x070a18, .012); scene.background = new T.Color(0x050817); scene.environment = omgiv(0x9fb8ff, 0xffc98a, 0x0c1226); scene.environmentIntensity = .6; const st = new T.Group(); g.add(st);
+    const g = new T.Group(), S = { g, st: {}, gaa: [] }; scene.fog = new T.FogExp2(0x070a18, .012); scene.background = new T.Color(0x050817); scene.environment = omgiv(0x9fb8ff, 0xffc98a, 0x0c1226); scene.environmentIntensity = .6; const st = new T.Group(); g.add(st);
     const vegg = new T.CylinderGeometry(9, 9, 6.4, 48, 1, true); { const u = vegg.attributes.uv; for (let i = 0; i < u.count; i++) u.setXY(i, u.getX(i) * 16, u.getY(i) * 2) } const ve = new T.Mesh(vegg, M.tmurb ??= Object.assign(m.tmur.clone(), { side: T.BackSide })); ve.receiveShadow = true; til(st, ve, 0, 3.2, 0); { const u = new T.CircleGeometry(9.2, 48), q = u.attributes.uv, p = u.attributes.position; for (let i = 0; i < q.count; i++) q.setXY(i, p.getX(i) / 3.4, p.getY(i) / 3.4); til(st, nett(u, m.tgulv, 0), 0, 0, 0, -Math.PI / 2) }
     til(st, ring(9, .28, m.messing, 60), 0, 6.45, 0, Math.PI / 2); for (let i = 0; i < 12; i++) { const a = i * TAU / 12 + .13; til(st, boks(.5, 6.4, .5, m.tmur), Math.sin(a) * 8.9, 3.2, Math.cos(a) * 8.9, 0, a); const b = ror([[Math.sin(a) * 9, 6.4, Math.cos(a) * 9], [Math.sin(a) * 7.8, 9.4, Math.cos(a) * 7.8], [Math.sin(a) * 4.4, 11.8, Math.cos(a) * 4.4], [0, 12.6, 0]], .07, m.messing, 20); st.add(b) }
     /* Kikkerten */
@@ -214,11 +214,6 @@ function Escape3D(lerret) {
   let S = null, P = null, gaate = '', tid = 0; const HS = .44, rydd = g => { g.traverse(o => { if (o.material?.map && o.material.map !== glodtex && !Object.values(M).includes(o.material)) o.material.map.dispose() }); g.clear() };
   const verden = o => o.getWorldPosition(V());
   const ST = {
-    lykter: {
-      nytt(s) { P.g = fri(new T.Group()); S.g.add(P.g); P.s = s.m.map(x => { const q = gruppe(sett(syl(.055, .055, .2, new T.MeshStandardMaterial({ color: 0xfff2d8, roughness: .3, emissive: 0xffc860, emissiveIntensity: .35 }), 14), 0, 0, 0), sett(syl(.062, .062, .05, m.messing, 14), 0, .1, 0), sett(syl(.062, .062, .05, m.messing, 14), 0, -.1, 0)); q.position.copy(S.sted[x.id]); q.rotation.set(.3, 0, .9); skaler(q, 1.25); const k = skinn(0xffc040, .8, 0); k.position.copy(q.position); P.g.add(q, k); return { q, k } }) },
-      synk(s, dt, t) { s.m.forEach((x, i) => { const { q, k } = P.s[i]; if (x.f) { const a = P.s[i].f = (P.s[i].f || 0) + dt; q.position.y = S.sted[x.id].y + a * 1.4; q.rotation.y += dt * 8; k.position.copy(q.position); k.material.opacity = Math.max(0, 1 - a); q.visible = a < 1 } else k.material.opacity = Math.max(x.p * .9, x.g ? .35 + Math.sin(t * 5) * .25 : 0) }) },
-      hend(h, s) { if (h.e === 'funn') gnist(S.sted[s.m[h.i].id], 30, 0xffd060, 2.4, 3) }, anker: () => [], ut() { S.g.remove(P.g) },
-    },
     vekt: {
       nytt(s) { const v = S.vekt; for (const l of v.lodd) l.parent?.remove(l); if (v.klump) v.sv.remove(v.klump); v.klump = fri(gruppe(stein(.42, [m.berg, m.bergmork, m.kull][s.r % 3], .5, 2))); for (let i = 0; i < 6; i++) { const a = i * 1.05; til(v.klump, stein(.1, m.gull, .4, 1), Math.cos(a) * .36, Math.sin(i * 2.1) * .18, Math.sin(a) * .36) } sett(v.klump, 0, -1.05, 0); v.sv.add(v.klump); v.lodd = s.l.map(l => { const r = .1 + l.kg * .0105, q = fri(gruppe(dreid([[0, 0], [r, 0], [r * 1.04, .03], [r * 1.04, .2 + l.kg * .012], [r * .8, .24 + l.kg * .012], [r * .32, .26 + l.kg * .012], [r * .3, .32 + l.kg * .012], [r * .5, .36 + l.kg * .012], [r * .4, .42 + l.kg * .012], [0, .44 + l.kg * .012]], { jern: m.jern, kobber: m.kobber, messing: m.messing }[l.met], 22))); q.userData.p = 0; q.visible = false; v.sh.add(q); return q }); P.r = s.r },
       synk(s, dt) {
@@ -285,6 +280,8 @@ function Escape3D(lerret) {
       hend(h) { if (h.e === 'delvis') gnist(verden(S.dor.kasse).add(V(0, 0, 0)), 50, 0xffd060, 4); if (h.e === 'ferdig') gnist(verden(S.dor.kasse), 70, 0xffe0a0, 5) }, anker: s => s.fase === 'hold' ? [] : S.dor.hjul.map((h, i) => ({ p: S.dor.g.localToWorld(V(-1.17 + i * .78, 1.04 - (i % 2) * .2, .6)), t: '', k: 'navn', i })), ut() {},
     },
   };
+  /* Rommene og gåtene som kan stå i hvilket som helst rom, ligger i escape3d-rom.js */
+  Escape3DMer({ T, V, TAU, mel, mellom, tilf, hash, stoy, lerr, scene, m, mat, std, mur, tre, fjell, metall, glo, lys, boks, syl, kule, ring, dreid, gruppe, til, sett, skaler, ror, nett, stein, bak, bakI, fri, skinn, flamme, stov, gnist, lapp, tegntex, skilt, skrift, omgiv, lykt, stearin, ambolt, tonne, kiste, krukke, lagDor, skyggelys, verden, hesteskoForm, SETT, ST, get S() { return S }, get P() { return P }, get tid() { return tid } });
   const this_punkt = (x, y) => ST.stjerner.punkt(x, y), proj = new T.PerspectiveCamera(45, 16 / 9, .1, 120);
 
   /* ---- Kameraet glir mellom stedene i Smia, og klipper i de andre rommene ---- */
@@ -306,7 +303,7 @@ function Escape3D(lerret) {
     gate(t, s) { if (P && gaate) ST[gaate].ut(); const fra = gaate; P = { sist: s }; gaate = t || ''; S.flytt?.(gaate || 'lobby'); if (!S.flytt && gaate && fra) reise = { t: 0, p: K.p.clone(), r: K.m.clone().sub(K.p), f: K.f }; else klipp = true; if (romId === 'tarnet') klipp = true; if (gaate) ST[gaate].nytt(s); rn.shadowMap.needsUpdate = true },
     hendelse(h, s) { if (h.e === 'krasj' || h.e === 'feil') rist = .8; if (h.e === 'nytt' && gaate === 'takt') return; ST[gaate]?.hend(h, s) },
     bilde(dt, t, o = {}) { tid = t; dt = Math.min(.05, dt); ildmat.uniforms.t.value = t; const b = o.brukt || 0; for (const f of S.gaa) f(dt, t, b); S.klokke?.(b); if (gaate && o.s) { P.sist = o.s; ST[gaate].synk(o.s, dt, t) } gaaGnist(dt); kamera(dt, t); if (hel++ % 2 === 0) rn.shadowMap.needsUpdate = true; rn.render(scene, kam) },
-    sted: id => skjerm(S.sted[id]), anker: s => gaate ? ST[gaate].anker(s).map(a => ({ ...a, ...skjerm(a.p) })) : [], get iro() { return !reise }, get id() { return gaate }, info: () => rn.info.render,
+    anker: s => gaate ? ST[gaate].anker(s).map(a => ({ ...a, ...skjerm(a.p) })) : [], get iro() { return !reise }, get id() { return gaate }, info: () => rn.info.render,
     kostnad(f) { const gl = rn.getContext(), b = new Uint8Array(4); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); const t = performance.now(); f(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, b); return performance.now() - t },
   };
   return API;
