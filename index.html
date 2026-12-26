@@ -914,6 +914,8 @@ body:not([data-view=hammer])>#hm{display:none}
 .hmmsg{position:absolute;left:8px;right:8px;top:4px;margin:0;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);pointer-events:none;transition:opacity var(--motion-base) var(--ease)}
 .hmmsg.good{color:var(--ember);font-weight:700}
 .hmmsg.off{opacity:0}
+#hmWallSetOv{z-index:6}
+@media(max-height:520px){#hm{--pw:min(calc(100vw - 16px),900px)}#hm .bottom{grid-template-columns:1fr 1fr!important}.hmkit button{height:48px}}
 #hm .bottom{flex:none;min-height:0;display:grid;gap:8px}
 .hmkit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:16px;background:#161616}
 .hmkit button{height:48px;border:0;border-radius:12px;background:transparent;color:var(--mute);font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -928,13 +930,41 @@ body:not([data-view=hammer])>#hm{display:none}
 #hmFire:disabled{opacity:.4}
 #hmFire.now{border-color:var(--ember);background:#33260a}
 #hmDone{background:var(--ember);border-color:var(--ember);color:#1a0d04}
-.hmpiece{display:block;width:100%;height:190px;margin:4px 0 12px;border-radius:14px;background:#101010}
-.hmstars{display:flex;gap:4px;margin:0 0 10px}
-.hmstars svg{width:28px;height:28px;fill:#333}
+.hmwish{margin:-2px 0 0;padding:0 4px;font-size:13px;line-height:1.3;color:var(--mute);min-height:17px}
+.hmwish b{color:var(--ink);font-weight:600;margin-right:4px}
+#hmDone.now{box-shadow:0 0 0 3px #0F0F0F,0 0 0 5px var(--ember)}
+#hmWallBtn{position:relative}
+#hmWallBtn.dot::after{content:"";position:absolute;right:7px;top:7px;width:9px;height:9px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 2px var(--bg)}
+#hmEndOv .card{max-height:calc(100dvh - 24px);overflow:auto;padding:20px 22px}
+#hmEndOv .card p{margin-bottom:10px}
+#hmEndOv .big{margin:0 0 12px}
+#hmEndOv .big b{font-size:28px}
+.hmview{display:block;position:relative;width:100%;padding:0;margin:0 0 12px;border:0;background:transparent}
+.hmpiece{display:block;width:100%;height:clamp(110px,23dvh,200px);border-radius:14px;background:radial-gradient(#262421,#101010 72%)}
+.hmstars{position:absolute;left:10px;bottom:8px;display:flex;gap:2px}
+.hmstars svg{width:24px;height:24px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
 .hmstars svg.on{fill:var(--ember)}
+.hmrank{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:13px;color:var(--mute);margin:0 0 14px}
+.hmrank b{color:var(--ink);font-weight:600}
+.hmrank i{grid-column:1/-1;height:6px;border-radius:3px;background:#333;overflow:hidden}
+.hmrank u{display:block;height:100%;background:var(--ember);transform-origin:0 0;transition:transform var(--motion-slow) var(--ease)}
+.hmup{padding:10px 12px;margin:0 0 12px;border-radius:12px;background:#33260a;font-size:13px;line-height:1.4;color:var(--ink)}
+.hmup b{display:block;color:var(--ember);font-size:15px}
+.hmscroll{overflow:auto;overscroll-behavior:contain;margin:0 0 14px;min-height:0}
+.hmscroll h3{margin:16px 0 8px;font-size:14px;font-weight:600;color:var(--ink)}
+.hmday{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;border:1px solid var(--ember);border-radius:14px;background:transparent;color:var(--mute);font-size:13px;line-height:1.35}
+.hmday span{flex:1}
+.hmday b{display:block;color:var(--ink);font-size:15px}
+.hmday em{font-style:normal;font-weight:600;font-size:15px;color:#1a0d04;background:var(--ember);border-radius:18px;padding:7px 16px}
+.hmmetals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.hmmetals button{padding:6px 4px 7px;border:1px solid var(--edge);border-radius:12px;background:transparent;color:var(--ink);font-size:12px}
+.hmmetals button[aria-checked=true]{border-color:var(--ember);box-shadow:inset 0 0 0 1px var(--ember)}
+.hmmetals i{display:block;height:20px;border-radius:6px;margin:0 4px 5px}
+.hmmetals button:disabled{color:var(--mute)}
+.hmmetals button:disabled i{opacity:.25}
 #hmEndOv .row button:not([data-home]){flex-basis:70px}
 .card.hmwall{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
-.hmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;overflow:auto;margin:0 0 14px;overscroll-behavior:contain}
+.hmgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;}
 .hmgrid figure{margin:0;background:#101010;border-radius:12px;padding:6px 4px 8px;text-align:center}
 .hmgrid canvas{display:block;width:100%;height:92px}
 .hmgrid figcaption{font-size:12px;line-height:1.3;color:var(--mute);overflow-wrap:anywhere}
@@ -1181,7 +1211,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wipic" id="picWilly"></span>
       <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.75">
+    <button type="button" class="tile" data-go="hammer" data-v="1.80">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
     </button>
@@ -1206,7 +1236,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.78 · 26.12.2026 02:27</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.80 · 26.12.2026 03:00</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1923,11 +1953,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hm" aria-label="ForgeHammer">
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Hammer</b></span></h1>
-    <button type="button" class="gear" id="hmWallBtn" style="margin:0 -8px 0 auto" aria-label="Det du har smidd"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <button type="button" class="gear" id="hmWallBtn" style="margin:0 -8px 0 auto" aria-label="Smia di: grad, dagens smistykke og samling"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
     <button type="button" class="gear" id="hmSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </header>
   <div class="fpbar hmbar"><span id="hmName"></span><span class="hmq">Form<b id="hmQ">0</b> %</span></div>
   <div class="hmheat" role="img" aria-label="Varme i stålet"><i id="hmHeat"></i></div>
+  <p class="hmwish" id="hmWish"></p>
   <div class="hmstage" id="hmStage" tabindex="0" role="application" aria-label="Ambolten. Piltaster flytter hammeren, hold mellomrom og slipp for å slå."><canvas id="hmCv"></canvas><p class="hmmsg" id="hmMsg" aria-live="polite"></p></div>
   <div class="bottom">
     <div class="hmkit" id="hmKit" role="radiogroup" aria-label="Verktøy">
@@ -1947,10 +1978,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   <div class="card">
     <h2>Innstillinger</h2>
     <label class="set" for="hmVib">Vibrasjon<input type="checkbox" class="sw" id="hmVib" checked></label>
+    <label class="set" for="hmSnd">Lyd<input type="checkbox" class="sw" id="hmSnd" checked></label>
     <div class="set stl">Vanskelighetsgrad</div>
     <input type="range" id="hmLvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
     <div class="ticks" id="hmTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
     <div class="row">
+      <button type="button" id="hmTeach">Lær på nytt</button>
       <button type="button" id="hmNewBtn">Nytt emne</button>
       <button type="button" class="pri" id="hmSetDone">Ferdig</button>
     </div>
@@ -1959,9 +1992,15 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 
 <div class="ov" id="hmWallSetOv" hidden>
   <div class="card hmwall">
-    <h2>Smidd av deg</h2>
-    <p id="hmWallText"></p>
-    <div class="hmgrid" id="hmGrid"></div>
+    <h2>Smia di</h2>
+    <div class="hmrank" id="hmWallText"></div>
+    <div class="hmscroll">
+      <button type="button" class="hmday" id="hmDay"></button>
+      <h3>Metall</h3>
+      <div class="hmmetals" id="hmMetals" role="radiogroup" aria-label="Metall til neste smistykke"></div>
+      <h3 id="hmCount"></h3>
+      <div class="hmgrid" id="hmGrid"></div>
+    </div>
     <div class="row"><button type="button" class="pri" id="hmWallDone">Ferdig</button></div>
   </div>
 </div>
@@ -1969,9 +2008,11 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <div class="ov" id="hmEndOv" hidden>
   <div class="card">
     <h2 class="won" id="hmEndTitle"></h2>
-    <canvas class="hmpiece" id="hmPiece"></canvas>
-    <div class="hmstars" id="hmStars"></div>
+    <p id="hmEndText"></p>
+    <button type="button" class="hmview" id="hmWallBtn2" aria-label="Se samlingen"><canvas class="hmpiece" id="hmPiece"></canvas><span class="hmstars" id="hmStars" role="img"></span></button>
     <div class="big" id="hmEndStats"></div>
+    <div class="hmup" id="hmUp" hidden></div>
+    <div class="hmrank" id="hmRank"></div>
     <div class="endlvl" id="hmLvlBox">
       <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
       <input type="range" id="hmEndLvl" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad for neste">
@@ -8529,7 +8570,7 @@ const ITEMS={
  skje:{n:'Skje',l:[0],p:[[14,10,13],[44,8,7],[36,7,31,'e']]},
  manual:{n:'Manual',l:[0,1],len:78,p:[[23,33,33],[44,12,12],[23,33,33]]},
  dolk:{n:'Dolk',l:[0,1],p:[[23,11,12],[6,30,30],[50,16,12],[21,12,2]]},
- sverd:{n:'Sverd',l:[2,3],p:[[7,9,16,'e'],[14,8,8],[6,28,28],[55,13,10],[14,10,2]]},
+ sverd:{n:'Sverd',l:[2,3],p:[[7,9,16,'e'],[14,8,8],[6,30,30],[53,17,14],[15,14,2]]},
  pil:{n:'Pil',l:[1],p:[[16,22,17],[46,8,8],[34,31,2]]},
  spade:{n:'Spade',l:[1],p:[[10,21,21],[40,9,9],[8,9,28,'s'],[22,29,28],[14,28,5,'q']]},
  flaske:{n:'Flaske',l:[1],len:82,p:[[46,28,28],[17,28,11,'s'],[20,11,11],[8,16,16]]},
@@ -8539,6 +8580,19 @@ const ITEMS={
  timeglass:{n:'Timeglass',l:[2],len:72,p:[[9,33,33],[32,28,7,'s'],[32,7,28,'s'],[9,33,33]]},
  klokke:{n:'Klokke',l:[2],len:60,p:[[8,5,11,'e'],[10,9,20,'g'],[40,20,24],[20,24,35,'s'],[7,35,35]]},
  taarn:{n:'Tårn',l:[2],len:74,p:[[12,34,34],[9,27,27],[38,21,16],[8,28,28],[14,24,24]]},
+ // unlocked by rank (r)
+ lanse:{n:'Lanse',l:[0,1],r:1,p:[[16,9,10],[7,24,20],[41,9,8],[8,9,17,'s'],[22,17,2]]},
+ gulrot:{n:'Gulrot',l:[0,1],r:1,len:86,p:[[16,8,9],[10,20,29,'s'],[62,29,3]]},
+ kjegle:{n:'Bowlingkjegle',l:[1,2],r:2,len:84,p:[[10,17,20],[34,20,32,'e'],[18,20,10,'s'],[9,10,10],[15,10,17,'e']]},
+ paere:{n:'Lyspære',l:[1,2],r:2,len:62,p:[[6,9,9],[20,17,17],[14,17,30,'s'],[26,30,8,'q']]},
+ rakett:{n:'Rakett',l:[1,2],r:3,len:84,p:[[7,14,18],[13,32,26],[42,21,22],[26,22,3,'q']]},
+ kuleis:{n:'Kuleis',l:[1,2],r:3,len:70,p:[[44,4,25],[7,30,30],[28,28,6,'q']]},
+ mikro:{n:'Mikrofon',l:[2],r:4,len:84,p:[[50,12,17],[7,22,22],[28,17,31,'e']]},
+ fyr:{n:'Fyrtårn',l:[2],r:4,len:84,p:[[10,33,33],[46,25,16],[7,24,24],[14,15,15],[10,18,3]]},
+ kvern:{n:'Pepperkvern',l:[2,3],r:5,len:80,p:[[12,27,27],[14,22,15,'s'],[16,15,23,'s'],[8,23,23],[7,11,11],[18,13,24,'e'],[7,4,9,'e']]},
+ fisk:{n:'Fisk',l:[2,3],r:5,len:86,p:[[13,28,20],[10,20,8,'s'],[56,8,33,'e'],[8,9,4]]},
+ kanon:{n:'Kanon',l:[3],r:6,len:88,p:[[9,6,14,'e'],[8,32,32],[30,28,25],[7,30,30],[32,22,18],[8,26,26]]},
+ hydrant:{n:'Brannhydrant',l:[3],r:6,len:72,p:[[9,33,33],[24,23,23],[9,34,34],[10,23,23],[8,28,28],[12,25,9,'q'],[7,10,10]]},
  stake:{n:'Lysestake',l:[3],p:[[10,34,34],[7,18,10,'s'],[12,10,10],[13,10,22,'e'],[14,9,9],[11,9,19,'e'],[10,9,9],[9,9,25,'s'],[8,26,26]]},
  pokal:{n:'Pokal',l:[3],len:82,p:[[9,32,32],[7,18,9,'s'],[16,9,9],[11,9,19,'e'],[8,9,9],[14,12,29,'g'],[30,29,32]]},
  dronning:{n:'Dronning',l:[3],len:88,p:[[11,35,35],[8,27,27],[32,21,11,'s'],[7,22,22],[7,12,12],[14,14,25],[11,5,13,'e']]},
@@ -8547,6 +8601,7 @@ const ITEMS={
 };
 const CURVE={l:(a,b,t)=>a+(b-a)*t,s:(a,b,t)=>a+(b-a)*t*t*(3-2*t),e:(a,b,t)=>a+(b-a)*Math.sqrt(Math.max(0,1-(2*t-1)**2)),q:(a,b,t)=>b+(a-b)*Math.sqrt(Math.max(0,1-t*t)),g:(a,b,t)=>a+(b-a)*Math.sqrt(Math.max(0,1-(1-t)**2))};
 // the wanted shape, a little different every time; .cut = where the pieces meet
+function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shape(id,R=Math.random){
   const v=()=>1+(R()-.5)*.26,k=ITEMS[id].p.map(([w,a,b,c])=>{const j=1+(R()-.5)*.14;return[Math.max(6,w*v()),a*j,b*j,c||'l']});
   const s=(ITEMS[id].len||94)/k.reduce((n,x)=>n+x[0],0),out=[];let i=0,x=0;out.cut=[0];
@@ -8607,7 +8662,8 @@ function faults(h,T,tol){
 // the blow a careful smith would make next: the leftmost fault that one blow clearly improves
 function advise(bar,T,heat){
   const h=bar.h;
-  for(const fx of faults(h,T,1.2)){
+  // rough work first, then the finer dents that matter on thin blades
+  for(const fx of[...faults(h,T,1.2),...faults(h,T,.7)]){
     let best=null;
     for(let t=0;t<3;t++)for(let o=-2;o<=3;o++){
       const x=fx+TOOLS[t].w/2+o*.75;if(x<0)continue;const k=touch(h,T,x,t);if(k.c<0)continue;
@@ -8635,7 +8691,7 @@ function polish(h,T){
   while(o.length>T.length&&o.length-T.length<4/DX)o.pop();
   return o;
 }
-return{DX,polish,TOOLS,LEVELS,ITEMS,shape,start,vol,cells,tilt,touch,power,maxDepth,blow,miss,quality,stars,faults,advise};
+return{DX,rng,polish,TOOLS,LEVELS,ITEMS,shape,start,vol,cells,tilt,touch,power,maxDepth,blow,miss,quality,stars,faults,advise};
 })();
 {
 const $=id=>document.getElementById(id),C=HMC,DX=C.DX,LVN=['Lett','Middels','Vanskelig','Ekspert'];
@@ -8646,6 +8702,52 @@ const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set
 const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const stage=$('hmStage'),cv=$('hmCv'),cx=cv.getContext('2d');
 const ANVIL=new Path2D('M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z');
+// ---------- sound: everything is made here, no files. Shared switch for all games: forgegames.sound ----------
+let ac=null,noise=null,out=null;
+const loud=()=>ls.get('forgegames.sound','1')!=='0';
+function audio(){
+  if(!loud())return null;
+  try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();
+    if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;out.connect(ac.destination)}
+    if(!noise){noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
+    return ac}catch(e){return null}
+}
+function tone(f,v,len,at=0,type='sine'){const a=audio();if(!a)return;const t=a.currentTime+at,o=a.createOscillator(),g=a.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(out);o.start(t);o.stop(t+len+.02)}
+function hiss(type,f0,f1,v,len,at=0,q=.7){const a=audio();if(!a)return;const t=a.currentTime+at,n=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();n.buffer=noise;n.loop=true;b.type=type;b.Q.value=q;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.04,len/5));g.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(b).connect(g).connect(out);n.start(t,Math.random());n.stop(t+len+.02)}
+const SCALE=[0,2,4,7,9,12,14,16];
+const snd={
+  // hot steel is soft and dull, cold steel rings; a clean blow adds a bell that climbs with the row
+  hit(force,heat,row){const f=430*(1+Math.random()*.05),v=.05+.13*force,c=1-heat;hiss('lowpass',1500,180,v*2,.09);tone(110,v*1.6,.12);
+    [[1,.5],[2.76,.35],[5.4,.2],[8.9,.1]].forEach(([m,a],i)=>tone(f*m,v*a*(.35+c),(.16+.5*c)/(1+i*.5)));
+    if(row){const n=880*2**(SCALE[Math.min(row-1,7)]/12);tone(n,.07,.55,.01);tone(n*2.01,.03,.35,.01)}},
+  fire(){hiss('bandpass',220,900,.16,.55);hiss('lowpass',300,120,.2,.7,.1)},
+  quench(){hiss('highpass',1800,5200,.16,1.1);hiss('bandpass',700,240,.12,.7,.05,2);for(let i=0;i<7;i++)tone(300+Math.random()*500,.025,.05,.1+i*.09+Math.random()*.05)},
+  star(i){const n=784*2**([0,4,7][i]/12);tone(n,.09,.6);tone(n*2,.03,.4)},
+  rank(){[0,4,7,12].forEach((k,i)=>tone(523*2**(k/12),.08,.7,i*.09))},
+};
+
+// ---------- a smith's career: renown gives rank, rank gives new things to make and new metals ----------
+const XKEY='forgehammer.xp',MKEY='forgehammer.metal',DKEY='forgehammer.day',TKEY='forgehammer.taught';
+const RANKS=[[0,'Læregutt'],[80,'Hjelpesmed'],[200,'Smed'],[380,'Svenn'],[640,'Finsmed'],[1000,'Mester'],[1500,'Stormester'],[2300,'Smedlegende']];
+const xp=()=>+ls.get(XKEY,0)||0,rankOf=x=>{let r=0;RANKS.forEach((k,i)=>{if(x>=k[0])r=i});return r};
+const open=(i,r=rankOf(xp()))=>(C.ITEMS[i].r||0)<=r;
+const METALS=[{n:'Blankt stål',r:0,c:['#2f343a','#8d97a2','#eef2f5','#9aa4ae','#33383e']},{n:'Svartstål',r:1,c:['#0c0d0f','#33373c','#7d858d','#2d3135','#0a0b0c']},{n:'Blånet stål',r:2,c:['#10183a','#3a56a8','#b9ccff','#5a48a0','#1a1238']},{n:'Damaskus',r:4,c:['#24282d','#7c858f','#dfe4e8','#878f98','#282c31'],w:1},{n:'Rosegull',r:6,c:['#4a2018','#c97f68','#ffe1d3','#c07560','#451d16']},{n:'Stjernestål',r:7,c:['#0d1020','#3b4266','#cfd6ff','#363d60','#0b0e1c'],d:1}];
+const metal=()=>{const m=+ls.get(MKEY,0)||0;return METALS[m]&&METALS[m].r<=rankOf(xp())?m:0};
+// every round is an order: someone wants the thing, and has one wish
+const WHO={nagle:'Båtbyggeren',meisel:'Steinhuggeren',spyd:'Vikingen',skje:'Kokken',manual:'Vektløfteren',dolk:'Speideren',sverd:'Ridderen',pil:'Bueskytteren',spade:'Gartneren',flaske:'Kapteinen',kjevle:'Bakeren',bonde:'Sjakkmesteren',klubbe:'Trollet',timeglass:'Trollmannen',klokke:'Klokkeren',taarn:'Sjakkmesteren',stake:'Bestemor',pokal:'Vinneren',dronning:'Sjakkmesteren',loper:'Sjakkmesteren',snurr:'Lillebror',lanse:'Ridderen',gulrot:'Haren',kjegle:'Bowlinghallen',paere:'Oppfinneren',rakett:'Astronauten',kuleis:'Iskiosken',mikro:'Sangeren',fyr:'Fyrvokteren',kvern:'Kokken',fisk:'Fiskeren',kanon:'Festningen',hydrant:'Brannsjefen'};
+function wish(lv,R=Math.random){
+  const k=R()*4|0;
+  if(k==1&&lv<3)return{k:'fires',v:lv};
+  if(k==2)return{k:'clean',v:4+lv+(R()*2|0)};
+  if(k==3)return{k:'time',v:[60,65,75,85][lv]};
+  return{k:'q',v:[80,80,75,70][lv]+5*(R()*3|0)};
+}
+const wishText=w=>w.k=='q'?`minst ${w.v} %`:w.k=='fires'?(w.v?`den med høyst ${w.v==1?'én oppvarming':w.v+' oppvarminger'}`:'den smidd uten oppvarming'):w.k=='clean'?`minst ${w.v} rene slag`:`den på ${w.v} sekunder`;
+const kept=(w,q)=>q>=50&&(w.k=='q'?q>=w.v:w.k=='fires'?S.used<=w.v:w.k=='clean'?S.clean>=w.v:S.t<=w.v);
+const today=()=>{const d=new Date();return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+const dayOf=()=>{try{return JSON.parse(ls.get(DKEY))||{}}catch(e){return{}}};
+const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()*1e4+(d.getMonth()+1)*100+d.getDate()};
+
 const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
 
 let S=null;            // the round
@@ -8660,8 +8762,10 @@ function hot(t){for(let i=1;i<HOT.length;i++)if(t<=HOT[i][0]){const[a,p]=HOT[i-1
 
 // ---------- the finished thing ----------
 const STEEL=['#2f343a','#8d97a2','#eef2f5','#9aa4ae','#33383e'],BRASS=['#4d3407','#c08a22','#ffe9a8','#b9831d','#4a3106'],IRON=['#17191c','#4b5157','#a3abb3','#454b51','#15171a'],WOOD=['#3a2212','#8a5a33','#c48b58','#7d4f2b','#341e0f'],HIDE=['#1d120b','#5a3620','#8d5c3a','#4f2f1b','#1a100a'];
+const RED=['#4a0b08','#c0261b','#ff9a86','#b32318','#430a07'],WHITE=['#6f6a60','#d9d4c8','#ffffff','#cfc9bb','#6a655b'],GREEN=['#12300f','#3f8a34','#b4e59a','#387c2e','#102c0d'],ORANGE=['#6a2504','#e87a17','#ffd19a','#dc6f12','#642203'],PINK=['#7a2f48','#f09ab4','#ffe6ee','#e88fab','#742c44'],GLASS=['#6b5a22','#ffe08a','#fffbe6','#ffd86b','#665520'];
 // up = stands on its left end; m = metal; o = [piece, material]; r = pieces with a ridge down the middle
 const LOOK={nagle:{m:IRON},meisel:{m:STEEL},spyd:{m:STEEL,r:[2,3]},skje:{m:STEEL,bowl:2},manual:{m:IRON},dolk:{m:STEEL,o:[[0,HIDE],[1,BRASS]],r:[2,3]},sverd:{m:STEEL,o:[[0,BRASS],[1,HIDE],[2,BRASS]],r:[3,4]},pil:{m:STEEL,o:[[1,WOOD]],r:[2]},spade:{m:STEEL,o:[[0,WOOD],[1,WOOD]],r:[2]},flaske:{m:BRASS,up:1},kjevle:{m:STEEL,o:[[2,WOOD]]},
+ lanse:{m:STEEL,o:[[0,HIDE],[1,BRASS],[2,WOOD]],r:[3,4]},gulrot:{m:ORANGE,o:[[0,GREEN]]},kjegle:{m:WHITE,up:1,o:[[3,RED]]},paere:{m:GLASS,up:-1,o:[[0,IRON],[1,BRASS]]},rakett:{m:WHITE,up:1,o:[[0,IRON],[1,RED],[3,RED]]},kuleis:{m:PINK,up:1,o:[[0,WOOD],[1,WOOD]]},mikro:{m:IRON,o:[[1,BRASS],[2,STEEL]]},fyr:{m:WHITE,up:1,o:[[0,IRON],[2,IRON],[3,GLASS],[4,RED]]},kvern:{m:WOOD,up:1,o:[[3,BRASS],[4,BRASS],[6,BRASS]]},fisk:{m:STEEL},kanon:{m:BRASS},hydrant:{m:RED,up:1,o:[[2,BRASS],[4,BRASS]]},
  bonde:{m:STEEL,up:1},klubbe:{m:IRON,o:[[1,HIDE]]},timeglass:{m:BRASS,up:1},klokke:{m:BRASS,up:-1},taarn:{m:STEEL,up:1},stake:{m:BRASS,up:1},pokal:{m:BRASS,up:1},dronning:{m:STEEL,up:1},loper:{m:STEEL,up:1},snurr:{m:BRASS,up:-1}};
 function outline(c,h,step,x0,yc,s){
   c.beginPath();const n=h.length;c.moveTo(x0,yc-h[0]*s/2);
@@ -8673,7 +8777,7 @@ function outline(c,h,step,x0,yc,s){
   c.lineTo(x0,yc+h[0]*s/2);c.closePath();
 }
 // fill a canvas with the finished item; ghost = not made yet
-function drawPiece(el,id,h,cut,step,ghost){
+function drawPiece(el,id,h,cut,step,ghost,mt=0,shine=-1){
   const w=el.clientWidth,t=el.clientHeight,p=Math.min(devicePixelRatio||1,3);if(!w||!t)return;
   el.width=w*p;el.height=t*p;const c=el.getContext('2d'),L=LOOK[id],len=h.length*step,mx=Math.max(...h);
   c.scale(p,p);c.translate(w/2,t/2);
@@ -8683,14 +8787,23 @@ function drawPiece(el,id,h,cut,step,ghost){
   outline(c,h,step,x0,0,s);
   if(ghost){c.fillStyle='#333';c.fill();return}
   // light follows the local thickness, so round parts look round: shade in thin slices
-  const shade=(m,a,b)=>{for(let i=Math.max(0,Math.floor(a/step));i<Math.min(h.length,Math.ceil(b/step));i++){const r=h[i]*s/2,g=c.createLinearGradient(0,-r,0,r);[0,.22,.4,.68,1].forEach((o,k)=>g.addColorStop(o,m[k]));c.fillStyle=g;c.fillRect(x0+i*step*s-.3,-r,step*s+.6,2*r)}};
-  shade(L.m,0,len);
-  for(const[k,m]of L.o||[])if(cut&&cut[k+1]!=null)shade(m,cut[k],cut[k+1]);
+  const shade=(m,a,b)=>{for(let i=Math.max(0,Math.floor(a/step));i<Math.min(h.length,Math.ceil(b/step));i++){const r=h[i]*s/2,g=c.createLinearGradient(0,-r,0,r);[0,.22,.4,.68,1].forEach((o,k)=>g.addColorStop(o,m[k]));c.fillStyle=g;c.fillRect(x0+i*step*s,-r,step*s+1,2*r)}};
+  const M0=METALS[mt]||METALS[0],own=m=>m==STEEL?M0.c:m;
+  shade(own(L.m),0,len);
+  for(const[k,m]of L.o||[])if(cut&&cut[k+1]!=null)shade(own(m),cut[k],cut[k+1]);
+  // damascus: folded layers; star steel: a few bright grains. Only where the steel shows
+  const bare=(L.m==STEEL?(cut?cut.slice(0,-1).map((x,k)=>k).filter(k=>!(L.o||[]).some(o=>o[0]==k)):[]):(L.o||[]).filter(o=>o[1]==STEEL).map(o=>o[0]));
+  if((M0.w||M0.d)&&cut)for(const k of bare){c.save();outline(c,h,step,x0,0,s);c.clip();const a=x0+cut[k]*s,b=x0+Math.min(len,cut[k+1])*s;c.beginPath();c.rect(a,-mx*s,b-a,2*mx*s);c.clip();
+    if(M0.w){c.lineWidth=.8;c.strokeStyle='#15181c66';for(let j=-14;j<14;j++){c.beginPath();for(let x=a;x<=b+3;x+=3){const y=j*3.2+Math.sin(x*.09+j*.7)*2.6+Math.sin(x*.21+j*1.9)*1.5;x==a?c.moveTo(x,y):c.lineTo(x,y)}c.stroke()}}
+    else{const R=C.rng(k*77+5);c.fillStyle='#fff';for(let j=0;j<(b-a)*.35;j++){c.globalAlpha=.35+.6*R();const z=.4+R()*.9;c.beginPath();c.arc(a+R()*(b-a),(R()*2-1)*mx*s*.5,z,0,7);c.fill()}c.globalAlpha=1}
+    c.restore()}
   // hide is wound on: a few turns of dark cord
   for(const[k,m]of L.o||[])if(m==HIDE&&cut)for(let x=cut[k]+1.5;x<cut[k+1]-1;x+=3){const r=(h[Math.min(h.length-1,Math.floor(x/step))]||0)*s/2;c.strokeStyle='#0008';c.lineWidth=Math.max(1,s*.5);c.beginPath();c.moveTo(x0+(x-.6)*s,-r);c.lineTo(x0+(x+.6)*s,r);c.stroke()}
   if(L.r&&cut){const a=cut[L.r[0]]+1,b=Math.min(len,cut[L.r[L.r.length-1]+1])-2;if(b>a){c.strokeStyle='#ffffffa0';c.lineWidth=1.2;c.beginPath();c.moveTo(x0+a*s,0);c.lineTo(x0+b*s,0);c.stroke();c.strokeStyle='#0006';c.beginPath();c.moveTo(x0+a*s,1.2);c.lineTo(x0+b*s,1.2);c.stroke()}}
   if(L.bowl&&cut){const a=cut[L.bowl]+3,b=Math.min(len,cut[L.bowl+1])-3,r=mx*s*.36;if(b>a){const g=c.createLinearGradient(0,-r,0,r);[4,3,2].forEach((k,i)=>g.addColorStop(i/2,L.m[k]));g.addColorStop(.75,L.m[1]);c.fillStyle=g;c.beginPath();c.ellipse(x0+(a+b)/2*s,0,(b-a)/2*s,r,0,0,7);c.fill()}}
+  if(id=='fisk'&&cut){const ex=x0+(cut[3]-7)*s,ey=-mx*s*.13;c.fillStyle='#111';c.beginPath();c.arc(ex,ey,Math.max(1.2,1.3*s),0,7);c.fill()}
   outline(c,h,step,x0,0,s);c.lineWidth=1;c.strokeStyle='#0009';c.stroke();
+  if(shine>=0&&shine<1){c.save();c.clip();const X=x0+(len*s+80)*shine-40,g=c.createLinearGradient(X-40,0,X+40,0);g.addColorStop(0,'#fff0');g.addColorStop(.5,'#ffffffb0');g.addColorStop(1,'#fff0');c.fillStyle=g;c.fillRect(X-40,-mx*s,80,2*mx*s);c.restore()}
 }
 const thin=h=>{const n=Math.min(120,h.length),o=[];for(let i=0;i<n;i++)o.push(+h[Math.floor((i+.5)*h.length/n)].toFixed(1));return{h:o,s:+(h.length*DX/n).toFixed(4)}};
 
@@ -8713,16 +8826,18 @@ function off(l){let n=0,s=0;for(let i=l.a;i<Math.min(l.b,S.T.length);i++){s+=l.y
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()}
 function draw(now){
   const c=cx;c.setTransform(P,0,0,P,0,0);c.clearRect(0,0,W,H);if(!S)return;
+  const bar=flow(now),jolt=swing&&swing.hit&&!calm.matches?3*(1-Math.min(1,(now-swing.t)/swing.d)):0;
   const heat=S.heat,col=quench?mix(hot(heat),[150,160,170],quench):hot(heat);
   // light from the steel on the wall behind it
-  const len=S.h.length*DX,mid=sx(len/2),R=Math.max(W*.62,len*u*.7);
+  const len=bar.length*DX,mid=sx(len/2),R=Math.max(W*.62,len*u*.7);
   const g0=c.createRadialGradient(mid,y0,10,mid,y0,R);g0.addColorStop(0,rgb(col,.05+.2*heat*(1-quench)));g0.addColorStop(1,rgb(col,0));c.fillStyle=g0;c.fillRect(0,0,W,H);
   // wanted shape
   outline(c,S.T,DX,ax,y0,u);c.fillStyle='#050505';c.fill();c.lineWidth=2;c.lineJoin='round';c.strokeStyle=quench?'#F9A80000':'#F9A800';c.stroke();
+  c.save();c.translate(0,jolt);
   // steel: soft glow, then the body
-  outline(c,S.h,DX,ax,y0,u);
+  outline(c,bar,DX,ax,y0,u);
   if(heat>.1&&!quench){c.globalCompositeOperation='lighter';for(let w=32;w>1;w-=5){c.lineWidth=w;c.strokeStyle=rgb(col,.046*heat);c.stroke()}c.globalCompositeOperation='source-over'}
-  const mx=Math.max(...S.h)*u/2,g=c.createLinearGradient(0,y0-mx,0,y0+mx),lo=mix(col,quench?[60,64,70]:[196,40,4],.55),hi=mix(col,[255,244,205],.62*heat+.3*quench);
+  const mx=Math.max(...bar)*u/2,g=c.createLinearGradient(0,y0-mx,0,y0+mx),lo=mix(col,quench?[60,64,70]:[196,40,4],.55),hi=mix(col,[255,244,205],.62*heat+.3*quench);
   g.addColorStop(0,rgb(lo));g.addColorStop(.3,rgb(col));g.addColorStop(.5,rgb(hi));g.addColorStop(.7,rgb(col));g.addColorStop(1,rgb(lo));
   c.fillStyle=g;c.fill();
   c.save();c.clip();
@@ -8730,13 +8845,14 @@ function draw(now){
   if(flash){const t=(now-flash.t)/M.slow;if(t<1){c.fillStyle=`rgba(255,255,240,${.55*(1-t)})`;c.fillRect(sx(flash.a),0,(flash.b-flash.a)*u,H)}else flash=null}
   c.restore();
   // the outline again on top of the steel, dark so it shows on the glow
-  if(!quench){c.save();outline(c,S.h,DX,ax,y0,u);c.clip();outline(c,S.T,DX,ax,y0,u);c.lineWidth=2;c.strokeStyle='rgba(20,6,0,.8)';c.stroke();c.restore()}
+  if(!quench){c.save();outline(c,bar,DX,ax,y0,u);c.clip();outline(c,S.T,DX,ax,y0,u);c.lineWidth=2;c.strokeStyle='rgba(20,6,0,.8)';c.stroke();c.restore()}
+  c.restore();
   // tongs hold the left end
-  const th=S.h[0]*u/2;c.fillStyle='#5b6067';
+  const th=bar[0]*u/2;c.fillStyle='#5b6067';
   for(const s of[-1,1]){c.beginPath();c.moveTo(-4,y0+s*7);c.lineTo(ax-20,y0+s*(th+9));c.lineTo(ax+9,y0+s*(th+9));c.lineTo(ax+9,y0+s*th);c.lineTo(ax-13,y0+s*th);c.lineTo(-4,y0-s*1);c.closePath();c.fill()}
   if(!quench&&!S.done)gear(c,now);
   // sparks and steam
-  if(sparks.length){c.lineCap='round';sparks=sparks.filter(p=>{const t=(now-p.t)/p.l;if(t>=1)return false;const d=t*p.l/1000,x=p.x+p.vx*d,y=p.y+p.vy*d+520*d*d;c.strokeStyle=`rgba(255,${200-90*t|0},${110-90*t|0},${1-t})`;c.lineWidth=p.w;c.beginPath();c.moveTo(x,y);c.lineTo(x-p.vx*.022,y-(p.vy+1040*d)*.022);c.stroke();return true})}
+  if(sparks.length){c.lineCap='round';sparks=sparks.filter(p=>{const t=(now-p.t)/p.l;if(t>=1)return false;if(t<0)return true;const d=t*p.l/1000,x=p.x+p.vx*d,y=p.y+p.vy*d+520*d*d;c.strokeStyle=`rgba(255,${200-90*t|0},${110-90*t|0},${1-t})`;c.lineWidth=p.w;c.beginPath();c.moveTo(x,y);c.lineTo(x-p.vx*.022,y-(p.vy+1040*d)*.022);c.stroke();return true})}
   if(steam.length)steam=steam.filter(p=>{const t=(now-p.t)/p.l;if(t>=1)return false;if(t<0)return true;c.fillStyle=`rgba(210,215,220,${.16*(1-t)})`;c.beginPath();c.arc(p.x,p.y-t*70,p.r*(.6+t),0,7);c.fill();return true});
 }
 // hammer above, anvil below, and the line where the face will stop
@@ -8774,8 +8890,9 @@ function loop(now){
   const dt=Math.min(.1,(now-last)/1000||0);last=now;
   const live=$('hmEndOv').hidden&&$('hmSetOv').hidden&&$('hmWallSetOv').hidden&&!document.hidden;
   if(live&&!S.done){
-    if(S.on&&!tip&&S.heat>0){const was=S.heat;S.heat=Math.max(0,S.heat-dt/C.LEVELS[S.lv].cool);if(was>=.3&&S.heat<.3)hud();if(was>=.12&&S.heat<.12){hud();cold()}}
-    if(press){if(!press.on&&now-press.t>110){press.on=true;press.p=0;if(!C.power(S.heat))cold()}else if(press.on)press.p+=dt}
+    if(S.on&&!tip){const a=S.t|0;S.t+=dt;if(S.wish&&S.wish.k=='time'&&(S.t|0)!=a)hud()}
+    if(S.on&&(S.tut?S.tut==3:!tip)&&S.heat>0){if(S.tut)S.heat=Math.max(.2,S.heat-dt*.35);const was=S.heat;S.heat=Math.max(0,S.heat-dt/C.LEVELS[S.lv].cool);if(was>=.3&&S.heat<.3)hud();if(was>=.12&&S.heat<.12){hud();cold()}if(S.tut==3&&S.heat<=.2)teach()}
+    if(press){if(!press.on&&now-press.t>110){press.on=true;press.p=0;if(!C.power(S.heat))cold()}else if(press.on){press.p+=dt;const l=lineNow(),ok=l&&S.lv<2&&Math.abs(off(l))<1;if(ok&&!press.ok)buzz(6);press.ok=ok}}
     if(swing&&now-swing.t>=swing.d){if(!swing.hit)land(now);else swing=null}
   }
   const busy=press||swing||sparks.length||steam.length||flash||quench||dirty;
@@ -8785,27 +8902,36 @@ function loop(now){
 const wake=()=>{dirty=true;if(!raf){last=performance.now();raf=requestAnimationFrame(loop)}};
 
 // ---------- the blow ----------
-let blowAt=null;
+let blowAt=null,old=null;
+// the steel runs out to the right during the blow instead of jumping there
+function flow(now){
+  if(!old||!swing||!swing.hit||calm.matches)return S.h;
+  const n=S.h.length-old.h.length,q=Math.min(1,(now-swing.t)/swing.d),k=Math.round(n*(1-(1-q)**2));
+  if(n<1||q>=1)return S.h;
+  return S.h.slice(0,old.b+k).concat(S.h.slice(old.b+n));
+}
 function release(){
   if(!press)return;const l=lineNow();const on=press.on;press=null;
-  if(!on||!l||l.d<.4)return;
-  blowAt={x:hx,t:tool,y:l.y,d:l.d};
+  if(!on||!l||l.d<.4){if(S.tut)say('Hold fingeren nede litt lenger, og slipp når streken blir grønn.',0,1);return}
+  // close enough counts as on the outline: what looks right to the eye must also land right
+  const o=off(l);let y=l.y;if(Math.abs(o)<[1,1,.6,.35][S.lv]&&(l.up||y-o>1.6))y-=o;
+  blowAt={x:hx,t:tool,y,d:l.d};
   swing={t:performance.now(),d:calm.matches?1:70,from:26+34*Math.min(1,l.d/C.maxDepth(1,tool)),hit:false};
 }
 function land(now){
   const{x,t,y,d}=blowAt,L=C.LEVELS[S.lv],k=C.touch(S.h,S.T,x,t);
-  const nb=C.blow({h:S.h,r:S.r},S.T,x,t,y);S.h=nb.h;S.r=nb.r;S.n++;S.on=true;const led=!!tip;tip=null;twice=0;
-  ls.set(NKEY,+ls.get(NKEY,0)+1);
+  const nb=C.blow({h:S.h,r:S.r},S.T,x,t,y);old=C.TOOLS[t].up?null:{h:S.h,b:Math.min(k.b,S.h.length)};S.h=nb.h;S.r=nb.r;S.n++;S.on=true;const led=!!tip;tip=null;twice=0;
+  ls.set(NKEY,+ls.get(NKEY,0)+1);snd.hit(Math.min(1,d/12),S.heat,0);
   swing={t:now,d:calm.matches?1:M.fast,hit:true};flash={t:now,a:k.a*DX,b:Math.min(k.b,S.h.length)*DX};
   // a clean blow lands on the outline and keeps the heat in the steel
   let n=0,e=0,s=0;for(let i=k.a;i<Math.min(k.b,S.h.length,S.T.length);i++){const v=S.h[i]-S.T[i];e+=Math.abs(v);s+=v;n++}
   const clean=n&&e/n<(S.lv>2?.9:1.1),up=C.TOOLS[t].up;
-  if(clean){S.clean++;S.row++;if(!led)S.heat=Math.min(1,S.heat+.025);say(S.row>1?`Rent slag × ${S.row}`:'Rent slag',1);buzz([12,25,18])}
+  if(clean){S.clean++;S.row++;if(!led)S.heat=Math.min(1,S.heat+.025);snd.hit(.2,S.heat,S.row);say(S.row>1?`Rent slag × ${S.row}`:'Rent slag',1);buzz([12,25,18])}
   else{buzz(8+d);if(n&&(up?s/n>1.6:s/n<-1.6)){S.row=0;say(up?'Litt for mye. Slå det ned igjen.':t==1||S.n>3?'For hardt der. Stuk kan gjøre det tykkere.':'For hardt der.')}else say('')}
   if(!calm.matches&&S.heat>.2){const m=8+d*1.1+(clean?14:0),X=sx(up?S.h.length*DX:x),w=C.TOOLS[t].w*u/2;
     for(let i=0;i<m;i++){const q=Math.random()<.5?-1:1,a=Math.random()*1.1-.35,v=160+Math.random()*(clean?420:300);sparks.push({x:up?X:X+q*w,y:y0+(Math.random()<.6?-1:1)*y*u/2*(up?Math.random():1),vx:(up?Math.abs(q):q)*Math.cos(a)*v,vy:-Math.sin(a)*v-40,l:M.slow*(.5+Math.random()*.5),t:now,w:1+Math.random()*1.4})}}
-  look();hud();save();
-  if(C.quality(S.h,S.T)>=97&&!clean)say('Så godt som perfekt. Herd det!',1);
+  look();hud();save();if(S.tut){teach();return}
+  if(C.quality(S.h,S.T)>=97&&!S.told){S.told=1;say('Så godt som perfekt. Herd det!',1)}
 }
 function look(){faults=C.faults(S.h,S.T,1.2)}
 function cold(){say(S.fires?'Stålet er for kaldt. Varm det opp.':'Stålet er kaldt og kan ikke varmes mer. Herd det.',0,1)}
@@ -8826,7 +8952,7 @@ stage.addEventListener('pointerdown',e=>{
 });
 stage.addEventListener('pointermove',e=>{
   if(!press||e.pointerId!=press.id)return;
-  const th=press.on?9:4;
+  const th=!press.on?4:press.p>.15?22:10; // a finger always slides a little when it lets go: do not lose a charged blow to that
   if(Math.abs(e.clientX-press.ax)>th){press.ax=e.clientX;press.t=performance.now();press.on=false;press.p=0;moveTo(press.h0+(e.clientX-press.x0)/u);if(tip&&Math.abs(tip.x-hx)>.4)tip=null}
 });
 const lift=e=>{if(press&&e.pointerId==press.id)release()};
@@ -8850,7 +8976,7 @@ function setTool(t){
 }
 $('hmKit').onclick=e=>{const b=e.target.closest('button');if(!b)return;setTool(+b.dataset.t);buzz(4);if(tool==2&&S&&!S.done)say('Stuk: trykker stålet sammen så det blir tykkere mellom klemmene.')};
 $('hmHint').onclick=()=>{
-  if(!S||S.done||quench||swing)return;buzz(4);
+  if(!S||S.done||quench||swing)return;buzz(4);if(S.tut){teach();return}
   if(S.heat<.2&&S.fires){cold();return}
   const g=C.advise({h:S.h,r:S.r},S.T,S.heat);
   if(!g){say(S.heat<.12?'Stålet er kaldt. Herd det.':'Formen er god. Herd det!',1);return}
@@ -8860,24 +8986,46 @@ $('hmHint').onclick=()=>{
 $('hmFire').onclick=()=>{
   if(!S||S.done||quench||!S.fires)return;
   if(S.heat>.92&&!S.on){say('Stålet er allerede varmt.');return}
-  S.fires--;press=null;S.row=0;const a=S.heat,t0=performance.now();buzz([6,30,6,30,10]);say('');
-  const f=t=>{if(!S)return;const p=calm.matches?1:Math.min(1,Math.max(0,t-t0)/M.slow);S.heat=a+(1-a)*(1-(1-p)**3);dirty=true;wake();if(p<1)requestAnimationFrame(f);else{hud();save()}};requestAnimationFrame(f);
+  if(S.tut&&S.tut!=3)return;
+  S.fires--;S.used++;snd.fire();press=null;
+  if(!calm.matches){const t=performance.now(),L=S.h.length*DX;for(let i=0;i<34;i++)sparks.push({x:sx(Math.random()*L),y:y0+S.h[0]*u*.3,vx:(Math.random()-.5)*90,vy:-180-Math.random()*260,l:M.slow*(.6+Math.random()*.4),t:t+Math.random()*120,w:1+Math.random()*1.6})}S.row=0;const a=S.heat,t0=performance.now();buzz([6,30,6,30,10]);say('');
+  const f=t=>{if(!S)return;const p=calm.matches?1:Math.min(1,Math.max(0,t-t0)/M.slow);S.heat=a+(1-a)*(1-(1-p)**3);dirty=true;wake();if(p<1)requestAnimationFrame(f);else{hud();save();if(S.tut==3){S.tut=4;teach()}}};requestAnimationFrame(f);
 };
 $('hmDone').onclick=()=>{
   if(!S||S.done||quench)return;
   const q=C.quality(S.h,S.T);
+  if(S.tut&&S.tut!=5){teach();return}
   if(q<50&&!twice){twice=1;say(S.n?'Formen er langt unna. Trykk Herd en gang til for å avslutte.':'Du har ikke slått ennå. Hold på emnet og slipp.',0,1);if(!S.n)twice=0;return}
   finish(q);
 };
 function finish(q){
   press=swing=tip=null;say('');
-  const id=S.id,win=q>=50&&(!best[id]||q>best[id].q);S.q=q;S.done=true;S.rec=win&&!!best[id];
-  if(win){const z=thin(C.polish(S.h,S.T));best[id]={q,h:z.h,s:z.s,c:S.cut};ls.set(BKEY,JSON.stringify(best))}
-  save();buzz([10,20,40]);
+  const id=S.id,win=q>=50&&(!best[id]||q>best[id].q),neu=win&&!best[id];S.q=q;S.done=true;S.rec=win&&!neu;S.metal=metal();
+  // renown: how good and how hard, more for a first piece, a new record and a wish that was kept
+  const x0=xp(),r0=rankOf(x0);S.kept=!!S.wish&&kept(S.wish,q);
+  S.got=q<50?0:Math.round(q/10*(1+S.lv*.35))+(neu?8:0)+(S.rec?4:0)+(S.kept?8+S.lv*2:0);
+  if(S.day){const d=dayOf(),first=d.d!=S.day;if(q>=50){if(first){S.got+=15;ls.set(DKEY,JSON.stringify({d:S.day,q,id,n:d.d==yesterday()?(d.n||1)+1:1}))}else if(q>d.q)ls.set(DKEY,JSON.stringify({...d,q}))}}
+  ls.set(XKEY,x0+S.got);S.up=rankOf(x0+S.got)>r0;S.x0=x0;
+  if(win){const z=thin(C.polish(S.h,S.T));best[id]={q,h:z.h,s:z.s,c:S.cut,m:S.metal};ls.set(BKEY,JSON.stringify(best))}
+  if(S.tut){S.tut=0;S.first=1;ls.set(TKEY,1)}
+  save();buzz([10,20,40]);snd.quench();
   const t0=performance.now(),len=S.h.length*DX;
   if(!calm.matches)for(let i=0;i<26;i++)steam.push({x:sx(Math.random()*len),y:y0-Math.random()*20,r:14+Math.random()*22,t:t0+Math.random()*250,l:M.slow*2});
   const me=S,f=t=>{if(S!=me)return;quench=calm.matches?1:Math.min(1,Math.max(.01,(t-t0)/M.slow));wake();if(quench<1)requestAnimationFrame(f)};requestAnimationFrame(f);
-  setTimeout(()=>{if(S==me&&document.body.dataset.view=='hammer')endCard()},calm.matches?0:900);
+  setTimeout(()=>{if(S==me&&document.body.dataset.view=='hammer')endCard(true)},calm.matches?0:900);
+}
+
+// ---------- the first piece teaches the game ----------
+// S.tut: 1 first blow, 2 next blows, 3 the steel cools, 4 the rest, 5 harden
+function teach(){
+  if(!S.tut)return;
+  if(S.tut==1&&S.n)S.tut=2;
+  if(S.tut==2&&S.n>=3){S.tut=3;tip=null;say('Stålet kjølner mens du jobber, og kaldt stål er hardt.',0,1);wake();if(S.heat>.2)return}
+  if(S.tut==3){say('Nå er det for kaldt. Trykk Varm opp.',0,1);hud();return}
+  const g=C.advise({h:S.h,r:S.r},S.T,S.heat);
+  if(!g||C.quality(S.h,S.T)>=96){S.tut=5;tip=null;say('Formen er riktig. Trykk Herd for å kjøle og polere.',1,1);hud();wake();return}
+  setTool(g.t);hx=g.x;tip=g;wake();
+  say(S.tut==1?'Legg fingeren under stålet og hold. Slipp når streken blir grønn.':S.tut==2?(S.n==1?'Se, stålet ble lengre! Slå igjen på neste sted.':'Bra! Én gang til.'):g.t==1?'Smal hammer til smale steder.':g.t==2?'Her ble det for tynt. Stuk gjør stålet tykkere.':'Fortsett utover til hele omrisset er fylt.',0,1);
 }
 
 // ---------- texts ----------
@@ -8885,54 +9033,77 @@ function say(t,good,stay){
   const m=$('hmMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}
   m.textContent=t;m.classList.toggle('good',!!good);m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),good?1400:3200);
 }
+// how far the wish has come, for the ones that are counted
+const how=()=>{const w=S.wish;if(!S.n)return'';return w.k=='clean'?` · ${S.clean} nå`:w.k=='time'?(S.t>w.v?' · tiden er ute':` · ${Math.ceil(w.v-S.t)} igjen`):w.k=='fires'&&S.used>w.v?' · brukt opp':''};
 function hud(){
   $('hmName').innerHTML=`${C.ITEMS[S.id].n}<span>${LVN[S.lv]}</span>`;
+  $('hmWish').innerHTML=S.tut?'<b>Læretid</b> Smi ditt første verktøy':S.day?`<b>Dagens smistykke</b> Likt for alle i dag`:S.wish?`<b>${WHO[S.id]}</b> vil ha ${wishText(S.wish)}${how()}`:'';
   const q=C.quality(S.h,S.T);if(window.rollNum)window.rollNum($('hmQ'),q);else $('hmQ').textContent=q;
   const n=C.LEVELS[S.lv].heats-1;$('hmPips').innerHTML=Array.from({length:n},(_,i)=>`<i class="${i<S.fires?'on':''}"></i>`).join('');
-  $('hmFire').disabled=!S.fires||S.done;$('hmFire').classList.toggle('now',S.fires>0&&S.heat<.3);
+  $('hmFire').disabled=!S.fires||S.done;$('hmFire').classList.toggle('now',S.tut?S.tut==3&&S.heat<=.2:S.fires>0&&S.heat<.3);$('hmDone').classList.toggle('now',S.tut==5);
+  $('hmWallBtn').classList.toggle('dot',!S.tut&&dayOf().d!=today()&&!S.day);
 }
 const WORD=[[97,'Mesterverk!'],[90,'Smidd som en mester'],[75,'Godt håndverk'],[50,'Den holder'],[0,'Skrapjern']];
-function endCard(){
-  const n=C.ITEMS[S.id].n,s=C.stars(S.q),t=$('hmEndTitle');
+let endT=[];
+function endCard(fresh){
+  const n=C.ITEMS[S.id].n,s=C.stars(S.q),t=$('hmEndTitle'),x1=xp(),r=rankOf(x1),nx=RANKS[r+1];
   t.textContent=WORD.find(w=>S.q>=w[0])[1];t.classList.toggle('won',s>0);
-  $('hmStars').innerHTML=[0,1,2].map(i=>STAR.replace('<svg',`<svg class="${i<s?'on':''}"`)).join('');$('hmStars').setAttribute('aria-label',s+' av 3 stjerner');
+  const w=S.wish&&WHO[S.id];$('hmEndText').textContent=S.day?`Dagens smistykke. ${S.q>=50?`${dayOf().n||1} ${(dayOf().n||1)==1?'dag':'dager'} på rad.`:'Prøv igjen, du har hele dagen.'}`:S.first?'Ditt første smistykke. Trykk Neste, så venter en kunde.':!w?'':S.kept?`${w} fikk det som ønsket.`:S.q>=50?`${w} tok den, men ville ha ${wishText(S.wish)}.`:`${w} takket nei.`;
+  endT.forEach(clearTimeout);endT=[];
+  $('hmStars').innerHTML=[0,1,2].map(i=>STAR).join('');$('hmStars').setAttribute('aria-label',s+' av 3 stjerner');
+  for(let i=0;i<s;i++){const on=()=>{$('hmStars').children[i]?.classList.add('on');if(fresh)snd.star(i)};if(fresh)endT.push(setTimeout(on,250+i*160));else on()}
   $('hmEndStats').innerHTML=`<div>${n}<b>${S.q} %</b></div><div>${S.rec?'Ny rekord':'Beste'}<b>${best[S.id]?best[S.id].q+' %':'–'}</b></div><div>Rene slag<b>${S.clean} av ${S.n}</b></div>`;
+  $('hmRank').innerHTML=`<span><b>${RANKS[r][1]}</b>${S.got?` +${S.got}`:''}</span><span>${nx?`${nx[0]-x1} igjen til ${nx[1]}`:'Høyeste grad'}</span><i><u></u></i>`;
+  const u=$('hmRank').querySelector('u'),pc=x=>nx?(Math.max(x,RANKS[r][0])-RANKS[r][0])/(nx[0]-RANKS[r][0]):1;u.style.transform=`scaleX(${pc(fresh?S.x0??x1:x1)})`;if(fresh)endT.push(setTimeout(()=>u.style.transform=`scaleX(${pc(x1)})`,700));
+  const up=$('hmUp');up.hidden=!S.up;if(S.up){const it=Object.values(C.ITEMS).filter(i=>i.r==r).map(i=>i.n.toLowerCase()),m=METALS.find(m=>m.r==r&&r);up.innerHTML=`<b>Ny grad: ${RANKS[r][1]}</b>${[it.length?'Nytt å smi: '+it.join(' og '):'',m?'Nytt metall: '+m.n.toLowerCase():''].filter(Boolean).join('. ')}`;if(fresh)endT.push(setTimeout(()=>{snd.rank();buzz([15,40,15,40,30])},800))}
   $('hmEndLvl').value=S.lv;$('hmLvlBox').classList.add('rnd');ticks('hmEndLvl','hmEndTicks');$('hmEndOv').hidden=false;
-  drawPiece($('hmPiece'),S.id,C.polish(S.h,S.T),S.cut,DX);
+  const h=C.polish(S.h,S.T),me=S,show=p=>drawPiece($('hmPiece'),me.id,h,me.cut,DX,false,me.metal,p);show(-1);
+  if(fresh&&!calm.matches&&s){const t0=performance.now()+300,f=t=>{if(S!=me||$('hmEndOv').hidden)return;const p=(t-t0)/M.slow;if(p>=1){show(-1);return}if(p>0)show(p);requestAnimationFrame(f)};requestAnimationFrame(f)}
 }
 function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
 function wall(){
-  const ids=Object.keys(C.ITEMS),n=ids.filter(i=>best[i]).length;
-  $('hmWallText').textContent=n?`${n} av ${ids.length} ting. Det beste eksemplaret av hver.`:`${ids.length} ting å smi. De dukker opp her når du har herdet dem.`;
-  $('hmGrid').innerHTML=ids.map(i=>`<figure><canvas></canvas><figcaption><b>${best[i]?C.ITEMS[i].n:'?'}</b>${best[i]?best[i].q+' %':LVN[C.ITEMS[i].l[0]]}</figcaption></figure>`).join('');
-  $('hmWallSetOv').hidden=false;
-  [...$('hmGrid').querySelectorAll('canvas')].forEach((c,k)=>{const i=ids[k],b=best[i];if(b)drawPiece(c,i,b.h,b.c,b.s);else drawPiece(c,i,C.shape(i,()=>.5),null,DX,true)});
+  const ids=Object.keys(C.ITEMS).sort((a,b)=>(C.ITEMS[a].r||0)-(C.ITEMS[b].r||0)),n=ids.filter(i=>best[i]).length,x=xp(),r=rankOf(x),nx=RANKS[r+1],d=dayOf(),t=today();
+  $('hmWallText').innerHTML=`<span><b>${RANKS[r][1]}</b></span><span>${nx?`${nx[0]-x} igjen til ${nx[1]}`:'Høyeste grad'}</span><i><u style="transform:scaleX(${nx?(x-RANKS[r][0])/(nx[0]-RANKS[r][0]):1})"></u></i>`;
+  const run=d.d==t||d.d==yesterday()?d.n||1:0;
+  $('hmDay').innerHTML=`<span><b>Dagens smistykke</b>${d.d==t?`Smidd med ${d.q} %. ${run} ${run==1?'dag':'dager'} på rad.`:run?`${run} ${run==1?'dag':'dager'} på rad. Hold rekka i gang.`:'Det samme for alle, nytt hver dag.'}</span><em>${d.d==t?'Igjen':'Smi'}</em>`;
+  const mt=metal();$('hmMetals').innerHTML=METALS.map((m,i)=>`<button type="button" role="radio" aria-checked="${i==mt}" data-m="${i}" ${m.r>r?'disabled':''} aria-label="${m.n}"><i style="background:linear-gradient(${m.c})"></i><span>${m.r>r?RANKS[m.r][1]:m.n}</span></button>`).join('');
+  $('hmCount').textContent=`Samlingen: ${n} av ${ids.length}`;
+  $('hmGrid').innerHTML=ids.map(i=>{const b=best[i],o=open(i,r);return`<figure><canvas></canvas><figcaption><b>${b||o?C.ITEMS[i].n:'?'}</b>${b?b.q+' %':o?LVN[C.ITEMS[i].l[0]]:RANKS[C.ITEMS[i].r][1]}</figcaption></figure>`}).join('');
+  $('hmWallSetOv').hidden=false;$('hmWallSetOv').querySelector('.hmscroll').scrollTop=0;
+  [...$('hmGrid').querySelectorAll('canvas')].forEach((c,k)=>{const i=ids[k],b=best[i];if(b)drawPiece(c,i,b.h,b.c,b.s,false,b.m);else drawPiece(c,i,C.shape(i,()=>.5),null,DX,true)});
 }
+$('hmMetals').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ls.set(MKEY,b.dataset.m);for(const x of $('hmMetals').children)x.setAttribute('aria-checked',x==b);buzz(4);tone(660+90*b.dataset.m,.06,.4)};
+$('hmDay').onclick=()=>{const d=today(),R=C.rng(d),ids=Object.keys(C.ITEMS),id=ids[R()*ids.length|0],T=C.shape(id,R);begin(2,id,T,T.cut,{day:d})};
 
 // ---------- rounds ----------
 const getLv=()=>Math.max(0,Math.min(3,+ls.get(LVKEY,1)||0));
 function save(){if(S)ls.set(KEY,JSON.stringify({...S,h:S.h.map(v=>+v.toFixed(2)),T:S.T.map(v=>+v.toFixed(2)),r:+S.r.toFixed(3),heat:+S.heat.toFixed(3)}))}
 function load(){try{const s=JSON.parse(ls.get(KEY));if(s&&C.ITEMS[s.id]&&Array.isArray(s.h)&&s.h.length&&Array.isArray(s.T)&&Array.isArray(s.cut)&&s.lv>=0)return s}catch(e){}return null}
-function begin(lv,id,T,cut){
+function begin(lv,id,T,cut,more){
   const b=C.start(T);
-  S={id,lv,T:[...T],cut,h:b.h,r:b.r,heat:1,fires:C.LEVELS[lv].heats-1,on:false,n:0,clean:0,row:0,done:false};
+  S={id,lv,T:[...T],cut,h:b.h,r:b.r,heat:1,fires:C.LEVELS[lv].heats-1,on:false,n:0,clean:0,row:0,done:false,used:0,t:0,...(more||{wish:wish(lv)})};
   quench=0;press=swing=tip=flash=null;sparks=[];steam=[];closeOv();setTool(0);hx=7;look();resize();hud();save();wake();
-  if(+ls.get(NKEY,0)<6)say('Dra hammeren dit stålet er for tykt. Hold stille til streken treffer omrisset, og slipp.',0,1);else say('');
+  if(S.tut)teach();else if(+ls.get(NKEY,0)<25)say('Hold stille til streken treffer omrisset, og slipp.');else say('');
 }
 function fresh(lv=getLv()){
+  if(!+ls.get(TKEY,0)&&!Object.keys(best).length){const T=C.shape('meisel',()=>.5);begin(0,'meisel',T,T.cut,{tut:1});return}
   // things not made yet come first, and never the same thing twice in a row
-  let ids=Object.keys(C.ITEMS).filter(i=>C.ITEMS[i].l.includes(lv)&&i!=S?.id);
+  let ids=Object.keys(C.ITEMS).filter(i=>C.ITEMS[i].l.includes(lv)&&open(i)&&i!=S?.id);
   const nw=ids.filter(i=>!best[i]);if(nw.length&&Math.random()<.75)ids=nw;
   const id=ids[Math.random()*ids.length|0],T=C.shape(id);begin(lv,id,T,T.cut);
 }
 const closeOv=()=>{for(const o of['hmEndOv','hmSetOv','hmWallSetOv'])$(o).hidden=true};
-$('hmAgain').onclick=()=>begin(S.lv,S.id,S.T,S.cut);
-$('hmNext').onclick=()=>{const l=$('hmLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('hmEndLvl').value;ls.set(LVKEY,l);fresh(l)};
+$('hmWallBtn2').onclick=()=>{wall()};
+$('hmAgain').onclick=()=>begin(S.lv,S.id,S.T,S.cut,{wish:S.wish,day:S.day});
+$('hmNext').onclick=()=>{const l=$('hmLvlBox').classList.contains('rnd')?Math.random()*(xp()<80?2:4)|0: // a beginner is not thrown at Ekspert
+    +$('hmEndLvl').value;ls.set(LVKEY,l);fresh(l)};
 $('hmEndLvl').oninput=()=>{$('hmLvlBox').classList.remove('rnd');ticks('hmEndLvl','hmEndTicks');buzz(4)};
 $('hmLvlBox').querySelector('[data-rnd]').onclick=()=>{$('hmLvlBox').classList.add('rnd');buzz(4)};
-$('hmSetBtn').onclick=()=>{$('hmVib').checked=ls.get('forgeduko.vib','1')!=='0';$('hmLvlIn').value=S?S.lv:getLv();ticks('hmLvlIn','hmTicks');$('hmSetOv').hidden=false};
+$('hmSetBtn').onclick=()=>{$('hmVib').checked=ls.get('forgeduko.vib','1')!=='0';$('hmSnd').checked=loud();$('hmLvlIn').value=S?S.lv:getLv();ticks('hmLvlIn','hmTicks');$('hmSetOv').hidden=false};
 $('hmLvlIn').oninput=()=>{ticks('hmLvlIn','hmTicks');buzz(4)};
 $('hmVib').onchange=()=>{ls.set('forgeduko.vib',$('hmVib').checked?'1':'0');buzz(15)};
+$('hmSnd').onchange=()=>{ls.set('forgegames.sound',$('hmSnd').checked?'1':'0');if(loud())snd.star(0)};
+$('hmTeach').onclick=()=>{const T=C.shape('meisel',()=>.5);begin(0,'meisel',T,T.cut,{tut:1})};
 $('hmNewBtn').onclick=()=>{const l=+$('hmLvlIn').value;ls.set(LVKEY,l);fresh(l)};
 $('hmSetDone').onclick=()=>{const l=+$('hmLvlIn').value;$('hmSetOv').hidden=true;if(!S||l!=S.lv){ls.set(LVKEY,l);fresh(l)}else wake()};
 $('hmWallBtn').onclick=wall;
@@ -8950,12 +9121,12 @@ document.addEventListener('visibilitychange',()=>{if(document.body.dataset.view!
 }}
 
 try{best=JSON.parse(ls.get(BKEY,'{}'))||{}}catch(e){best={}}
-S=load();
+S=load();if(S){S.t=S.t||0;S.used=S.used||0}
 window.forgeHammer={
   show(){if(!S){requestAnimationFrame(()=>fresh());return}
-    requestAnimationFrame(()=>{quench=S.done?1:0;resize();look();hud();wake();if(S.done)endCard()})},
+    requestAnimationFrame(()=>{quench=S.done?1:0;resize();look();hud();wake();if(S.done)endCard();else if(S.tut)teach()})},
   hide(){press=swing=tip=null;if(S)save();closeOv()},
-  stat(){const n=Object.keys(best).length;return n?`Smidd: ${n} av ${Object.keys(C.ITEMS).length}`:''},
+  stat(){const n=Object.keys(best).length;return n?`${RANKS[rankOf(xp())][1]} · ${n} av ${Object.keys(C.ITEMS).length} smidd${dayOf().d!=today()?' · Dagens venter':''}`:''},
 };
 }
 </script>
