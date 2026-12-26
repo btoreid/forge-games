@@ -16607,17 +16607,17 @@ try{const r=sessionStorage.getItem('forgegames.svar');if(r){sessionStorage.remov
 
 </script>
 <script>
-// ---- Google account: keeps the progress on the player's own account, so it follows them to a new phone. Optional, and hidden until KLIENT is set. ----
+// ---- Google account: keeps the progress on the player's own account, so it follows them to a new phone. Optional. ----
 // Sign-in goes to Google's own page and back (#id_token), then to Firebase over REST, without any Google script in the app.
 // Stored at lagring/<uid> in the database (rules: tools/live/regler.json): z = everything, gzipped as text, r = version, f = the version it was made from.
 // The rules refuse a write whose f is not the version there, so two phones never overwrite each other; the last one fetches and merges (forgeSky.flett in <head>).
 // What comes from the account is laid in by forgeSky after a reload, only from the menu, because the games keep their own state while they run.
 // localStorage: forge.konto = who, .base = what phone and account last agreed on, .endret = when a key was changed here, .vent = waiting to be laid in.
 {
-const KLIENT='988437397974-SETT-INN.apps.googleusercontent.com',ADRESSE='https://forge-games-live.web.app';
+const KLIENT='988437397974-t9sgbcvum2g6uar548om8rkir96hlhk6.apps.googleusercontent.com',ADRESSE='https://forge-games-live.web.app';
 const API='AIzaSyDjtVtRfSejVAxHm_DihJus3FqFjM5uXdw',DB='https://forge-games-live-default-rtdb.europe-west1.firebasedatabase.app';
 const EMU=location.hostname=='localhost',{K,les,med,samle,hash,lagBase,lik,flett}=forgeSky;
-const KLAR=EMU||(!KLIENT.includes('SETT-INN')&&location.origin==ADRESSE&&!!window.CompressionStream);
+const KLAR=EMU||(location.origin==ADRESSE&&!!window.CompressionStream);
 if(KLAR){
 const $=id=>document.getElementById(id),ov=$('kontoSetOv'),ID=EMU?'http://localhost:9099/identitytoolkit.googleapis.com':'https://identitytoolkit.googleapis.com',TK=EMU?'http://localhost:9099/securetoken.googleapis.com':'https://securetoken.googleapis.com';
 const sett=(k,v)=>v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));
