@@ -27,7 +27,7 @@ const Inngang = (() => {
     if (fersk && kode() === r.R) { $('#m').innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`; return blimed(r.R, navn) }
     hjem(); if (!fersk || kode()) return;
     try {
-      const me = await N.uid(), s = await N.get(`rooms/${r.R}/s`); if (!s?.pl?.[me]) return lagre(RK, null);
+      const me = await N.uid(), s = await N.get(`rooms/${r.R}/s`); if (!s?.pl?.[me] && !s?.vk?.[me]) return lagre(RK, null);
       const f = $('#f'); if (!f || $('#f .go').disabled) return;
       const b = el(`<div class="nede igjen"><button type="button">Fortsett i spillet ${esc(r.R)}</button></div>`); b.firstChild.onclick = e => { e.target.disabled = true; e.target.textContent = 'Kobler til …'; blimed(r.R, navn) }; $('#m').append(b);
     } catch (e) {}

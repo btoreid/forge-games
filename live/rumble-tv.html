@@ -15,7 +15,7 @@ header{white-space:nowrap;display:flex;align-items:center;gap:1.1rem;flex:none;h
 .tab.mid div{min-height:2.2rem;padding:.1rem .8rem}.tab.mid{gap:.28rem}.side:has(.mid){gap:.6rem;padding-block:1.1rem}.tab.to{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem}.tab.to div{gap:.4rem}.tab.to .bo{width:1.1rem;height:1.1rem;font-size:0}.tab.to .st{width:1.2rem;height:1.2rem}.tab.to .st svg{width:1.2rem;height:1.2rem}.tab.to .pl{display:none}.side:has(.mye) .log{display:none}.side:has(.mye){gap:.5rem;padding-block:1rem}.tab.mye div{padding-block:.08rem}.tab.to b{min-width:0}.tab.tett{gap:.2rem;font-size:1.2rem}.tab.tett div{min-height:0;padding:.14rem .7rem}.tab.tett b{font-size:1.25rem}.tab.tett .bo{width:1.5rem;height:1.5rem;font-size:.85rem}.tab.tett .st{height:1.4rem}
 .log{margin-top:auto;display:flex;flex-direction:column;gap:.3rem;font-size:1.35rem}.log span{animation:inn var(--motion-base) var(--ease)}.log b{font-weight:700}
 .bo{position:relative}.bo img{position:absolute;inset:.12em;width:calc(100% - .24em);height:calc(100% - .24em);border-radius:50%;object-fit:cover}.tab.to .bo img{display:none}.bo{flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font:700 1.15rem Outfit,system-ui,sans-serif;color:#fff;font-style:normal}.bo.bot{box-shadow:inset 0 0 0 .14rem #8b9096}
-.lob .qr{position:absolute;left:0;top:50%;translate:0 -50%;background:#fff;padding:1.1rem;border-radius:1.2rem;width:23rem;height:23rem}.qr svg{display:block;width:100%;height:100%}
+.lob .qr{position:absolute;left:0;top:50%;translate:0 -50%;background:#fff;overflow:hidden;border-radius:1.2rem;width:23rem;height:23rem}.qr svg{display:block;width:100%;height:100%;shape-rendering:crispEdges}
 .lob .tx{position:absolute;left:26rem;width:25rem;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}.lob h2{font-size:3rem;line-height:1.05;margin:0 0 .8rem}.lob p{margin:.35rem 0;font-size:1.5rem}.kode{font:900 6rem/1 Outfit,system-ui,sans-serif;letter-spacing:.1em;color:var(--ember);margin:.6rem 0}.fl{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.fl span{display:flex;align-items:center;gap:.5rem;background:#242424;border-radius:2rem;padding:.35rem 1rem .35rem .4rem;font-size:1.35rem;animation:inn var(--motion-base) var(--ease)}
 .lob .hv{position:absolute;right:0;width:25.5rem;bottom:0;text-align:center;font-size:1.45rem}.lob .hv b{color:var(--ember)}
 .rgl{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0 0}.rgl span{border:.12rem solid #555;border-radius:.8rem;padding:.3rem .8rem;font-size:1.25rem}
@@ -29,7 +29,7 @@ header{white-space:nowrap;display:flex;align-items:center;gap:1.1rem;flex:none;h
 dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;padding:1.8rem 2.2rem;width:56rem;max-width:94vw;max-height:92vh;overflow:auto}dialog::backdrop{background:#000b}dialog h2{font-size:2.2rem;line-height:1;margin:0 0 .6rem}dialog h3{font-size:1.4rem;margin:1.2rem 0 .5rem}dialog div{display:flex;flex-wrap:wrap;gap:.5rem}dialog button[aria-pressed=false]{color:var(--mute)}
 @media(prefers-reduced-motion:reduce){*{animation-duration:var(--motion-fast)!important;animation-delay:0s!important;transition:none!important}}
 </style><link rel="stylesheet" href="meny.css"></head><body><canvas id="g"></canvas><canvas id="c"></canvas><div id="a"><header><h1>Forge<b>Rumble</b></h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div id="rop" role="status"></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="qr.js"></script><script src="rumble.js"></script><script src="rumble3d.js"></script><script src="rumble-alene.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="rumble-lyd.js"></script><script>
+<script src="config.js"></script><script src="versjon.js"></script><script src="oppdater.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="qr.js"></script><script src="rumble.js"></script><script src="rumble3d.js"></script><script src="rumble-alene.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="rumble-lyd.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), B = Rumble, GK = ALENE ? 'forge.rumble.alene' : 'forge.live.rumble', N = ALENE ? NettAlene() : Nett('tv'), LYD = Lyd('forge.live.lyd');
 const lydPaa = v => { LYD.sett(v); RLYD.paa(v) };
@@ -44,7 +44,7 @@ const LG = Logg(ALENE ? 'forgerumble.logg' : 'forge.rumble.logg', { en: 'runde',
 const motst = () => { const b = Object.keys(G.bot || {}).length; return { b, niv: b ? `${b} ${NIVA[G.opt.skarp].toLowerCase()} datasmed${b > 1 ? 'er' : ''}` : '' } };
 const loggfor = () => LV.for(tavle(), { n: G.av, of: G.n, ...motst() }, p => ({ r: p.st.dytt }));
 const nk = () => G.r + '-' + G.i + '-' + G.sh + (G.h ? 'h' + G.h : '');
-const folk = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p })), alle = () => [...folk(), ...Object.entries(G.bot || {}).map(([u, p]) => ({ u, bot: true, ...p }))];
+const folk = () => Object.entries(G.pl).filter(([, p]) => !p.vk).map(([u, p]) => ({ u, ...p })), alle = () => [...folk(), ...Object.entries(G.bot || {}).map(([u, p]) => ({ u, bot: true, ...p }))];
 const hvem = u => G.pl[u] || G.bot?.[u], her = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
 const farge = p => p.bot ? BOTFARGE : COL[p.c % COL.length];
 const dobbel = () => G.i === G.n - 1 && G.n > 1 ? 2 : 1;
@@ -57,7 +57,7 @@ const plata = () => B.plate(G.map), R = q => B.storR(G.pk.length, q.malm) * (G.v
 function send() { dirty = true; setTimeout(utsending, 20) }
 async function utsending() {
   if (!dirty || send.i) return; dirty = false; send.i = true;
-  const o = { spill: 'rumble', ...(G.ham ? { ham: G.ham } : {}), ph: G.ph, k: nk(), i: G.i, n: G.n || G.opt.n, sh: G.sh || 0, master: G.master || '', opt: G.opt, pause: !!G.pause, ...(LV?.apen() ? { lg: true } : {}), pl: {} };
+  const o = { spill: 'rumble', ...(G.ham ? { ham: G.ham } : {}), ph: G.ph, k: nk(), i: G.i, n: G.n || G.opt.n, sh: G.sh || 0, master: G.master || '', opt: G.opt, pause: !!G.pause, ...(LV?.apen() ? { lg: true } : {}), ver: VERSJON, ...Vekk.liste(), pl: {} };
   for (const p of tavle()) { const q = pk(p.u); o.pl[p.u] = { n: p.n, c: p.bot ? -1 : p.c, tot: p.sum, r: p.r, ...(p.bot ? { bot: 1 } : {}), ...(p.barn ? { barn: 1 } : {}), ...(q ? { x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10, s: R(q), u: q.ute ? 1 : 0, ...(q.av ? { av: hvem(q.av)?.n || '' } : {}) } : { u: 1 }), ...((G.ph === 'aim' || G.ph === 'run') && harSlag(p.u) ? { h: 1, hn: styrkeAv(p.u) } : {}), ...(G.ph === 'aim' ? { d: !!p.klar } : {}), ...(G.ph === 'round' ? { ...(!p.bot && rundeklar(p.u) ? { d: true } : {}), p: runde(p.u), rp: G.rp[p.u] || {} } : {}), ...(G.ph === 'end' ? { st: p.st } : {}) } }
   if (RP) o.rep = 1; if (G.ph === 'aim' || G.ph === 'run') { o.map = G.map; o.sek = sek(); if (G.vri) o.vri = G.vri; o.malm = G.malm.map(m => m.join(' ')).join('|'); if (G.ph === 'aim' && !G.pause) o.dl = Math.round(dl) }
   try { await N.put(rot() + '/s', o) } catch (e) { dirty = true; if (e.nei) nyttRom() } finally { send.i = false; setTimeout(utsending, 60) }
@@ -67,7 +67,7 @@ async function utsending() {
 const nullst = () => ({ dytt: 0, malm: 0, ut: 0, sist: 0, slag: 0 });
 const stokk = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 function start() {
-  if (!Object.keys(G.pl).length) return; LV?.vis(false); RP = null; RLYD.vekk(); const m = stokk(B.PLATER.slice(1).map(p => p.id)), rek = [], v = stokk(B.VRIER.map(x => x.id));
+  if (!ALENE) Vekk.glem(); if (!folk().length) return; LV?.vis(false); RP = null; RLYD.vekk(); const m = stokk(B.PLATER.slice(1).map(p => p.id)), rek = [], v = stokk(B.VRIER.map(x => x.id));
   while (rek.length < 24) rek.push(...(rek.length ? [] : ['rund']), ...m);
   Object.assign(G, { i: 0, n: G.opt.n, r: Date.now().toString(36), h: 0, rek, vrier: v, par: {}, best: null, bot: {}, rp: {} }); for (const p of Object.values(G.pl)) { p.tot = 0; p.st = nullst() } forrige = {}; nyRunde();
 }
@@ -159,7 +159,7 @@ function lobby() { RP = null; ropStopp(); G.ph = 'lobby'; A = null; G.i = G.sh =
 function pause() { if (G.ph === 'run') { G.vilpause = !G.vilpause; knapper(); return } if (G.ph !== 'aim') return; if (G.pause) { dl = N.tid() + G.pause; G.pause = 0 } else G.pause = Math.max(3000, dl - N.tid()); vis(); send(); gem() }
 function kommando(k, v) {
   if (['next', 'hopp'].includes(k) && typeof v === 'string') { const [a, b] = v.split('|'); if (a !== nk() || b !== G.ph) return } // gjaldt et støt som er forbi
-  if (k === 'bytt') Bytt.til(v); else if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) start(); else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || G.ph === 'run' || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp();
+  if (k === 'bytt') Bytt.til(v); else if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) ALENE ? start() : Oppdater.start(G.code, start); else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || G.ph === 'run' || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp();
   else if (k === 'poeng') { const [u, d] = String(v).split('|'), p = hvem(u); if (p && (d === '1' || d === '-1')) { p.tot += +d; send(); gem(); if (G.ph === 'aim' || G.ph === 'run') status(); else vis() } }
   else if (k === 'barn' && G.pl[v]) { G.pl[v].barn = !G.pl[v].barn; send(); gem(); if (G.ph === 'lobby') vis() }
   else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...folk().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); if (G.ph !== 'run') vis() }
@@ -168,6 +168,7 @@ function kommando(k, v) {
   else if (k === 'kast' && G.pl[v]) { delete G.pl[v]; G.pk = (G.pk || []).filter(q => q.id !== v); taUt(v); if (G.ph === 'run') status(); else vis(); send(); gem() }
   else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const g = f => VALG[f].includes(o[f]) ? o[f] : STD[f], f = G.opt; G.opt = { n: g('n'), t: g('t'), bot: g('bot'), skarp: [0, 1, 2].includes(+o.skarp) ? +o.skarp : 1, vri: o.vri !== false, lyd: o.lyd !== false }; if (G.ph !== 'lobby' && G.ph !== 'end' && f.n !== G.opt.n) G.n = Math.max(G.i + 1, G.opt.n); lydPaa(G.opt.lyd); send(); gem(); if (G.ph === 'lobby') vis(); else { hode(); knapper() } }
 }
+const avPlata = u => { if (G.ph === 'aim') G.pk = (G.pk || []).filter(q => q.id !== u); if (G.ham === u) G.ham = '' }; // en som er borte, står ikke igjen på plata. Kommer de tilbake i samme runde, har de hammeren
 const husk = () => G.husk ||= {}; // plassen i køen for å styre, så den som startet får styringen tilbake
 /* Den som tas ut, er bare ute til de blir med på nytt. Det mobilen skrev før den ble tatt ut, står i `borte` til det er slettet, så de ikke kommer inn igjen av seg selv */
 const taUt = u => { const sti = rot() + '/p/' + u; delete P[u]; borte.add(u); const slett = () => N.del(sti).then(() => setTimeout(() => borte.delete(u), 4000), e => e.nei || setTimeout(slett, 3000)); slett() };
@@ -180,7 +181,7 @@ function innkomst(d) {
       const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !her(w));
       if (g) { const w = g[0]; p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[w]; husk()[u] = p.nr; const q = pk(w); if (q) q.id = u; if (G.hb?.[w]) { G.hb[u] = 1; delete G.hb[w] } if (G.ham === w) G.ham = u; if (G.hn?.[w]) G.hn[u] = G.hn[w]; if (A) for (const l of [A.pk, A.S?.K || [], A.slag]) for (const z of l) { if (z.id === w) z.id = u; if (z.src === w) z.src = u } if (G.rp?.[w]) { G.rp[u] = G.rp[w]; delete G.rp[w] } if (P[w]) { delete P[w]; borte.add(w); N.del(rot() + '/p/' + w).catch(() => {}) } ny = true }
     }
-    if (!p) { if (Object.keys(G.pl).length >= 24) continue; const b = Object.values({ ...G.arv, ...G.pl }).map(z => z.c), T = folk(); let c = 0; while (b.includes(c)) c++; // den som kommer sent, starter med snittet og styrer hammeren til neste runde
+    if (!p) { if (!Vekk.fersk(x) || folk().length >= 24) continue; const b = Object.values({ ...G.arv, ...G.pl }).map(z => z.c), T = folk(); let c = 0; while (b.includes(c)) c++; // den som kommer sent, starter med snittet og styrer hammeren til neste runde
       p = G.pl[u] = { n: '', c, tot: G.ph !== 'lobby' && T.length ? Math.round(T.reduce((a, z) => a + z.tot, 0) / T.length) : 0, st: nullst(), nr: husk()[u] ??= G.nr++, cid: 0, ...G.arv?.[u] }; ny = true }
     const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true }
     innlogga(p, x);
@@ -189,6 +190,7 @@ function innkomst(d) {
   }
   taHammer();
   if (G.ph === 'lobby') for (const u in G.pl) if (!P[u]) { delete G.pl[u]; ny = true }
+  if (G.ph !== 'run' && Vekk.rydd(avPlata)) ny = true;
   if (styrer()) ny = true;
   if (ny) { send(); gem(); G.ph === 'aim' || G.ph === 'run' ? status() : vis() } else if (st) { send(); status() }
   if (G.ph === 'round') { const t = rundetall(); if (t !== innkomst.t) { innkomst.t = t; hode(); send() } }
@@ -205,7 +207,7 @@ const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/C
 function knapper() {
   if (!PC || ALENE) return; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
   k.innerHTML = (f === 'aim' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : b('Støt nå', 'next')) : f === 'run' ? b(G.vilpause ? 'Pauser snart' : 'Pause', 'pause') : f === 'round' ? b(G.i + 1 < G.n ? 'Neste runde' : 'Se resultatet', 'next', 'pri') : RP ? b('Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + `<button type="button" id="lyd" data-k="lyd" aria-label="${G.opt.lyd ? 'Slå av lyden' : 'Slå på lyden'}">${HOYT(!G.opt.lyd)}</button>` + b('Innstillinger', 'inn') + (f === 'lobby' || f === 'end' ? Bytt.knapp + LV.knapp : '') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Vindu' : 'Fullskjerm', 'full') : '');
-  if (f === 'lobby') k.querySelector('.pri').disabled = !Object.keys(G.pl).length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
+  if (f === 'lobby') k.querySelector('.pri').disabled = !folk().length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
 }
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'aim' || G.ph === 'run') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
 function panel() {
@@ -239,8 +241,8 @@ function vis() { knapper(); const spill = G.ph === 'aim' || G.ph === 'run'; LYD.
   const flytt = Object.fromEntries([...document.querySelectorAll('.tab [data-u]')].map(e => [e.dataset.u, e.getBoundingClientRect().top]));
   $('#pau').hidden = !G.pause; $('#hh').innerHTML = `Kode <b>${G.code}</b>`; hode(); tegn.ny = true; const T = tavle(); if (G.ph === 'end') loggfor();
   if (G.ph === 'lobby') {
-    const c = qrcode(0, 'M'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], o = G.opt; M.className = 'lob';
-    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 0 })}</div><div class="tx"><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(KORT())}</b> og skriv</p><div class="kode">${G.code}</div><p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl"><span>${o.n} runder</span><span>${o.t} sekunder per støt</span><span>${o.bot ? 'Datasmeder fyller opp til ' + o.bot : 'Ingen datasmeder'}</span></div><div class="fl">${folk().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div></div>
+    const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], o = G.opt; M.className = 'lob';
+    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div class="tx"><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(KORT())}</b> og skriv</p><div class="kode">${G.code}</div><p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl"><span>${o.n} runder</span><span>${o.t} sekunder per støt</span><span>${o.bot ? 'Datasmeder fyller opp til ' + o.bot : 'Ingen datasmeder'}</span></div><div class="fl">${folk().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div></div>
 <div class="hv">Alle sikter i hemmelighet, og så støter alle <b>samtidig</b>. Dytt de andre ut i smelta.<br><b>+2</b> for hver du dytter ut, <b>+1</b> per gullklump, <b>+5</b> til den som står igjen.</div>`;
   } else if (G.ph === 'aim' || G.ph === 'run') {
     if (M.dataset.k !== nk() || !$('#li')) { M.className = ''; const p = plata(); M.innerHTML = `<div class="side"${M.dataset.r === G.i + '' ? ' style="animation:none"' : ''}><div><h2>${p.navn}</h2><p>${dobbel() > 1 && G.sh === 0 ? '<b>Siste runde gir dobbel poengsum.</b> ' : ''}${G.sh ? `Støt ${G.sh + 1}` : `<span class="om">${p.om}</span>`}</p>${G.vri ? `<p class="vri"><b>${B.vri(G.vri.id).navn}</b> ${vriTekst()}</p>` : ''}</div><div class="tid"><span class="stort" id="ur"></span><span id="sv" class="mute"></span></div><div class="bar"><i id="ub"></i></div><div class="hs" id="hs"></div><div id="li"></div><div class="log" id="log"></div></div>`; M.dataset.k = nk(); M.dataset.r = G.i }
@@ -263,7 +265,7 @@ function klokke() {
   const v = Math.max(0, G.pause || dl - N.tid()), s = Math.min(sek(), Math.ceil(v / 1000)); if (!G.pause && s <= 5 && s && s + '' !== u.textContent) RLYD.tikk(s); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / sek())})`;
   const L = tilstede().filter(p => !erUte(p.u) || p.u === G.ham), igjen = L.filter(p => !p.klar); $('#sv').textContent = L.length > 2 && igjen.length === 1 ? `Venter på ${igjen[0].n}` : `${L.length - igjen.length} av ${L.length} er klare`;
 }
-setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'aim' && G.ph !== 'run') vis() } if (G.ph === 'round' && !$('#inn').open) { const L = tilstede().filter(p => p.u !== G.master); if (L.length && L.every(p => rundeklar(p.u))) return neste() } if (G.ph !== 'aim' || G.pause) return; if (tenker.length) tenkEn(); klokke();
+setInterval(() => { if (!G) return; if (!ALENE && G.ph !== 'run' && Vekk.rydd(avPlata)) { styrer(); send(); gem(); if (G.ph === 'aim') status(); else vis() } if (styrer()) { send(); if (G.ph !== 'aim' && G.ph !== 'run') vis() } if (G.ph === 'round' && !$('#inn').open) { const L = tilstede().filter(p => p.u !== G.master); if (L.length && L.every(p => rundeklar(p.u))) return neste() } if (G.ph !== 'aim' || G.pause) return; if (tenker.length) tenkEn(); klokke();
   if (N.tid() > dl + 900) return avfyr(); // et øyeblikk etter at tiden er ute
   let st = false; const L = tilstede(); for (const p of L) if (lesKlar(p.u)) st = true; if (st) { send(); status() }
   /* Alle på plata er klare: støt med en gang. En hammer som er plassert, brukes der den står. Er den ledig og noen kan slå, får de tre sekunder */
@@ -365,9 +367,10 @@ let av; async function nyttRom() {
     const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
     try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { ...nyG(g), code }; break } catch (e) { if (k > 6) throw e }
   }
-  nyttRom.n = 1; RLYD.paa(LYD.paa); G.opt.lyd = LYD.paa; if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, ok => $('#nett').hidden = ok); vis(); send(); utsending(); gem();
+  nyttRom.n = 1; RLYD.paa(LYD.paa); G.opt.lyd = LYD.paa; if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, ok => { $('#nett').hidden = ok; Vekk.nett(ok) }); vis(); send(); utsending(); gem(); Oppdater.fortsett(G.code, () => kommando('start'));
 }
 setInterval(utsending, 3000);
+if (!ALENE) Oppdater.tv(() => G && ['lobby', 'end'].includes(G.ph) && !document.querySelector('dialog[open]') && !LV.apen() && !RP);
 addEventListener('keydown', e => { RLYD.vekk(); if (!G || e.repeat || ALENE) return; if (e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() }); addEventListener('pointerdown', () => RLYD.vekk());
 if (ALENE) AL.begynn(); else if (!KLAR) { M.innerHTML = '<p class="mld">TV-spillet er ikke satt opp ennå. Firebase-verdiene mangler i live/config.js.</p>' } else { vaaken(); M.innerHTML = `<div class="mld">${SMIE.laster('Lager et rom …')}</div>`; const go = () => nyttRom().catch(e => { M.innerHTML = `<div class="mld">${SMIE.laster('Får ikke kontakt med spilltjeneren. Prøver igjen …')}</div>`; setTimeout(go, 4000) }); go() }
 </script></body></html>

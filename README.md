@@ -63,6 +63,8 @@ Svarene ligger i `rooms/<kode>/p/<uid>` og kan bare leses av TV-en og den som sv
 
 Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*.jar>`, og åpne `http://localhost:8123/live/tv.html`.
 
+**Skanne TV-koden:** `live/skann.js` åpner kameraet, fra kodesiden og fra forsiden. Leseren i nettleseren brukes der den finnes, og ZXing (`live/qrleser.js` og `.wasm`, hentes når kameraet åpnes) leser ved siden av den. Zoomen slår seg på etter 2,5 sekunder der mobilen har den. QR-koden på TV-en skal ha feilretting `L` og hvit marg (`margin: 5`): færre og større ruter leses på lengre avstand. Gjør den ikke mindre enn 19rem. Test: `skann`.
+
 ## ForgeQuiz på TV
 
 `live/quiz-tv.html` er skjermen og `live/quiz.html` er mobilen: fire svar, med A, B, C og D, farge og smieikon. Rommene, reglene i databasen og `felles.js` er de samme som i Forge0-100, og mobilen svarer med 0 til 3 i `a.v`. Rommet har `s.spill = 'quiz'`. `live/index.html` sender koden videre til `live/<spill>.html`, så én kodeside virker for alle spillene.
@@ -109,7 +111,7 @@ Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en
 
 `live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
 
-Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (lykt, stjerner) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-spill`, `escape-gruva`, `escape-tarnet` og `escape-regi`.
+Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (lykt, stjerner) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
 
 ## ForgeFrost
 
@@ -140,6 +142,29 @@ Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder 
 ## Tester
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.
+
+## Når en spiller går ut av et TV-spill
+
+Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne komme inn i spillet igjen. Ingen som tas ut, skal sperres. Reglene er like i alle TV-spillene og ligger i `Vekk` i `live/felles.js`:
+
+- Ett minutt uten livstegn tar spilleren av lista. «Forlat spillet» gjør det med en gang. En låst skjerm eller et raskt blikk på en annen app endrer ingenting, og spillet venter uansett bare på mobiler som er i bruk.
+- Spilleren blir liggende i `G.pl` med `vk`, så navn, farge og poeng står. Spørsmål de ikke er med på, regnes som ubesvart. Når mobilen melder seg, er de med igjen av seg selv. Starter et nytt spill imens, blir de med der som andre som kommer sent.
+- Går den som styrer, overtar neste. Den første får styringen tilbake.
+- Lista på sluttskjermen røres ikke. Har TV-en sovet eller vært uten nett, får mobilene tid til å melde seg først.
+- «Ta ut en spiller» (`taUt`) er noe annet: da er poengene borte, men de kan bli med på nytt.
+
+Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. Testene er `vekk` og `tatt-ut`.
+
+## Ny versjon midt i kvelden
+
+Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/oppdater.js` gjør det, og bare i lobbyen og på sluttskjermen, aldri midt i et spill.
+
+- `tools/pwa.py --sw` lager `live/versjon.js` av innholdet i `live/`. Kjør den etter hver endring der. Får fila konflikt i en fletting, kjører man bare skriptet på nytt.
+- Når noen starter et spill, ser TV-en etter en ny versjon. Finnes den, lastes siden på nytt, rommet og spillerne er de samme, og spillet starter av seg selv fem sekunder etter. TV-en ser også etter mens den står i ro mellom to spill.
+- TV-en sender versjonen sin i `s.ver`. En mobil med en annen versjon laster seg på nytt én gang og går rett inn igjen.
+- Kan ikke versjonen hentes, starter spillet som vanlig.
+
+Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom`, `Oppdater.tv` på TV-siden og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
 
 ## Bytte TV-spill i samme rom
 
