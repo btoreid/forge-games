@@ -1,5 +1,5 @@
 // Tester ForgeRumble: hel kamp med fire mobiler og TV, sikte, stå fast, hammer, pause, omlasting og resultat
-const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch({args:['--disable-3d-apis']});const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
 const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,serviceWorkers:'block'});c.setDefaultTimeout(12000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>{if(m.type()==='error')err.push(m.text().slice(0,160))});await p.goto('http://localhost:8123/live/'+u);return p};
 const tv=await side(1280,720,false,'rumble-tv.html');await tv.waitForSelector('.kode');const kode=await tv.locator('.kode').innerText();await tv.waitForTimeout(2300);await tv.screenshot({path:D+'rtv0.png'});
 const N=['Anna','Per','Kari','Christopher'],M=[];for(const n of N){const p=await side(...(M.length%2?[360,640]:[412,850]),true,(M.length===1?'':'rumble.html')+'#'+kode);await p.fill('#navn',n);await p.click('.go');await p.waitForSelector('text=Du er med');M.push(p)}
