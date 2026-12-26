@@ -955,7 +955,11 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 #katListe small{display:block;margin-top:3px;color:var(--mute);font-size:13px}#katListe .sw:disabled{opacity:.5}
 #hub .skjul{display:none}
 #hub .omknapp{flex:none;width:auto;min-height:44px;margin-top:-14px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
-#hub .omknapp[hidden]{display:none}
+#hub .kontolinje{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;width:auto;min-height:44px;margin:-16px 0 -14px;padding:0 14px;border:0;background:transparent;color:var(--ink);font:500 14px/1.2 Inter,system-ui,sans-serif}
+#hub .kontolinje[hidden]{display:none}
+.kontolinje svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ember);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kontolinje .hak,.kontolinje[data-st=ok] .opp{display:none}.kontolinje[data-st=ok] .hak{display:inline}
+.kontolinje[data-st]{color:var(--mute)}.kontolinje[data-st=ok] svg,.kontolinje[data-st=lagrer] svg{stroke:var(--mute)}
 .om .gknapp{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:16px 0 12px;padding:0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font:500 16px/1 Inter,system-ui,sans-serif}
 .gknapp svg{width:20px;height:20px;flex:none}
 .om .liten{color:var(--mute);font-size:14px}
@@ -1701,6 +1705,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <body data-view="hub">
 <section id="hub" aria-label="Forge Games">
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
+  <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
@@ -1803,9 +1808,8 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.148 · 26.12.2026 12:45</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.149 · 26.12.2026 12:55</p>
 
-  <button type="button" class="omknapp" id="kontoBtn" hidden>Logg inn med Google</button>
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
 
@@ -17746,7 +17750,7 @@ async function skriv(m,t,f,enh){
 }
 const lagBasen=b=>{sett(K.base,b);localStorage.removeItem('forge.konto.paavei')};
 // spurt = the player asked, so always look at the account. bare = take the account as it is, nothing from this phone
-function synk(spurt,bare){return opptatt??=jobb(spurt,bare).finally(()=>opptatt=null)}
+function synk(spurt,bare){if(!opptatt){const v=setTimeout(()=>linje('lagrer'),400);opptatt=jobb(spurt,bare).then(r=>{clearTimeout(v);linje('ok');return r},e=>{clearTimeout(v);linje('feil');throw e}).finally(()=>opptatt=null)}return opptatt}
 async function jobb(spurt,bare){
   if(!A)return'';
   if(les(K.vent)){legg();return''}
@@ -17784,15 +17788,19 @@ document.addEventListener('visibilitychange',()=>setTimeout(stille,0));addEventL
 
 // ---------- the card ----------
 const kl=t=>new Date(t).toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
+// the line at the top of the menu: sign in, or whether everything is on the account
+let tilstand='lagrer';
+function linje(t){if(t)tilstand=t;const b=$('kontoBtn');if(A)b.dataset.st=tilstand;else delete b.dataset.st;
+  $('kontoTxt').textContent=!A?'Logg inn og lagre framgangen':tilstand=='ok'?'Framgangen er lagret':tilstand=='feil'?'Ikke lagret ennå':'Lagrer …'}
 function vis(){
   $('kontoUte').hidden=!!A||!!valg;$('kontoValg').hidden=!valg;$('kontoInne').hidden=!A||!!valg;$('kontoHvem').textContent=A?.e||'Google';
-  $('kontoBtn').textContent=A?'Google-konto':'Logg inn med Google';
+  linje();
   if(A&&!valg&&!ov.hidden&&sist&&/^(Lagret kl.*)?$/.test($('kontoSvar').textContent))svar('Lagret kl. '+kl(sist)+'.');
 }
 const feil=e=>{const m=e?.message||'';return m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
 const prov=async(t,f)=>{svar(t);try{const s=await f();if(s!=null)svar(s)}catch(e){vis();svar(feil(e))}};
 const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';ov.hidden=false;vis()},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
-$('kontoBtn').hidden=false;$('kontoBtn').onclick=aapne;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
+document.querySelector('#hub h1').after($('kontoBtn'));$('kontoBtn').hidden=false;$('kontoBtn').onclick=aapne;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
 $('kontoInn').onclick=()=>prov('Åpner Google …',()=>tilGoogle('inn'));
 $('kontoNaa').onclick=()=>prov('Lagrer …',()=>synk(true));
