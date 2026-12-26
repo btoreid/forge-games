@@ -1492,7 +1492,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
-    <button type="button" class="tile" data-go="frost" data-v="1.104" data-kat="action">
+    <button type="button" class="tile" data-go="frost" data-v="1.109" data-kat="action">
       <span class="pic fzpic" id="picFrost"></span>
       <span><h2>Forge<b>Frost</b></h2><p>Tårnforsvar. Sett smidde våpen langs veien og smelt isen før den slukker essa.</p><span class="st" id="stFrost"></span></span>
     </button>
@@ -11408,21 +11408,21 @@ var FFC=(()=>{
 const rnd=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const W=360,H=520,WAVES=12,TOP=5;
 const FORMS={
- bolt:{n:'Bolt',d:7.7,cd:.62,r:98,air:1,g:1.41,c:20,t:'Rask, ett mål'},
+ bolt:{n:'Bolt',d:7.5,cd:.62,r:98,air:1,g:1.41,c:20,t:'Rask, ett mål'},
  slegge:{n:'Slegge',d:17,cd:1.75,r:92,sp:32,push:7,g:1.54,c:30,t:'Knuser flere, ikke i lufta'},
  lenke:{n:'Lenke',d:4,cd:1,r:82,air:1,multi:3,g:1.55,slow:.5,st:1.5,c:25,t:'Holder tre igjen'},
  ild:{n:'Ildkurv',d:5.6,cd:.36,r:62,air:1,multi:9,g:1.52,c:35,t:'Svir alt nær seg, fryser aldri'}};
 // from the third step the weapon gets its metal
-const METALS={kobber:{n:'Kobber',jump:2,t:'Gnisten hopper til to til'},staal:{n:'Stål',pierce:1,d:1.25,t:'Hardt, går gjennom ispanser'}};
+const METALS={kobber:{n:'Kobber',jump:3,d:1.25,cd:.8,t:'Raskere, og gnisten hopper til tre til'},staal:{n:'Stål',pierce:1,d:1.08,t:'Hardt, går gjennom ispanser'}};
 const FOES={
  ball:{n:'Snøball',hp:14,sp:31,r:6,fe:1.15},
  tapp:{n:'Istapp',hp:21,sp:60,r:6,fe:2.4},
- blokk:{n:'Isblokk',hp:48,sp:20,ar:5,r:10,fe:5},
+ blokk:{n:'Isblokk',hp:48,sp:20,ar:4,r:10,fe:5},
  fnugg:{n:'Snøfnugg',hp:26,sp:38,air:1,r:8,fe:3.2},
  fonn:{n:'Snøfonn',hp:120,sp:16,ar:1,r:13,fe:7,split:3,lf:3,soft:.4,melt:1.3},
  taake:{n:'Rimtåke',hp:58,sp:23,r:11,fe:6,frost:2.7},
- bre:{n:'Isbreen',hp:600,sp:11,melt:1.7,ar:4,r:22,fe:45,lf:10,frost:4.500,boss:1}};
-const LEVELS=[{n:'Lett',hp:.68,fe:85},{n:'Middels',hp:1,fe:70},{n:'Vanskelig',hp:1.22,fe:66},{n:'Ekspert',hp:1.38,fe:62}];
+ bre:{n:'Isbreen',hp:600,sp:11,melt:1.7,ar:3,r:22,fe:45,lf:10,frost:4.500,boss:1}};
+const LEVELS=[{n:'Lett',hp:.68,fe:85},{n:'Middels',hp:1,fe:70},{n:'Vanskelig',hp:1.25,fe:66},{n:'Ekspert',hp:1.44,fe:62}];
 const LIVES=20;
 // ---------- the valleys: roads as points; the last point is the forge ----------
 const MAPS=[
@@ -11435,7 +11435,7 @@ const MAPS=[
  {n:'Sneglehuset',goal:[180,250],roads:[[[330,-70],[326,60],[200,46],[56,90],[42,250],[70,400],[190,452],[304,400],[318,260],[270,150],[170,130],[112,200],[120,300],[190,340],[238,290],[180,250]]]},
  {n:'Korset',goal:[180,250],roads:[[[180,-70],[180,20],[250,90],[180,160],[180,250]],[[-50,250],[20,250],[70,320],[120,250],[180,250]],[[410,250],[340,250],[290,180],[240,250],[180,250]],[[180,570],[180,480],[110,410],[180,340],[180,250]]]}];
 // how tough the ice is on each map, set with the automatic players so the maps get harder one by one
-const KM=typeof process!='undefined'&&process.env.KM?JSON.parse(process.env.KM):[.88,.66,1.18,.8,.5,1.25,1.25,.46];
+const KM=typeof process!='undefined'&&process.env.KM?JSON.parse(process.env.KM):[.88,.66,1.18,.73,.5,1.25,1.25,.46];
 function smooth(pts){const o=[],g=i=>pts[Math.max(0,Math.min(pts.length-1,i))];
  for(let i=0;i<pts.length-1;i++){const[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)];for(let k=0;k<14;k++){const t=k/14,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)])}}
  o.push(pts[pts.length-1]);const l=[0];for(let i=1;i<o.length;i++)l.push(l[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));return{p:o,l,len:l[l.length-1]}}
@@ -11471,7 +11471,7 @@ function fresh(lv,map,seed){return{v:1,lv,map,seed,wave:0,fe:LEVELS[lv].fe,lives
 const formCost=f=>FORMS[f].c;
 const upCost=w=>w.l>=TOP?Infinity:Math.round(FORMS[w.f].c*[0,.9,1.7,2.4,3.4][w.l]);
 const spent=w=>{let s=FORMS[w.f].c;for(let l=1;l<w.l;l++)s+=upCost({f:w.f,l});return s},sellFor=w=>Math.round(spent(w)*.75);
-function stats(w){const F=FORMS[w.f],M=METALS[w.m]||{};return{...F,d:F.d*(M.d||1)*F.g**(w.l-1),r:F.r*(1+.05*(w.l-1)),sp:(F.sp||0)*(1+.05*(w.l-1)),st:(F.st||0)*(1+.1*(w.l-1)),jump:M.jump?M.jump+(w.l>4?1:0):0,pierce:M.pierce}}
+function stats(w){const F=FORMS[w.f],M=METALS[w.m]||{};return{...F,cd:F.cd*(M.cd||1),d:F.d*(M.d||1)*F.g**(w.l-1),r:F.r*(1+.05*(w.l-1)),sp:(F.sp||0)*(1+.05*(w.l-1)),st:(F.st||0)*(1+.1*(w.l-1)),jump:M.jump?M.jump+(w.l>4?1:0):0,pierce:M.pierce}}
 // a running game: S is what gets saved (as it was when the wave began), N the moving parts
 function start(S){return{S,t:0,wt:0,q:[],en:[],pr:[],id:1,live:S.w.map(w=>w&&arm(w)),ev:[],rest:0,on:false,R:rnd(S.seed*7+S.wave*131)}}
 const arm=w=>({...stats(w),t:.2,aim:-Math.PI/2,kick:9,ice:0,iced:0});
@@ -11489,10 +11489,10 @@ const seen=e=>e.x>-8&&e.x<W+8&&e.y>-8&&e.y<H+8,left=(N,e)=>(pathOf(N,e).len-e.d)
 function hurt(N,e,d,pierce){if(e.hp<=0)return;const a=pierce?0:(FOES[e.k].ar||0)*Math.sqrt(e.K);e.hp-=Math.max(d*.25,d-a);e.hit=0;if(e.hp<=0)kill(N,e)}
 function kill(N,e){const F=FOES[e.k],S=N.S,fe=F.fe*(1+.02*e.n);S.felled++;S.fe+=fe;if(!F.boss||N.ch!=100)S.ch=Math.min(100,S.ch+F.fe*1.1);N.ev.push({k:'dead',x:e.x,y:e.y,f:e.k,fe});
  if(F.split)for(let i=0;i<F.split;i++)spawn(N,'ball',e.road,Math.max(0,e.d-12+i*10),e.n)}
-function arc(N,from,w,d,done){done=[...done];let c=from;for(let i=0;i<w.jump;i++){let b=null,bd=58;for(const e of N.en)if(e.hp>0&&!done.includes(e)&&seen(e)&&(w.air||!FOES[e.k].air)){const q=Math.hypot(e.x-c.x,e.y-c.y);if(q<bd){bd=q;b=e}}if(!b)break;N.ev.push({k:'arc',x:c.x,y:c.y,X:b.x,Y:b.y});if(w.slow)b.slow=Math.max(b.slow,w.st*.7);hurt(N,b,d);done.push(b);c=b}}
+function arc(N,from,w,d,done){done=[...done];let c=from;for(let i=0;i<w.jump;i++){let b=null,bd=66;for(const e of N.en)if(e.hp>0&&!done.includes(e)&&seen(e)&&(w.air||!FOES[e.k].air)){const q=Math.hypot(e.x-c.x,e.y-c.y);if(q<bd){bd=q;b=e}}if(!b)break;N.ev.push({k:'arc',x:c.x,y:c.y,X:b.x,Y:b.y});if(w.slow)b.slow=Math.max(b.slow,w.st*.7);hurt(N,b,d);done.push(b);c=b}}
 function smash(N,x,y,r,d,push,pierce,w){const c=[];for(const e of N.en)if(e.hp>0&&(!w||!FOES[e.k].air)&&Math.hypot(e.x-x,e.y-y)<r+FOES[e.k].r*.5)c.push(e);for(const e of c){if(!FOES[e.k].boss)e.d=Math.max(0,e.d-push);hurt(N,e,d,pierce)}return c}
-function land(N,p){const w=p.w;if(p.f=='slegge'){N.ev.push({k:'boom',x:p.x,y:p.y,r:w.sp});const c=smash(N,p.x,p.y,w.sp,w.d,w.push,w.pierce,1);if(w.jump&&c[0])arc(N,c[0],w,w.d*.5,c)}
- else{p.e.inc-=p.d;if(p.e.hp>0){hurt(N,p.e,w.d*(FOES[p.e.k].soft||1),w.pierce);if(w.jump)arc(N,p.e,w,w.d*.55,[p.e])}}}
+function land(N,p){const w=p.w;if(p.f=='slegge'){N.ev.push({k:'boom',x:p.x,y:p.y,r:w.sp});const c=smash(N,p.x,p.y,w.sp,w.d,w.push,w.pierce,1);if(w.jump&&c[0])arc(N,c[0],w,w.d*.7,c)}
+ else{p.e.inc-=p.d;if(p.e.hp>0){hurt(N,p.e,w.d*(FOES[p.e.k].soft||1),w.pierce);if(w.jump)arc(N,p.e,w,w.d*.8,[p.e])}}}
 function step(N,dt){
  const S=N.S;if(S.over)return;N.t+=dt;
  while(N.q.length&&N.q[0].t<=N.t){const g=N.q.shift();spawn(N,g.k,g.road,0,g.n)}
@@ -11513,8 +11513,8 @@ function step(N,dt){
    const a=w.pierce?0:(FOES[b.k].ar||0)*Math.sqrt(b.K),d=Math.max(w.d*.25,w.d-a)*(FOES[b.k].soft||1);b.inc+=d;aim(b);N.pr.push({f,w,m,e:b,d,x0:p[0],y0:p[1],t:0,T:Math.hypot(b.x-p[0],b.y-p[1])/420+.03});N.ev.push({k:'shot',f})}
   else if(f=='slegge'){const T=.5;let b=null,s=-1;for(const e of c){let q=0;for(const o of c)if(Math.hypot(o.x-e.x,o.y-e.y)<w.sp)q+=Math.min(o.hp,w.d);q*=1+1/(1+left(N,e));if(q>s){s=q;b=e}}
    const g=b.stun>0?[b.x,b.y]:at(pathOf(N,b),b.d+b.sp*(b.slow>0?.5:1)*T,b.off);aim(b);N.pr.push({f,w,m,x:g[0],y:g[1],x0:p[0],y0:p[1],t:0,T});N.ev.push({k:'shot',f})}
-  else if(f=='lenke'){c.sort((a,b)=>(a.slow>.4)-(b.slow>.4)||left(N,a)-left(N,b));c=c.slice(0,w.multi+(S.w[i].l>3?1:0));aim(c[0]);for(const e of c){e.slow=Math.max(e.slow,w.st);N.ev.push({k:'chain',i,e,m})}for(const e of c)hurt(N,e,w.d,w.pierce);if(w.jump)arc(N,c[c.length-1],w,w.d*.6,c);N.ev.push({k:'shot',f})}
-  else{c.sort((a,b)=>left(N,a)-left(N,b));c=c.slice(0,w.multi);aim(c[0]);N.ev.push({k:'fire',i,r:w.r,m});for(const e of c){e.hot=.3;hurt(N,e,w.d*(FOES[e.k].melt||1),w.pierce)}if(w.jump)arc(N,c[c.length-1],w,w.d*.6,c);
+  else if(f=='lenke'){c.sort((a,b)=>(a.slow>.4)-(b.slow>.4)||left(N,a)-left(N,b));c=c.slice(0,w.multi+(S.w[i].l>3?1:0));aim(c[0]);for(const e of c){e.slow=Math.max(e.slow,w.st);N.ev.push({k:'chain',i,e,m})}for(const e of c)hurt(N,e,w.d,w.pierce);if(w.jump)arc(N,c[c.length-1],w,w.d*.85,c);N.ev.push({k:'shot',f})}
+  else{c.sort((a,b)=>left(N,a)-left(N,b));c=c.slice(0,w.multi);aim(c[0]);N.ev.push({k:'fire',i,r:w.r,m});for(const e of c){e.hot=.3;hurt(N,e,w.d*(FOES[e.k].melt||1),w.pierce)}if(w.jump)arc(N,c[c.length-1],w,w.d*.85,c);
    // warmth keeps the neighbours free of ice
    for(let j=0;j<S.w.length;j++)if(N.live[j]&&N.live[j].ice>0&&Math.hypot(M.pads[j][0]-p[0],M.pads[j][1]-p[1])<=w.r+14)thaw(N,j)}
  }
@@ -11747,7 +11747,7 @@ function dock(ch){
  if(id!=dockFor){dockFor=id;run.hidden=!!id;b.hidden=id!='b';u.hidden=id[0]!='u';
   if(id=='b'&&!b.children.length)for(const f in C.FORMS){const e=document.createElement('button');e.type='button';e.dataset.f=f;e.innerHTML=`<canvas></canvas>${C.FORMS[f].n}<small>${IRON}${C.formCost(f)}</small>`;b.appendChild(e);icon(e.firstChild,34,30,c=>{c.translate(17,15);c.scale(.86,.86);weapon(c,f,1,null,f=='ild'?0:-.5,9,0)})}
   if(w){const cost=C.upCost(w),B=(m,t,x)=>`<button type="button" class="m" data-m="${m}" data-c="${cost}"><span>${t}</span><em>${x}</em><small>${IRON}${cost}</small></button>`;
-   u.innerHTML=(w.l>=C.TOP?`<button type="button" class="m" disabled><span>${C.FORMS[w.f].n}</span><em>Ferdig smidd</em></button>`:w.l==2?Object.keys(C.METALS).map(m=>B(m,C.METALS[m].n,m=='kobber'?'Hopper til flere':'Går gjennom panser')).join(''):B(w.m||'',`Styrk ${C.FORMS[w.f].n.toLowerCase()}`,w.m?C.METALS[w.m].n:C.FORMS[w.f].t))+`<button type="button" class="sell" data-sell><span>Selg</span><small>${IRON}+${C.sellFor(w)}</small></button>`}}
+   u.innerHTML=(w.l>=C.TOP?`<button type="button" class="m" disabled><span>${C.FORMS[w.f].n}</span><em>Ferdig smidd</em></button>`:w.l==2?Object.keys(C.METALS).map(m=>B(m,C.METALS[m].n,m=='kobber'?'Rask, hopper videre':'Går gjennom panser')).join(''):B(w.m||'',`Styrk ${C.FORMS[w.f].n.toLowerCase()}`,w.m?C.METALS[w.m].n:C.FORMS[w.f].t))+`<button type="button" class="sell" data-sell><span>Selg</span><small>${IRON}+${C.sellFor(w)}</small></button>`}}
  if(id=='b')for(const e of b.children)e.disabled=fe<C.formCost(e.dataset.f);
  if(w)for(const e of u.children)if(e.dataset.c)e.disabled=fe<+e.dataset.c;
 }
