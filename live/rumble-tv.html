@@ -53,7 +53,7 @@ async function utsending() {
   if (!dirty || send.i) return; dirty = false; send.i = true;
   const o = { spill: 'rumble', ph: G.ph, k: nk(), i: G.i, n: G.n || G.opt.n, sh: G.sh || 0, master: G.master || '', opt: G.opt, pause: !!G.pause, pl: {} };
   for (const p of tavle()) { const q = pk(p.u); o.pl[p.u] = { n: p.n, c: p.bot ? -1 : p.c, tot: p.sum, r: p.r, ...(p.bot ? { bot: 1 } : {}), ...(p.barn ? { barn: 1 } : {}), ...(q ? { x: Math.round(q.x * 10) / 10, y: Math.round(q.y * 10) / 10, s: R(q), u: q.ute ? 1 : 0, ...(q.av ? { av: hvem(q.av)?.n || '' } : {}) } : { u: 1 }), ...(G.ph === 'aim' ? { d: !!p.klar } : {}), ...(G.ph === 'round' ? { p: runde(p.u), rp: G.rp[p.u] || {} } : {}), ...(G.ph === 'end' ? { st: p.st } : {}) } }
-  if (G.ph === 'aim' || G.ph === 'run') { o.map = G.map; o.sek = sek(); if (G.vri) o.vri = G.vri; o.malm = G.malm.map(m => m.join(' ')).join('|'); if (G.ph === 'aim' && !G.pause) o.dl = Math.round(dl) }
+  if (RP) o.rep = 1; if (G.ph === 'aim' || G.ph === 'run') { o.map = G.map; o.sek = sek(); if (G.vri) o.vri = G.vri; o.malm = G.malm.map(m => m.join(' ')).join('|'); if (G.ph === 'aim' && !G.pause) o.dl = Math.round(dl) }
   try { await N.put(rot() + '/s', o) } catch (e) { dirty = true; if (e.nei) nyttRom() } finally { send.i = false; setTimeout(utsending, 60) }
 }
 
@@ -61,9 +61,9 @@ async function utsending() {
 const nullst = () => ({ dytt: 0, malm: 0, ut: 0, sist: 0, slag: 0 });
 const stokk = l => l.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
 function start() {
-  if (!Object.keys(G.pl).length) return; RLYD.vekk(); const m = stokk(B.PLATER.slice(1).map(p => p.id)), rek = [], v = stokk(B.VRIER.map(x => x.id));
+  if (!Object.keys(G.pl).length) return; RP = null; RLYD.vekk(); const m = stokk(B.PLATER.slice(1).map(p => p.id)), rek = [], v = stokk(B.VRIER.map(x => x.id));
   while (rek.length < 24) rek.push(...(rek.length ? [] : ['rund']), ...m);
-  Object.assign(G, { i: 0, n: G.opt.n, r: Date.now().toString(36), h: 0, rek, vrier: v, par: {}, bot: {}, rp: {} }); for (const p of Object.values(G.pl)) { p.tot = 0; p.st = nullst() } forrige = {}; nyRunde();
+  Object.assign(G, { i: 0, n: G.opt.n, r: Date.now().toString(36), h: 0, rek, vrier: v, par: {}, best: null, bot: {}, rp: {} }); for (const p of Object.values(G.pl)) { p.tot = 0; p.st = nullst() } forrige = {}; nyRunde();
 }
 function nyRunde() {
   const f = folk().length, vil = Math.max(0, Math.max(G.opt.bot, f < 2 ? 3 : 0) - f), har = Object.keys(G.bot); for (const u of har.slice(vil)) delete G.bot[u];
@@ -88,7 +88,8 @@ function lesSikt() { for (const [u, p] of Object.entries(G.pl)) { const a = P[u]
 function avfyr() {
   if (G.ph !== 'aim') return; while (tenker.length) tenkEn(); lesSikt(); G.ph = 'run'; G.pause = 0; const f = { fast: 0, slag: [] };
   const L = levende().map(q => ({ id: q.id, x: q.x, y: q.y, r: R(q), barn: hvem(q.id)?.barn, sikt: hvem(q.id)?.sikt || null })); for (const q of L) q.vei = B.spor(plata(), G.sh, q, q.sikt, vr()); for (const p of alle()) if (p.sikt?.m === 'slag') f.slag.push({ id: p.u, x: p.sikt.x, y: p.sikt.y });
-  ropStopp(); A = { t0: performance.now(), pk: L, poeng: [], teller: {}, ute: 0, slag: f.slag, S: null, fall: [], gnist: [], fase: 0 }; vis(); send();
+  ropStopp(); const opptak = { map: G.map, sh: G.sh, v: vr(), pk: L.map(q => ({ ...q })), malm: G.malm.map(m => [...m]), slag: f.slag, hvem: Object.fromEntries(alle().map(p => [p.u, { n: p.n, f: farge(p) }])), krone: G.vri?.id === 'dusor' ? G.vri.u : '' };
+  A = { opptak, t0: performance.now(), pk: L, poeng: [], teller: {}, ute: 0, slag: f.slag, S: null, fall: [], gnist: [], fase: 0 }; vis(); send();
 }
 const dyttet = (id, av) => { const q = pk(id); if (q.ute) return; q.ute = true; q.av = av && hvem(av) ? av : null; const p = hvem(id); if (p) p.st.ut++; q.nr = ++A.ute + G.sh * 100; if (q.av) { (G.rp[av] ||= {}).dytt = (G.rp[av].dytt || 0) + 1; hvem(av).st.dytt++; const dus = G.vri?.id === 'dusor' && G.vri.u === id; if (dus) G.rp[av].dusor = 1; const k = av + '>' + id; G.par[k] = (G.par[k] || 0) + 1; const t = A.teller[av] = (A.teller[av] || 0) + 1; A.poeng.push({ id: av, t: performance.now(), s: dus ? '+5' : '+2' }); if (t > 1 || dus) rop(`<b>${esc(hvem(av).n)}</b><span>${dus ? 'tok dusøren' : t === 2 ? 'dyttet ut to på én gang' : `dyttet ut ${t} på én gang`}</span>`, 1700); if (pk(av)?.ute && A.slag.some(s => s.id === av)) hvem(av).st.slag++ } G.log.push(q.av ? [av, id] : [null, id]); status() };
 /* Sakte film når det står mellom de to siste og en av dem er på vei utfor */
@@ -106,21 +107,35 @@ function kjor(naa) {
   } else if (A.fase === 2 && naa - A.t2 > 350) {
     A.fase = 3; A.t2 = naa; const s = B.krymp(G.sh + 1); RLYD.kant(); for (const q of [...A.S.K].sort((a, b) => Math.hypot(b.x, b.y) - Math.hypot(a.x, a.y))) if (!q.ute && !B.paa(plata(), s, q.x, q.y)) { A.fall.push({ id: q.id, x: q.x, y: q.y, t: naa }); dyttet(q.id, q.src === q.id ? null : q.src); RLYD.fres() } G.malm = G.malm.filter(m => B.paa(plata(), s, m[0], m[1]));
   } else if (A.fase === 3 && naa - A.t2 > 750) {
-    const l = levende(); if (l.length <= 1 || G.sh + 2 >= B.KRYMP.length || !l.some(q => G.pl[q.id])) return ferdig(l);
+    husBest(); const l = levende(); if (l.length <= 1 || G.sh + 2 >= B.KRYMP.length || !l.some(q => G.pl[q.id])) return ferdig(l);
     G.sh++; const ny = B.plasser(plata(), B.krymp(G.sh + 1), 1, 4, [...l.map(q => [q.x, q.y]), ...G.malm]); G.malm.push(...ny); sikte();
   }
 }
+/* Kampens støt: det støtet der én spiller dyttet ut flest, vises på nytt før seierspallen. Samme sikt gir samme støt, så bare utgangspunktet lagres */
+let RP = null;
+function husBest() { const v = ([u, t]) => t + (G.pl[u] ? .5 : 0), b = Object.entries(A.teller).sort((a, b) => v(b) - v(a))[0]; if (b && v(b) >= (G.best?.v || 1)) G.best = { ...A.opptak, t: b[1], v: v(b), u: b[0] } } // ved likt går mennesker foran datasmeder
+function reprise(naa) {
+  const o = RP.o, p = B.plate(o.map), s = B.krymp(o.sh), ne = B.krymp(o.sh + 1), info = u => ({ n: o.hvem[u]?.n, f: o.hvem[u]?.f || '#777', r: o.pk.find(q => q.id === u)?.r || 9, krone: o.krone === u, ser: RP.ser[u], sett: v => RP.ser[u] = v, min: o.pk.length > 14 ? 3.6 : 4.8 }); info.vind = o.v.vind; info.hr = o.v.hr;
+  let a = RP.a; if (!a) a = RP.a = { t0: naa + 500, pk: o.pk, slag: o.slag, S: null, fall: [], gnist: [], fase: 0 };
+  if (a.fase === 0 && naa - a.t0 >= VENT) { a.fase = 1; a.S = B.stoet(p, s, o.pk, o.malm, o.slag, o.v); a.sist = naa; a.rest = 0; if (o.slag.length) RLYD.hammer() }
+  if (a.fase === 1) { a.rest += Math.min(.1, (naa - a.sist) / 1000) * .5; a.sist = naa; while (a.rest > 1 / 120 && !a.S.ferdig) { a.rest -= 1 / 120; for (const e of a.S.step(1 / 120)) if (e.e === 'smell') { a.gnist.push({ ...e, t: naa }); RLYD.smell(e.v, e.x) } else if (e.e === 'ut') { a.fall.push({ ...e, t: naa }); RLYD.fres() } } if (a.S.ferdig) { a.fase = 2; a.t2 = naa } }
+  else if (a.fase === 2 && naa - a.t2 > 350) { a.fase = 3; a.t2 = naa; RLYD.kant(); for (const q of a.S.K) if (!q.ute && !B.paa(p, ne, q.x, q.y)) { q.ute = true; a.fall.push({ id: q.id, x: q.x, y: q.y, t: naa }); RLYD.fres() } }
+  else if (a.fase === 3 && naa - a.t2 > 1100) return pall();
+  bane((W - storrelse.rem * 29) / 2, H / 2 + storrelse.rem * 2, Math.min((H - storrelse.rem * 6) / 214, (W - storrelse.rem * 32) / 214) * B.zoom(s));
+  scene(p, s, ne, a.S ? a.S.K.filter(q => !q.ute).map(q => ({ ...q, sikt: q.fast ? { m: 'fast' } : null })) : o.pk, a.S ? a.S.M.filter(m => !m.tatt).map(m => [m.x, m.y]) : o.malm, a, naa, info);
+}
+function pall() { RP = null; RLYD.vinn(); vis(); send() }
 function ferdig(l) {
   G.lengst = !l.length; if (!l.length) l = [...G.pk].sort((a, b) => (b.nr || 0) - (a.nr || 0)).slice(0, 1); // ingen igjen: den som falt sist, holdt ut lengst
   G.vinn = l.map(q => q.id); for (const q of l) { (G.rp[q.id] ||= {}).sist = l.length === 1 ? 5 : 3; hvem(q.id).st.sist++ } if (dobbel() > 1) for (const x of Object.values(G.rp)) x.d = 2;
   G.ph = 'round'; A = null; RLYD.vinn(); vis(); send(); gem();
 }
 const foer = () => { for (const p of [...Object.entries(G.pl), ...Object.entries(G.bot)]) p[1].tot += runde(p[0]); G.rp = {} };
-function neste() { if (G.ph === 'aim') avfyr(); else if (G.ph === 'round') { foer(); if (G.i + 1 < G.n) { G.i++; nyRunde() } else slutt() } }
-function slutt() { foer(); G.ph = 'end'; A = null; G.pause = 0; RLYD.vinn(); vis(); send(); gem() }
+function neste() { if (RP) return pall(); if (G.ph === 'aim') avfyr(); else if (G.ph === 'round') { foer(); if (G.i + 1 < G.n) { G.i++; nyRunde() } else slutt() } }
+function slutt() { foer(); G.ph = 'end'; A = null; G.pause = 0; ropStopp(); RP = G.best && hvem(G.best.u) ? { o: G.best, ser: {} } : null; G.best = null; if (!RP) RLYD.vinn(); vis(); send(); gem() }
 /* Hopper over runden: ny plate, og poengene fra denne runden gjelder ikke */
 function hopp() { if (G.ph !== 'aim') return; G.h = (G.h || 0) + 1; for (const [u, x] of Object.entries(G.rp)) { const s = hvem(u)?.st; if (s) { s.dytt = Math.max(0, s.dytt - (x.dytt || 0)); s.malm -= x.malm || 0 } } G.rp = {}; G.pause = 0; nyRunde() }
-function lobby() { G.ph = 'lobby'; A = null; G.i = G.sh = 0; G.pause = 0; G.bot = {}; G.pk = []; G.rp = {}; for (const [u, p] of Object.entries(G.pl)) { p.tot = 0; p.st = nullst(); if (!P[u]) delete G.pl[u] } vis(); send(); gem() }
+function lobby() { RP = null; ropStopp(); G.ph = 'lobby'; A = null; G.i = G.sh = 0; G.pause = 0; G.bot = {}; G.pk = []; G.rp = {}; for (const [u, p] of Object.entries(G.pl)) { p.tot = 0; p.st = nullst(); if (!P[u]) delete G.pl[u] } vis(); send(); gem() }
 function pause() { if (G.ph === 'run') { G.vilpause = !G.vilpause; knapper(); return } if (G.ph !== 'aim') return; if (G.pause) { dl = N.tid() + G.pause; G.pause = 0 } else G.pause = Math.max(3000, dl - N.tid()); vis(); send(); gem() }
 function kommando(k, v) {
   if (['next', 'hopp'].includes(k) && typeof v === 'string') { const [a, b] = v.split('|'); if (a !== nk() || b !== G.ph) return } // gjaldt et støt som er forbi
@@ -162,7 +177,7 @@ function liste(T, ferdig) { return `<div class="tab${T.length > 16 ? ' tett to m
 const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/CrKey/.test(navigator.userAgent);
 function knapper() {
   if (!PC) return; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
-  k.innerHTML = (f === 'aim' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : b('Støt nå', 'next')) : f === 'run' ? b(G.vilpause ? 'Pauser snart' : 'Pause', 'pause') : f === 'round' ? b(G.i + 1 < G.n ? 'Neste runde' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + b(G.opt.lyd ? 'Lyd på' : 'Lyd av', 'lyd') + b('Innstillinger', 'inn') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Vindu' : 'Fullskjerm', 'full') : '');
+  k.innerHTML = (f === 'aim' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : b('Støt nå', 'next')) : f === 'run' ? b(G.vilpause ? 'Pauser snart' : 'Pause', 'pause') : f === 'round' ? b(G.i + 1 < G.n ? 'Neste runde' : 'Se resultatet', 'next', 'pri') : RP ? b('Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + b(G.opt.lyd ? 'Lyd på' : 'Lyd av', 'lyd') + b('Innstillinger', 'inn') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Vindu' : 'Fullskjerm', 'full') : '');
   if (f === 'lobby') k.querySelector('.pri').disabled = !Object.keys(G.pl).length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
 }
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'aim' || G.ph === 'run') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
@@ -200,6 +215,8 @@ function vis() { knapper(); const spill = G.ph === 'aim' || G.ph === 'run'; LYD.
   } else if (G.ph === 'round') {
     const v = G.vinn.map(u => hvem(u)?.n).filter(Boolean); M.className = ''; M.dataset.k = ''; const b = u => esc(hvem(u)?.n || '');
     M.innerHTML = `<div class="side"><h2>${v.length === 1 ? G.lengst ? `${esc(v[0])} holdt ut lengst` : `${esc(v[0])} sto igjen` : `${v.length} sto igjen`}</h2><p class="mute">${G.lengst ? 'Alle havnet i smelta. +5 til den som falt sist' : v.length === 1 ? '+5 til den som sto igjen' : '+3 til hver av dem'}${dobbel() > 1 ? '. Siste runde teller dobbelt.' : ''}</p>${liste(T, true)}<div class="log">${G.log.slice(alle().length > 9 ? -2 : alle().length > 6 ? -3 : -5).map(([a, u]) => `<span>${a ? `<b>${b(a)}</b> dyttet ut <b>${b(u)}</b>` : `<b>${b(u)}</b> havnet i smelta selv`}</span>`).join('')}</div></div>`;
+  } else if (RP) {
+    const o = RP.o; M.className = ''; M.dataset.k = ''; M.innerHTML = `<div class="side"><h2>Kampens støt</h2><p style="font-size:1.9rem"><b>${esc(hvem(o.u).n)}</b> dyttet ut ${o.t === 1 ? '<b>én</b>' : `<b>${o.t}</b> på én gang`}</p><p class="mute">Resultatet kommer etterpå.</p></div>`;
   } else {
     const v = T.filter(p => p.r === 1), par = Object.entries(G.par || {}).filter(([k, n]) => n > 1 && k.split('>').every(hvem)).sort((a, b) => b[1] - a[1])[0], best = v.every(p => p.bot) ? T.find(p => !p.bot) : null, pris = [['dytt', 'Flest dyttet ut'], ['malm', 'Mest gull'], ['slag', 'Beste hammer'], ['ut', 'Oftest i smelta']].slice(0, par ? 3 : 4).map(([k, t]) => { const m = Math.max(...T.map(p => p.st[k])), l = T.filter(p => p.st[k] === m); return m > 0 && l.length < 3 ? `<div>${t}<b>${l.map(p => esc(p.n)).join(' og ')}</b>${m}</div>` : '' }).join('') + (par ? `<div>Erkerivaler<b>${esc(hvem(par[0].split('>')[0]).n)} mot ${esc(hvem(par[0].split('>')[1]).n)}</b>${par[1]} ganger</div>` : ''); M.className = 'slutt'; M.dataset.k = '';
     M.innerHTML = `<div class="pw"><h2>${v.slice(0, 3).map(p => esc(p.n)).join(' og ')} vant</h2>${best ? `<p class="best">Best av dere: <b>${esc(best.n)}</b></p>` : ''}<div class="pall">${[1, 0, 2].map(i => T[i]).filter(Boolean).map(p => `<div class="p${Math.min(3, p.r)}"><canvas width="224" height="224" data-c="${farge(p)}"></canvas><b>${esc(p.n)}</b><span>${fmt(p.sum)} poeng</span><div>${p.r}.</div></div>`).join('')}</div><div class="pris">${pris}</div></div><div class="side" style="position:static;width:auto">${liste(T)}</div>`;
@@ -248,7 +265,7 @@ const ser = {}; // hvilken vei hver smed så sist
 function tegn(naa) {
   X.setTransform(1, 0, 0, 1, 0, 0); X.drawImage(lava, 0, 0); if (!G) return; const rem = storrelse.rem;
   if (G.ph === 'lobby') { X.fillStyle = '#0f0f0fa0'; X.fillRect(0, 0, W, H); bane(W - rem * 15.2, H * .45, rem * 26 / 224); return demo(naa) }
-  if (G.ph === 'end') { X.fillStyle = '#0f0f0fb0'; X.fillRect(0, 0, W, H); return }
+  if (RP && G.ph === 'end') { reprise(naa); if (RP) return; X.setTransform(1, 0, 0, 1, 0, 0); X.drawImage(lava, 0, 0) } if (G.ph === 'end') { X.fillStyle = '#0f0f0fb0'; X.fillRect(0, 0, W, H); return }
   const mal = B.zoom(B.krymp(G.sh + (G.ph === 'round' || A?.fase === 3 ? 1 : 0))); if (Math.abs(kam.til - mal) > .001) { kam = { fra: kam.v, til: mal, t: naa, v: kam.v } } const kt = Math.min(1, (naa - kam.t) / 300); kam.v = kam.fra + (kam.til - kam.fra) * (1 - (1 - kt) ** 3); if (kt < 1) tegn.igjen = true;
   bane((W - rem * 29) / 2, H / 2 + rem * 2, Math.min((H - rem * 6) / 214, (W - rem * 32) / 214) * kam.v); const p = plata(), n = G.pk.length;
   const info = u => { const h = hvem(u), q = pk(u); return h ? { n: h.n, f: farge({ ...h, bot: !!G.bot[u] }), r: q ? R(q) : 9, krone: G.vri?.id === 'dusor' && G.vri.u === u, ser: ser[u], sett: v => ser[u] = v, min: n > 14 ? 3.6 : 4.8 } : { f: '#777', r: 8 } };
@@ -271,7 +288,7 @@ let D = null; function demo(naa) {
   const b = D.a; scene(D.p, B.krymp(D.sh), B.krymp(D.sh + 1), b?.S ? b.S.K.filter(q => !q.ute) : D.L, b?.S ? b.S.M.filter(m => !m.tatt).map(m => [m.x, m.y]) : D.malm, b, naa, info);
 }
 let sisteBilde = 0; function bilde() { const naa = performance.now(), dt = naa - sisteBilde; sisteBilde = naa; if (A && kval === 1 && !document.hidden) { treg = dt > 34 && dt < 300 ? treg + 1 : Math.max(0, treg - 1); if (treg > 30) { kval = .6; storrelse() } } // svak TV-boks: tegner grovere, så bevegelsene går jevnt
-  if (!G) { if (tegn.ny) { tegn.ny = false; tegn(naa) } return } if (A) { kjor(naa); tegn(naa); tegn.ny = true } else if (G.ph === 'lobby' || tegn.ny) { tegn.ny = tegn.igjen = false; tegn(naa); if (tegn.igjen) tegn.ny = true } }
+  if (!G) { if (tegn.ny) { tegn.ny = false; tegn(naa) } return } if (A) { kjor(naa); tegn(naa); tegn.ny = true } else if (G.ph === 'lobby' || RP || tegn.ny) { tegn.ny = tegn.igjen = false; tegn(naa); if (tegn.igjen) tegn.ny = true } }
 (function lokke() { bilde(); requestAnimationFrame(lokke) })(); setInterval(() => { if (performance.now() - sisteBilde > 400) bilde() }, 100); // går videre selv om fanen ligger bak en annen
 storrelse(); addEventListener('resize', storrelse); document.fonts?.ready.then(() => tegn.ny = true);
 
