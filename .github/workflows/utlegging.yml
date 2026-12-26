@@ -18,4 +18,4 @@ jobs:
         with:
           workload_identity_provider: projects/988437397974/locations/global/workloadIdentityPools/github/providers/repo-1498427619
           service_account: github-utlegging@forge-games-live.iam.gserviceaccount.com
-      - run: npx --yes firebase-tools@15 deploy --only hosting --project forge-games-live --non-interactive --debug
+      - run: npx --yes firebase-tools@15 deploy --only hosting --project forge-games-live --non-interactive
