@@ -26,8 +26,8 @@ const Bytt = (() => {
     get ute() { return borte },
     knapp: '<button type="button" data-k="spill">Bytt spill</button>',
     vindu() { d.innerHTML = `<h2>Bytt spill</h2><p>Alle blir med videre.${['lobby', 'end'].includes(G.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(her)}<h3></h3><div><button type="button" data-lukk>Avbryt</button></div>`; if (!d.open) d.showModal() },
-    /* Det neste spill trenger: rommet, hvem som styrer, hvem som er tatt ut, og fargen til hver spiller */
-    husk() { lagre(BK, { id: her, uid: G.uid, code: G.code, t: Date.now(), ut: G.ut, nr: G.nr, husk: G.husk || {}, pl: { ...G.arv, ...Object.fromEntries(Object.entries(G.pl).map(([u, p]) => [u, { c: p.c, ...(p.g ? { g: 1 } : {}) }])) } }) },
+    /* Det neste spill trenger: rommet, hvem som styrer, og fargen til hver spiller */
+    husk() { lagre(BK, { id: her, uid: G.uid, code: G.code, t: Date.now(), nr: G.nr, husk: G.husk || {}, pl: { ...G.arv, ...Object.fromEntries(Object.entries(G.pl).map(([u, p]) => [u, { c: p.c, ...(p.g ? { g: 1 } : {}) }])) } }) },
     async til(id) {
       if (!SPILL[id] || id === her || borte) return false; const url = SPILL[id][1];
       try { if (!(await fetch(url, { cache: 'no-cache', signal: AbortSignal.timeout(8000) })).ok) return false } catch (e) { return false } // uten nett blir TV-en stående i spillet den har
@@ -40,7 +40,7 @@ const Bytt = (() => {
         N.stillKlokka(await N.put(`rooms/${h.code}/t`, SV)); const P = await N.get(`rooms/${h.code}/p`) || {};
         if (!(Date.now() - h.bytt < 6e4) && !Object.values(P).some(p => N.tid() - p.t < 6e5)) return null;
         const arv = {}; for (const u of new Set([...Object.keys(h.pl || {}), ...Object.keys(P)])) arv[u] = { ...h.pl?.[u], cid: P[u]?.c?.id || 0 }; // cid: kommandoer fra forrige spill skal ikke kjøres om igjen
-        return { P, G: { code: h.code, ut: h.ut || {}, nr: h.nr || 0, husk: h.husk || {}, arv } };
+        return { P, G: { code: h.code, nr: h.nr || 0, husk: h.husk || {}, arv } };
       } catch (e) { if (e.nei) return null; throw e }
     },
   };

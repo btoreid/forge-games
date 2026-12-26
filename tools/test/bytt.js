@@ -1,4 +1,4 @@
-// Tester bytte av TV-spill i samme rom: alle mobilene følger med uten ny kode, styring, farger og utkastelser blir med, og gamle kommandoer kjøres ikke om igjen
+// Tester bytte av TV-spill i samme rom: alle mobilene følger med uten ny kode, styring, farger blir med, og gamle kommandoer kjøres ikke om igjen
 const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
 const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,serviceWorkers:'block'});c.setDefaultTimeout(12000);const p=await c.newPage();p.on('pageerror',e=>err.push(u+' '+e.message));await p.goto('http://localhost:8123/live/'+u);return p};
 const tv=await side(1280,720,false,'tv.html');await tv.waitForSelector('.kode');const kode=await tv.locator('.kode').innerText();
@@ -26,6 +26,6 @@ await tv.route('**/quiz-tv.html*',r=>r.abort());krev('TV uten nett blir stående
 await tv.evaluate(()=>kommando('slutt'));await tv.waitForFunction(()=>G.ph==='lobby'||G.ph==='end');await tv.click('#kn [data-k=spill]');await tv.waitForSelector('#bytt[open]');await tv.screenshot({path:D+'by-vindu.png'});await tv.click('#bytt [data-til=quiz]');await tv.waitForURL(/quiz-tv/);for(const p of alle)await p.waitForFunction(()=>location.pathname.endsWith('quiz.html')&&typeof S!=='undefined'&&S?.ph==='lobby'&&!!S.pl[me]);
 // et annet spill åpnet fra forsiden tar over rommet
 await tv.goto('http://localhost:8123/live/rumble-tv.html');for(const p of alle)await p.waitForFunction(()=>location.pathname.endsWith('rumble.html')&&typeof S!=='undefined'&&S?.ph==='lobby'&&!!S.pl[me]);krev('åpnet fra forsiden: samme rom',(await stand()).kode===kode);
-// ny gjest med koden, og den som er tatt ut, slipper fortsatt ikke inn
+// ny gjest med koden
 const N2=await side(360,640,true,'#'+kode);await N2.fill('#navn','Ny');await N2.click('.go');await N2.waitForFunction(()=>location.pathname.endsWith('rumble.html')&&typeof S!=='undefined'&&!!S?.pl[me]);const s=await stand();krev('ny spiller får egen farge',new Set(Object.values(s.pl)).size===4&&!s.pl.Utkast);
 if(err.length)throw Error('sidefeil '+err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,700));process.exit(1)})
