@@ -281,7 +281,7 @@ function Escape3D(lerret) {
     },
   };
   /* Rommene og gåtene som kan stå i hvilket som helst rom, ligger i escape3d-rom.js */
-  Escape3DMer({ T, V, TAU, mel, mellom, tilf, hash, stoy, lerr, scene, m, mat, std, mur, tre, fjell, metall, glo, lys, boks, syl, kule, ring, dreid, gruppe, til, sett, skaler, ror, nett, stein, bak, bakI, fri, skinn, flamme, stov, gnist, lapp, tegntex, skilt, skrift, omgiv, lykt, stearin, ambolt, tonne, kiste, krukke, lagDor, skyggelys, verden, hesteskoForm, SETT, ST, get S() { return S }, get P() { return P }, get tid() { return tid } });
+  Escape3DMer({ T, V, TAU, mel, mellom, tilf, hash, stoy, lerr, scene, m, mat, std, mur, tre, fjell, metall, glo, lys, boks, syl, kule, ring, dreid, gruppe, til, sett, skaler, ror, nett, stein, bak, bakI, fri, skinn, flamme, stov, gnist, lapp, tegntex, skilt, skrift, omgiv, lykt, stearin, ambolt, tonne, kiste, krukke, lagDor, skyggelys, verden, hesteskoForm, tannhjul, SETT, ST, get S() { return S }, get P() { return P }, get tid() { return tid } });
   const this_punkt = (x, y) => ST.stjerner.punkt(x, y), proj = new T.PerspectiveCamera(45, 16 / 9, .1, 120);
 
   /* ---- Kameraet glir mellom stedene i Smia, og klipper i de andre rommene ---- */

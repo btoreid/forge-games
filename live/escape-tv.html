@@ -23,7 +23,7 @@ button{font:700 1.3rem Inter,system-ui,sans-serif;color:var(--ink);background:#2
 dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;padding:1.8rem 2.2rem;width:56rem;max-width:94vw;max-height:92vh;overflow:auto}dialog::backdrop{background:#000b}dialog h2{font-size:2.2rem;line-height:1;margin:0 0 .6rem}dialog h3{font-size:1.4rem;margin:1.2rem 0 .5rem}dialog div{display:flex;flex-wrap:wrap;gap:.5rem}
 @media(prefers-reduced-motion:reduce){*{animation-duration:var(--motion-fast)!important;transition:none!important}}
 </style><link rel="stylesheet" href="meny.css"></head><body><canvas id="g"></canvas><canvas id="c"></canvas><div id="lab"></div><div id="slor"></div><div id="a"><header><h1>Forge<b>Escape</b></h1><span id="hv"></span><div id="kn" hidden></div><span id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="versjon.js"></script><script src="oppdater.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="qr.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="escape-lyd.js"></script><script src="escape-gater.js"></script><script src="escape.js"></script><script src="three.js"></script><script src="escape3d-rom.js"></script><script src="escape3d.js"></script><script>
+<script src="config.js"></script><script src="versjon.js"></script><script src="oppdater.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="qr.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="escape-lyd.js"></script><script src="escape-gater.js"></script><script src="escape.js"></script><script src="three.js"></script><script src="escape3d-rom2.js"></script><script src="escape3d-rom.js"></script><script src="escape3d.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), GK = 'forge.live.escape', N = Nett('tv'), LYD = Lyd('forge.live.lyd'), { GATER, ROM, NIVA, TID, PLATE } = ESC;
 const STD = { rom: 'smia', niva: 1, tid: true, lyd: true }, MAKS = 24, HINT = 30;
@@ -73,11 +73,11 @@ function tikk() {
   const hen = [], T = tilstede(), c = { dt, asp: innerWidth / innerHeight, hd: G.hd, n: T.length, lys: T.map(p => lysAv(p.u)).filter(Boolean), hold: T.filter(p => P[p.u]?.a?.k === nk() + 'h' && P[p.u].a.v === 1).map(p => p.u) }; GA().tikk(G.q, c, hen); hendelser(hen);
   if (G.ph === 'spill' && G.opt.tid && !G.venter && igjen() <= 0) { stans(); G.ph = 'tom'; ELYD.spill('tom'); vis(); send(); gem() }
 }
-const LYDER = { snu: 'klikk', slipp: 'dunk', spak: 'dunk', funn: 'funn', lodd: 'dunk', av: 'klikk', paa: 'dunk', opptatt: 'feil', krasj: 'krasj', kjor: 'rull', nokkel: 'funn', stengt: 'feil', skru: 'skru', feil: 'feil', vri: 'klikk', rune: 'sten', tall: 'klikk', delvis: 'delvis' };
+const LYDER = { snu: 'klikk', slipp: 'dunk', spak: 'dunk', funn: 'funn', lodd: 'dunk', av: 'klikk', paa: 'dunk', opptatt: 'feil', krasj: 'krasj', kjor: 'rull', nokkel: 'funn', stengt: 'feil', skru: 'skru', feil: 'feil', vri: 'klikk', rune: 'sten', tall: 'klikk', skyv: 'sten', ordre: 'funn', alarm: 'feil', riss: 'skru', delvis: 'delvis' };
 function hendelser(L, u) {
   if (!L.length) return; let struktur = false;
   for (const h of L) {
-    if (E3?.id === G.t) E3.hendelse(h, G.q); if (h.e === 'syng' || h.e === 'slag') h.i < 0 ? ELYD.spill('mork') : ELYD.tone(h.i); else if (LYDER[h.e]) ELYD.spill(LYDER[h.e]);
+    if (E3?.id === G.t) E3.hendelse(h, G.q); if (h.e === 'syng' || h.e === 'slag') h.i < 0 ? ELYD.spill('mork') : ELYD.tone(h.i); else if (h.e === 'pip') ELYD.pip(h.d); else if (LYDER[h.e]) ELYD.spill(LYDER[h.e]);
     if (h.e === 'funn') for (const w of h.u) if (G.pl[w]) G.pl[w].st.funn++; if (h.e === 'straff') straff(h.s); if (h.e === 'nytt') struktur = true;
     if (h.e === 'ferdig') { stans(); G.venter = G.t === 'dor' ? 4 : 2.2; G.hintT = ''; ELYD.spill(G.t === 'dor' ? 'dor' : G.t === 'kabler' ? 'lys' : 'ferdig'); struktur = true }
   }

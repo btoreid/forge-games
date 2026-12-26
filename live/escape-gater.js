@@ -292,9 +292,12 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
   /* Mosaikken: naboene skal ha samme farge der de møtes. Hver flis er [opp, høyre, ned, venstre], og -1 er kanten */
   const mosok = (s, a, c, B) => { const x = c % s.w, y = c / s.w | 0, f = s.f[a], n = (d, bx, by, m) => { if (bx < 0 || by < 0 || bx >= s.w || by >= s.h) return f[d] < 0; if (f[d] < 0) return false; const b = B[by * s.w + bx]; return b < 0 || s.f[b][m] === f[d] }; return n(0, x, y - 1, 2) && n(1, x + 1, y, 3) && n(2, x, y + 1, 0) && n(3, x - 1, y, 1) };
   const mosant = s => { const N = s.w * s.h, B = Array(N).fill(-1), br = Array(N).fill(false); let ant = 0; const g = c => { if (c === N) { ant++; return } for (let a = 0; a < N && ant < 2; a++) if (!br[a] && mosok(s, a, c, B)) { br[a] = true; B[c] = a; g(c + 1); B[c] = -1; br[a] = false } }; g(0); return ant };
+  /* Flisa tegnes likt på mobilen og TV-en, i 100 x 100: fire felt som møtes, og en stein i midten */
+  const FARGE = ['#d8433a', '#2f86d6', '#f0b429', '#3aa65a', '#9a5fd0'], KIL = ['M4 0H96L50 50Z', 'M100 4V96L50 50Z', 'M96 100H4L50 50Z', 'M0 96V4L50 50Z'], BUE = ['M30 0a20 20 0 0 0 40 0z', 'M100 30a20 20 0 0 0 0 40z', 'M70 100a20 20 0 0 0-40 0z', 'M0 70a20 20 0 0 0 0-40z'];
+  const flis = f => [['M0 0H100V100H0Z', '#17140f'], ...f.flatMap((c, d) => c < 0 ? [[KIL[d], '#d9cfb8']] : [[KIL[d], FARGE[c]], [BUE[d], '#ffffff66']]), ['M50 34L66 50 50 66 34 50Z', '#17140f'], ['M50 40L60 50 50 60 40 50Z', '#f3e9cf']];
   const RUTE = (s, c) => 'ABCD'[c % s.w] + ((c / s.w | 0) + 1);
   G.mosaikk = {
-    navn: 'Mosaikken', oppdrag: () => 'Legg flisene slik at fargene møtes langs alle kantene. Den lyse kanten skal ytterst.', kort: s => `${s.a.filter(a => a >= 0).length} av ${s.a.length} fliser ligger`, FARGE: ['#d8433a', '#2f86d6', '#f0b429', '#3aa65a', '#9a5fd0'], RUTE,
+    navn: 'Mosaikken', oppdrag: () => 'Legg flisene slik at fargene møtes langs alle kantene. Den lyse kanten skal ytterst.', kort: s => `${s.a.filter(a => a >= 0).length} av ${s.a.length} fliser ligger`, del: flis, RUTE,
     brett: s => { const B = Array(s.w * s.h).fill(-1); s.a.forEach((c, a) => { if (c >= 0) B[c] = a }); return B }, passer: (s, a) => mosok(s, a, s.a[a], G.mosaikk.brett(s)),
     lag({ n, niva }) {
       const w = n < 3 && !niva ? 3 : 4, h = 3, N = w * h, F = [5, 4, 4][niva];
