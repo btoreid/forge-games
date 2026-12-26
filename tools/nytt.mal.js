@@ -1,7 +1,7 @@
-/* Lages av tools/pwa.py fra tools/versjon.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/versjon.js for hånd.
-   Lastes sammen med siden, så VERSJON er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
+/* Lages av tools/pwa.py fra tools/nytt.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/nytt.js for hånd.
+   Lastes sammen med siden, så UTGAVE er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
 'use strict';
-const VERSJON = '1.176', NYTT = [["1.176", ["Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt."]], ["1.175", ["ForgeEscape er nytt: et rømningsrom der dere løser gåtene sammen på TV-en og mobilene."]], ["1.174", ["ForgeRumble: lettere å sikte."]], ["1.173", ["ForgeQuiz har spørsmål med bilder, og alle kategorier kan velges bort med ett trykk."]], ["1.172", ["ForgeRumble: hammeren slår så hardt som plassen på lista tilsier."]], ["1.171", ["TV-spillene spør før svaret vises eller et spørsmål hoppes over."]]];
+const UTGAVE = '__VERSJON__', NYTT = __NYTT__;
 (() => {
   const liste = NYTT.map(([v, l]) => `<section><h3>${v}</h3>${l.map(t => `<p>${t}</p>`).join('')}</section>`).join('');
   const hub = document.getElementById('verBtn');
@@ -22,7 +22,7 @@ header>h1,header>b{position:relative;overflow:visible!important;padding-bottom:v
 #nytt h2{font:900 1.6em/1.1 Outfit,system-ui,sans-serif;margin:0 0 .5em;color:var(--ink)}#nytt section{display:flex;flex-wrap:wrap;padding:.6em 0 .6em 3.6em;border-bottom:1px solid #2b2b2a}
 #nytt h3{font:700 1em/1.4 Inter,system-ui,sans-serif;width:3.6em;margin:0 0 0 -3.6em;color:var(--ember);font-variant-numeric:tabular-nums}#nytt p{flex:1 0 100%;margin:0;font-size:1em}#nytt h3+p{flex:1 1 0}#nytt p+p{margin-top:.3em}
 #nytt button{display:block;width:100%;min-height:3em;margin-top:1.1em;border:0;border-radius:.8em;background:var(--ember);color:#0f0f0f;font:700 1em Inter,system-ui,sans-serif}</style>`);
-  const b = document.createElement('button'); b.type = 'button'; b.id = 'vn'; b.dataset.ver = ''; b.dataset.v = VERSJON; /* vises med ::after, så teksten i overskriften fortsatt bare er navnet */ b.setAttribute('aria-label', `Versjon ${VERSJON}. Se hva som er nytt`);
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'vn'; b.dataset.ver = ''; b.dataset.v = UTGAVE; /* vises med ::after, så teksten i overskriften fortsatt bare er navnet */ b.setAttribute('aria-label', `Versjon ${UTGAVE}. Se hva som er nytt`);
   const heng = () => { if (b.parentNode !== navn) navn.append(b) }; // siden kan skrive navnet på nytt (ForgeJunior)
   heng(); new MutationObserver(heng).observe(navn, { childList: true });
   document.addEventListener('click', e => { // alt med data-ver åpner lista

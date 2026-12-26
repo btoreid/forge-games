@@ -19,9 +19,9 @@ Skriptet bytter Google Fonts mot fontene i `fonts/`, legger til manifest og serv
 
 Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. `pwa.py` setter det selv (`tools/spillversjon.py`), så «Versjon» øverst på forsiden (`#verBtn` i `index.html`) må økes før `pwa.py` kjøres. Et nytt spill må legges inn i `SPILL`.
 
-**Hver versjon trenger en linje øverst i `tools/nytt.txt`**: `1.177|Det spilleren merker, i én kort setning.` `pwa.py` stopper hvis den mangler. Den lager `live/versjon.js` (`VERSJON` og `NYTT`), som viser versjonen under spillnavnet på alle sidene i `live/`, og «Nytt»-lista når noen trykker på den. Tallet er versjonen siden kjører, ikke den nyeste som ligger ute. En ny side i `live/` laster `versjon.js` rett etter `felles.js` og har navnet sitt i `header` som `h1` eller `b`. Test: `versjon`.
+**Hver versjon trenger en linje øverst i `tools/nytt.txt`**: `1.177|Det spilleren merker, i én kort setning.` `pwa.py` stopper hvis den mangler. Den lager `live/nytt.js` (`UTGAVE` og `NYTT`), som viser versjonen under spillnavnet på alle sidene i `live/`, og «Nytt»-lista når noen trykker på den. Tallet er versjonen siden kjører, ikke den nyeste som ligger ute. En ny side i `live/` laster `nytt.js` rett etter `felles.js` og har navnet sitt i `header` som `h1` eller `b`. Test: `versjon`.
 
-Ved konflikt når `main` flettes inn: behold begge linjene i `tools/nytt.txt`, øk til neste ledige versjon, og kjør `python3 tools/pwa.py --sw`. Den lager `live/versjon.js`, `sw.js` og `spillversjon.json` på nytt.
+Ved konflikt når `main` flettes inn: behold begge linjene i `tools/nytt.txt`, øk til neste ledige versjon, og kjør `python3 tools/pwa.py --sw`. Den lager `live/nytt.js`, `sw.js` og `spillversjon.json` på nytt.
 
 ## Nytt enspillerspill: det som er felles
 

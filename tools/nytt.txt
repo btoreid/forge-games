@@ -1,5 +1,5 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
-# En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/versjon.js av de seks nyeste.
+# En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
 1.176|Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt.
 1.175|ForgeEscape er nytt: et rømningsrom der dere løser gåtene sammen på TV-en og mobilene.
 1.174|ForgeRumble: lettere å sikte.
