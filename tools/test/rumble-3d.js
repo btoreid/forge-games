@@ -5,6 +5,8 @@ const p=await side(320,480,'rumble-tv.html?alene');await p.waitForSelector('[dat
 await p.click('[data-a=start]');await p.waitForFunction(()=>G.ph==='aim');
 const tegnet=()=>p.evaluate(()=>{tegn(performance.now());const g=R3.gl,b=new Uint8Array(4*16);g.readPixels(g.drawingBufferWidth/2|0,g.drawingBufferHeight/2|0,4,4,g.RGBA,g.UNSIGNED_BYTE,b);return{f:g.getError(),lys:b.reduce((a,c)=>a+c,0)-16*255}});
 for(const id of await p.evaluate(()=>B.PLATER.map(x=>x.id))){await p.evaluate(id=>{G.map=id;G.vri=null;G.ph='aim';G.sh=0;G.h=(G.h||0)+1;const L=alle(),s=B.plasser(plata(),.82,L.length,10);G.pk=L.map((p,i)=>({id:p.u,x:s[i][0],y:s[i][1],malm:0}));sikte();ropStopp()},id);const r=await tegnet();krev(`${id} tegnes (${r.lys})`,!r.f&&r.lys>0)}
+// en nettleser som slipper til sjelden, skal ikke få enklere tegning, men en treg maskin skal
+krev('skiller treg maskin fra skjult vindu',await p.evaluate(()=>{const k=R3.kostnad,e=enklere;let n=0;enklere=()=>n++;const kjoer=ms=>{R3.kostnad=()=>ms;n=0;treg=50;sisteBilde=performance.now()-900;bilde();return n};const r=kjoer(5)===0&&kjoer(200)===1;R3.kostnad=k;enklere=e;return r&&k(()=>tegn(performance.now()))>0}));
 // det man trykker på i bildet, er samme punkt på plata
 krev('trykk treffer riktig',await p.evaluate(()=>[[0,0],[50,-30],[-60,40]].every(([x,y])=>{const[a,c]=R3.pek(x,y,0),[u,v]=R3.treff(a,c);return Math.hypot(u-x,v-y)<.5})));
 await p.evaluate(()=>{utenTre();tegn(performance.now())});krev('flat tegning tar over',await p.evaluate(()=>!R3&&document.querySelector('#g').hidden));await p.screenshot({path:D+'r3-flat.png'});
