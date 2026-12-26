@@ -1471,7 +1471,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
   <div class="tiles">
-    <button type="button" class="tile" data-go="duko" data-v="1.102" data-kat="hjerne">
+    <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
       <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene, én i hver rad og farge.</p><span class="st" id="stDuko"></span></span>
     </button>
@@ -1564,7 +1564,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.117 · 26.12.2026 04:18</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.118 · 26.12.2026 04:19</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -3320,9 +3320,11 @@ forgeDag.reg('duko',d=>{
   if(d==dag&&(!d||S))return;
   save();dag=d;undo=[];bad=-1;hint=null;drag=null;$('hint').hidden=true;closeOv();
   const s=load();if(s&&(!d||s.dag==d)){S=s;build()}
-  else if(d)newGame(forgeDag.lv(d),d);else newGame(+(localStorage.getItem(KEY+'.lvl')??2));
+  else if(d)newGame(forgeDag.lv(d),d);else newGame(sistNiv());
 });
-window.dukoShow=()=>{if(S&&S.over&&$('endOv').hidden)showEnd()};
+// the first board is made when the game is opened, not when the app starts: that would hold up the front page
+window.dukoShow=()=>{if(!S&&!busy)newGame(sistNiv());else if(S&&S.over&&$('endOv').hidden)showEnd()};
+const sistNiv=()=>{try{const x=localStorage.getItem(KEY+'.lvl');if(x!==null)return Math.min(3,Math.max(0,+x||0))}catch(e){}return 2};
 function syncEndLvl(){const l=+$('dukoEndLvl').value;[...$('dukoEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 function openNew(){$('lvlIn').value=S?S.lvl:2;syncLvl();$('endOv').hidden=true;$('newOv').hidden=false;$('lvlIn').focus()}
 function syncLvl(){const l=+$('lvlIn').value;[...$('ticks').children].forEach((s,k)=>s.classList.toggle('on',k==l));$('lvlDesc').textContent=LV[l].d}
@@ -3368,7 +3370,6 @@ window.claude?.hot?.snapshot?.(()=>({S}));
 const start=d=>{
   const s=d&&valid(d.S)?d.S:load();
   if(s){S=s;build();if(S.over)showEnd()}
-  else{let l=2;try{const x=localStorage.getItem(KEY+'.lvl');if(x!==null)l=Math.min(3,Math.max(0,+x||0))}catch(e){}newGame(l)}
 };
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
