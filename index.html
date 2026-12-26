@@ -40,7 +40,7 @@ const REGEL=[
 [/^forge(shapes\.fig|frost\.seen)$/,hver(maks)],[/^forgeassembly\.done$/,hver(hver(maks))],[/^forgechain\.fig$/,hver(felt({}))],
 [/^forgefrost\.best$/,hver(felt({st:hver(maks)}))],[/^forgefloor\.goals$/,hver(eller)],
 [/^forgefloor\.best$/,hver(felt({n:sum,w:sum}))],[/^forgecargo\.done$/,hver(felt({n:sum,s:sum}))],[/^forge(pairs|chain)\.done$/,hver((a,b,o,k)=>er(a)?felt({n:sum,b:minst})(a,b,o):sum(a,b,o))],
-[/^forgescratch\.ord$/,hver(sum)],[/^forgequiz\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
+[/^forgescratch\.ord$/,hver(sum)],[/^forge(quiz|rumble)\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
 [/^forgehammer\.day$/,best([x=>x.d,x=>x.q])],[/^forgemarch\.v1$/,best([x=>x.road,x=>x.lit,x=>x.best])]];
 const flettTekst=(k,a,b,o)=>{
   if(k=='forgegames.hjelp')return alle(a.split(','),b.split(',')).filter(Boolean).join(',');
@@ -1630,6 +1630,7 @@ body:not([data-view=hundre])>#nh{display:none}
 @media(prefers-reduced-motion:reduce){#nh #nhNeedle{transition:none}}
 #nh .big{display:block;font-family:Outfit,system-ui,sans-serif}
 #nh .note{font-size:15px;color:var(--mute)}
+@media(max-width:480px){#nh .bar.tre{gap:6px}#nh .bar.tre button{padding:0 8px;font-size:16px;white-space:nowrap;flex:1 1 auto}}
 #nh .go.wait{background:#2a2a2a;color:var(--ink)}
 #nh .rank.first small{color:#111}
 #nh{position:relative}
@@ -1814,11 +1815,11 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.140" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.159" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.158" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.159" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
@@ -1826,12 +1827,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic jrpic"><img src="icons/junior.webp" alt="" width="200" height="156"></span>
       <span><h2>Forge<b>Junior</b></h2><p>Quiz for barn fra 5 til 10 år, med bilder og opplesing.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.153" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
+    <button type="button" class="tile" data-go="rumble" data-v="1.159" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.158 · 26.12.2026 13:43</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.159 · 26.12.2026 13:53</p>
 
   <button type="button" class="omknapp" id="omBtn">Om Forge Games</button>
 </section>
@@ -17309,16 +17310,20 @@ function board(){const nh=app.parentNode,el=nh.querySelector('#nhBoard'),idx=sho
 // logg: lagres av seg selv når en runde er ferdig eller avbrytes
 const LKEY='forge100.log';let LOG=[];try{const l=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(l))LOG=l.filter(x=>x&&x.id&&Array.isArray(x.p))}catch(e){}
 const putLog=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}};
-function log(done,idx){if(!S.players.length||!idx.length)return;const r=tally(idx);if(r.every(x=>x.m===idx.length))return;
-  S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,p:r.map(x=>({name:x.p.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}))};
-  if(old){if(S.logdel===S.rid)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
+// Bare den som er logget inn med Google på mobilen, føres med navn, likt som i TV-spillene. De andre telles som gjester. Eldre spill beholder navnene sine
+const MKEY='forge100.meg',ls1=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},inne=()=>ls1('forge.konto')?.u;
+const meg=()=>{const n=[ls1(MKEY),ls1('forge.live.navn')].filter(x=>typeof x==='string').map(x=>x.trim().toLowerCase());for(const x of n){const p=S.players.find(p=>p.name.trim().toLowerCase()===x);if(p)return p}};
+const hvemMeg=()=>inne()&&S.players.length&&!meg()?`<h2>Hvem av dere er du?</h2><p>Du er logget inn, så resultatet ditt kan lagres under «Tidligere spill». De andre blir bare talt.</p><div class="chips" role="group" aria-label="Hvem av dere er du?">${S.players.map(p=>`<button type="button" data-a="meg:${esc(p.name)}">${esc(p.name)}</button>`).join('')}</div>`:'';
+function log(done,idx){const jeg=inne()&&meg();if(!jeg||!idx.length)return;const r=tally(idx),x=r.find(x=>x.p===jeg);if(x.m===idx.length)return;
+  S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,gj:r.length-1,p:[{name:jeg.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}]};
+  if(old){if(S.logdel===S.rid||old.gj==null)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
 const names=()=>{const s=new Set(S.players.map(p=>p.name.toLowerCase())),o=[];for(const g of LOG)for(const x of g.p)if(!s.has(x.name.toLowerCase())){s.add(x.name.toLowerCase());o.push(x.name)}return o.slice(0,8)};
 const quick=()=>{const n=names();return n.length?`<div class="chips quick" role="group" aria-label="Har spilt før">${n.map(x=>`<button type="button" data-a="addn:${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:''};
-function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length>1&&x.k===1)k.w++}));
+function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length+(g.gj||0)>1&&x.k===1)k.w++}));
   const L=Object.values(P).filter(x=>x.q).sort((a,b)=>b.w-a.w||a.t/a.q-b.t/b.q);
   const D=t=>new Date(t).toLocaleString('nb-NO',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Tidligere spill</div>${LOG.length?`<h2 style="margin-top:0">Spillere</h2><table><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>Snitt per spørsmål</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.g}</td><td>${x.w}</td><td>${(x.t/x.q).toFixed(1).replace('.',',').replace('-','−')}</td></tr>`).join('')}</tbody></table><p class="note" style="text-align:left;margin-top:8px">Lavest snitt er best.</p>
-<h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
+<h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}${g.gj?`<div class="ln"><span></span><span>${g.gj} ${g.gj===1?'gjest':'gjester'} uten innlogging</span><span></span></div>`:''}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<p class="note">${inne()?'Nye spill lagres med resultatet ditt. De andre blir bare talt.':'Nye spill lagres bare når du er logget inn med Google på forsiden.'}</p><div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
 function result(){const r=tally(S.qs.map((_,i)=>i));
   const full=r.filter(x=>!x.m),plass=x=>1+full.filter(y=>y.t<x.t).length,bom=x=>Math.max(...S.qs.map((_,i)=>pts(x.p,i)||0));
   // sisteplassen er alltid én person: står flere likt, er det den med det største enkeltavviket
@@ -17329,9 +17334,9 @@ function result(){const r=tally(S.qs.map((_,i)=>i));
   // flere enn tre: sisteplassen får eget banner under pallen
   const ban=siste&&full.length>3?`<div class="finf"><strong>Finfin ${plass(siste)}. plass</strong><span><i class="dot" style="background:${COL[siste.p.c%8]}"></i><b>${esc(siste.p.name)}</b><em>${fmt(siste.t)} p</em></span></div>`:'';
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
-${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
+${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}${hvemMeg()}
 <h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<div class="far"><button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${ansTxt(Q(i))}</b></button>${iBtn(i)}</div>`).join('')}</div><div style="height:20px"></div>
-<div class="bar">${LOG.length?'<button class="sec" data-a="log">Tidligere spill</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
+<div class="bar${LOG.length?' tre':''}">${LOG.length?'<button class="sec" data-a="log">Tidligere spill</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
 color();let at=0;
 function render(top=true){WHY.close();if(S.phase==='result')log(true,S.qs.map((_,i)=>i));save();({setup,ask,reveal,result,log:logg,menu}[S.phase]||setup)();board();app.parentNode.classList.toggle('wide',!['ask','reveal'].includes(S.phase));if(top)app.scrollTo(0,0);at=Date.now();fit()}
 // dragbar kant på høyre side, og oppsett som får plass over tastaturet
@@ -17372,6 +17377,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='menu'){S.mback=S.phase;S.phase='menu'}if(a==='menuback'){S.phase=S.mback||'setup';if(S.dirty&&S.phase!=='setup')retune();S.dirty=0}
   if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
   if(a==='logdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å slette';return}LOG=LOG.filter(x=>x.id!==v);if(S.rid===v)S.logdel=v;putLog();render(false);return}
+  if(a==='meg'){try{localStorage.setItem(MKEY,JSON.stringify(v))}catch(e){}render(false);return}
   if(a==='addn'){S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:v});color();render(false);return}
   if(a==='setup')S.phase='setup';if(a==='start')start();
   if(a==='swap'){seen();const q=draw1(pool());if(q){S.qs[S.i]=q;S.players.forEach(p=>{if(S.g[p.id])delete S.g[p.id][S.i]})}}
