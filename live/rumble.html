@@ -1,5 +1,5 @@
 <!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>ForgeRumble: bli med</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0F0F0F">
-<link rel="icon" href="../icons/favicon-64.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="stylesheet" href="../fonts.css"><style>
+<link rel="icon" href="../icons/favicon-64.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="preload" href="../fonts/Outfit-latin-c8e7a7.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/Inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts.css"><style>
 :root{color-scheme:dark;--bg:#0F0F0F;--panel:#1A1A1A;--ink:#F5F5F2;--mute:#A3A39C;--ember:#F9A800;--motion-fast:120ms;--motion-base:200ms;--ease:cubic-bezier(.2,0,0,1)}
 *{box-sizing:border-box}html,body{height:100%;overscroll-behavior:none}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.35 Inter,system-ui,sans-serif}
 #a{position:fixed;inset:0;height:var(--h,100dvh);max-width:520px;margin:auto;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
@@ -18,7 +18,7 @@ label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54
 #besk{position:fixed;left:16px;right:16px;top:32%;pointer-events:none;background:#2f7d3b;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;z-index:5}#nett{position:fixed;left:16px;right:16px;bottom:90px;background:#7a1f1f;border-radius:14px;padding:10px 14px;text-align:center}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:var(--motion-fast)!important}}
 </style></head><body><div id="a"><header><b>Forge<i>Rumble</i></b><span id="hv"></span><button id="hb" hidden></button></header><main id="m"></main></div><div id="besk" role="status" hidden></div><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script src="smie.js"></script><script src="rumble.js"></script><script>
+<script src="config.js"></script><script src="felles.js"></script><script src="smie.js"></script><script src="inngang.js"></script><script src="rumble.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), B = Rumble, N = Nett('mobil'), RK = 'forge.rumble.rom', NK = 'forge.live.navn';
 let me, R = null, S = null, av = null, sikt = null, klar = false, sk = '', side = '', pane = '', vm = null, medlem = false, puls, drar = null, sendt = null, varUte = false;
@@ -31,15 +31,16 @@ let bt; const beskjed = t => { const e = $('#besk'); e.textContent = t; e.hidden
 const nett = ok => $('#nett').hidden = ok;
 
 function hjem(feil = '') {
+  if (feil && Inngang.feil(feil)) return; // skjemaet står der alt: bare vis meldingen, og behold det som er skrevet
   side = 'hjem'; M.className = ''; const k = minKode(); $('#hv').textContent = ''; $('#hb').hidden = true;
   const kf = `<label for="kode">Kode${k ? '' : ' fra TV-en'}</label><input id="kode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${k}">`;
   M.innerHTML = `<form id="f"><h1>Bli med i spillet</h1>${k ? '' : kf}<label for="navn">Navnet ditt</label><input id="navn" maxlength="14" autocomplete="off" enterkeyhint="go" value="${esc(les(NK, ''))}"><p class="feil" role="alert" id="feil">${esc(feil)}</p><button class="go">Bli med</button>${k ? kf : ''}</form>
 <h2>Vis spillet på TV</h2><p>Åpne <a href="rumble-tv.html">TV-visningen</a> på en PC. Spillet kan styres derfra, og fra Chrome kan fanen castes til en Chromecast.</p><p><a href="../">Tilbake til Forge Games</a></p>`;
-  if (k) $('#navn').focus({ preventScroll: true });
+  if (k) $('#navn').focus({ preventScroll: true }); Inngang.skjema();
   $('#f').onsubmit = e => { e.preventDefault(); const kode = $('#kode').value.trim().toUpperCase(), n = $('#navn').value.trim(); if (!/^[A-Z]{4}$/.test(kode)) return $('#feil').textContent = 'Koden er fire bokstaver.'; if (!n) { $('#feil').textContent = 'Skriv navnet ditt.'; return $('#navn').focus() } lagre(NK, n); blimed(kode, n) };
 }
 async function blimed(kode, navn) {
-  const b = $('#f button'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
+  const b = $('#f .go'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
   try {
     me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.');
     if (s.spill !== 'rumble') { lagre(RK, null); const g = /^[a-z]{3,12}$/.test(s.spill || '') ? s.spill : ''; lagre(g ? `forge.${g}.rom` : 'forge.live.rom', { R: kode, t: Date.now() }); return location.replace(`${g ? g + '.html' : './'}#${kode}`) } // koden hører til et annet TV-spill
@@ -173,10 +174,10 @@ M.addEventListener('click', e => {
   else if (d.o) { const [k, v] = d.o.split(':'); S.opt = { ...S.opt, [k]: k === 'vri' || k === 'lyd' ? v === '1' : +v }; innstillinger(M.scrollTop); kmd('opt', JSON.stringify(S.opt)) }
 });
 /* Tastaturet dekker nederste del: feltet man skriver i, skal alltid synes */
-const vis = () => { const e = document.activeElement; if (e?.matches?.('input')) e.scrollIntoView({ block: 'center' }) }; M.addEventListener('focusin', () => setTimeout(vis, 60));
+const vis = Inngang.vis; M.addEventListener('focusin', vis);
 const hoyde = () => { const v = visualViewport; if (v && v.scale < 1.05) { $('#a').style.setProperty('--h', Math.round(v.height) + 'px'); $('#a').style.top = Math.round(v.offsetTop) + 'px'; maal() } };
 visualViewport?.addEventListener('resize', () => { hoyde(); vis() }); visualViewport?.addEventListener('scroll', hoyde); hoyde();
 addEventListener('hashchange', () => { if (!R) hjem() });
 if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillet er ikke satt opp.</p></div>';
-else { const r = les(RK, null), n = les(NK, ''); if (r && n && Date.now() - r.t < 108e5 && (!minKode() || minKode() === r.R)) { M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`; blimed(r.R, n) } else hjem() }
+else Inngang.start(N, RK, les(NK, ''), hjem, blimed);
 </script></body></html>
