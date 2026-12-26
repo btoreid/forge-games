@@ -1,7 +1,7 @@
 """Bygger flervalgsspørsmålene til ForgeQuiz: python3 tools/quiz/bygg.py
 Leser sporsmal.txt og tabell.txt, lager «hvem/hvilket»-spørsmål av banken til Forge0-100 (live/bank.js), og skriver live/quizbank.js.
 Kjør den på nytt når bygg.py i tools/forge100 er kjørt. Tallspørsmålene gjøres om til fire valg av live/quizvalg.js mens spillet går."""
-import json, pathlib, re
+import html, json, pathlib, re
 from collections import Counter
 from flagg import FLAGG
 H = pathlib.Path(__file__).parent; ROOT = H.parent.parent
@@ -46,6 +46,16 @@ T = [(re.search(r'landkode har (.+) på', b[1])[1], b[2], b) for b in BANK if b[
 for n, a, b in T: legg('Allmennkunnskap', b[6], f'Hvilket land har landkode +{a} på telefonen?', n, [x[0] for x in sorted(T, key=lambda x: abs(x[1] - a))[1:8]], '', 'landnavn')
 # Bildespørsmål. Koden etter # skiller dem fra hverandre i listen over brukte spørsmål, og vises aldri
 for k, n, l, _, w, e in FLAGG: legg('Geografi', l, f'Hvilket land har dette flagget?#{k}', n, w, e, 'flagg')
+# Fotografier fra Open Images. «#b» foran koden skiller dem fra flaggene
+KILDE = {l.split('\t')[0]: l.split('\t') for l in linjer('bildekilder.tsv') if l[0] != '#'}; brukt = []
+for l in linjer('bilder.txt'):
+    if l[0] == '@': c = l[1:]; continue
+    p = l.split('|'); assert len(p) in (7, 8), l; assert p[0] in KILDE and (ROOT / f'live/bilder/{p[0]}.webp').exists(), ('mangler bilde', l); brukt.append(p[0])
+    legg(c, int(p[1]), f'{p[2]}#{p[0]}', p[3], p[4:7], (p + [''])[7], 'bilde' + c)
+assert len(set(brukt)) == len(brukt) == len(KILDE), set(KILDE) ^ set(brukt)
+(ROOT / 'live/quizbilder.js').write_text('/* Laget av tools/quiz/bygg.py fra tools/quiz/bildekilder.tsv: hvem som har tatt hvert bilde i live/bilder/. Alle kildene står i live/bilder.html. */\n\'use strict\';\nconst FOTO=' + json.dumps({k: v[4] for k, v in KILDE.items()}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+rad = lambda k, v: f'<li><img src="bilder/{k}.webp" alt="" loading="lazy" width="96" height="72"><div><a href="{html.escape(v[6])}" rel="noopener">{html.escape(v[5]) or "Uten tittel"}</a><br>{html.escape(v[4])}{", utsnitt" if v[2] else ""}{", delvis uskarpt" if v[3] else ""}</div></li>'
+(ROOT / 'live/bilder.html').write_text((H / 'bilder.mal.html').read_text(encoding='utf-8').replace('__LISTE__', '\n'.join(rad(k, v) for k, v in sorted(KILDE.items(), key=lambda x: x[1][4].lower()))).replace('__ANTALL__', str(len(KILDE))), encoding='utf-8')
 (ROOT / 'live/flagg.js').write_text('/* Laget av tools/quiz/bygg.py fra tools/quiz/flagg.py. FLAGG(kode) gir flagget som svg. */\n\'use strict\';\nconst FLAGG=(F=>k=>F[k]?`<svg class="flagg" viewBox="0 0 60 40" role="img" aria-label="Et flagg">${F[k]}</svg>`:\'\')(' + json.dumps({f[0]: f[3] for f in FLAGG}, separators=(',', ':')) + ');\n', encoding='utf-8')
 (ROOT / 'live/quizbank.js').write_text('/* Laget av tools/quiz/bygg.py */\nconst QBANK=' + json.dumps(ut, ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,r,w,l,e,g])=>({c,q,r,w,l,e,g}));\n', encoding='utf-8')
 print(len(ut), 'flervalgsspørsmål', Counter(u[0] for u in ut).most_common()); print('nivå', Counter(u[4] for u in ut))
