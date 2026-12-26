@@ -195,7 +195,7 @@ addEventListener('pointermove', rort); addEventListener('focusin', rort); docume
 $('#kn').onclick = e => { const b = e.target.closest('button'), k = b?.dataset.k; if (!k) return; if (e.detail) b.blur(); if (k === 'spill') Bytt.vindu(); else if (k === 'inn') { panel(); $('#inn').showModal() } else if (k === 'full') document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); else if (k === 'lyd') { kommando('lyd', L.paa && paaFor ? '0' : '1'); setTimeout(knapper, 250) } else spor(k) };
 let paaFor = false; for (const e of ['pointerdown', 'keydown']) $('#kn').addEventListener(e, () => paaFor = L.klar, true); // første trykk vekker lyden, og skal ikke slå den av
 /* Rolig musikk før og etter runden, og musikk som bygger seg opp mens tiden går. Stille mens svaret vises. */
-const musikk = () => L.musikk(G.ph === 'ask' ? G.pause ? null : 'spill' : G.ph === 'reveal' ? null : 'lobby', () => G.fri ? 0 : 1 - (dl - N.tid()) / 1000 / tt());
+const musikk = () => L.musikk(G.ph === 'ask' ? G.pause ? null : 'spill' : G.ph === 'reveal' ? null : 'lobby', () => G.fri ? 0 : 1 - (dl - N.tid()) / 1000 / tt(), () => G.ph === 'ask' && !G.fri ? (dl - N.tid()) / 1000 : null);
 /* Nettleseren på en PC spiller ikke lyd før noen har klikket. Tipset står på forsiden til lyden er i gang */
 let varKlar = false; const lydtips = () => { const t = $('#lydtips'); if (t) t.hidden = !L.paa || L.klar || performance.now() < 2500; if (varKlar !== L.klar) { varKlar = L.klar; knapper() } };
 /* Nålen og tallet leter seg fram til svaret sammen, og først da kommer poengene og forklaringen */
@@ -235,7 +235,7 @@ function vis() { knapper(); musikk();
 }
 /* Lange tekster og tidslinjer krympes litt, så alt får plass */
 function passe(e) { const m = M.getBoundingClientRect(), for_stor = () => e.scrollWidth > e.clientWidth || [...e.children].some(c => { const r = c.getBoundingClientRect(); return r.bottom > m.bottom + 10 || r.top < m.top - 4 }); for (let z = .95; z >= .6 && for_stor(); z -= .05) for (const c of e.children) c.style.zoom = z }
-function klokke() { const u = $('#ur'); if (!u || G.pause) return; const v = Math.max(0, dl - N.tid()), s = Math.min(tt(), Math.ceil(v / 1000)); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / tt())})` }
+function klokke() { const u = $('#ur'); if (!u || G.pause) return; const v = Math.max(0, dl - N.tid()), s = Math.min(tt(), Math.ceil(v / 1000)); clearTimeout(klokke.n); if (v) klokke.n = setTimeout(klokke, v % 1000 + 2); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / tt())})` }
 let alleT = 0; // når alle hadde svart
 setInterval(() => { if (!G) return; lydtips(); if (Vekk.rydd()) { styrer(); send(); gem(); if (G.ph === 'ask') svart(); else vis() } if (styrer()) { send(); if (G.ph !== 'ask') vis() } if (G.ph !== 'ask' || G.pause || nede) return; klokke();
   const L = Object.entries(G.pl), her = L.filter(([u]) => paa(u)); // ferdig når alle som er til stede har svart og har hatt to sekunder til å angre, eller 1,2 s etter at tiden er ute
