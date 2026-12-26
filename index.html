@@ -862,12 +862,30 @@ body:not([data-view=willy])>#fw{display:none}
 #wiSetOv .card{max-height:100%;overflow:auto}
 .tile .pic.wipic{display:block;background:#C9C1B3}
 
+/* ---- Felles: hjelpekort og kategorier på forsiden ---- */
+.hjknapp{display:block;width:100%;min-height:48px;margin:0 0 14px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
+.ov .card{max-height:100%;overflow:auto}
+.ov .card .set+.hjknapp{margin-top:4px}
+.hjelp .hjhode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:18px}
+.hjelp .hjhode h2{margin-bottom:4px}
+.hjelp .hjhode p{margin:0;color:var(--ink);line-height:1.35}
+.hjelp .hjbilde .tile{display:block;padding:0}
+.hjelp ol{list-style:none;counter-reset:p;margin:0 0 20px;padding:0;display:grid;gap:12px}
+.hjelp li{counter-increment:p;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;color:#CFCFC8;font-size:15px;line-height:1.4}
+.hjelp li::before{content:counter(p);width:24px;height:24px;border-radius:50%;border:1px solid var(--ember);color:var(--ember);font-size:13px;font-weight:600;display:grid;place-items:center}
+.hjelp li b{color:var(--ink);font-weight:600}
+#hub .filter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;width:auto;max-width:100vw;flex:none;margin-inline:-16px;padding:3px 16px}
+.filter::-webkit-scrollbar{display:none}
+.filter button{flex:1 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--edge);background:transparent;color:#CFCFC8;font:600 14px/1 Inter,system-ui,sans-serif;white-space:nowrap}
+.filter button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#111}
+#hub .skjul{display:none}
+
 /* ---- ForgeSlide (slide bars sideways, full rows melt, a new row pushes up) ---- */
 body:not([data-view=slide])>#fsl{display:none}
 #fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100vh - 210px) / 1.25),540px));height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 @supports(height:100dvh){#fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100dvh - 210px) / 1.25),540px))}}
 #fsl>*{width:var(--sw)}
-#fsl .slbar{margin-top:auto}
+#fsl .slbar{margin-top:auto}#fsl .fbmsg{margin-bottom:auto}
 #slHint{border-color:var(--edge)}
 #slHint:disabled{opacity:.4}
 /* the board: one surface with thin grid lines, 8 columns by 10 rows */
@@ -1166,63 +1184,63 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
   <div class="tiles">
-    <button type="button" class="tile" data-go="duko" data-v="1.45">
+    <button type="button" class="tile" data-go="duko" data-v="1.82" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
       <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene. Én i hver rad, kolonne og farge, og de rører aldri hverandre.</p><span class="st" id="stDuko"></span></span>
     </button>
-    <button type="button" class="tile" data-go="blast" data-v="1.22">
+    <button type="button" class="tile" data-go="blast" data-v="1.82" data-kat="hjerne">
       <span class="pic" id="picBlast" style="grid-template-columns:repeat(5,1fr)"></span>
       <span><h2>Forge<b>Blast</b></h2><p>Dra brikker inn på brettet. Fulle rader og kolonner smelter bort. Lad hammeren og slå deg fri.</p><span class="st" id="stBlast"></span></span>
     </button>
-        <button type="button" class="tile" data-go="place" data-v="1.22">
+        <button type="button" class="tile" data-go="place" data-v="1.82" data-kat="hjerne">
       <span class="pic fpic" id="picPlace" style="grid-template-columns:repeat(5,1fr)"></span>
       <span><h2>Forge<b>Placement</b></h2><p>Snu og speil brikkene til de fyller rammen helt. Hver oppgave har en løsning.</p><span class="st" id="stPlace"></span></span>
     </button>
-    <button type="button" class="tile" data-go="shapes" data-v="1.22">
+    <button type="button" class="tile" data-go="shapes" data-v="1.82" data-barn data-kat="hjerne">
       <span class="pic fspic" id="picShapes"></span>
       <span><h2>Forge<b>Shapes</b></h2><p>Sju klassiske brikker. Snu og legg dem så de fyller figuren helt.</p><span class="st" id="stShapes"></span></span>
     </button>
-    <button type="button" class="tile" data-go="yatzy" data-v="1.22">
+    <button type="button" class="tile" data-go="yatzy" data-v="1.82" data-kat="kort">
       <span class="pic fypic" id="picYatzy"></span>
       <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger. Ta brikker for ubrukte kast, eller spill rett ned.</p><span class="st" id="stYatzy"></span></span>
     </button>
-    <button type="button" class="tile" data-go="sol" data-v="1.22">
+    <button type="button" class="tile" data-go="sol" data-v="1.82" data-kat="kort">
       <span class="pic sopic" id="picSol"></span>
       <span><h2>Forge<b>Solitaire</b></h2><p>Klassisk kabal. Bygg fire bunker fra ess til konge.</p><span class="st" id="stSol"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rummy" data-v="1.21">
+    <button type="button" class="tile" data-go="rummy" data-v="1.82" data-kat="kort">
       <span class="pic frpic" id="picRummy"></span>
       <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Legg ut serier og like kort, legg på hos andre, først til 500.</p><span class="st" id="stRummy"></span></span>
     </button>
-    <button type="button" class="tile" data-go="assembly" data-v="1.29">
+    <button type="button" class="tile" data-go="assembly" data-v="1.82" data-barn>
       <span class="pic fapic" id="picAssembly"></span>
       <span><h2>Forge<b>Assembly</b></h2><p>Bygg en bil, en TV, en PC og mye mer, del for del. Lær hva delene heter og hva de gjør.</p><span class="st" id="stAssembly"></span></span>
     </button>
-    <button type="button" class="tile" data-go="puzzle" data-v="1.48">
+    <button type="button" class="tile" data-go="puzzle" data-v="1.82" data-barn>
       <span class="pic pzpic" id="picPuzzle"></span>
       <span><h2>Forge<b>Puzzle</b></h2><p>Puslespill med maskiner. Dra brikkene på plass til bildet er helt.</p><span class="st" id="stPuzzle"></span></span>
     </button>
-    <button type="button" class="tile" data-go="art" data-v="1.31">
+    <button type="button" class="tile" data-go="art" data-v="1.82" data-barn>
       <span class="pic arpic" id="picArt"></span>
       <span><h2>Forge<b>Art</b></h2><p>Mal etter tall. Velg en farge og fyll rutene med samme tall til tegningen er ferdig.</p><span class="st" id="stArt"></span></span>
     </button>
-    <button type="button" class="tile" data-go="search" data-v="1.47">
+    <button type="button" class="tile" data-go="search" data-v="1.82" data-barn>
       <span class="pic srpic" id="picSearch"></span>
       <span><h2>Forge<b>Search</b></h2><p>Et travelt bilde fullt av ting. Finn alt som står nederst. Nye bilder hver gang.</p><span class="st" id="stSearch"></span></span>
     </button>
-    <button type="button" class="tile" data-go="willy" data-v="1.69">
+    <button type="button" class="tile" data-go="willy" data-v="1.82" data-barn>
       <span class="pic wipic" id="picWilly"></span>
       <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.81">
+    <button type="button" class="tile" data-go="hammer" data-v="1.81" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
     </button>
-    <button type="button" class="tile" data-go="slide" data-v="1.40">
+    <button type="button" class="tile" data-go="slide" data-v="1.82" data-kat="hjerne action">
       <span class="pic slpic" id="picSlide"></span>
       <span><h2>Forge<b>Slide</b></h2><p>Skyv barrene sideveis og la dem falle. Fulle rader smelter bort, og en ny rad presser seg opp nedenfra.</p><span class="st" id="stSlide"></span></span>
     </button>
-    <button type="button" class="tile" data-go="water" data-v="1.46">
+    <button type="button" class="tile" data-go="water" data-v="1.82" data-kat="hjerne">
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
@@ -1239,7 +1257,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.81 · 26.12.2026 03:01</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.82 · 26.12.2026 03:03</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1921,9 +1939,14 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 
 <div class="ov" id="slEndOv" hidden>
   <div class="card">
-    <h2>Smia er full</h2>
-    <p>Stabelen nådde toppen.</p>
+    <h2 id="slEndTitle">Smia er full</h2>
+    <p id="slEndText">Stabelen nådde toppen.</p>
     <div class="big" id="slEndStats"></div>
+    <div class="endlvl">
+      <div class="set stl">Neste nivå</div>
+      <input type="range" id="slEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="slEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
     <div class="row">
       <button type="button" data-home>Meny</button>
       <button type="button" class="pri" id="slAgain">Ny runde</button>
@@ -1935,6 +1958,10 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   <div class="card">
     <h2>Innstillinger</h2>
     <label class="set" for="slVib">Vibrasjon<input type="checkbox" class="sw" id="slVib" checked></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="slLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="slTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <p class="note" id="slLvlNote"></p>
     <div class="row">
       <button type="button" id="slNewBtn">Ny runde</button>
       <button type="button" class="pri" id="slSetDone">Ferdig</button>
@@ -2145,6 +2172,140 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     </div>
   </div>
 </div>
+
+<div class="ov" id="hjelpSetOv" hidden>
+  <div class="card hjelp" role="dialog" aria-modal="true" aria-labelledby="hjelpTittel">
+    <div class="hjhode"><span class="hjbilde" id="hjelpBilde"></span><div><h2 id="hjelpTittel"></h2><p id="hjelpInn"></p></div></div>
+    <ol id="hjelpPkt"></ol>
+    <div class="row"><button type="button" class="pri" id="hjelpOk">Spill</button></div>
+  </div>
+</div>
+
+<script>
+// ---- Felles for enspillerspillene: lyd, «Slik spiller du» og tilfeldig nivå ----
+// forgeSound.play(kind): short synthesised sounds, no files. localStorage forgegames.sound: '0' = off, anything else = on (all games).
+// The switch is added to every settings card that has a vibration switch; changing it sends the window event 'forgesound'.
+// forgeHelp: rules per game, opened from the settings card, and once by itself for a player who has never opened that game.
+{
+const $=id=>document.getElementById(id);
+const KEY='forgegames.sound',SEEN='forgegames.hjelp';
+const get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+
+// ---------- sound ----------
+let ctx=null,ut=null,stoy=null;const sist={};
+const on=()=>get(KEY)!=='0';
+function start(){
+  if(ctx)return ctx;
+  const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;
+  try{ctx=new A({latencyHint:'interactive'})}catch(e){return null}
+  const c=ctx.createDynamicsCompressor();c.threshold.value=-16;c.ratio.value=5;c.connect(ctx.destination);
+  ut=ctx.createGain();ut.gain.value=.55;ut.connect(c);
+  stoy=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);const d=stoy.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+  return ctx;
+}
+// one note: f Hz, at t s, d s long, g loud, f2 = glide to
+function tone(f,t,d,g,type,f2){
+  const o=ctx.createOscillator(),v=ctx.createGain(),t0=ctx.currentTime+t;
+  o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);
+  v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+.004);v.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  o.connect(v).connect(ut);o.start(t0);o.stop(t0+d+.02);
+}
+// filtered noise: fc centre, q narrowness, fc2 = glide to, a = attack
+function sus(t,d,fc,q,g,fc2,a){
+  const s=ctx.createBufferSource(),b=ctx.createBiquadFilter(),v=ctx.createGain(),t0=ctx.currentTime+t;
+  s.buffer=stoy;s.loop=true;b.type='bandpass';b.Q.value=q;b.frequency.setValueAtTime(fc,t0);if(fc2)b.frequency.exponentialRampToValueAtTime(fc2,t0+d);
+  v.gain.setValueAtTime(.0001,t0);v.gain.exponentialRampToValueAtTime(g,t0+(a||.002));v.gain.exponentialRampToValueAtTime(.0001,t0+d);
+  s.connect(b).connect(v).connect(ut);s.start(t0,Math.random()*.5);s.stop(t0+d+.02);
+}
+// struck metal: the partials of a free bar, high ones die first
+const metall=(f,t,d,g)=>[[1,1,1],[2.76,.5,.6],[5.4,.26,.35],[8.93,.12,.2]].forEach(([m,a,l])=>f*m<13000&&tone(f*m,t,d*l,g*a));
+const SKALA=[523,587,659,784,880,1047,1175,1319]; // C major pentatonic, upwards
+let trinn=0,trinnT=0;
+const LYD={
+  tick(){sus(0,.022,3200,1.2,.09)},
+  loft(){tone(420,0,.05,.07,'triangle',620)},
+  legg(){tone(190,0,.09,.3,'sine',95);sus(0,.03,1500,.8,.16)},
+  kryss(){sus(0,.035,2100,1.6,.13)},
+  snu(){sus(0,.07,900,1,.1,2200,.02)},
+  ambolt(){sus(0,.02,2600,.7,.3);metall(880,0,.7,.2);tone(150,0,.08,.22,'sine',80)},
+  // cleared lines: each one after the other within a few seconds climbs the scale
+  rydd(n){const no=performance.now();trinn=no-trinnT<6000?Math.min(trinn+1,5):0;trinnT=no;
+    sus(0,.28,700,.7,.14,3600,.05);for(let i=0;i<Math.min(4,(n||1)+1);i++)metall(SKALA[Math.min(7,trinn+i)],.03+i*.055,.5,.13)},
+  smell(){tone(120,0,.22,.5,'sine',42);sus(0,.2,420,.6,.4,140);metall(620,0,.5,.12)},
+  fant(){metall(784,0,.35,.13);metall(1175,.08,.5,.14)},
+  ferdig(){[0,2,3].forEach((k,i)=>metall(SKALA[k],i*.07,.5,.12))},
+  feil(){tone(185,0,.13,.2,'triangle',160);tone(139,.1,.2,.2,'triangle',120)},
+  nei(){tone(170,0,.09,.16,'triangle',140)},
+  kort(){sus(0,.07,2600,.7,.17,1300,.012)},
+  bunke(){for(let i=0;i<3;i++)sus(i*.045,.05,2400,.7,.12,1400,.008)},
+  terning(){for(let i=0;i<9;i++){const t=i*.032+Math.random()*.03;tone(700+Math.random()*700,t,.035,.1*(1-i*.07),'triangle');sus(t,.02,2600,1,.12*(1-i*.07))}},
+  hell(){sus(0,.34,520,2.4,.17,1250,.05);for(let i=0;i<5;i++)tone(380+i*75+Math.random()*60,.03+i*.055,.05,.05,'sine',560+i*95)},
+  mal(){tone(620+Math.random()*160,0,.05,.09,'sine',820)},
+  vinn(){[0,2,3,5].forEach((k,i)=>metall(SKALA[k],i*.11,.7,.14));[0,2,3].forEach(k=>metall(SKALA[k],.5,1.3,.08))},
+  tap(){[392,330,262].forEach((f,i)=>tone(f,i*.16,.32,.13,'triangle'))},
+};
+const RO={tick:28,mal:45,kryss:28,loft:40}; // fast repeats of these are thinned out
+function play(k,n){
+  if(!LYD[k]||!on()||document.hidden)return;
+  const no=performance.now();if(no-(sist[k]||-1e9)<(RO[k]||12))return;sist[k]=no;
+  if(!start())return;
+  const go=()=>{try{LYD[k](n)}catch(e){}};
+  if(ctx.state=='running')go();else ctx.resume().then(()=>{if(performance.now()-no<250)go()},()=>{});
+}
+document.addEventListener('visibilitychange',()=>{if(ctx)document.hidden?ctx.suspend().catch(()=>{}):on()&&ctx.resume().catch(()=>{})});
+window.forgeSound={play,on,set(v){set(KEY,v?'1':'0');document.querySelectorAll('[data-lyd]').forEach(i=>i.checked=!!v);dispatchEvent(new Event('forgesound'));if(v)play('fant')},kinds:Object.keys(LYD)};
+
+// ---------- rules ----------
+// go: [saved keys that mean the player already knows the game, short intro, points]
+const H={
+  duko:[['forgeduko.v1'],'Finn alle amboltene som er gjemt på brettet.',['Det er <b>én ambolt</b> i hver rad, i hver kolonne og i hvert fargefelt.','To ambolter rører aldri hverandre, heller ikke på skrå.','<b>Trykk</b> på en rute for å krysse den ut. Dra for å krysse ut flere.','<b>Trykk to ganger</b> for å sette en ambolt. Tre feil, og ilden slukker.']],
+  blast:[['forgeblast.v1'],'Fyll rader og kolonner så de smelter bort.',['<b>Dra</b> en brikke inn på brettet. Du får tre nye når alle er lagt.','En full rad eller kolonne smelter og gir poeng.','Rydder du flere trekk på rad, øker <b>gløden</b>, og poengene ganges opp.','Linjer lader <b>hammeren</b>. Full hammer knuser en rute og de fire rundt.']],
+  place:[['forgeplacement.v1'],'Fyll den gule rammen helt med brikkene.',['<b>Dra</b> en brikke inn i rammen.','<b>Trykk</b> på en brikke for å snu den.','Alle brikkene skal brukes, og ingen ruter skal stå tomme.']],
+  shapes:[['forgeshapes.v1'],'Legg de sju brikkene så de fyller figuren.',['<b>Dra</b> en brikke inn i figuren. Den smetter på plass når den passer.','<b>Trykk</b> på en brikke for å snu den.','Alle sju brikkene skal med, uten å ligge oppå hverandre.']],
+  sol:[['forgesolitaire.v1','forgesol.v1'],'Flytt alle kortene opp i fire bunker, fra ess til konge.',['I kolonnene legger du kortene <b>nedover</b>, annenhver rød og svart.','<b>Trykk</b> på et kort, så går det dit det passer. Du kan også dra det.','Trykk på bunken øverst til venstre for å få nye kort.','Bare en konge kan ligge i en tom kolonne.']],
+  rummy:[['forgerummy.v1'],'Bli først til 500 poeng.',['<b>Trekk</b> fra bunken, eller ta fra kastebunken hvis du kan legge ut kortet med en gang.','<b>Legg ut</b> tre eller flere like, eller en serie på tre eller flere i samme sort.','Du kan også legge kort på det som ligger på bordet.','Avslutt turen med å <b>kaste</b> ett kort. Kortene du sitter igjen med, trekkes fra.']],
+  slide:[['forgeslide.v1'],'Hold stabelen nede så lenge du kan.',['<b>Dra</b> en barre sideveis. Alt faller ned i hullene.','En full rad smelter bort. Smelter flere rett etter hverandre, får du mer.','Etter hvert trekk presser en ny rad seg opp. Stripen under brettet viser den neste.','Når stabelen til toppen, er runden over.']],
+  water:[['forgewater.v1'],'Samle hver farge i sitt eget rør.',['<b>Trykk</b> på et rør for å løfte det, og så på røret du vil helle i.','Du kan bare helle på samme farge eller i et tomt rør.','Står du fast, kan du angre så mye du vil, eller ta ett ekstra rør.','Ligner fargene på hverandre? Slå på tegn på fargene i innstillingene.']],
+  art:[['forgeart.cur'],'Mal tegningen, tall for tall.',['Velg en <b>farge</b> nederst.','<b>Trykk eller dra</b> over rutene med samme tall.','Bruk to fingre for å gå nærmere og flytte bildet.','<b>Finn</b> viser en rute som mangler. <b>Bøtte</b> fyller en hel flekk.']],
+  puzzle:[['forgepuzzle.v1'],'Legg brikkene så bildet blir helt.',['<b>Dra</b> en brikke opp på bildet. Den sitter når den ligger riktig.','<b>Kanter</b> viser bare kantbrikkene. Det er lurt å begynne med dem.','Flere brikker ligger lenger ned. Dra i bunken for å se dem.']],
+  search:[['forgesearch.v1'],'Finn tingene som vises nederst.',['Tallet viser hvor mange du skal finne.','<b>Trykk</b> på en ting i bildet når du ser den.','Bruk to fingre for å gå nærmere.','Trykk på en ting nederst for å se hva den heter.']],
+};
+// a new game registers its own card: forgeHelp.add('march',['forgemarch.v1'],'Kort innledning.',['Punkt','Punkt']) before it saves anything,
+// and marks its settings card with data-hjelp="march" to get the button there
+const kjent=new Set((get(SEEN)||'').split(',').filter(Boolean));
+const lagre=()=>set(SEEN,[...kjent].join(','));
+// first run with this list: games with saved play are known already (ForgeDuko saves a board at start, so later the list alone decides)
+if(get(SEEN)===null){for(const v in H)if(H[v][0].some(k=>get(k)!==null))kjent.add(v);lagre()}
+function aapne(v){
+  const h=H[v],t=document.querySelector(`#hub [data-go="${v}"]`);if(!h||!t)return;
+  $('hjelpTittel').innerHTML=t.querySelector('h2').textContent;$('hjelpInn').textContent=h[1];
+  $('hjelpPkt').innerHTML=h[2].map(p=>`<li><span>${p}</span></li>`).join('');
+  const b=$('hjelpBilde'),src=t.querySelector('.pic');b.replaceChildren();
+  if(src){const k=src.cloneNode(true),a=src.querySelectorAll('canvas');k.removeAttribute('id');k.querySelectorAll('canvas').forEach((c,i)=>{c.getContext('2d').drawImage(a[i],0,0)});const w=document.createElement('span');w.className='tile';w.append(k);b.append(w)}
+  $('hjelpSetOv').hidden=false;$('hjelpOk').focus({preventScroll:true});
+}
+const lukk=()=>{$('hjelpSetOv').hidden=true};
+$('hjelpOk').onclick=lukk;
+$('hjelpSetOv').onclick=e=>{if(e.target==$('hjelpSetOv'))lukk()};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!$('hjelpSetOv').hidden){e.stopImmediatePropagation();lukk()}},true);
+window.forgeHelp={open:aapne,add(v,keys,inn,pkt){H[v]=[keys,inn,pkt];if(keys.some(k=>get(k)!==null))kjent.add(v)},has:v=>!!H[v],isOpen:()=>!$('hjelpSetOv').hidden,
+  first(v){if(!H[v]||kjent.has(v))return;kjent.add(v);lagre();aapne(v)}};
+
+// ---------- the same rows in every settings card ----------
+const KORT={setOv:'duko',fbSetOv:'blast',fpSetOv:'place',fsSetOv:'shapes',soSetOv:'sol',frSetOv:'rummy',slSetOv:'slide',wtSetOv:'water',arSetOv:'art',pzSetOv:'puzzle',srSetOv:'search'};
+for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){
+  const vib=[...ov.querySelectorAll('input.sw')].find(i=>/vib/i.test(i.id));if(!vib||ov.querySelector('[data-lyd]'))continue;
+  const r=document.createElement('label');r.className='set';r.innerHTML='Lyd<input type="checkbox" class="sw" data-lyd>';
+  const i=r.firstElementChild;i.checked=on();i.onchange=()=>window.forgeSound.set(i.checked);vib.closest('.set').before(r);
+  const v=ov.dataset.hjelp||KORT[ov.id];
+  if(v){const b=document.createElement('button');b.type='button';b.className='hjknapp';b.textContent='Slik spiller du';b.onclick=()=>{ov.hidden=true;aapne(v)};ov.querySelector('.card>.row:last-child').before(b)}
+}
+
+// ---------- next level ----------
+// Random level for Neste. In the children's games it stays on Lett and Middels, unless the round just played was harder.
+window.forgeRandom=(go,lv)=>document.querySelector(`#hub [data-go="${go}"][data-barn]`)?Math.random()*(Math.max(1,+lv||0)+1)|0:Math.random()*4|0;
+}
+</script>
 
 <script>
 const Engine=(()=>{
@@ -2375,7 +2536,7 @@ window.rollNum=(el,to)=>{const from=+(el.dataset.n??el.textContent)||0;el.datase
   const t0=performance.now(),f=t=>{const p=Math.min(1,(t-t0)/MOTION.slow);el.textContent=Math.round(from+(to-from)*(1-(1-p)**3));if(p<1)el._roll=requestAnimationFrame(f)};el._roll=requestAnimationFrame(f)};
 let vib=true;try{vib=localStorage.getItem('forgeduko.vib')!=='0'}catch(e){}
 let auto=true;try{auto=localStorage.getItem('forgeduko.auto')!=='0'}catch(e){}
-const buzz=p=>{if(!vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(!vib)return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 let S=null,P=null,undo=[],hint=null,bad=-1,busy=false,drag=null;
 const board=$('board');
 const fmt=s=>{const h=s/3600|0,m=(s/60|0)%60,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
@@ -2412,12 +2573,12 @@ function render(){
   $('time').textContent=fmt(S.time);
 }
 function forgeFx(i){
-  if(!motion){buzz(22);return}
+  if(!motion){buzz(22,'ambolt');return}
   const el=board.children[i],fx=document.createElement('div');
   fx.className='fx';
   Object.assign(fx.style,{left:el.offsetLeft+'px',top:el.offsetTop+'px',width:el.offsetWidth+'px',height:el.offsetHeight+'px'});
   fx.innerHTML=HAMMER;board.appendChild(fx);
-  buzz(22);
+  buzz(22,'ambolt');
   setTimeout(()=>fx.remove(),MOTION.base);
 }
 function newGame(lvl){
@@ -2444,7 +2605,7 @@ function placeAnvil(i){
     }
     if(S.m.filter(v=>v==2).length==S.N){S.over=2;setTimeout(showEnd,600)}
   }else{
-    S.lives--;S.miss++;bad=i;S.m[i]=1;buzz([40,50,40]);
+    S.lives--;S.miss++;bad=i;S.m[i]=1;buzz([40,50,40],'feil');
     setTimeout(()=>{bad=-1;render()},700);
     if(S.lives<=0){S.over=1;setTimeout(showEnd,800)}
   }
@@ -2457,7 +2618,7 @@ function tap(i){
   lastTap=dbl?{i:-1,t:0}:{i,t:now};
   clearHint();
   if(dbl)placeAnvil(i);
-  else{snap();S.m[i]=S.m[i]?0:1;buzz(8)}
+  else{snap();S.m[i]=S.m[i]?0:1;buzz(8,'kryss')}
   save();render();
 }
 const cellAt=e=>{const el=document.elementFromPoint(e.clientX,e.clientY);const c=el&&el.closest('.cell');return c&&board.contains(c)?+c.dataset.i:-1};
@@ -2475,7 +2636,7 @@ board.addEventListener('pointermove',e=>{
   if(!drag.moved){if(i==drag.start)return;drag.moved=true;snap();clearHint();paint(drag.start)}
   press(i);paint(i);
 });
-function paint(i){if(S.m[i]!=2&&S.m[i]!=drag.mode){S.m[i]=drag.mode;buzz(drag.mode?6:4);render()}}
+function paint(i){if(S.m[i]!=2&&S.m[i]!=drag.mode){S.m[i]=drag.mode;buzz(drag.mode?6:4,'kryss');render()}}
 addEventListener('pointerup',()=>{press(-1);if(!drag)return;const d=drag;drag=null;if(d.moved)save();else tap(d.start)});
 addEventListener('pointercancel',()=>{press(-1);if(drag&&drag.moved)save();drag=null});
 
@@ -2506,6 +2667,7 @@ function showEnd(){
   // Bjørn 2026-12-16: pick the next level right on the finish card, then Neste
   $('dukoLvlBox').hidden=!won;$('endAlt').hidden=won;$('endMain').textContent=won?'Neste':'Nytt brett';
   $('dukoEndLvl').value=S.lvl;$('dukoLvlBox').classList.add('rnd');syncEndLvl();
+  if($('endOv').hidden&&document.body.dataset.view=='duko')window.forgeSound?.play(won?'vinn':'tap');
   $('endOv').hidden=false;
 }
 // Forge Games: coming back to a finished board shows its finish card again (it has the home button)
@@ -2542,7 +2704,7 @@ addEventListener('keydown',e=>{
 
 let tick=0;
 setInterval(()=>{
-  if(!S||S.over||busy||document.hidden||ovOpen()||document.body.dataset.view!='duko')return;
+  if(!S||S.over||busy||document.hidden||window.forgeHelp?.isOpen()||ovOpen()||document.body.dataset.view!='duko')return;
   S.time++;$('time').textContent=fmt(S.time);
   if(++tick%5==0)save();
 },1000);
@@ -3009,7 +3171,7 @@ const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4
 const FLAME=f=>`<svg viewBox="0 0 24 26"><path d="M12 2c1 4 6 7 6 13a6 6 0 0 1-12 0c0-3 2-5 3-7 0 2 1 3 2 3 0-4-1-6 1-9Z" fill="${f?'#F9A800':'none'}" stroke="${f?'#F9A800':'#444'}" stroke-width="2" stroke-linejoin="round"/></svg>`;
 const HAMMER='<svg class="hammer" viewBox="0 0 24 24"><g fill="#111" stroke="#F9A800" stroke-width=".9"><rect x="10.6" y="6" width="2.8" height="16" rx="1.4"/><path d="M5 2.2h12.5a1 1 0 0 1 1 1V7a1 1 0 0 1-1 1H5Z"/><rect x="2.5" y="1.6" width="3.4" height="7" rx=".9"/></g></svg>';
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 
 // Piece families: pattern, weight, include mirror images
 const FAM=[['X',2],['XX',3],['XXX',4],['XXXX',3],['XXXXX',2],['XX/XX',4],['XXX/XXX/XXX',1.4],['XXX/XXX',2.2],
@@ -3153,8 +3315,8 @@ function place(i,r,c){
       const l=FS.list,n=l[(l.findIndex(s=>s.id==FS.get())+1)%l.length];FS.set(n.id);
       if(motion){board.classList.remove('swap');void board.offsetWidth;board.classList.add('swap')}},motion?MOTION.slow:0)}
     toast('+'+(gain+(clean?300:0)),clean?'Blankt brett!':f.n>1?f.n+' linjer'+(S.heat>1?' · glød ×'+S.heat:''):S.heat>1?'Glød ×'+S.heat:'');
-    buzz(f.n>1?[18,40,26]:22);
-  }else{S.heat=Math.max(0,S.heat-1);buzz(8)}
+    buzz(f.n>1?[18,40,26]:22,'legg');window.forgeSound?.play('rydd',f.n);
+  }else{S.heat=Math.max(0,S.heat-1);buzz(8,'legg')}
   S.score+=pts;
   if(S.t.every(x=>!x))deal();
   after();
@@ -3169,7 +3331,7 @@ function showEnd(){
   $('fbEndTitle').textContent=rec?'Ny rekord!':'Fullt i smia';
   $('fbEndText').textContent='Ingen av brikkene får plass.';
   $('fbEndStats').innerHTML=`<div>Poeng<b>${S.score}</b></div><div>Rekord<b>${best}</b></div><div>Brikker<b>${S.n}</b></div>`;
-  $('fbEndOv').hidden=false;buzz([30,60,30]);
+  $('fbEndOv').hidden=false;buzz([30,60,30],rec?'vinn':'tap');
 }
 
 function smash(i){
@@ -3178,7 +3340,7 @@ function smash(i){
   if(motion){const el=cells[i],fx=document.createElement('div');fx.className='fx';fx.style.cssText=`left:${el.offsetLeft}px;top:${el.offsetTop}px;width:${el.offsetWidth}px;height:${el.offsetHeight}px`;fx.innerHTML=HAMMER;board.appendChild(fx);setTimeout(()=>fx.remove(),MOTION.base)}
   vanish(list.map(j=>[j,S.g[j]]),[],[]);
   for(const j of list)S.g[j]=-1;
-  S.ch=0;armed=false;buzz([12,30,40]);after();
+  S.ch=0;armed=false;buzz([12,30,40],'smell');after();
 }
 
 // ---- drag ----
@@ -3194,7 +3356,7 @@ function startDrag(e){
   sl.classList.add('lift');
   drag={i,el,s,w:s.wd*st,h:s.h*st,lift:e.pointerType=='mouse'?0:Math.max(cs*1.1,46),id:e.pointerId,x0:e.clientX,y0:e.clientY,br:board.getBoundingClientRect(),bl:board.clientLeft,bt:board.clientTop,st};
   try{tray.setPointerCapture(e.pointerId)}catch(_){}
-  buzz(5);moveDrag(e);
+  buzz(5,'loft');moveDrag(e);
 }
 function moveDrag(e){
   if(!drag||e.pointerId!==drag.id)return;
@@ -3390,7 +3552,7 @@ const mirrorOn=()=>{try{return localStorage.getItem(MKEY)==='1'}catch(e){return 
 const canFlip=()=>!!(S&&S.mirror);
 const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA','#B98E6E','#8A94A3'];
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const{norm,rot,flip}=FPE;
 const stage=$('fpStage'),board=$('fpBoard'),tray=$('fpTray');
 let S=null,cs=40,m=20,sel=-1,drag=null,ghost=null,hint=null,timer=0,solvedN={};
@@ -3450,14 +3612,14 @@ function draw(spin=-1){
   $('fpFlip').hidden=!canFlip();
 }
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-function tick(){if(document.body.dataset.view!='place'||document.hidden||ovOpen())return;if(S&&!S.done){S.ms+=1000;$('fpTime').textContent=fmt(S.ms)}}
+function tick(){if(document.body.dataset.view!='place'||document.hidden||window.forgeHelp?.isOpen()||ovOpen())return;if(S&&!S.done){S.ms+=1000;$('fpTime').textContent=fmt(S.ms)}}
 
 // ---- moves ----
 function placeAt(i,o,r,c){const p=S.pcs[i];p.o=o;p.at=[r,c];sel=i;clearHint();check()}
 function toTray(i){S.pcs[i].at=null;sel=i;clearHint()}
 function turn(i,fn,pivot){ // rotate or flip; on the board it turns around the touched cell and stays if it fits
   const p=S.pcs[i],o2=fn(p.o);
-  if(!p.at){p.o=o2;sel=i;buzz(6);save();draw(i);return}
+  if(!p.at){p.o=o2;sel=i;buzz(6,'snu');save();draw(i);return}
   let r=p.at[0],c=p.at[1];
   if(pivot){ // keep the touched cell where it was
     const src=p.o.map(([a,b])=>[a,b]),moved=fn===rot?src.map(([a,b])=>[b,-a]):src.map(([a,b])=>[a,-b]);
@@ -3466,13 +3628,13 @@ function turn(i,fn,pivot){ // rotate or flip; on the board it turns around the t
     if(k>=0){r=p.at[0]+pivot[0]-(moved[k][0]-mr);c=p.at[1]+pivot[1]-(moved[k][1]-mc)}
   }
   for(const[dr,dc]of[[0,0],[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[-1,1],[1,-1],[1,1]])
-    if(fits(o2,r+dr,c+dc,i)){p.o=o2;p.at=[r+dr,c+dc];sel=i;buzz(6);clearHint();save();draw(i);return}
-  p.o=o2;toTray(i);buzz([6,30,6]);save();draw(i);
+    if(fits(o2,r+dr,c+dc,i)){p.o=o2;p.at=[r+dr,c+dc];sel=i;buzz(6,'snu');clearHint();save();draw(i);return}
+  p.o=o2;toTray(i);buzz([6,30,6],'snu');save();draw(i);
 }
 function check(){
   const g=occ();if(S.t.some((v,k)=>v&&g[k]<0))return;
   S.done=true;sel=-1;solvedN[S.lv]=(solvedN[S.lv]||0)+1;try{localStorage.setItem(STKEY,JSON.stringify(solvedN))}catch(e){}
-  save();buzz([20,50,30,50,60]);
+  save();buzz([20,50,30,50,60],'vinn');
   requestAnimationFrame(()=>{board.classList.add('won');setTimeout(()=>board.classList.remove('won'),MOTION.slow)});
   setTimeout(showWin,motion?MOTION.slow:0);
 }
@@ -3514,7 +3676,7 @@ function showHint(){
 }
 $('fpHintBtn').onclick=showHint;
 $('fpHintX').onclick=()=>{clearHint();draw()};
-$('fpHintDo').onclick=()=>{if(!hint)return;const h=hint;if(h.remove)toTray(h.i);else placeAt(h.i,h.o,h.r,h.c);buzz(14);save();draw()};
+$('fpHintDo').onclick=()=>{if(!hint)return;const h=hint;if(h.remove)toTray(h.i);else placeAt(h.i,h.o,h.r,h.c);buzz(14,'legg');save();draw()};
 $('fpFlip').onclick=()=>{if(!canFlip())return;if(sel<0||S.done){$('fpMsg').textContent='Trykk på en brikke først.';return}turn(sel,flip)};
 $('fpClear').onclick=()=>{if(S.done)return;S.pcs.forEach(p=>p.at=null);sel=-1;clearHint();buzz(10);save();draw()};
 
@@ -3538,7 +3700,7 @@ function move(e){
   const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
   if(!drag.live){if(dx*dx+dy*dy<64)return;
     drag.live=true;sel=drag.i;clearHint();
-    drag.el=pieceEl(drag.i,cs,'fpf');document.body.appendChild(drag.el);buzz(5);draw();}
+    drag.el=pieceEl(drag.i,cs,'fpf');document.body.appendChild(drag.el);buzz(5,'loft');draw();}
   const[h]=dims(S.pcs[drag.i].o);
   // grabbed point stays under the pointer; on touch the piece rides above the finger
   const lift=drag.touch?Math.max(cs*(h-drag.fy)+cs*.6,40):0;
@@ -3554,7 +3716,7 @@ function up(e){
   const d=drag,g=ghost;drag=null;ghost=null;
   if(!d.live){if(e.type=='pointerup')turn(d.i,rot,d.board?[d.a,d.b]:null);return}
   d.el.remove();
-  if(g&&e.type=='pointerup'){placeAt(d.i,g.o,g.r,g.c);buzz(12)}
+  if(g&&e.type=='pointerup'){placeAt(d.i,g.o,g.r,g.c);buzz(12,'legg')}
   else if(d.board){toTray(d.i);buzz(6)}
   save();draw();
 }
@@ -3578,7 +3740,7 @@ $('fpStart').onclick=()=>{closeOv();fresh()};
 $('fpEndLvl').oninput=()=>{$('fpLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
 $('fpLvlBox').querySelector('[data-rnd]').onclick=()=>{$('fpLvlBox').classList.add('rnd');buzz(4)};
 // Neste: a random level unless the player picked one on the card (Bjørn 2026-12-16)
-$('fpNext').onclick=()=>{const l=$('fpLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('fpEndLvl').value;try{localStorage.setItem(LVKEY,l)}catch(e){}closeOv();fresh(l)};
+$('fpNext').onclick=()=>{const l=$('fpLvlBox').classList.contains('rnd')?forgeRandom('place',S.lv):+$('fpEndLvl').value;try{localStorage.setItem(LVKEY,l)}catch(e){}closeOv();fresh(l)};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='place')return;
   if(e.key=='Escape'){if(!$('fpHint').hidden){clearHint();draw()}else closeOv()}
   else if((e.key=='r'||e.key=='R')&&sel>=0&&!ovOpen()&&!S.done)turn(sel,rot);
@@ -3715,7 +3877,7 @@ let T=null,sel=-1,drag=null,hint=null,solvedN={},G={};
 try{solvedN=JSON.parse(localStorage.getItem(STKEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.sol)&&s.sol.length==7){if(s.mirror===undefined)s.mirror=true;return s}}catch(e){}return null};
-const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 1};
+const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 0};
 function fresh(lv=getLv()){
   const P=FPT.generate(lv);if(!P)return;
   const lines=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5).slice(0,FPT.LV[lv].lines);
@@ -3810,7 +3972,7 @@ function check(){
   T.done=true;sel=-1;solvedN[T.lv]=(solvedN[T.lv]||0)+1;try{localStorage.setItem(STKEY,JSON.stringify(solvedN))}catch(e){}
   if(fit)for(const[i,s]of fit)Object.assign(T.pcs[i],{rot:s.rot,flip:s.flip,x:s.x,y:s.y});
   else for(const q of T.pcs){const m=T.sol.find(s=>typ(s.k)==typ(q.k)&&FPT.same(s,{...q,k:s.k}));if(m){q.x=m.x;q.y=m.y}}
-  save();draw();env.buzz([20,50,30,50,60]);
+  save();draw();env.buzz([20,50,30,50,60],'vinn');
   if(env.motion)celebrate();
   setTimeout(()=>env.win({ms:T.ms,n:7,solved:solvedN[T.lv],hints:T.hints||0,lvl:FPT.LV[T.lv].name}),env.motion?1500:0);
 }
@@ -3828,7 +3990,7 @@ function turn(i,flip){
   if(flip&&!canFlip())return;
   const q=T.pcs[i];
   if(flip)q.flip^=1,q.rot=(8-q.rot)%8;else q.rot=(q.rot+1)%8;
-  sel=i;clearHint();if(q.at)snap(i);env.buzz(6);save();draw();check();
+  sel=i;clearHint();if(q.at)snap(i);env.buzz(6,'snu');save();draw();check();
 }
 // ---- hint: a piece of the figure nobody has put right yet ----
 const typ=k=>FPT.TANS[k].id;
@@ -3852,7 +4014,7 @@ function doHint(){
   Object.assign(q,{rot:s.rot,flip:s.flip,x:s.x,y:s.y,at:true});
   // pieces lying wrongly on that spot go back to the tray
   T.pcs.forEach((o,i)=>{if(i!=hint.i&&o.at&&FPT.overlap(P(o),tgt)&&!T.sol.some(t=>typ(t.k)==typ(o.k)&&FPT.same(t,{...o,k:t.k})))o.at=false});
-  sel=hint.i;clearHint();env.buzz(14);save();draw();check();
+  sel=hint.i;clearHint();env.buzz(14,'legg');save();draw();check();
 }
 // ---- pointer ----
 // pieces can be grabbed a little outside their edge (Bjørn 01:07), but only close to them (01:08)
@@ -3872,7 +4034,7 @@ function down(e){
 function move(e){
   if(!drag||e.pointerId!==drag.id)return;
   const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
-  if(!drag.live){if(dx*dx+dy*dy<64)return;drag.live=true;sel=drag.i;clearHint();env.buzz(5)}
+  if(!drag.live){if(dx*dx+dy*dy<64)return;drag.live=true;sel=drag.i;clearHint();env.buzz(5,'loft')}
   // on touch the piece rises above the finger gradually, so it never jumps away from it
   const r=svg.getBoundingClientRect(),lift=drag.touch?Math.min(G.s*1.1,Math.max(0,Math.hypot(dx,dy)-8)*.7):0;
   drag.pos=[e.clientX-r.left-drag.gx,e.clientY-r.top-drag.gy-lift];
@@ -3884,8 +4046,8 @@ function up(e){
   if(!d.live){if(e.type=='pointerup')turn(d.i,false);return}
   const q=T.pcs[d.i];
   if(e.type!='pointerup'||d.pos[1]>G.fh-G.s*.2){q.at=false;env.buzz(6)}
-  else if(d.slot){q.at=true;q.x=d.slot.x;q.y=d.slot.y;env.buzz(14)}
-  else{q.at=true;q.x=(Math.min(Math.max(d.pos[0],8),G.w-8)-G.ox)/G.s;q.y=(Math.max(d.pos[1],8)-G.oy)/G.s;snap(d.i);env.buzz(12)}
+  else if(d.slot){q.at=true;q.x=d.slot.x;q.y=d.slot.y;env.buzz(14,'legg')}
+  else{q.at=true;q.x=(Math.min(Math.max(d.pos[0],8),G.w-8)-G.ox)/G.s;q.y=(Math.max(d.pos[1],8)-G.oy)/G.s;snap(d.i);env.buzz(12,'legg')}
   save();draw();check();
 }
 svg.addEventListener('pointerdown',down);svg.addEventListener('pointermove',move);svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
@@ -3911,7 +4073,7 @@ if(typeof document!='undefined'&&document.getElementById('fs')){
 const $=id=>document.getElementById(id);
 const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA'];
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
-const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ovOpen=()=>!$('fsSetOv').hidden||!$('fsWinOv').hidden;
 const closeOv=()=>{$('fsSetOv').hidden=true;$('fsWinOv').hidden=true};
@@ -3936,12 +4098,12 @@ $('fsNewBtn').onclick=()=>{G.setLv(+$('fsLvlIn').value);G.setMirror($('fsMir').c
 $('fsEndLvl').oninput=()=>{$('fsLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
 $('fsLvlBox').querySelector('[data-rnd]').onclick=()=>{$('fsLvlBox').classList.add('rnd');buzz(4)};
 // Neste: a random level unless the player picked one on the card (Bjørn 2026-12-16)
-$('fsNext').onclick=()=>{G.setLv($('fsLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('fsEndLvl').value);closeOv();fresh()};
+$('fsNext').onclick=()=>{G.setLv($('fsLvlBox').classList.contains('rnd')?forgeRandom('shapes',G.lv()):+$('fsEndLvl').value);closeOv();fresh()};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='shapes')return;
   if(e.key=='Escape'){if(!$('fsHint').hidden)G.hintX();else closeOv()}
   else if(!ovOpen()){if(e.key=='r'||e.key=='R')G.rot();else if(e.key=='f'||e.key=='F')G.flip()}});
 addEventListener('resize',()=>{if(document.body.dataset.view=='shapes')G.draw()});
-setInterval(()=>{if(document.body.dataset.view!='shapes'||document.hidden||ovOpen())return;const t=G.tick();if(t!=null)$('fsTime').textContent=fmt(t)},1000);
+setInterval(()=>{if(document.body.dataset.view!='shapes'||document.hidden||window.forgeHelp?.isOpen()||ovOpen())return;const t=G.tick();if(t!=null)$('fsTime').textContent=fmt(t)},1000);
 // hub picture: a small figure made of the seven pieces
 {const pic=$('picShapes');if(pic){
   const P=FPT.generate(0),sc=76/Math.max(P.W,P.H),dx=(88-P.W*sc)/2,dy=(88-P.H*sc)/2;
@@ -4017,7 +4179,7 @@ const KEY='forgeyatzy.v1',MKEY='forgeyatzy.mode',SKEY='forgeyatzy.save',BKEY='fo
 const N=FYE.CATS.length;
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const getMode=()=>{const m=ls.get(MKEY,'fri');return FYE.MODES.some(x=>x.id==m)?m:'fri'};
 const getSave=()=>ls.get(SKEY,'1')!=='0';
 const best=m=>+ls.get(BKEY+'.'+m,0)||0;
@@ -4078,7 +4240,7 @@ function roll(){
   if(S.r>=3)S.bank--;
   S.r++;sel=-1;S.undo=null;
   const nd=S.d.map((v,i)=>S.h[i]&&v?v:1+Math.floor(Math.random()*6));
-  buzz(15);
+  buzz(15,'terning');
   const free=S.d.map((v,i)=>!(S.h[i]&&v));
   S.d=nd;store();render();
   if(motion)document.querySelectorAll('#fyDice .die').forEach((e,i)=>{if(free[i])e.classList.add('roll')});
@@ -4090,7 +4252,7 @@ function place(i){
   S.sc[i]=FYE.score(FYE.CATS[i].id,S.d);
   if(S.save&&S.r<3)S.bank+=3-S.r;
   S.r=0;S.h=S.h.fill(0);S.d=S.d.fill(0);sel=-1;S.undo=snap;
-  buzz(S.sc[i]?25:[10,40,10]);
+  buzz(S.sc[i]?25:[10,40,10],S.sc[i]?'fant':'nei');
   if(S.sc.every(v=>v!=null))finish();
   store();render();
 }
@@ -4176,7 +4338,7 @@ const $=id=>document.getElementById(id);
 const KEY='forgesolitaire.v1',KD='forgesolitaire.draw',KW='forgesolitaire.won';
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
-const buzz=p=>{if(ls('forgeduko.vib')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls('forgeduko.vib')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const RK=['','A','2','3','4','5','6','7','8','9','10','J','Q','K'],SY=['♠','♥','♦','♣'];
 const suit=c=>c/13|0,rank=c=>c%13+1,red=c=>suit(c)==1||suit(c)==2,nm=c=>RK[rank(c)]+SY[suit(c)];
@@ -4226,14 +4388,14 @@ function doMove(s,d){
   if(s.p=='w')S.waste.pop();else if(s.p=='f')S.f[s.i].pop();
   else{const T=S.t[s.i];T.splice(s.k);if(T.length&&!T.at(-1).up)T.at(-1).up=true}
   if(d.p=='f')S.f[d.i].push(c[0]);else S.t[d.i].push(...c.map(id=>({id,up:true})));
-  S.moves++;buzz(d.p=='f'?14:8);after();return true;
+  S.moves++;buzz(d.p=='f'?14:8,d.p=='f'?'fant':'kort');after();return true;
 }
 function drawCard(){
   stopAuto();
   if(S.stock.length){snap();const n=Math.min(S.draw,S.stock.length);for(let k=0;k<n;k++)S.waste.push(S.stock.pop())}
   else if(S.waste.length){snap();S.stock=S.waste.reverse();S.waste=[]}
   else return false;
-  S.moves++;buzz(6);after();return true;
+  S.moves++;buzz(6,'kort');after();return true;
 }
 // best place for a tapped card: foundation first (single card), then a column, never king-to-empty-column shuffles
 function bestDest(s){
@@ -4250,7 +4412,7 @@ function bestDest(s){
 }
 function after(){
   if(!S.done&&S.f.every(F=>F.length==13)){S.done=true;won++;ls(KW,won);clearHint();save();render();
-    buzz([20,40,20,40,60]);setTimeout(()=>{if(document.body.dataset.view=='sol')winCard()},motion?MOTION.slow:0);return}
+    buzz([20,40,20,40,60],'vinn');setTimeout(()=>{if(document.body.dataset.view=='sol')winCard()},motion?MOTION.slow:0);return}
   clearHint();save();render();
   if(!S.done&&!S.stock.length&&!S.waste.length&&S.t.every(T=>T.every(o=>o.up)))startAuto();
 }
@@ -4388,7 +4550,7 @@ function tap(s){
   if(s.stock){drawCard();return}
   const d=bestDest(s);
   if(d){doMove(s,d);return}
-  buzz(20);
+  buzz(20,'nei');
 }
 table.addEventListener('pointerup',e=>{if(!P||e.pointerId!=P.id)return;const p=P;
   if(p.drag)drop();else tap(p.src);P=null});
@@ -4420,7 +4582,7 @@ addEventListener('keydown',e=>{if(document.body.dataset.view!='sol')return;
   if(e.key=='Escape'){if(!$('soHint').hidden)clearHint();else closeOv()}
   else if(!ovOpen()&&(e.key=='u'||e.key=='U'))$('soUndo').click()});
 addEventListener('resize',()=>{if(document.body.dataset.view=='sol')render()});
-setInterval(()=>{if(document.body.dataset.view!='sol'||document.hidden||ovOpen()||!S||S.done||!S.moves)return;S.ms+=1000;$('soTime').textContent=fmt(S.ms);if(S.ms%10000==0)save()},1000);
+setInterval(()=>{if(document.body.dataset.view!='sol'||document.hidden||window.forgeHelp?.isOpen()||ovOpen()||!S||S.done||!S.moves)return;S.ms+=1000;$('soTime').textContent=fmt(S.ms);if(S.ms%10000==0)save()},1000);
 addEventListener('pagehide',()=>{if(S)save()});
 
 // hub picture: three fanned cards, a yellow back with the anvil, an ace and a king
@@ -4633,7 +4795,7 @@ const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls=(k,d)=>{try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const vibOn=()=>ls('forgeduko.vib','1')!=='0';
-const buzz=p=>{if(!vibOn())return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(!vibOn())return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const name=id=>RL[FRE.rank(id)]+SU[FRE.suit(id)];
 const nm=ids=>ids.map(name).join(' ');
 let S=null,sel=new Set(),pend=-1,snap=null,busy=false,token=0,fresh={},lastAI='';
@@ -4714,16 +4876,16 @@ $('frStock').onclick=()=>{
   if(busy||S.turn!=0||S.phase!='draw'||S.roundOver)return;
   pend=-1;$('frAsk').hidden=true;
   if(!S.stock.length){FRE.stockOut(S,0);buzz(20);afterMine();return}
-  lastAI='';const id=FRE.draw(S,0);sel.clear();flash([id]);buzz(8);snap=JSON.stringify(S);afterMine();
+  lastAI='';const id=FRE.draw(S,0);sel.clear();flash([id]);buzz(8,'kort');snap=JSON.stringify(S);afterMine();
 };
 $('frDisc').onclick=e=>{
   const c=e.target.closest('.frc');if(!c||busy||S.turn!=0||S.phase!='draw'||S.roundOver)return;
   const i=+c.dataset.i,top=i==S.disc.length-1;
   if(top){doTake(i);return}
-  if(!FRE.canTake(S,0,i)){pend=-1;$('frAsk').hidden=true;msg(`Du kan bare ta <b>${name(S.disc[i])}</b> hvis du kan legge den ut med en gang. Det går ikke nå.`);buzz([15,40,15]);render();return}
+  if(!FRE.canTake(S,0,i)){pend=-1;$('frAsk').hidden=true;msg(`Du kan bare ta <b>${name(S.disc[i])}</b> hvis du kan legge den ut med en gang. Det går ikke nå.`);buzz([15,40,15],'nei');render();return}
   pend=i;const n=S.disc.length-i;$('frAskText').innerHTML=`Ta ${n} kort fra ${name(S.disc[i])} og oppover? ${name(S.disc[i])} må legges ut nå.`;$('frAskDo').textContent='Ta '+n;$('frAsk').hidden=false;render();
 };
-function doTake(i){lastAI='';const t=FRE.take(S,0,i);if(!t)return;pend=-1;$('frAsk').hidden=true;sel.clear();if(t.length>1)sel.add(t[0]);flash(t);buzz(10);snap=JSON.stringify(S);afterMine()}
+function doTake(i){lastAI='';const t=FRE.take(S,0,i);if(!t)return;pend=-1;$('frAsk').hidden=true;sel.clear();if(t.length>1)sel.add(t[0]);flash(t);buzz(10,'bunke');snap=JSON.stringify(S);afterMine()}
 $('frAskDo').onclick=()=>{if(pend>=0)doTake(pend)};
 $('frAskX').onclick=()=>{pend=-1;$('frAsk').hidden=true;render()};
 $('frHand').onclick=e=>{
@@ -4733,11 +4895,11 @@ $('frHand').onclick=e=>{
 $('frTable').onclick=e=>{
   const g=e.target.closest('.frm');if(!g||busy||S.turn!=0||S.phase!='play'||S.roundOver)return;
   const ids=[...sel];if(!ids.length){msg('Velg kort fra hånden først, så trykker du på kombinasjonen.');return}
-  if(!FRE.layoff(S,0,ids,+g.dataset.mi)){msg('De kortene passer ikke der.');buzz([15,40,15]);return}
-  sel.clear();flash(ids);buzz(12);afterMine();
+  if(!FRE.layoff(S,0,ids,+g.dataset.mi)){msg('De kortene passer ikke der.');buzz([15,40,15],'nei');return}
+  sel.clear();flash(ids);buzz(12,'kort');afterMine();
 };
-$('frMeld').onclick=()=>{const ids=[...sel];if(!FRE.meld(S,0,ids))return;sel.clear();flash(ids);buzz(14);afterMine()};
-$('frDiscBtn').onclick=()=>{const ids=[...sel];if(ids.length!=1||!FRE.discard(S,0,ids[0]))return;sel.clear();flash(ids);buzz(8);afterMine()};
+$('frMeld').onclick=()=>{const ids=[...sel];if(!FRE.meld(S,0,ids))return;sel.clear();flash(ids);buzz(14,'fant');afterMine()};
+$('frDiscBtn').onclick=()=>{const ids=[...sel];if(ids.length!=1||!FRE.discard(S,0,ids[0]))return;sel.clear();flash(ids);buzz(8,'kort');afterMine()};
 $('frUndo').onclick=()=>{if(!snap||busy||S.turn!=0||S.phase!='play')return;S=JSON.parse(snap);sel.clear();if(S.must!=null)sel.add(S.must);save();render()};
 let hints=0;
 $('frHintBtn').onclick=()=>{
@@ -4770,7 +4932,7 @@ async function runAI(){
       for(const a of FRE.aiPlay(S,p,lv)){
         if(S.roundOver)break;
         const ok=a.a=='meld'?FRE.meld(S,p,a.ids):FRE.layoff(S,p,a.ids,a.mi);if(!ok)continue;
-        flash(a.ids);msg(`<b>${P.name}</b> ${a.a=='meld'?'la ut':'la på'} ${nm(a.ids)}.`);buzz(6);save();render();await wait(800);if(my!=token)return;
+        flash(a.ids);msg(`<b>${P.name}</b> ${a.a=='meld'?'la ut':'la på'} ${nm(a.ids)}.`);buzz(6,'kort');save();render();await wait(800);if(my!=token)return;
       }
       if(S.roundOver)break;
       if(S.must!=null){S.must=null}// safety: never stall on a card the plan could not use
@@ -4791,7 +4953,7 @@ function roundCard(){
     if(!S.counted){S.counted=true;save()}
     $('frWinTitle').textContent=won?'Du vant':S.players[w].name+' vant';
     $('frWinText').textContent=(won?'Du nådde 500 først':S.players[w].name+' nådde 500 først')+` etter ${S.round} ${S.round==1?"runde":"runder"}. Seire totalt: ${ls(WINKEY,'0')}.`;
-    table($('frWinTab'));$('frEndLvl').value=S.lv;syncEnd();$('frWinOv').hidden=false;buzz(won?[30,60,30,60,80]:40);return;
+    table($('frWinTab'));$('frEndLvl').value=S.lv;syncEnd();$('frWinOv').hidden=false;buzz(won?[30,60,30,60,80]:40,won?'vinn':'tap');return;
   }
   $('frRoundTitle').textContent=r.why=='out'?(r.p==0?'Du gikk ut':S.players[r.p].name+' gikk ut'):'Bunken er tom';
   $('frRoundText').textContent=`Runde ${S.round}. Først til 500 vinner.`;
@@ -5255,7 +5417,7 @@ const ITEMS=FA_ITEMS,byId=Object.fromEntries(ITEMS.map(i=>[i.id,i]));
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MS=window.MOTION||{fast:120,base:200,slow:300};
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 // the one curve: cubic-bezier(.2,0,0,1)
 const ease=(()=>{const x1=.2,y1=0,x2=0,y2=1,bx=t=>3*(1-t)*(1-t)*t*x1+3*(1-t)*t*t*x2+t*t*t,by=t=>3*(1-t)*(1-t)*t*y1+3*(1-t)*t*t*y2+t*t*t;
   return x=>{if(x<=0)return 0;if(x>=1)return 1;let lo=0,hi=1,t=x;for(let k=0;k<24;k++){t=(lo+hi)/2;if(bx(t)<x)lo=t;else hi=t}return by(t)}})();
@@ -5354,7 +5516,7 @@ function advance(){
   if(speakOn())say((s.fact?s.fact+' ':'')+(R.step<it.steps.length?it.steps[R.step].ask:it.end));
 }
 function finish(){
-  const d=done[it.id]||(done[it.id]={});d[mode]=1;save();buzz([20,60,30]);
+  const d=done[it.id]||(done[it.id]={});d[mode]=1;save();buzz([20,60,30],'vinn');
   if(it.clock){setClock(svg,true);tick=setInterval(()=>{if(document.body.dataset.view=='assembly')setClock(svg,true)},1000)}
   finTimer=setTimeout(endCard,1400);
 }
@@ -5380,7 +5542,7 @@ $('faTray').addEventListener('pointerdown',e=>{
   b.classList.add('out');
   drag.innerHTML=`<g id="faDM"><g id="faDT" class="lift">${it.steps[k].svg}</g></g>`;drag.hidden=false;drag.style.opacity=1;
   try{b.setPointerCapture(e.pointerId)}catch(x){}
-  move(e);buzz(6);
+  move(e);buzz(6,'loft');
 });
 function drop(){if(!dragging)return;drag.hidden=true;drag.innerHTML='';dragging.b.classList.remove('out');dragging=null}
 // Android: keep the page from turning the drag into a scroll or swipe (same as the other games)
@@ -5404,12 +5566,12 @@ function up(e,cancel){
   const ex=twin?bbox[n][0]+bbox[n][2]/2-D.cx:0,ey=twin?bbox[n][1]+bbox[n][3]/2-D.cy:0;
   const dist2=near(ex,ey);
   if((k==n||twin)&&dist2<tol){
-    const x0=D.dx,y0=D.dy;buzz(14);
+    const x0=D.dx,y0=D.dy;buzz(14,'ambolt');
     tween(MS.base,v=>{if(dragging===D){D.dx=x0+(ex-x0)*v;D.dy=y0+(ey-y0)*v;place()}},()=>{if(dragging===D){drag.hidden=true;drag.innerHTML='';dragging=null}if(twin){const i=R.order.indexOf(k),j=R.order.indexOf(n);R.order[i]=n;R.order[j]=k}advance()});
     return;
   }
-  if(twin){back();buzz([18,40,18]);R.miss++;R.missT=(R.missT||0)+1;save();msg('Riktig del! Men den skal et annet sted.',true);if(R.miss==2)sync(false);return}
-  back();buzz([18,40,18]);
+  if(twin){back();buzz([18,40,18],'nei');R.miss++;R.missT=(R.missT||0)+1;save();msg('Riktig del! Men den skal et annet sted.',true);if(R.miss==2)sync(false);return}
+  back();buzz([18,40,18],'nei');
   if(mode=='l'){msg('Nesten! Prøv å treffe det gule feltet.');return}
   R.miss++;R.missT=(R.missT||0)+1;save();
   if(s.t!='p')msg('Først: '+s.ask.charAt(0).toLowerCase()+s.ask.slice(1),true);
@@ -5422,7 +5584,7 @@ function up(e,cancel){
 svg.addEventListener('pointerdown',e=>{
   if(dragging||!it||R.step>=it.steps.length)return;const s=it.steps[R.step];if(s.t!='t')return;
   const[x,y]=toUser(e.clientX,e.clientY),m=ctm(),sc=Math.hypot(m.a,m.b);
-  if(s.hit.some(([hx,hy,r])=>Math.hypot(x-hx,y-hy)*sc<Math.max(r*sc*1.3,30))){buzz(12);advance()}
+  if(s.hit.some(([hx,hy,r])=>Math.hypot(x-hx,y-hy)*sc<Math.max(r*sc*1.3,30))){buzz(12,'ambolt');advance()}
 });
 // ---- buttons ----
 $('faZoom').onclick=()=>{zoomOut=!zoomOut;buzz(6);sync(true)};
@@ -6180,11 +6342,11 @@ const LV=[{name:'Lett',c:4,r:3},{name:'Middels',c:5,r:4},{name:'Vanskelig',c:7,r
 const M=window.MOTION||{fast:120,base:200,slow:300};
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 const stage=$('pzStage'),board=$('pzBoard'),trayBg=$('pzTrayBg');
-const getLv=()=>{const l=+ls.get(LVKEY,1);return l>=0&&l<4?l:1};
+const getLv=()=>{const l=+ls.get(LVKEY,0);return l>=0&&l<4?l:0};
 // picture choice: an index, or -1 all at random, -2 machines at random, -3 animals and nature at random (Hedda 2026-12-18)
 const getPic=()=>{const p=+ls.get(PICKEY,-1);return p>=-3&&p<FPP.list.length?p:-1};
 const POOL={'-1':()=>true,'-2':p=>p.group=='maskin','-3':p=>p.group=='natur'};
@@ -6313,7 +6475,7 @@ function down(e){
   // holding a tray piece still for a moment lifts it too, whatever way the finger then moves
   else drag.timer=setTimeout(()=>{if(drag&&drag.i==i&&!drag.live){drag.live=true;lift()}},220);
 }
-function lift(){const e=els[drag.i];e.classList.remove('fly','snap','hl');e.classList.add('lift');e.style.visibility='';buzz(6)}
+function lift(){const e=els[drag.i];e.classList.remove('fly','snap','hl');e.classList.add('lift');e.style.visibility='';buzz(6,'loft')}
 function move(e){
   const[x,y]=pt(e);
   if(swipe&&e.pointerId==swipe.id){T.scroll=swipe.s0-(x-swipe.x0);place();return}
@@ -6337,7 +6499,7 @@ function up(e){
   const near=Math.hypot(px-hx,py-hy)<Math.min(G.cw,G.ch)*.4;
   const wasTray=q.s==0;
   if(wasTray)T.tray.splice(T.tray.indexOf(i),1);
-  if(near){q.s=2;el.classList.add('snap');setTimeout(()=>el.classList.remove('snap'),M.base);buzz(14)}
+  if(near){q.s=2;el.classList.add('snap');setTimeout(()=>el.classList.remove('snap'),M.base);buzz(14,'legg')}
   else if(py+G.ch/2>=G.trayY){
     // back into the tray near where it was dropped
     q.s=0;const col=Math.max(0,Math.round((px+T.scroll-GUT-(G.slotW-G.cw)/2)/G.slotW)),row=Math.min(G.rows-1,Math.max(0,Math.round((py-G.trayY-(G.slotH-G.ch)/2)/G.slotH)));
@@ -6363,7 +6525,7 @@ $('pzHintBtn').onclick=()=>{
   const i=open[0],q=T.p[i],el=els[i];
   if(q.s==0)T.tray.splice(T.tray.indexOf(i),1);
   q.s=2;T.hints++;el.style.visibility='';el.classList.add('fly','hl');
-  setTimeout(()=>el.classList.remove('fly','hl'),M.slow*3);buzz(10);place();bar();save();check();
+  setTimeout(()=>el.classList.remove('fly','hl'),M.slow*3);buzz(10,'legg');place();bar();save();check();
 };
 $('pzEdge').onclick=()=>{
   if(!T||T.done)return;
@@ -6380,7 +6542,7 @@ function check(){
   if(T.done||T.p.some(q=>q.s!=2))return;
   T.done=true;const k=T.lv;solved[k]=(solved[k]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();
   board.classList.remove('peek');$('pzPeek').setAttribute('aria-pressed','false');
-  setTimeout(()=>{board.classList.add('done','won');buzz([20,60,30]);setTimeout(()=>board.classList.remove('won'),M.slow)},motion?M.base:0);
+  setTimeout(()=>{board.classList.add('done','won');buzz([20,60,30],'vinn');setTimeout(()=>board.classList.remove('won'),M.slow)},motion?M.base:0);
   setTimeout(()=>{if(document.body.dataset.view=='puzzle')winCard()},motion?1200:200);
 }
 function winCard(){
@@ -6393,7 +6555,7 @@ const syncEnd=()=>ticks('pzEndLvl','pzEndTicks');
 $('pzEndLvl').oninput=()=>{$('pzLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
 $('pzLvlBox').querySelector('[data-rnd]').onclick=()=>{$('pzLvlBox').classList.add('rnd');buzz(4)};
 // Neste: a random level unless the player picked one on the card, and a new picture (Bjørn 2026-12-16)
-$('pzNext').onclick=()=>{const l=$('pzLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('pzEndLvl').value;ls.set(LVKEY,l);closeOv();start(l)};
+$('pzNext').onclick=()=>{const l=$('pzLvlBox').classList.contains('rnd')?forgeRandom('puzzle',T.lv):+$('pzEndLvl').value;ls.set(LVKEY,l);closeOv();start(l)};
 
 // ---- settings ----
 const ovOpen=()=>!$('pzSetOv').hidden||!$('pzWinOv').hidden;
@@ -6421,7 +6583,7 @@ function start(l){fresh(l);$('pzTime').textContent='0:00'}
 
 addEventListener('keydown',e=>{if(document.body.dataset.view!='puzzle')return;if(e.key=='Escape')closeOv()});
 let rt=0;addEventListener('resize',()=>{if(document.body.dataset.view!='puzzle'||!T)return;clearTimeout(rt);rt=setTimeout(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(Math.abs(w-G.W)>1||Math.abs(h-G.H)>1)build()},120)});
-setInterval(()=>{if(document.body.dataset.view!='puzzle'||document.hidden||ovOpen()||!T||T.done)return;T.ms+=1000;$('pzTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
+setInterval(()=>{if(document.body.dataset.view!='puzzle'||document.hidden||window.forgeHelp?.isOpen()||ovOpen()||!T||T.done)return;T.ms+=1000;$('pzTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
 
 // hub picture: the gears picture, cut in a 3x3 jigsaw, with one piece lifted out
 {const host=$('picPuzzle');if(host){
@@ -6672,12 +6834,12 @@ const LV=[{name:'Lett',n:20},{name:'Middels',n:30},{name:'Vanskelig',n:44},{name
 const M=window.MOTION||{fast:120,base:200,slow:300};
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const ease=t=>{// cubic-bezier(.2,0,0,1), solved numerically
   let lo=0,hi=1;for(let i=0;i<20;i++){const m=(lo+hi)/2,x=3*(1-m)*(1-m)*m*.2+3*(1-m)*m*m*0+m*m*m;if(x<t)lo=m;else hi=m}
   const m=(lo+hi)/2;return 3*(1-m)*m*m+m*m*m};
-const getLv=()=>{const l=+ls.get('forgeart.lvl',1);return l>=0&&l<4?l:1};
+const getLv=()=>{const l=+ls.get('forgeart.lvl',0);return l>=0&&l<4?l:0};
 const autoNext=()=>ls.get('forgeart.next','1')!=='0';
 let done={};try{done=JSON.parse(ls.get('forgeart.done','{}'))||{}}catch(e){}
 const isDone=(p,l)=>(done[p]||[]).includes(l);
@@ -6771,8 +6933,8 @@ function strokeTo(x,y){// fill the gaps between finger samples
 function tapAt(x,y){
   const j=cellAt(x,y);if(j<0)return;const k=G.c[j];
   if(k<0||P[j])return;
-  if(k!=T.sel){msg('Den ruta har tallet '+(k+1));buzz(8);return}
-  if(fillOn){const m=flood(j);if(m){T.fills++;buzz(12)}commit()}else{paintCell(j);commit()}
+  if(k!=T.sel){msg('Den ruta har tallet '+(k+1));buzz(8,'nei');return}
+  if(fillOn){const m=flood(j);if(m){T.fills++;buzz(12,'hell')}commit()}else{paintCell(j);commit()}
 }
 let mt=0;function msg(s){const m=$('arMsg');m.textContent=s;m.hidden=false;clearTimeout(mt);mt=setTimeout(()=>m.hidden=true,1300)}
 
@@ -6813,7 +6975,7 @@ stage.addEventListener('wheel',e=>{if(!T)return;e.preventDefault();zoomAt(e.offs
 // ---- after each stroke: colour finished? picture finished? ----
 function afterPaint(){
   $('arPct').textContent=pct()+' %';
-  if(left[T.sel]==0&&painted<total){buzz(20);msg('Fargen '+(T.sel+1)+' er ferdig');
+  if(left[T.sel]==0&&painted<total){buzz(20,'ferdig');msg('Fargen '+(T.sel+1)+' er ferdig');
     if(autoNext()){let k=T.sel;for(let i=1;i<=G.pal.length;i++){const q=(T.sel+i)%G.pal.length;if(left[q]){k=q;break}}select(k)}}
   if(painted==total&&!T.done)win();
 }
@@ -6854,7 +7016,7 @@ $('arFind').onclick=()=>{
 function win(){
   T.done=true;const d=done[T.pic]||(done[T.pic]=[]);if(!d.includes(T.lv))d.push(T.lv);ls.set('forgeart.done',JSON.stringify(done));saveCur();
   fillOn=false;$('arFill').setAttribute('aria-pressed','false');
-  buzz([20,60,30]);fit(true);
+  buzz([20,60,30],'vinn');fit(true);
   setTimeout(()=>{if(document.body.dataset.view=='art')winCard()},motion?1100:200);
 }
 function winCard(){
@@ -6871,7 +7033,7 @@ $('arLvlBox').querySelector('[data-rnd]').onclick=()=>{$('arLvlBox').classList.a
 // a picture not painted yet at that level if there is one
 function pickPic(l){const not=FAP.list.map((_,i)=>i).filter(i=>i!=T?.pic&&!isDone(i,l)),all=FAP.list.map((_,i)=>i).filter(i=>i!=T?.pic),a=not.length?not:all;return a[Math.random()*a.length|0]}
 // Neste: a random level unless the player picked one on the card (Bjørn 2026-12-16), and a new picture
-$('arNext2').onclick=()=>{const l=$('arLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('arEndLvl').value;closeOv();open(pickPic(l),l)};
+$('arNext2').onclick=()=>{const l=$('arLvlBox').classList.contains('rnd')?forgeRandom('art',T.lv):+$('arEndLvl').value;closeOv();open(pickPic(l),l)};
 
 // ---- picture picker ----
 function thumb(i,l){
@@ -6910,7 +7072,7 @@ $('arNewBtn').onclick=()=>{const l=+$('arLvlIn').value;ls.set('forgeart.lvl',l);
 
 addEventListener('keydown',e=>{if(document.body.dataset.view!='art')return;if(e.key=='Escape')closeOv()});
 let rt=0;addEventListener('resize',()=>{if(document.body.dataset.view!='art'||!T)return;clearTimeout(rt);rt=setTimeout(()=>{if(Math.abs(stage.clientWidth-W)>1||Math.abs(stage.clientHeight-H)>1)fit(false)},120)});
-setInterval(()=>{if(document.body.dataset.view!='art'||document.hidden||ovOpen()||!T||T.done)return;T.ms+=1000;if(T.ms%10000==0)saveCur()},1000);
+setInterval(()=>{if(document.body.dataset.view!='art'||document.hidden||window.forgeHelp?.isOpen()||ovOpen()||!T||T.done)return;T.ms+=1000;if(T.ms%10000==0)saveCur()},1000);
 
 // hub picture: the fox, top half painted, the rest grey cells with grid lines
 {const host=$('picArt');if(host){
@@ -7518,11 +7680,11 @@ const LV=[
 const M=window.MOTION||{fast:120,base:200,slow:300};
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const PL=FSI.places,W=1000;
 const stage=$('srStage'),world=$('srWorld'),tray=$('srTray');
-const getLv=()=>{const l=+ls.get(LVKEY,1);return l>=0&&l<4?l:1};
+const getLv=()=>{const l=+ls.get(LVKEY,0);return l>=0&&l<4?l:0};
 const getPl=()=>{const p=ls.get(PLKEY,'');return PL.some(q=>q.id==p)?p:''};
 let solved={};try{solved=JSON.parse(ls.get(SOLKEY,'{}'))||{}}catch(e){}
 const icon=(id,c,vb='-6 -6 112 112')=>`<svg viewBox="${vb}" aria-hidden="true">${FSI.byId[id].svg(c)}</svg>`;
@@ -7631,11 +7793,11 @@ function tap(cx,cy){
   find(i);
 }
 function miss(x,y){
-  buzz(8);const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','srmiss');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',18/V.z);c.setAttribute('stroke-width',3/V.z);
+  buzz(8,'nei');const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('class','srmiss');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',18/V.z);c.setAttribute('stroke-width',3/V.z);
   svgEl.appendChild(c);setTimeout(()=>c.style.opacity=0,M.base);setTimeout(()=>c.remove(),M.base*2+20);
 }
 function find(i){
-  const o=S.things[i],k=S.goal.findIndex(q=>q.t==o.t);T.found.push(i);save();buzz(14);
+  const o=S.things[i],k=S.goal.findIndex(q=>q.t==o.t);T.found.push(i);save();buzz(14,'fant');
   const g=svgEl.querySelector(`[data-i="${i}"]`),slot=tray.children[k];
   if(ring.dataset.i==i)hideRing();
   if(motion&&g&&slot){
@@ -7651,7 +7813,7 @@ function find(i){
 }
 function check(){
   if(T.done||T.found.length<total())return;
-  T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();buzz([20,60,30]);
+  T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();buzz([20,60,30],'vinn');
   setTimeout(()=>{if(document.body.dataset.view=='search')winCard()},motion?700:100);
 }
 
@@ -7686,7 +7848,7 @@ const syncEnd=()=>ticks('srEndLvl','srEndTicks');
 $('srEndLvl').oninput=()=>{$('srLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
 $('srLvlBox').querySelector('[data-rnd]').onclick=()=>{$('srLvlBox').classList.add('rnd');buzz(4)};
 // Neste: a random level unless the player picked one on the card, and a new place (same rule as the other games)
-$('srNext').onclick=()=>{const l=$('srLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('srEndLvl').value;ls.set(LVKEY,l);closeOv();fresh(l)};
+$('srNext').onclick=()=>{const l=$('srLvlBox').classList.contains('rnd')?forgeRandom('search',T.lv):+$('srEndLvl').value;ls.set(LVKEY,l);closeOv();fresh(l)};
 
 // ---- settings ----
 const ovOpen=()=>!$('srSetOv').hidden||!$('srWinOv').hidden;
@@ -7710,7 +7872,7 @@ $('srNewBtn').onclick=()=>{const l=+$('srLvlIn').value;ls.set(LVKEY,l);ls.set(PL
 
 addEventListener('keydown',e=>{if(document.body.dataset.view!='search')return;if(e.key=='Escape')closeOv()});
 let rt=0;addEventListener('resize',()=>{if(document.body.dataset.view!='search'||!S)return;clearTimeout(rt);rt=setTimeout(()=>fit(false),120)});
-setInterval(()=>{if(document.body.dataset.view!='search'||document.hidden||ovOpen()||!T||T.done)return;T.ms+=1000;$('srTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
+setInterval(()=>{if(document.body.dataset.view!='search'||document.hidden||window.forgeHelp?.isOpen()||ovOpen()||!T||T.done)return;T.ms+=1000;$('srTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
 
 window.forgeSearch={
   show(){
@@ -8095,12 +8257,12 @@ const KEY='forgewilly.v1',LVKEY='forgewilly.lvl',THKEY='forgewilly.th',SOLKEY='f
 const LV=FWA.LV,M=window.MOTION||{fast:120,base:200,slow:300};
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 // the one easing curve, cubic-bezier(0.2,0,0,1)
 const ease=x=>{let lo=0,hi=1,t=x;for(let i=0;i<18;i++){t=(lo+hi)/2;const bx=3*(1-t)*(1-t)*t*.2+3*(1-t)*t*t*0+t*t*t;if(bx<x)lo=t;else hi=t}return 3*(1-t)*t*t*1+t*t*t};
-const getLv=()=>{const l=+ls.get(LVKEY,1);return l>=0&&l<4?l:1};
+const getLv=()=>{const l=+ls.get(LVKEY,0);return l>=0&&l<4?l:0};
 const getTh=()=>{const t=+ls.get(THKEY,-1);return t>=0&&t<FWA.THEMES.length?t:-1};
 let solved={};try{solved=JSON.parse(ls.get(SOLKEY,'{}'))||{}}catch(e){}
 const stage=$('wiStage'),cv=$('wiCv'),g=cv.getContext('2d');
@@ -8198,11 +8360,11 @@ function tap(sx,sy){
     if(q.k=='willy'){const b=q.bb;if(wx>b[0]-pad&&wx<b[2]+pad&&wy>b[1]-pad&&wy<b[3]+pad)d=Math.hypot(wx-q.cx,wy-q.cy)}
     else{const dd=Math.hypot(wx-q.cx,wy-q.cy);if(dd<q.r*.75+pad)d=dd}
     if(d!=null&&d<best){best=d;hit=i}});
-  if(hit<0){T.miss++;marks.push({x:wx,y:wy,t:performance.now()});buzz(8);save();draw();return}
+  if(hit<0){T.miss++;marks.push({x:wx,y:wy,t:performance.now()});buzz(8,'nei');save();draw();return}
   found(hit);
 }
 function found(i){
-  T.found[i]=1;if(T.ring&&T.ring.i==i)T.ring=null;buzz([15,40,15]);save();tray();bar(i);draw();
+  T.found[i]=1;if(T.ring&&T.ring.i==i)T.ring=null;buzz([15,40,15],'fant');save();tray();bar(i);draw();
   if(T.found.every(Boolean)){
     T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();
     setTimeout(()=>{if(document.body.dataset.view=='willy'&&T.done)winCard()},motion?1100:300);
@@ -8262,7 +8424,7 @@ const syncEnd=()=>ticks('wiEndLvl','wiEndTicks');
 $('wiEndLvl').oninput=()=>{$('wiLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
 $('wiLvlBox').querySelector('[data-rnd]').onclick=()=>{$('wiLvlBox').classList.add('rnd');buzz(4)};
 // Neste: a random level unless the player picked one on the card, and a new place (Bjørn 2026-12-16)
-$('wiNext').onclick=()=>{const l=$('wiLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('wiEndLvl').value;ls.set(LVKEY,l);closeOv();start(l)};
+$('wiNext').onclick=()=>{const l=$('wiLvlBox').classList.contains('rnd')?forgeRandom('willy',T.lv):+$('wiEndLvl').value;ls.set(LVKEY,l);closeOv();start(l)};
 
 // ---- settings ----
 const ovOpen=()=>!$('wiSetOv').hidden||!$('wiWinOv').hidden||!$('wiWhoNewOv').hidden;
@@ -8290,7 +8452,7 @@ addEventListener('keydown',e=>{if(document.body.dataset.view!='willy')return;if(
 // the stage changes size with the window and the tray: keep the same middle in view
 function refit(){if(!S||!stage.clientWidth)return;if(Math.abs(stage.clientWidth-CW)<1&&Math.abs(stage.clientHeight-CH)<1)return;{const cx=V.x+CW/V.s/2,cy=V.y+CH/V.s/2,was=V.s<=sMin()*1.01;size();if(was)V.s=sMin();V.x=cx-CW/V.s/2;V.y=cy-CH/V.s/2;clamp(V);draw()}}
 if(window.ResizeObserver)new ResizeObserver(refit).observe(stage);else addEventListener('resize',refit);
-setInterval(()=>{if(document.body.dataset.view!='willy'||document.hidden||ovOpen()||!T||T.done)return;T.ms+=1000;$('wiTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
+setInterval(()=>{if(document.body.dataset.view!='willy'||document.hidden||window.forgeHelp?.isOpen()||ovOpen()||!T||T.done)return;T.ms+=1000;$('wiTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
 
 // hub picture: a corner of the market with the smith in the middle, ringed in yellow
 {const host=$('picWilly');if(host){
@@ -8317,7 +8479,16 @@ Object.defineProperty(window,'forgeWilly',{value:{
 {
 // ForgeSlide: bars lie in rows. Slide one sideways, everything falls, full rows melt, then a new row pushes up from below.
 const $=id=>document.getElementById(id);
-const W=8,H=10,KEY='forgeslide.v1',BKEY='forgeslide.best',PAD=.18;
+const W=8,H=10,KEY='forgeslide.v1',BKEY='forgeslide.best',LVKEY='forgeslide.lvl',PAD=.18;
+// levels: gap = chance of a hole, p = share of bars 1-4 long, lo = least filled, st = rows at start,
+// rest = chance that no new row comes after a clearing move. Measured with a bot (moves before the stack is full, median):
+// Lett ~220, Middels ~65 (the rules before levels came), Vanskelig ~40, Ekspert ~23. Records are kept per level; Middels keeps the old key.
+const LV=[{name:'Lett',gap:.25,p:[.42,.38,.17,.03],lo:4,st:3,rest:.4,d:'Korte barrer, og av og til en pause når du rydder.'},
+  {name:'Middels',gap:.3,p:[.326,.326,.217,.131],lo:4,st:4,rest:0,d:'Alle lengder. En ny rad etter hvert trekk.'},
+  {name:'Vanskelig',gap:.27,p:[.26,.34,.26,.14],lo:4,st:4,rest:0,d:'Lengre barrer og færre hull.'},
+  {name:'Ekspert',gap:.24,p:[.18,.33,.31,.18],lo:4,st:5,rest:0,d:'Lange barrer, få hull og høyere start.'}];
+const getLv=()=>{try{const l=localStorage.getItem(LVKEY);if(l!==null&&l>=0&&l<4)return +l}catch(e){}return 1};
+const bkey=l=>l==1?BKEY:BKEY+'.'+l,getBest=l=>{try{return +localStorage.getItem(bkey(l))||0}catch(e){return 0}};
 const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4BA','#B98E6E'];
 // colour by length, two choices each, so a long bar is easy to tell from a short one
 const KW={1:[1,2],2:[0,5],3:[3,7],4:[4,6]};
@@ -8325,7 +8496,7 @@ const FLAME=f=>`<svg viewBox="0 0 24 26"><path d="M12 2c1 4 6 7 6 13a6 6 0 0 1-1
 const MO=()=>window.MOTION||{fast:120,base:200,slow:300};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const wait=ms=>new Promise(r=>setTimeout(r,reduced.matches?Math.min(ms,MO().fast):ms));
-const buzz=p=>{try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const vibOn=()=>{try{return localStorage.getItem('forgeduko.vib')!=='0'}catch(e){return true}};
 const dpr=()=>Math.min(devicePixelRatio||1,3);
 const board=$('slBoard');
@@ -8355,15 +8526,16 @@ function range(bs,b){
   return[lo,hi];
 }
 function makeRow(){
+  const L=LV[S?S.lv:getLv()];
   for(let t=0;t<50;t++){
     const row=[];let c=0;
     while(c<W){
-      if(Math.random()<.3){c++;continue}
-      let x=Math.random()*9.2,w=x<3?1:x<6?2:x<8?3:4;w=Math.min(w,W-c);
+      if(Math.random()<L.gap){c++;continue}
+      let x=Math.random(),w=1;while(w<4&&(x-=L.p[w-1])>=0)w++;w=Math.min(w,W-c);
       row.push({c,w,k:KW[w][Math.random()*2|0]});c+=w;
     }
     const n=row.reduce((a,b)=>a+b.w,0);
-    if(n>=4&&n<=W-1&&row.length>=2)return row;
+    if(n>=L.lo&&n<=W-1&&row.length>=2)return row;
   }
   return[{c:0,w:2,k:0},{c:3,w:3,k:3},{c:7,w:1,k:1}];
 }
@@ -8433,18 +8605,20 @@ function hud(){
 const msg=t=>{$('slMsg').textContent=t||''};
 
 // ---------- state ----------
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(BKEY,best)}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.b)&&Array.isArray(s.n)&&typeof s.score=='number')return s}catch(e){}return null}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(bkey(S.lv),best)}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.b)&&Array.isArray(s.n)&&typeof s.score=='number'){s.lv=LV[s.lv]?s.lv:1;return s}}catch(e){}return null}
 function rise(bs,row,nid){for(const b of bs){b.from=b.r;b.r--}for(const x of row)bs.push({id:nid++,r:H-1,from:H,...x});return nid}
-function fresh(){
-  S={b:[],n:makeRow(),score:0,heat:0,moves:0,rows:0,id:1,over:false};
-  // start with four rows, settled, with nothing ready to clear
-  for(let i=0;i<4;i++){S.id=rise(S.b,S.n,S.id);S.n=makeRow();settle(S.b);
+function fresh(lv){
+  if(!(lv>=0&&lv<4))lv=S?S.lv:getLv();
+  try{localStorage.setItem(LVKEY,lv)}catch(e){}
+  best=getBest(lv);S={lv,b:[],n:[],score:0,heat:0,moves:0,rows:0,id:1,over:false};
+  // start with a few rows, settled, with nothing ready to clear
+  S.n=makeRow();for(let i=0;i<LV[lv].st;i++){S.id=rise(S.b,S.n,S.id);S.n=makeRow();settle(S.b);
     for(let f;(f=fullRows(S.b)).length;){S.b=S.b.filter(b=>!f.includes(b.r));settle(S.b)}}
   for(const b of S.b)delete b.from;
   closeOv();clearTip();save();
   for(const el of els.values())el.remove();els.clear();
-  sync(false);next();hud();msg('Dra en bar sideveis.');
+  sync(false);next();hud();msg(LV[lv].name+'. Dra en barre sideveis.');
 }
 
 // ---------- a move ----------
@@ -8459,7 +8633,7 @@ async function play(b,c){
     const mult=(S.heat+1)*step,p=f.length*80*mult+(f.length>1?f.length*40:0);pts+=p;
     for(const r of f){const g=document.createElement('div');g.className='slrow';g.style.top=r*u+'px';g.style.height=u+'px';board.appendChild(g);g.offsetWidth;g.classList.add('on');setTimeout(()=>g.remove(),MO().slow)}
     for(const x of S.b)if(f.includes(x.r)){const el=els.get(x.id);el.classList.add('anim','melt')}
-    buzz(f.length>1||step>1?[20,40,30]:18);
+    buzz(f.length>1||step>1?[20,40,30]:18,'rydd');
     await wait(MO().base);
     S.b=S.b.filter(x=>!f.includes(x.r));S.rows+=f.length;sync(false);
     S.score+=p;hud();
@@ -8471,6 +8645,7 @@ async function play(b,c){
   hud();
   // the next row pushes up; anything already in the top row is pushed out
   if(S.b.some(x=>x.r==0)){S.over=true;save();busy=false;showEnd();return}
+  if(got&&S.b.length>4&&Math.random()<LV[S.lv].rest){msg('Pust ut! Ingen ny rad.');save();busy=false;return}
   S.id=rise(S.b,S.n,S.id);S.n=makeRow();sync(true);next();
   await wait(MO().base);
   // a rise never fills a row, but keep the board honest
@@ -8479,7 +8654,8 @@ async function play(b,c){
 }
 function showEnd(){
   $('slEndStats').innerHTML=`<div>Poeng<b>${S.score}</b></div><div>Rekord<b>${best}</b></div><div>Rader<b>${S.rows}</b></div>`;
-  $('slEndOv').hidden=false;buzz([30,60,30]);
+  const ny=S.score>=best&&S.score>0;$('slEndTitle').textContent=ny?'Ny rekord!':'Smia er full';$('slEndText').textContent='Stabelen nådde toppen på '+LV[S.lv].name.toLowerCase()+'.';
+  $('slEndLvl').value=S.lv;ticks('slEndLvl','slEndTicks');$('slEndOv').hidden=false;buzz([30,60,30],ny?'vinn':'tap');
 }
 
 // ---------- dragging ----------
@@ -8503,7 +8679,7 @@ function endDrag(e){
   const{b,el}=drag,c=Math.round(drag.c);drag=null;
   el.classList.remove('drag');el.classList.add('snap');place(el,c,b.r);
   setTimeout(()=>el.classList.remove('snap'),MO().fast);
-  if(c!=b.c){buzz(8);play(b,c)}
+  if(c!=b.c){buzz(8,'legg');play(b,c)}
 }
 board.addEventListener('pointerup',endDrag);
 board.addEventListener('pointercancel',e=>{if(!drag)return;const{b,el}=drag;drag=null;el.classList.remove('drag');el.classList.add('snap');place(el,b.c,b.r)});
@@ -8516,7 +8692,7 @@ $('slHint').onclick=()=>{
   for(const b of S.b){const[lo,hi]=range(S.b,b);for(let c=lo;c<=hi;c++){if(c==b.c)continue;
     const s=simulate(S.b,b.id,c),v=s.rows*1000+s.steps*300+s.top*10-s.left*.1+(H-1-b.r)*.01;
     if(!bestM||v>bestM.v)bestM={b,c,v,s}}}
-  if(!bestM){msg('Ingen bar kan flyttes.');return}
+  if(!bestM){msg('Ingen barre kan flyttes.');return}
   const el=els.get(bestM.b.id);el.classList.add('tip');
   const g=document.createElement('div');g.className='slgo';g.style.width=bestM.b.w*u+'px';g.style.height=u+'px';g.style.transform=`translate(${bestM.c*u}px,${bestM.b.r*u}px)`;board.appendChild(g);
   msg(bestM.s.rows?(bestM.s.rows>1?`Dette rydder ${bestM.s.rows} rader.`:'Dette rydder en rad.'):'Ingen rad kan ryddes nå. Dette holder stabelen lavest.');
@@ -8526,13 +8702,20 @@ $('slHint').onclick=()=>{
 
 // ---------- overlays ----------
 const closeOv=()=>{$('slEndOv').hidden=true;$('slNewOv').hidden=true;$('slSetOv').hidden=true};
-$('slSetBtn').onclick=()=>{$('slVib').checked=vibOn();$('slSetOv').hidden=false};
-$('slSetDone').onclick=()=>{$('slSetOv').hidden=true};
+const ticks=(inp,box)=>{const l=+$(inp).value;[...$(box).children].forEach((s,k)=>s.classList.toggle('on',k==l))};
+const lvNote=()=>{const l=+$('slLvlIn').value;ticks('slLvlIn','slTicks');$('slLvlNote').textContent=LV[l].d+(getBest(l)?' Rekord '+getBest(l)+'.':'')};
+$('slSetBtn').onclick=()=>{$('slVib').checked=vibOn();$('slLvlIn').value=S.lv;lvNote();$('slSetOv').hidden=false};
+$('slLvlIn').oninput=()=>{lvNote();buzz(4)};
+$('slEndLvl').oninput=()=>{ticks('slEndLvl','slEndTicks');buzz(4)};
+// another level needs a new round: ask first when there are points to lose
+let want=null;
+const begin=()=>{if(S.over||S.score==0){fresh(want);return}$('slNewOv').hidden=false};
+$('slSetDone').onclick=()=>{$('slSetOv').hidden=true;want=+$('slLvlIn').value;if(want!=S.lv)begin()};
 $('slVib').onchange=()=>{const on=$('slVib').checked;try{localStorage.setItem('forgeduko.vib',on?'1':'0')}catch(e){}if(on)buzz(15)};
-$('slNewBtn').onclick=()=>{$('slSetOv').hidden=true;if(S.over||S.score==0){fresh();return}$('slNewOv').hidden=false};
+$('slNewBtn').onclick=()=>{$('slSetOv').hidden=true;want=+$('slLvlIn').value;begin()};
 $('slCancel').onclick=closeOv;
-$('slStart').onclick=fresh;
-$('slAgain').onclick=fresh;
+$('slStart').onclick=()=>fresh(want);
+$('slAgain').onclick=()=>fresh(+$('slEndLvl').value);
 addEventListener('keydown',e=>{if(document.body.dataset.view!='slide')return;if(e.key=='Escape'&&(!$('slNewOv').hidden||!$('slSetOv').hidden))closeOv()});
 addEventListener('resize',()=>{if(document.body.dataset.view=='slide')resize()});
 
@@ -8546,12 +8729,12 @@ function tilePic(){
 }
 tilePic();
 
-best=+(localStorage.getItem(BKEY)||0)||0;
 S=load();
+best=getBest(S?S.lv:getLv());
 window.forgeSlide={
   show(){if(!S)fresh();requestAnimationFrame(()=>{resize();hud();if(S.over)showEnd()})},
   hide(){if(drag){drag.el.classList.remove('drag');drag=null}clearTip();closeOv()},
-  stat(){return best?'Rekord: '+best:''},
+  stat(){const l=S?S.lv:getLv();return'Nivå: '+LV[l].name+(best?' · Rekord: '+best:'')},
 };
 }
 
@@ -9219,7 +9402,7 @@ const SYM={a:'<circle cx="12" cy="12" r="6"/>',b:'<path d="M12 5 19 18H5Z"/>',c:
 const M=window.MOTION||{fast:120,base:200,slow:300};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:v}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const stage=$('wtStage');
 const getLv=()=>{const l=+ls.get(LVKEY,2);return l>=0&&l<4?l:2};
@@ -9283,13 +9466,13 @@ function clearTip(){clearTimeout(tipT);els.forEach(e=>e.classList.remove('hs','h
 stage.addEventListener('click',e=>{
   const el=e.target.closest('.wtt');if(!el||busy||!T||T.done)return;
   const i=+el.dataset.i;clearTip();
-  if(sel<0){if(!T.t[i]){msg('Det røret er tomt.');return}sel=i;el.classList.add('sel');buzz(6);return}
+  if(sel<0){if(!T.t[i]){msg('Det røret er tomt.');return}sel=i;el.classList.add('sel');buzz(6,'loft');return}
   if(sel==i){el.classList.remove('sel');sel=-1;return}
   if(canPour(sel,i)){pour(sel,i);return}
   // can't pour there: pick that tube instead, if it has water
   els[sel].classList.remove('sel');
   if(T.t[i]&&!(T.t[i].length==T.cap&&X.uni(T.t[i]))){sel=i;el.classList.add('sel');buzz(6)}
-  else{sel=-1;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),M.base);buzz([10,30,10]);msg(T.t[i].length>=T.cap?'Det røret er fullt.':'Fargen må passe med den øverste.')}
+  else{sel=-1;el.classList.add('no');setTimeout(()=>el.classList.remove('no'),M.base);buzz([10,30,10],'nei');msg(T.t[i].length>=T.cap?'Det røret er fullt.':'Fargen må passe med den øverste.')}
 });
 // ---- the pour: the tube lifts, glides over the target and tips; the water stays level while it runs out ----
 // The flying tube is drawn on a canvas over the stage. Its water is cut by flat surfaces, so it looks like water
@@ -9369,6 +9552,7 @@ async function animatePour(a,b,before,k,c){
   a.style.visibility='hidden';
   // 1: glide over the target and tip until the water reaches the lip
   await frames(M.slow,t=>{const e=ease(t),lip=[homeLip[0]+(P[0]-homeLip[0])*e,homeLip[1]+(P[1]-homeLip[1])*e],A=s*A0*e;drawTube(x,g,Tfor(lip,A),A,runs,n0,null)});
+  window.forgeSound?.play('hell');
   // 2: pour; the target fills in step with the stream
   const dst=b.firstChild,ms=k>1?M.slow:M.base,uh=g.uh,bl=br.bottom-cr.top-5,lv0=b.firstChild.children.length;
   dst.querySelectorAll('.top').forEach(q=>q.classList.remove('top'));
@@ -9394,8 +9578,8 @@ async function pour(i,j){
   if(!reduced.matches){try{await animatePour(a,b,before,k,c)}catch(e){console.error(e)}}
   a.classList.remove('sel');
   render();a.style.visibility='';if(cv){cv.style.display='none'}buzz(10);
-  if(T.t[j].length==T.cap&&X.uni(T.t[j])){buzz([12,40,18]);msg('Et rør er ferdig.')}
-  if(X.won(T.t,T.cap)){T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(winCard,M.slow);return}
+  if(T.t[j].length==T.cap&&X.uni(T.t[j])){buzz([12,40,18],'ferdig');msg('Et rør er ferdig.')}
+  if(X.won(T.t,T.cap)){T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(()=>window.forgeSound?.play('vinn'),M.slow);setTimeout(winCard,M.slow);return}
   if(!X.moves(T.t,T.cap,false).length)msg('Ingen trekk igjen. Angre, ta et ekstra rør eller start igjen.');
   save();busy=false;
 }
@@ -9444,7 +9628,7 @@ $('wtNewBtn').onclick=()=>{const l=+$('wtLvlIn').value;ls.set(LVKEY,l);$('wtSetO
 
 addEventListener('keydown',e=>{if(document.body.dataset.view!='water')return;if(e.key=='Escape')closeOv()});
 let rt=0;addEventListener('resize',()=>{if(document.body.dataset.view!='water'||!T)return;clearTimeout(rt);rt=setTimeout(build,120)});
-setInterval(()=>{if(document.body.dataset.view!='water'||document.hidden||ovOpen()||!T||T.done||!T.moves)return;T.ms+=1000;$('wtTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
+setInterval(()=>{if(document.body.dataset.view!='water'||document.hidden||window.forgeHelp?.isOpen()||ovOpen()||!T||T.done||!T.moves)return;T.ms+=1000;$('wtTime').textContent=fmt(T.ms);if(T.ms%10000==0)save()},1000);
 
 // ---- menu picture: four tubes, the last one sorted ----
 {const pic=$('picWater');if(pic){const t=['adbc','cbda','bcad','dddd'],C=[COL.a,COL.f,COL.c,COL.h];
@@ -12451,7 +12635,7 @@ function show(v){
   if(v=='willy'&&!document.getElementById('fw'))v='hub';
   if(v=='slide'&&!document.getElementById('fsl'))v='hub';
   if(v=='water'&&!document.getElementById('wt'))v='hub';
-  const was=document.body.dataset.view;
+  const was=document.body.dataset.view;if(was!=v)document.getElementById('hjelpSetOv').hidden=true;
   if(was=='rummy'&&v!='rummy')window.forgeRummy?.hide();
   if(was=='assembly'&&v!='assembly')window.forgeAssembly?.hide();
   if(was=='puzzle'&&v!='puzzle')window.forgePuzzle?.hide();
@@ -12486,6 +12670,7 @@ function show(v){
   if(v=='hammer')window.forgeHammer?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
+  window.forgeHelp?.first(v);
 }
 // views crossfade into each other (Bjørn 2026-12-16): the browser's view transition, timed by --motion-slow in CSS
 function fade(v){if(document.startViewTransition&&document.body.dataset.view!=v)document.startViewTransition(()=>show(v));else show(v)}
@@ -12559,11 +12744,14 @@ const GRIP='<svg viewBox="0 0 24 24"><path d="M5 8h14M5 12h14M5 16h14"/></svg>';
 // layout: heading + favourites list above the existing list
 const hFav=document.createElement('h3'),hAll=document.createElement('h3'),favs=document.createElement('div');
 hFav.className=hAll.className='tilehd';hFav.textContent='Favoritter';hAll.textContent='Alle spill';
-favs.className='tiles favs';
-all.before(hFav,favs,hAll);
+favs.className='tiles favs';hFav.classList.add('hf');
+// Bjørn 2026-12-26: the children's games (data-barn) have their own category
+const hBarn=document.createElement('h3'),barn=document.createElement('div');hBarn.className='tilehd hb';hBarn.textContent='For barn';barn.className='tiles barn';
+all.before(hFav,favs,hBarn,barn,hAll);
+const hjem=t=>'barn'in t.dataset?barn:all;
 const lives=[...all.querySelectorAll(':scope>.tile[data-live]')];
 if(lives.length){
-  const h=document.createElement('h3'),box=document.createElement('div');h.className='tilehd';h.textContent='Spill sammen';box.className='tiles felles';hFav.before(h,box);
+  const h=document.createElement('h3'),box=document.createElement('div');h.className='tilehd hs';h.textContent='Spill sammen';box.className='tiles felles';hFav.before(h,box);
   for(const t of lives){box.appendChild(t);const r=document.createElement('div');r.className='livevalg';
     const kunTv=t.dataset.live;r.innerHTML=kunTv?'':'<button type="button">På én mobil</button>'; // data-live="adresse": spillet finnes bare på TV
     if(kunTv){t.hidden=true;addEventListener('DOMContentLoaded',()=>{t.hidden=!window.FORGE_LIVE?.apiKey})}
@@ -12571,7 +12759,7 @@ if(lives.length){
     r.onclick=e=>{const b=e.target.closest('button');if(b)'tv'in b.dataset?location.href=t.dataset.live||'live/':t.click()};box.appendChild(r)}
 }
 const tiles=box=>[...box.querySelectorAll(':scope>.tile[data-go]')];
-const allTiles=()=>[...tiles(favs),...tiles(all)];
+const allTiles=()=>[...tiles(favs),...tiles(barn),...tiles(all)];
 
 // controls on each tile (spans: a button inside the tile button is not allowed)
 function deck(t){
@@ -12581,12 +12769,30 @@ function deck(t){
   t.appendChild(c);
 }
 const favSet=new Set(get(FKEY)||[]);
-function heads(){const n=tiles(favs).length;hFav.hidden=favs.hidden=!n;hAll.hidden=!n&&!lives.length}
+// category buttons under the logo: show one category only (kept, so a child who is handed the phone stays among the children's games)
+const FIL='forgegames.filter',nav=document.createElement('div');nav.className='filter';nav.setAttribute('role','group');nav.setAttribute('aria-label','Vis');
+// a tile says where it belongs: data-barn, data-live, or data-kat="hjerne kort action" (one or more). A button only shows when it has games.
+const KAT=[['','Alle',()=>true],['favs','Favoritter',t=>favSet.has(t.dataset.go)],['barn','For barn',t=>'barn'in t.dataset],['sammen','Sammen',t=>'live'in t.dataset],
+  ...[['hjerne','Hjernetrim'],['kort','Kort og terninger'],['action','Action']].map(([k,n])=>[k,n,t=>(t.dataset.kat||'').split(' ').includes(k)])];
+nav.innerHTML=KAT.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');
+document.querySelector('#hub h1').after(nav);
+let fil='';try{fil=localStorage.getItem(FIL)||''}catch(e){}
+function filt(){
+  const ts=[...lives,...allTiles()];
+  if(!KAT.some(([k,,f])=>k==fil&&ts.some(f)))fil='';
+  const vis=KAT.find(([k])=>k==fil)[2];
+  KAT.forEach(([k,,f],i)=>{nav.children[i].hidden=!ts.some(f);nav.children[i].setAttribute('aria-pressed',k==fil)});
+  for(const t of ts){const ja=vis(t);t.classList.toggle('skjul',!ja);if('live'in t.dataset)t.nextElementSibling?.classList.toggle('skjul',!ja)}
+  // a heading goes with its list
+  for(const b of document.querySelectorAll('#hub .tiles')){const tom=![...b.children].some(t=>t.matches('.tile:not(.skjul)'));b.classList.toggle('skjul',tom);b.previousElementSibling?.classList.toggle('skjul',tom||fil!='')}
+}
+nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;fil=b.dataset.k;try{localStorage.setItem(FIL,fil)}catch(_){}filt();document.getElementById('hub').scrollTop=0;window.forgeSound?.play('tick')};
+function heads(){const n=tiles(favs).length;hFav.hidden=favs.hidden=!n;hBarn.hidden=barn.hidden=!tiles(barn).length;hAll.hidden=!tiles(all).length;hAll.textContent=n||lives.length||!barn.hidden?'Flere spill':'Alle spill';filt()}
 {
   const ts=allTiles();ts.forEach(deck);
   const by=Object.fromEntries(ts.map(t=>[t.dataset.go,t])),o=get(OKEY)||[];
   const ordered=[...o.filter(id=>by[id]).map(id=>by[id]),...ts.filter(t=>!o.includes(t.dataset.go))];
-  for(const t of ordered){const f=favSet.has(t.dataset.go);t.classList.toggle('fav',f);(f?favs:all).appendChild(t)}
+  for(const t of ordered){const f=favSet.has(t.dataset.go);t.classList.toggle('fav',f);(f?favs:hjem(t)).appendChild(t)}
   heads();
 }
 const save=()=>{try{localStorage.setItem(OKEY,JSON.stringify(allTiles().map(t=>t.dataset.go)));localStorage.setItem(FKEY,JSON.stringify([...favSet]))}catch(e){}};
@@ -12606,7 +12812,7 @@ function flip(change,skip){
 function toggleFav(t){
   const id=t.dataset.go,on=!favSet.has(id);
   if(on)favSet.add(id);else favSet.delete(id);
-  flip(()=>{t.classList.toggle('fav',on);if(on)favs.appendChild(t);else all.prepend(t)});
+  flip(()=>{t.classList.toggle('fav',on);if(on)favs.appendChild(t);else hjem(t).prepend(t)});
   t.classList.remove('pop');void t.offsetWidth;if(on&&motion)t.classList.add('pop');
   buzz(on?[8,40,14]:6);save();
 }
@@ -12631,7 +12837,7 @@ function move(e){
   if(!d||e.pointerId!==d.id)return;d.y=e.clientY;
   if(!d.live){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>10)cancel();return}
   e.preventDefault();
-  const t=d.t,box=d.box,list=tiles(box),i=list.indexOf(t),top=d.y-d.dy;
+  const t=d.t,box=d.box,list=tiles(box).filter(q=>q==t||q.offsetParent),i=list.indexOf(t),top=d.y-d.dy;
   const prev=list[i-1],next=list[i+1];
   if(prev){const r=prev.getBoundingClientRect();if(top<r.top+r.height/2){flip(()=>box.insertBefore(t,prev),t);buzz(4)}}
   if(next){const r=next.getBoundingClientRect();if(top+t.offsetHeight>r.top+r.height/2){flip(()=>box.insertBefore(next,t),t);buzz(4)}}
