@@ -899,7 +899,8 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .om .omsvar{min-height:1.45em;margin:12px 0;color:var(--ink)}
 #dag h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px}
 #dag h3 b{font-weight:600;letter-spacing:0;text-transform:none;color:var(--ember)}
-#dag .dagrad{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#dag .dagrad{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(92px,1fr);gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding:1px 16px}
+#dag .dagrad::-webkit-scrollbar{display:none}
 #dag .dagrad button{position:relative;display:grid;justify-items:center;gap:6px;min-width:0;padding:10px 4px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font:600 14px/1.2 Inter,system-ui,sans-serif}
 #dag .dagrad button.ok{border-color:var(--ember)}
 #dag .dagrad small{color:var(--mute);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
@@ -1597,7 +1598,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.126 · 26.12.2026 04:24</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.127 · 26.12.2026 04:28</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>

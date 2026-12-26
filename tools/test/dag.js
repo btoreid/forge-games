@@ -21,7 +21,7 @@ await start(a,'duko');krev('løst brett viser sluttkortet',await a.locator('#end
 // rekke, siste oppgave og ny dag
 const r=await ny(()=>{localStorage['forgegames.hjelp']??='duko,place,water,hammer,pairs,chain';localStorage['forgehammer.taught']='1';localStorage['forgehammer.day']='{"d":20261229,"q":91,"n":3}';localStorage['forgegames.dag']??='{"2026-12-27":{"duko":"4:00"},"2026-12-28":{"water":"30 trekk"}}'});
 krev('rekke på tre med dagens smistykke',/3 dager på rad/.test(await r.innerText('#dag h3'))&&/91 %/.test(await r.innerText('[data-dag=hammer]')));
-await start(r,'water');const lsn=await r.evaluate(()=>{const t=JSON.parse(localStorage['forgewater.v1.dag']);return FW_SOLVER.solve(t.t,t.cap)});
+krev('teksten får plass i hver rute',await r.evaluate(()=>[...document.querySelectorAll('.dagrad button')].every(b=>b.scrollWidth<=b.clientWidth)&&document.documentElement.scrollWidth<=innerWidth));await start(r,'water');const lsn=await r.evaluate(()=>{const t=JSON.parse(localStorage['forgewater.v1.dag']);return FW_SOLVER.solve(t.t,t.cap)});
 for(const[i,j]of lsn){await r.locator('.wtt').nth(i).click();await r.clock.runFor(100);await r.locator('.wtt').nth(j).click();await r.clock.runFor(1500)}
 await r.clock.runFor(1000);krev('vann løst: '+await r.innerText('#wtWinText'),/3 dager på rad/.test(await r.innerText('#wtWinText')));await r.click('#wtWinOv [data-home]');await r.clock.runFor(600);await r.screenshot({path:D+'dag-hub2.png'});
 await start(r,'hammer');krev('dagens smistykke starter',(await les(r,'forgehammer.v1')).day===20261229);await hjem(r);
