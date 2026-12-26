@@ -1019,6 +1019,36 @@ body:not([data-view=floor])>#ff{display:none}
 .tile .pic.ffpic{background:#0c0c0c}
 /* ---- /ForgeFloor ---- */
 
+/* ---- ForgeChain (pull the chains out of the tangle) ---- */
+body:not([data-view=chain])>#fc{display:none}
+#fc{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fc>*{width:var(--pw)}
+#fc header{gap:8px}
+#fc h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#fc h1.home b{letter-spacing:.04em}
+#fc h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.fcbar{align-items:baseline}
+#fc .gear{margin-left:auto}
+#fcLvl{color:var(--ember);font-weight:600}
+.fcq{margin-left:auto;font-size:13px;color:var(--mute)}
+.fcq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
+.fcstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+/* the canvas reaches the edges of the screen, so a chain is seen all the way out */
+.fcstage canvas{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;pointer-events:none}
+.fcmsg{margin:0;height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
+.fcmsg.off{opacity:0}
+#fc .bottom{flex:none;min-height:0;display:grid;gap:8px}
+.fctools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fctools button:disabled{opacity:.35}
+#fcHint{background:transparent;border-color:var(--ember);color:var(--ember)}
+#fcUndo.now{border-color:var(--ember);background:#33260a}
+.fcstars{display:flex;gap:4px;margin:0 0 12px}
+.fcstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
+.fcstars svg.on{fill:var(--ember)}
+#fcEndOv .row button:not([data-home]){flex-basis:70px}
+.tile .pic.fcpic{background:#0c0c0c}
+/* ---- /ForgeChain ---- */
+
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
 body:not([data-view=water])>#wt{display:none}
 #wt{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1263,6 +1293,10 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic ffpic" id="picFloor"></span>
       <span><h2>Forge<b>Floor</b></h2><p>Kjør digelen ut i en løkke og støp gulvet du ringer inn. Kutt strømmen til de andre og ta mest gulv før tiden er ute.</p><span class="st" id="stFloor"></span></span>
     </button>
+    <button type="button" class="tile" data-go="chain" data-v="1.90" data-kat="hjerne">
+      <span class="pic fcpic" id="picChain"></span>
+      <span><h2>Forge<b>Chain</b></h2><p>Trekk kjettingene ut av floken, én om gangen. Møter den en annen, stopper den der.</p><span class="st" id="stChain"></span></span>
+    </button>
     <button type="button" class="tile" data-go="hammer" data-v="1.83" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
@@ -1279,7 +1313,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.90" data-live="live/quiz.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.78" data-live="live/quiz.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar å velge mellom, og poeng for å være rask. Spørsmålene står på TV-en.</p><span class="st"></span></span>
     </button>
@@ -2131,6 +2165,58 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 <!-- /ForgeFloor -->
+
+<!-- ForgeChain -->
+<section id="fc" aria-label="ForgeChain">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Chain</b></span></h1>
+    <button type="button" class="gear" id="fcSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar fcbar"><span id="fcLvl"></span><span class="fcq">Trekk<b id="fcN">0</b><span id="fcPar"></span></span></div>
+  <div class="fcstage" id="fcStage" aria-label="Floken"><canvas id="fcCv"></canvas></div>
+  <div class="bottom">
+    <p class="fcmsg off" id="fcMsg" aria-live="polite"></p>
+    <div class="tools fctools">
+      <button type="button" id="fcUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
+      <button type="button" id="fcRe"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg>Forfra</button>
+      <button type="button" id="fcHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="fcSetOv" data-hjelp="chain" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="fcVib">Vibrasjon<input type="checkbox" class="sw" id="fcVib" checked></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="fcLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="fcTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="fcNewBtn">Ny floke</button>
+      <button type="button" class="pri" id="fcSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="fcEndOv" hidden>
+  <div class="card">
+    <h2 class="won" id="fcEndTitle"></h2>
+    <p id="fcEndText"></p>
+    <div class="fcstars" id="fcStars" role="img"></div>
+    <div class="big" id="fcEndStats"></div>
+    <div class="endlvl" id="fcLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="fcEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="fcEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" id="fcAgain">Igjen</button>
+      <button type="button" class="pri" id="fcNext">Neste</button>
+    </div>
+  </div>
+</div>
+<!-- /ForgeChain -->
 
 <section id="wt" aria-label="ForgeWater">
   <header>
@@ -9778,6 +9864,279 @@ window.forgeFloor={
 }
 </script>
 <script>
+// ---- ForgeChain: the chains, making a tangle and solving it (no drawing here, runs in node too) ----
+// A chain is a line of cells, head first. A pull moves it straight ahead until it is out of the tangle or meets another chain,
+// and then it stays there. A few tangles have knots: nothing is free until some chain has been pulled a little way.
+const FCC=(()=>{
+const TAU=Math.PI*2,DIR=[[1,0],[0,1],[-1,0],[0,-1]];
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const key=(x,y)=>(y+60)*200+x+60;
+const poly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if((b>y)!=(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const cir=(x,y,a,b,r)=>Math.hypot(x-a,y-b)<r;
+// figures in a box from -1 to 1, with height/width a
+const SHAPES=[
+  {id:'skjold',n:'Et skjold',a:1.25,f:(x,y)=>y<0?Math.abs(x)<.96:Math.abs(x)<.96*Math.sqrt(Math.max(0,1-y*y*.98))},
+  {id:'hjerte',n:'Et hjerte',a:1,f:(x,y)=>cir(x,y,-.5,-.42,.52)||cir(x,y,.5,-.42,.52)||(y>-.45&&Math.abs(x)<1-(y+.3)*.82&&y<.98)},
+  {id:'ambolt',n:'En ambolt',a:.9,f:(x,y)=>poly([[-1,-.85],[-.45,-.85],[-.45,-1],[1,-1],[1,-.35],[.45,-.1],[.4,.35],[.85,.55],[.85,1],[-.75,1],[-.75,.55],[-.3,.35],[-.35,-.1],[-.8,-.35]],x,y)},
+  {id:'hammer',n:'En hammer',a:1.3,f:(x,y)=>(y<-.3&&Math.abs(x)<.98)||(Math.abs(x)<.32&&y<1)},
+  {id:'stjerne',n:'En stjerne',a:1,f:(x,y)=>poly(Array.from({length:10},(_,i)=>{const r=i%2?.52:1.08,t=i*TAU/10-TAU/4;return[Math.cos(t)*r,Math.sin(t)*r+.06]}),x,y)},
+  {id:'krone',n:'En krone',a:.85,f:(x,y)=>poly([[-1,-.75],[-.5,-.05],[0,-1],[.5,-.05],[1,-.75],[.85,1],[-.85,1]],x,y)},
+  {id:'hus',n:'Et hus',a:1.1,f:(x,y)=>poly([[0,-1.05],[1.05,-.2],[.8,-.2],[.8,1],[-.8,1],[-.8,-.2],[-1.05,-.2]],x,y)&&!(Math.abs(x)<.22&&y>.45)},
+  {id:'fisk',n:'En fisk',a:.75,f:(x,y)=>(x+.25)**2/.56+y*y/.75<1||poly([[.25,0],[1,-.85],[1,.85]],x,y)},
+  {id:'diamant',n:'En diamant',a:1,f:(x,y)=>poly([[-.55,-.9],[.55,-.9],[1.02,-.3],[0,1.08],[-1.02,-.3]],x,y)},
+  {id:'ring',n:'En ring',a:1,f:(x,y)=>Math.hypot(x,y)<1&&Math.hypot(x,y)>.36},
+  {id:'sopp',n:'En sopp',a:1.05,f:(x,y)=>(y<.12&&x*x+(y-.12)**2/1.25<.98)||(Math.abs(x)<.4&&y>0&&y<1)},
+  {id:'nokkel',n:'En nøkkel',a:1.7,f:(x,y)=>(Math.hypot(x,(y+.52)*1.7)<.82&&Math.hypot(x,(y+.52)*1.7)>.26)||(Math.abs(x)<.3&&y>-.1&&y<1)||(x>0&&x<.85&&((y>.35&&y<.55)||(y>.75&&y<1)))},
+  {id:'rakett',n:'En rakett',a:1.6,f:(x,y)=>(Math.abs(x)<.56*Math.sqrt(Math.max(0,1-((y+.1)/.92)**2))+.06&&y<.8)||(y>.2&&y<.95&&Math.abs(x)<.25+(y-.2)*.95)},
+  {id:'kanne',n:'En kaffekopp',a:.9,f:(x,y)=>(x>-1&&x<.5&&Math.abs(y)<.95)||(x>=.5&&Math.hypot(x-.5,(y+.1)*.95)<.52&&!(Math.hypot(x-.5,(y+.1)*.95)<.2))},
+];
+const LEVELS=[
+  {n:'Lett',w:8,len:[3,6],knots:0,locks:0,tries:4},
+  {n:'Middels',w:11,len:[3,7],knots:0,locks:0,tries:20},
+  {n:'Vanskelig',w:13,len:[3,7],knots:1,locks:1,tries:40},
+  {n:'Ekspert',w:15,len:[3,8],knots:2,locks:2,tries:60},
+];
+const MAXH=21;
+function mask(sh,w){
+  let h=Math.round(w*sh.a);if(h>MAXH){w=Math.round(w*MAXH/h);h=MAXH}
+  const m=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(sh.f((x+.5)/w*2-1,(y+.5)/h*2-1))m.push([x,y]);
+  return{w,h,m};
+}
+// who lies where. T={w,h,ch:[{id,c:[[x,y]...],d}]}; gone chains are not in ch
+function grid(T){const g=new Map();for(const c of T.ch)for(const[x,y]of c.c)g.set(key(x,y),c.id);return g}
+// how far a pull goes: {n steps, hit id or 0 when it gets out}
+function pull(T,c,g=grid(T)){let[x,y]=c.c[0];const[dx,dy]=DIR[c.d];for(let n=0;;n++){x+=dx;y+=dy;if(x<0||y<0||x>=T.w||y>=T.h)return{n,hit:0};const k=g.get(key(x,y));if(k!==undefined)return{n,hit:k}}}
+const locked=(T,c)=>!!c.lock&&T.ch.some(k=>k.key==c.lock);
+const free=(T,c,g)=>!locked(T,c)&&!pull(T,c,g).hit;
+function move(T,id){
+  const c=T.ch.find(k=>k.id==id),p=pull(T,c);if(locked(T,c))return{T,n:0,hit:-1};
+  if(!p.hit)return{T:{...T,ch:T.ch.filter(k=>k!=c)},n:p.n,hit:0};
+  if(!p.n)return{T,n:0,hit:p.hit};
+  const[x,y]=c.c[0],[dx,dy]=DIR[c.d],nc=[];for(let i=p.n;i>0;i--)nc.push([x+dx*i,y+dy*i]);
+  return{T:{...T,ch:T.ch.map(k=>k==c?{...c,c:nc.concat(c.c).slice(0,c.c.length)}:k)},n:p.n,hit:p.hit};
+}
+// everything that can go, goes; taking a chain away never hurts
+function strip(T){const o=[];for(;;){const g=grid(T),f=T.ch.filter(c=>free(T,c,g));if(!f.length)return[T,o];for(const c of f)o.push(c.id);const s=new Set(f.map(c=>c.id));T={...T,ch:T.ch.filter(c=>!s.has(c.id))}}}
+// list of pulls, or null
+function solve(T,depth=4,seen=new Set()){
+  const[r,o]=strip(T);if(!r.ch.length)return o;if(!depth)return null;
+  const k=r.ch.map(c=>c.id+':'+c.c[0]).join();if(seen.has(k))return null;seen.add(k);
+  if(seen.size>150)return null;
+  const g=grid(r),opt=[];for(const c of r.ch){if(locked(r,c))continue;const p=pull(r,c,g);if(p.n)opt.push(c.id)}
+  for(const id of opt){const s=solve(move(r,id).T,depth-1,seen);if(s)return[...o,id,...s]}
+  return null;
+}
+function build(L,sh,R){
+  const M=mask(sh,L.w),inM=new Set(M.m.map(([x,y])=>key(x,y))),occ=new Map(),ch=[];
+  const has=(x,y)=>occ.has(key(x,y)),open=(x,y)=>inM.has(key(x,y))&&!has(x,y);
+  const ray=(x,y,d)=>{const r=[];for(let i=1;;i++){const a=x+DIR[d][0]*i,b=y+DIR[d][1]*i;if(a<0||b<0||a>=M.w||b>=M.h)return r;r.push(key(a,b));if(occ.has(key(a,b)))return null}};
+  let id=1,fails=0;const cx=(M.w-1)/2,cy=(M.h-1)/2;
+  // the last one out is laid first, so the way out is always clear of what is already there
+  while(fails<5){
+    const cand=[];
+    for(const[x,y]of M.m){if(has(x,y))continue;for(let d=0;d<4;d++){if(!open(x-DIR[d][0],y-DIR[d][1]))continue;const r=ray(x,y,d);if(!r)continue;
+      // long ways out over cells that will be filled later make good knots
+      cand.push({x,y,d,r,v:r.filter(k=>inM.has(k)).length*.8-Math.hypot(x-cx,y-cy)*.35+R()*4})}}
+    if(!cand.length)break;cand.sort((a,b)=>b.v-a.v);let made=null;
+    for(const q of cand.slice(0,12)){
+      const rs=new Set(q.r),c=[[q.x,q.y],[q.x-DIR[q.d][0],q.y-DIR[q.d][1]]],me=new Set(c.map(p=>key(...p)));if(me.size<2||rs.has(key(...c[1])))continue;
+      const want=L.len[0]+R()*(L.len[1]-L.len[0]+1)|0;let d=(q.d+2)%4;
+      while(c.length<want){const[x,y]=c[c.length-1],o=[];for(let k=0;k<4;k++){const a=x+DIR[k][0],b=y+DIR[k][1],kk=key(a,b);if(!open(a,b)||me.has(kk)||rs.has(kk))continue;
+          let nb=0;for(const[u,v]of DIR)if(!open(a+u,b+v)||me.has(key(a+u,b+v)))nb++;o.push([a,b,k,nb+R()*1.6+(k==d?.5:0)])}
+        if(!o.length)break;o.sort((a,b)=>b[3]-a[3]);c.push([o[0][0],o[0][1]]);me.add(key(o[0][0],o[0][1]));d=o[0][2]}
+      if(c.length>=3||(c.length==2&&fails>2)){made={id:id++,c,d:q.d,r:rs};break}
+    }
+    if(!made){fails++;continue}
+    fails=0;ch.push(made);for(const p of made.c)occ.set(key(...p),made.id);
+  }
+  // knots: draw a chain back, so its tail lies in the way of a free one
+  let knots=0;const T=()=>({w:M.w,h:M.h,ch:ch.map(({id,c,d})=>({id,c,d}))});
+  for(let t=0;t<200&&knots<L.knots;t++){
+    const A=ch[R()*ch.length|0],[ox,oy]=A.c[0],[dx,dy]=DIR[A.d];if(A.knot||!has(ox+dx,oy+dy))continue;
+    let s=1;while(s<A.c.length&&A.c[s][0]==ox-dx*s&&A.c[s][1]==oy-dy*s)s++;const mx=Math.min(3,s-2);if(mx<1)continue;
+    const c=A.c.slice(),me=new Set(c.map(p=>key(...p)));let n=0;
+    while(n<mx){const[x,y]=c[c.length-1],o=DIR.filter(([a,b])=>open(x+a,y+b)&&!me.has(key(x+a,y+b))&&!A.r.has(key(x+a,y+b)));if(!o.length)break;const[a,b]=o[R()*o.length|0];c.push([x+a,y+b]);me.add(key(x+a,y+b));n++}
+    if(!n)continue;const nc=c.slice(n),old=A.c,before=strip(T())[0].ch.length;A.c=nc;
+    if(strip(T())[0].ch.length>before&&solve(T())){knots++;A.knot=1;for(const p of old)occ.delete(key(...p));for(const p of nc)occ.set(key(...p),A.id);for(let i=1;i<=n;i++)occ.set(key(ox-dx*(i-1),oy-dy*(i-1)),-1)}
+    else A.c=old;
+  }
+  // tails grow into the gaps, never across the way out of a chain that leaves earlier
+  for(let go=true;go;){go=false;for(const i of ch.map((_,i)=>i).sort(()=>R()-.5)){const A=ch[i];if(A.knot||A.c.length>L.len[1]+3)continue;const[x,y]=A.c[A.c.length-1];
+    for(const[a,b]of DIR){const k=key(x+a,y+b);if(!open(x+a,y+b)||A.r.has(k)||ch.some((B,j)=>j>i&&B.r.has(k)))continue;A.c.push([x+a,y+b]);occ.set(k,A.id);go=true;break}}}
+  const t=T();let sol=solve(t);if(!sol)return null;
+  // padlocks: the key hangs on a chain that leaves earlier
+  let locks=0;const cnt=id=>sol.filter(v=>v==id).length;
+  for(let q=0;q<60&&locks<L.locks;q++){const a=R()*sol.length|0,b=R()*sol.length|0;if(b-a<3)continue;const A=t.ch.find(c=>c.id==sol[a]),B=t.ch.find(c=>c.id==sol[b]);if(A==B||cnt(A.id)>1||cnt(B.id)>1||A.key||A.lock||B.key||B.lock)continue;
+    A.key=B.lock=locks+1;if(solve(t))locks++;else delete A.key,delete B.lock}
+  sol=solve(t);if(!sol)return null;
+  // neighbours get different colours
+  const g=grid(t);for(const c of t.ch){const nb=new Set();for(const[x,y]of c.c)for(const[a,b]of DIR){const k=t.ch.find(q=>q.id==g.get(key(x+a,y+b)));if(k&&k.k!==undefined)nb.add(k.k)}const o=[0,1,2,3,4,5].filter(k=>!nb.has(k));c.k=(o.length?o:[0,1,2,3,4,5])[R()*(o.length||6)|0]}
+  const fr=t.ch.filter(c=>free(t,c,g)).length,cov=t.ch.reduce((a,c)=>a+c.c.length,0)/M.m.length;
+  return{T:t,par:sol.length,free:fr,n:t.ch.length,knots,locks,cov,cells:M.m,score:fr/t.ch.length+(L.knots-knots)*.3+(L.locks-locks)*.2+(1-cov)*2.2};
+}
+function make(lv,si,seed,ms=350){const L=LEVELS[lv],R=rng(seed);let b=null;const t0=Date.now();for(let k=0;k<L.tries||!b;k++){const x=build(L,SHAPES[si],R);if(x&&(!b||x.score<b.score))b=x;if(b&&Date.now()-t0>ms)break}return b}
+return{DIR,SHAPES,LEVELS,key,mask,grid,pull,locked,free,move,solve,make};
+})();
+// ---- ForgeChain: the view ----
+// Glue: window.forgeChain {show,hide,stat}; keys forgechain.v1 (round), .lvl, .done {level:{n,s stars}}, .last (figures lately); shared forgeduko.vib and forgegames.sound
+if(document.getElementById('fc')){
+const $=id=>document.getElementById(id),X=FCC,TAU=Math.PI*2;
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+window.forgeHelp?.add('chain',['forgechain.v1'],'Få alle kjettingene ut av floken.',['Trykk på en kjetting, så trekkes den dit pila peker.','Er veien fri, forsvinner den. Møter den en annen, blir den stående der.','Hold fingeren på en kjetting for å se veien den tar.','Hengelås? Få ut kjettingen med nøkkelen i samme farge først.','Bruk få trekk for å få tre stjerner.']);
+const LVN=X.LEVELS.map(l=>l.n);
+// [light, metal, dark]
+const COL=[['#FFD37A','#E9A52B','#6b4708'],['#F2A08A','#CE6248','#5f2417'],['#A9CDF0','#6A9FD4','#24425f'],['#9FDCC0','#58AE8B','#1f4a39'],['#CDB8F2','#A387D6','#43336a'],['#E4E2DB','#B9B6AC','#4b4a45']];
+const LOCK=['','#F9A800','#F5F5F2','#FF8A66'];
+let ac=null,out=null;
+function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-18;out.ratio.value=6;out.connect(ac.destination)}return ac}catch(e){return null}}
+function tone(f,v,len,at=0,type='sine'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
+const clink=(at,v)=>{const f=1900+Math.random()*900;tone(f,v,.07,at,'triangle');tone(f*2.4,v*.4,.04,at)};
+const snd={run(n,ms){const k=Math.min(16,Math.max(3,n));for(let i=0;i<k;i++)clink(i/k*ms/1000,.035)},stop(){tone(210,.16,.12);tone(1300,.06,.16)},no(){tone(170,.12,.1)},lock(){tone(900,.07,.05);tone(700,.07,.06,.07)},open(){[0,5,9].forEach((n,i)=>tone(700*2**(n/12),.07,.25,i*.06))},out(k){tone(392*2**([0,2,4,7,9,12,14,16][k%8]/12),.07,.35)},win(){[0,4,7,12,16].forEach((n,i)=>tone(392*2**(n/12),.08,.7,i*.08))}};
+
+const stage=$('fcStage'),cv=$('fcCv');let cx=cv.getContext('2d');const ctxSwap=g=>{cx=g};
+// S={lv,si,T,T0,par,cells,hist:[T],n pulls,out,done}
+let S=null,W=0,H=0,P=1,u=30,ox=0,oy=0,raf=0,anim=[],bare=new Map(),sel=0,tip=0,flash=null,winT=0,msgT=0,bumpT=null,combo=0;
+let done={};try{done=JSON.parse(ls.get('forgechain.done','{}'))||{}}catch(e){}
+const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgechain.lvl',1)||0));
+const save=()=>{if(S)ls.set('forgechain.v1',JSON.stringify({...S,hist:S.hist.slice(-40)}))};
+function load(){try{const s=JSON.parse(ls.get('forgechain.v1','null'));if(s&&s.T&&Array.isArray(s.T.ch)&&s.T0&&Array.isArray(s.hist)&&X.SHAPES[s.si]&&LVN[s.lv])return s}catch(e){}return null}
+function fresh(lv){
+  if(lv==null)lv=getLv();let last=[];try{last=JSON.parse(ls.get('forgechain.last','[]'))||[]}catch(e){}
+  const o=X.SHAPES.map((_,i)=>i).filter(i=>!last.includes(i)),si=ls.get('forgechain.last')?o[Math.random()*o.length|0]:2;ls.set('forgechain.last',JSON.stringify([si,...last].slice(0,8)));
+  const b=X.make(lv,si,Math.random()*1e9|0);S={lv,si,T:b.T,T0:b.T,par:b.par,cells:b.cells,hist:[],n:0,done:false};
+  begin();save();say(b.locks?'Få ut nøkkelen for å åpne låsen i samme farge.':b.knots?'Noen må kanskje trekkes et stykke først.':'Trykk på en kjetting som har fri vei.');
+}
+function begin(){anim=[];bare.clear();sel=tip=0;flash=bumpT=null;winT=0;combo=0;$('fcEndOv').hidden=$('fcSetOv').hidden=true;resize();hud();wake()}
+function resize(){const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;u=Math.min((W-20)/S.T.w,(H-12)/S.T.h,52);ox=(W-u*S.T.w)/2;oy=(H-u*S.T.h)/2}
+function say(t,stay){const m=$('fcMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),4200)}
+function hud(){$('fcLvl').textContent=LVN[S.lv];$('fcN').textContent=S.n;$('fcPar').textContent='mål '+S.par;$('fcUndo').disabled=!S.hist.length||S.done;$('fcRe').disabled=!S.hist.length||S.done;$('fcHint').disabled=S.done;$('fcUndo').classList.remove('now')}
+const ov=()=>window.forgeHelp?.isOpen()||!$('fcSetOv').hidden||!$('fcEndOv').hidden;
+const by=id=>S.T.ch.find(c=>c.id==id);
+
+function pull(id){
+  const c=by(id);if(!c||S.done)return;tip=0;
+  if(X.locked(S.T,c)){const k=S.T.ch.find(q=>q.key==c.lock);flash={id:k.id,t:performance.now()};bumpT={id,t:performance.now()};snd.lock();buzz([8,30,8]);say('Låst. Få ut kjettingen med nøkkelen først.');wake();return}
+  const r=X.move(S.T,id),now=performance.now();S.n++;
+  if(!r.n&&r.hit){bumpT={id,t:now};flash={id:r.hit,t:now};combo=0;snd.no();buzz(14);hud();save();wake();return}
+  S.hist.push(S.T);const g0=X.grid(S.T);S.T=r.T;
+  const [x,y]=c.c[0],[dx,dy]=X.DIR[c.d],n=r.hit?r.n:r.n+c.c.length+1,tr=[];for(let i=n;i>0;i--)tr.push([x+dx*i,y+dy*i]);
+  const ms=calm.matches?1:Math.max(M.base,Math.min(M.slow*2,n*26));
+  anim=anim.filter(a=>a.c.id!=id);anim.push({c,tr:tr.concat(c.c),n,t:now,ms,out:!r.hit});
+  snd.run(n,ms);buzz(r.hit?10:8);
+  if(r.hit){combo=0;setTimeout(()=>{flash={id:r.hit,t:performance.now()};snd.stop();buzz(16);wake()},ms)}
+  else{const k=combo++;setTimeout(()=>{snd.out(k);if(c.key)snd.open()},ms*.6)}
+  if(!S.T.ch.length){win(ms)}
+  else if(r.hit)setTimeout(check,ms+50,S.T);
+  hud();save();wake();
+}
+// nothing can be done from here: say so, instead of letting the player look in vain
+function check(T){if(!S||S.T!=T||S.done)return;const g=X.grid(T);if(T.ch.some(c=>X.free(T,c,g)))return;if(!X.solve(T)){say('Nå sitter alt fast. Angre det siste trekket.',1);$('fcUndo').classList.add('now')}}
+function undo(){if(!S||S.done||!S.hist.length)return;S.T=S.hist.pop();anim=[];tip=0;combo=0;buzz(4);window.forgeSound?.play('tick');say('');hud();save();wake()}
+$('fcUndo').onclick=undo;
+$('fcRe').onclick=()=>{if(!S||S.done||!S.hist.length)return;S.T=S.T0;S.hist=[];S.n=0;anim=[];tip=0;combo=0;buzz(8);say('');hud();save();wake()};
+$('fcHint').onclick=()=>{if(!S||S.done)return;buzz(4);const s=X.solve(S.T);if(!s){say('Nå sitter alt fast. Angre det siste trekket.',1);$('fcUndo').classList.add('now');return}
+  const c=by(s[0]),p=X.pull(S.T,c);tip=c.id;say(p.hit?'Trekk denne et stykke, så blir det plass til en annen.':'Denne har fri vei.');wake()};
+const stars=()=>S.n<=S.par?3:S.n<=S.par+Math.max(2,Math.round(S.par*.15))?2:1;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
+function win(ms){
+  S.done=true;const d=done[S.lv]=done[S.lv]||{n:0,s:0};d.n++;d.s+=stars();ls.set('forgechain.done',JSON.stringify(done));say('');
+  const me=S;setTimeout(()=>{if(S!=me)return;winT=performance.now();say(X.SHAPES[S.si].n+'!');snd.win();buzz([12,30,12,30,30]);wake();setTimeout(()=>{if(S==me&&document.body.dataset.view=='chain')endCard(true)},900)},ms);
+}
+function endCard(anim){
+  const s=stars();$('fcEndTitle').textContent=s==3?'Uten et eneste bomtrekk!':'Floken er løst!';$('fcEndText').textContent=`${X.SHAPES[S.si].n} · ${LVN[S.lv]}`;
+  $('fcStars').innerHTML=STAR.repeat(3);$('fcStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('fcStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
+  const all=Object.values(done);$('fcEndStats').innerHTML=`<div>Trekk<b>${S.n}</b></div><div>Mål<b>${S.par}</b></div><div>Floker løst<b>${all.reduce((a,b)=>a+b.n,0)}</b></div>`;
+  $('fcEndLvl').value=S.lv;$('fcLvlBox').classList.add('rnd');ticks('fcEndLvl','fcEndTicks');$('fcEndOv').hidden=false;
+}
+
+// ---------- drawing ----------
+// a point on the line of cell centres, s cells from its front, with rounded corners; past the ends it goes straight on
+function on(tr,s){
+  const n=tr.length-1,g=i=>i<0?[2*tr[0][0]-tr[1][0],2*tr[0][1]-tr[1][1]]:i>n?[2*tr[n][0]-tr[n-1][0],2*tr[n][1]-tr[n-1][1]]:tr[i];
+  const i=Math.max(0,Math.min(n,Math.round(s))),t=s-i+.5,a=g(i-1),b=g(i),c=g(i+1),A=[(a[0]+b[0])/2,(a[1]+b[1])/2],C=[(b[0]+c[0])/2,(b[1]+c[1])/2],q=1-t;
+  const x=q*q*A[0]+2*q*t*b[0]+t*t*C[0],y=q*q*A[1]+2*q*t*b[1]+t*t*C[1],dx=2*q*(b[0]-A[0])+2*t*(C[0]-b[0]),dy=2*q*(b[1]-A[1])+2*t*(C[1]-b[1]);
+  return[x,y,Math.atan2(-dy,-dx)];
+}
+const KEY=new Path2D('M15.500 3a5.500 5.500 0 1 1-4.900 8L5 16.600V20H2v-4.400l7.900-7.900A5.500 5.500 0 0 1 15.500 3zm1 3.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600z'),LOCKP=new Path2D('M4 10h16v12H4zM11 14.500v3.500h2v-3.500z');
+function chain(c,tr,off,hi,dim){
+  const[lt,md,dk]=COL[c.k],L=c.c.length,g=cx,at=[];for(let s=.52;s<L-.5;s+=.5)at.push(on(tr,s+off));
+  g.globalAlpha=dim?.45:1;
+  // shadow, or a light edge when it is held
+  g.lineWidth=.62;g.strokeStyle=hi?'#F5F5F2':'#0b0b0b';g.beginPath();for(let s=0;s<=L-.75;s+=.25){const p=on(tr,s+off);s?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+  if(hi){g.lineWidth=.48;g.strokeStyle='#0b0b0b';g.stroke()}
+  at.forEach(([x,y,a],i)=>{if(i%2)return;g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(0,0,.34,.215,0,0,TAU);g.lineWidth=.17;g.strokeStyle=dk;g.stroke();g.lineWidth=.115;g.strokeStyle=md;g.stroke();g.beginPath();g.ellipse(0,-.015,.34,.215,0,Math.PI*1.08,Math.PI*1.8);g.lineWidth=.045;g.strokeStyle=lt;g.stroke();g.restore()});
+  at.forEach(([x,y,a],i)=>{if(!(i%2))return;g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(-.25,0);g.lineTo(.25,0);g.lineWidth=.2;g.strokeStyle=dk;g.stroke();g.lineWidth=.14;g.strokeStyle=md;g.stroke();g.beginPath();g.moveTo(-.2,-.03);g.lineTo(.2,-.03);g.lineWidth=.045;g.strokeStyle=lt;g.stroke();g.restore()});
+  const h=on(tr,off);g.save();g.translate(h[0],h[1]);g.rotate(h[2]);
+  g.beginPath();g.moveTo(.42,0);g.lineTo(-.06,-.4);g.lineTo(-.34,-.4);g.lineTo(-.34,.4);g.lineTo(-.06,.4);g.closePath();g.lineWidth=.16;g.strokeStyle=hi?'#F5F5F2':'#0b0b0b';g.stroke();g.fillStyle=md;g.fill();g.lineWidth=.05;g.strokeStyle=lt;g.stroke();
+  g.beginPath();g.moveTo(-.12,-.2);g.lineTo(.12,0);g.lineTo(-.12,.2);g.lineWidth=.13;g.strokeStyle=dk;g.stroke();g.restore();
+  if(c.key||c.lock&&S.T.ch.some(k=>k.key==c.lock)){const p=on(tr,off+Math.min(1.1,L-1));g.save();g.translate(p[0],p[1]);g.fillStyle='#0b0b0b';g.beginPath();g.arc(0,0,.5,0,TAU);g.fill();g.strokeStyle=g.fillStyle=LOCK[c.key||c.lock];g.lineWidth=.07;g.stroke();g.scale(.027,.027);g.translate(-12,-12.500);if(c.key)g.fill(KEY,'evenodd');else{g.fill(LOCKP,'evenodd');g.lineWidth=2.600;g.beginPath();g.moveTo(7.500,10);g.lineTo(7.500,7);g.arc(12,7,4.500,Math.PI,0);g.lineTo(16.500,10);g.stroke()}g.restore()}
+  g.globalAlpha=1;
+}
+function ray(c,strong){const p=X.pull(S.T,c),[x,y]=c.c[0],[dx,dy]=X.DIR[c.d],n=p.hit?p.n+.4:p.n+3;cx.setLineDash([.02,.4]);cx.lineCap='round';cx.lineWidth=.16;cx.strokeStyle=strong?'#F9A800':'#F5F5F2';cx.beginPath();cx.moveTo(x+dx*.8,y+dy*.8);cx.lineTo(x+dx*n,y+dy*n);if(n>.8)cx.stroke();cx.setLineDash([]);
+  if(p.hit){const X0=x+dx*(p.n+.52),Y0=y+dy*(p.n+.52);cx.lineWidth=.12;cx.beginPath();cx.moveTo(X0-dy*.38,Y0-dx*.38);cx.lineTo(X0+dy*.38,Y0+dx*.38);cx.stroke()}}
+function draw(now){
+  raf=0;if(document.body.dataset.view!='chain'||!S)return;const g=cx;let more=false;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);const k=u*P;g.setTransform(k,0,0,k,(ox+u/2)*P,(oy+u/2)*P);g.lineJoin=g.lineCap='round';
+  // the plate under the tangle: bare places turn golden, and the figure shows
+  const occ=X.grid(S.T);for(const a of anim){const f=(now-a.t)/a.ms,o=a.n*ease(f);for(let s=o;s<o+a.c.c.length-.5;s++){const q=a.tr[Math.round(s)];if(q)occ.set(X.key(...q),1)}}
+  const win=winT?Math.min(1,(now-winT)/M.slow):0;
+  for(const[x,y]of S.cells){const kk=X.key(x,y);if(occ.has(kk))bare.delete(kk);else if(!bare.has(kk))bare.set(kk,S.T==S.T0?now-999:now);
+    const b=bare.has(kk)?Math.min(1,(now-bare.get(kk))/M.base):0;if(b>0&&b<1)more=true;
+    const w=winT?Math.max(0,Math.min(1,win*2-(x+y)/(S.T.w+S.T.h))):0;
+    g.fillStyle=`rgb(${lerp(29,88,b,249,w)},${lerp(29,65,b,168,w)},${lerp(29,14,b,0,w)})`;g.beginPath();const e=.47+w*.04;g.roundRect(x-e,y-e,2*e,2*e,.14*(1-w));g.fill()}
+  if(winT&&win<1)more=true;
+  const fl=flash&&now-flash.t<M.slow?flash.id:0;if(fl)more=true;
+  const act=sel||tip,ac=act&&by(act);
+  for(const c of S.T.ch){if(anim.some(a=>a.c.id==c.id)||c.id==act)continue;let off=0;
+    if(bumpT&&bumpT.id==c.id){const f=(now-bumpT.t)/M.fast;if(f<1){off=-Math.sin(f*Math.PI)*.14;more=true}else bumpT=null}
+    if(off)chain(c,[[c.c[0][0]+X.DIR[c.d][0],c.c[0][1]+X.DIR[c.d][1]],...c.c],1+off,c.id==fl);else chain(c,c.c,0,c.id==fl)}
+  if(ac){ray(ac,!sel);if(!anim.some(a=>a.c.id==act))chain(ac,ac.c,0,true)}
+  anim=anim.filter(a=>{const f=(now-a.t)/a.ms;if(f>=1&&a.out)return false;more=true;if(f>=1){chain(by(a.c.id)||a.c,a.tr,0,false);return false}chain(a.c,a.tr,a.n*(1-ease(f)),false);return true});
+  if(more)wake();
+}
+const ease=f=>{f=Math.max(0,Math.min(1,f));return 1-(1-f)**2.2};
+const lerp=(a,b,t,c,w)=>{const v=a+(b-a)*t;return v+(c-v)*w|0};
+function wake(){if(!raf)raf=requestAnimationFrame(draw)}
+
+// ---------- touch: down shows the way, up pulls, sliding off regrets ----------
+function pick(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-ox)/u-.5,y=(e.clientY-r.top-oy)/u-.5;let b=0,bd=.95;for(const c of S.T.ch)for(let i=0;i<c.c.length;i++){const d=Math.hypot(c.c[i][0]-x,c.c[i][1]-y)-(i?0:.12);if(d<bd){bd=d;b=c.id}}return b}
+let pid=null;
+stage.addEventListener('pointerdown',e=>{if(!S||S.done||ov()||pid!==null)return;pid=e.pointerId;try{stage.setPointerCapture(pid)}catch(x){}audio();sel=pick(e);if(sel)buzz(4);tip=0;e.preventDefault();wake()});
+stage.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const p=pick(e);if(p!=sel){sel=p;wake()}});
+stage.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;pid=null;const id=sel;sel=0;wake();if(id)pull(id)});
+stage.addEventListener('pointercancel',e=>{if(e.pointerId!==pid)return;pid=null;sel=0;wake()});
+
+// ---------- cards ----------
+function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
+$('fcEndLvl').oninput=()=>{$('fcLvlBox').classList.remove('rnd');ticks('fcEndLvl','fcEndTicks');buzz(4)};
+$('fcLvlBox').querySelector('[data-rnd]').onclick=()=>{$('fcLvlBox').classList.add('rnd');buzz(4)};
+$('fcNext').onclick=()=>{const l=$('fcLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('fcEndLvl').value;ls.set('forgechain.lvl',l);fresh(l)};
+$('fcAgain').onclick=()=>{S={...S,T:S.T0,hist:[],n:0,done:false};begin();save()};
+$('fcSetBtn').onclick=()=>{$('fcVib').checked=ls.get('forgeduko.vib','1')!=='0';$('fcLvlIn').value=S?S.lv:getLv();ticks('fcLvlIn','fcTicks');$('fcSetOv').hidden=false};
+$('fcLvlIn').oninput=()=>{ticks('fcLvlIn','fcTicks');buzz(4)};
+$('fcVib').onchange=()=>{const v=$('fcVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('fcSetDone').onclick=()=>{const l=+$('fcLvlIn').value;ls.set('forgechain.lvl',l);$('fcSetOv').hidden=true;if(S&&l!=S.lv)fresh(l)};
+$('fcNewBtn').onclick=()=>{const l=+$('fcLvlIn').value;ls.set('forgechain.lvl',l);fresh(l)};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='chain')return;if(e.key=='Escape'){$('fcSetOv').hidden=true;return}if(ov())return;if(e.key=='z'||e.key=='Backspace')undo();if(e.key=='h')$('fcHint').click()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='chain'&&S){resize();wake()}});
+
+// ---------- menu picture ----------
+{const pic=$('picChain');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);
+  const keep=[cx,S];const g=c.getContext('2d');S={T:{ch:[]}};pictureTo(g,Z);S=keep[1]}}
+function pictureTo(g,Z){const real=cx;ctxSwap(g);g.scale(Z/5,Z/5);g.translate(.5,.5);g.lineJoin=g.lineCap='round';g.fillStyle='#4a380f';for(let y=0;y<5;y++)for(let x=0;x<5;x++){g.beginPath();g.roundRect(x-.46,y-.46,.92,.92,.14);g.fill()}
+  for(const[c,d,k]of[[[[2,0],[1,0],[0,0],[0,1],[0,2]],0,2],[[[4,1],[4,2],[4,3],[3,3],[3,4],[4,4]],3,1],[[[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[3,2],[2,2],[2,3]],1,0]])chain({k,c,d},c,0,false);ctxSwap(real)}
+window.forgeChain={
+  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}if(S.done){begin();winT=1;endCard();return}begin()})},
+  hide(){sel=tip=0;$('fcSetOv').hidden=$('fcEndOv').hidden=true},
+  stat(){const n=Object.values(done).reduce((a,b)=>a+b.n,0);return n?'Løst: '+n:''},
+  _s:()=>({S,u,ox,oy}),
+};
+}
+</script>
+<script>
 // ---- ForgeWater: pour coloured water between tubes until each tube holds one colour (thread "Lag ForgeWater", 2026-12-18) ----
 // Rules: tap a tube, then tap where it should go. The top colour pours onto the same colour or into an empty tube,
 // as much as fits. Every round is generated and checked solvable by the solver below, which also gives the hint.
@@ -13088,6 +13447,7 @@ VIEWS['#forge-slide']='slide';HASH.slide='#forge-slide';
 VIEWS['#forge-100']='hundre';HASH.hundre='#forge-100';
 VIEWS['#forge-hammer']='hammer';HASH.hammer='#forge-hammer';
 VIEWS['#forge-floor']='floor';HASH.floor='#forge-floor';
+VIEWS['#forge-chain']='chain';HASH.chain='#forge-chain';
 VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
@@ -13115,6 +13475,7 @@ function show(v){
   if(was=='hundre'&&v!='hundre')window.forge100?.hide();
   if(was=='hammer'&&v!='hammer')window.forgeHammer?.hide();
   if(was=='floor'&&v!='floor')window.forgeFloor?.hide();
+  if(was=='chain'&&v!='chain')window.forgeChain?.hide();
   if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
@@ -13139,6 +13500,7 @@ function show(v){
   if(v=='hundre')window.forge100?.show();
   if(v=='hammer')window.forgeHammer?.show();
   if(v=='floor')window.forgeFloor?.show();
+  if(v=='chain')window.forgeChain?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
   window.forgeHelp?.first(v);
@@ -13181,6 +13543,7 @@ function stats(){
   if($('stHundre'))$('stHundre').textContent=window.forge100?.stat()||'';
   if($('stHammer'))$('stHammer').textContent=window.forgeHammer?.stat()||'';
   if($('stFloor'))$('stFloor').textContent=window.forgeFloor?.stat()||'';
+  if($('stChain'))$('stChain').textContent=window.forgeChain?.stat()||'';
   if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
@@ -13191,7 +13554,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='floor'||s=='hammer'||s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 

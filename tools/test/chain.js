@@ -1,0 +1,18 @@
+// Tester ForgeChain: trekk, stopp, lås, angre, hint, omlasting, løst floke og sluttkort
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
+const c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});c.setDefaultTimeout(7000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));
+await p.goto((process.env.URL||'http://localhost:8123/')+'#forge-chain');await p.waitForFunction(()=>window.forgeChain?._s().S);await p.click('#hjelpOk');const s=(f,a)=>p.evaluate(f,a);
+krev('ingen sideveis rulling',await s(()=>document.documentElement.scrollWidth<=innerWidth));
+const tap=async id=>{const q=await s(id=>{const{S,u,ox,oy}=forgeChain._s(),c=S.T.ch.find(c=>c.id==id).c[0],r=document.getElementById('fcCv').getBoundingClientRect();return[r.left+ox+(c[0]+.5)*u,r.top+oy+(c[1]+.5)*u]},id);await p.mouse.move(...q);await p.mouse.down();await p.mouse.up()};
+const n=()=>s(()=>forgeChain._s().S.T.ch.length),ny=async l=>{await p.click('#fcSetBtn');await s(l=>{const i=document.getElementById('fcLvlIn');i.value=l;i.oninput()},l);await p.click('#fcNewBtn');await p.waitForTimeout(200)};
+let laas=0;for(let i=0;i<4&&!laas;i++){await ny(3);laas=await s(()=>{const T=forgeChain._s().S.T;return T.ch.find(c=>FCC.locked(T,c))?.id||0})}krev('Ekspert har lås',laas);
+const n0=await n();await tap(laas);krev('låst kjetting blir hengende',await n()===n0&&/Låst/.test(await p.innerText('#fcMsg')));
+const del=await s(()=>{const T=forgeChain._s().S.T;return T.ch.find(c=>{const q=FCC.pull(T,c);return q.hit&&q.n>0&&!FCC.locked(T,c)})?.id||0});
+if(del){const f=await s(()=>JSON.stringify(forgeChain._s().S.T));await tap(del);await p.waitForTimeout(500);krev('stopper ved den neste, uten å forsvinne',await n()===n0&&await s(()=>JSON.stringify(forgeChain._s().S.T))!==f);await p.click('#fcUndo');krev('Angre setter den tilbake',await s(()=>JSON.stringify(forgeChain._s().S.T))===f)}
+await p.click('#fcHint');krev('hint svarer: '+await p.innerText('#fcMsg'),/fri vei|et stykke/.test(await p.innerText('#fcMsg')));await p.waitForTimeout(200);await p.screenshot({path:D+'chain-1.png'});
+const neste=()=>s(()=>FCC.solve(forgeChain._s().S.T)?.[0]);await tap(await neste());await p.waitForTimeout(100);const n1=await n(),t1=await p.innerText('#fcN');await p.reload();await p.waitForFunction(()=>window.forgeChain?._s().S);await p.waitForTimeout(300);krev('runden er der etter omlasting',await n()===n1&&await p.innerText('#fcN')===t1);
+await ny(0);for(let k;k=await neste();){await tap(k);await p.waitForTimeout(20)}krev('alle ute',await n()===0);await p.waitForSelector('#fcEndOv:not([hidden])');await p.waitForTimeout(900);await p.screenshot({path:D+'chain-2.png'});
+krev('tre stjerner uten bomtrekk',await p.locator('#fcStars .on').count()===3);krev('sluttkortet får plass',await s(()=>{const k=document.querySelector('#fcEndOv .card').getBoundingClientRect();return k.top>=0&&k.bottom<=innerHeight}));
+await p.click('#fcNext');await p.waitForTimeout(300);krev('ny floke',await n()>3);await p.click('#fc [data-home]');await p.waitForSelector('#hub',{state:'visible'});await p.waitForTimeout(400);krev('forsiden viser antallet',/Løst: 1/.test(await p.innerText('#stChain')));
+krev('80 floker kan løses',await s(()=>{for(let i=0;i<80;i++){const b=FCC.make(i%4,i%FCC.SHAPES.length,i*31,40);let T=b.T;const l=FCC.solve(T);if(!l)return false;for(const id of l)T=FCC.move(T,id).T;if(T.ch.length)return false}return true}));
+if(err.length)throw Error(err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
