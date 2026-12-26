@@ -87,7 +87,11 @@ Kategoriene har «Velg alle» og «Velg bort alle» også her og i solospillet. 
 
 Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsmål teller dobbelt, og spillet kan gå videre av seg selv (`dobbel` og `auto` i valgene). Klokka står når TV-en er uten nett, og mobilen sender et svar på nytt til det kommer fram.
 
-`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det. `tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
+`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det.
+
+Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
+
+`tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
 
 ## ForgeJunior (barnequiz)
 
