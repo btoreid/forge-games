@@ -37,7 +37,7 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set(BANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = 'forge.live.spill', TK = 'forge.live.tommel';
 const N = Nett('tv'); let me, P = {}, G, B = Brukt(N, 'forge.live.brukt'), tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
 const L = Lyd('forge.live.lyd'), RO = matchMedia('(prefers-reduced-motion:reduce)').matches, SPENN = 1500; // SPENN: ms nålen bruker på å finne svaret
-const STD = { n: 10, t: 30, lvl: 'mix', off: [], bull: false, fart: false };
+const STD = { n: 10, t: 30, lvl: 'mix', off: [], bull: false, fart: false, hel: false };
 const rot = () => 'rooms/' + G.code;
 const gem = () => lagre(GK, { ...G, lagra: Date.now() });
 /* Loggen skrives når resultatet vises, og på nytt når et svar rettes der. Lavest snitt per spørsmål er best. */
@@ -64,7 +64,7 @@ const tomt = () => G.opt.off.length >= KATS.length; let lite = () => tomt() ? 'V
 const aar = q => q.y ? (q.n.match(/\d{3,4}/) || [''])[0] : '';
 const samla = t => t.replace(/\d[\d,.]*(?: [=+−·×:] \d[\d,.]*)+/g, m => m.length < 23 ? m.replace(/ /g, '\u00a0') : m); // regnestykker brytes ikke midt i
 const grunn = q => { const y = +aar(q), d = new Date().getFullYear() - y; return q.e && samla(q.e) || (y ? d > 1 ? `Det er ${d} år siden.` : `Det var i ${d ? 'fjor' : 'år'}.` : q.n || '') };
-const avvik = (v, q) => { const e = Math.abs(v - q.a), d = q.y ? Math.min(e, 100 - e) : e; return d === 0 && G.opt.bull ? -10 : d };
+const avvik = (v, q) => { const e = Math.abs(v - q.a), d = q.y && !G.opt.hel ? Math.min(e, 100 - e) : e; return d === 0 && G.opt.bull ? -10 : d };
 const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
 const spillere = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p }));
 const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
@@ -116,7 +116,7 @@ function kommando(k, v) {
   else if (k === 'lobby') lobby(); else if (k === 'lyd') { L.sett(v === '1'); knapper(); send() }
   else if (k === 'slutt' && G.ph !== 'lobby') { if (G.ph !== 'end') G.av = G.qs.length; if (G.ph === 'ask') { G.qs.length = G.i; for (const p of Object.values(G.pl)) { for (const l of [p.pt, p.sv, p.od]) if (l) l.length = Math.min(l.length, G.i); p.v = null } G.i = Math.max(0, G.i - 1) } else G.qs.length = G.i + 1; $('#pau').hidden = true; G.pause = 0; if (!G.qs.length) lobby(); else { G.ph = 'end'; vis(); send(); gem(); L.fx('seier') } }
   else if (k === 'kast' && G.pl[v]) { G.ut[v] = 1; delete G.pl[v]; N.del(rot() + '/p/' + v).catch(() => {}); vis(); send(); gem() }
-  else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: [5, 10, 15, 20].includes(o.n) ? o.n : 10, t: [0, 15, 30, 45, 60].includes(o.t) ? o.t : 30, lvl: LVW[o.lvl] ? o.lvl : 'mix', bull: !!o.bull, fart: !!o.fart, off: (o.off || []).filter(c => KATS.includes(c)) }; {
+  else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: [5, 10, 15, 20].includes(o.n) ? o.n : 10, t: [0, 15, 30, 45, 60].includes(o.t) ? o.t : 30, lvl: LVW[o.lvl] ? o.lvl : 'mix', bull: !!o.bull, fart: !!o.fart, hel: !!o.hel, off: (o.off || []).filter(c => KATS.includes(c)) }; {
     const f = G.opt, i = G.i + 1; G.opt = n;
     if (n.off.length < KATS.length && (G.ph === 'ask' || G.ph === 'reveal') && (f.n !== n.n || f.lvl !== n.lvl || f.off.join() !== n.off.join())) G.qs = trekk(G.qs.slice(0, i), Math.max(i, f.n !== n.n ? n.n : G.qs.length)); // resten av spørsmålene trekkes på nytt
     send(); gem(); if (G.ph === 'lobby') vis(); else { hode(); knapper() } } }
@@ -180,7 +180,7 @@ function knapper() {
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'ask' || G.ph === 'reveal') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
 function panel() {
   const o = G.opt, d = $('#inn'), fok = document.activeElement?.dataset?.o, rull = d.scrollTop, spill = G.ph === 'ask' || G.ph === 'reveal';
-  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', [5, 10, 15, 20], o.n)}${MENY.seg('Sekunder', 't', [15, 30, 45, 60, [0, 'Av']], o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.bryter('Bonus for helt riktig', '10 poeng mindre når du treffer blink', o.bull, 'data-o="bull:"')}${MENY.bryter('Tempo teller', 'Ett poeng mer for hver som svarte før deg', o.fart, 'data-o="fart:"')}${MENY.kategorier(KATS, o.off, true)}${spillere().length > 1 ? `<h3>Hvem styrer fra mobilen?</h3><div>${spillere().map(p => `<button type="button" data-gi="${p.u}" aria-pressed="${p.u === G.master}">${esc(p.n)}</button>`).join('')}</div>` : ''}${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${spill ? '<button type="button" class="avsl" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
+  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', [5, 10, 15, 20], o.n)}${MENY.seg('Sekunder', 't', [15, 30, 45, 60, [0, 'Av']], o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.bryter('Bonus for helt riktig', '10 poeng mindre når du treffer blink', o.bull, 'data-o="bull:"')}${MENY.bryter('Tempo teller', 'Ett poeng mer for hver som svarte før deg', o.fart, 'data-o="fart:"')}${MENY.bryter('Årstall teller hele veien', '97 mot 1 blir 96 feil, ikke 4', o.hel, 'data-o="hel:"')}${MENY.kategorier(KATS, o.off, true)}${spillere().length > 1 ? `<h3>Hvem styrer fra mobilen?</h3><div>${spillere().map(p => `<button type="button" data-gi="${p.u}" aria-pressed="${p.u === G.master}">${esc(p.n)}</button>`).join('')}</div>` : ''}${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${spill ? '<button type="button" class="avsl" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
   d.scrollTop = rull; if (fok) d.querySelector(`[data-o="${CSS.escape(fok)}"]`)?.focus();
 }
 addEventListener('pointermove', rort); addEventListener('focusin', rort); document.addEventListener('fullscreenchange', () => G && knapper());
@@ -201,7 +201,7 @@ let soker; function spenn(y) {
 $('#inn').onclick = e => {
   const d = $('#inn'), b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b) return; const x = b.dataset, sikker = t => x.s ? true : (x.s = 1, b.textContent = t, false);
   if (x.gi) { kommando('gi', x.gi); panel() } else if (x.kast) { if (sikker(`Ta ut ${b.textContent}?`)) kommando('kast', x.kast) } else if ('slutt' in x) { if (sikker('Trykk igjen for å avslutte')) { d.close(); kommando('slutt') } }
-  else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (k === 'bull' || k === 'fart') o[k] = !o[k]; else o.off = v === '*' ? [] : v === '-' ? [...KATS] : o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
+  else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (k === 'bull' || k === 'fart' || k === 'hel') o[k] = !o[k]; else o.off = v === '*' ? [] : v === '-' ? [...KATS] : o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
 };
 const LENKE = () => new URL('./#' + G.code, location.href).href;
 function hode() { $('#hv').textContent = G.ph === 'ask' || G.ph === 'reveal' ? `Spørsmål ${G.i + 1} av ${G.qs.length}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
