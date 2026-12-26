@@ -58,10 +58,13 @@ html = spillversjon.oppdater(html)
 # Service worker
 files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
         sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())
+# Solospillene i live/ skal virke uten nett. Resten av live/ trenger nett uansett.
+SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'felles.js', 'brukt.js', 'smie.js', 'lyd.js', 'quizbank.js', 'flagg.js', 'quizvalg.js', 'quizfelles.js')]
+files += SOLO
 h = hashlib.sha256(html.encode())
 for f in files[2:]:
     h.update(f.encode()); h.update((root / f).read_bytes())
 ver = h.hexdigest()[:10]
 tpl = (root / 'tools' / 'sw.template.js').read_text()
-(root / 'sw.js').write_text(tpl.replace('__VERSION__', ver).replace('__FILES__', ',\n  '.join(f"'{f}'" for f in files)), encoding='utf-8')
+(root / 'sw.js').write_text(tpl.replace('__VERSION__', ver).replace('__SOLO__', ', '.join(f"'{f}'" for f in SOLO)).replace('__FILES__', ',\n  '.join(f"'{f}'" for f in files)), encoding='utf-8')
 print('built; cache version', ver)
