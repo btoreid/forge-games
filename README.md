@@ -33,7 +33,7 @@ Tester: `enspiller`, `dag`, `kopi` og `forside`.
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
 
-`live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior og ForgeRumble. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
+`live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
 **Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
 
@@ -100,6 +100,16 @@ Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og
 `live/rumble3d.js` tegner smedene, platene og smelta i 3D med WebGL2, uten biblioteker og bildefiler. `Rumble3D` er tegneren og formene, og `RumbleFilm` gjør fysikken om til bevegelser. Mangler WebGL2, eller er maskinen for treg, går spillet trinnvis ned til den flate tegningen (`enklere`). `localStorage['forge.rumble.flat'] = '1'` tvinger den fram.
 
 `live/rumble-tv.html?alene` er spillet for én person mot datasmeder på egen mobil (`live/rumble-alene.js`). Det bruker de samme reglene og sender ikke noe til databasen. Et spill i `live/` som kan spilles alene, får `data-solo` på flisa og filene sine i `SOLO` i `tools/pwa.py`, så det virker uten nett.
+
+## ForgeEscape på TV
+
+Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en, og `live/escape.html` er mobilen med sporene og håndtakene som bare den spilleren har. Rommet har `s.spill = 'escape'`.
+
+`live/escape.js` har alle reglene uten skjerm: `ROM` (tre rom med tre gåter og en dør) og `GATER`. En gåte har `lag`, `hender` (det spillerne kan gjøre), `spor` (det bare én får lese), `tlf` (det mobilen får se), `gjor`, `tikk` og `hint`. `fordel` deler ut håndtak og spor, og deler på nytt når noen kommer, går eller legger bort mobilen. Alle gåter lages tilfeldig, og `node tools/test/escape-regler.js` løser 3600 av dem. TV-en eier tilstanden; svaret sendes aldri til mobilene.
+
+`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+
+Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (lykt, stjerner) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-spill`, `escape-gruva`, `escape-tarnet` og `escape-regi`.
 
 ## ForgeFrost
 
