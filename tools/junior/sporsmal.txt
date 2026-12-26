@@ -1,0 +1,354 @@
+# nivå (1 = 5–6 år, 2 = 7–8 år, 3 = 9–10 år)|kategori|spørsmål|riktig svar|galt; galt; galt|forklaring
+# Et svar som heter det samme som et bilde i bilder.txt, vises med bildet på nivå 1 og 2. På nivå 1 må alle svar ha bilde eller være tall.
+# På nivå 2 kan ingen ord i svarene ha mer enn 8 bokstaver. På nivå 1 viser spillet bare ord på høyst 6 bokstaver under bildene.
+# «#ku» sist i spørsmålet viser et bilde over svarene. Forklaringen leses opp for barna: hold den kort.
+
+# ---------- 5–6 år ----------
+1|Dyr|Hvilket dyr sier mø?|ku|hund; katt; and|Kua sier mø.
+1|Dyr|Hvilket dyr sier voff?|hund|sau; ku; hane|Hunden sier voff.
+1|Dyr|Hvilket dyr sier mjau?|katt|gris; hest; and|Katten sier mjau.
+1|Dyr|Hvilket dyr sier nøff?|gris|katt; sau; hest|Grisen sier nøff.
+1|Dyr|Hvilket dyr sier bæ?|sau|hund; gris; ku|Sauen sier bæ.
+1|Dyr|Hvilket dyr sier kykeliky?|hane|and; ku; katt|Hanen sier kykeliky.
+1|Dyr|Hvilket dyr vrinsker?|hest|gris; sau; høne|Hesten vrinsker.
+1|Dyr|Hvilket dyr sier kvakk?|and|hund; hest; gris|Anda sier kvakk.
+1|Dyr|Hvem gir oss melk?|ku|hund; hane; katt|Melka vi drikker, kommer oftest fra kua.
+1|Dyr|Hvem legger egg?|høne|hund; hest; gris|Høna legger egg.
+1|Dyr|Hvem gir oss ull?|sau|gris; høne; hund|Sauen har ull. Av den kan vi strikke gensere.
+1|Dyr|Hvilket dyr har lang snabel?|elefant|løve; sjiraff; ape|Elefanten bruker snabelen til å spise og drikke.
+1|Dyr|Hvilket dyr har veldig lang hals?|sjiraff|gris; tiger; bjørn|Sjiraffen er det høyeste dyret i verden.
+1|Dyr|Hvem har svarte og hvite striper?|sebra|elefant; kamel; rev|Sebraen har striper.
+1|Dyr|Hvem har skall på ryggen?|skilpadde|frosk; mus; katt|Skilpadda kan gjemme seg i skallet.
+1|Dyr|Hvem bor i vannet?|fisk|katt; hest; høne|Fisken puster under vann.
+1|Dyr|Hvem kan fly?|ørn|elefant; gris; skilpadde|Ørnen har store vinger.
+1|Dyr|Hvem hopper og har unge i pungen?|kenguru|ku; løve; hest|Kenguruungen sitter i pungen til moren.
+1|Dyr|Hvem har mange pigger?|pinnsvin|kanin; hund; and|Pinnsvinet ruller seg sammen til en ball når det blir redd.
+1|Dyr|Hvem har lange ører og hopper?|kanin|ku; fisk; and|Kaninen har lange ører.
+1|Dyr|Hvem er minst?|maur|elefant; hest; sau|Mauren er bitte liten.
+1|Dyr|Hvem er størst?|elefant|mus; katt; høne|Elefanten er det største dyret på land.
+1|Dyr|Hvem har åtte bein?|edderkopp|hund; and; ku|Edderkoppen har åtte bein.
+1|Dyr|Hvem lager honning?|bie|snegle; mus; frosk|Biene lager honning av nektar fra blomster.
+1|Dyr|Hvem har hus på ryggen?|snegle|maur; bie; frosk|Sneglen bærer huset sitt med seg.
+1|Dyr|Hvem har prikker og kan fly?|marihøne|edderkopp; snegle; larve|Marihøna er rød med svarte prikker.
+1|Dyr|Hva blir larven til?#larve|sommerfugl|fisk; mus; snegle|Larven blir til en sommerfugl.
+1|Dyr|Hvem kommer ut av egget?#egg|kylling|kanin; katt; sau|Kyllingen klekkes fra et egg.
+1|Dyr|Hvem bor i et reir?#fuglereir|ørn|gris; fisk; ku|Fugler bygger reir til eggene sine.
+1|Dyr|Hvem har stort gevir og bor i den norske skogen?|elg|løve; sebra; kamel|Elgen kalles skogens konge.
+1|Dyr|Hvem bygger demning av trær?|bever|katt; and; sau|Beveren gnager over trær med tennene.
+1|Dyr|Hvem er våken om natta og sier uhu?|ugle|høne; hest; ku|Ugla jakter om natta.
+1|Dyr|Hvem liker å spise gulrot?#gulrot|kanin|ørn; krokodille; ugle|Kaninen spiser planter.
+1|Dyr|Hvem spiser bananer og klatrer i trær?|ape|fisk; ku; gris|Apen er flink til å klatre.
+1|Dyr|Hvem går rart og kan ikke fly?|pingvin|ørn; papegøye; and|Pingvinen er en fugl som svømmer i stedet for å fly.
+1|Dyr|Hvem snirkler seg fram uten bein?|slange|hund; and; hest|Slangen har ingen bein.
+1|Dyr|Hvem har åtte armer og bor i havet?|blekksprut|fisk; hval; sel|Blekkspruten har åtte armer.
+1|Dyr|Hvem har pukler på ryggen?|kamel|hest; løve; hund|Kamelen har fett i puklene.
+1|Dyr|Hvem er rosa og står ofte på ett bein?|flamingo|svane; ørn; pingvin|Flamingoen blir rosa av maten den spiser.
+1|Mat|Hvilken frukt er gul og lang?|banan|eple; druer; jordbær|Bananen er gul når den er moden.
+1|Mat|Hva er surt å bite i?|sitron|is; sjokolade; brød|Sitronen er veldig sur.
+1|Mat|Hva er kaldt å spise?|is|pizza; brød; potet|Isen er kald og smelter i sola.
+1|Mat|Hva vokser under jorda?|gulrot|eple; banan; druer|Gulrota er en rot.
+1|Mat|Hva vokser på et tre?|eple|potet; gulrot; ost|Epler vokser på epletrær.
+1|Mat|Hva drikker vi?|melk|brød; ost; pizza|Melk er en drikke.
+1|Mat|Hva blåser vi ut lys på når vi har bursdag?|kake|brokkoli; ost; egg|Gratulerer med dagen!
+1|Mat|Hva lager vi av melk?#melk|ost|brød; popkorn; gulrot|Ost lages av melk.
+1|Mat|Hvilken mat er grønn?|agurk|gulrot; tomat; banan|Agurken er grønn.
+1|Mat|Hvilken mat er oransje?|gulrot|agurk; jordbær; ost|Gulrota er oransje.
+1|Mat|Hvilket bær er blått?|blåbær|jordbær; kirsebær; tomat|Blåbær finner vi i skogen.
+1|Mat|Hva er tennene glad i?#tann|gulrot|sjokolade; is; kake|Gulrot er sunt for tennene.
+1|Mat|Hva har den spist som har blå tunge?|blåbær|ost; brød; egg|Blåbær farger tunga blå.
+1|Farger|Hva er rødt?|jordbær|frosk; sitron; agurk|Jordbæret er rødt.
+1|Farger|Hva er grønt?|frosk|flamingo; tomat; sitron|Frosken er grønn.
+1|Farger|Hva er gult?|kylling|gris; frosk; elefant|Kyllingen er gul.
+1|Farger|Hvilken bil er rød?|brannbil|sykebil; politibil; buss|Brannbilen er rød, så alle ser den.
+1|Farger|Hva er hvitt?|snømann|tomat; frosk; banan|Snømannen er hvit fordi snø er hvit.
+1|Farger|Hvem er rosa?|gris|frosk; bjørn; elefant|Grisen er rosa.
+1|Farger|Hva har mange farger?|regnbue|banan; tomat; måne|Regnbuen kommer når sola skinner på regnet.
+1|Hverdag|Hva pusser vi tennene med?#tann|tannbørste|skje; hammer; blyant|Puss tennene morgen og kveld.
+1|Hverdag|Hva holder oss tørre i regnet?|paraply|solbriller; bamse; stol|Paraplyen stopper regnet.
+1|Hverdag|Hva sover vi i?|seng|stol; bil; bøtte|God natt!
+1|Hverdag|Hva sitter vi på?|stol|kost; nøkkel; saks|Vi sitter på stolen.
+1|Hverdag|Hva klipper vi papir med?|saks|skje; blyant; kost|Saksa klipper papir.
+1|Hverdag|Hva tegner vi med?|blyant|saks; nøkkel; skje|Vi tegner med blyant.
+1|Hverdag|Hva låser vi opp døra med?|nøkkel|skje; blyant; linjal|Nøkkelen passer i låsen.
+1|Hverdag|Hva spiser vi suppe med?|skje|saks; kost; nøkkel|Suppe spiser vi med skje.
+1|Hverdag|Hva vasker vi hendene med?#hånd|såpe|sjokolade; blyant; melk|Såpe tar bort skitt.
+1|Hverdag|Hva leser vi i?|bok|sko; bøtte; stol|I bøker finner vi fortellinger.
+1|Hverdag|Hva har vi på ryggen når vi går til skolen?|sekk|stol; bøtte; telt|I sekken ligger matpakka.
+1|Hverdag|Hva lyser når det er mørkt?|lommelykt|kost; stol; saks|Lommelykta lyser når vi slår den på.
+1|Hverdag|Hva sover vi i når vi er på tur?|telt|sekk; bøtte; slott|I teltet sover vi ute i naturen.
+1|Hverdag|Hva pakker vi opp når vi har bursdag?|gave|sekk; bok; bøtte|Hurra!
+1|Hverdag|Hva sparker vi på?|fotball|ballong; terning; bamse|I fotball sparker vi på ballen.
+1|Hverdag|Hva fyker opp hvis du slipper den ute?|ballong|fotball; bok; stol|En ballong med helium er lettere enn luft.
+1|Kropp og klær|Hva hører vi med?|øre|øye; nese; fot|Vi hører med ørene.
+1|Kropp og klær|Hva ser vi med?|øye|øre; tann; hånd|Vi ser med øynene.
+1|Kropp og klær|Hva lukter vi med?|nese|øye; fot; øre|Vi lukter med nesa.
+1|Kropp og klær|Hva tygger vi med?|tann|øre; nese; hånd|Tennene tygger maten.
+1|Kropp og klær|Hvor har vi fingrene?|hånd|fot; øre; nese|Vi har fem fingre på hver hånd.
+1|Kropp og klær|Hva har vi på føttene?#fot|sokker|skjerf; hansker; caps|Sokker holder føttene varme.
+1|Kropp og klær|Hva har vi på hendene når det er kaldt?#hånd|hansker|sokker; bukse; sko|Hansker holder hendene varme.
+1|Kropp og klær|Hva har vi rundt halsen når det er kaldt?|skjerf|sokker; sko; bukse|Skjerfet varmer halsen.
+1|Kropp og klær|Hva er bra å ha på når det er mye søle?|støvel|hansker; skjerf; solbriller|Støvlene holder føttene tørre.
+1|Kropp og klær|Hva har vi på øynene når sola skinner?#sol|solbriller|sokker; bukse; sko|Solbriller beskytter øynene.
+1|Kjøretøy|Hvem kommer når det brenner?#bål|brannbil|traktor; buss; sykkel|Brannbilen har vann og lange stiger.
+1|Kjøretøy|Hvem kjører syke til sykehuset?#sykehus|sykebil|traktor; lastebil; tog|Ring 113 hvis noen trenger sykebil.
+1|Kjøretøy|Hva bruker bonden på jordet?|traktor|buss; skip; rakett|Traktoren er sterk og drar tunge ting.
+1|Kjøretøy|Hva kjører på skinner?|tog|bil; sykkel; skip|Toget kjører på skinner.
+1|Kjøretøy|Hva flyr til månen?#måne|rakett|buss; sykkel; tog|Bare raketter kommer så langt som til månen.
+1|Kjøretøy|Hva flyter på vannet?|skip|tog; bil; sykkel|Skipet seiler på havet.
+1|Kjøretøy|Hva må du tråkke på for å komme fram?|sykkel|buss; fly; tog|Husk hjelm når du sykler.
+1|Kjøretøy|Hva sklir ned bakken om vinteren?#snøkrystall|slede|buss; skip; traktor|Sleden glir godt på snø.
+1|Kjøretøy|Hva flytter seg med vind i seilet?|seilbåt|bil; tog; fly|Vinden dytter seilbåten framover.
+1|Natur|Hva skinner om dagen?|sol|måne; stjerne; lyspære|Sola gir oss lys og varme.
+1|Natur|Hva ser vi på himmelen om natta?|måne|regnbue; blyant; fisk|Månen lyser fordi sola skinner på den.
+1|Natur|Hva faller ned om vinteren?|snøkrystall|solsikke; eple; stjerne|Snøkrystaller har seks armer.
+1|Natur|Hva er varmt?|bål|snømann; is; snøkrystall|Bålet er varmt. Ikke gå for nær!
+1|Natur|Hva har mange pigger og vokser i ørkenen?|kaktus|rose; solsikke; grantre|Kaktusen sparer på vannet inni seg.
+1|Natur|Hva vokser i den norske skogen?|grantre|palme; kaktus; ananas|Grana er grønn hele året.
+1|Natur|Hvor kommer regnet fra?|sky|stjerne; måne; fjell|Skyene er laget av bitte små vanndråper.
+1|Former|Hvilken er en trekant?|trekant|sirkel; kvadrat; stjerne|Trekanten har tre hjørner.
+1|Former|Hvilken er helt rund?|sirkel|trekant; kvadrat; rektangel|Sirkelen har ingen hjørner.
+1|Former|Hvilken er en stjerne?|stjerne|sirkel; trekant; kvadrat|Stjerna har fem spisser.
+1|Former|Hvilken har fire like lange sider?|kvadrat|trekant; sirkel; oval|En firkant med fire like sider heter kvadrat.
+1|Former|Hva er rundt som en ball?|appelsin|bok; seng; linjal|Appelsinen er rund.
+1|Eventyr|Hvem spruter ild i eventyrene?|drage|enhjørning; sau; kanin|Drager finnes bare i eventyr.
+1|Eventyr|Hvem har ett horn i panna?|enhjørning|hest; ku; drage|Enhjørningen finnes bare i eventyr.
+1|Eventyr|Hvor bor kongen i eventyrene?#krone|slott|telt; skole; kirke|Kongen bor på slottet.
+1|Eventyr|Hvem kommer med gaver på julaften?#gave|julenisse|snømann; pingvin; drage|God jul!
+1|Eventyr|Hva pynter vi til jul?|juletre|kaktus; palme; rose|Juletreet får lys og stjerne.
+
+# ---------- 7–8 år ----------
+2|Dyr|Hvem løper fortest?|hest|gris; and; snegle|Hesten kan løpe over 60 kilometer i timen.
+2|Dyr|Hvilket dyr sover hele vinteren?|bjørn|rev; elg; ulv|Bjørnen går i hi om vinteren.
+2|Dyr|Hvem er en fugl?|pingvin|hund; bie; mus|Pingvinen har fjær og legger egg, så den er en fugl.
+2|Dyr|Hvem har seks bein?|maur|hund; snegle; and|Mauren er et insekt, og insekter har seks bein.
+2|Dyr|Hvor mange bein har en edderkopp?|8|6; 4; 10|Alle edderkopper har åtte bein.
+2|Dyr|Hvor mange bein har en marihøne?#marihøne|6|4; 8; 10|Marihøna er et insekt, og insekter har seks bein.
+2|Dyr|Hva heter ungen til hunden?#hund|valp|kattunge; føll; kalv|Hundeungen heter valp.
+2|Dyr|Hva heter ungen til kua?#ku|kalv|føll; lam; valp|Kuungen heter kalv.
+2|Dyr|Hva heter ungen til hesten?#hest|føll|kalv; lam; kje|Hesteungen heter føll.
+2|Dyr|Hva heter ungen til sauen?#sau|lam|kalv; valp; føll|Saueungen heter lam.
+2|Dyr|Hva heter ungen til geita?|kje|lam; føll; valp|Geiteungen heter kje eller killing.
+2|Dyr|Hva heter ungen til grisen?#gris|grisunge|valp; lam; kje|Grisungen kalles også spedgris når den er helt liten.
+2|Dyr|Hva spiser pandaen mest av?#panda|bambus|fisk; epler; gress|Pandaen spiser bambus mange timer hver dag.
+2|Dyr|Hva spiser kua?#ku|gress|fisk; mus; kjøtt|Kua er en planteeter.
+2|Dyr|Hvem spiser bare planter?|sjiraff|løve; ulv; ørn|Sjiraffen spiser blader fra høye trær.
+2|Dyr|Hvilket dyr er et rovdyr?|ulv|sau; elg; kanin|Et rovdyr jakter på andre dyr.
+2|Dyr|Hvilket dyr puster med gjeller?|hai|hval; delfin; sel|Haien er en fisk. De andre må opp til overflata for å puste.
+2|Dyr|Hvem er størst i hele verden?|hval|løve; hest; bjørn|Blåhvalen er det største dyret som finnes.
+2|Dyr|Hvem kan bytte ham?#slange|slange|katt; ku; and|Slangen vokser ut av huden og får en ny under.
+2|Dyr|Hvor bor isbjørnen?|i Arktis|i ørkenen; i jungelen; på Sydpolen|Isbjørnen bor i nord, blant annet på Svalbard.
+2|Dyr|Hvor er det mange pingviner?#pingvin|i sør|i Norge; i Sverige; på månen|Ville pingviner bor på den sørlige halvkula.
+2|Dyr|Hva hjelper flaggermusa å finne fram i mørket?#flaggermus|lyd|lys; lukt; varme|Den lager høye lyder og lytter til ekkoet.
+2|Dyr|Hvem samler på nøtter?|ekornet|fisken; reven; kua|Ekornet gjemmer nøtter mange steder.
+2|Dyr|Hvor mange armer har en blekksprut som denne?#blekksprut|8|6; 5; 12|Åttearmet blekksprut har åtte armer.
+2|Dyr|Hva er skallet til skilpadda laget av?#skilpadde|bein|tre; glass; papir|Skallet er en del av skjelettet, med et lag av horn utenpå.
+2|Natur|Hvor mange årstider har vi?|4|2; 3; 6|Vår, sommer, høst og vinter.
+2|Natur|Hvilken årstid kommer etter vinteren?#snømann|våren|sommeren; høsten; jula|Om våren smelter snøen.
+2|Natur|Når mister bjørka bladene?|høst|vår; sommer; vinter|Først blir bladene gule, og så faller de av.
+2|Natur|Hva trenger planter for å vokse?|vann og lys|melk og sukker; snø og is; musikk|Plantene lager mat av vann, luft og lys.
+2|Natur|Hva blir vann til når det fryser?|is|damp; sand; olje|Vann fryser til is ved null grader.
+2|Natur|Hva blir vann til når det koker?|damp|is; snø; stein|Vann koker ved 100 grader.
+2|Natur|Hva kommer først når det er torden?#lyn|lyn|smell; snø; sol|Lys går mye fortere enn lyd. Derfor ser vi lynet før vi hører smellet.
+2|Natur|Hvilken farge er øverst i regnbuen?#regnbue|rød|blå; grønn; gul|Rød er ytterst og fiolett er innerst.
+2|Natur|Hva går jorda rundt?#jordkloden|sola|månen; Mars; Saturn|Det tar ett år å gå rundt sola.
+2|Natur|Hva går rundt jorda?#jordkloden|månen|sola; Mars; Saturn|Månen bruker omtrent en måned på en runde.
+2|Natur|Hva heter planeten vi bor på?|jorda|Mars; Venus; Jupiter|Vi bor på jorda, den tredje planeten fra sola.
+2|Natur|Hvilken planet er kjent for ringene sine?#Saturn|Saturn|Mars; Venus; Merkur|Ringene til Saturn er mest is og stein.
+2|Natur|Hva kommer ut av en vulkan?#vulkan|lava|melk; snø; sand|Lava er smeltet stein.
+2|Natur|Hva er mykt og grønt og vokser på bakken i skogen?|mose|asfalt; tang; sand|Mose har ikke røtter som andre planter.
+2|Natur|Kan du spise denne soppen?#sopp|nei|ja; bare rå; bare stekt|Rød fluesopp er giftig. Spis aldri sopp uten en voksen som kan sopp.
+2|Mat|Hva er brød laget av?#brød|mel|sand; ost; poteter|Mel er malt korn.
+2|Mat|Hva lager vi av poteter?#potet|chips|ost; brød; is|Chips er tynne skiver av potet.
+2|Mat|Hva er rosiner?|tørkede druer|tørkede epler; små plommer; sorte bønner|Druer som tørker, blir til rosiner.
+2|Mat|Hva blir popkorn laget av?#popkorn|mais|ris; poteter; havre|Maiskornet sprekker når det blir varmt.
+2|Mat|Hvilken av disse er en grønnsak?|brokkoli|eple; banan; jordbær|Brokkoli er en grønnsak.
+2|Mat|Hvilken av disse er en frukt?|pære|gulrot; potet; brokkoli|Pæra vokser på et tre.
+2|Mat|Hva spiser mange barn på 17. mai?|is|ribbe; grøt; suppe|Hurra for 17. mai!
+2|Mat|Hvor kommer honningen fra?#honning|bier|maur; kuer; trær|Bier lager honning av nektar.
+2|Mat|Hva er ost laget av?#ost|melk|mel; egg; smør|Det trengs omtrent ti liter melk til en kilo gulost.
+2|Kroppen|Hvor mange fingre har de fleste på begge hender til sammen?#hånd|10|8; 5; 12|Fem på hver hånd blir ti.
+2|Kroppen|Hva pumper blodet rundt i kroppen?|hjertet|hjernen; magen; lungene|Hjertet slår omtrent 100 000 ganger om dagen.
+2|Kroppen|Hva tenker vi med?|hjernen|hjertet; magen; knærne|Hjernen styrer hele kroppen.
+2|Kroppen|Hva puster vi med?|lungene|magen; nyrene; hjernen|Lungene tar oksygen fra lufta.
+2|Kroppen|Hva skjer med de første tennene dine?#tann|de faller ut|de blir blå; de synger; de smelter|Barn har vanligvis 20 melketenner.
+2|Kroppen|Hvor mange tommeler har du?|2|1; 5; 10|En på hver hånd.
+2|Kroppen|Når bør vi pusse tennene?#tannbørste|hver dag|hver uke; hver jul; aldri|To ganger om dagen, morgen og kveld.
+2|Kroppen|Hva er inni armen din?#knokkel|bein|stein; tre; plast|Alle beina i kroppen heter skjelettet.
+2|Kroppen|Hvor sitter kneet?|midt på beinet|på armen; på halsen; i ansiktet|Kneet gjør at beinet kan bøyes.
+2|Bokstaver|Hvor mange bokstaver er det i det norske alfabetet?|29|26; 24; 32|Engelsk har 26. Vi har æ, ø og å i tillegg.
+2|Bokstaver|Hvilken bokstav er den siste i alfabetet?|Å|Z; Ø; A|Alfabetet slutter med æ, ø, å.
+2|Bokstaver|Hvilken bokstav kommer etter D?|E|F; C; G|A, B, C, D, E.
+2|Bokstaver|Hvilken bokstav kommer etter K?|L|M; J; N|J, K, L, M.
+2|Bokstaver|Hvilken bokstav kommer før S?|R|T; P; Q|P, Q, R, S.
+2|Bokstaver|Hvilken av disse er en vokal?|O|K; T; M|Vokalene er a, e, i, o, u, y, æ, ø og å.
+2|Bokstaver|Hvilken av disse er en konsonant?|B|A; U; Ø|De andre er vokaler.
+2|Bokstaver|Hva rimer på hus?#hus|mus|katt; bil; sol|Hus og mus rimer.
+2|Bokstaver|Hva rimer på sol?|stol|måne; bord; hund|Sol og stol rimer.
+2|Bokstaver|Hva rimer på katt?#katt|hatt|hund; pus; hale|Katt og hatt rimer.
+2|Bokstaver|Hva rimer på bok?#bok|kok|blad; bord; bil|Bok og kok rimer.
+2|Bokstaver|Hva rimer på fisk?#fisk|disk|vann; fugl; garn|Fisk og disk rimer.
+2|Bokstaver|Hva er det motsatte av stor?|liten|høy; tung; rask|Stor og liten er motsetninger.
+2|Bokstaver|Hva er det motsatte av varm?|kald|våt; myk; lys|Varm og kald er motsetninger.
+2|Bokstaver|Hva er det motsatte av rask?|langsom|sterk; stille; kort|Rask og langsom er motsetninger.
+2|Bokstaver|Hva er det motsatte av tung?|lett|stor; hard; lang|Tung og lett er motsetninger.
+2|Hverdag|Hvor mange dager er det i ei uke?|7|5; 6; 10|Mandag, tirsdag, onsdag, torsdag, fredag, lørdag, søndag.
+2|Hverdag|Hvilken dag kommer etter onsdag?|torsdag|tirsdag; fredag; mandag|Tirsdag, onsdag, torsdag.
+2|Hverdag|Hvilken dag kommer før lørdag?|fredag|søndag; torsdag; mandag|Etter fredag kommer helga.
+2|Hverdag|Hvor mange måneder er det i et år?|12|10; 7; 24|Fra januar til desember.
+2|Hverdag|Hvilken måned er den første i året?|januar|desember; mars; juni|Året begynner 1. januar.
+2|Hverdag|Hvilken måned er julaften i?#juletre|desember|november; januar; mai|Julaften er 24. desember.
+2|Hverdag|Hvor mange timer er det i et døgn?#klokke|24|12; 10; 60|Et døgn er en hel dag og en hel natt.
+2|Hverdag|Hvor mange minutter er det i en time?#klokke|60|100; 24; 30|En halv time er 30 minutter.
+2|Hverdag|Hvilken farge har mannen på trafikklyset når du kan gå?|grønn|rød; gul; blå|Se deg likevel for før du går.
+2|Hverdag|Hva betyr dette skiltet?#stoppskilt|stopp|kjør; løp; hopp|Biler må stoppe helt ved dette skiltet.
+2|Hverdag|Hvilket nummer ringer du når det brenner?#brannbil|110|113; 112; 100|110 er brann, 112 er politi og 113 er ambulanse.
+2|Hverdag|Hvilken farge får du når du blander blått og gult?|grønn|rød; lilla; oransje|Blå og gul maling blir grønn.
+2|Hverdag|Hvilken farge får du når du blander rødt og gult?|oransje|grønn; lilla; blå|Rød og gul maling blir oransje.
+2|Hverdag|Hvilken farge får du når du blander rødt og hvitt?|rosa|brun; oransje; grå|Litt rødt i hvit maling blir rosa.
+2|Hverdag|Hva trekker en magnet til seg?#magnet|jern|tre; papir; plast|Prøv med en binders.
+2|Hverdag|Hva viser et kompass?#kompass|nord|klokka; varme; vekt|Nåla peker mot nord.
+2|Hverdag|Hva slår smeden med?|hammer|sag; øks; stige|Smeden former varmt jern med hammeren.
+2|Hverdag|Hva sager vi planker med?|sag|hammer; skrujern; stige|Saga har skarpe tenner.
+2|Norge|Hva heter hovedstaden i Norge?|Oslo|Bergen; Bodø; Hamar|Oslo er den største byen i Norge.
+2|Norge|Hvilken farge er ikke i det norske flagget?|gul|rød; hvit; blå|Flagget er rødt, hvitt og blått.
+2|Norge|Når er Norges nasjonaldag?|17. mai|24. desember; 1. januar; 31. oktober|17. mai 1814 fikk Norge sin egen grunnlov.
+2|Norge|Hva heter myntene og pengene vi bruker i Norge?|kroner|euro; dollar; pund|Det er 100 øre i en krone.
+2|Norge|Hvilket land er rett øst for Norge?|Sverige|Danmark; Island; Spania|Grensa mot Sverige er over 1600 kilometer lang.
+2|Eventyr|Hvor mange bukker er det i eventyret om bukkene Bruse?|3|2; 7; 5|Den minste, den mellomste og den største.
+2|Eventyr|Hvem bodde under brua i eventyret om bukkene Bruse?|trollet|dragen; ulven; heksa|Trollet ville spise bukkene.
+2|Eventyr|Hva mistet Askepott på trappa?|skoen|ringen; krona; veska|Prinsen lette til han fant den som skoen passet til.
+2|Eventyr|Hvem lurte Rødhette?|ulven|reven; bjørnen; trollet|Ulven kledde seg ut som bestemor.
+2|Eventyr|Hvor mange dverger bodde Snøhvit hos?|7|5; 3; 10|De sju dvergene jobbet i gruva.
+2|Eventyr|Hva var huset til heksa i Hans og Grete laget av?|kake|stein; is; tre|Barna fant huset dypt inne i skogen.
+2|Eventyr|Hva skjer med trollene i eventyrene når sola står opp?#sol|de sprekker|de sovner; de vokser; de synger|Troll tåler ikke sollys. Da sprekker de og blir til stein.
+2|Musikk og sport|Hvilket instrument har tangenter?|piano|gitar; tromme; fløyte|Et vanlig piano har 88 tangenter.
+2|Musikk og sport|Hvilket instrument slår vi på?|tromme|fiolin; trompet; gitar|Tromma lager lyd når vi slår på den.
+2|Musikk og sport|Hvilket instrument blåser vi i?|trompet|piano; gitar; tromme|Leppene får lufta i trompeten til å svinge.
+2|Musikk og sport|Hvilket instrument spiller vi på med bue?|fiolin|gitar; fløyte; tromme|Buen strykes over strengene.
+2|Musikk og sport|Hvor mange er på hvert lag i en fotballkamp?#fotball|11|7; 9; 15|Voksne spiller 11 mot 11. Barn er ofte færre.
+2|Musikk og sport|Hvem har lov til å ta ballen med hendene i fotball?#fotball|keeperen|spissen; dommeren; alle|Keeperen kan bruke hendene i sitt eget straffefelt.
+2|Musikk og sport|Hva har vi på beina når vi går i løypa om vinteren?|ski|sko; støvel; sokker|Det sies at nordmenn er født med ski på beina.
+2|Former|Hvor mange hjørner har en trekant?#trekant|3|4; 5; 2|Tre hjørner og tre sider.
+2|Former|Hvor mange sider har en sekskant?#sekskant|6|5; 8; 4|Bikaka til biene er full av sekskanter.
+2|Former|Hvor mange sider har denne formen?#rektangel|4|3; 5; 6|Formen heter rektangel. Den har fire sider.
+2|Former|Hva heter denne formen?#sirkel|sirkel|trekant; firkant; stjerne|Sirkelen er helt rund.
+2|Former|Hvor mange prikker er det til sammen på en vanlig terning?#terning|21|12; 18; 36|1 + 2 + 3 + 4 + 5 + 6 = 21.
+
+# ---------- 9–10 år ----------
+3|Dyr|Hvor mange hjerter har en blekksprut?|3|1; 2; 8|To pumper blod til gjellene, og ett pumper til resten av kroppen.
+3|Dyr|Hva kaller vi dyr som får levende unger og gir dem melk?|pattedyr|krypdyr; amfibier; insekter|Mennesker er også pattedyr.
+3|Dyr|Hvilket av disse dyrene er et pattedyr?|delfinen|haien; pingvinen; krokodillen|Delfinen puster med lunger og gir ungene melk.
+3|Dyr|Hva heter forvandlingen fra larve til sommerfugl, når den ligger i en hard kapsel?|puppe|rogn; rumpetroll; reir|Inne i puppa blir larven til en sommerfugl.
+3|Dyr|Hva heter froskens unger?|rumpetroll|yngel; larver; kalver|Rumpetrollene lever i vann til de får bein.
+3|Dyr|Hvilken fugl er verdens største?|strutsen|ørnen; svanen; påfuglen|Strutsen kan bli over to og en halv meter høy, men kan ikke fly.
+3|Dyr|Hvilken fugl kan fly baklengs?|kolibrien|ørnen; ugla; måka|Kolibrien slår med vingene mange ganger i sekundet.
+3|Dyr|Hva kaller vi et dyr som spiser både planter og kjøtt?|alteter|planteeter; rovdyr; åtseleter|Grisen, bjørnen og mennesket er altetere.
+3|Dyr|Hvilket dyr har fingeravtrykk som ligner på menneskets?|koalaen|hunden; elefanten; ulven|Avtrykkene er så like at de er vanskelige å skille.
+3|Dyr|Hvor lenge omtrent går en elefant drektig?|22 måneder|9 måneder; 3 måneder; 5 år|Det er nesten to år, og lengst av alle pattedyr på land.
+3|Dyr|Hvilket dyr er det i det norske riksvåpenet?|løven|bjørnen; elgen; ulven|Løven har krone på hodet og holder en øks.
+3|Dyr|Hva heter Norges nasjonalfugl?|fossekall|havørn; skjære; ravn|Fossekallen dykker etter mat i elver og bekker.
+3|Dyr|Hvilket dyr finnes vilt på Svalbard?|isbjørn|pingvin; elg; gaupe|Det bor også rein og fjellrev på Svalbard.
+3|Dyr|Hva er en edderkopp?|et edderkoppdyr|et insekt; et krypdyr; et krepsdyr|Skorpioner og flått er også edderkoppdyr.
+3|Dyr|Hvilken dinosaur hadde tre horn på hodet?|Triceratops|Tyrannosaurus rex; Stegosaurus; Velociraptor|Navnet betyr «ansikt med tre horn».
+3|Dyr|Hva spiste Tyrannosaurus rex?|kjøtt|blader; fisk og tang; frukt|Tennene kunne bli på størrelse med en banan.
+3|Verdensrommet|Hvor mange planeter går rundt sola vår?|8|7; 9; 12|Merkur, Venus, jorda, Mars, Jupiter, Saturn, Uranus og Neptun.
+3|Verdensrommet|Hvilken planet er størst?|Jupiter|Saturn; jorda; Neptun|Det er plass til over 1000 jordkloder inni Jupiter.
+3|Verdensrommet|Hvilken planet er nærmest sola?|Merkur|Venus; Mars; jorda|Et år på Merkur varer bare 88 dager.
+3|Verdensrommet|Hvilken planet kalles den røde planeten?|Mars|Venus; Jupiter; Merkur|Mars er rød fordi det er rust i støvet.
+3|Verdensrommet|Hva er sola?|en stjerne|en planet; en måne; en komet|Sola er stjerna som er nærmest oss.
+3|Verdensrommet|Hvem var det første mennesket på månen?|Neil Armstrong|Jurij Gagarin; Roald Amundsen; Albert Einstein|Han gikk på månen 20. juli 1969.
+3|Verdensrommet|Hvor lang tid bruker jorda på å snurre én gang rundt seg selv?|et døgn|en time; en måned; et år|Derfor får vi dag og natt.
+3|Verdensrommet|Hvor lang tid bruker jorda på én runde rundt sola?|et år|et døgn; en måned; ti år|Det tar 365 dager og omtrent 6 timer.
+3|Verdensrommet|Hva heter kraften som gjør at ting faller ned?|tyngdekraften|strøm; magnetisme; vindkraft|Tyngdekraften holder også månen i bane rundt jorda.
+3|Natur og teknikk|Hvilken gass trenger vi å puste inn?|oksygen|helium; hydrogen; karbondioksid|Omtrent en femdel av lufta er oksygen.
+3|Natur og teknikk|Hva lager plantene, som vi er helt avhengige av?|oksygen|helium; plast; salt|Plantene bruker lys, vann og karbondioksid.
+3|Natur og teknikk|Ved hvor mange grader koker vann?|100|50; 90; 200|Høyt til fjells koker det ved litt lavere temperatur.
+3|Natur og teknikk|Hva er den hardeste steinen som finnes i naturen?|diamant|marmor; kritt; granitt|Diamant brukes også til å skjære i andre steiner.
+3|Natur og teknikk|Hva brukes et termometer til?|å måle temperatur|å måle vekt; å måle lengde; å måle fart|Det viser hvor varmt eller kaldt noe er.
+3|Natur og teknikk|Hvordan kan du se hvor gammelt et tre er når det er felt?|telle årringene|telle bladene; måle rota; lukte på barken|Treet får én ny ring hvert år.
+3|Natur og teknikk|Hva kaller vi strøm fra vann som renner?|vannkraft|vindkraft; solkraft; kjernekraft|Det meste av strømmen i Norge kommer fra vannkraft.
+3|Natur og teknikk|Hva skjer med jern som ligger lenge i regnet?|det ruster|det smelter; det brenner; det vokser|Rust kommer når jern møter vann og oksygen.
+3|Natur og teknikk|Hva gjør smeden for at jernet skal bli mykt nok til å formes?|varmer det til det gløder|legger det i vann; fryser det; maler det|Glødende jern kan hamres til nye former.
+3|Natur og teknikk|Hva går fortest?|lys|lyd; et jetfly; en rakett|Lyset går nesten 300 000 kilometer på ett sekund.
+3|Natur og teknikk|Hva er stål for det meste laget av?|jern|gull; aluminium; kobber|Stål er jern med litt karbon i.
+3|Natur og teknikk|Hva heter det når det er flo og fjære?|tidevann|strømstans; monsun; solformørkelse|Det er mest månen som drar i havet.
+3|Kroppen|Hva er det største organet i kroppen?|huden|hjertet; magen; hjernen|Huden beskytter alt som er inni oss.
+3|Kroppen|Hvor mange tenner har en voksen med alle tennene?|32|20; 28; 40|Da er de fire visdomstennene med.
+3|Kroppen|Omtrent hvor mange knokler har en voksen?|206|52; 100; 500|Babyer har flere, men noen vokser sammen.
+3|Kroppen|Hvor sitter den lengste knokkelen i kroppen?|i låret|i overarmen; i ryggen; i foten|Lårbeinet er også den sterkeste knokkelen.
+3|Kroppen|Hva er hjertets viktigste oppgave?|å pumpe blod|å fordøye mat; å lage tanker; å puste|Blodet frakter oksygen og næring.
+3|Kroppen|Hvilken sans bruker vi øynene til?|syn|hørsel; smak; lukt|De fem vanligste sansene er syn, hørsel, lukt, smak og følelse.
+3|Kroppen|Hva får vi ekstra mye av fra sola?|vitamin D|vitamin C; jern; sukker|Huden lager vitamin D når sola skinner på den.
+3|Norge|Hva heter det høyeste fjellet i Norge?|Galdhøpiggen|Gaustatoppen; Snøhetta; Glittertind|Galdhøpiggen er 2469 meter høyt.
+3|Norge|Hva heter den lengste elva i Norge?|Glomma|Numedalslågen; Drammenselva; Tanaelva|Glomma er over 600 kilometer lang.
+3|Norge|Hva heter den største innsjøen i Norge?|Mjøsa|Tyrifjorden; Femunden; Randsfjorden|Ved Mjøsa ligger byene Hamar, Gjøvik og Lillehammer.
+3|Norge|Hva heter den lengste fjorden i Norge?|Sognefjorden|Hardangerfjorden; Oslofjorden; Trondheimsfjorden|Den er over 200 kilometer lang.
+3|Norge|Hvor ligger Nidarosdomen?|Trondheim|Oslo; Bergen; Tromsø|Kirka ble bygd over graven til Olav den hellige.
+3|Norge|Hvilken by er kjent for Bryggen og sju fjell?|Bergen|Oslo; Bodø; Hamar|Bryggen står på UNESCOs verdensarvliste.
+3|Norge|Hva heter urfolket i Norge?|samer|vikinger; daner; inuitter|Samenes nasjonaldag er 6. februar.
+3|Norge|Hvilken by ligger lengst nord?|Tromsø|Bodø; Trondheim; Ålesund|I Tromsø er det midnattssol om sommeren.
+3|Norge|Hva heter lyset som danser på nattehimmelen i nord?|nordlys|midnattssol; stjerneskudd; lyn|Partikler fra sola treffer lufta høyt der oppe.
+3|Norge|Hva kaller vi det når sola ikke går ned om sommeren?|midnattssol|nordlys; mørketid; solformørkelse|Det skjer nord for polarsirkelen.
+3|Verden|Hva heter verdens høyeste fjell?|Mount Everest|K2; Mont Blanc; Kilimanjaro|Det er omtrent 8849 meter høyt og ligger i Himalaya.
+3|Verden|Hvilket hav er størst?|Stillehavet|Atlanterhavet; Indiahavet; Nordishavet|Det dekker omtrent en tredel av jorda.
+3|Verden|Hvilket land er størst i areal?|Russland|Kina; USA; Canada|Russland ligger både i Europa og Asia.
+3|Verden|Hvilken verdensdel ligger Egypt i?|Afrika|Asia; Europa; Sør-Amerika|En liten del av landet, Sinai, ligger i Asia.
+3|Verden|Hvilken verdensdel er størst?|Asia|Afrika; Europa; Nord-Amerika|I Asia bor det også flest mennesker.
+3|Verden|Hva heter hovedstaden i Sverige?|Stockholm|Göteborg; Malmö; Uppsala|Stockholm er bygd på mange øyer.
+3|Verden|Hva heter hovedstaden i Danmark?|København|Aarhus; Odense; Billund|Den lille havfrue sitter i København.
+3|Verden|Hva heter hovedstaden i Finland?|Helsinki|Tammerfors; Tallinn; Turku|Helsinki ligger ved Finskebukta.
+3|Verden|Hva heter hovedstaden i Island?|Reykjavik|Torshavn; Akureyri; Nuuk|Navnet betyr omtrent «røykbukta».
+3|Verden|Hva heter hovedstaden i Frankrike?|Paris|Lyon; Nice; Brussel|Eiffeltårnet står i Paris.
+3|Verden|Hva heter hovedstaden i Storbritannia?|London|Liverpool; Dublin; Manchester|Elva Themsen renner gjennom London.
+3|Verden|Hva heter hovedstaden i Italia?|Roma|Milano; Venezia; Pisa|Colosseum ligger i Roma.
+3|Verden|Hva heter hovedstaden i Spania?|Madrid|Barcelona; Lisboa; Sevilla|Madrid ligger midt i landet.
+3|Verden|I hvilket land står de store pyramidene i Giza?|Egypt|Hellas; Mexico; Kina|De ble bygd for over 4000 år siden.
+3|Verden|Hvilket land ble Lego laget i?|Danmark|Tyskland; Sverige; USA|Navnet kommer fra «leg godt», som betyr «lek godt».
+3|Verden|Hvilket språk snakker de fleste i Brasil?|portugisisk|spansk; engelsk; fransk|Brasil var en portugisisk koloni.
+3|Verden|Hvilken farge har korset i flagget til Danmark?|hvit|rød; blå; gul|Dannebrog har hvitt kors på rød bunn.
+3|Historie|Hva kalte vikingene båtene sine for krig og lange reiser?|langskip|galeier; ubåter; dampskip|De kunne både seile og ro.
+3|Historie|Hvem kom først til Sydpolen?|Roald Amundsen|Robert Scott; Fridtjof Nansen; Thor Heyerdahl|Amundsen kom fram 14. desember 1911.
+3|Historie|Hvem seilte over Stillehavet på flåten Kon-Tiki?|Thor Heyerdahl|Fridtjof Nansen; Roald Amundsen; Leiv Eiriksson|Turen i 1947 tok 101 dager.
+3|Historie|Når fikk Norge sin egen grunnlov?|1814|1914; 1066; 1945|Den ble skrevet på Eidsvoll.
+3|Historie|Hvem hadde Tor, Odin og Frøya som guder?|vikingene|romerne; egypterne; grekerne|Torsdag er oppkalt etter Tor.
+3|Historie|Hva het hammeren til guden Tor?|Mjølner|Sleipner; Gungne; Balder|Hver gang Tor slo med hammeren, tordnet det.
+3|Historie|Hva heter bokstavene vikingene skrev med?|runer|hieroglyfer; noter; emojier|De ble ofte risset inn i stein eller tre.
+3|Historie|Hva het hesten til Odin, som hadde åtte bein?|Sleipner|Fenrir; Pegasus; Rimfakse|Loke var moren til Sleipner.
+3|Historie|Hva var en ridder kledd i?|rustning|dress; regntøy; badetøy|Smeden laget rustningen av metall.
+3|Språk|Hva er flertall av «mann»?|menn|manner; mannene; mannere|En mann, flere menn.
+3|Språk|Hva slags ord er «hoppe»?|verb|substantiv; adjektiv; tall|Verb forteller hva noen gjør.
+3|Språk|Hva slags ord er «bil»?|substantiv|verb; adjektiv; tall|Substantiv er navn på ting, dyr, steder og personer.
+3|Språk|Hva slags ord er «grønn»?|adjektiv|verb; substantiv; tall|Adjektiv forteller hvordan noe er.
+3|Språk|Hva betyr det engelske ordet «butterfly»?|sommerfugl|smørflue; øyenstikker; marihøne|Ordrett er det «smørflue», men det betyr sommerfugl.
+3|Språk|Hva betyr det engelske ordet «Wednesday»?|onsdag|tirsdag; torsdag; fredag|Både onsdag og Wednesday er oppkalt etter Odin.
+3|Språk|Hva betyr det engelske ordet «kitchen»?|kjøkken|kylling; kattunge; kirke|Kylling heter «chicken» og kattunge heter «kitten».
+3|Språk|Hvilket ord er skrevet riktig?|skjorte|skorte; sjorte; kjorte|Skjorte skrives med skj.
+3|Språk|Hvilket ord er skrevet riktig?|kylling|kjylling; kyling; tylling|Kylling skrives med k og to l-er.
+3|Språk|Hvilket ord betyr det samme som «glad»?|fornøyd|sint; trøtt; redd|To ord med samme betydning kalles synonymer.
+3|Språk|Hvilken setning trenger spørsmålstegn?|Hvor er du|Jeg er her; Kom nå; Så fint|Den spør om noe.
+3|Språk|Hva betyr det å være «midt i smørøyet»?|å være på et veldig bra sted|å være sulten; å ha smør i øyet; å være sein|Smørøyet er det beste stedet i grøten.
+3|Bøker og eventyr|Hvem skrev om Pippi Langstrømpe?|Astrid Lindgren|Thorbjørn Egner; Roald Dahl; Anne-Cath. Vestly|Hun skrev også om Emil og Ronja.
+3|Bøker og eventyr|Hvem skrev «Folk og røvere i Kardemomme by»?|Thorbjørn Egner|Astrid Lindgren; Alf Prøysen; H.C. Andersen|Røverne heter Kasper, Jesper og Jonatan.
+3|Bøker og eventyr|Hvem skrev om Teskjekjerringa?|Alf Prøysen|Thorbjørn Egner; Astrid Lindgren; Henrik Ibsen|Hun blir plutselig liten som en teskje.
+3|Bøker og eventyr|Hvem skrev «Den stygge andungen»?|H.C. Andersen|Asbjørnsen og Moe; brødrene Grimm; Alf Prøysen|Andungen vokser opp og blir en vakker svane.
+3|Bøker og eventyr|Hvem samlet inn de norske folkeeventyrene?|Asbjørnsen og Moe|brødrene Grimm; Ibsen og Bjørnson; Egner og Prøysen|De reiste rundt og skrev ned det folk fortalte.
+3|Bøker og eventyr|Hva heter brødrene til Askeladden?|Per og Pål|Ole og Dole; Kasper og Jesper; Knoll og Tott|Per, Pål og Espen Askeladd.
+3|Bøker og eventyr|Hva kappåt Askeladden med trollet?|grøt|pannekaker; epler; brød|Han hadde en sekk på magen som han helte grøten i.
+3|Musikk og sport|Hvor mange strenger har en vanlig gitar?|6|4; 5; 8|En vanlig bassgitar har fire strenger.
+3|Musikk og sport|Hvor mange strenger har en fiolin?|4|6; 5; 3|Hardingfela har flere, for den har strenger som bare klinger med.
+3|Musikk og sport|Hvor lenge varer en vanlig fotballkamp for voksne, uten pause?|90 minutter|60 minutter; 45 minutter; 120 minutter|To omganger på 45 minutter.
+3|Musikk og sport|Hvor mange spillere har et håndballag på banen, med keeper?|7|5; 6; 11|Seks utespillere og en keeper.
+3|Musikk og sport|Hvor mange ringer er det i det olympiske flagget?|5|4; 6; 7|Ringene står for verdensdelene.
+3|Musikk og sport|Hva kombinerer skiskytterne med langrenn?|skyting|hopping; svømming; sykling|De som bommer, får straffetid eller må gå en ekstra runde.
+3|Musikk og sport|Hvor lang er en maraton, omtrent?|42 kilometer|10 kilometer; 21 kilometer; 100 kilometer|Helt nøyaktig er den 42 195 meter.
+3|Musikk og sport|Hvem skrev «I Dovregubbens hall»?|Edvard Grieg|Mozart; Beethoven; Ole Bull|Musikken hører til skuespillet Peer Gynt.
+3|Tall|Hvor mange sekunder er det i et minutt?|60|100; 30; 24|Og 60 minutter er en time.
+3|Tall|Hvor mange dager er det i et skuddår?|366|365; 364; 360|Da har februar 29 dager.
+3|Tall|Hvor mange centimeter er det i en meter?|100|10; 1000; 60|«Centi» betyr hundredel.
+3|Tall|Hvor mange gram er det i en kilo?|1000|100; 10; 500|«Kilo» betyr tusen.
+3|Tall|Hvor mange desiliter er det i en liter?|10|100; 5; 1000|«Desi» betyr tidel.
+3|Tall|Hvor mange er et dusin?|12|10; 20; 6|Egg selges ofte i pakker på et dusin.
+3|Tall|Hva er halvparten av 50?|25|20; 30; 15|25 + 25 = 50.
+3|Tall|Hvilket tall er et partall?|14|7; 21; 35|Partall kan deles likt på to.
+3|Tall|Hva er størst?|en halv|en tredel; en firedel; en femdel|Jo flere biter du deler i, jo mindre blir hver bit.
+3|Tall|Hvor mange grader er en rett vinkel?|90|45; 180; 360|Hjørnet på et ark er en rett vinkel.

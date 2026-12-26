@@ -24,7 +24,7 @@ Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. 
 - **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med i sikkerhetskopien. Lagre aldri HTML.
+- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen, og i sikkerhetskopien der innlogging ikke er mulig (`#omKopi`, i den installerte appen). Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
 
 Tester: `enspiller`, `dag`, `kopi` og `forside`.
@@ -32,6 +32,8 @@ Tester: `enspiller`, `dag`, `kopi` og `forside`.
 ## Menyer
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
+
+`live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior og ForgeRumble. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
 ## Spørsmålene i Forge0-100
 
@@ -67,6 +69,14 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 
 `live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`.
 
+## ForgeJunior (barnequiz)
+
+Quiz for barn på tre nivåer: 5–6, 7–8 og 9–10 år. `live/junior.html` er for ett barn på mobilen, uten klokke, uten nett, med stjerner og klistremerker. På TV brukes ForgeQuiz-sidene: `live/quiz-tv.html?junior` skrur på barnemodusen (`JR`), og rommet har `s.spill = 'quiz'` og `s.jr`, så `live/quiz.html` følger med av seg selv. Barnespørsmålene skrives aldri til den felles listen over brukte spørsmål.
+
+Spørsmålene ligger i `tools/junior/sporsmal.txt` og bildene i `tools/junior/bilder.txt`. `python3 tools/junior/bygg.py` kontrollerer dem og skriver `live/juniorbank.js`; med mappen til Fluent-bildene som argument lages også `live/junior.webp`. Den må lages på nytt når `bilder.txt` endres. Omtrent fire av ti spørsmål lages underveis i `LAG` i `live/juniorvalg.js` (tell, finn, regn, klokka, flagg). Bildene er Fluent Emoji fra Microsoft (MIT, `tools/junior/LISENS.txt`).
+
+Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og mangler der det ikke finnes en norsk stemme. Knappen skjules da. Tester: `junior` og `junior-tv`.
+
 ## ForgeRumble på TV
 
 `live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres.
@@ -86,6 +96,19 @@ Innlogging er frivillig og tar vare på framgangen. `forgeSky` i `<head>` slår 
 Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
 
 Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
+
+Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øverst til høyre på forsiden. På TV-en vises det i `.bo` ved navnet: mobilen skriver adressen i `rooms/<kode>/p/<uid>/f`, som bare TV-en kan lese, og den skal ikke videre til `s`. Et nytt TV-spill bruker `Inngang.bilde` på mobilen, og `bildeOk` og `bildeAv` på TV-en. Spilleren kan skru det av (`forge.live.bilde`). Test: `tv-bilde`.
+
+## Bare for inviterte
+
+`stengt: true` i databasen gjør at bare godkjente kan lagre på Google-konto og lage TV-rom. Reglene håndhever det. Spillfilene er åpne for alle med lenken, og gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
+
+- `eier` = uid-en til den som godkjenner. Settes for hånd i Firebase-konsollen.
+- `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
+- Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
+- `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
+
+Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder nettsiden. Test: `tilgang`.
 
 ## Tester
 

@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = '72e4961780';
+const VERSION = '338a366de5';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -16,6 +16,7 @@ const FILES = [
   'icons/favicon-64.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'icons/junior.webp',
   'icons/maskable-192.png',
   'icons/maskable-512.png',
   'live/quiz-solo.html',
@@ -23,6 +24,7 @@ const FILES = [
   'live/felles.js',
   'live/meny.js',
   'live/meny.css',
+  'live/logg.js',
   'live/brukt.js',
   'live/smie.js',
   'live/lyd.js',
@@ -30,6 +32,10 @@ const FILES = [
   'live/flagg.js',
   'live/quizvalg.js',
   'live/quizfelles.js',
+  'live/junior.html',
+  'live/juniorbank.js',
+  'live/juniorvalg.js',
+  'live/junior.webp',
   'live/rumble-tv.html',
   'live/rumble.js',
   'live/rumble3d.js',
@@ -37,7 +43,7 @@ const FILES = [
   'live/rumble-lyd.js',
   'live/qr.js'
 ];
-const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/felles.js', 'live/meny.js', 'live/meny.css', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizvalg.js', 'live/quizfelles.js', 'live/rumble-tv.html', 'live/rumble.js', 'live/rumble3d.js', 'live/rumble-alene.js', 'live/rumble-lyd.js', 'live/qr.js'];
+const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/felles.js', 'live/meny.js', 'live/meny.css', 'live/logg.js', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizvalg.js', 'live/quizfelles.js', 'live/junior.html', 'live/juniorbank.js', 'live/juniorvalg.js', 'live/junior.webp', 'live/rumble-tv.html', 'live/rumble.js', 'live/rumble3d.js', 'live/rumble-alene.js', 'live/rumble-lyd.js', 'live/qr.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

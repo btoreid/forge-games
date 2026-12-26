@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forge Games</title>
-<meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble). Daily puzzles with a streak. Progress stays on the phone, or follows an optional Google account.">
+<meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble). Daily puzzles with a streak. Progress stays on the phone, or is saved to an optional Google account.">
 <meta name="theme-color" content="#0F0F0F">
 <script>
 /* Fremgang fra den gamle adressen (tools/flytting/index.html). Bare derfra, bare én gang, og aldri over noe som er lagret her. stop() hindrer at spillene starter og lagrer først. */
@@ -40,7 +40,7 @@ const REGEL=[
 [/^forge(shapes\.fig|frost\.seen)$/,hver(maks)],[/^forgeassembly\.done$/,hver(hver(maks))],[/^forgechain\.fig$/,hver(felt({}))],
 [/^forgefrost\.best$/,hver(felt({st:hver(maks)}))],[/^forgefloor\.goals$/,hver(eller)],
 [/^forgefloor\.best$/,hver(felt({n:sum,w:sum}))],[/^forgecargo\.done$/,hver(felt({n:sum,s:sum}))],[/^forge(pairs|chain)\.done$/,hver((a,b,o,k)=>er(a)?felt({n:sum,b:minst})(a,b,o):sum(a,b,o))],
-[/^forgescratch\.ord$/,hver(sum)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
+[/^forgescratch\.ord$/,hver(sum)],[/^forge(quiz|rumble)\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
 [/^forgehammer\.day$/,best([x=>x.d,x=>x.q])],[/^forgemarch\.v1$/,best([x=>x.road,x=>x.lit,x=>x.best])]];
 const flettTekst=(k,a,b,o)=>{
   if(k=='forgegames.hjelp')return alle(a.split(','),b.split(',')).filter(Boolean).join(',');
@@ -187,8 +187,8 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .home:focus-visible{outline:3px solid var(--gold);outline-offset:4px;border-radius:10px}
 /* hub */
 #hub{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
-#hub>*{width:min(100%,520px)}
-#hub h1{font-size:clamp(30px,9vw,46px);gap:12px;justify-content:center}
+#hub>*{width:min(100%,600px)}
+#hub h1{font-size:clamp(26px,8.4vw,46px);gap:12px;justify-content:flex-start}
 #hub h1 .mk{width:clamp(48px,14vw,64px);height:clamp(48px,14vw,64px);border-radius:14px}
 #hub h1 b{text-shadow:1.8px 0 var(--ember),-1.8px 0 var(--ember),0 1.8px var(--ember),0 -1.8px var(--ember),1.3px 1.3px var(--ember),-1.3px -1.3px var(--ember),1.3px -1.3px var(--ember),-1.3px 1.3px var(--ember)}
 .tiles{display:grid;gap:14px}
@@ -946,6 +946,8 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .hjelp li b{color:var(--ink);font-weight:600}
 #hub .filter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;width:auto;max-width:100vw;flex:none;margin-inline:-16px;padding:3px 16px}
 .filter::-webkit-scrollbar{display:none}
+/* room for all: the row ends where the games end, instead of running off the screen */
+@media(min-width:632px){#hub .filter{width:600px;margin-inline:0;padding-inline:0;gap:6px}#hub .filter button:not(.velg){padding:0 10px}#hub .filter .velg::before{display:none}}
 .filter button{flex:1 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--edge);background:transparent;color:#CFCFC8;font:600 14px/1 Inter,system-ui,sans-serif;white-space:nowrap}
 .filter button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#111}
 #hub .filter .velg{position:sticky;right:0;flex:none;display:grid;place-items:center;width:44px;padding:0;z-index:1}
@@ -955,14 +957,31 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 #katListe small{display:block;margin-top:3px;color:var(--mute);font-size:13px}#katListe .sw:disabled{opacity:.5}
 #hub .skjul{display:none}
 #hub .omknapp{flex:none;width:auto;min-height:44px;margin-top:-14px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
-#hub .omknapp[hidden]{display:none}
+#hub .kontolinje{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:none;min-height:44px;margin:-16px 0 -14px;padding:0;border:0;background:transparent;color:var(--ink);font:500 14px/1.2 Inter,system-ui,sans-serif}
+#hub .kontolinje[hidden]{display:none}
+.kontolinje svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ember);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.kontolinje .hak,.kontolinje[data-st=ok] .opp{display:none}.kontolinje[data-st=ok] .hak{display:inline}
+.kontolinje[data-st]{color:var(--mute)}#hub .kontolinje[data-st=ok],#hub .kontolinje[data-st=lagrer]{display:none}
+#hub .brukerrad{position:relative;flex:none;height:0;margin-bottom:-22px}
+/* level with the logo, right edge on the edge of the games */
+#hub .bruker{position:absolute;top:calc(clamp(48px,14vw,64px)/2 - 22px);right:-5px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent}
+#hub .bruker[hidden]{display:none}
+.bruker>svg,.bruker>img,.om .hvemb img{width:34px;height:34px;box-sizing:border-box;border-radius:50%;grid-area:1/1}
+.bruker>svg{padding:5px;background:var(--panel);fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
+.bruker>img{z-index:1;object-fit:cover}
+.bruker>i{position:absolute;z-index:2;right:2px;bottom:2px;display:none;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--ember);box-shadow:0 0 0 2px var(--bg)}
+.bruker[data-st=ok]>i{display:grid}.bruker>i svg{width:12px;height:12px;fill:none;stroke:#111;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.om .hvemb{display:flex;align-items:center;gap:12px;text-align:left}.om .hvemb img{width:44px;height:44px;flex:none}.om .hvemb img:not([src]){display:none}
+.om label.set[hidden]{display:none}.ov[id=kontoSetOv] label.set{margin:10px 0 12px}.om label.set small{display:block;margin-top:3px;color:var(--mute);font-size:13px;font-weight:400}
 .om .gknapp{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:16px 0 12px;padding:0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font:500 16px/1 Inter,system-ui,sans-serif}
 .gknapp svg{width:20px;height:20px;flex:none}
 .om .liten{color:var(--mute);font-size:14px}
 .om #kontoHvem{overflow-wrap:anywhere}
 .om .slett{min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}.om #tilListe h3{margin:18px 0 4px;font-size:15px;text-align:left}
 .om .slett.sikker{color:var(--bad)}
 .om p{line-height:1.45}.om a{color:var(--ember)}
+.om .lagres{margin:16px 0;text-align:left;font-size:14px;color:#CFCFC8}.om .lagres h3{margin:0 0 6px}.lagres ul{margin:0 0 8px;padding-left:18px;line-height:1.4}.lagres li{margin:4px 0}.lagres li::marker{color:var(--ember)}.om .lagres p{margin:0;font-size:14px}
 .om h3{margin:20px 0 6px;color:var(--ink);font:600 16px/1.3 Inter,system-ui,sans-serif}
 .om textarea{width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:#0F0F0F;color:var(--ink);font:16px/1.3 ui-monospace,monospace;resize:none}
 .om textarea:focus{outline:2px solid var(--ember);outline-offset:0}
@@ -1141,49 +1160,6 @@ body:not([data-view=pairs])>#pr{display:none}
 .prup canvas{width:48px;height:48px;flex:none}
 .prup b{display:block;font-size:14px}
 /* ---- /ForgePairs ---- */
-
-/* ---- ForgeCargo (drive the carts out and fill them) ---- */
-body:not([data-view=cargo])>#cg{display:none}
-#cg{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
-#cg>*{width:var(--pw)}
-#cg header{gap:8px}
-#cg h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
-#cg h1.home b{letter-spacing:.04em}
-#cg h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
-.cgbar{align-items:baseline}
-#cgWallBtn{margin:0 -8px 0 auto}
-#cgLvl{color:var(--ember);font-weight:600}
-.cgq{margin-left:auto;font-size:13px;color:var(--mute)}
-.cgq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
-.cgstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
-.cgstage canvas{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;pointer-events:none}
-.cgmsg{margin:0;height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
-.cgmsg.off{opacity:0}
-#cg .bottom{flex:none;min-height:0;display:grid;gap:8px}
-.cgtools{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cgtools button:disabled{opacity:.35}
-#cgHint{background:transparent;border-color:var(--ember);color:var(--ember)}
-#cgUndo.now{border-color:var(--ember);background:#33260a}
-.cgstars{display:flex;gap:4px;margin:0 0 12px}
-.cgstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
-.cgstars svg.on{fill:var(--ember)}
-#cgEndOv .row button:not([data-home]){flex-basis:70px}
-.card.cgwall{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
-.cgwall p b{color:var(--ember)}
-.cgwall p{margin-bottom:8px}
-.cgscroll{overflow:auto;overscroll-behavior:contain;min-height:0;margin:0 0 14px}
-.cgwall h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
-.cggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
-.cggrid button{padding:8px 4px;border:2px solid transparent;border-radius:12px;background:#101010;color:var(--ink);font-size:12px;line-height:1.25}
-.cggrid button[aria-checked=true]{border-color:var(--ember)}
-.cggrid button:disabled{color:var(--mute)}
-.cggrid button:disabled canvas{opacity:.25}
-.cggrid canvas{display:block;width:84px;max-width:100%;height:auto;margin:0 auto 5px}
-.cgup{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#33260a;color:var(--ink);font-size:14px}
-.cgup b{color:var(--ember)}
-.cgup[hidden]{display:none}
-.tile .pic.cgpic{background:#0c0c0c}
-/* ---- /ForgeCargo ---- */
 
 /* ---- ForgeChain (pull the chains out of the tangle) ---- */
 body:not([data-view=chain])>#fc{display:none}
@@ -1496,6 +1472,52 @@ body:not([data-view=scratch])>#sk{display:none}
 .tile .pic.skpic{background:#0c0c0c}
 /* ---- /ForgeScratch ---- */
 
+/* ---- ForgeCargo (drive the carts out and fill them) ---- */
+body:not([data-view=cargo])>#cg{display:none}
+#cg{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#cg>*{width:var(--pw)}
+#cg header{gap:8px}
+#cg h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#cg h1.home b{letter-spacing:.04em}
+#cg h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.cgbar{align-items:baseline}
+#cgWallBtn{margin:0 -8px 0 auto}
+#cgLvl{color:var(--ember);font-weight:600}
+.cgq{margin-left:auto;font-size:13px;color:var(--mute)}
+.cgq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
+.cgstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.cgstage canvas{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;pointer-events:none}
+.cgmsg{margin:0;height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
+.cgmsg.off{opacity:0}
+#cg .bottom{flex:none;min-height:0;display:grid;gap:8px}
+.cgtools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cgtools button:disabled{opacity:.35}
+#cgHint{background:transparent;border-color:var(--ember);color:var(--ember)}
+#cgUndo.now{border-color:var(--ember);background:#33260a}
+.cgseg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:0 0 14px;padding:4px;border-radius:14px;background:#101010}
+.cgseg button{min-height:44px;border:0;border-radius:11px;background:none;color:var(--mute);font-size:15px;font-weight:500}
+.cgseg [aria-checked=true]{background:var(--ember);color:#0f0f0f;font-weight:600}
+.cgstars{display:flex;gap:4px;margin:0 0 12px}
+.cgstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
+.cgstars svg.on{fill:var(--ember)}
+#cgEndOv .row button:not([data-home]){flex-basis:70px}
+.card.cgwall{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
+.cgwall p b{color:var(--ember)}
+.cgwall p{margin-bottom:8px}
+.cgscroll{overflow:auto;overscroll-behavior:contain;min-height:0;margin:0 0 14px}
+.cgwall h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
+.cggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.cggrid button{padding:8px 4px;border:2px solid transparent;border-radius:12px;background:#101010;color:var(--ink);font-size:12px;line-height:1.25}
+.cggrid button[aria-checked=true]{border-color:var(--ember)}
+.cggrid button:disabled{color:var(--mute)}
+.cggrid button:disabled canvas{opacity:.25}
+.cggrid canvas{display:block;width:84px;max-width:100%;height:auto;margin:0 auto 5px}
+.cgup{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#33260a;color:var(--ink);font-size:14px}
+.cgup b{color:var(--ember)}
+.cgup[hidden]{display:none}
+.tile .pic.cgpic{background:#0c0c0c}
+/* ---- /ForgeCargo ---- */
+
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
 body:not([data-view=water])>#wt{display:none}
 #wt{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1533,6 +1555,7 @@ body:not([data-view=water])>#wt{display:none}
 .wtl i.z svg{display:none}
 /* the pour is drawn on this canvas, which reaches 90px outside the stage */
 .wtc{position:absolute;left:-90px;top:-90px;pointer-events:none;z-index:5;display:none}
+.wtt.fly{opacity:0}
 .tile .pic.wtpic{display:flex;align-items:flex-end;justify-content:center;gap:8%;padding:10% 12% 12%;box-sizing:border-box}
 .wtpic b{flex:none;width:17%;height:86%;border:2px solid #4a4a46;border-top:0;border-radius:2px 2px 12px 12px;display:flex;flex-direction:column-reverse;padding:2px;overflow:hidden;position:relative}
 .wtpic b::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:3px;background:#4a4a46;border-radius:2px}
@@ -1551,7 +1574,7 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .nhapp>*{flex:none}
 #nh .ttl{font:900 38px/1.05 Outfit,system-ui,sans-serif;text-align:center;margin:14px 0 18px;color:var(--ember);overflow-wrap:anywhere}
 .tile .pic.nhpic{background:#0c0c0c;display:grid;grid-template-columns:100%;place-items:center}
-.tile .pic.nhpic svg{width:94%}
+.tile .pic.nhpic svg{width:94%}.jrpic img{display:block;width:88%;height:auto}
 #nh h2{font-size:19px;font-weight:700;margin:24px 0 8px}
 #nh p{margin:6px 0}
 #nh button,#nh input{font:inherit;color:inherit}
@@ -1608,6 +1631,7 @@ body:not([data-view=hundre])>#nh{display:none}
 @media(prefers-reduced-motion:reduce){#nh #nhNeedle{transition:none}}
 #nh .big{display:block;font-family:Outfit,system-ui,sans-serif}
 #nh .note{font-size:15px;color:var(--mute)}
+@media(max-width:480px){#nh .bar.tre{gap:6px}#nh .bar.tre button{padding:0 8px;font-size:16px;white-space:nowrap;flex:1 1 auto}}
 #nh .go.wait{background:#2a2a2a;color:var(--ink)}
 #nh .rank.first small{color:#111}
 #nh{position:relative}
@@ -1700,7 +1724,9 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 </head>
 <body data-view="hub">
 <section id="hub" aria-label="Forge Games">
+  <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
+  <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
@@ -1766,7 +1792,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
-    <button type="button" class="tile" data-go="cargo" data-v="1.130" data-kat="hjerne">
+    <button type="button" class="tile" data-go="cargo" data-v="1.152" data-kat="hjerne">
       <span class="pic cgpic" id="picCargo"></span>
       <span><h2>Forge<b>Cargo</b></h2><p>Kjør vognene ut av tomta i riktig rekkefølge.</p><span class="st" id="stCargo"></span></span>
     </button>
@@ -1786,27 +1812,30 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic slpic" id="picSlide"></span>
       <span><h2>Forge<b>Slide</b></h2><p>Skyv barrer og smelt rader før smia er full.</p><span class="st" id="stSlide"></span></span>
     </button>
-    <button type="button" class="tile" data-go="water" data-v="1.92" data-kat="hjerne">
+    <button type="button" class="tile" data-go="water" data-v="1.150" data-kat="hjerne">
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.140" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.159" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.148" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.159" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.148" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
+    <button type="button" class="tile" data-go="junior" data-v="1.155" data-barn data-live="live/quiz.html?junior" data-solo="live/junior.html">
+      <span class="pic nhpic jrpic"><img src="icons/junior.webp" alt="" width="200" height="156"></span>
+      <span><h2>Forge<b>Junior</b></h2><p>Quiz for barn fra 5 til 10 år, med bilder og opplesing.</p><span class="st"></span></span>
+    </button>
+    <button type="button" class="tile" data-go="rumble" data-v="1.159" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.148 · 26.12.2026 12:45</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.161 · 26.12.2026 14:29</p>
 
-  <button type="button" class="omknapp" id="kontoBtn" hidden>Logg inn med Google</button>
-  <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
+  <button type="button" class="omknapp" id="omBtn">Om Forge Games</button>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -2681,72 +2710,6 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 </div>
 <!-- /ForgePairs -->
 
-<!-- ForgeCargo -->
-<section id="cg" aria-label="ForgeCargo">
-  <header>
-    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Cargo</b></span></h1>
-    <button type="button" class="gear" id="cgWallBtn" aria-label="Vogner og tomter"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
-    <button type="button" class="gear" id="cgSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
-  </header>
-  <div class="fpbar cgbar"><span id="cgLvl"></span><span class="cgq">Vogner igjen<b id="cgN">0</b></span></div>
-  <div class="cgstage" id="cgStage" aria-label="Tomta med vogner"><canvas id="cgCv"></canvas></div>
-  <div class="bottom">
-    <p class="cgmsg off" id="cgMsg" aria-live="polite"></p>
-    <div class="tools cgtools">
-      <button type="button" id="cgUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
-      <button type="button" id="cgRe"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg>Forfra</button>
-      <button type="button" id="cgHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
-    </div>
-  </div>
-</section>
-
-<div class="ov" id="cgSetOv" data-hjelp="cargo" hidden>
-  <div class="card">
-    <h2>Innstillinger</h2>
-    <label class="set" for="cgVib">Vibrasjon<input type="checkbox" class="sw" id="cgVib" checked></label>
-    <div class="set stl">Vanskelighetsgrad</div>
-    <input type="range" id="cgLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
-    <div class="ticks" id="cgTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
-    <div class="row">
-      <button type="button" id="cgNewBtn">Ny tomt</button>
-      <button type="button" class="pri" id="cgSetDone">Ferdig</button>
-    </div>
-  </div>
-</div>
-
-<div class="ov" id="cgEndOv" hidden>
-  <div class="card">
-    <h2 class="won" id="cgEndTitle"></h2>
-    <p id="cgEndText"></p>
-    <div class="cgstars" id="cgStars" role="img"></div>
-    <div class="big" id="cgEndStats"></div>
-    <p class="cgup" id="cgUp" hidden></p>
-    <div class="endlvl" id="cgLvlBox">
-      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
-      <input type="range" id="cgEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
-      <div class="ticks" id="cgEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
-    </div>
-    <div class="row">
-      <button type="button" data-home>Meny</button>
-      <button type="button" id="cgAgain">Igjen</button>
-      <button type="button" class="pri" id="cgNext">Neste</button>
-    </div>
-  </div>
-</div>
-
-<div class="ov" id="cgWallSetOv" hidden>
-  <div class="card cgwall">
-    <h2>Stallen</h2>
-    <p id="cgWallText"></p>
-    <div class="cgscroll">
-      <h3>Vogner</h3><div class="cggrid" id="cgSkins" role="radiogroup" aria-label="Vogner"></div>
-      <h3>Tomter</h3><div class="cggrid" id="cgYards" role="radiogroup" aria-label="Tomter"></div>
-    </div>
-    <div class="row"><button type="button" class="pri" id="cgWallDone">Ferdig</button></div>
-  </div>
-</div>
-<!-- /ForgeCargo -->
-
 <!-- ForgeChain -->
 <section id="fc" aria-label="ForgeChain">
   <header>
@@ -3045,6 +3008,74 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 </div>
 <!-- /ForgeScratch -->
 
+<!-- ForgeCargo -->
+<section id="cg" aria-label="ForgeCargo">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Cargo</b></span></h1>
+    <button type="button" class="gear" id="cgWallBtn" aria-label="Vogner og tomter"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <button type="button" class="gear" id="cgSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar cgbar"><span id="cgLvl"></span><span class="cgq">Vogner igjen<b id="cgN">0</b></span></div>
+  <div class="cgstage" id="cgStage" aria-label="Tomta med vogner"><canvas id="cgCv"></canvas></div>
+  <div class="bottom">
+    <p class="cgmsg off" id="cgMsg" aria-live="polite"></p>
+    <div class="tools cgtools">
+      <button type="button" id="cgUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
+      <button type="button" id="cgRe"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg>Forfra</button>
+      <button type="button" id="cgHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="cgSetOv" data-hjelp="cargo" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="cgVib">Vibrasjon<input type="checkbox" class="sw" id="cgVib" checked></label>
+    <div class="set stl">Skjul vogner som sitter fast</div>
+    <div class="cgseg" id="cgHide" role="radiogroup" aria-label="Skjul fargen på vogner som sitter fast"><button type="button" role="radio" data-i="0">Ingen</button><button type="button" role="radio" data-i="1">Noen</button><button type="button" role="radio" data-i="2">Alle</button></div>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="cgLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="cgTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="cgNewBtn">Ny tomt</button>
+      <button type="button" class="pri" id="cgSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="cgEndOv" hidden>
+  <div class="card">
+    <h2 class="won" id="cgEndTitle"></h2>
+    <p id="cgEndText"></p>
+    <div class="cgstars" id="cgStars" role="img"></div>
+    <div class="big" id="cgEndStats"></div>
+    <p class="cgup" id="cgUp" hidden></p>
+    <div class="endlvl" id="cgLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="cgEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="cgEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" id="cgAgain">Igjen</button>
+      <button type="button" class="pri" id="cgNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="cgWallSetOv" hidden>
+  <div class="card cgwall">
+    <h2>Stallen</h2>
+    <p id="cgWallText"></p>
+    <div class="cgscroll">
+      <h3>Vogner</h3><div class="cggrid" id="cgSkins" role="radiogroup" aria-label="Vogner"></div>
+      <h3>Tomter</h3><div class="cggrid" id="cgYards" role="radiogroup" aria-label="Tomter"></div>
+    </div>
+    <div class="row"><button type="button" class="pri" id="cgWallDone">Ferdig</button></div>
+  </div>
+</div>
+<!-- /ForgeCargo -->
+
 <section id="wt" aria-label="ForgeWater">
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Water</b></span></h1>
@@ -3167,22 +3198,46 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   <div class="card om" role="dialog" aria-modal="true" aria-labelledby="kontoTittel">
     <h2 id="kontoTittel">Ta vare på framgangen</h2>
     <div id="kontoUte">
-      <p>Logg inn med Google, så følger rekorder, brett og samlinger med til en ny telefon. Spillene virker like godt uten.</p>
+      <p>Logg inn med Google, så følger framgangen med til en ny telefon. Spillene virker like godt uten.</p>
+      <p id="kontoStengt" hidden>Bare for inviterte: Er du ny, sendes e-postadressen din til den som driver siden, som en forespørsel om tilgang.</p>
+      <div class="lagres" id="kontoLagres">
+        <h3>Dette lagres</h3>
+        <ul>
+          <li>Navn, e-postadresse og profilbilde fra Google</li>
+          <li>Rekorder, brett, samlinger og innstillinger i spillene</li>
+          <li>Runder du spiller alene i ForgeQuiz og ForgeRumble</li>
+          <li>En bruker-id, og når du ba om tilgang og sist lagret</li>
+          <li>I TV-spill: navnet du skriver, svar, poeng og bildet ditt. Skjermen husker navn og poeng under «Tidligere spill»</li>
+        </ul>
+        <p>Du kan slette kontoen og kopien når du vil. <a href="personvern.html">Les mer om personvern</a></p>
+      </div>
       <button type="button" class="gknapp" id="kontoInn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Logg inn med Google</button>
-      <p class="liten">Vi lagrer e-postadressen din og framgangen i spillene. Er du under 13 år, må en voksen si ja først. <a href="personvern.html">Personvern</a></p>
+      <p class="liten">Er du under 13 år, må en voksen si ja først.</p>
     </div>
     <div id="kontoValg" hidden>
       <p>Telefonen har framgang fra en annen konto. Hva vil du gjøre med den?</p>
       <div class="row"><button type="button" class="pri" id="kontoBytt">Bruk bare min</button><button type="button" id="kontoSlaa">Slå sammen</button></div>
     </div>
     <div id="kontoInne" hidden>
-      <p>Innlogget som <b id="kontoHvem"></b></p>
+      <p class="hvemb"><img id="kontoBilde" alt="" referrerpolicy="no-referrer"><span>Innlogget som <b id="kontoHvem"></b></span></p>
       <div class="row"><button type="button" class="pri" id="kontoNaa">Lagre nå</button><button type="button" id="kontoUt">Logg ut</button></div>
-      <p class="liten">Navnene og loggen i Forge0-100 blir bare på denne telefonen.</p>
+      <label class="set" for="kontoTv" id="kontoTvRad"><span>Vis bildet mitt i TV-spill<small>De som er med, ser det på TV-en.</small></span><input type="checkbox" class="sw" id="kontoTv"></label>
+      <button type="button" class="slett" id="kontoHentB" hidden>Hent profilbildet fra Google</button>
+      <button type="button" class="slett" id="kontoTil" hidden>Tilgang</button>
       <button type="button" class="slett" id="kontoSlett">Slett kontoen og kopien</button>
     </div>
     <p class="omsvar" id="kontoSvar" role="status"></p>
+    <div id="kontoLagres2" hidden></div>
     <div class="row"><button type="button" id="kontoLukk">Lukk</button></div>
+  </div>
+</div>
+
+<div class="ov" id="tilgangSetOv" hidden>
+  <div class="card om" role="dialog" aria-modal="true" aria-labelledby="tilTittel">
+    <h2 id="tilTittel">Tilgang</h2>
+    <div id="tilListe"></div>
+    <p class="omsvar" id="tilSvar" role="status"></p>
+    <div class="row"><button type="button" class="pri" id="tilLukk">Ferdig</button></div>
   </div>
 </div>
 
@@ -3198,7 +3253,10 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <div class="ov" id="omSetOv" hidden>
   <div class="card om" role="dialog" aria-modal="true" aria-labelledby="omTittel">
     <h2 id="omTittel">Om Forge Games</h2>
-    <p>Ingen reklame og ingen sporing. Framgangen din ligger på denne telefonen, og på kontoen din hvis du har logget inn med Google. <a href="personvern.html">Personvern</a></p>
+    <p>Forge Games er en samling spill uten reklame og uten sporing.</p>
+    <p id="omSky" hidden>Logg inn med Google, så lagres framgangen av seg selv og følger med til alle telefoner du bruker. Uten innlogging ligger den bare på denne telefonen.</p>
+    <p><a href="personvern.html">Personvern</a></p>
+    <div id="omKopi">
     <h3>Ta med framgangen til en ny telefon</h3>
     <p>Lag en kopi her, og hent den inn på den nye telefonen. Ta gjerne en kopi av og til, i tilfelle telefonen blir borte.</p>
     <div class="row"><button type="button" class="pri" id="omFil">Lagre fil</button><button type="button" id="omKode">Kopier kode</button></div>
@@ -3207,6 +3265,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <input type="file" id="omVelg" accept=".txt,text/plain" hidden>
     <div class="row"><button type="button" id="omFinn">Velg fil</button><button type="button" id="omHent" disabled>Hent inn</button></div>
     <p class="omsvar" id="omSvar" role="status"></p>
+    </div>
     <div class="row"><button type="button" id="omLukk">Lukk</button></div>
   </div>
 </div>
@@ -10833,324 +10892,6 @@ window.forgePairs={
 }
 </script>
 <script>
-// ---- ForgeCargo: the yard, making one that can be emptied (no drawing here, runs in node too) ----
-// Carts stand close together in a yard. A cart drives straight ahead, out of the yard, when nothing is in its way, and takes a place at the ramp.
-// Ingots come one by one on a belt and go into the cart of their own colour. A full cart leaves.
-// Carts of one colour are coupled together and share one place, so the places are counted in colours.
-const FGC=(()=>{
-const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const DIR=[[1,0],[0,1],[-1,0],[0,-1]],CAP={2:3,3:5};
-const LEVELS=[
-  {n:'Lett',w:6,h:6,cols:4,bays:3,posts:0,tarps:0,run:4,win:.95},
-  {n:'Middels',w:7,h:7,cols:5,bays:3,posts:1,tarps:0,run:3,win:.65},
-  {n:'Vanskelig',w:9,h:7,cols:6,bays:3,posts:2,tarps:3,run:3,win:.35},
-  {n:'Ekspert',w:10,h:8,cols:8,bays:3,posts:3,tarps:5,run:2,win:.12},
-];
-// cells of a cart, the front first
-const cells=c=>Array.from({length:c.len},(_,i)=>[c.x-DIR[c.d][0]*i,c.y-DIR[c.d][1]*i]);
-// steps ahead before something is in the way; hit is the cart (or -1 for a post), 0 when it gets out
-function way(S,c){const g=new Map(S.posts.map(p=>[p[0]+','+p[1],-1]));for(const o of S.carts)if(o!=c)for(const q of cells(o))g.set(q+'',o.id);
-  let[x,y]=[c.x,c.y];for(let n=0;;n++){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)return{n,hit:0};const k=g.get(x+','+y);if(k!==undefined)return{n,hit:k}}}
-// c.by: the carts that stand in its way from the start; posts never do
-const block=S=>{const g=new Map();for(const o of S.carts)for(const q of cells(o))g.set(q+'',o.id);for(const c of S.carts){const s=new Set();let x=c.x,y=c.y;for(;;){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)break;const k=g.get(x+','+y);if(k)s.add(k)}c.by=[...s]}return S};
-const free=(S,c)=>!S.carts.some(o=>c.by.includes(o.id));
-// S={w,h,posts,carts,q colours on the belt,i how far,bays:[null|{k,cap,n,w:[len]}]}
-const left=S=>S.q.length-S.i;
-const room=(S,k)=>S.bays.some(b=>!b||b.k==k);
-// everything on the belt that fits goes; ev gets what happened
-function flow(S,ev){for(;;){const k=S.q[S.i],b=S.bays.findIndex(b=>b&&b.k==k);if(k===undefined||b<0)return S;const o={...S.bays[b]};o.n++;S.i++;ev&&ev.push({t:'pour',b,k});S.bays=S.bays.slice();S.bays[b]=o;if(o.n==o.cap){S.bays[b]=null;ev&&ev.push({t:'off',b,k})}}}
-// drive one cart out; null when it can not
-function send(S,id,ev){
-  const c=S.carts.find(c=>c.id==id);if(!c||!free(S,c)||!room(S,c.k))return null;
-  const T={...S,carts:S.carts.filter(o=>o!=c),bays:S.bays.slice()};let b=T.bays.findIndex(b=>b&&b.k==c.k);
-  if(b<0){b=T.bays.indexOf(null);T.bays[b]={k:c.k,cap:0,n:0,w:[]}}
-  const o=T.bays[b];T.bays[b]={...o,cap:o.cap+CAP[c.len],w:[...o.w,c.len]};ev&&ev.push({t:'dock',b,c});return flow(T,ev);
-}
-// no place left, and the next ingot has nowhere to go
-const stuck=S=>left(S)>0&&S.bays.every(Boolean);
-// the order of carts that empties the yard; null when there is none, undefined when it gives up
-function solve(S,limit=2500){
-  const seen=new Set();let n=0,gave=false;
-  const go=S=>{if(!S.carts.length)return[];if(stuck(S))return null;if(++n>limit){gave=true;return null}
-    const key=S.carts.map(c=>c.id).join();if(seen.has(key))return null;seen.add(key);
-    // how soon each colour is needed
-    const soon=k=>{const i=S.q.indexOf(k,S.i);return i<0?999:i-S.i};
-    const o=S.carts.filter(c=>room(S,c.k)&&free(S,c)).sort((a,b)=>soon(a.k)-soon(b.k));
-    for(const c of o){const T=send(S,c.id);const r=go(T);if(r)return[c.id,...r];if(gave)return null}return null};
-  const r=go(S);return r||(gave?undefined:null);
-}
-function yard(L,R){
-  const S={w:L.w,h:L.h,posts:[],carts:[]},occ=new Set(),K=(x,y)=>x+','+y;
-  for(let t=0;t<60&&S.posts.length<L.posts;t++){const x=1+R()*(L.w-2)|0,y=1+R()*(L.h-2)|0;if(S.posts.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<3))continue;S.posts.push([x,y]);occ.add(K(x,y))}
-  // laid in the opposite order of driving out: each new cart has a clear way past those already there
-  for(let id=1,miss=0;miss<2;){
-    const o=[];for(let y=0;y<L.h;y++)for(let x=0;x<L.w;x++)for(let d=0;d<4;d++)for(const len of[2,3]){
-      const c={x,y,d,len};if(cells(c).some(([a,b])=>a<0||b<0||a>=L.w||b>=L.h||occ.has(K(a,b))))continue;let n=0,X=x,Y=y;for(;;n++){X+=DIR[d][0];Y+=DIR[d][1];if(X<0||Y<0||X>=L.w||Y>=L.h)break;if(occ.has(K(X,Y))){n=-1;break}}if(n<0)continue;
-      // rather long ways out, and snug against the others
-      let near=0;for(const[a,b]of cells(c))for(const[u,v]of DIR)if(occ.has(K(a+u,b+v))||a+u<0||b+v<0||a+u>=L.w||b+v>=L.h)near++;
-      o.push([c,n*.55+near*.5+(len==3?.6:0)+R()*2.6])}
-    if(!o.length){miss++;continue}
-    o.sort((a,b)=>b[1]-a[1]);const c={...o[0][0],id:id++,k:0};S.carts.push(c);for(const q of cells(c))occ.add(K(...q));
-  }
-  return block(S);
-}
-// colours and belt come from playing the yard once, so there is always a way
-function make(lv,seed,own){
-  const L=own||LEVELS[lv],R=rng(seed);let best=null;
-  for(let t=0;t<(L.tries||10);t++){
-    const Y=yard(L,R),col=new Map(),q=[],bays=[];let C={...Y},use=Array(L.cols).fill(0);
-    const pour=k=>{const b=bays.find(b=>b.k==k);b.n++;q.push(k);if(b.n==b.cap)bays.splice(bays.indexOf(b),1)};
-    while(C.carts.length||bays.length){
-      const f=C.carts.filter(c=>free(C,c)),full=bays.length>=L.bays,keep=bays.length<L.bays-1;
-      if(f.length&&(keep||(!full&&R()<.55))){
-        const c=f[R()*f.length|0],docked=bays.map(b=>b.k);let k;
-        if(docked.length&&R()<.2)k=docked[R()*docked.length|0];else{const o=use.map((n,k)=>[k,n+R()*2]).filter(([k])=>!docked.includes(k)).sort((a,b)=>a[1]-b[1]);k=o[0][0]}
-        use[k]++;col.set(c.id,k);C={...C,carts:C.carts.filter(o=>o!=c)};const b=bays.find(b=>b.k==k);if(b)b.cap+=CAP[c.len];else bays.push({k,cap:CAP[c.len],n:0});
-      }else if(bays.length){const k=bays[R()*bays.length|0].k;for(let n=1+R()*L.run|0;n--&&bays.some(b=>b.k==k);)pour(k)}
-    }
-    const S={...Y,carts:Y.carts.map(c=>({...c,k:col.get(c.id)})),q,i:0,bays:Array(L.bays).fill(null)};
-    // covered carts show their colour when their way is clear
-    const o=S.carts.filter(c=>!free(S,c));for(let n=L.tarps;n-->0&&o.length;)o.splice(R()*o.length|0,1)[0].tarp=1;
-    // how often a player who only looks at the next ingot gets through decides how hard it is
-    let won=0;for(let r=0;r<16;r++)won+=play(S,rng(seed+r*77),.95)/16;
-    const v=Math.abs(won-(L.win??.5));if(!best||v<best.v)best={S,v};if(v<.08)break;
-  }
-  return best.S;
-}
-// a player who looks at the next ingot with chance p, else takes any cart
-function play(S,R,p){
-  let L=S.carts.slice(),i=S.i;const gone=new Set(),B=new Map();for(const b of S.bays)if(b)B.set(b.k,b.cap-b.n);
-  while(L.length){
-    const o=L.filter(c=>(B.size<S.bays.length||B.has(c.k))&&c.by.every(b=>gone.has(b)));if(!o.length)return false;
-    const w=o.filter(c=>c.k==S.q[i]),A=w.length&&R()<p?w:o,c=A[R()*A.length|0];L=L.filter(q=>q!=c);gone.add(c.id);B.set(c.k,(B.get(c.k)||0)+CAP[c.len]);
-    for(let n;(n=B.get(S.q[i]));i++)if(n==1)B.delete(S.q[i]);else B.set(S.q[i],n-1);
-    if(i<S.q.length&&B.size==S.bays.length)return false;
-  }
-  return true;
-}
-return{block,DIR,CAP,LEVELS,cells,way,free,room,left,flow,send,stuck,solve,make,play,rng};
-})();
-// ---- ForgeCargo: the view ----
-// Glue: window.forgeCargo {show,hide,stat}; keys forgecargo.v1 (round), .lvl, .done {level:{n,s stars}}, .skin, .yard; shared forgeduko.vib and forgegames.sound
-if(document.getElementById('cg')){
-const $=id=>document.getElementById(id),X=FGC,TAU=Math.PI*2;
-const M=window.MOTION||{fast:120,base:200,slow:300};
-const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-window.forgeHelp?.add('cargo',['forgecargo.v1'],'Tøm tomta. Kjør ut vognene som barrene på båndet trenger.',['Trykk på en vogn, så kjører den dit pila peker. Veien må være fri.','Barrene går rett i vogna med samme farge. En full vogn kjører av gårde.']);
-const LVN=X.LEVELS.map(l=>l.n);
-// [metal, dark, light]
-const COL=[['#F0A818','#7d5300','#FFD069'],['#C9583C','#642717','#F08A6C'],['#5C93CC','#284a6c','#9CC8F2'],['#4FA986','#1f5340','#8CDDBD'],['#9B7CD0','#483473','#C9B1F5'],['#D9D5CA','#6d6a62','#FFFFFF'],['#D97BAE','#6e3456','#FFB4DA'],['#8A6A4E','#40301f','#C4A07E']];
-const CN=['gule','røde','blå','grønne','lilla','hvite','rosa','brune'];
-const SKIN=[{n:'Kassevogn',s:0},{n:'Gruvevogn',s:6},{n:'Plankevogn',s:15},{n:'Tankvogn',s:27},{n:'Pansret',s:42},{n:'Varselvogn',s:60}];
-const YARD=[{n:'Grus',s:0,c:['#2a2826','#36332f','#45403a']},{n:'Brostein',s:3,c:['#26282b','#34373b','#454a50']},{n:'Lager',s:10,c:['#2d251d','#3a3026','#4d3f31']},{n:'Eng',s:20,c:['#212a20','#2d392b','#3c4c39']},{n:'Snø',s:34,c:['#39434d','#46525e','#5c6b79']},{n:'Kveld',s:50,c:['#1d1f33','#2a2d48','#3b3f63']}];
-let ac=null,out=null;
-function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-18;out.ratio.value=6;out.connect(ac.destination)}return ac}catch(e){return null}}
-function tone(f,v,len,at=0,type='triangle'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
-const NOTE=[0,2,4,7,9,12,14,16,19,21];
-const snd={go(){for(let i=0;i<4;i++)tone(520+i%2*70,.11,.06,i*.06)},dock(){tone(440,.2,.12);tone(1250,.1,.1)},drop(n){const f=523*2**(NOTE[Math.min(9,n)]/12);tone(f,.13,.14);tone(f*2.7,.05,.06,0,'sine')},off(){tone(784,.17,.22);tone(1175,.17,.4,.09)},no(){tone(330,.2,.1)},full(){tone(392,.2,.2);tone(330,.2,.35,.14)},win(){[0,4,7,12,16].forEach((n,i)=>tone(440*2**(n/12),.17,.7,i*.08))}};
-
-const stage=$('cgStage'),cv=$('cgCv'),cx=cv.getContext('2d');
-// S: the round as in the core, and lv,h (places tried back),help,done,tut. V: what is on the screen; it catches up with S one event at a time
-let S=null,V=null,ev=[],drive=[],fly=[],W=0,H=0,P=1,u=30,ox=0,oy=0,pitch=26,raf=0,tip=0,bump=null,msgT=0,shown=new Map(),last=0,redT=0;
-const obj=(k,d)=>{try{const v=JSON.parse(ls.get(k,'null'));return v&&typeof v=='object'?v:d}catch(e){return d}};
-let done=obj('forgecargo.done',{});
-const solved=()=>Object.values(done).reduce((a,b)=>a+b.n,0),total=()=>Object.values(done).reduce((a,b)=>a+b.s,0);
-const pickOf=(L,k)=>{const i=+ls.get(k,0)||0;return L[i]&&L[i].s<=total()?i:0};
-const skin=()=>pickOf(SKIN,'forgecargo.skin'),yardN=()=>pickOf(YARD,'forgecargo.yard');
-const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgecargo.lvl',0)||0));
-const save=()=>{if(S)ls.set('forgecargo.v1',JSON.stringify(S))};
-function load(){const s=obj('forgecargo.v1',null);return s&&Array.isArray(s.carts)&&Array.isArray(s.q)&&Array.isArray(s.hist)&&Array.isArray(s.bays)&&s.start&&LVN[s.lv]?s:null}
-const FIRST={w:4,h:4,cols:3,bays:3,posts:0,tarps:0,run:5,win:1,tries:6};
-function fresh(lv){
-  if(lv==null)lv=getLv();const first=!solved()&&!ls.get('forgecargo.v1');if(first)lv=0;
-  const g=first?X.make(0,4,FIRST):X.make(lv,Math.random()*1e9|0);
-  S={...g,lv,hist:[],help:0,done:false,tut:first?1:0,n0:g.carts.length};S.start={carts:g.carts,bays:g.bays};
-  begin();save();if(first)teach();else say(g.carts.some(c=>c.tarp)&&!ls.get('forgecargo.tarp')?(ls.set('forgecargo.tarp',1),'Presenningen går av når vogna får fri vei.'):'');
-}
-// the first yard points out three carts, then the player goes on alone
-function teach(){
-  if(!S||!S.tut||S.done)return;const r=X.solve(S);if(S.tut>3||!r||!r.length){S.tut=0;tip=0;save();return}
-  tip=r[0];const k=S.carts.find(c=>c.id==tip).k;
-  say([,`Trykk på den ${CN[k]} vogna. Barrene på båndet venter på den.`,'Fulle vogner kjører av gårde. Kjør ut denne også.','Bare tre plasser, men samme farge deler plass. Nå klarer du resten selv.'][S.tut],1);wake();
-}
-const snap=()=>{V={i:S.i,x:S.i,bays:S.bays.map(b=>b&&{...b,w:b.w.slice()})};ev=[];drive=[];fly=[]};
-function begin(){snap();tip=0;bump=null;redT=0;shown=new Map(S.carts.map(c=>[c.id,!c.tarp||X.free(S,c)?-1e9:0]));$('cgEndOv').hidden=$('cgSetOv').hidden=$('cgWallSetOv').hidden=true;resize();hud();wake()}
-const BELT=54,RAMP=60,GAP=7;
-function resize(){
-  const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;
-  const top=BELT+RAMP+GAP*2+4;u=Math.min((W-28)/S.w,(H-top-14)/S.h,54);ox=(W-u*S.w)/2;oy=top+(H-top-14-u*S.h)/2+4;pitch=Math.max(25,Math.min(34,W/14));
-}
-function say(t,stay){const m=$('cgMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),4200)}
-function hud(){$('cgLvl').textContent=S.tut?'Første tomt':LVN[S.lv];$('cgN').textContent=S.carts.length;$('cgUndo').disabled=$('cgRe').disabled=!S.hist.length||S.done;$('cgHint').disabled=S.done;$('cgUndo').classList.toggle('now',!S.done&&X.stuck(S))}
-const ov=()=>window.forgeHelp?.isOpen()||!$('cgSetOv').hidden||!$('cgEndOv').hidden||!$('cgWallSetOv').hidden;
-
-function tap(id){
-  const c=S&&!S.done&&S.carts.find(c=>c.id==id);if(!c)return;const now=performance.now();
-  if(!X.free(S,c)){bump={id,t:now,n:Math.min(1,X.way(S,c).n)};snd.no();buzz(14);wake();return}
-  if(X.stuck(S)||!X.room(S,c.k)){bump={id,t:now,n:0};redT=now;snd.no();buzz(14);say(X.stuck(S)?STOP:'Ingen ledig plass. Vent til en vogn er full.',X.stuck(S));wake();return}
-  S.hist.push({carts:S.carts,bays:S.bays,i:S.i});const e=[],T=X.send(S,id,e);Object.assign(S,{carts:T.carts,bays:T.bays,i:T.i});
-  tip=0;drive.push({c,b:e[0].b,e:0,t:now});ev.push(...e);snd.go();buzz(8);if(!S.tut)say('');
-  for(const o of S.carts)if(!shown.get(o.id)&&X.free(S,o))shown.set(o.id,now+M.base);
-  if(!S.carts.length)win();else if(S.tut)S.tut++;
-  hud();$('cgUndo').classList.remove('now');save();wake();
-}
-const STOP='Alle plassene er opptatt, og neste barre passer ikke. Angre.';
-// the screen has caught up: now it is time to talk
-function calmDown(){if(!S)return;if(S.done){if($('cgEndOv').hidden&&document.body.dataset.view=='cargo'&&!S.told){S.told=1;save();snd.win();buzz([12,30,12,30,30]);const me=S;setTimeout(()=>{if(S==me&&document.body.dataset.view=='cargo')endCard(true)},M.slow)}return}
-  if(S.tut)teach();else if(X.stuck(S)){redT=performance.now();snd.full();buzz([20,40,20]);say(STOP,1);hud()}}
-function undo(){if(!S||S.done||!S.hist.length)return;Object.assign(S,S.hist.pop());S.help++;S.tut=0;buzz(4);window.forgeSound?.play('tick');say('');begin();save()}
-$('cgUndo').onclick=undo;
-$('cgRe').onclick=()=>{if(!S||S.done||!S.hist.length)return;Object.assign(S,{carts:S.start.carts,bays:S.start.bays,i:0,hist:[],help:S.help+1});buzz(8);say('');begin();save()};
-$('cgHint').onclick=()=>{if(!S||S.done)return;buzz(4);const r=X.solve(S);S.help++;if(r===null){say(X.stuck(S)?STOP:'Herfra går det ikke opp. Angre den siste vogna.',1);$('cgUndo').classList.add('now');save();return}
-  tip=r?r[0]:(S.carts.find(c=>X.free(S,c)&&X.room(S,c.k)&&c.k==S.q[S.i])||S.carts.find(c=>X.free(S,c)&&X.room(S,c.k))).id;say('Kjør ut denne.');save();wake()};
-const stars=()=>S.help==0?3:S.help<4?2:1;
-const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
-function win(){S.done=true;S.tut=0;const a=total(),d=done[S.lv]=done[S.lv]||{n:0,s:0};d.n++;d.s+=stars();const b=total();ls.set('forgecargo.done',JSON.stringify(done));
-  S.open=[...SKIN.map(q=>[q,'vogna']),...YARD.map(q=>[q,'tomta'])].filter(([q])=>q.s>a&&q.s<=b).map(([q,t])=>`${t} ${q.n}`)}
-function endCard(anim){
-  const s=stars(),n=total(),nx=[...SKIN,...YARD].map(q=>q.s).filter(v=>v>n).sort((a,b)=>a-b)[0];$('cgEndTitle').textContent=s==3?'Tomta er tom, uten å angre!':'Tomta er tom!';$('cgEndText').textContent=`${S.n0} vogner og ${S.q.length} barrer · ${LVN[S.lv]}`;
-  $('cgStars').innerHTML=STAR.repeat(3);$('cgStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('cgStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
-  $('cgEndStats').innerHTML=`<div>Stjerner<b>${n}</b></div>${nx?`<div>Neste nyhet ved<b>${nx}</b></div>`:''}<div>Tømte tomter<b>${solved()}</b></div>`;
-  const p=$('cgUp'),o=S.open||[];p.hidden=!o.length;p.innerHTML=o.length?`<b>Ny i stallen:</b> ${o.join(' og ')}`:'';
-  $('cgEndLvl').value=S.lv;$('cgLvlBox').classList.add('rnd');ticks('cgEndLvl','cgEndTicks');$('cgEndOv').hidden=false;
-}
-
-// ---------- drawing ----------
-const MARK=[g=>{g.arc(0,0,.13,0,TAU)},g=>{g.rect(-.13,-.13,.26,.26)},g=>{g.moveTo(0,-.17);g.lineTo(.17,.13);g.lineTo(-.17,.13);g.closePath()},g=>{g.moveTo(0,-.19);g.lineTo(.16,0);g.lineTo(0,.19);g.lineTo(-.16,0);g.closePath()},g=>{g.rect(-.18,-.055,.36,.11);g.rect(-.055,-.18,.11,.36)},g=>{g.rect(-.17,-.13,.34,.09);g.rect(-.17,.04,.34,.09)},g=>{g.arc(0,0,.17,0,TAU);g.arc(0,0,.08,0,TAU,true)},g=>{g.moveTo(-.17,-.14);g.lineTo(.17,-.14);g.lineTo(0,.16);g.closePath()}];
-// an ingot, centre 0,0, height 1
-function ingot(g,k){const c=COL[k];g.fillStyle=c[1];g.beginPath();g.roundRect(-.72,-.38,1.44,.9,.16);g.fill();g.fillStyle=c[0];g.beginPath();g.roundRect(-.72,-.46,1.44,.84,.16);g.fill();g.fillStyle=c[2];g.beginPath();g.roundRect(-.52,-.34,1.04,.5,.1);g.fill();g.save();g.translate(0,-.09);g.scale(1.25,1.25);g.fillStyle=c[1];g.beginPath();MARK[k](g);g.fill();g.restore()}
-// a cart seen from above, driving to the right, the middle of its front cell in 0,0; one cell is 1. a: which way it is turned, for the shadow
-function cart(g,len,k,sk,a,opt={}){
-  const x0=-len+.58,L=len-.16,c=COL[k],r=sk==3?.36:.13;
-  g.save();g.translate(Math.sin(a)*.1,Math.cos(a)*.1);g.fillStyle='#00000066';g.beginPath();g.roundRect(x0-.03,-.4,L+.06,.82,r);g.fill();g.restore();
-  g.fillStyle='#0c0c0c';for(const x of len==3?[x0+.22,x0+L/2,x0+L-.3]:[x0+.24,x0+L-.32])for(const y of[-.45,.33]){g.beginPath();g.roundRect(x-.13,y,.26,.12,.04);g.fill()}
-  g.fillStyle=c[1];g.beginPath();g.roundRect(x0,-.38,L,.76,r);g.fill();g.fillStyle=c[0];g.beginPath();g.roundRect(x0+.03,-.35,L-.06,.7,r*.85);g.fill();
-  // the bed
-  const bx=x0+.13,bw=L-.62;
-  if(sk==3){g.fillStyle=c[2];g.beginPath();g.roundRect(bx+.05,-.2,bw-.02,.15,.07);g.fill();g.strokeStyle=c[1];g.lineWidth=.06;for(let i=1;i<len;i++){const x=bx+bw*i/len;g.beginPath();g.moveTo(x,-.34);g.lineTo(x,.34);g.stroke()}}
-  else{g.fillStyle=c[1];g.beginPath();g.roundRect(bx,-.25,bw,.5,.07);g.fill();
-    if(sk==1){g.fillStyle=c[2];for(let x=x0+.12;x<x0+L-.1;x+=.24)for(const y of[-.3,.3]){g.beginPath();g.arc(x,y,.028,0,TAU);g.fill()}}
-    if(sk==2){g.strokeStyle=c[0];g.lineWidth=.035;for(let y=-.15;y<.2;y+=.1){g.beginPath();g.moveTo(bx+.04,y);g.lineTo(bx+bw-.04,y);g.stroke()}}
-    if(sk==4){g.strokeStyle=c[2];g.lineWidth=.05;g.beginPath();g.moveTo(bx,-.25);g.lineTo(bx+bw,.25);g.moveTo(bx,.25);g.lineTo(bx+bw,-.25);g.stroke()}
-    if(sk==5){g.save();g.beginPath();g.roundRect(bx,-.25,bw,.5,.07);g.clip();g.strokeStyle='#F9A800';g.lineWidth=.09;for(let x=bx-.5;x<bx+bw+.3;x+=.26){g.beginPath();g.moveTo(x,.3);g.lineTo(x+.5,-.3);g.stroke()}g.restore();g.fillStyle=c[1];g.beginPath();g.roundRect(bx+.09,-.17,bw-.18,.34,.05);g.fill()}}
-  if(!opt.bare){g.save();g.translate(bx+bw/2,0);g.rotate(-a);g.scale(1.1,1.1);g.fillStyle=c[2];g.beginPath();MARK[k](g);g.fill();g.restore()}
-  if(opt.fill!=null){const n=opt.cap,w=(bw-.08)/n;for(let i=0;i<opt.fill;i++){g.fillStyle=c[2];g.beginPath();g.roundRect(bx+.04+i*w+.015,-.19,w-.03,.38,.04);g.fill()}}
-  // the arrow in front
-  g.strokeStyle=c[1];g.lineWidth=.1;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(.1,-.17);g.lineTo(.27,0);g.lineTo(.1,.17);g.stroke();
-  if(opt.hi){g.strokeStyle='#fff';g.lineWidth=.09;g.beginPath();g.roundRect(x0-.04,-.42,L+.08,.84,r+.04);g.stroke()}
-}
-function tarp(g,len,al){g.globalAlpha=al;const x0=-len+.58,L=len-.16;g.fillStyle='#0c0c0c';g.beginPath();g.roundRect(x0-.02,-.41,L+.04,.86,.12);g.fill();g.fillStyle='#7c776b';g.beginPath();g.roundRect(x0,-.4,L,.8,.12);g.fill();g.strokeStyle='#5d594f';g.lineWidth=.05;for(let i=1;i<len*2;i++){const x=x0+L*i/len/2;g.beginPath();g.moveTo(x,-.4);g.quadraticCurveTo(x+.1,0,x,.4);g.stroke()}g.strokeStyle='#26241f';g.lineWidth=.1;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(.1,-.17);g.lineTo(.27,0);g.lineTo(.1,.17);g.stroke();g.globalAlpha=1}
-function ground(g,i,x,y,w,h,s){const c=YARD[i].c;g.save();g.beginPath();g.roundRect(x,y,w,h,s*.28);g.fillStyle=c[0];g.fill();g.clip();g.strokeStyle=c[1];g.fillStyle=c[1];g.lineWidth=Math.max(1,s*.05);
-  const R=X.rng(7+i),n=w*h/s/s;
-  if(i==1)for(let r=0,q=0;r<h;r+=s*.5,q++){g.beginPath();g.moveTo(x,y+r);g.lineTo(x+w,y+r);for(let a=q%2*s*.4;a<w;a+=s*.8){g.moveTo(x+a,y+r);g.lineTo(x+a,y+r+s*.5)}g.stroke()}
-  else if(i==2)for(let r=0,q=0;r<h;r+=s*.4,q++){g.beginPath();g.moveTo(x,y+r);g.lineTo(x+w,y+r);const a=x+(q*s*2.3)%w;g.moveTo(a,y+r);g.lineTo(a,y+r+s*.4);g.stroke()}
-  else for(let k=0;k<n*3;k++){const a=x+R()*w,b=y+R()*h;g.beginPath();if(i==3){g.moveTo(a-s*.08,b-s*.14);g.lineTo(a,b);g.lineTo(a+s*.08,b-s*.14);g.stroke()}else{g.arc(a,b,s*(i==5?.03:.04+R()*.05),0,TAU);g.fill()}}
-  g.restore();g.strokeStyle=c[2];g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,s*.28);g.stroke()}
-const ease=f=>1-(1-Math.max(0,Math.min(1,f)))**3,mix=(a,b,t)=>a+(b-a)*t;
-const bayX=b=>{const n=S.bays.length,w=(W-20)/n;return[10+b*w+4,w-8]};
-// how the wagons at a place share the room: [x of front cell, scale] for each
-function train(b,B){const[x,w]=bayX(b),n=B.w.reduce((a,l)=>a+l,0),s=Math.min(40,(w-14)/n);let X0=x+(w+n*s)/2;return B.w.map(l=>{const q=[X0-s/2,s,l];X0-=l*s;return q})}
-// everything that stands still is one picture; only what moves is drawn again
-let still=null,stillK='';
-let bg=null,bgK='';
-function back(){const k=[W,H,P,yardN(),S.w,S.h,S.posts].join();if(k==bgK)return;bgK=k;bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');g.scale(P,P);
-  // the belt: the row in front runs to the left, and the next one feeds it
-  for(const y of[2,BELT/2+3]){g.fillStyle='#1b1b1b';g.beginPath();g.roundRect(6,y,W-12,BELT/2-3,8);g.fill()}
-  ground(g,yardN(),ox-7,oy-7,u*S.w+14,u*S.h+14,u);
-  for(const[x,y]of S.posts){g.save();g.translate(ox+(x+.5)*u,oy+(y+.5)*u);g.scale(u,u);g.fillStyle='#00000066';g.beginPath();g.arc(0,.1,.4,0,TAU);g.fill();g.fillStyle='#55585c';g.beginPath();g.arc(0,0,.38,0,TAU);g.fill();g.fillStyle='#74787d';g.beginPath();g.arc(0,-.04,.3,0,TAU);g.fill();g.fillStyle='#2b2d30';g.beginPath();g.arc(0,-.04,.12,0,TAU);g.fill();g.restore()}}
-// where ingot number j from the front lies; the front row fills up towards the left, the second one runs back
-function onBelt(j){const n=Math.floor((W-24)/pitch),y1=BELT/2+2+BELT/4,y0=BELT/4+1,x=12+pitch/2;if(j<=n-1)return[x+j*pitch,y1];if(j<n){const f=j-n+1;return[x+(n-1)*pitch,mix(y1,y0,f)]}return[x+(2*n-1-j)*pitch,y0]}
-function step(now){
-  // events in order, each when the one before has got far enough
-  for(let guard=0;ev.length&&guard<9;guard++){const e=ev[0],busy=ev.length>26?22:46;
-    if(e.t=='dock'){const d=drive.find(d=>d.c.id==e.c.id);if(d&&d.e<1)return;const B=V.bays[e.b];if(B&&B.k!=e.c.k)return;drive=drive.filter(q=>q!=d);
-      V.bays[e.b]=B?{...B,cap:B.cap+X.CAP[e.c.len],w:[...B.w,e.c.len]}:{k:e.c.k,cap:X.CAP[e.c.len],n:0,w:[e.c.len]};V.bays[e.b].on=now;snd.dock();buzz(10);last=now}
-    else if(e.t=='pour'){if(now-last<busy)return;last=now;const[x,y]=onBelt(V.i-V.x);fly.push({k:e.k,b:e.b,x,y,t:now,o:V.bays[e.b]});V.i++}
-    else{const B=V.bays[e.b];if(fly.some(f=>f.b==e.b))return;if(!B.off){B.off=now;snd.off();buzz(12)}if(now-B.off<M.slow)return;V.bays[e.b]=null}
-    ev.shift();if(!ev.length)setTimeout(()=>{if(!ev.length&&!drive.length)calmDown()},fly.length?M.base:0)}
-}
-function one(g,c,now,dx){const t=shown.get(c.id),f=t?Math.max(0,Math.min(1,(now-t)/M.slow)):0,a=c.d*TAU/4;g.save();g.translate(ox+(c.x+.5+X.DIR[c.d][0]*dx)*u,oy+(c.y+.5+X.DIR[c.d][1]*dx)*u);g.rotate(a);g.scale(u,u);if(f>0)cart(g,c.len,c.k,skin(),a,{hi:tip==c.id});if(f<1)tarp(g,c.len,1-f);g.restore()}
-const DR=520;
-// a cart on its way: straight out of the yard, round the corner and up to its place
-function route(d){const c=d.c,[dx,dy]=X.DIR[c.d],x=ox+(c.x+.5)*u,y=oy+(c.y+.5)*u,B=V.bays[d.b]&&V.bays[d.b].k==c.k?{w:[...V.bays[d.b].w,c.len]}:{w:[c.len]},T=train(d.b,B).pop(),ty=BELT+GAP+RAMP/2,m=u*.75;
-  const L=ox-m,R=ox+u*S.w+m,Q=oy-m,D=oy+u*S.h+m,p=[[x,y]];
-  if(c.d==0)p.push([Math.min(W-u*.42,R),y],[Math.min(W-u*.42,R),Q]);if(c.d==2)p.push([Math.max(u*.42,L),y],[Math.max(u*.42,L),Q]);if(c.d==3)p.push([x,Q]);
-  if(c.d==1){const e=x>W/2?Math.min(W-u*.42,R):Math.max(u*.42,L);p.push([x,Math.min(H-u*.45,D)],[e,Math.min(H-u*.45,D)],[e,Q])}
-  p.push([T[0],ty]);return{p,s:T[1]}}
-function along(p,f){let n=0;const l=p.slice(1).map((q,i)=>{const v=Math.hypot(q[0]-p[i][0],q[1]-p[i][1]);n+=v;return v});let s=f*n;for(let i=0;i<l.length;i++){if(s<=l[i]||i==l.length-1){const t=l[i]?s/l[i]:1;return[mix(p[i][0],p[i+1][0],t),mix(p[i][1],p[i+1][1],t),Math.atan2(p[i+1][1]-p[i][1],p[i+1][0]-p[i][0])]}s-=l[i]}}
-function draw(now){
-  raf=0;if(document.body.dataset.view!='cargo'||!S||!V||!W)return;if(calm.matches&&ev.length){const q=ev.length;snap();q&&calmDown()}
-  let more=false;const g=cx,sk=skin();step(now);back();
-  const mv=[],st=[];for(const c of S.carts){const t=shown.get(c.id);(bump&&bump.id==c.id||t&&now-t<M.slow?mv:st).push(c)}
-  const key=[bgK,sk,tip,...st.map(c=>c.id*2+(shown.get(c.id)?1:0))].join();
-  if(key!=stillK){stillK=key;still=still||document.createElement('canvas');still.width=cv.width;still.height=cv.height;const q=still.getContext('2d');q.drawImage(bg,0,0);q.scale(P,P);for(const c of st)one(q,c,now,0)}
-  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(still,0,0);g.setTransform(P,0,0,P,0,0);
-  const ry=BELT+GAP;
-  // the belt
-  V.x+=Math.min(V.i-V.x,Math.max(.04,(V.i-V.x)*.3));if(V.i-V.x<.01)V.x=V.i;else more=true;
-  const n=Math.floor((W-24)/pitch),ih=Math.min(BELT/2-12,pitch*.62);
-  for(let j=Math.min(S.q.length-1,V.i+2*n-1);j>=V.i;j--){const[x,y]=onBelt(j-V.x);if(j-V.x>2*n-1)continue;g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,S.q[j]);g.restore()}
-  if(V.i<S.q.length&&!S.done){const[x,y]=onBelt(0);g.strokeStyle='#F5F5F2';g.lineWidth=1.5;g.beginPath();g.roundRect(x-pitch/2+1,y-BELT/4+2.5,pitch-2,BELT/2-5,6);g.stroke()}
-  // the places
-  const red=redT?1-(now-redT)/900:0;if(red>0)more=true;
-  for(let b=0;b<S.bays.length;b++){const[x,w]=bayX(b),B=V.bays[b];g.fillStyle='#161616';g.beginPath();g.roundRect(x,ry,w,RAMP,12);g.fill();g.strokeStyle=red>0?`rgba(224,90,60,${red})`:B?'#3a3a3a':'#2c2c2c';g.lineWidth=red>0?2.5:1.5;g.stroke();
-    g.strokeStyle='#2c2c2c';g.lineWidth=2;g.beginPath();g.moveTo(x+8,ry+RAMP/2-9);g.lineTo(x+w-8,ry+RAMP/2-9);g.moveTo(x+8,ry+RAMP/2+9);g.lineTo(x+w-8,ry+RAMP/2+9);g.stroke();if(!B)continue;
-    const f=B.off?ease((now-B.off)/M.slow):0;if(f<1&&B.off)more=true;g.globalAlpha=1-f;let nn=B.n;const T=train(b,B);
-    T.forEach(([X0,s,l],i)=>{const cap=X.CAP[l],q=Math.min(cap,nn);nn-=q;g.save();g.translate(X0+f*36,ry+RAMP/2-5);g.scale(s,s);if(i){g.fillStyle='#777';g.fillRect(.4,-.05,.26,.1)}cart(g,l,B.k,sk,0,{bare:1,fill:q,cap});g.restore()});
-    g.fillStyle='#F5F5F2';g.font='800 15px "Big Shoulders Display",sans-serif';g.textAlign='center';g.fillText(`${B.n} / ${B.cap}`,x+w/2+f*36,ry+RAMP-6);g.globalAlpha=1}
-  // the carts in the yard
-  for(const c of mv){const f=bump&&bump.id==c.id?(now-bump.t)/M.base:1;more=true;if(f>=1&&bump&&bump.id==c.id)bump=null;one(g,c,now,f<1?Math.sin(f*Math.PI)*(bump.n?.28:.07):0)}
-  for(const d of drive){
-    // it waits beside the yard while its place is still being emptied
-    const B=V.bays[d.b],wait=B&&B.k!=d.c.k||drive.slice(0,drive.indexOf(d)).some(o=>o.b==d.b&&o.c.k!=d.c.k);
-    d.e=Math.min(Math.max(d.e,wait?.55:1),d.e+Math.min(50,now-d.t)/DR);d.t=now;const e=d.e,f=e<.5?2*e*e:1-(2-2*e)**2/2,r=route(d),[x,y,a]=along(r.p,f);more=true;g.save();g.translate(x,mix(y,y-5,f));const k=Math.max(0,(f-.8)/.2);let q=a;if(k>0){q=Math.atan2(Math.sin(a),Math.cos(a))*(1-k)}g.rotate(f==0?d.c.d*TAU/4:q);const s=mix(u,r.s,f);g.scale(s,s);cart(g,d.c.len,d.c.k,sk,q);g.restore()}
-  // ingots in the air
-  fly=fly.filter(q=>{const f=(now-q.t)/M.base;if(f>=1){const B=V.bays[q.b];if(B){B.n++;snd.drop(B.n)}return false}return true});
-  for(const q of fly){const f=(now-q.t)/M.base,B=V.bays[q.b];if(!B)continue;const[X0,s,l]=train(q.b,B)[0],e=ease(f),x=mix(q.x,X0-s*(l-1)/2,e),y=mix(q.y,ry+RAMP/2-5,e)-Math.sin(f*Math.PI)*10;g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,q.k);g.restore()}
-  if(more||ev.length||drive.length||fly.length)wake();
-}
-function wake(){if(!raf)raf=requestAnimationFrame(draw)}
-function pick(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-ox)/u-.5,y=(e.clientY-r.top-oy)/u-.5;let b=0,bd=.85;for(const c of S.carts)for(const q of X.cells(c)){const d=Math.max(Math.abs(q[0]-x),Math.abs(q[1]-y));if(d<bd){bd=d;b=c.id}}return b}
-stage.addEventListener('pointerdown',e=>{if(!S||S.done||ov()||!e.isPrimary)return;audio();e.preventDefault();const id=pick(e);if(id)tap(id)});
-
-// ---------- cards ----------
-function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
-$('cgEndLvl').oninput=()=>{$('cgLvlBox').classList.remove('rnd');ticks('cgEndLvl','cgEndTicks');buzz(4)};
-$('cgLvlBox').querySelector('[data-rnd]').onclick=()=>{$('cgLvlBox').classList.add('rnd');buzz(4)};
-$('cgNext').onclick=()=>{const l=$('cgLvlBox').classList.contains('rnd')?(solved()<2?0:Math.random()*4|0):+$('cgEndLvl').value;ls.set('forgecargo.lvl',l);fresh(l)};
-$('cgAgain').onclick=()=>{Object.assign(S,{carts:S.start.carts,bays:S.start.bays,i:0,hist:[],help:0,done:false,told:0,open:[]});say('');begin();save()};
-$('cgSetBtn').onclick=()=>{$('cgVib').checked=ls.get('forgeduko.vib','1')!=='0';$('cgLvlIn').value=S?S.lv:getLv();ticks('cgLvlIn','cgTicks');$('cgSetOv').hidden=false};
-$('cgLvlIn').oninput=()=>{ticks('cgLvlIn','cgTicks');buzz(4)};
-$('cgVib').onchange=()=>{const v=$('cgVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
-$('cgSetDone').onclick=()=>{const l=+$('cgLvlIn').value;ls.set('forgecargo.lvl',l);$('cgSetOv').hidden=true;if(S&&l!=S.lv)fresh(l)};
-$('cgNewBtn').onclick=()=>{const l=+$('cgLvlIn').value;ls.set('forgecargo.lvl',l);fresh(l)};
-addEventListener('keydown',e=>{if(document.body.dataset.view!='cargo')return;if(e.key=='Escape'){$('cgSetOv').hidden=$('cgWallSetOv').hidden=true;return}if(ov())return;if(e.key=='z'||e.key=='Backspace')undo();if(e.key=='h')$('cgHint').click()});
-addEventListener('resize',()=>{if(document.body.dataset.view=='cargo'&&S){resize();wake()}});
-// the stable: carts and yards that stars have opened
-function wall(){
-  const n=total();$('cgWallText').innerHTML=`Du har <b>${n}</b> stjerner. De gir nye vogner og tomter.`;
-  const fill=(id,L,cur,key,pic)=>{$(id).innerHTML=L.map((q,i)=>`<button type="button" role="radio" aria-checked="${i==cur}" data-i="${i}" ${q.s>n?'disabled':''}><canvas width="168" height="96"></canvas><span>${q.s>n?q.s+' stjerner':q.n}</span></button>`).join('');[...$(id).querySelectorAll('canvas')].forEach((c,i)=>pic(c.getContext('2d'),i));
-    $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ls.set(key,b.dataset.i);for(const x of $(id).children)x.setAttribute('aria-checked',x==b);buzz(6);snd.dock();wake()}};
-  fill('cgSkins',SKIN,skin(),'forgecargo.skin',(g,i)=>{g.translate(129,46);g.scale(58,58);cart(g,3,0,i,0)});
-  fill('cgYards',YARD,yardN(),'forgecargo.yard',(g,i)=>ground(g,i,4,4,160,88,40));
-  $('cgWallSetOv').hidden=false;$('cgWallSetOv').querySelector('.cgscroll').scrollTop=0;
-}
-$('cgWallBtn').onclick=()=>{if(S&&S.done&&$('cgEndOv').hidden)return;buzz(4);wall()};$('cgWallDone').onclick=()=>{$('cgWallSetOv').hidden=true;wake()};
-
-// ---------- menu picture ----------
-{const pic=$('picCargo');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);const g=c.getContext('2d');g.scale(Z/4.2,Z/4.2);ground(g,0,.05,.05,4.1,4.1,1);g.translate(.6,.6);
-  for(const[x,y,d,len,k]of[[2,0,0,3,0],[3,2,1,3,2],[0,1,3,2,1],[2,3,0,3,3],[1,1,2,2,4]]){g.save();g.translate(x,y);g.rotate(d*TAU/4);cart(g,len,k,0,d*TAU/4);g.restore()}}}
-window.forgeCargo={
-  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}begin();if(S.done)endCard();else if(S.tut)teach();else if(X.stuck(S)){redT=0;say(STOP,1)}})},
-  hide(){tip=0;if(S&&S.done)S.told=1;save();$('cgSetOv').hidden=$('cgEndOv').hidden=$('cgWallSetOv').hidden=true},
-  stat(){const n=total();return n?`${n} stjerner`:''},
-  _s:()=>({V,fly,S,u,ox,oy,busy:ev.length+drive.length+fly.length}),
-};
-}
-</script>
-<script>
 // ---- ForgeChain: the chains, making a tangle and solving it (no drawing here, runs in node too) ----
 // A chain is a line of cells, head first. A pull moves it straight ahead until it is out of the tangle or meets another chain,
 // and then it stays there. A few tangles have knots: nothing is free until some chain has been pulled a little way.
@@ -14009,6 +13750,363 @@ window.forgeScratch={
 }
 </script>
 <script>
+// ---- ForgeCargo: the yard, making one that can be emptied (no drawing here, runs in node too) ----
+// Carts stand close together in a yard. A cart drives straight ahead, out of the yard, when nothing is in its way, and takes a place at the ramp.
+// The belt carries stacks, read from left to right. One stack is one full cart of that colour, so the belt is the list of which carts are needed, in order.
+// The stack in front goes into the cart of its colour as soon as one stands at the ramp, and that cart leaves.
+// Carts of one colour are coupled together and share one place, so the places are counted in colours.
+const FGC=(()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]],CAP=3; // ingots in a stack
+const LEVELS=[
+  {n:'Lett',w:6,h:7,cols:4,bays:3,posts:0,tarps:2,win:.8,work:150,wedge:200},
+  {n:'Middels',w:7,h:8,cols:6,bays:3,posts:1,tarps:3,win:.35,work:200,wedge:400},
+  {n:'Vanskelig',w:9,h:9,cols:7,bays:3,posts:2,tarps:5,win:.08,work:250,wedge:600,long:0},
+  {n:'Ekspert',w:10,h:10,cols:8,bays:3,posts:2,tarps:7,win:0,work:300,wedge:700,long:0},
+];
+// cells of a cart, the front first
+const cells=c=>Array.from({length:c.len},(_,i)=>[c.x-DIR[c.d][0]*i,c.y-DIR[c.d][1]*i]);
+// steps ahead before something is in the way; hit is the cart (or -1 for a post), 0 when it gets out
+function way(S,c){const g=new Map(S.posts.map(p=>[p[0]+','+p[1],-1]));for(const o of S.carts)if(o!=c)for(const q of cells(o))g.set(q+'',o.id);
+  let[x,y]=[c.x,c.y];for(let n=0;;n++){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)return{n,hit:0};const k=g.get(x+','+y);if(k!==undefined)return{n,hit:k}}}
+// c.by: the carts that stand in its way from the start; posts never do
+const block=S=>{const g=new Map();for(const o of S.carts)for(const q of cells(o))g.set(q+'',o.id);for(const c of S.carts){const s=new Set();let x=c.x,y=c.y;for(;;){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)break;const k=g.get(x+','+y);if(k)s.add(k)}c.by=[...s]}return S};
+const free=(S,c)=>!S.carts.some(o=>c.by.includes(o.id));
+// S={w,h,posts,carts,q colours of the stacks on the belt,i how far,bays:[null|{k,w:[len of each cart]}]}
+const left=S=>S.q.length-S.i;
+const room=(S,k)=>S.bays.some(b=>!b||b.k==k);
+// every stack in front that has a cart goes; ev gets what happened
+function flow(S,ev){for(;;){const k=S.q[S.i],b=S.bays.findIndex(b=>b&&b.k==k);if(k===undefined||b<0)return S;const w=S.bays[b].w.slice(1);S.i++;S.bays=S.bays.slice();S.bays[b]=w.length?{k,w}:null;if(ev){for(let n=0;n<CAP;n++)ev.push({t:'pour',b,k});ev.push({t:'off',b,k})}}}
+// drive one cart out; null when it can not
+function send(S,id,ev){
+  const c=S.carts.find(c=>c.id==id);if(!c||!free(S,c)||!room(S,c.k))return null;
+  const T={...S,carts:S.carts.filter(o=>o!=c),bays:S.bays.slice()};let b=T.bays.findIndex(b=>b&&b.k==c.k);
+  if(b<0){b=T.bays.indexOf(null);T.bays[b]={k:c.k,w:[]}}
+  const o=T.bays[b];T.bays[b]={k:o.k,w:[...o.w,c.len]};ev&&ev.push({t:'dock',b,c});return flow(T,ev);
+}
+// no place left, and the next stack has nowhere to go
+const stuck=S=>left(S)>0&&S.bays.every(Boolean);
+// the order of carts that empties the yard; null when there is none, undefined when it gives up
+function solve(S,limit=2500){
+  const seen=new Set();let n=0,gave=false;
+  const go=S=>{if(!S.carts.length)return[];if(stuck(S))return null;if(++n>limit){gave=true;return null}
+    const key=S.carts.map(c=>c.id).join();if(seen.has(key))return null;seen.add(key);
+    // how soon each colour is needed
+    const soon=k=>{const i=S.q.indexOf(k,S.i);return i<0?999:i-S.i};
+    const o=S.carts.filter(c=>room(S,c.k)&&free(S,c)).sort((a,b)=>soon(a.k)-soon(b.k));
+    for(const c of o){const T=send(S,c.id);const r=go(T);if(r)return[c.id,...r];if(gave)return null}return null};
+  const r=go(S);return r||(gave?undefined:null);
+}
+function yard(L,R){
+  const S={w:L.w,h:L.h,posts:[],carts:[]},occ=new Set(),K=(x,y)=>x+','+y;
+  for(let t=0;t<60&&S.posts.length<L.posts;t++){const x=1+R()*(L.w-2)|0,y=1+R()*(L.h-2)|0;if(S.posts.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<3))continue;S.posts.push([x,y]);occ.add(K(x,y))}
+  // laid in the opposite order of driving out: each new cart has a clear way past those already there
+  for(let id=1,miss=0;miss<2;){
+    const o=[];for(let y=0;y<L.h;y++)for(let x=0;x<L.w;x++)for(let d=0;d<4;d++)for(const len of[2,3]){
+      const c={x,y,d,len};if(cells(c).some(([a,b])=>a<0||b<0||a>=L.w||b>=L.h||occ.has(K(a,b))))continue;let n=0,X=x,Y=y;for(;;n++){X+=DIR[d][0];Y+=DIR[d][1];if(X<0||Y<0||X>=L.w||Y>=L.h)break;if(occ.has(K(X,Y))){n=-1;break}}if(n<0)continue;
+      // rather long ways out, and snug against the others
+      let near=0;for(const[a,b]of cells(c))for(const[u,v]of DIR)if(occ.has(K(a+u,b+v))||a+u<0||b+v<0||a+u>=L.w||b+v>=L.h)near++;
+      o.push([c,n*.55+near*.5+(len==3?L.long??.6:0)+R()*2.6])}
+    if(!o.length){miss++;continue}
+    o.sort((a,b)=>b[1]-a[1]);const c={...o[0][0],id:id++,k:0};S.carts.push(c);for(const q of cells(c))occ.add(K(...q));
+  }
+  return wedge(block(S),R,L);
+}
+// how many carts must be gone before each one can leave; null when some wait for each other in a ring
+function chain(S){const M=new Map(S.carts.map(c=>[c.id,c])),D=new Map(),on=new Set();
+  const go=c=>{const d=D.get(c.id);if(d)return d;if(on.has(c.id))return null;on.add(c.id);const Z=new Set(c.by);for(const b of c.by){const q=go(M.get(b));if(!q)return null;for(const z of q)Z.add(z)}on.delete(c.id);D.set(c.id,Z);return Z};
+  let sum=0,free=0;for(const c of S.carts){const Z=go(c);if(!Z)return null;sum+=Z.size;if(!Z.size)free++}return{free,deep:sum/S.carts.length}}
+// turn carts round where they stand, or lay two of them anew, so that few can leave and most have to wait for others
+function wedge(S,R,L){
+  const val=q=>q?q.deep*(L.deep??1)-q.free*2:-1e9,turn=c=>{const[x,y]=cells(c)[c.len-1];return{...c,x,y,d:(c.d+2)%4}};let v=val(chain(S));
+  for(let t=0;t<(L.wedge||0);t++){
+    const T={...S,carts:S.carts.slice()};
+    for(let n=R()<.5?1:2;n--;){const i=R()*T.carts.length|0;T.carts[i]=turn(T.carts[i])}
+    if(R()<.35){ // a square of two short ones, or a block of three long ones, laid the other way
+      const a=T.carts[R()*T.carts.length|0],h=a.d%2,ca=cells(a),x0=Math.min(...ca.map(q=>q[0])),y0=Math.min(...ca.map(q=>q[1])),n=a.len,box=new Set();for(let i=0;i<n;i++)for(let j=0;j<n;j++)box.add((x0+i)+','+(y0+j));
+      const inn=T.carts.filter(c=>cells(c).every(q=>box.has(q+'')));if(inn.length==n&&inn.every(c=>c.len==n&&c.d%2==h))inn.forEach((c,i)=>{const d=(h?0:1)+(R()<.5?2:0),f=d<2?n-1:0;T.carts[T.carts.indexOf(c)]={...c,d,x:h?x0+f:x0+i,y:h?y0+i:y0+f}})}
+    block(T);const w=val(chain(T));if(w>=v){S=T;v=w}else block(S);
+  }
+  return S;
+}
+// colours and belt come from playing the yard once, so there is always a way
+function make(lv,seed,own){
+  const L=own||LEVELS[lv],R=rng(seed);let best=null;const t0=Date.now();
+  for(let t=0;t<(L.tries||4)&&(!best||Date.now()-t0<200);t++){
+    const Y=yard(L,R),col=new Map(),q=[],bays=[];let C={...Y},use=Array(L.cols).fill(0);
+    const pour=k=>{const b=bays.find(b=>b.k==k);q.push(k);if(!--b.n)bays.splice(bays.indexOf(b),1)};
+    while(C.carts.length||bays.length){
+      const f=C.carts.filter(c=>free(C,c)),full=bays.length>=L.bays,keep=bays.length<L.bays-1;
+      if(f.length&&(keep||(!full&&R()<(L.park??.9)))){
+        const c=f[R()*f.length|0],docked=bays.map(b=>b.k);let k;
+        if(docked.length&&R()<.2)k=docked[R()*docked.length|0];else{const o=use.map((n,k)=>[k,n+R()*2]).filter(([k])=>!docked.includes(k)).sort((a,b)=>a[1]-b[1]);k=o[0][0]}
+        use[k]++;col.set(c.id,k);C={...C,carts:C.carts.filter(o=>o!=c)};const b=bays.find(b=>b.k==k);if(b)b.n++;else bays.push({k,n:1});
+      }else if(bays.length)pour(bays[R()*bays.length|0].k)
+    }
+    const S={...Y,carts:Y.carts.map(c=>({...c,k:col.get(c.id)})),q,i:0,bays:Array(L.bays).fill(null)};
+    // covered carts show their colour when their way is clear
+    const o=S.carts.filter(c=>!free(S,c));for(let n=L.tarps;n-->0&&o.length;)o.splice(R()*o.length|0,1)[0].tarp=1;
+    const r=harden(S,R,L);if(!best||r.v<best.v)best=r;if(r.v<.1)break;
+  }
+  return best.S;
+}
+// how often the thinking player gets through decides how hard a yard is
+const odds=(S,n,s)=>{let w=0;for(let r=0;r<n;r++)w+=play(S,rng(s+r*77),1)/n;return w};
+// trade colours between carts, or places on the belt, as long as there is still a way through, until the yard is as hard as the level asks for
+function harden(S,R,L){
+  const goal=L.win??.5;let w=odds(S,12,1);
+  for(let t=0;t<(L.work||0)&&w>goal+.05;t++){
+    let T;if(R()<.6){const a=S.carts[R()*S.carts.length|0],b=S.carts[R()*S.carts.length|0];if(a.k==b.k)continue;T={...S,carts:S.carts.map(c=>c==a?{...c,k:b.k}:c==b?{...c,k:a.k}:c)}}
+    else{const a=R()*S.q.length|0,b=R()*S.q.length|0;if(S.q[a]==S.q[b])continue;const q=S.q.slice();[q[a],q[b]]=[q[b],q[a]];T={...S,q}}
+    const v=odds(T,12,1);if(v>w||v<goal-.15||!solve(T,400))continue;S=T;w=v;
+  }
+  return{S,v:Math.abs(w-goal)};
+}
+// a player who thinks: finds the cart the front stack needs, counts what stands in its way, and takes the way that uses the fewest places, soon free again.
+// sees one stack ahead, not two; with chance 1-p it takes any cart
+function play(S,R,p){
+  let L=S.carts.slice(),i=S.i;const M=new Map(L.map(c=>[c.id,c])),gone=new Set(),B=new Map();for(const b of S.bays)if(b)B.set(b.k,b.w.length);
+  const out=c=>c.by.every(b=>gone.has(b)),sees=c=>!c.tarp||out(c);
+  const need=(c,N)=>{for(const b of c.by)if(!gone.has(b)&&!N.has(b)){N.add(b);need(M.get(b),N)}return N};
+  while(L.length){
+    const o=L.filter(c=>out(c)&&(B.size<S.bays.length||B.has(c.k)));if(!o.length)return false;
+    let c=null;
+    if(R()<p){let bs=1e9;for(const t of L){if(t.k!=S.q[i]||!sees(t))continue;const N=need(t,new Set()),K=new Set();for(const b of N){const q=M.get(b);if(sees(q)&&q.k!=t.k&&!B.has(q.k))K.add(q.k)}
+      let v=K.size*10+N.size*.3+R()*.2;for(const k of K){const n=S.q.indexOf(k,i);v+=n<0?5:Math.min(10,n-i)*.5}if(v<bs){bs=v;c=N.size?o.filter(q=>N.has(q.id)).sort((a,b)=>B.has(b.k)-B.has(a.k))[0]:t}}}
+    c=c||o[R()*o.length|0];L=L.filter(q=>q!=c);gone.add(c.id);B.set(c.k,(B.get(c.k)||0)+1);
+    for(let n;(n=B.get(S.q[i]));i++)if(n==1)B.delete(S.q[i]);else B.set(S.q[i],n-1);
+    if(i<S.q.length&&B.size==S.bays.length)return false;
+  }
+  return true;
+}
+return{chain,block,DIR,CAP,LEVELS,cells,way,free,room,left,flow,send,stuck,solve,make,play,rng};
+})();
+// ---- ForgeCargo: the view ----
+// Glue: window.forgeCargo {show,hide,stat}; keys forgecargo.v1 (round), .lvl, .done {level:{n,s stars}}, .skin, .yard; shared forgeduko.vib and forgegames.sound
+if(document.getElementById('cg')){
+const $=id=>document.getElementById(id),X=FGC,TAU=Math.PI*2;
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+window.forgeHelp?.add('cargo',['forgecargo.v1'],'Tøm tomta. Båndet viser hvilke vogner som trengs, fra venstre mot høyre.',['Trykk på en vogn, så kjører den dit pila peker. Veien må være fri.','Én stabel fyller én vogn i samme farge. Kommer vogna for tidlig, venter den på en av de tre plassene.']);
+const LVN=X.LEVELS.map(l=>l.n);
+// [metal, dark, light]
+const COL=[['#F0A818','#7d5300','#FFD069'],['#C9583C','#642717','#F08A6C'],['#5C93CC','#284a6c','#9CC8F2'],['#4FA986','#1f5340','#8CDDBD'],['#9B7CD0','#483473','#C9B1F5'],['#D9D5CA','#6d6a62','#FFFFFF'],['#D97BAE','#6e3456','#FFB4DA'],['#8A6A4E','#40301f','#C4A07E']];
+const CN=['gule','røde','blå','grønne','lilla','hvite','rosa','brune'];
+const SKIN=[{n:'Kassevogn',s:0},{n:'Gruvevogn',s:6},{n:'Plankevogn',s:15},{n:'Tankvogn',s:27},{n:'Pansret',s:42},{n:'Varselvogn',s:60}];
+const YARD=[{n:'Grus',s:0,c:['#2a2826','#36332f','#45403a']},{n:'Brostein',s:3,c:['#26282b','#34373b','#454a50']},{n:'Lager',s:10,c:['#2d251d','#3a3026','#4d3f31']},{n:'Eng',s:20,c:['#212a20','#2d392b','#3c4c39']},{n:'Snø',s:34,c:['#39434d','#46525e','#5c6b79']},{n:'Kveld',s:50,c:['#1d1f33','#2a2d48','#3b3f63']}];
+let ac=null,out=null;
+function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-18;out.ratio.value=6;out.connect(ac.destination)}return ac}catch(e){return null}}
+function tone(f,v,len,at=0,type='triangle'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
+const NOTE=[0,2,4,7,9,12,14,16,19,21];
+const snd={go(){for(let i=0;i<4;i++)tone(520+i%2*70,.11,.06,i*.06)},dock(){tone(440,.2,.12);tone(1250,.1,.1)},drop(n){const f=523*2**(NOTE[Math.min(9,n)]/12);tone(f,.13,.14);tone(f*2.7,.05,.06,0,'sine')},off(){tone(784,.17,.22);tone(1175,.17,.4,.09)},no(){tone(330,.2,.1)},full(){tone(392,.2,.2);tone(330,.2,.35,.14)},win(){[0,4,7,12,16].forEach((n,i)=>tone(440*2**(n/12),.17,.7,i*.08))}};
+
+const stage=$('cgStage'),cv=$('cgCv'),cx=cv.getContext('2d');
+// S: the round as in the core, and lv,h (places tried back),help,done,tut. V: what is on the screen; it catches up with S one event at a time
+let S=null,V=null,ev=[],drive=[],fly=[],W=0,H=0,P=1,u=30,ox=0,oy=0,pitch=26,raf=0,tip=0,bump=null,msgT=0,shown=new Map(),last=0,redT=0;
+const obj=(k,d)=>{try{const v=JSON.parse(ls.get(k,'null'));return v&&typeof v=='object'?v:d}catch(e){return d}};
+let done=obj('forgecargo.done',{});
+const solved=()=>Object.values(done).reduce((a,b)=>a+b.n,0),total=()=>Object.values(done).reduce((a,b)=>a+b.s,0);
+const pickOf=(L,k)=>{const i=+ls.get(k,0)||0;return L[i]&&L[i].s<=total()?i:0};
+const skin=()=>pickOf(SKIN,'forgecargo.skin'),yardN=()=>pickOf(YARD,'forgecargo.yard');
+const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgecargo.lvl',1)||0));
+const save=()=>{if(S)ls.set('forgecargo.v1',JSON.stringify(S))};
+function load(){const s=obj('forgecargo.v1',null);return s&&Array.isArray(s.carts)&&Array.isArray(s.q)&&Array.isArray(s.hist)&&Array.isArray(s.bays)&&s.v==2&&s.start&&LVN[s.lv]?s:null}
+const FIRST={w:4,h:4,cols:3,bays:3,posts:0,tarps:0,win:1,tries:6};
+function fresh(lv){
+  if(lv==null)lv=getLv();const first=!solved()&&!ls.get('forgecargo.v1');if(first)lv=0;
+  const g=first?X.make(0,4,FIRST):X.make(lv,Math.random()*1e9|0);
+  S={...g,v:2,lv,hist:[],help:0,done:false,tut:first?1:0,n0:g.carts.length};S.start={carts:g.carts,bays:g.bays};
+  begin();save();if(first)teach();else say(hide()&&!ls.get('forgecargo.tarp')?(ls.set('forgecargo.tarp',1),'Presenningen går av når vogna får fri vei.'):'');
+}
+// the first yard points out three carts, then the player goes on alone
+function teach(){
+  if(!S||!S.tut||S.done)return;const r=X.solve(S);if(S.tut>3||!r||!r.length){S.tut=0;tip=0;save();return}
+  tip=r[0];const k=S.carts.find(c=>c.id==tip).k;
+  say([,`Den ${CN[S.q[S.i]]} stabelen er først i køen. Trykk på den ${CN[k]} vogna.`,k==S.q[S.i]?`Én stabel fyller én vogn. Neste i køen er ${CN[k]}.`:`Den ${CN[S.q[S.i]]} stabelen er neste, men denne vogna står i veien. La den vente her.`,'Tre plasser å vente på, og samme farge deler plass. Resten klarer du selv.'][S.tut],1);wake();
+}
+const snap=()=>{V={i:S.i,x:S.i,p:0,bays:S.bays.map(b=>b&&{k:b.k,n:0,w:b.w.slice()})};ev=[];drive=[];fly=[]};
+// how many of the blocked carts hide their colour: 0 none, 1 some, 2 all. A colour once seen stays seen
+const hide=()=>Math.max(0,Math.min(2,+ls.get('forgecargo.hide',1)||0));
+function cover(){const m=hide(),seen=S.seen=S.seen||[];for(const c of S.carts)if(X.free(S,c)&&!seen.includes(c.id))seen.push(c.id);shown=new Map(S.carts.map(c=>[c.id,m&&(m==2||c.tarp)&&!seen.includes(c.id)?0:-1e9]))}
+function begin(){snap();tip=0;bump=null;redT=0;cover();$('cgEndOv').hidden=$('cgSetOv').hidden=$('cgWallSetOv').hidden=true;resize();hud();wake()}
+const BELT=54,RAMP=60,GAP=7;
+function resize(){
+  const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;
+  const top=BELT+RAMP+GAP*2+4;u=Math.min((W-28)/S.w,(H-top-14)/S.h,54);ox=(W-u*S.w)/2;oy=top+(H-top-14-u*S.h)/2+4;pitch=Math.max(36,Math.min(46,W/9.5));
+}
+function say(t,stay){const m=$('cgMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),4200)}
+function hud(){$('cgLvl').textContent=S.tut?'Første tomt':LVN[S.lv];$('cgN').textContent=S.carts.length;$('cgUndo').disabled=$('cgRe').disabled=!S.hist.length||S.done;$('cgHint').disabled=S.done;$('cgUndo').classList.toggle('now',!S.done&&X.stuck(S))}
+const ov=()=>window.forgeHelp?.isOpen()||!$('cgSetOv').hidden||!$('cgEndOv').hidden||!$('cgWallSetOv').hidden;
+
+function tap(id){
+  const c=S&&!S.done&&S.carts.find(c=>c.id==id);if(!c)return;const now=performance.now();
+  if(!X.free(S,c)){bump={id,t:now,n:Math.min(1,X.way(S,c).n)};snd.no();buzz(14);wake();return}
+  if(X.stuck(S)||!X.room(S,c.k)){bump={id,t:now,n:0};redT=now;snd.no();buzz(14);say(X.stuck(S)?STOP:'Ingen ledig plass. Kjør ut en farge båndet trenger først.',X.stuck(S));wake();return}
+  S.hist.push({carts:S.carts,bays:S.bays,i:S.i});const e=[],T=X.send(S,id,e);Object.assign(S,{carts:T.carts,bays:T.bays,i:T.i});
+  tip=0;drive.push({c,b:e[0].b,e:0,t:now});ev.push(...e);snd.go();buzz(8);if(!S.tut)say('');
+  for(const o of S.carts)if(X.free(S,o)){if(!S.seen.includes(o.id))S.seen.push(o.id);if(!shown.get(o.id))shown.set(o.id,now+M.base)}
+  if(!S.carts.length)win();else if(S.tut)S.tut++;
+  hud();$('cgUndo').classList.remove('now');save();wake();
+}
+const STOP='Alle plassene er opptatt, og neste stabel har ingen vogn. Angre.';
+// the screen has caught up: now it is time to talk
+function calmDown(){if(!S)return;if(S.done){if($('cgEndOv').hidden&&document.body.dataset.view=='cargo'&&!S.told){S.told=1;save();snd.win();buzz([12,30,12,30,30]);const me=S;setTimeout(()=>{if(S==me&&document.body.dataset.view=='cargo')endCard(true)},M.slow)}return}
+  if(S.tut)teach();else if(X.stuck(S)){redT=performance.now();snd.full();buzz([20,40,20]);say(STOP,1);hud()}}
+function undo(){if(!S||S.done||!S.hist.length)return;Object.assign(S,S.hist.pop());S.help++;S.tut=0;buzz(4);window.forgeSound?.play('tick');say('');begin();save()}
+$('cgUndo').onclick=undo;
+$('cgRe').onclick=()=>{if(!S||S.done||!S.hist.length)return;Object.assign(S,{carts:S.start.carts,bays:S.start.bays,i:0,hist:[],help:S.help+1});buzz(8);say('');begin();save()};
+$('cgHint').onclick=()=>{if(!S||S.done)return;buzz(4);const r=X.solve(S);S.help++;if(r===null){say(X.stuck(S)?STOP:'Herfra går det ikke opp. Angre den siste vogna.',1);$('cgUndo').classList.add('now');save();return}
+  tip=r?r[0]:(S.carts.find(c=>X.free(S,c)&&X.room(S,c.k)&&c.k==S.q[S.i])||S.carts.find(c=>X.free(S,c)&&X.room(S,c.k))).id;say('Kjør ut denne.');save();wake()};
+const stars=()=>S.help==0?3:S.help<4?2:1;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
+function win(){S.done=true;S.tut=0;const a=total(),d=done[S.lv]=done[S.lv]||{n:0,s:0};d.n++;d.s+=stars();const b=total();ls.set('forgecargo.done',JSON.stringify(done));
+  S.open=[...SKIN.map(q=>[q,'vogna']),...YARD.map(q=>[q,'tomta'])].filter(([q])=>q.s>a&&q.s<=b).map(([q,t])=>`${t} ${q.n}`)}
+function endCard(anim){
+  const s=stars(),n=total(),nx=[...SKIN,...YARD].map(q=>q.s).filter(v=>v>n).sort((a,b)=>a-b)[0];$('cgEndTitle').textContent=s==3?'Tomta er tom, uten å angre!':'Tomta er tom!';$('cgEndText').textContent=`${S.n0} vogner · ${LVN[S.lv]}`;
+  $('cgStars').innerHTML=STAR.repeat(3);$('cgStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('cgStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
+  $('cgEndStats').innerHTML=`<div>Stjerner<b>${n}</b></div>${nx?`<div>Neste nyhet ved<b>${nx}</b></div>`:''}<div>Tømte tomter<b>${solved()}</b></div>`;
+  const p=$('cgUp'),o=S.open||[];p.hidden=!o.length;p.innerHTML=o.length?`<b>Ny i stallen:</b> ${o.join(' og ')}`:'';
+  $('cgEndLvl').value=S.lv;$('cgLvlBox').classList.add('rnd');ticks('cgEndLvl','cgEndTicks');$('cgEndOv').hidden=false;
+}
+
+// ---------- drawing ----------
+const MARK=[g=>{g.arc(0,0,.13,0,TAU)},g=>{g.rect(-.13,-.13,.26,.26)},g=>{g.moveTo(0,-.17);g.lineTo(.17,.13);g.lineTo(-.17,.13);g.closePath()},g=>{g.moveTo(0,-.19);g.lineTo(.16,0);g.lineTo(0,.19);g.lineTo(-.16,0);g.closePath()},g=>{g.rect(-.18,-.055,.36,.11);g.rect(-.055,-.18,.11,.36)},g=>{g.rect(-.17,-.13,.34,.09);g.rect(-.17,.04,.34,.09)},g=>{g.arc(0,0,.17,0,TAU);g.arc(0,0,.08,0,TAU,true)},g=>{g.moveTo(-.17,-.14);g.lineTo(.17,-.14);g.lineTo(0,.16);g.closePath()}];
+// an ingot, centre 0,0, height 1
+function ingot(g,k,mark=1){const c=COL[k];g.fillStyle=c[1];g.beginPath();g.roundRect(-.72,-.38,1.44,.9,.16);g.fill();g.fillStyle=c[0];g.beginPath();g.roundRect(-.72,-.46,1.44,.84,.16);g.fill();g.fillStyle=c[2];g.beginPath();g.roundRect(-.52,-.34,1.04,.5,.1);g.fill();if(!mark)return;g.save();g.translate(0,-.09);g.scale(1.25,1.25);g.fillStyle=c[1];g.beginPath();MARK[k](g);g.fill();g.restore()}
+// a cart seen from above, driving to the right, the middle of its front cell in 0,0; one cell is 1. a: which way it is turned, for the shadow
+function cart(g,len,k,sk,a,opt={}){
+  const x0=-len+.58,L=len-.16,c=COL[k],r=sk==3?.36:.13;
+  g.save();g.translate(Math.sin(a)*.1,Math.cos(a)*.1);g.fillStyle='#00000066';g.beginPath();g.roundRect(x0-.03,-.4,L+.06,.82,r);g.fill();g.restore();
+  g.fillStyle='#0c0c0c';for(const x of len==3?[x0+.22,x0+L/2,x0+L-.3]:[x0+.24,x0+L-.32])for(const y of[-.45,.33]){g.beginPath();g.roundRect(x-.13,y,.26,.12,.04);g.fill()}
+  g.fillStyle=c[1];g.beginPath();g.roundRect(x0,-.38,L,.76,r);g.fill();g.fillStyle=c[0];g.beginPath();g.roundRect(x0+.03,-.35,L-.06,.7,r*.85);g.fill();
+  // the bed
+  const bx=x0+.13,bw=L-.62;
+  if(sk==3){g.fillStyle=c[2];g.beginPath();g.roundRect(bx+.05,-.2,bw-.02,.15,.07);g.fill();g.strokeStyle=c[1];g.lineWidth=.06;for(let i=1;i<len;i++){const x=bx+bw*i/len;g.beginPath();g.moveTo(x,-.34);g.lineTo(x,.34);g.stroke()}}
+  else{g.fillStyle=c[1];g.beginPath();g.roundRect(bx,-.25,bw,.5,.07);g.fill();
+    if(sk==1){g.fillStyle=c[2];for(let x=x0+.12;x<x0+L-.1;x+=.24)for(const y of[-.3,.3]){g.beginPath();g.arc(x,y,.028,0,TAU);g.fill()}}
+    if(sk==2){g.strokeStyle=c[0];g.lineWidth=.035;for(let y=-.15;y<.2;y+=.1){g.beginPath();g.moveTo(bx+.04,y);g.lineTo(bx+bw-.04,y);g.stroke()}}
+    if(sk==4){g.strokeStyle=c[2];g.lineWidth=.05;g.beginPath();g.moveTo(bx,-.25);g.lineTo(bx+bw,.25);g.moveTo(bx,.25);g.lineTo(bx+bw,-.25);g.stroke()}
+    if(sk==5){g.save();g.beginPath();g.roundRect(bx,-.25,bw,.5,.07);g.clip();g.strokeStyle='#F9A800';g.lineWidth=.09;for(let x=bx-.5;x<bx+bw+.3;x+=.26){g.beginPath();g.moveTo(x,.3);g.lineTo(x+.5,-.3);g.stroke()}g.restore();g.fillStyle=c[1];g.beginPath();g.roundRect(bx+.09,-.17,bw-.18,.34,.05);g.fill()}}
+  if(!opt.bare){g.save();g.translate(bx+bw/2,0);g.rotate(-a);g.scale(1.1,1.1);g.fillStyle=c[2];g.beginPath();MARK[k](g);g.fill();g.restore()}
+  if(opt.fill!=null){const n=opt.cap,w=(bw-.08)/n;for(let i=0;i<opt.fill;i++){g.fillStyle=c[2];g.beginPath();g.roundRect(bx+.04+i*w+.015,-.19,w-.03,.38,.04);g.fill()}}
+  // the arrow in front
+  g.strokeStyle=c[1];g.lineWidth=.1;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(.1,-.17);g.lineTo(.27,0);g.lineTo(.1,.17);g.stroke();
+  if(opt.hi){g.strokeStyle='#fff';g.lineWidth=.09;g.beginPath();g.roundRect(x0-.04,-.42,L+.08,.84,r+.04);g.stroke()}
+}
+function tarp(g,len,al){g.globalAlpha=al;const x0=-len+.58,L=len-.16;g.fillStyle='#0c0c0c';g.beginPath();g.roundRect(x0-.02,-.41,L+.04,.86,.12);g.fill();g.fillStyle='#7c776b';g.beginPath();g.roundRect(x0,-.4,L,.8,.12);g.fill();g.strokeStyle='#5d594f';g.lineWidth=.05;for(let i=1;i<len*2;i++){const x=x0+L*i/len/2;g.beginPath();g.moveTo(x,-.4);g.quadraticCurveTo(x+.1,0,x,.4);g.stroke()}g.strokeStyle='#26241f';g.lineWidth=.1;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(.1,-.17);g.lineTo(.27,0);g.lineTo(.1,.17);g.stroke();g.globalAlpha=1}
+function ground(g,i,x,y,w,h,s){const c=YARD[i].c;g.save();g.beginPath();g.roundRect(x,y,w,h,s*.28);g.fillStyle=c[0];g.fill();g.clip();g.strokeStyle=c[1];g.fillStyle=c[1];g.lineWidth=Math.max(1,s*.05);
+  const R=X.rng(7+i),n=w*h/s/s;
+  if(i==1)for(let r=0,q=0;r<h;r+=s*.5,q++){g.beginPath();g.moveTo(x,y+r);g.lineTo(x+w,y+r);for(let a=q%2*s*.4;a<w;a+=s*.8){g.moveTo(x+a,y+r);g.lineTo(x+a,y+r+s*.5)}g.stroke()}
+  else if(i==2)for(let r=0,q=0;r<h;r+=s*.4,q++){g.beginPath();g.moveTo(x,y+r);g.lineTo(x+w,y+r);const a=x+(q*s*2.3)%w;g.moveTo(a,y+r);g.lineTo(a,y+r+s*.4);g.stroke()}
+  else for(let k=0;k<n*3;k++){const a=x+R()*w,b=y+R()*h;g.beginPath();if(i==3){g.moveTo(a-s*.08,b-s*.14);g.lineTo(a,b);g.lineTo(a+s*.08,b-s*.14);g.stroke()}else{g.arc(a,b,s*(i==5?.03:.04+R()*.05),0,TAU);g.fill()}}
+  g.restore();g.strokeStyle=c[2];g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,s*.28);g.stroke()}
+const ease=f=>1-(1-Math.max(0,Math.min(1,f)))**3,mix=(a,b,t)=>a+(b-a)*t;
+const bayX=b=>{const n=S.bays.length,w=(W-20)/n;return[10+b*w+4,w-8]};
+// how the wagons at a place share the room: [x of front cell, scale] for each
+function train(b,B){const[x,w]=bayX(b),n=B.w.reduce((a,l)=>a+l,0),s=Math.min(40,(w-14)/n);let X0=x+(w+n*s)/2;return B.w.map(l=>{const q=[X0-s/2,s,l];X0-=l*s;return q})}
+// everything that stands still is one picture; only what moves is drawn again
+let still=null,stillK='';
+let bg=null,bgK='';
+function back(){const k=[W,H,P,yardN(),S.w,S.h,S.posts].join();if(k==bgK)return;bgK=k;bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');g.scale(P,P);
+  g.fillStyle='#1b1b1b';g.beginPath();g.roundRect(6,2,W-12,BELT-3,10);g.fill();
+  ground(g,yardN(),ox-7,oy-7,u*S.w+14,u*S.h+14,u);
+  for(const[x,y]of S.posts){g.save();g.translate(ox+(x+.5)*u,oy+(y+.5)*u);g.scale(u,u);g.fillStyle='#00000066';g.beginPath();g.arc(0,.1,.4,0,TAU);g.fill();g.fillStyle='#55585c';g.beginPath();g.arc(0,0,.38,0,TAU);g.fill();g.fillStyle='#74787d';g.beginPath();g.arc(0,-.04,.3,0,TAU);g.fill();g.fillStyle='#2b2d30';g.beginPath();g.arc(0,-.04,.12,0,TAU);g.fill();g.restore()}}
+// the belt is one line, read like a text: stack j from the front, and ingot i in it, the bottom one first
+const onBelt=(j,i=1)=>[14+pitch/2+j*pitch,BELT/2+1+(1-i)*(BELT-14)/3];
+function step(now){
+  // events in order, each when the one before has got far enough
+  for(let guard=0;ev.length&&guard<9;guard++){const e=ev[0],busy=ev.length>26?22:46;
+    if(e.t=='dock'){const d=drive.find(d=>d.c.id==e.c.id);if(d&&d.e<1)return;const B=V.bays[e.b];if(B&&B.k!=e.c.k)return;drive=drive.filter(q=>q!=d);
+      V.bays[e.b]=B?{...B,w:[...B.w,e.c.len]}:{k:e.c.k,n:0,w:[e.c.len]};snd.dock();buzz(10);last=now}
+    else if(e.t=='pour'){if(now-last<busy||V.i-V.x>.5)return;last=now;const[x,y]=onBelt(V.i-V.x,2-V.p);fly.push({k:e.k,b:e.b,x,y,t:now});if(++V.p==X.CAP){V.p=0;V.i++}}
+    else{const B=V.bays[e.b];if(fly.some(f=>f.b==e.b))return;if(!B.off){B.off=now;snd.off();buzz(12)}if(now-B.off<M.slow)return;V.bays[e.b]=B.w.length>1?{k:B.k,n:0,w:B.w.slice(1)}:null}
+    ev.shift();if(!ev.length)setTimeout(()=>{if(!ev.length&&!drive.length)calmDown()},fly.length?M.base:0)}
+}
+function one(g,c,now,dx){const t=shown.get(c.id),f=t?Math.max(0,Math.min(1,(now-t)/M.slow)):0,a=c.d*TAU/4;g.save();g.translate(ox+(c.x+.5+X.DIR[c.d][0]*dx)*u,oy+(c.y+.5+X.DIR[c.d][1]*dx)*u);g.rotate(a);g.scale(u,u);if(f>0)cart(g,c.len,c.k,skin(),a,{hi:tip==c.id});if(f<1)tarp(g,c.len,1-f);g.restore()}
+const DR=520;
+// a cart on its way: straight out of the yard, round the corner and up to its place
+function route(d){const c=d.c,[dx,dy]=X.DIR[c.d],x=ox+(c.x+.5)*u,y=oy+(c.y+.5)*u,B=V.bays[d.b]&&V.bays[d.b].k==c.k?{w:[...V.bays[d.b].w,c.len]}:{w:[c.len]},T=train(d.b,B).pop(),ty=BELT+GAP+RAMP/2,m=u*.75;
+  const L=ox-m,R=ox+u*S.w+m,Q=oy-m,D=oy+u*S.h+m,p=[[x,y]];
+  if(c.d==0)p.push([Math.min(W-u*.42,R),y],[Math.min(W-u*.42,R),Q]);if(c.d==2)p.push([Math.max(u*.42,L),y],[Math.max(u*.42,L),Q]);if(c.d==3)p.push([x,Q]);
+  if(c.d==1){const e=x>W/2?Math.min(W-u*.42,R):Math.max(u*.42,L);p.push([x,Math.min(H-u*.45,D)],[e,Math.min(H-u*.45,D)],[e,Q])}
+  p.push([T[0],ty]);return{p,s:T[1]}}
+function along(p,f){let n=0;const l=p.slice(1).map((q,i)=>{const v=Math.hypot(q[0]-p[i][0],q[1]-p[i][1]);n+=v;return v});let s=f*n;for(let i=0;i<l.length;i++){if(s<=l[i]||i==l.length-1){const t=l[i]?s/l[i]:1;return[mix(p[i][0],p[i+1][0],t),mix(p[i][1],p[i+1][1],t),Math.atan2(p[i+1][1]-p[i][1],p[i+1][0]-p[i][0])]}s-=l[i]}}
+function draw(now){
+  raf=0;if(document.body.dataset.view!='cargo'||!S||!V||!W)return;if(calm.matches&&ev.length){const q=ev.length;snap();q&&calmDown()}
+  let more=false;const g=cx,sk=skin();step(now);back();
+  const mv=[],st=[];for(const c of S.carts){const t=shown.get(c.id);(bump&&bump.id==c.id||t&&now-t<M.slow?mv:st).push(c)}
+  const key=[bgK,sk,tip,...st.map(c=>c.id*2+(shown.get(c.id)?1:0))].join();
+  if(key!=stillK){stillK=key;still=still||document.createElement('canvas');still.width=cv.width;still.height=cv.height;const q=still.getContext('2d');q.drawImage(bg,0,0);q.scale(P,P);for(const c of st)one(q,c,now,0)}
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(still,0,0);g.setTransform(P,0,0,P,0,0);
+  const ry=BELT+GAP;
+  // the belt
+  V.x+=Math.min(V.i-V.x,Math.max(.04,(V.i-V.x)*.3));if(V.i-V.x<.01)V.x=V.i;else more=true;
+  const ih=Math.min((BELT-14)/3,(pitch-8)/1.44);
+  g.save();g.beginPath();g.roundRect(6,2,W-12,BELT-3,10);g.clip();
+  for(let j=V.i;j<S.q.length&&onBelt(j-V.x)[0]<W+pitch;j++)for(let i=0;i<X.CAP-(j==V.i?V.p:0);i++){const[x,y]=onBelt(j-V.x,i);g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,S.q[j],i==1);g.restore()}
+  g.restore();
+  if(V.i<S.q.length&&!S.done){g.strokeStyle='#F5F5F2';g.lineWidth=1.5;g.beginPath();g.roundRect(14.5,5,pitch-1,BELT-9,7);g.stroke()}
+  // the places
+  const red=redT?1-(now-redT)/900:0;if(red>0)more=true;
+  for(let b=0;b<S.bays.length;b++){const[x,w]=bayX(b),B=V.bays[b];g.fillStyle='#161616';g.beginPath();g.roundRect(x,ry,w,RAMP,12);g.fill();g.strokeStyle=red>0?`rgba(224,90,60,${red})`:B?'#3a3a3a':'#2c2c2c';g.lineWidth=red>0?2.5:1.5;g.stroke();
+    g.strokeStyle='#2c2c2c';g.lineWidth=2;g.beginPath();g.moveTo(x+8,ry+RAMP/2-9);g.lineTo(x+w-8,ry+RAMP/2-9);g.moveTo(x+8,ry+RAMP/2+9);g.lineTo(x+w-8,ry+RAMP/2+9);g.stroke();if(!B)continue;
+    const f=B.off?ease((now-B.off)/M.slow):0;if(f<1&&B.off)more=true;const T=train(b,B),T2=B.off?train(b,{w:B.w.slice(1)}):0;
+    T.forEach(([X0,s,l],i)=>{if(T2&&i){X0=mix(X0,T2[i-1][0],f);s=mix(s,T2[i-1][1],f)}g.save();g.globalAlpha=i?1:1-f;g.translate(X0+(i?0:f*36),ry+RAMP/2);g.scale(s,s);if(i&&!(T2&&i==1)){g.fillStyle='#777';g.fillRect(.4,-.05,.26,.1)}cart(g,l,B.k,sk,0,i||!B.n?{}:{bare:1,fill:B.n,cap:X.CAP});g.restore()})}
+  // the carts in the yard
+  for(const c of mv){const f=bump&&bump.id==c.id?(now-bump.t)/M.base:1;more=true;if(f>=1&&bump&&bump.id==c.id)bump=null;one(g,c,now,f<1?Math.sin(f*Math.PI)*(bump.n?.28:.07):0)}
+  for(const d of drive){
+    // it waits beside the yard while its place is still being emptied
+    const B=V.bays[d.b],wait=B&&B.k!=d.c.k||drive.slice(0,drive.indexOf(d)).some(o=>o.b==d.b&&o.c.k!=d.c.k);
+    d.e=Math.min(Math.max(d.e,wait?.55:1),d.e+Math.min(50,now-d.t)/DR);d.t=now;const e=d.e,f=e<.5?2*e*e:1-(2-2*e)**2/2,r=route(d),[x,y,a]=along(r.p,f);more=true;g.save();g.translate(x,mix(y,y-5,f));const k=Math.max(0,(f-.8)/.2);let q=a;if(k>0){q=Math.atan2(Math.sin(a),Math.cos(a))*(1-k)}g.rotate(f==0?d.c.d*TAU/4:q);const s=mix(u,r.s,f);g.scale(s,s);cart(g,d.c.len,d.c.k,sk,q);g.restore()}
+  // ingots in the air
+  fly=fly.filter(q=>{const f=(now-q.t)/M.base;if(f>=1){const B=V.bays[q.b];if(B){B.n++;snd.drop(B.n*2)}return false}return true});
+  for(const q of fly){const f=(now-q.t)/M.base,B=V.bays[q.b];if(!B)continue;const[X0,s,l]=train(q.b,B)[0],e=ease(f),x=mix(q.x,X0-s*(l-1)/2,e),y=mix(q.y,ry+RAMP/2,e)-Math.sin(f*Math.PI)*10;g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,q.k);g.restore()}
+  if(more||ev.length||drive.length||fly.length)wake();
+}
+function wake(){if(!raf)raf=requestAnimationFrame(draw)}
+function pick(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-ox)/u-.5,y=(e.clientY-r.top-oy)/u-.5;let b=0,bd=.85;for(const c of S.carts)for(const q of X.cells(c)){const d=Math.max(Math.abs(q[0]-x),Math.abs(q[1]-y));if(d<bd){bd=d;b=c.id}}return b}
+stage.addEventListener('pointerdown',e=>{if(!S||S.done||ov()||!e.isPrimary)return;audio();e.preventDefault();const id=pick(e);if(id)tap(id)});
+
+// ---------- cards ----------
+function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
+$('cgEndLvl').oninput=()=>{$('cgLvlBox').classList.remove('rnd');ticks('cgEndLvl','cgEndTicks');buzz(4)};
+$('cgLvlBox').querySelector('[data-rnd]').onclick=()=>{$('cgLvlBox').classList.add('rnd');buzz(4)};
+$('cgNext').onclick=()=>{const l=$('cgLvlBox').classList.contains('rnd')?(solved()<2?1:1+Math.random()*3|0):+$('cgEndLvl').value;ls.set('forgecargo.lvl',l);fresh(l)};
+$('cgAgain').onclick=()=>{Object.assign(S,{carts:S.start.carts,bays:S.start.bays,i:0,hist:[],help:0,done:false,told:0,open:[],seen:[]});say('');begin();save()};
+$('cgSetBtn').onclick=()=>{$('cgVib').checked=ls.get('forgeduko.vib','1')!=='0';$('cgLvlIn').value=S?S.lv:getLv();ticks('cgLvlIn','cgTicks');hideRow();$('cgSetOv').hidden=false};
+const hideRow=()=>[...$('cgHide').children].forEach((b,i)=>b.setAttribute('aria-checked',i==hide()));
+$('cgHide').onclick=e=>{const b=e.target.closest('button');if(!b)return;ls.set('forgecargo.hide',b.dataset.i);hideRow();buzz(6);if(S){cover();wake()}};
+$('cgLvlIn').oninput=()=>{ticks('cgLvlIn','cgTicks');buzz(4)};
+$('cgVib').onchange=()=>{const v=$('cgVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('cgSetDone').onclick=()=>{const l=+$('cgLvlIn').value;ls.set('forgecargo.lvl',l);$('cgSetOv').hidden=true;if(S&&l!=S.lv)fresh(l)};
+$('cgNewBtn').onclick=()=>{const l=+$('cgLvlIn').value;ls.set('forgecargo.lvl',l);fresh(l)};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='cargo')return;if(e.key=='Escape'){$('cgSetOv').hidden=$('cgWallSetOv').hidden=true;return}if(ov())return;if(e.key=='z'||e.key=='Backspace')undo();if(e.key=='h')$('cgHint').click()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='cargo'&&S){resize();wake()}});
+// the stable: carts and yards that stars have opened
+function wall(){
+  const n=total();$('cgWallText').innerHTML=`Du har <b>${n}</b> stjerner. De gir nye vogner og tomter.`;
+  const fill=(id,L,cur,key,pic)=>{$(id).innerHTML=L.map((q,i)=>`<button type="button" role="radio" aria-checked="${i==cur}" data-i="${i}" ${q.s>n?'disabled':''}><canvas width="168" height="96"></canvas><span>${q.s>n?q.s+' stjerner':q.n}</span></button>`).join('');[...$(id).querySelectorAll('canvas')].forEach((c,i)=>pic(c.getContext('2d'),i));
+    $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ls.set(key,b.dataset.i);for(const x of $(id).children)x.setAttribute('aria-checked',x==b);buzz(6);snd.dock();wake()}};
+  fill('cgSkins',SKIN,skin(),'forgecargo.skin',(g,i)=>{g.translate(129,46);g.scale(58,58);cart(g,3,0,i,0)});
+  fill('cgYards',YARD,yardN(),'forgecargo.yard',(g,i)=>ground(g,i,4,4,160,88,40));
+  $('cgWallSetOv').hidden=false;$('cgWallSetOv').querySelector('.cgscroll').scrollTop=0;
+}
+$('cgWallBtn').onclick=()=>{if(S&&S.done&&$('cgEndOv').hidden)return;buzz(4);wall()};$('cgWallDone').onclick=()=>{$('cgWallSetOv').hidden=true;wake()};
+
+// ---------- menu picture ----------
+{const pic=$('picCargo');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);const g=c.getContext('2d');g.scale(Z/4.2,Z/4.2);ground(g,0,.05,.05,4.1,4.1,1);g.translate(.6,.6);
+  for(const[x,y,d,len,k]of[[2,0,0,3,0],[3,2,1,3,2],[0,1,3,2,1],[2,3,0,3,3],[1,1,2,2,4]]){g.save();g.translate(x,y);g.rotate(d*TAU/4);cart(g,len,k,0,d*TAU/4);g.restore()}}}
+window.forgeCargo={
+  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}begin();if(S.done)endCard();else if(S.tut)teach();else if(X.stuck(S)){redT=0;say(STOP,1)}})},
+  hide(){tip=0;if(S&&S.done)S.told=1;save();$('cgSetOv').hidden=$('cgEndOv').hidden=$('cgWallSetOv').hidden=true},
+  stat(){const n=total();return n?`${n} stjerner`:''},
+  _s:()=>({shown,V,fly,S,u,ox,oy,busy:ev.length+drive.length+fly.length}),
+};
+}
+</script>
+<script>
 // ---- ForgeWater: pour coloured water between tubes until each tube holds one colour (thread "Lag ForgeWater", 2026-12-18) ----
 // Rules: tap a tube, then tap where it should go. The top colour pours onto the same colour or into an empty tube,
 // as much as fits. Every round is generated and checked solvable by the solver below, which also gives the hint.
@@ -14126,7 +14224,7 @@ function layout(){
 function unitHTML(ch,top,z){return`<i class="${top?'top':''}${z?' z':''}" style="--c:${COL[ch]}">${sym?`<svg viewBox="0 0 24 24">${SYM[ch]}</svg>`:''}</i>`}
 function tubeHTML(t){return t.split('').map((ch,k)=>unitHTML(ch,k==t.length-1)).join('')}
 function build(){
-  const L=layout();if(!L){requestAnimationFrame(build);return}
+  landAll();const L=layout();if(!L){requestAnimationFrame(build);return}
   stage.style.setProperty('--tw',L.tw.toFixed(1)+'px');stage.style.setProperty('--uh',(L.tw*.95).toFixed(1)+'px');
   stage.style.setProperty('--tg',(L.tw*.6).toFixed(1)+'px');stage.style.setProperty('--cap',T.cap);
   const n=T.t.length,rows=[];let i=0;
@@ -14135,12 +14233,10 @@ function build(){
   els=[...stage.querySelectorAll('.wtt')];
   render();
 }
-function render(){
-  T.t.forEach((t,i)=>{const el=els[i];if(!el)return;el.firstChild.innerHTML=tubeHTML(t);
-    el.classList.toggle('done',t.length==T.cap&&X.uni(t));el.classList.toggle('sel',i==sel);
-    el.setAttribute('aria-label',`Rør ${i+1}: `+(t?t.length+' av '+T.cap:'tomt'))});
-  hud();
-}
+function renderTube(i){const el=els[i],t=T.t[i];if(!el)return;el.firstChild.innerHTML=tubeHTML(t);
+  el.classList.toggle('done',t.length==T.cap&&X.uni(t));el.classList.toggle('sel',i==sel);
+  el.setAttribute('aria-label',`Rør ${i+1}: `+(t?t.length+' av '+T.cap:'tomt'))}
+function render(){landAll();T.t.forEach((t,i)=>renderTube(i));hud()}
 function hud(){
   $('wtLvl').textContent=(dag?'Dagens · ':'')+LV[T.lv].name+' · '+LV[T.lv].n+' farger'+(T.cap!=4?' · '+T.cap+' lag':'');
   $('wtTime').textContent=fmt(T.ms);
@@ -14153,8 +14249,8 @@ function hud(){
 function canPour(i,j){const s=T.t[i],u=T.t[j];return i!=j&&s&&u.length<T.cap&&(!u||u[u.length-1]==s[s.length-1])}
 function clearTip(){clearTimeout(tipT);els.forEach(e=>e.classList.remove('hs','ht'))}
 stage.addEventListener('click',e=>{
-  const el=e.target.closest('.wtt');if(!el||busy||!T||T.done)return;
-  const i=+el.dataset.i;clearTip();
+  const el=e.target.closest('.wtt');if(!el||!T||T.done)return;
+  const i=+el.dataset.i;clearTip();if(sel<0||sel==i)land(i);
   if(sel<0){if(!T.t[i]){msg('Det røret er tomt.');return}sel=i;el.classList.add('sel');buzz(6,'loft');return}
   if(sel==i){el.classList.remove('sel');sel=-1;return}
   if(canPour(sel,i)){pour(sel,i);return}
@@ -14168,14 +14264,6 @@ stage.addEventListener('click',e=>{
 // whatever the angle. Times: move 300 ms, pour 200-300 ms, back 200 ms (motion tokens, one ease).
 const ease=t=>{const c=[.2,0,0,1];let lo=0,hi=1,x=t;for(let n=0;n<18;n++){const m=(lo+hi)/2,bx=3*c[0]*m*(1-m)**2+3*c[2]*m*m*(1-m)+m**3;if(bx<t)lo=m;else hi=m;x=m}return 3*c[1]*x*(1-x)**2+3*c[3]*x*x*(1-x)+x**3};
 const OVM=90; // the canvas reaches this far outside the stage, so a lifted tube is not cut off
-let cv=null;
-function canvas(){
-  if(!cv){cv=document.createElement('canvas');cv.className='wtc';}
-  if(cv.parentNode!=stage)stage.appendChild(cv);
-  const P=Math.min(devicePixelRatio||1,3),w=stage.clientWidth+2*OVM,h=stage.clientHeight+2*OVM;
-  cv.width=Math.round(w*P);cv.height=Math.round(h*P);cv.style.width=w+'px';cv.style.height=h+'px';cv.__p=P;
-  return cv;
-}
 // polygon helpers: area of the part below the line y=c (y grows downwards)
 function areaBelow(pts,c){
   const out=[];for(let n=0;n<pts.length;n++){const A=pts[n],B=pts[(n+1)%pts.length],ia=A[1]>=c,ib=B[1]>=c;
@@ -14201,7 +14289,7 @@ function tipAngle(g,V,s){
   for(let n=0;n<22;n++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}return hi;
 }
 function drawTube(x,g,T0,A,runs,units,stream){
-  const P=cv.__p;x.setTransform(P,0,0,P,0,0);x.clearRect(0,0,cv.width,cv.height);
+  const cv=x.canvas,P=cv.__p;x.setTransform(P,0,0,P,0,0);x.clearRect(0,0,cv.width,cv.height);
   // glass and lip, in the tube's own coordinates
   x.save();x.translate(T0[0],T0[1]);x.rotate(A);
   const tw=g.tw,Ht=g.Ht,R=tw/2;
@@ -14222,63 +14310,76 @@ function drawTube(x,g,T0,A,runs,units,stream){
   x.restore();
   if(stream){x.fillStyle=COL[stream.c];x.beginPath();x.roundRect?x.roundRect(stream.x-stream.w/2,stream.y0,stream.w,Math.max(0,stream.y1-stream.y0),stream.w/2):x.rect(stream.x-stream.w/2,stream.y0,stream.w,Math.max(0,stream.y1-stream.y0));x.fill()}
 }
-const frames=(ms,fn)=>new Promise(res=>{const t0=performance.now();const step=()=>{const t=Math.min(1,(performance.now()-t0)/ms);fn(t);if(t<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
-async function animatePour(a,b,before,k,c){
-  const g=tubeGeo(a);canvas();cv.style.display='block';const x=cv.getContext('2d');
-  const cr=cv.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();
-  const lift=a.classList.contains('sel')?16:0;
-  const home=[ar.left-cr.left+ar.width/2,ar.bottom-cr.top],rest=[home[0],home[1]+lift];
+// Every pour flies on its own canvas and never blocks: the next tap works at once (Bjørn 2026-12-26: "uten venting").
+// The game state changes the moment you tap; the flight only shows it. A new move that touches a tube
+// still in flight lands that flight at once.
+const flights=new Set();
+function land(idx){for(const f of[...flights])if(idx==null||f.i==idx||f.j==idx)f.stop()}
+const landAll=()=>land(null);
+function fly(i,j,before,k,c,ar,lifted){
+  const a=els[i],b=els[j],g=tubeGeo(a);
+  const cv=document.createElement('canvas');cv.className='wtc';stage.appendChild(cv);
+  const P0=Math.min(devicePixelRatio||1,3),W=stage.clientWidth+2*OVM,H=stage.clientHeight+2*OVM;
+  cv.width=Math.round(W*P0);cv.height=Math.round(H*P0);cv.style.width=W+'px';cv.style.height=H+'px';cv.__p=P0;cv.style.display='block';
+  const x=cv.getContext('2d');
+  const cr=cv.getBoundingClientRect(),br=b.getBoundingClientRect();
+  const home=[ar.left-cr.left+ar.width/2,ar.bottom-cr.top],rest=[home[0],home[1]+(lifted?16:0)];
   const s=br.left+br.width/2>=ar.left+ar.width/2?1:-1;
   // runs of the source, bottom first; the top run shrinks by k while pouring
   const runs=[];for(const ch of before){if(runs.length&&runs[runs.length-1][0]==ch)runs[runs.length-1][1]++;else runs.push([ch,1])}
-  const n0=before.length,V0=g.vol(n0),V1=g.vol(n0-k);
-  const A0=tipAngle(g,V0,s),A1=Math.max(A0,tipAngle(g,V1,s));
-  const lipL=[s*g.tw/2,-g.Ht];
-  const tx=br.left-cr.left+br.width/2,ty=br.top-cr.top;
-  const P=[tx-s*2,ty-Math.max(10,g.tw*.3)];
-  const Tfor=(lip,A)=>{const q=rot([lipL],A)[0];return[lip[0]-q[0],lip[1]-q[1]]};
-  const homeLip=[home[0]+lipL[0],home[1]+lipL[1]];
-  a.style.visibility='hidden';
-  // 1: glide over the target and tip until the water reaches the lip
-  await frames(M.slow,t=>{const e=ease(t),lip=[homeLip[0]+(P[0]-homeLip[0])*e,homeLip[1]+(P[1]-homeLip[1])*e],A=s*A0*e;drawTube(x,g,Tfor(lip,A),A,runs,n0,null)});
-  window.forgeSound?.play('hell');
-  // 2: pour; the target fills in step with the stream
-  const dst=b.firstChild,ms=k>1?M.slow:M.base,uh=g.uh,bl=br.bottom-cr.top-5,lv0=b.firstChild.children.length;
-  dst.querySelectorAll('.top').forEach(q=>q.classList.remove('top'));
-  for(let n=0;n<k;n++)dst.insertAdjacentHTML('beforeend',unitHTML(c,n==k-1,true));
-  const add=[...dst.querySelectorAll('.z')];add.forEach(q=>q.style.transitionDuration=ms+'ms');dst.offsetWidth;add.forEach(q=>q.classList.remove('z'));
-  const sw=Math.max(3,g.tw*.12);
-  await frames(ms,t=>{const e=ease(t),A=s*(A0+(A1-A0)*e),r=runs.map(q=>q.slice());r[r.length-1][1]-=k*e;
-    const surf=bl-(lv0+k*e)*uh,y0=P[1]+(t>.75?(t-.75)/.25*(surf-P[1]):0),y1=P[1]+Math.min(1,t/.2)*(surf-P[1]);
-    drawTube(x,g,Tfor(P,A),A,r,n0-k*e,{c,x:P[0]+s*1,y0,y1,w:sw})});
-  // 3: back to its place, upright
+  const n0=before.length,A0=tipAngle(g,g.vol(n0),s),A1=Math.max(A0,tipAngle(g,g.vol(n0-k),s));
+  const lipL=[s*g.tw/2,-g.Ht],Tfor=(lip,A)=>{const q=rot([lipL],A)[0];return[lip[0]-q[0],lip[1]-q[1]]};
+  const tx=br.left-cr.left+br.width/2,ty=br.top-cr.top,P=[tx-s*2,ty-Math.max(10,g.tw*.3)];
+  const homeLip=[home[0]+lipL[0],home[1]+lipL[1]],restLip=[rest[0]+lipL[0],rest[1]+lipL[1]];
+  const ms=k>1?M.slow:M.base,t1=M.slow,t2=t1+ms,t3=t2+M.base;
+  const lv0=T.t[j].length-k,bl=br.bottom-cr.top-5,sw=Math.max(3,g.tw*.12);
   const after=runs.map(q=>q.slice());after[after.length-1][1]-=k;
-  const restLip=[rest[0]+lipL[0],rest[1]+lipL[1]];
-  await frames(M.base,t=>{const e=ease(t),lip=[P[0]+(restLip[0]-P[0])*e,P[1]+(restLip[1]-P[1])*e],A=s*A1*(1-e);drawTube(x,g,Tfor(lip,A),A,after,n0-k,null)});
-  add.forEach(q=>q.style.transitionDuration='');
-  a.style.transition='none';a.classList.remove('sel');a.offsetWidth;a.style.transition='';
+  // the target: the new water rises with CSS while the stream runs
+  const dst=b.firstChild;dst.innerHTML=T.t[j].split('').map((ch,n)=>unitHTML(ch,n==T.t[j].length-1,n>=lv0)).join('');
+  const add=[...dst.querySelectorAll('.z')];add.forEach(q=>{q.style.transitionDuration=ms+'ms';q.style.transitionDelay=t1+'ms'});dst.offsetWidth;add.forEach(q=>q.classList.remove('z'));
+  a.classList.add('fly');
+  let raf=0,sound=false;const t0=performance.now();
+  const f={i,j,stop(){if(!flights.has(f))return;flights.delete(f);cancelAnimationFrame(raf);cv.remove();a.classList.remove('fly');renderTube(j)}};
+  flights.add(f);
+  const step=()=>{
+    const t=performance.now()-t0;
+    if(t<t1){const e=ease(t/t1),lip=[homeLip[0]+(P[0]-homeLip[0])*e,homeLip[1]+(P[1]-homeLip[1])*e],A=s*A0*e;drawTube(x,g,Tfor(lip,A),A,runs,n0,null)}
+    else if(t<t2){
+      if(!sound){sound=true;window.forgeSound?.play('hell')}
+      const u=(t-t1)/ms,e=ease(u),A=s*(A0+(A1-A0)*e),rr=runs.map(q=>q.slice());rr[rr.length-1][1]-=k*e;
+      const surf=bl-(lv0+k*e)*g.uh,y0=P[1]+(u>.75?(u-.75)/.25*(surf-P[1]):0),y1=P[1]+Math.min(1,u/.2)*(surf-P[1]);
+      drawTube(x,g,Tfor(P,A),A,rr,n0-k*e,{c,x:P[0]+s,y0,y1,w:sw});
+    }
+    else if(t<t3){const e=ease((t-t2)/M.base),lip=[P[0]+(restLip[0]-P[0])*e,P[1]+(restLip[1]-P[1])*e],A=s*A1*(1-e);drawTube(x,g,Tfor(lip,A),A,after,n0-k,null)}
+    else{f.stop();return}
+    raf=requestAnimationFrame(step);
+  };
+  step();
+  return t3;
 }
-async function pour(i,j){
-  busy=true;msg('');
+function pour(i,j){
+  msg('');land(i);land(j);
   const before=T.t[i],c=before[before.length-1],k=Math.min(X.run(before),T.cap-T.t[j].length);
   T.hist.push(T.t.slice());if(T.hist.length>200)T.hist.shift();
   T.t=X.pour(T.t,[i,j,k]);T.moves++;sel=-1;
-  const a=els[i],b=els[j];
-  if(!reduced.matches){try{await animatePour(a,b,before,k,c)}catch(e){console.error(e)}}
-  a.classList.remove('sel');
-  render();a.style.visibility='';if(cv){cv.style.display='none'}buzz(10);
+  const a=els[i],lifted=a.classList.contains('sel'),ar=a.getBoundingClientRect();
+  a.style.transition='none';a.classList.remove('sel');a.offsetWidth;a.style.transition='';
+  renderTube(i);
+  let dur=0;
+  if(reduced.matches)renderTube(j);else{try{dur=fly(i,j,before,k,c,ar,lifted)}catch(e){console.error(e);land(i);renderTube(j)}}
+  hud();buzz(10);
   if(T.t[j].length==T.cap&&X.uni(T.t[j])){buzz([12,40,18],'ferdig');msg('Et rør er ferdig.')}
-  if(X.won(T.t,T.cap)){T.done=true;if(dag)forgeDag.done('water',dag,T.moves+' trekk');solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(()=>window.forgeSound?.play('vinn'),M.slow);setTimeout(winCard,M.slow);return}
+  if(X.won(T.t,T.cap)){T.done=true;if(dag)forgeDag.done('water',dag,T.moves+' trekk');solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();setTimeout(()=>window.forgeSound?.play('vinn'),dur+M.slow);setTimeout(winCard,dur+M.slow);return}
   if(!X.moves(T.t,T.cap,false).length)msg('Ingen trekk igjen. Angre, ta et ekstra rør eller start igjen.');
-  save();busy=false;
+  save();
 }
-$('wtUndo').onclick=()=>{if(busy||!T.hist.length||T.done)return;T.t=T.hist.pop();sel=-1;clearTip();
+$('wtUndo').onclick=()=>{landAll();if(busy||!T.hist.length||T.done)return;T.t=T.hist.pop();sel=-1;clearTip();
   // an undo after the extra tube came keeps it (the extra stays empty in older states)
   while(T.t.length<els.length)T.t.push('');
   render();save();buzz(6);msg('')};
-$('wtAdd').onclick=()=>{if(busy||T.extra||T.done)return;T.extra=true;T.t.push('');T.hist=T.hist.map(h=>h.concat(''));sel=-1;clearTip();build();save();buzz(10);msg('Et ekstra tomt rør.')};
-$('wtReset').onclick=()=>{if(busy)return;T.t=T.start.slice();T.hist=[];T.extra=false;T.moves=0;sel=-1;clearTip();build();save();buzz(10);msg('Samme brett fra start.')};
-$('wtHint').onclick=()=>{
+$('wtAdd').onclick=()=>{landAll();if(busy||T.extra||T.done)return;T.extra=true;T.t.push('');T.hist=T.hist.map(h=>h.concat(''));sel=-1;clearTip();build();save();buzz(10);msg('Et ekstra tomt rør.')};
+$('wtReset').onclick=()=>{landAll();if(busy)return;T.t=T.start.slice();T.hist=[];T.extra=false;T.moves=0;sel=-1;clearTip();build();save();buzz(10);msg('Samme brett fra start.')};
+$('wtHint').onclick=()=>{landAll();
   if(busy||!T||T.done)return;clearTip();
   if(sel>=0){els[sel].classList.remove('sel');sel=-1}
   T.hints++;save();
@@ -14334,7 +14435,7 @@ window.forgeWater={
     if(!T){T=load();if(!T){requestAnimationFrame(()=>fresh());return}}
     requestAnimationFrame(()=>{build();if(T.done)winCard()});
   },
-  hide(){clearTip();if(sel>=0){sel=-1}closeOv()},
+  hide(){landAll();clearTip();if(sel>=0){sel=-1}closeOv()},
   stat(){const n=Object.values(solved).reduce((a,b)=>a+b,0);return n?'Løst: '+n:''},
 };
 }
@@ -17221,16 +17322,20 @@ function board(){const nh=app.parentNode,el=nh.querySelector('#nhBoard'),idx=sho
 // logg: lagres av seg selv når en runde er ferdig eller avbrytes
 const LKEY='forge100.log';let LOG=[];try{const l=JSON.parse(localStorage.getItem(LKEY));if(Array.isArray(l))LOG=l.filter(x=>x&&x.id&&Array.isArray(x.p))}catch(e){}
 const putLog=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}};
-function log(done,idx){if(!S.players.length||!idx.length)return;const r=tally(idx);if(r.every(x=>x.m===idx.length))return;
-  S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,p:r.map(x=>({name:x.p.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}))};
-  if(old){if(S.logdel===S.rid)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
+// Bare den som er logget inn med Google på mobilen, føres med navn, likt som i TV-spillene. De andre telles som gjester. Eldre spill beholder navnene sine
+const MKEY='forge100.meg',ls1=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},inne=()=>ls1('forge.konto')?.u;
+const meg=()=>{const n=[ls1(MKEY),ls1('forge.live.navn')].filter(x=>typeof x==='string').map(x=>x.trim().toLowerCase());for(const x of n){const p=S.players.find(p=>p.name.trim().toLowerCase()===x);if(p)return p}};
+const hvemMeg=()=>inne()&&S.players.length&&!meg()?`<h2>Hvem av dere er du?</h2><p>Du er logget inn, så resultatet ditt kan lagres under «Tidligere spill». De andre blir bare talt.</p><div class="chips" role="group" aria-label="Hvem av dere er du?">${S.players.map(p=>`<button type="button" data-a="meg:${esc(p.name)}">${esc(p.name)}</button>`).join('')}</div>`:'';
+function log(done,idx){const jeg=inne()&&meg();if(!jeg||!idx.length)return;const r=tally(idx),x=r.find(x=>x.p===jeg);if(x.m===idx.length)return;
+  S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,gj:r.length-1,p:[{name:jeg.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}]};
+  if(old){if(S.logdel===S.rid||old.gj==null)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
 const names=()=>{const s=new Set(S.players.map(p=>p.name.toLowerCase())),o=[];for(const g of LOG)for(const x of g.p)if(!s.has(x.name.toLowerCase())){s.add(x.name.toLowerCase());o.push(x.name)}return o.slice(0,8)};
 const quick=()=>{const n=names();return n.length?`<div class="chips quick" role="group" aria-label="Har spilt før">${n.map(x=>`<button type="button" data-a="addn:${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:''};
-function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length>1&&x.k===1)k.w++}));
+function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length+(g.gj||0)>1&&x.k===1)k.w++}));
   const L=Object.values(P).filter(x=>x.q).sort((a,b)=>b.w-a.w||a.t/a.q-b.t/b.q);
   const D=t=>new Date(t).toLocaleString('nb-NO',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Tidligere spill</div>${LOG.length?`<h2 style="margin-top:0">Spillere</h2><table><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>Snitt per spørsmål</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.g}</td><td>${x.w}</td><td>${(x.t/x.q).toFixed(1).replace('.',',').replace('-','−')}</td></tr>`).join('')}</tbody></table><p class="note" style="text-align:left;margin-top:8px">Lavest snitt er best.</p>
-<h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
+<h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}${g.gj?`<div class="ln"><span></span><span>${g.gj} ${g.gj===1?'gjest':'gjester'} uten innlogging</span><span></span></div>`:''}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<p class="note">${inne()?'Nye spill lagres med resultatet ditt. De andre blir bare talt.':'Nye spill lagres bare når du er logget inn med Google på forsiden.'}</p><div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
 function result(){const r=tally(S.qs.map((_,i)=>i));
   const full=r.filter(x=>!x.m),plass=x=>1+full.filter(y=>y.t<x.t).length,bom=x=>Math.max(...S.qs.map((_,i)=>pts(x.p,i)||0));
   // sisteplassen er alltid én person: står flere likt, er det den med det største enkeltavviket
@@ -17241,9 +17346,9 @@ function result(){const r=tally(S.qs.map((_,i)=>i));
   // flere enn tre: sisteplassen får eget banner under pallen
   const ban=siste&&full.length>3?`<div class="finf"><strong>Finfin ${plass(siste)}. plass</strong><span><i class="dot" style="background:${COL[siste.p.c%8]}"></i><b>${esc(siste.p.name)}</b><em>${fmt(siste.t)} p</em></span></div>`:'';
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
-${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
+${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}${hvemMeg()}
 <h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<div class="far"><button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${ansTxt(Q(i))}</b></button>${iBtn(i)}</div>`).join('')}</div><div style="height:20px"></div>
-<div class="bar">${LOG.length?'<button class="sec" data-a="log">Tidligere spill</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
+<div class="bar${LOG.length?' tre':''}">${LOG.length?'<button class="sec" data-a="log">Tidligere spill</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
 color();let at=0;
 function render(top=true){WHY.close();if(S.phase==='result')log(true,S.qs.map((_,i)=>i));save();({setup,ask,reveal,result,log:logg,menu}[S.phase]||setup)();board();app.parentNode.classList.toggle('wide',!['ask','reveal'].includes(S.phase));if(top)app.scrollTo(0,0);at=Date.now();fit()}
 // dragbar kant på høyre side, og oppsett som får plass over tastaturet
@@ -17284,6 +17389,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='menu'){S.mback=S.phase;S.phase='menu'}if(a==='menuback'){S.phase=S.mback||'setup';if(S.dirty&&S.phase!=='setup')retune();S.dirty=0}
   if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
   if(a==='logdel'){if(!b.dataset.sure){b.dataset.sure=1;b.textContent='Trykk igjen for å slette';return}LOG=LOG.filter(x=>x.id!==v);if(S.rid===v)S.logdel=v;putLog();render(false);return}
+  if(a==='meg'){try{localStorage.setItem(MKEY,JSON.stringify(v))}catch(e){}render(false);return}
   if(a==='addn'){S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:v});color();render(false);return}
   if(a==='setup')S.phase='setup';if(a==='start')start();
   if(a==='swap'){seen();const q=draw1(pool());if(q){S.qs[S.i]=q;S.players.forEach(p=>{if(S.g[p.id])delete S.g[p.id][S.i]})}}
@@ -17639,6 +17745,7 @@ hub.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDef
 </script>
 <script>
 // ---- hub: about, and moving the progress to another phone (no account: a file or a code the player carries over) ----
+// Only shown where Google sign-in is not possible (the installed app, an old browser): the account script hides #omKopi.
 // The copy is every localStorage key that starts with forge, except forge.* (names and rooms of the TV games), gzipped as text.
 // Getting it in replaces what is here. It is written by the script in <head> after a reload, before any game can save over it.
 {
@@ -17697,13 +17804,14 @@ const til=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>(x%36).toSt
 const strom=(b,t)=>new Response(new Blob([b]).stream().pipeThrough(t));
 const svar=t=>{$('kontoSvar').textContent=t};
 const hub=()=>document.body.dataset.view=='hub'&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden&&o!=ov);
+const BILDE=/^https:\/\/lh\d\.googleusercontent\.com\/[\w\/=.-]{1,400}$/; // the same as in live/felles.js and the rules
 let A=les('forge.konto',null),valg=null,opptatt=null,sjekket=0,sist=0;
 
 // ---------- sign-in ----------
 async function tilGoogle(hva){
   const s=til(),n=til()+til(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)))].map(x=>x.toString(16).padStart(2,'0')).join('');
   sett('forge.konto.inn',{s,n,h,hva,t:Date.now()});
-  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:KLIENT,redirect_uri:location.origin+'/',response_type:'id_token',scope:'openid email',state:s,nonce:h,prompt:'select_account',...(hva=='slett'&&A?.e?{login_hint:A.e}:{})});
+  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:KLIENT,redirect_uri:location.origin+'/',response_type:'id_token',scope:'openid email profile',state:s,nonce:h,prompt:'select_account',...(A?.e?{login_hint:A.e}:{})});
 }
 async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error?.message||r.status);return d}
 async function tilbake(tekst){
@@ -17713,8 +17821,8 @@ async function tilbake(tekst){
   const t=p.get('id_token'),c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
   if(c.nonce!=inn.h||c.aud!=KLIENT)throw Error('nonce');
   const d=await post(`${ID}/v1/accounts:signInWithIdp?key=${API}`,{postBody:new URLSearchParams({id_token:t,providerId:'google.com',nonce:inn.n}).toString(),requestUri:location.origin,returnSecureToken:true,returnIdpCredential:false});
-  const ny={u:d.localId,e:c.email||'',k:d.idToken,r:d.refreshToken,x:Date.now()+(d.expiresIn-120)*1000};
-  if(inn.hva=='slett'){if(!A||ny.u!=A.u)throw Error('feil konto');A=ny;await kall('DELETE');await post(`${ID}/v1/accounts:delete?key=${API}`,{idToken:A.k});for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(null);return'Kontoen og kopien er slettet. Framgangen på denne telefonen er her fortsatt.'}
+  const ny={u:d.localId,e:c.email||'',b:BILDE.test(c.picture)?c.picture:'',k:d.idToken,r:d.refreshToken,x:Date.now()+(d.expiresIn-120)*1000};
+  if(inn.hva=='slett'){if(!A||ny.u!=A.u)throw Error('feil konto');A=ny;await kall('DELETE');for(const n of['soknad','medlem'])await db('DELETE',n+'/'+A.u).catch(e=>{if(!e.nei)throw e});sett('forge.konto.sokt',null);await post(`${ID}/v1/accounts:delete?key=${API}`,{idToken:A.k});for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(null);return'Kontoen og kopien er slettet. Framgangen på denne telefonen er her fortsatt.'}
   const b=les(K.base,null);
   if(b&&b.u!=ny.u){valg=ny;vis();return''}
   hvem(ny);return await synk(true);
@@ -17725,8 +17833,9 @@ const token=()=>A.x>Date.now()?A.k:venter??=(async()=>{const u=A.u,r=await fetch
   if(r.status==400||r.status==403){if(A?.u==u)hvem(null);throw Error('ute')}if(!r.ok)throw Error('token');const d=await r.json();if(A?.u!=u)throw Error('ute');sett('forge.konto',A={...A,k:d.id_token,r:d.refresh_token,x:Date.now()+(d.expires_in-120)*1000});return A.k})().finally(()=>venter=null);
 
 // ---------- the copy on the account ----------
-async function kall(m,sti='',b){
-  const s=b&&JSON.stringify(b),u=A.u,r=await fetch(`${DB_()}/lagring/${u}${sti}.json?auth=${await token()}${EMU?'&ns=forge':''}`,{method:m,body:s,keepalive:!!s&&s.length<6e4});
+const kall=(m,sti='',b)=>db(m,'lagring/'+A.u+sti,b);
+async function db(m,sti,b){
+  const s=b&&JSON.stringify(b),r=await fetch(`${DB_()}/${sti}.json?auth=${await token()}${EMU?'&ns=forge':''}`,{method:m,body:s,keepalive:!!s&&s.length<6e4});
   if(r.status==401||r.status==403)throw Object.assign(Error('nei'),{nei:1});if(!r.ok)throw Error('db '+r.status);return r.json();
 }
 const DB_=()=>EMU?'http://localhost:9000':DB;
@@ -17746,11 +17855,27 @@ async function skriv(m,t,f,enh){
 }
 const lagBasen=b=>{sett(K.base,b);localStorage.removeItem('forge.konto.paavei')};
 // spurt = the player asked, so always look at the account. bare = take the account as it is, nothing from this phone
-function synk(spurt,bare){return opptatt??=jobb(spurt,bare).finally(()=>opptatt=null)}
+// Only for the invited (stengt in the database): a new account asks once and saves when the owner has said yes. The rules enforce it, this only asks.
+// An account that saved before the site was closed puts itself on the list. Old rules answer no to stengt, which counts as open.
+let harLov='';
+async function lov(B){
+  if(harLov==A.u)return;const u=A.u,m=await db('GET','medlem/'+u).catch(e=>{if(!e.nei)throw e});
+  if(m?.av)throw Error('stengt ute');
+  if(!m?.t){
+    if(await db('GET','lagring/'+u+'/r')){await db('PUT','medlem/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}}).catch(e=>{if(!e.nei)throw e})}
+    else if(await db('GET','stengt').catch(e=>{if(!e.nei)throw e})===true){
+      if(B)return; // the copy was deleted from another phone, jobb says so
+      if(!await db('GET','soknad/'+u)){if(les('forge.konto.sokt',null)==u)throw Error('avslag');await db('PUT','soknad/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}});sett('forge.konto.sokt',u)}
+      throw Error('venter')}
+    else return}
+  harLov=u;sett('forge.konto.sokt',null);
+}
+function synk(spurt,bare){if(!opptatt){const v=setTimeout(()=>linje('lagrer'),400);opptatt=jobb(spurt,bare).then(r=>{clearTimeout(v);linje('ok');return r},e=>{clearTimeout(v);linje(e.message=='venter'?'venter':'feil');throw e}).finally(()=>opptatt=null)}return opptatt}
 async function jobb(spurt,bare){
   if(!A)return'';
   if(les(K.vent)){legg();return''}
   let B=les(K.base,null);if(B&&B.u!=A.u)B=null;
+  await lov(B);
   const her=samle(),L=bare?{}:her,e=merk(L,B?.b||{}),nye=Object.keys(e).length;
   if(B&&!nye&&!spurt&&Date.now()-sjekket<6e4)return'';
   // only this phone has news: write straight away, the rules say no if the account has moved on
@@ -17784,30 +17909,63 @@ document.addEventListener('visibilitychange',()=>setTimeout(stille,0));addEventL
 
 // ---------- the card ----------
 const kl=t=>new Date(t).toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
+// the line at the top of the menu: sign in, or whether everything is on the account
+let tilstand='lagrer';
+function linje(t){if(t)tilstand=t;const b=$('kontoBtn');if(A)b.dataset.st=tilstand;else delete b.dataset.st;
+  const i=$('brukerBtn');if(A)i.dataset.st=tilstand;else delete i.dataset.st;  $('kontoTxt').textContent=!A?'Logg inn og lagre framgangen':tilstand=='ok'?'Framgangen er lagret':tilstand=='venter'?'Venter på tilgang':tilstand=='feil'?'Ikke lagret ennå':'Lagrer …';i.setAttribute('aria-label',A?'Kontoen din. '+$('kontoTxt').textContent:$('kontoTxt').textContent)}
+// the picture lies on top of the person icon, so the icon is back if it can not be fetched
+function bilde(){const b=$('brukerBtn'),u=BILDE.test(A?.b)?A.b:'',g=b.querySelector('img'),k=$('kontoBilde');if((g?.src||'')==u&&(k.getAttribute('src')||'')==u)return;g?.remove();k.removeAttribute('src');if(!u)return;
+  const n=new Image();n.alt='';n.referrerPolicy='no-referrer';n.onerror=()=>n.remove();n.src=u;b.prepend(n);k.onerror=()=>k.removeAttribute('src');k.src=u}
 function vis(){
-  $('kontoUte').hidden=!!A||!!valg;$('kontoValg').hidden=!valg;$('kontoInne').hidden=!A||!!valg;$('kontoHvem').textContent=A?.e||'Google';
-  $('kontoBtn').textContent=A?'Google-konto':'Logg inn med Google';
+  bilde();$('kontoTvRad').hidden=!A?.b;$('kontoTv').checked=les('forge.live.bilde',true)!==false;$('kontoHentB').hidden=!A||!!A.b;
+  $('kontoUte').hidden=!!A||!!valg;$('kontoValg').hidden=!valg;$('kontoInne').hidden=$('kontoLagres2').hidden=!A||!!valg;$('kontoHvem').textContent=A?.e||'Google';
+  linje();
   if(A&&!valg&&!ov.hidden&&sist&&/^(Lagret kl.*)?$/.test($('kontoSvar').textContent))svar('Lagret kl. '+kl(sist)+'.');
 }
-const feil=e=>{const m=e?.message||'';return m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
+const feil=e=>{const m=e?.message||'';return m=='venter'?'Forespørselen om tilgang er sendt. Framgangen blir på telefonen, og lagres av seg selv når du er godkjent.':m=='avslag'?'Forespørselen om tilgang ble ikke godkjent. Framgangen er på telefonen som før.':m=='stengt ute'?'Denne kontoen har ikke lenger tilgang til å lagre. Framgangen er på telefonen som før.':m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
 const prov=async(t,f)=>{svar(t);try{const s=await f();if(s!=null)svar(s)}catch(e){vis();svar(feil(e))}};
-const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';ov.hidden=false;vis()},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
-$('kontoBtn').hidden=false;$('kontoBtn').onclick=aapne;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
-addEventListener('keydown',e=>{if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
+const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';ov.hidden=false;vis();eierSjekk();if(!A)fetch(`${DB_()}/stengt.json${EMU?'?ns=forge':''}`).then(r=>r.json()).then(x=>{$('kontoStengt').hidden=x!==true}).catch(()=>{})},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
+document.querySelector('#hub h1').after($('kontoBtn'));$('kontoLagres2').replaceWith(Object.assign($('kontoLagres').cloneNode(true),{id:'kontoLagres2',hidden:!A||!!valg})); // the same list before and after signing in
+$('kontoBtn').hidden=$('brukerBtn').hidden=false;$('kontoBtn').onclick=$('brukerBtn').onclick=aapne;$('omKopi').hidden=true;$('omSky').hidden=false;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!tilOv.hidden){e.stopImmediatePropagation();tilOv.hidden=true}else if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
 $('kontoInn').onclick=()=>prov('Åpner Google …',()=>tilGoogle('inn'));
+$('kontoHentB').onclick=()=>prov('Åpner Google …',()=>tilGoogle('inn'));$('kontoTv').onchange=e=>sett('forge.live.bilde',e.target.checked);
 $('kontoNaa').onclick=()=>prov('Lagrer …',()=>synk(true));
 $('kontoSlaa').onclick=()=>{const a=valg;valg=null;for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(a);prov('Lagrer …',()=>synk(true))};
 // only mine: the other player's progress leaves this phone, it is still on their account
 $('kontoBytt').onclick=()=>{const a=valg;prov('Henter …',async()=>{
-  A=a;try{await kall('GET','/r')}catch(e){A=null;throw e}
+  A=a;try{await kall('GET','/r');await lov()}catch(e){A=null;throw e}
   valg=null;for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(a);return synk(true,true)})};
-$('kontoUt').onclick=()=>prov('Lagrer først …',async()=>{try{await synk(true)}catch(e){}hvem(null);return'Du er logget ut. Framgangen er på telefonen fortsatt.'});
+$('kontoUt').onclick=()=>prov('Lagrer først …',async()=>{try{await synk(true)}catch(e){}hvem(null);sett('forge.konto.sokt',null);return'Du er logget ut. Framgangen er på telefonen fortsatt.'});
 $('kontoSlett').onclick=()=>{const b=$('kontoSlett');if(!b.classList.contains('sikker')){b.classList.add('sikker');b.textContent='Trykk en gang til for å slette';svar('Google spør deg én gang til hvem du er. Framgangen på denne telefonen blir ikke slettet.');return}prov('Åpner Google …',()=>tilGoogle('slett'))};
+
+// ---------- who may save and start TV games: only for the owner (eier in the database). The e-mail about a new request links to #tilgang ----------
+const tilOv=$('tilgangSetOv');let eier='';
+async function eierSjekk(){$('kontoTil').hidden=true;if(!A)return false;const u=A.u;
+  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=false;return true}catch(e){return false}}
+async function tilVis(){
+  const[so,me,st]=await Promise.all(['soknad','medlem','stengt'].map(x=>db('GET',x))),L=$('tilListe');L.textContent='';
+  const el=(t,tx,c)=>{const e=document.createElement(t);if(tx)e.textContent=tx;if(c)e.className=c;return e};
+  const gjor=(knapp,f)=>async()=>{for(const b of L.querySelectorAll('button'))b.disabled=true;$('tilSvar').textContent='';try{await f();await tilVis()}catch(e){await tilVis().catch(()=>{});$('tilSvar').textContent=e instanceof TypeError?'Ingen kontakt med nettet.':'Det gikk ikke. Prøv igjen.'}};
+  const rad=(x,...K)=>{const r=el('div','','tilr'),n=el('span',x.h=='tv'?x.n:x.e);n.append(el('small',(x.h=='tv'?`TV eller PC, kode ${x.k}`:'Google-konto')+' · '+new Date(x.t).toLocaleString('nb-NO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})));r.append(n);const kn=el('div','','row');for(const[t,f,c]of K){const b=el('button',t,c);b.type='button';b.onclick=gjor(b,f);kn.append(b)}if(K.length)r.append(kn);L.append(r)};
+  const liste=o=>Object.entries(o||{}).sort((a,b)=>b[1].t-a[1].t);
+  L.append(el('h3','Venter på svar'));if(!so)L.append(el('p','Ingen har spurt.'));
+  for(const[u,x]of liste(so))rad(x,['Avslå',()=>db('DELETE','soknad/'+u)],['Godkjenn',async()=>{const{t,...y}=x;await db('PUT','medlem/'+u,{...y,t:{'.sv':'timestamp'}});await db('DELETE','soknad/'+u)},'pri']);
+  const inne=liste(me).filter(x=>!x[1].av),ute=liste(me).filter(x=>x[1].av);
+  L.append(el('h3','Har tilgang'));if(!inne.length)L.append(el('p','Ingen ennå.'));
+  for(const[u,x]of inne)rad(x,...(u==eier?[]:[['Fjern',()=>db('PUT','medlem/'+u,{...x,av:true})]]));
+  if(ute.length){L.append(el('h3','Fjernet'));for(const[u,x]of ute){const{av,...y}=x;rad(x,['Gi tilgang',()=>db('PUT','medlem/'+u,y)])}}
+  const b=el('button',st===true?'Bare inviterte: på':'Bare inviterte: av',st===true?'pri':'');b.type='button';const br=el('div','','row');br.append(b);br.style.marginTop='18px';b.onclick=gjor(b,()=>st===true?db('DELETE','stengt'):db('PUT','stengt',true));
+  L.append(br,el('p',st===true?'Nye må godkjennes før de kan lagre eller starte TV-spill.':'Alle med lenken kan lagre og starte TV-spill.','liten'));
+}
+const tilApne=async()=>{if(!await eierSjekk()){aapne();svar(A?'Denne kontoen kan ikke godkjenne andre.':'Logg inn med kontoen din for å svare på forespørsler.');return}ov.hidden=true;$('tilSvar').textContent='';$('tilListe').textContent='Henter …';tilOv.hidden=false;try{await tilVis()}catch(e){$('tilListe').textContent='';$('tilSvar').textContent='Ingen kontakt med nettet.'}};
+$('kontoTil').onclick=tilApne;$('tilLukk').onclick=()=>{tilOv.hidden=true};tilOv.onclick=e=>{if(e.target==tilOv)tilOv.hidden=true};
+const tilLenke=()=>{if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}};addEventListener('hashchange',tilLenke);
 vis();
 const s=sessionStorage.getItem('forge.konto.svar');sessionStorage.removeItem('forge.konto.svar');
-if(s){aapne();prov('Logger inn …',()=>tilbake(s))}
+if(s){aapne();prov('Logger inn …',()=>tilbake(s)).then(()=>{if(A&&sessionStorage.getItem('forge.tilgang')){sessionStorage.removeItem('forge.tilgang');tilApne()}})}
 else{if(sessionStorage.getItem('forge.konto.vis')){sessionStorage.removeItem('forge.konto.vis');aapne();svar('Framgangen fra kontoen er hentet inn.')}
-  setTimeout(stille,600)}
+  setTimeout(stille,600);tilLenke()}
 }
 }
 
