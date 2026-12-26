@@ -40,7 +40,7 @@ const REGEL=[
 [/^forge(shapes\.fig|frost\.seen)$/,hver(maks)],[/^forgeassembly\.done$/,hver(hver(maks))],[/^forgechain\.fig$/,hver(felt({}))],
 [/^forgefrost\.best$/,hver(felt({st:hver(maks)}))],[/^forgefloor\.goals$/,hver(eller)],
 [/^forgefloor\.best$/,hver(felt({n:sum,w:sum}))],[/^forgecargo\.done$/,hver(felt({n:sum,s:sum}))],[/^forge(pairs|chain)\.done$/,hver((a,b,o,k)=>er(a)?felt({n:sum,b:minst})(a,b,o):sum(a,b,o))],
-[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
+[/^forgescratch\.ord$/,hver(sum)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
 [/^forgehammer\.day$/,best([x=>x.d,x=>x.q])],[/^forgemarch\.v1$/,best([x=>x.road,x=>x.lit,x=>x.best])]];
 const flettTekst=(k,a,b,o)=>{
   if(k=='forgegames.hjelp')return alle(a.split(','),b.split(',')).filter(Boolean).join(',');
@@ -1443,6 +1443,56 @@ body:not([data-view=frost])>#fz{display:none}
 .fzmore[hidden]{display:none}
 #fzBuild.lead [data-f=bolt]{border-color:var(--ember);background:#33260a}
 .tile .pic.fzpic{background:#1c2228}
+/* ---- ForgeScratch (scrape letters free, fill the crossword) ---- */
+body:not([data-view=scratch])>#sk{display:none}
+#sk{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#sk>*{width:var(--pw)}
+#sk header{gap:8px}
+#sk h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px;margin-right:auto}
+#sk h1.home b{letter-spacing:.04em}
+#sk h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.skbar{align-items:baseline}
+#skMode{color:var(--ember);font-weight:600}
+.skq{margin-left:auto;font-size:13px;color:var(--mute)}
+.skq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
+.skstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.skstage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.skmsg{margin:0;height:22px;text-align:center;font-size:15px;line-height:22px;color:var(--ink);white-space:nowrap;transition:opacity var(--motion-base) var(--ease)}
+.skmsg.off{opacity:0}
+.skmsg b{color:var(--ember)}
+#sk .bottom{flex:none;min-height:0;display:grid;gap:6px}
+.sktools{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sktools button:disabled{opacity:.35}
+#skAll.now{background:var(--ember);border-color:var(--ember);color:#1a0d04}
+#skBookBtn{margin:0 -8px}
+.skstars{display:flex;gap:4px;margin:0 0 12px}
+.skstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
+.skstars svg.on{fill:var(--ember)}
+#skEndOv .card,#skSetOv .card{max-height:calc(100dvh - 32px);overflow:auto}
+.skwords{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 16px;max-height:132px;overflow:auto;overscroll-behavior:contain}
+.skwords span{padding:4px 9px;border-radius:7px;background:#2a2a29;font-size:14px;line-height:1.3}
+.skwords .ny{background:var(--ember);color:#1a0d04;font-weight:600}
+.skrad{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;border-top:1px solid #2b2b2a;border-bottom:1px solid #2b2b2a;margin:0 0 6px}
+.skseg{display:flex;padding:3px;border-radius:12px;background:#0d0d0d}
+.skseg button{height:44px;padding:0 13px;border:0;border-radius:9px;background:none;color:var(--mute);font-size:14px;font-weight:600}
+.skseg button[aria-pressed=true]{background:var(--ember);color:#1a0d04}
+#skSetOv .skhelp{margin:0 0 14px;font-size:14px;min-height:2.8em}
+#skEndOv .row button:not([data-home]){flex-basis:120px}
+.card.skbook{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
+.skbook p b{color:var(--ember)}
+.skscroll{overflow:auto;overscroll-behavior:contain;min-height:0;margin:0 0 14px}
+.skscroll details{border-top:1px solid #2b2b2a}
+.skscroll summary{display:grid;grid-template-columns:1fr auto 14px;align-items:center;gap:4px 12px;min-height:56px;list-style:none;cursor:pointer;font-weight:600}
+.skscroll summary::-webkit-details-marker{display:none}
+.skscroll summary::after{content:"";grid-area:1/3;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(135deg)}
+.skscroll [open]>summary::after{transform:rotate(-45deg)}
+.skscroll summary em{font:700 18px/1 "Big Shoulders Display",sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.skscroll summary i{grid-column:1/3;height:4px;border-radius:2px;background:#333;overflow:hidden}
+.skscroll summary i::after{content:"";display:block;height:100%;width:var(--p);background:var(--ember)}
+.skscroll details p{margin:0 0 14px;font-size:15px;line-height:1.6;color:var(--ink)}
+.tile .pic.skpic{background:#0c0c0c}
+/* ---- /ForgeScratch ---- */
+
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
 body:not([data-view=water])>#wt{display:none}
 #wt{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1721,6 +1771,10 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic fzpic" id="picFrost"></span>
       <span><h2>Forge<b>Frost</b></h2><p>Tårnforsvar. Sett smidde våpen langs veien og smelt isen før den slukker essa.</p><span class="st" id="stFrost"></span></span>
     </button>
+    <button type="button" class="tile" data-go="scratch" data-v="1.144" data-kat="hjerne">
+      <span class="pic skpic" id="picScratch"></span>
+      <span><h2>Forge<b>Scratch</b></h2><p>Skrap fram bokstaver, og fyll ord i kryssordet.</p><span class="st" id="stScratch"></span></span>
+    </button>
     <button type="button" class="tile" data-go="hammer" data-v="1.125" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd og sjakkbrikker.</p><span class="st" id="stHammer"></span></span>
@@ -1746,7 +1800,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.143 · 26.12.2026 11:36</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.144 · 26.12.2026 11:37</p>
 
   <button type="button" class="omknapp" id="kontoBtn" hidden>Logg inn med Google</button>
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
@@ -2932,6 +2986,62 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 </div>
 <!-- /ForgeFrost -->
 
+<!-- ForgeScratch -->
+<section id="sk" aria-label="ForgeScratch">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Scratch</b></span></h1>
+    <button type="button" class="gear" id="skBookBtn" aria-label="Ordsamlingen din"><svg viewBox="0 0 24 24"><path d="M12 6c-2-1.500-5-2-9-2v14c4 0 7 .5 9 2 2-1.500 5-2 9-2V4c-4 0-7 .5-9 2zM12 6v14"/></svg></button>
+    <button type="button" class="gear" id="skSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar skbar"><span id="skMode"></span><span class="skq">Hele ord<b id="skN">0</b></span></div>
+  <div class="skstage" id="skStage" role="application" aria-label="Platen med bokstaver og kryssord"><canvas id="skCv"></canvas></div>
+  <div class="bottom">
+    <p class="skmsg off" id="skMsg" aria-live="polite"></p>
+    <div class="tools sktools">
+      <button type="button" id="skShow"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 5 5"/></svg>Vis ruter</button>
+      <button type="button" id="skAll"><svg viewBox="0 0 24 24"><path d="m14 4 6 6-3 3-6-6zM12.500 8.500 4 17v3h3l8.500-8.500"/></svg><span id="skAllT">Skrap alt</span></button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="skSetOv" data-hjelp="scratch" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="skVib">Vibrasjon<input type="checkbox" class="sw" id="skVib" checked></label>
+    <label class="set" for="skAuto">Skrap kryssordet for meg<input type="checkbox" class="sw" id="skAuto"></label>
+    <div class="skrad"><span>Bokstaver</span><div class="skseg" id="skSeg"><button type="button" data-m="0">Tilfeldig</button><button type="button" data-m="1">Velg selv</button></div></div>
+    <p class="skhelp" id="skHelp"></p>
+    <div class="row">
+      <button type="button" id="skNew">Ny plate</button>
+      <button type="button" class="pri" id="skSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="skEndOv" hidden>
+  <div class="card">
+    <h2 class="won" id="skEndTitle"></h2>
+    <p id="skEndText"></p>
+    <div class="skstars" id="skStars" role="img"></div>
+    <div class="skwords" id="skWords"></div>
+    <div class="big" id="skStats"></div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="skNext">Ny plate</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="skBookSetOv" hidden>
+  <div class="card skbook">
+    <h2>Ordsamlingen</h2>
+    <p id="skBookText"></p>
+    <div class="skscroll" id="skBook"></div>
+    <div class="row"><button type="button" class="pri" id="skBookDone">Ferdig</button></div>
+  </div>
+</div>
+<!-- /ForgeScratch -->
+
 <section id="wt" aria-label="ForgeWater">
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Water</b></span></h1>
@@ -3168,12 +3278,13 @@ const LYD={
   terning(){for(let i=0;i<9;i++){const t=i*.032+Math.random()*.03;tone(700+Math.random()*700,t,.035,.1*(1-i*.07),'triangle');sus(t,.02,2600,1,.12*(1-i*.07))}},
   hell(){sus(0,.34,520,2.4,.17,1250,.05);for(let i=0;i<5;i++)tone(380+i*75+Math.random()*60,.03+i*.055,.05,.05,'sine',560+i*95)},
   mal(){tone(620+Math.random()*160,0,.05,.09,'sine',820)},
+  skrap(){sus(0,.09,3300+Math.random()*1500,1.1,.13,2300,.012)},
   vinn(){[0,2,3,5].forEach((k,i)=>metall(SKALA[k],i*.11,.7,.14));[0,2,3].forEach(k=>metall(SKALA[k],.5,1.3,.08))},
   tap(){[392,330,262].forEach((f,i)=>tone(f,i*.16,.32,.13,'triangle'))},
 };
 // how much each sound is lifted, so taps are heard on a phone speaker and the big moments still stand out (measured, tools/test/lyd.js)
-const LOFT={tick:8.8,loft:8.1,legg:3.6,kryss:12.4,snu:11.7,ambolt:2.9,rydd:1.6,smell:2.8,fant:2.0,ferdig:1.8,feil:1.9,nei:5.7,kort:7.1,bunke:3.4,terning:3.1,hell:3.3,mal:5.2,vinn:1.7,tap:2.3};let kraft=1;
-const RO={tick:28,mal:45,kryss:28,loft:40}; // fast repeats of these are thinned out
+const LOFT={skrap:6,tick:8.8,loft:8.1,legg:3.6,kryss:12.4,snu:11.7,ambolt:2.9,rydd:1.6,smell:2.8,fant:2.0,ferdig:1.8,feil:1.9,nei:5.7,kort:7.1,bunke:3.4,terning:3.1,hell:3.3,mal:5.2,vinn:1.7,tap:2.3};let kraft=1;
+const RO={skrap:42,tick:28,mal:45,kryss:28,loft:40}; // fast repeats of these are thinned out
 function play(k,n){
   if(!LYD[k]||!on()||document.hidden)return;
   const no=performance.now();if(no-(sist[k]||-1e9)<(RO[k]||12))return;sist[k]=no;
@@ -13597,6 +13708,304 @@ window.forgeFrost={
 }
 </script>
 <script>
+// ---- ForgeScratch: the plate of words (no drawing here, runs in node too) ----
+// WORDS: [category, words]. A plate is a crossword of N x N; the player gets 18 letters and scrapes away every one of them.
+// mode 0: all 18 are hidden and drawn by chance. mode 1: 13 are hidden, and the player picks the last 5 from the crossword.
+const FSC=(()=>{
+const WORDS=[
+  ['Dyr','katt hund hest sau geit gris elg rev ulv bjørn gaupe jerv hare mus rotte ekorn piggsvin grevling bever oter mår røyskatt rein hjort rådyr kanin hamster løve tiger sjiraff sebra elefant neshorn flodhest ape gorilla kenguru koala panda kamel esel lama bison hval delfin sel hvalross hai torsk laks sild makrell ørret gjedde abbor steinbit krabbe hummer reke blekksprut ørn hauk falk ugle spurv meis kråke skjære ravn måke svane and gås høne hane kylling kalkun due svale stork pingvin papegøye struts maur bie veps humle flue mygg edderkopp bille marihøne snegle meitemark frosk padde orm hoggorm øgle skilpadde krokodille larve sommerfugl lemen føll kalv lam valp isbjørn trane trost flått'],
+  ['Mat','brød ost melk smør egg skinke skrei pølse kjøtt kake vaffel lefse lapper grøt suppe pizza pasta ris taco salat potet gulrot løk purre tomat agurk paprika brokkoli blomkål kål erter bønner mais sopp eple pære banan appelsin sitron drue plomme kirsebær jordbær bringebær blåbær tyttebær multe rips solbær melon ananas mango kiwi fersken nøtt mandel rosin honning syltetøy sukker salt pepper kanel vanilje karri hvitløk dill persille sennep ketchup majones saft vann kaffe kakao juice brus sjokolade godteri lakris karamell bolle rundstykke knekkebrød kringle vafler fårikål lutefisk rakfisk klippfisk brunost pinnekjøtt ribbe lapskaus pannekake omelett yoghurt rømme fløte mel gjær deig sirup marsipan pepperkake'],
+  ['Natur','fjell skog foss elv bekk innsjø tjern myr hav fjord strand holme skjær dal bre stein sand grus jord leire gress mose lyng bregne tre gran furu bjørk eik ask osp rogn selje hassel lønn bark kvist gren blad rot stamme stubbe kongle frø blomst rose tulipan løvetann hvitveis blåklokke kløver tistel nesle regn snø hagl sludd vind storm orkan torden lyn regnbue sky sol måne stjerne tåke rim istapp vår sommer høst vinter natt dag morgen kveld flo fjære bølge skygge klima vulkan ørken jungel savanne planet komet nordlys kyst kilde hule grotte kløft topp eng åker hei vidde fonn skred tørke flom varme kulde rav krystall'],
+  ['Smia','smie ambolt hammer tang esse kull glo flamme gnist belg stål jern kobber messing bronse sølv gull sink tinn bly nikkel nagle spiker skrue mutter bolt skive kjetting lenke krok lås nøkkel hengsel beslag plog ljå øks sag fil bor drill meisel hoggjern høvel tvinge vater tommestokk avbiter målebånd sandpapir lim lodding sveising støping form digel barre malm slagg rust sverd skjold spyd pil bue hjelm rustning hestesko slegge spett spade hakke rive trillebår stige verktøy verksted benk smed lærling svenn mester forkle hanske støv sot røyk plate rør tråd fjær gjenge pakning'],
+  ['Hjemme','hus hytte leilighet slott dør vindu tak gulv vegg trapp loft kjeller kjøkken stue soverom bad gang garasje balkong veranda hage gjerde port stol bord sofa seng skap hylle skuff kommode lampe teppe gardin pute dyne laken speil bilde klokke vase stearinlys peis ovn komfyr kjøleskap fryser mikser støvsuger kost bøtte klut såpe gryte panne kjele tallerken kopp krus glass mugge kniv gaffel skje øse visp sleiv brett duk serviett kurv boks flaske kran vask dusj badekar håndkle toalett tannbørste kam børste saks nål knapp telefon datamaskin skjerm radio batteri ledning nøkkelring postkasse søppel'],
+  ['Kropp og klær','hode hår øye øre nese munn leppe tann tunge kinn hake skjegg hals skulder arm albue hånd finger tommel negl bryst mage rygg hofte lår kne legg ankel fot hæl hud blod hjerte lunge lever nyre hjerne muskel skjelett ribbein genser skjorte bluse bukse shorts skjørt kjole jakke frakk kåpe dress vest slips sløyfe belte sokk strømpe truse sko støvel sandal tøffel lue hatt caps skjerf vott votter hansker briller ring kjede øredobb armbånd veske lomme glidelås krage erme kappe bunad pysjamas badedrakt regnjakke ullgenser joggesko parykk krone maske'],
+  ['Reise','bil buss tog trikk bane fly helikopter båt ferge skip kano kajakk robåt seilbåt ubåt motor sykkel moped scooter lastebil traktor taxi ambulanse brannbil politibil rakett ballong slede vogn hjul ratt brems gir pedal sete panser bensin vei bro tunnel skilt trafikklys fortau stasjon havn brygge flyplass perrong spor billett pass koffert sekk kart kompass telt sovepose ferie hotell reise tur sti anker ror seil åre mast flåte fyr passasjer sjåfør pilot kaptein matros konduktør norge sverige danmark finland island oslo bergen trondheim tromsø stavanger molde paris london roma berlin afrika asia europa verden grense bagasje tårn torg'],
+  ['Lek og sport','ball fotball håndball volleyball tennis golf hockey ski skøyter skisprung slalom langrenn skiskyting snøbrett aking svømming stuping løping hopp kast bryting boksing judo karate turning dans ballett yoga ridning sykling seiling roing padling fiske jakt klatring mål nett lag trener dommer fløyte pokal medalje premie kamp finale rekord start seier tap uavgjort omgang pause heiagjeng sjakk ludo yatzy kabal kort terning brikke puslespill gåte leke dukke bamse robot klosser lego drage huske sklie sandkasse trampoline tråkkebil hoppetau gjemsel sisten snømann snøball akebrett kjelke stafett svømmetur skistav skisko puck kølle racket'],
+  ['Skole og kunst','skole klasse lærer elev bok hefte penn blyant viskelær linjal passer papir tavle kritt pult time friminutt lekse prøve norsk engelsk matte regning historie musikk kunst bibliotek roman dikt eventyr sang vise sagn tegneserie avis brev ord bokstav vokal setning side forfatter maler maling pensel lerret farge rød blå gul grønn svart hvit brun rosa lilla oransje grå tegning skisse statue skulptur teater scene skuespill film kino kamera foto gitar piano fiolin trompet tromme trekkspill bass harpe orgel kor orkester konsert melodi rytme note takt tall null tusen sum pluss minus sirkel trekant firkant kube vitenskap forsøk lupe magnet kryssord ordbok'],
+  ['Folk og fest','mor far bror søster bestemor bestefar onkel tante fetter kusine baby barn venn nabo gjest familie navn lege sykepleier tannlege politi brannmann bonde baker kokk frisør snekker rørlegger murer elektriker sjømann fisker dronning konge prins prinsesse ridder troll nisse heks huldra kjempe dverg trollmann spøkelse pirat skatt klovn sirkus tivoli jul påske pinse nyttår bursdag bryllup dåp fest gave pakke lys flagg korps tale skål latter smil klem kyss glede lykke drøm vits juletre kalender engel krybbe fyrverkeri fakkel bål invitasjon ønske håp fred vennskap mot styrke tapper snill modig glad rask sterk klok'],
+].map(([k,w])=>[k,w.split(' ')]);
+const N=11,CAT={},ALL=[];WORDS.forEach(([,l],k)=>l.forEach(w=>{CAT[w]=k;ALL.push(w)}));
+const MODES=[{n:'Tilfeldig',hid:18,pick:0},{n:'Velg selv',hid:13,pick:5}];
+const rng=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const mix=(a,R)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const cells=w=>[...w.w].map((_,i)=>w.y*N+w.x+i*(w.d?N:1));
+// how many letters the word shares with the grid, or -1 when it cannot lie there (it may cross words, never grow out of one)
+function fits(g,w,x,y,d){
+  const at=(a,b)=>a<0||b<0||a>=N||b>=N?'':g[b*N+a],dx=d?0:1,dy=d?1:0,n=w.length;
+  if(x<0||y<0||x+dx*(n-1)>=N||y+dy*(n-1)>=N||at(x-dx,y-dy)||at(x+dx*n,y+dy*n))return-1;
+  let c=0;
+  for(let i=0;i<n;i++){const a=x+dx*i,b=y+dy*i,q=at(a,b);if(q){if(q!=w[i]||i&&at(a-dx,b-dy))return-1;c++}else if(at(a+dy,b+dx)||at(a-dy,b-dx))return-1}
+  return c==n?-1:c;
+}
+function lay(R){
+  const g=Array(N*N).fill(''),out=[];
+  const put=(w,x,y,d)=>{for(let i=0;i<w.length;i++)g[(y+(d?i:0))*N+x+(d?0:i)]=w[i];out.push({w,x,y,d})};
+  const pool=mix(ALL,R).slice(0,240).sort((a,b)=>(b.length+R()*4)-(a.length+R()*4));
+  const f=pool.shift(),d0=R()<.5?1:0,a=(N-f.length)>>1,b=2+(R()*7|0);d0?put(f,b,a,1):put(f,a,b,0);
+  // long words first, then the short ones once more to fill the holes
+  for(const w of pool.concat(mix(ALL.filter(w=>w.length<6),R))){
+    if(out.some(o=>o.w==w))continue;
+    let best=0,bp=null;
+    for(let i=0;i<w.length;i++)for(let p=0;p<N*N;p++)if(g[p]==w[i])for(const d of[0,1]){const x=p%N-(d?0:i),y=(p/N|0)-(d?i:0),c=fits(g,w,x,y,d);if(c>0&&c+R()*.5>best){best=c+R()*.5;bp=[x,y,d]}}
+    if(bp)put(w,...bp);
+  }
+  return{g,words:out};
+}
+const bit=c=>1<<(c=='æ'?26:c=='ø'?27:c=='å'?28:c.charCodeAt(0)-97);
+const mask=w=>[...w].reduce((m,c)=>m|bit(c),0);
+const whole=(words,letters)=>{const h=mask(letters.join(''));return words.filter(w=>!(mask(w.w)&~h))};
+// the most words the picks can give, and one set of letters that does it
+function best(words,has,left,n){
+  const m=words.map(w=>mask(w.w)),b=left.map(bit);let top=-1,set=0;
+  (function go(i,k,h,s){if(!k||i==b.length){let c=0;for(const q of m)if(!(q&~h))c++;if(c>top){top=c;set=s}return}if(b.length-i>k)go(i+1,k,h,s);go(i+1,k-1,h|b[i],s|1<<i)})(0,Math.min(n,left.length),mask(has.join('')),0);
+  return{n:top,set:left.filter((_,i)=>set>>i&1)};
+}
+function make(mode,seed){
+  const R=rng(seed),M=MODES[mode];let p=null;
+  for(let t=0;t<5;t++){const q=lay(R);if(!p||q.words.length>p.words.length)p=q}
+  const used=[...new Set(p.g.filter(Boolean))],rest=[...'abcdefghijklmnoprstuvyæøå'].filter(c=>!used.includes(c));let L;
+  // a few letters that are not on the plate at all, as in any draw; a plate always gives at least three words
+  for(let t=0;t<200;t++){const off=M.pick?1:Math.min(rest.length,Math.max(0,M.hid-used.length+3+(R()*3|0)));L=mix(mix(used,R).slice(0,M.hid-off).concat(mix(rest,R).slice(0,off)),R);if(L.length<M.hid)L=mix(L.concat(mix(rest.filter(c=>!L.includes(c)),R).slice(0,M.hid-L.length)),R);if(M.pick||whole(p.words,L).length>=3)break}
+  const out={m:mode,g:p.g.map(c=>c||'.').join(''),words:p.words,L};
+  if(M.pick)out.best=best(p.words,L,used.filter(c=>!L.includes(c)),M.pick);
+  return out;
+}
+const stars=(s,n)=>s.m?n>=s.best.n?3:n>=s.best.n-1?2:1:n>=10?3:n>=6?2:1;
+return{WORDS,N,CAT,ALL,MODES,cells,fits,make,whole,best,stars};
+})();
+// ---- ForgeScratch: the view ----
+// Glue: window.forgeScratch {show,hide,stat}; keys forgescratch.v1 (the plate), .ord {word:times}, .done {mode:{n,b}}, .mode, .auto; shared forgeduko.vib
+// Three pictures on top of each other: base (bare metal with the letters), coat (what is scraped away), and the live marks.
+if(document.getElementById('sk')){
+const $=id=>document.getElementById(id),X=FSC,N=X.N,TAU=Math.PI*2,M=window.MOTION||{fast:120,base:200,slow:300};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const obj=(k,d)=>{try{const v=JSON.parse(ls.get(k,'null'));return v&&typeof v=='object'?v:d}catch(e){return d}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const play=(k,n)=>window.forgeSound?.play(k,n);
+window.forgeHelp?.add('scratch',['forgescratch.v1'],'Skrap fram bokstavene dine, og se hvor mange hele ord det blir.',['<b>Skrap</b> med fingeren over de 18 feltene øverst.','Skrap så de samme bokstavene i <b>kryssordet</b>. De andre sitter fast.','Et ord er helt når alle bokstavene er skrapt fram. Det havner i <b>ordsamlingen</b>.','<b>Vis ruter</b> viser hva du kan skrape. <b>Skrap alt</b> gjør resten for deg.','Med <b>Velg selv</b> i innstillingene velger du de fem siste bokstavene.']);
+const stage=$('skStage'),cv=$('skCv'),cx=cv.getContext('2d');
+const mk=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,w);c.height=Math.max(1,h);return c};
+let base=mk(1,1),coat=mk(1,1),W=0,H=0,P=1,u=30,gx=0,gy=0,s=36,sx=0,sy=0,raf=0,msgT=0,tipT=-1e9,running=0,endT=0;
+// S={m,g,words,L,best,open:[18],cut:[121],done,neu:[words]}; ids 0..17 are the letters on top, 100+p a cell in the crossword
+let S=null,sel=[],bits=new Map(),fade=new Map(),chips=[],flash=[],raw=null;
+const PICK=()=>X.MODES[S.m].pick,HID=()=>X.MODES[S.m].hid,mode=()=>+ls.get('forgescratch.mode',0)?1:0,auto=()=>ls.get('forgescratch.auto','0')==='1';
+const save=()=>{if(S)ls.set('forgescratch.v1',JSON.stringify(S))};
+function load(){const v=obj('forgescratch.v1',null);return v&&X.MODES[v.m]&&typeof v.g=='string'&&v.g.length==N*N&&Array.isArray(v.words)&&Array.isArray(v.L)&&Array.isArray(v.open)&&Array.isArray(v.cut)&&(!v.m||v.best)?v:null}
+function fresh(){const g=X.make(mode(),Math.random()*1e9|0);S={...g,open:Array(18).fill(0),cut:Array(N*N).fill(0),done:false,neu:[]};begin();save();say(S.m?'Skrap fram 13 bokstaver. Så velger du 5 selv.':'Skrap fram bokstavene dine.',1)}
+function begin(){sel=[];bits.clear();fade.clear();chips=[];flash=[];running=0;clearTimeout(endT);raw=null;['skEndOv','skSetOv','skBookSetOv'].forEach(i=>$(i).hidden=true);resize();hud();wake()}
+
+// ---------- what can be scraped ----------
+const has=()=>new Set(S.L.filter((c,i)=>S.open[i]));
+const picking=()=>PICK()&&S.L.length<18&&S.open.slice(0,HID()).every(Boolean);
+const letter=id=>id<100?S.L[id]:S.g[id-100];
+const isOpen=id=>id<100?S.open[id]:S.cut[id-100];
+const can=(id,h=has())=>!isOpen(id)&&(id<100?id<S.L.length:S.g[id-100]!='.'&&h.has(S.g[id-100]));
+const left=()=>{const h=has(),o=[];for(let i=0;i<S.L.length;i++)if(can(i,h))o.push(i);for(let p=0;p<N*N;p++)if(can(100+p,h))o.push(100+p);return o};
+const wholeNow=()=>S.words.filter(w=>X.cells(w).every(p=>S.cut[p]));
+const box=id=>id<100?[sx+id%9*s,sy+(id/9|0)*s,s]:[gx+(id-100)%N*u,gy+((id-100)/N|0)*u,u];
+function hit(x,y){
+  if(y<sy+2*s+(gy-sy-2*s)/2){const a=Math.floor((x-sx)/s),b=Math.floor((y-sy)/s);return a>=0&&a<9&&b>=0&&b<2?b*9+a:-1}
+  const a=Math.floor((x-gx)/u),b=Math.floor((y-gy)/u);return a>=0&&b>=0&&a<N&&b<N&&S.g[b*N+a]!='.'?100+b*N+a:-1}
+
+// ---------- drawing the plate ----------
+const FONT='"Big Shoulders Display",sans-serif';
+const rr=(g,x,y,w,h,r)=>{g.beginPath();g.roundRect(x,y,w,h,r)};
+const rnd=n=>{const t=Math.sin(n*127.1+311.7)*43758.5453;return t-Math.floor(t)};
+function resize(){
+  const r=stage.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);
+  const pad=9;u=Math.floor(Math.min((W-2*pad)/N,(H-3*pad-6)/(N+2*N/9))*4)/4;s=u*N/9;gx=(W-u*N)/2;const h=2*s+u*N+pad+6;sy=Math.max(pad,(H-h)/2);sx=gx;gy=sy+2*s+pad+6;
+  for(const c of[cv,base,coat]){c.width=Math.round(W*P);c.height=Math.round(H*P)}
+  bits.clear();fade.clear();paint();
+}
+function brushed(g,x,y,w,h,n,a){g.save();g.beginPath();g.rect(x,y,w,h);g.clip();for(let i=0;i<n;i++){const v=Math.random();g.strokeStyle=v<.5?`rgba(255,240,215,${a*Math.random()})`:`rgba(0,0,0,${a*1.7*Math.random()})`;g.lineWidth=.35+Math.random()*.8;const yy=y+Math.random()*h,xx=x+Math.random()*w-w*.2,l=w*(.08+Math.random()*.5);g.beginPath();g.moveTo(xx,yy);g.lineTo(xx+l,yy+Math.random()*.8-.4);g.stroke()}g.restore()}
+function rivet(g,x,y,r){const q=g.createRadialGradient(x-r*.35,y-r*.4,r*.1,x,y,r);q.addColorStop(0,'#fff0c4');q.addColorStop(.35,'#c99a3c');q.addColorStop(1,'#4c330d');g.fillStyle='#000a';g.beginPath();g.arc(x+.6,y+1.3,r*1.16,0,TAU);g.fill();g.fillStyle=q;g.beginPath();g.arc(x,y,r,0,TAU);g.fill()}
+function glyph(g,c,x,y,z,col,dy=0){g.font=`800 ${z}px ${FONT}`;g.textAlign='center';g.textBaseline='alphabetic';g.fillStyle=col;g.fillText(c.toUpperCase(),x,y+z*.36+dy)}
+// the bare face under the coat: ivory metal, or glowing gold when the word is whole
+function face(g,x,y,z,c,hot,dead){
+  const i=z*.035,r=z*.13,q=g.createLinearGradient(x,y,x+z*.35,y+z);
+  if(hot){q.addColorStop(0,'#FFE27A');q.addColorStop(.45,'#FBB414');q.addColorStop(1,'#E07A00')}else if(dead){q.addColorStop(0,'#6b665c');q.addColorStop(1,'#514d45')}else{q.addColorStop(0,'#FBF3DD');q.addColorStop(.5,'#E3D6B4');q.addColorStop(1,'#C4B388')}
+  g.fillStyle='#070605';rr(g,x+i*.4,y+i*.4,z-i*.8,z-i*.8,r);g.fill();g.fillStyle=q;rr(g,x+i,y+i,z-2*i,z-2*i,r);g.fill();
+  g.save();g.clip();g.lineWidth=.6;for(let k=0;k<5;k++){const a=y+z*rnd(x+k*3.1+y);g.strokeStyle=k%2?'#ffffff38':'#5a3d0c26';g.beginPath();g.moveTo(x,a+z*.22);g.lineTo(x+z,a-z*.22);g.stroke()}g.restore();
+  g.strokeStyle=hot?'#fff3c0':dead?'#8b857866':'#fffbeeb0';g.lineWidth=Math.max(.7,z*.03);g.beginPath();g.moveTo(x+i+r,y+i+.7);g.lineTo(x+z-i-r,y+i+.7);g.stroke();
+  glyph(g,c,x+z/2,y+z/2,z*.76,hot?'#fff2b480':dead?'#8b857855':'#ffffffb8',Math.max(.7,z*.03));glyph(g,c,x+z/2,y+z/2,z*.76,hot?'#2a1200':dead?'#23211d':'#19140b');
+}
+// forge scale with a small anvil: the coat over a hidden letter
+const ANV=new Path2D('M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43 52C30 51 17 45 9.8 37.300Z');
+function scale(g,x,y,z){
+  const i=z*.035,r=z*.13,q=g.createLinearGradient(x,y,x+z,y+z);q.addColorStop(0,'#8a5a34');q.addColorStop(.42,'#5d3a22');q.addColorStop(.58,'#7a4a28');q.addColorStop(1,'#3c2415');
+  g.save();rr(g,x+i,y+i,z-2*i,z-2*i,r);g.fillStyle=q;g.fill();g.clip();
+  for(let k=0;k<26;k++){const v=Math.random(),a=x+Math.random()*z,b=y+Math.random()*z,o=z*(.02+Math.random()*.1);g.fillStyle=v<.34?'#c9722b40':v<.6?'#e2a05a2b':'#1a0e0750';g.beginPath();g.ellipse(a,b,o*1.5,o,Math.random()*3,0,TAU);g.fill()}
+  g.save();g.translate(x+z*.5,y+z*.5);g.scale(z*.0068,z*.0068);g.translate(-48,-51);g.save();g.translate(0,3);g.fillStyle='#ffc07a30';g.fill(ANV);g.restore();g.fillStyle='#1c0f07b0';g.fill(ANV);g.restore();
+  g.lineWidth=z*.05;g.strokeStyle='#ffcf9a40';g.beginPath();g.moveTo(x+i+r,y+i);g.lineTo(x+z-r,y+i);g.stroke();g.strokeStyle='#0008';g.beginPath();g.moveTo(x+i+r,y+z-i);g.lineTo(x+z-r,y+z-i);g.stroke();g.restore();
+}
+// blued steel with the letter struck into it: the coat over the crossword
+function steel(g,x,y,z,c,n){
+  const i=z*.035,r=z*.13,v=rnd(n)*10-5|0,q=g.createLinearGradient(x,y,x+z*.3,y+z),k=(a,b,d)=>`rgb(${a+v},${b+v},${d+v})`;q.addColorStop(0,k(98,108,118));q.addColorStop(.5,k(70,78,87));q.addColorStop(1,k(48,54,61));
+  g.fillStyle=q;rr(g,x+i,y+i,z-2*i,z-2*i,r);g.fill();brushed(g,x+i*2,y+i*2,z-4*i,z-4*i,9,.13);
+  g.lineWidth=Math.max(.7,z*.035);g.strokeStyle='#c9d6e257';g.beginPath();g.moveTo(x+i+r,y+i+.6);g.lineTo(x+z-i-r,y+i+.6);g.stroke();g.strokeStyle='#0007';g.beginPath();g.moveTo(x+i+r,y+z-i-.6);g.lineTo(x+z-i-r,y+z-i-.6);g.stroke();
+  glyph(g,c,x+z/2,y+z/2,z*.7,'#0009',-Math.max(.8,z*.035));glyph(g,c,x+z/2,y+z/2,z*.7,'#EEF2F5');
+}
+function hotSet(){const h=new Set();for(const w of wholeNow())for(const p of X.cells(w))h.add(p);return h}
+const inside=c=>S.g.includes(c);
+function paint(){
+  const b=base.getContext('2d'),c=coat.getContext('2d');for(const g of[b,c]){g.setTransform(P,0,0,P,0,0);g.clearRect(0,0,W,H)}
+  const x=Math.max(1,gx-8),y=sy-8,w=W-2*x,h=gy+N*u+8-y;
+  // the plate itself: blackened steel, hammered at the rim, rivets in the corners
+  b.fillStyle='#000b';rr(b,x+1,y+4,w-2,h-1,12);b.fill();let q=b.createLinearGradient(x,y,x+w*.4,y+h);q.addColorStop(0,'#3a3530');q.addColorStop(.5,'#26221f');q.addColorStop(1,'#1a1715');b.fillStyle=q;rr(b,x,y,w,h,12);b.fill();
+  b.save();b.clip();brushed(b,x,y,w,h,520,.05);for(let k=0;k<150;k++){const e=k%4,t=Math.random(),a=e<2?x+t*w:e==2?x+2:x+w-2,o=e<2?(e?y+h-2:y+2):y+t*h,r=3+Math.random()*6,v=b.createRadialGradient(a-1,o-1,0,a,o,r);v.addColorStop(0,'#0000');v.addColorStop(.7,'#0004');v.addColorStop(1,'#ffdca012');b.fillStyle=v;b.beginPath();b.arc(a,o,r,0,TAU);b.fill()}b.restore();
+  b.strokeStyle='#8d7a5a55';b.lineWidth=1;rr(b,x+.5,y+.5,w-1,h-1,12);b.stroke();
+  // the crossword sits in a sunken bed
+  b.fillStyle='#0c0a09';rr(b,gx-3,gy-3,N*u+6,N*u+6,6);b.fill();b.strokeStyle='#6b5b4366';rr(b,gx-3,gy-3,N*u+6,N*u+6,6);b.stroke();
+  b.save();rr(b,gx-3,gy-3,N*u+6,N*u+6,6);b.clip();for(let p=0;p<N*N;p++)if(S.g[p]=='.'){const X0=gx+p%N*u,Y0=gy+(p/N|0)*u;b.fillStyle=rnd(p)<.5?'#14110f':'#110f0d';b.fillRect(X0+.5,Y0+.5,u-1,u-1);b.fillStyle='#0009';b.fillRect(X0+.5,Y0+.5,u-1,1.5);b.fillStyle='#ffe2b00b';b.beginPath();b.arc(X0+u/2,Y0+u/2,u*.07,0,TAU);b.fill()}
+  b.restore();
+  const my=gy-(gy-sy-2*s)/2-1;b.strokeStyle='#F9A80080';b.lineWidth=1.5;b.beginPath();b.moveTo(gx+14,my);b.lineTo(gx+N*u-14,my);b.stroke();rivet(b,gx+5,my,3.2);rivet(b,gx+N*u-5,my,3.2);
+  const hot=hotSet();for(let i=0;i<18;i++)top(b,i);
+  for(let p=0;p<N*N;p++)if(S.g[p]!='.'){const[a,o,z]=box(100+p);face(b,a,o,z,S.g[p],hot.has(p));if(!S.cut[p])steel(c,a,o,z,S.g[p],p)}
+  for(let i=0;i<S.L.length;i++)if(!S.open[i]){const[a,o,z]=box(i);scale(c,a,o,z)}
+}
+function top(b,i){const[a,o,z]=box(i);if(i<S.L.length){face(b,a,o,z,S.L[i],false,!inside(S.L[i]));return}
+  b.fillStyle='#0b0908';rr(b,a+2,o+2,z-4,z-4,z*.13);b.fill();b.strokeStyle='#F9A80070';b.lineWidth=1.200;b.setLineDash([4,3]);b.stroke();b.setLineDash([])}
+function repaint(ids){const b=base.getContext('2d'),h=hotSet();for(const p of ids){const[a,o,z]=box(100+p);face(b,a,o,z,S.g[p],h.has(p))}}
+
+// ---------- scraping ----------
+// a ragged stroke through the coat, kept inside the cells that may be scraped
+function stroke(x0,y0,x1,y1){
+  const h=has(),strip=y1<gy-6,R=strip?s*.4:u*.52,d=Math.hypot(x1-x0,y1-y0),n=Math.max(1,Math.ceil(d/(R*.35))),ids=new Set();let stuck=-1;
+  for(let k=0;k<=n;k++){const x=x0+(x1-x0)*k/n,y=y0+(y1-y0)*k/n;for(const[a,b]of[[0,0],[-R,0],[R,0],[0,-R],[0,R],[-R*.7,-R*.7],[R*.7,R*.7],[R*.7,-R*.7],[-R*.7,R*.7]]){const id=hit(x+a,y+b);if(id<0||(id<100)!=strip)continue;if(can(id,h))ids.add(id);else if(!a&&!b&&!isOpen(id))stuck=id}}
+  if(!ids.size)return{n:0,stuck};
+  const g=coat.getContext('2d');g.save();g.beginPath();for(const id of ids){const[a,b,z]=box(id);g.rect(a,b,z,z)}g.clip();g.globalCompositeOperation='destination-out';
+  const ang=Math.atan2(y1-y0,x1-x0)||0,nx=-Math.sin(ang),ny=Math.cos(ang);g.lineCap='round';g.lineWidth=R*1.35;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1+.1,y1);g.stroke();
+  for(let k=0;k<9;k++){const o=(k/8-.5)*2*R*(.85+Math.random()*.25);g.lineWidth=R*(.06+Math.random()*.2);g.beginPath();g.moveTo(x0+nx*o,y0+ny*o);g.lineTo(x1+nx*o+Math.cos(ang)*R*Math.random()*.5,y1+ny*o+Math.sin(ang)*R*Math.random()*.5);g.stroke()}
+  g.restore();
+  // 5 x 5 points in each cell tell how much is gone
+  let fresh=0;const full=[];for(const id of ids){const[a,b,z]=box(id);let m=bits.get(id)||0,c=0;for(let k=0;k<25;k++){const px=a+z*(k%5+.5)/5,py=b+z*((k/5|0)+.5)/5;if(!(m>>k&1)){const t=d?Math.max(0,Math.min(1,((px-x0)*(x1-x0)+(py-y0)*(y1-y0))/(d*d))):0;if(Math.hypot(px-x0-t*(x1-x0),py-y0-t*(y1-y0))<R*.95){m|=1<<k;fresh++}}if(m>>k&1)c++}bits.set(id,m);if(c>=14)full.push(id)}
+  if(fresh&&!calm.matches)for(let k=0;k<Math.min(5,1+fresh/3);k++){const a=ang+(Math.random()-.5)*1.6;chips.push({x:x1,y:y1,vx:Math.cos(a)*(30+Math.random()*110),vy:Math.sin(a)*60-20-Math.random()*70,r:Math.random()*6,w:1.5+Math.random()*3.500,t:performance.now(),c:strip?['#a8693a','#6b4023','#d08a4a'][Math.random()*3|0]:['#9aa7b3','#66717b','#cfd8df'][Math.random()*3|0]})}
+  if(chips.length>90)chips.splice(0,chips.length-90);
+  if(fresh){play('skrap');if(performance.now()-buzzT>70){buzzT=performance.now();buzz(5)}}
+  open(full);wake();return{n:ids.size,stuck};
+}
+let buzzT=0;
+// take the rest of the coat off these cells
+function open(ids){
+  if(!ids.length)return;const now=performance.now(),before=new Set(wholeNow().map(w=>w.w));let up=false;
+  for(const id of ids){if(isOpen(id))continue;if(id<100){S.open[id]=1;up=true}else S.cut[id-100]=1;
+    const[a,b,z]=box(id),k=mk(z*P,z*P);k.getContext('2d').drawImage(coat,a*P,b*P,z*P,z*P,0,0,z*P,z*P);fade.set(id,{c:k,t:now});coat.getContext('2d').clearRect(a,b,z,z);bits.delete(id)}
+  if(up&&!running){play('legg');buzz(10)}
+  const got=wholeNow().filter(w=>!before.has(w.w));
+  if(got.length)whole(got);
+  if(up){const id=ids.filter(i=>i<100).pop(),c=S.L[id],n=S.g.split(c).length-1;if(!running&&!got.length)say(n?`<b>${c.toUpperCase()}</b> står ${n==1?'én gang':n+' ganger'} i kryssordet.`:`<b>${c.toUpperCase()}</b> er ikke i kryssordet.`);
+    if(auto()&&!running)open(left().filter(i=>i>=100))}
+  hud();save();wake();
+  if(picking()&&!S.asked){S.asked=1;say('Velg 5 bokstaver. Trykk på dem i kryssordet.',1);hud();save()}
+  if(S.L.length==18&&!left().length)finish();
+}
+function whole(l){
+  const book=obj('forgescratch.ord',{}),now=performance.now(),ids=new Set();let neu=0;
+  l.forEach((w,i)=>{if(!book[w.w]){S.neu.push(w.w);neu++}book[w.w]=(book[w.w]||0)+1;X.cells(w).forEach((p,k)=>{ids.add(p);flash.push({p,t:now+(running?0:i*120)+k*22})})});
+  ls.set('forgescratch.ord',JSON.stringify(book));repaint(ids);
+  const w=l[l.length-1];say(`<b>${w.w.toUpperCase()}</b> er helt. ${neu?'Nytt i ordsamlingen!':X.WORDS[X.CAT[w.w]]?.[0]||''}`);play('rydd',l.length);buzz([10,40,16]);
+}
+function finish(){
+  if(S.done)return;S.done=true;const n=wholeNow().length,d=obj('forgescratch.done',{}),e=d[S.m]=d[S.m]||{n:0,b:0};S.rec=e.n&&n>e.b?1:0;e.n++;e.b=Math.max(e.b,n);ls.set('forgescratch.done',JSON.stringify(d));save();hud();
+  const me=S;clearTimeout(endT);endT=setTimeout(()=>{if(S!=me||document.body.dataset.view!='scratch')return;play('vinn');buzz([12,30,12,30,30]);endCard(true)},1600);
+}
+
+// ---------- choosing the last five ----------
+function choose(id){
+  if(id<100){const i=id-HID();if(i>=0&&i<sel.length){sel.splice(i,1);play('loft');buzz(5);hud();wake()}return}
+  const c=S.g[id-100];if(S.cut[id-100]||has().has(c))return;const i=sel.indexOf(c);
+  if(i>=0)sel.splice(i,1);else if(sel.length>=need()){say('Du har valgt nok. Trykk på en av dem for å bytte.');play('nei');return}else sel.push(c);
+  play(i>=0?'loft':'legg');buzz(6);hud();wake();
+}
+// fewer than five letters may be left on the plate
+const need=()=>{const h=has();return Math.min(PICK(),new Set([...S.g].filter(c=>c!='.'&&!h.has(c))).size)};
+function lock(){const o=S.L.length;S.L.push(...sel);S.mine=sel.slice();while(S.L.length<18)S.L.push([...'qxzwc'].find(c=>!S.L.includes(c)));for(let i=o;i<18;i++){S.open[i]=1;top(base.getContext('2d'),i)}sel=[];play('ambolt');buzz(20);say('Skrap dem fram i kryssordet.');hud();save();wake();if(auto())open(left());if(!left().length)finish()}
+
+// ---------- fingers ----------
+let drag=null;
+const ov=()=>window.forgeHelp?.isOpen()||['skSetOv','skEndOv','skBookSetOv'].some(i=>!$(i).hidden);
+const at=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+stage.addEventListener('pointerdown',e=>{if(!S||S.done||running||ov()||!e.isPrimary)return;e.preventDefault();try{stage.setPointerCapture(e.pointerId)}catch(x){}const[x,y]=at(e);drag={x,y,x0:x,y0:y,far:0,did:0,stuck:-1};go(x,y)});
+stage.addEventListener('pointermove',e=>{if(!drag||!e.isPrimary)return;for(const q of e.getCoalescedEvents?.().length?e.getCoalescedEvents():[e]){const[x,y]=at(q);if(Math.hypot(x-drag.x,y-drag.y)>2)go(x,y);if(!drag)return}});
+function go(x,y){const d=drag;d.far=Math.max(d.far,Math.hypot(x-d.x0,y-d.y0));const r=stroke(d.x,d.y,x,y);d.did+=r.n;if(r.stuck>=0)d.stuck=r.stuck;d.x=x;d.y=y;if(S.done)drag=null}
+const up=e=>{if(!drag||!e.isPrimary)return;const d=drag;drag=null;save();if(e.type!='pointerup')return;const id=hit(d.x,d.y);
+  if(d.far<10&&picking()&&id>=HID()&&(id<100||!isOpen(id)&&!can(id))){choose(id);return}
+  if(d.did)return;
+  if(id>=0&&id<100&&S.open[id]&&d.far<10){tipFor=S.L[id];tipT=performance.now();play('tick');wake();return}
+  if(d.stuck>=100){const c=S.g[d.stuck-100].toUpperCase();play('nei');say(picking()?'Trykk på en bokstav for å velge den.':`Du har ikke <b>${c}</b>${left().some(i=>i<100)?' ennå':''}.`)}};
+stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+let tipFor='';
+$('skShow').onclick=()=>{if(!S||S.done)return;buzz(4);tipFor='';if(!left().length)say(picking()?'Velg 5 bokstaver. Trykk på dem i kryssordet.':'Ingenting å skrape nå.');else{tipT=performance.now();wake()}};
+$('skAll').onclick=()=>{
+  if(!S||S.done||running)return;if(picking()){if(sel.length>=need())lock();return}
+  buzz(8);const me=S,h=has(),q=left().filter(i=>i<100);running=1;hud();
+  // letter by letter: the field on top, then its cells below
+  const jobs=[left().filter(i=>i>=100),...q.map(i=>[i,...(h.has(S.L[i])?[]:[...S.g].map((c,p)=>c==S.L[i]?100+p:-1).filter(p=>p>0&&!S.cut[p-100]))])].filter(j=>j.length);
+  const step=()=>{if(S!=me||!running)return;const j=jobs.shift();if(!j||document.body.dataset.view!='scratch'){running=0;hud();save();return}if(!jobs.length)running=0;play(j[0]<100?'legg':'skrap');open(j);if(jobs.length)setTimeout(step,M.base)};step();hud();
+};
+
+// ---------- the picture, one frame ----------
+function draw(now){
+  raf=0;if(document.body.dataset.view!='scratch'||!S)return;let more=false;const g=cx;g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(base,0,0);g.drawImage(coat,0,0);g.setTransform(P,0,0,P,0,0);
+  for(const[id,f]of fade){const a=1-(now-f.t)/M.base;if(a<=0){fade.delete(id);continue}more=true;const[x,y,z]=box(id);g.globalAlpha=a;g.drawImage(f.c,x,y,z,z);g.globalAlpha=1}
+  // a frame round every whole word
+  const ws=wholeNow();if(ws.length){g.lineWidth=Math.max(1.500,u*.06);g.strokeStyle='#FFD257';g.shadowColor='#FF8A00';g.shadowBlur=u*.3*P;for(const w of ws){rr(g,gx+w.x*u+.5,gy+w.y*u+.5,(w.d?1:w.w.length)*u-1,(w.d?w.w.length:1)*u-1,u*.16);g.stroke()}g.shadowBlur=0}
+  // how many cells wait for each open letter
+  const wait={};let free=0;for(let p=0;p<N*N;p++)if(S.g[p]!='.'&&!S.cut[p])wait[S.g[p]]=(wait[S.g[p]]||0)+1;
+  for(let i=0;i<S.L.length;i++)if(S.open[i]&&wait[S.L[i]]){const[x,y,z]=box(i),r=z*.17;g.fillStyle='#1a1205';g.beginPath();g.arc(x+z-r*1.15,y+r*1.15,r*1.12,0,TAU);g.fill();g.fillStyle='#F9A800';g.font=`800 ${r*1.75}px ${FONT}`;g.textAlign='center';g.fillText(wait[S.L[i]],x+z-r*1.15,y+r*1.15+r*.62);free++}
+  if(picking()){sel.forEach((c,i)=>{const[x,y,z]=box(HID()+i);face(g,x,y,z,c,true)});const mark=new Set(sel);g.strokeStyle='#F9A800';g.lineWidth=Math.max(1.8,u*.08);for(let p=0;p<N*N;p++)if(mark.has(S.g[p])){const[x,y,z]=box(100+p);rr(g,x+1.500,y+1.500,z-3,z-3,z*.12);g.stroke()}}
+  const te=now-tipT;if(te<1800){more=true;const a=te<M.base?te/M.base:te>1600?(1800-te)/200:1,h=has();g.globalAlpha=Math.max(0,a);g.strokeStyle='#F9A800';g.lineWidth=Math.max(2,u*.09);for(const id of tipFor?[...S.g].map((c,p)=>c==tipFor?100+p:-1).filter(p=>p>0):left()){const[x,y,z]=box(id);rr(g,x+1.500,y+1.500,z-3,z-3,z*.12);g.stroke()}g.globalAlpha=1}
+  flash=flash.filter(f=>now-f.t<M.slow);for(const f of flash){more=true;const e=(now-f.t)/M.slow;if(e<0)continue;const[x,y,z]=box(100+f.p);g.globalAlpha=(1-e)*.9;g.fillStyle='#FFFBE8';rr(g,x+1,y+1,z-2,z-2,z*.13);g.fill();if(!calm.matches){g.strokeStyle='#FFC23A';g.lineWidth=1.500;const o=e*z*.3;rr(g,x-o,y-o,z+2*o,z+2*o,z*.2);g.stroke()}g.globalAlpha=1}
+  chips=chips.filter(c=>now-c.t<M.slow);for(const c of chips){more=true;const t=(now-c.t)/1000,f=1-t*1000/M.slow;g.save();g.translate(c.x+c.vx*t,c.y+c.vy*t+500*t*t);g.rotate(c.r+t*9);g.globalAlpha=Math.min(1,f*2);g.fillStyle=c.c;g.fillRect(-c.w,-c.w*.3,c.w*2,c.w*.6);g.restore()}
+  if(more)wake();
+}
+function wake(){if(!raf)raf=requestAnimationFrame(draw)}
+function say(t,stay){const m=$('skMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.innerHTML=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),3200)}
+function hud(){const p=picking(),n=need();$('skMode').textContent=S.m?'Velg selv':'';$('skN').textContent=wholeNow().length;$('skAllT').textContent=p?`Lås valget ${sel.length}/${n}`:'Skrap alt';$('skAll').classList.toggle('now',!!p&&sel.length>=n);$('skAll').disabled=S.done||!!running||!!p&&sel.length<n;$('skShow').disabled=S.done||!!running}
+
+// ---------- cards ----------
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
+const names=l=>l.length>1?l.slice(0,-1).join(', ')+' og '+l[l.length-1]:l.join('');
+function endCard(anim){
+  const l=wholeNow(),n=l.length,st=X.stars(S,n),d=obj('forgescratch.done',{})[S.m]||{n:1,b:n},book=Object.keys(obj('forgescratch.ord',{})).filter(w=>w in X.CAT).length;
+  $('skEndTitle').textContent=n==1?'Ett helt ord':n+' hele ord';
+  $('skEndText').textContent=!S.m?(S.rec?'Det er ny rekord.':`Av ${S.words.length} ord på platen.`):n>=S.best.n?'Bedre går det ikke an å velge.':`Med ${names(S.best.set.map(c=>c.toUpperCase()))} kunne det blitt ${S.best.n}.`;
+  $('skStars').innerHTML=STAR.repeat(3);$('skStars').setAttribute('aria-label',st+' av 3 stjerner');for(let i=0;i<st;i++){const f=()=>$('skStars').children[i]?.classList.add('on');anim?setTimeout(f,200+i*160):f()}
+  const neu=new Set(S.neu);$('skWords').innerHTML=l.map(w=>`<span class="${neu.has(w.w)?'ny':''}">${w.w}</span>`).join('');$('skWords').hidden=!n;
+  $('skStats').innerHTML=`<div>Nye ord<b>${neu.size}</b></div><div>Ordsamling<b>${book}</b></div><div>Rekord<b>${d.b}</b></div>`;$('skEndOv').hidden=false;
+}
+$('skNext').onclick=fresh;
+const seg=()=>{const m=mode();$('skSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.m==m));$('skHelp').textContent=m?'Du skraper fram 13 bokstaver og velger 5 selv. Finn dem som gir flest ord.':'Alle 18 bokstavene er skjult.'};
+$('skSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;ls.set('forgescratch.mode',b.dataset.m);buzz(4);play('tick');seg()};
+$('skSetBtn').onclick=()=>{if(running)return;$('skVib').checked=ls.get('forgeduko.vib','1')!=='0';$('skAuto').checked=auto();seg();$('skSetOv').hidden=false};
+$('skVib').onchange=()=>{const v=$('skVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('skAuto').onchange=()=>{ls.set('forgescratch.auto',$('skAuto').checked?'1':'0');buzz(4)};
+// a new way to play starts at once on an untouched plate, otherwise with the next one
+function setDone(){$('skSetOv').hidden=true;if(!S||S.done)return;if(S.m!=mode()){if(!S.open.some(Boolean))fresh();else say('Gjelder fra neste plate.');return}if(auto())open(left().filter(i=>i>=100))}
+$('skSetDone').onclick=setDone;$('skNew').onclick=fresh;
+function book(){
+  const b=obj('forgescratch.ord',{}),n=X.ALL.filter(w=>b[w]).length;$('skBookText').innerHTML=`<b>${n}</b> av ${X.ALL.length} ord. Et ord kommer hit når du har skrapt det helt fram.`;
+  $('skBook').innerHTML=X.WORDS.map(([k,l])=>{const f=l.filter(w=>b[w]).sort((a,c)=>a.localeCompare(c,'nb'));return`<details><summary><span>${k}</span><em>${f.length} / ${l.length}</em><i style="--p:${f.length/l.length*100}%"></i></summary><p>${f.length?f.join(', '):'Ingen ennå.'}</p></details>`}).join('');
+  $('skBookSetOv').hidden=false;$('skBook').scrollTop=0;
+}
+$('skBookBtn').onclick=()=>{if(running||S?.done&&$('skEndOv').hidden)return;buzz(4);book()};$('skBookDone').onclick=()=>{$('skBookSetOv').hidden=true};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='scratch'||e.key!='Escape')return;if(!$('skSetOv').hidden)setDone();$('skBookSetOv').hidden=true});
+addEventListener('resize',()=>{if(document.body.dataset.view=='scratch'&&S){resize();wake()}});
+
+// ---------- menu picture: a corner of the plate, half scraped ----------
+{const pic=$('picScratch');if(pic){const c=mk(1,1),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);const pnt=()=>{const g=c.getContext('2d');g.setTransform(Z/100,0,0,Z/100,0,0);g.clearRect(0,0,100,100);
+  [...'ORD'].forEach((q,i)=>face(g,5+i*30,35,30,q,true));face(g,35,5,30,'M',false);const k=mk(Z,Z),h=k.getContext('2d');h.scale(Z/100,Z/100);steel(h,35,65,30,'E',3);scale(h,65,5,30);h.globalCompositeOperation='destination-out';h.lineCap='round';h.lineWidth=5;for(const[a,b,d,e]of[[60,30,80,16],[62,37,84,23]]){h.beginPath();h.moveTo(a,b);h.lineTo(d,e);h.stroke()}face(g,65,5,30,'S',false);g.drawImage(k,0,0,100,100)};pnt();document.fonts?.load(`800 20px ${FONT}`).then(pnt,()=>{})}}
+document.fonts?.load(`800 20px ${FONT}`).then(()=>{if(S&&W){resize();wake()}},()=>{});
+window.forgeScratch={
+  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}begin();if(S.done)endCard();else if(picking())say('Velg 5 bokstaver. Trykk på dem i kryssordet.',1);else if(S.L.length==18&&!left().length)finish()})},
+  hide(){drag=null;running=0;save();['skSetOv','skEndOv','skBookSetOv'].forEach(i=>$(i).hidden=true)},
+  stat(){const n=Object.keys(obj('forgescratch.ord',{})).filter(w=>w in X.CAT).length;return n?`${n} av ${X.ALL.length} ord`:''},
+  _s:()=>({S,sel,box,left,picking,need}),
+};
+}
+</script>
+<script>
 // ---- ForgeWater: pour coloured water between tubes until each tube holds one colour (thread "Lag ForgeWater", 2026-12-18) ----
 // Rules: tap a tube, then tap where it should go. The top colour pours onto the same colour or into an empty tube,
 // as much as fits. Every round is generated and checked solvable by the solver below, which also gives the hint.
@@ -16923,6 +17332,7 @@ VIEWS['#forge-pairs']='pairs';HASH.pairs='#forge-pairs';
 VIEWS['#forge-march']='march';HASH.march='#forge-march';
 VIEWS['#forge-cargo']='cargo';HASH.cargo='#forge-cargo';
 VIEWS['#forge-frost']='frost';HASH.frost='#forge-frost';
+VIEWS['#forge-scratch']='scratch';HASH.scratch='#forge-scratch';
 VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
@@ -16955,6 +17365,7 @@ function show(v){
   if(was=='march'&&v!='march')window.forgeMarch?.hide();
   if(was=='cargo'&&v!='cargo')window.forgeCargo?.hide();
   if(was=='frost'&&v!='frost')window.forgeFrost?.hide();
+  if(was=='scratch'&&v!='scratch')window.forgeScratch?.hide();
   if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
@@ -16985,6 +17396,7 @@ function show(v){
   if(v=='march')window.forgeMarch?.show();
   if(v=='cargo')window.forgeCargo?.show();
   if(v=='frost')window.forgeFrost?.show();
+  if(v=='scratch')window.forgeScratch?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
   window.forgeHelp?.first(v);
@@ -17034,6 +17446,7 @@ function stats(){
   if($('stMarch'))$('stMarch').textContent=window.forgeMarch?.stat()||'';
   if($('stCargo'))$('stCargo').textContent=window.forgeCargo?.stat()||'';
   if($('stFrost'))$('stFrost').textContent=window.forgeFrost?.stat()||'';
+  if($('stScratch'))$('stScratch').textContent=window.forgeScratch?.stat()||'';
   if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
@@ -17044,7 +17457,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='scratch'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
