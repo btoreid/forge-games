@@ -105,6 +105,7 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 - `eier` = uid-en til den som godkjenner. Settes for hånd i Firebase-konsollen.
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
+- Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
 

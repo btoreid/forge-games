@@ -34,6 +34,12 @@ const tv=await ny('tv',false);await tv.goto(U+'live/tv.html');await tv.waitForSe
 await eier.reload();await eier.click('#brukerBtn');await eier.waitForSelector('text=Tilgang (2 venter)');await eier.click('#kontoTil');await eier.waitForSelector('.tilr .pri');await eier.waitForTimeout(400);await eier.screenshot({path:D+'tilgang-eier.png'});krev('kortet får plass',await eier.evaluate(()=>{const k=document.querySelector('#tilgangSetOv .card');return k.scrollWidth<=k.clientWidth}));
 await eier.locator('.tilr',{hasText:'Ola'}).locator('text=Godkjenn').click();await tv.waitForSelector('.kode');krev('TV-en starter av seg selv',true);
 const rom=(await tv.textContent('.kode')).trim();
+// skjermen kjenner igjen kontoen som er logget inn i samme nettleser
+const tvHos=async(p,sti)=>{const q=await p.context().newPage();q.on('pageerror',e=>err.push(e.message));await q.goto(U+sti);return q};
+for(const sti of['live/tv.html','live/quiz-tv.html','live/rumble-tv.html']){const q=await tvHos(gammel,sti);await q.waitForSelector('.kode');krev('godkjent konto starter uten å spørre: '+sti,await q.locator('#tiln').count()==0);await q.close()}
+await gammel.evaluate(()=>{const A=JSON.parse(localStorage['forge.konto']);A.x=0;localStorage['forge.konto']=JSON.stringify(A);localStorage.removeItem('forge.live.tv')});{const q=await tvHos(gammel,'live/tv.html');await q.waitForSelector('.kode');krev('også når nøkkelen er gått ut',true);await q.close()}
+{const q=await tvHos(nye,'live/tv.html');await q.waitForSelector('#tiln');krev('ikke godkjent konto må spørre, med navnet fylt inn',await q.inputValue('#tiln')=='Test ny'+N);await q.close()}
+krev('ikke godkjent konto kan ikke gå god for en skjerm',await kode(nye,'PUT','medlem/uskjerm',{h:'tv',n:'x',k:'BBBB',t:{'.sv':'timestamp'}})==401);
 // gjest uten tilgang
 const gjest=await ny('gjest');await gjest.goto(U+'live/#'+rom);await gjest.fill('#navn','Gjest');await gjest.click('.go');await tv.waitForSelector('text=Gjest');krev('gjester trenger ikke tilgang',true);
 await eier.locator('.tilr',{hasText:'ny'+N}).locator('text=Godkjenn').click();await eier.waitForSelector('text=Ingen har spurt.');await lagre(nye,'Alt er lagret');krev('godkjent konto lagrer',!!await rot('GET','lagring/'+Y));krev('søknaden er borte',await rot('GET','soknad')===null);

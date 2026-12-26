@@ -79,23 +79,38 @@ function Nett(rolle) {
     opne(); return () => { stopp = true; es?.close(); clearInterval(vakt); clearTimeout(plan); document.removeEventListener('visibilitychange', synlig); removeEventListener('online', synlig); removeEventListener('offline', borte) };
   }
   return { uid: async () => { await token(); return A.u }, put: (p, b) => kall('PUT', p, b), patch: (p, b) => kall('PATCH', p, b), get: p => kall('GET', p), del: p => kall('DELETE', p), lytt,
+    /* Ett kall som en annen bruker enn siden selv: Google-kontoen fra forsiden. forny gir en ny nøkkel uten å røre det forsiden har lagret */
+    som: async (m, p, t, b) => { const r = await fetch(url(p, t), { method: m, signal: AbortSignal.timeout(8000), body: b === undefined ? undefined : JSON.stringify(b) }); if (!r.ok) throw Object.assign(Error(m + ' ' + r.status), { nei: r.status }); return r.json() },
+    forny: async k => { const r = await fetch(`${st}/v1/token?key=${CFG.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(k.r) }); if (!r.ok) throw Object.assign(Error('token ' + r.status), r.status === 400 ? { nei: 400 } : {}); const d = await r.json(); return { k: d.id_token, x: Date.now() + (d.expires_in - 120) * 1000 } },
     tid: () => Date.now() + skeiv, stillKlokka: t => { if (typeof t === 'number') skeiv = t - Date.now() } };
 }
+/* Navnet fra Google-kontoen som er logget inn i denne nettleseren (navnet står i Firebase-nøkkelen), ellers tomt */
+const googleNavn = () => { const A = les('forge.konto', null); if (!A?.u) return ''; let n = ''; try { n = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(A.k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).name || '' } catch (e) {} return (n || (A.e || '').split('@')[0]).trim() };
+const fornavn = () => googleNavn().split(/\s+/)[0].slice(0, 14);
 /* Er siden bare for inviterte (stengt i databasen), må skjermen godkjennes én gang før den kan lage rom. Håndheves av regler.json; dette er bare
    spørsmålet på skjermen. Kommer tilbake når skjermen har lov. Gjester med kode trenger det ikke. */
 async function tilgang(N, M) {
   if (await N.get('stengt').catch(() => 0) !== true) return;
   const me = await N.uid(), SK = 'forge.live.sokt', bokstav = () => Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
   const sok = async n => { await N.put('soknad/' + me, { h: 'tv', n, k: bokstav(), t: SV }); lagre(SK, me) };
+  /* Er en godkjent Google-konto logget inn her, går den god for skjermen, så ingen må spørre */
+  let G = null, sperret = false; const konto = les('forge.konto', null);
+  const gaaGod = async () => {
+    if (!konto?.u || sperret) return false;
+    if (!G || G.x < Date.now()) G = konto.x > Date.now() ? konto : await N.forny(konto);
+    const m = await N.som('GET', 'medlem/' + konto.u, G.k); if (!m?.t || m.av) return false;
+    await N.som('PUT', 'medlem/' + me, G.k, { h: 'tv', n: googleNavn().slice(0, 30) || 'TV', k: bokstav(), t: SV }); return true;
+  };
   for (let vist = '', bedt; ;) {
     const m = await N.get('medlem/' + me); if (m?.t && !m.av) { lagre(SK, null); return }
     let s = await N.get('soknad/' + me);
+    if (!m && await gaaGod().catch(e => { if (e.nei) sperret = true; return false })) { if (s) await N.del('soknad/' + me).catch(() => {}); continue }
     if (!s && !m && !vist && /CrKey/.test(navigator.userAgent)) { await sok('Chromecast'); continue } // ingen tastatur der
     const nei = !!m?.av || (!s && les(SK, null) === me), nå = s ? s.k : nei ? 'nei' : 'spør';
     if (nå !== vist) { vist = nå;
       M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Spillet starter av seg selv når denne skjermen er godkjent.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
         : m?.av ? '<div class="mld til"><h2>Denne skjermen har ikke lenger tilgang</h2></div>'
-        : `<form class="mld til"><h2>${nei ? 'Forespørselen ble ikke godkjent' : 'Bare for inviterte'}</h2><p>Skjermen må godkjennes én gang før den kan starte spill. De som skanner koden på skjermen, trenger ikke spørre.</p><label for="tiln">Hvem spør?</label><input id="tiln" maxlength="30" autocomplete="off" required placeholder="Navnet ditt"><button class="pri">Be om tilgang</button><p class="feil" role="alert"></p><div class="lagres"><p>Navnet og koden sendes på e-post til den som driver siden. Dette lagres:</p><ul><li>Navnet du skriver</li><li>Koden og en tilfeldig bruker-id for denne skjermen</li><li>Når du spurte</li></ul><p><a href="../personvern.html">Les mer om personvern</a></p></div></form>`;
+        : `<form class="mld til"><h2>${nei ? 'Forespørselen ble ikke godkjent' : 'Bare for inviterte'}</h2><p>Skjermen må godkjennes én gang før den kan starte spill. De som skanner koden på skjermen, trenger ikke spørre.</p><label for="tiln">Hvem spør?</label><input id="tiln" maxlength="30" autocomplete="off" required placeholder="Navnet ditt" value="${esc(googleNavn().slice(0, 30))}"><button class="pri">Be om tilgang</button><p class="feil" role="alert"></p><div class="lagres"><p>Navnet og koden sendes på e-post til den som driver siden. Dette lagres:</p><ul><li>Navnet du skriver</li><li>Koden og en tilfeldig bruker-id for denne skjermen</li><li>Når du spurte</li></ul><p><a href="../personvern.html">Les mer om personvern</a></p></div></form>`;
       const f = M.querySelector('form'); if (f) { f.querySelector('input').focus({ preventScroll: true }); f.onsubmit = async e => { e.preventDefault(); const n = f.querySelector('input').value.trim(); if (!n || f.sender) return; f.sender = 1; try { await sok(n); bedt?.() } catch (x) { f.sender = 0; f.querySelector('.feil').textContent = 'Fikk ikke sendt. Prøv igjen.' } } }
     }
     await new Promise(r => { bedt = r; setTimeout(r, 4000) });
