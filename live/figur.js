@@ -9,7 +9,7 @@ const storst=k=>ringar(k).sort((a,b)=>flate(b)-flate(a))[0];
 // kart: utsnittet [x0,y0,x1,y1] er i tideler av en grad, og bredden krympes etter breddegraden
 function kart(u,on,near,pk,extra=''){const W=400,H=230,cy=(u[1]+u[3])/2,f=Math.max(.3,Math.cos(cy/10*Math.PI/180)),k=Math.min(W/((u[2]-u[0])*f),H/(u[3]-u[1])),cx=(u[0]+u[2])/2,X=x=>(x-cx)*f*k+W/2,Y=y=>(y-cy)*k+H/2,lagt=[];
   const inne=b=>X(b[2])>0&&X(b[0])<W&&Y(b[3])>0&&Y(b[1])<H;
-  const ord=(t,x,y,c,d=0)=>{const w=t.length*7+4;let q=[[0,4],...(d?[[0,-9],[0,20]]:[])];if(d)q=[[w/2+7,5],[-w/2-7,5],[0,-10],[0,21]];for(const[a,b]of q){const r=[x+a-w/2,y+b-12,x+a+w/2,y+b+4];if(r[0]<2||r[2]>W-2||r[1]<2||r[3]>H-2||lagt.some(z=>r[0]<z[2]&&r[2]>z[0]&&r[1]<z[3]&&r[3]>z[1]))continue;lagt.push(r);return`<text x="${x+a}" y="${y+b}" text-anchor="middle" class="${c}">${esc(t)}</text>`}return''};
+  const ord=(t,x,y,c,d=0)=>{const Z=window.KARTSTR||1,w=(t.length*7+4)*Z,q=d?[[w/2+7,5*Z],[-w/2-7,5*Z],[0,-10],[0,8+13*Z]]:[[0,4*Z]];for(const[a,b]of q){const r=[x+a-w/2,y+b-12*Z,x+a+w/2,y+b+4*Z];if(r[0]<2||r[2]>W-2||r[1]<2||r[3]>H-2||lagt.some(z=>r[0]<z[2]&&r[2]>z[0]&&r[1]<z[3]&&r[3]>z[1]))continue;lagt.push(r);return`<text x="${x+a}" y="${y+b}" text-anchor="middle" class="${c}">${esc(t)}</text>`}return''};
   let g='',l='';for(const c in LAND){if(!ringar(c).some(o=>inne(boks(o))))continue;const kl=c===on?'on':near.includes(c)?'near':'';g+=`<path d="${LAND[c]}" class="${kl}"/>`}
   const prikk=pk.map(p=>[X(p[2]*10),Y(-p[1]*10),p[0]]);prikk.forEach(p=>lagt.push([p[0]-6,p[1]-6,p[0]+6,p[1]+6]));
   prikk.forEach(p=>l+=`<circle cx="${p[0]}" cy="${p[1]}" r="5.5"/>`+ord(p[2],p[0],p[1],'pt',1));
@@ -27,7 +27,7 @@ function figur(q){const v=q.v||'',t=v[0],r=v.slice(1);
       s+=`<rect x="${c*22+3}" y="${o*22+2}" width="20" height="20" rx="3"${z===q.a?' class="on"':''}/>`;if(z===q.a)s+=`<text x="${c*22+13}" y="${o*22+17}" text-anchor="middle">${esc(r)}</text>`}
     return`<svg class="per" viewBox="0 0 400 209" role="img" aria-label="Periodesystemet">${s}</svg>`}
   if(t==='G'){const g=+r,x=n=>30+(n+20)/130*340,m=[[0,'is'],[37,'kropp'],[100,'kokepunkt']].filter(z=>Math.abs(z[0]-g)>7);
-    return`<svg class="ter" viewBox="0 0 400 96" role="img" aria-label="Termometer, ${g} grader celsius"><rect x="22" y="38" width="356" height="16" rx="8" class="bg"/><rect x="22" y="38" width="${Math.max(16,x(g)-22)}" height="16" rx="8" class="fg"/><text x="${x(g)}" y="28" text-anchor="middle" class="on">${fmt(g)} °C</text>${m.map(z=>`<path d="M${x(z[0])} 58v6"/><text x="${x(z[0])}" y="80" text-anchor="middle">${z[0]} ${z[1]}</text>`).join('')}</svg>`}
+    return`<svg class="ter" viewBox="0 0 400 96" role="img" aria-label="Termometer, ${g} grader celsius"><rect x="22" y="38" width="356" height="16" rx="8" class="bg"/><rect x="22" y="38" width="${Math.max(16,x(g)-22)}" height="16" rx="8" class="fg"/><text x="${x(g)}" y="28" text-anchor="middle" class="on">${fmt(g)} °C</text>${m.map(z=>`<path d="M${x(z[0])} 58v6"/><text x="${z[0]>90?378:x(z[0])}" y="80" text-anchor="${z[0]>90?'end':'middle'}">${z[0]} ${z[1]}</text>`).join('')}</svg>`}
   if(t==='L'){const[a,b]=r.split(';');return`<div class="liv"><b>${a}</b><span>${q.a} år</span><b>${b}</b></div>`}
   if(t==='Y'){const y=+year(q),navn=r||'Svaret',skjult=new Set(S.qs.filter(x=>x!==q.q&&!S.used.includes(x)).map(x=>+year(byQ(x)||{}))),sett=new Set([y]);
     // naboene er andre svar av samme slag, ellers kjente holdepunkter. År som er svaret på et spørsmål som gjenstår i runden, vises ikke
