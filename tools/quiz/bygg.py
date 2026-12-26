@@ -49,3 +49,4 @@ for k, n, l, _, w, e in FLAGG: legg('Verden', l, f'Hvilket land har dette flagge
 (ROOT / 'live/flagg.js').write_text('/* Laget av tools/quiz/bygg.py fra tools/quiz/flagg.py. FLAGG(kode) gir flagget som svg. */\n\'use strict\';\nconst FLAGG=(F=>k=>F[k]?`<svg class="flagg" viewBox="0 0 60 40" role="img" aria-label="Et flagg">${F[k]}</svg>`:\'\')(' + json.dumps({f[0]: f[3] for f in FLAGG}, separators=(',', ':')) + ');\n', encoding='utf-8')
 (ROOT / 'live/quizbank.js').write_text('/* Laget av tools/quiz/bygg.py */\nconst QBANK=' + json.dumps(ut, ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,r,w,l,e,g])=>({c,q,r,w,l,e,g}));\n', encoding='utf-8')
 print(len(ut), 'flervalgsspørsmål', Counter(u[0] for u in ut).most_common()); print('nivå', Counter(u[4] for u in ut))
+KTR = {tuple(l.split('|')[:2]) for l in linjer('kontrollert.txt')}; print('ikke slått opp i en kilde:', sum((u[1], u[2]) not in KTR for u in ut))
