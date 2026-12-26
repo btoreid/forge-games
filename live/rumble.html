@@ -19,10 +19,10 @@ label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54
 #besk{position:fixed;left:16px;right:16px;top:32%;pointer-events:none;background:#2f7d3b;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;z-index:5}#nett{position:fixed;left:16px;right:16px;bottom:90px;background:#7a1f1f;border-radius:14px;padding:10px 14px;text-align:center}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:var(--motion-fast)!important}}
 .kol{gap:0}.rad{background:none;border-radius:0;border-bottom:1px solid #2b2b2a;padding-left:0;padding-right:0;margin-bottom:0}label.rad{margin-bottom:0}.innst{margin-top:10px;border-top:1px solid #2b2b2a}</style><link rel="stylesheet" href="meny.css"></head><body><div id="a"><header><b>Forge<i>Rumble</i></b><span id="hv"></span><button id="hb" hidden></button></header><main id="m"></main></div><div id="besk" role="status" hidden></div><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="tilbake.js"></script><script src="smie.js"></script><script src="skann.js"></script><script src="inngang.js"></script><script src="rumble.js"></script><script src="rumble3d.js"></script><script>
+<script src="config.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="smie.js"></script><script src="skann.js"></script><script src="inngang.js"></script><script src="rumble.js"></script><script src="rumble3d.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), B = Rumble, N = Nett('mobil'), RK = 'forge.rumble.rom', NK = 'forge.live.navn';
-let me, R = null, S = null, av = null, sikt = null, klar = false, sk = '', side = '', pane = '', ny0 = '', vm = null, medlem = false, puls, drar = null, sendt = null, varUte = false;
+let me, R = null, S = null, av = null, sikt = null, klar = false, sk = '', side = '', pane = '', ny0 = '', by0 = '', vm = null, medlem = false, puls, drar = null, sendt = null, varUte = false;
 const minKode = () => (location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/) || [''])[0];
 const sjef = () => S?.master === me, jeg = () => S?.pl?.[me], farge = p => p.bot ? '#2b2e33' : COL[p.c % COL.length];
 const kmd = (k, v) => N.patch(`rooms/${R}/p/${me}`, { c: { id: N.tid(), k, ...(v === undefined ? {} : { v }) }, t: SV, b: false }).catch(() => nett(false));
@@ -54,16 +54,17 @@ const slag = async () => { if (!R || document.hidden || !medlem) return; try { N
 document.addEventListener('visibilitychange', () => { if (!R || !medlem) return; if (document.hidden) N.patch(`rooms/${R}/p/${me}`, { b: true, t: SV }).catch(() => {}); else slag() });
 function ut(feil) { av?.(); av = null; clearInterval(puls); R = S = null; medlem = false; lagre(RK, null); hjem(feil) }
 function inn(s) {
+  if (Bytt.folg(s, 'rumble', RK, R)) return;
   if (!s) return ut('Spillet er avsluttet på TV-en.'); S = s; if (jeg()) medlem = true; else if (medlem) return ut('Du er tatt ut av spillet.'); else return;
   if (S.k !== sk) { sk = S.k; sikt = null; klar = false; sendt = null; drar = null; if (S.ph === 'aim') rist(25) }
   if (vm === false && sjef()) { beskjed('Nå er det du som styrer spillet.'); rist([60, 80, 60]) } if (vm && !sjef() && S.pl[S.master]) beskjed(`Nå er det ${S.pl[S.master].n} som styrer spillet.`); vm = sjef(); if (!vm && pane !== 'regler') pane = '';
   const ute = !!jeg().u && S.ph === 'aim'; if (ute && !varUte && S.sh) rist([90, 60, 160]); varUte = ute;
-  if (S.ph !== 'lobby' && pane === 'regler') pane = ''; if (S.ph === 'aim' && vm) { if (S.pause) pane ||= 'meny'; else if (pane) pane = '' } else if ((S.ph === 'lobby' || S.ph === 'end' || S.ph === 'run') && pane !== 'innst' && pane !== 'styr' && pane !== 'regler') pane = ''; tegn();
+  if (S.ph !== 'lobby' && pane === 'regler') pane = ''; if (S.ph === 'aim' && vm) { if (S.pause) pane ||= 'meny'; else if (pane) pane = '' } else if ((S.ph === 'lobby' || S.ph === 'end' || S.ph === 'run') && pane !== 'innst' && pane !== 'styr' && pane !== 'bytt' && pane !== 'regler') pane = ''; tegn();
 }
 /* Knappen øverst til høyre er alltid synlig for den som styrer */
-const topp = () => { const b = $('#hb'), t = pane === 'regler' ? 'Tilbake' : !sjef() ? '' : pane === 'styr' ? 'Avbryt' : pane === 'innst' ? 'Ferdig' : S.ph === 'aim' ? S.pause ? 'Fortsett' : 'Pause' : S.ph === 'run' ? vp ? 'Pauser snart' : 'Pause' : S.ph === 'round' ? pane ? 'Tilbake' : 'Meny' : ''; b.hidden = !t; if (b.textContent !== t) b.textContent = t };
+const topp = () => { const b = $('#hb'), t = pane === 'regler' ? 'Tilbake' : !sjef() ? '' : pane === 'styr' || pane === 'bytt' ? 'Avbryt' : pane === 'innst' ? 'Ferdig' : S.ph === 'aim' ? S.pause ? 'Fortsett' : 'Pause' : S.ph === 'run' ? vp ? 'Pauser snart' : 'Pause' : S.ph === 'round' ? pane ? 'Tilbake' : 'Meny' : ''; b.hidden = !t; if (b.textContent !== t) b.textContent = t };
 let vp = false;
-const lukk = () => { if (pane === 'regler') { pane = ''; side = ''; tegn() } else if (pane === 'innst' || pane === 'styr') tilbake(); else if (S.ph === 'aim') kmd('pause', '0'); else { pane = ''; side = ''; tegn() } };
+const lukk = () => { if (pane === 'regler') { pane = ''; side = ''; tegn() } else if (pane === 'innst' || pane === 'styr' || pane === 'bytt') tilbake(); else if (S.ph === 'aim') kmd('pause', '0'); else { pane = ''; side = ''; tegn() } };
 $('#hb').onclick = () => { if (pane) lukk(); else if (S.ph === 'aim') kmd('pause', S.pause ? '0' : '1'); else if (S.ph === 'run') { vp = !vp; kmd('pause'); topp() } else { pane = 'meny'; tegn() } };
 /* Tilbakeknappen på mobilen lukker menyen, og kaster ingen ut av spillet ved et uhell */
 const vakt = () => { if (R && !history.state?.v) history.pushState({ v: 1 }, '') };
@@ -74,21 +75,21 @@ const rundetekst = () => { const L = Object.entries(S.pl).filter(([, q]) => !q.b
 const rundeknapp = t => `<div class="nede"><p class="mute" id="rkt" style="text-align:center;min-height:1.35em;margin:0 0 8px">${rundetekst()}</p>${sjef() ? `<button class="go" data-k="next">${t}</button>` : `<button class="go" data-s="rk"${rk === S.k ? ' disabled' : ''}>${rk === S.k ? 'Klar!' : 'Klar'}</button>`}</div>`;
 let rk = '';
 const styr = t => `<div class="nede">${sjef() ? `<button class="go" data-k="next">${t}</button>` : `<p class="mute" style="text-align:center">${esc(S.pl[S.master]?.n || 'Den som styrer')} går videre.</p>`}</div>`;
-const REGLER = `<div class="rgl"><div><b>Dra</b> fra smeden din dit du vil støte. Pila viser hvor du stopper hvis du ikke treffer noen.</div><div>Ingen ser hva du sikter på. Alle støter <b>samtidig</b> på TV-en.</div><div>Den <b>stripete</b> kanten faller av etter støtet.</div><div>Er du ute, styrer du <b>hammeren</b> og kan dytte de andre ut.</div><div><b>+2</b> for hver du dytter ut, <b>+1</b> per gullklump og <b>+5</b> til den som står igjen. Gull gjør deg også større og tyngre.</div></div>`;
+const REGLER = `<div class="rgl"><div><b>Dra</b> fra smeden din dit du vil støte. Pila viser hvor du stopper hvis du ikke treffer noen.</div><div>Ingen ser hva du sikter på. Alle støter <b>samtidig</b> på TV-en.</div><div>Den <b>stripete</b> kanten faller av etter støtet.</div><div>Er du ute, har du ett slag med <b>hammeren</b> i runden. Bare én hammer faller per støt, og førstemann får den.</div><div><b>+2</b> for hver du dytter ut, <b>+1</b> per gullklump og <b>+5</b> til den som står igjen. Gull gjør deg også større og tyngre.</div></div>`;
 const minSmed = u => { const c = $('.smed'); if (c && R3) return portrett(c, u); if (c) B.tegnSmed(c.getContext('2d'), 110, 104, 78, farge(jeg()), { ute: u }) };
 function tegn() {
   if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + pane + (S.rep || ''), rull = side === ny ? M.scrollTop : 0; if (S.ph !== 'run') vp = false;
   $('#hv').textContent = (S.ph === 'lobby' || S.ph === 'end' ? '' : sjef() ? `${p.tot} p · nr. ${p.r}` : `${p.tot} p · ${plass()}`) || p.n; topp();
-  if (pane === 'innst') { M.className = ''; return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0) } if (pane === 'styr') { M.className = ''; return overlat() } M.dataset.p = pane; if (pane === 'meny') { M.className = ''; side = ny; return meny(rull) }
+  if (pane === 'innst') { M.className = ''; return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0) } if (pane === 'styr' || pane === 'bytt') { M.className = ''; return pane === 'bytt' ? spillvalg() : overlat() } M.dataset.p = pane; if (pane === 'meny') { M.className = ''; side = ny; return meny(rull) }
   if (pane === 'regler') { M.className = ''; if (side !== ny) M.innerHTML = `<h1>Slik spiller dere</h1>${REGLER}<div class="nede"><button class="go" data-x="lukk">Skjønner</button></div>`; side = ny; return }
   if (S.ph === 'lobby') { M.className = ''; const k = ny + sjef() + p.c; if (side !== k || !$('#ov')) forside(); side = k; return forsidetekst() }
   if (S.ph === 'aim') { if (side !== ny || !$('#fl')) sikteside(); side = ny; return oppdater() }
   if (S.ph === 'round' && side === ny && $('#rkt') && !!M.querySelector('[data-k=next]') === sjef()) { $('#rkt').innerHTML = rundetekst(); return }
   side = ny; M.className = '';
   if (S.rep) { M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1>Kampens støt</h1><p class="mute">Se på TV-en. Resultatet kommer etterpå.</p></div>${sjef() ? '<div class="nede"><button class="go" data-k="next">Se resultatet</button></div>' : ''}`; return minSmed() }
-  if (S.ph === 'run') M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1>Se på TV-en</h1><p class="mute">${p.u ? 'Hammeren faller.' : 'Alle støter nå.'}</p></div>`;
+  if (S.ph === 'run') M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1>Se på TV-en</h1><p class="mute">${S.ham === me ? 'Hammeren din faller mens de støter.' : 'Alle støter nå.'}</p></div>`;
   else if (S.ph === 'round') { const x = p.rp || {}, d = x.d || 1, k = [['På plata til slutt', x.sist], [`Dyttet ut ${x.dytt}`, x.dytt * 2], ['Dusør', (x.dusor || 0) * 3], [x.malm === 1 ? '1 gullklump' : `${x.malm} gullklumper`, x.malm]].filter(([, n]) => n); M.innerHTML = `<div class="midt"><canvas class="smed" width="220" height="220"></canvas><h1 style="margin-top:4px">${x.sist ? 'Du sto igjen!' : p.av ? `${esc(p.av)} dyttet deg ut` : 'Du havnet i smelta'}</h1>${k.map(([t, n]) => `<div class="kort"><span>${t}</span><b>+${n * d}</b></div>`).join('') || '<p class="mute">Ingen poeng denne runden.</p>'}${d > 1 && k.length ? '<p class="mute">Siste runde teller dobbelt.</p>' : ''}<p style="margin-top:14px">${fmt(p.tot)} poeng totalt, ${plass()}.</p></div>${rundeknapp(S.i + 1 < S.n ? 'Neste runde' : 'Se resultatet')}` }
-  else { const s = p.st || {}; M.innerHTML = `<div class="midt"><p class="mute">Du kom på</p><div class="stor">${p.r}.</div><h1 style="margin-top:4px">${p.r === 1 ? 'Du vant!' : 'plass'}</h1><div class="kort"><span>Poeng</span><b>${fmt(p.tot)}</b></div><div class="kort"><span>Dyttet ut</span><b>${s.dytt || 0}</b></div><div class="kort"><span>Gullklumper</span><b>${s.malm || 0}</b></div><div class="kort"><span>Ganger i smelta</span><b>${s.ut || 0}</b></div></div>${sjef() ? loggTv(S.lg) : ''}<div class="nede">${sjef() ? '<button class="go" data-k="start">Spill igjen</button><div class="to"><button data-k="lobby">Tilbake til start</button><button data-x="innst">Innstillinger</button></div>' + (andre().length ? '<button class="link" data-x="styr">La en annen styre</button>' : '') : ''}<button class="link" data-x="hjem">Til Forge Games</button></div>` }
+  else { const s = p.st || {}; M.innerHTML = `<div class="midt"><p class="mute">Du kom på</p><div class="stor">${p.r}.</div><h1 style="margin-top:4px">${p.r === 1 ? 'Du vant!' : 'plass'}</h1><div class="kort"><span>Poeng</span><b>${fmt(p.tot)}</b></div><div class="kort"><span>Dyttet ut</span><b>${s.dytt || 0}</b></div><div class="kort"><span>Gullklumper</span><b>${s.malm || 0}</b></div><div class="kort"><span>Ganger i smelta</span><b>${s.ut || 0}</b></div></div>${sjef() ? loggTv(S.lg) : ''}<div class="nede">${sjef() ? '<button class="go" data-k="start">Spill igjen</button><div class="to"><button data-k="lobby">Tilbake til start</button><button data-x="innst">Innstillinger</button></div><button data-x="bytt">Bytt spill</button>' + (andre().length ? '<button class="link" data-x="styr">La en annen styre</button>' : '') : ''}<button class="link" data-x="hjem">Til Forge Games</button></div>` }
   minSmed(S.ph !== 'end' && p.u); M.scrollTop = rull;
 }
 
@@ -108,7 +109,7 @@ function portrett(c, ute) { const p = jeg(); R3.storrelse(330, 330); c.width = c
 /* ---- Forsiden: øving mens dere venter. Støtene regnes ut på mobilen og sendes ikke noe sted ---- */
 let O = null;
 function forside() {
-  M.innerHTML = `<div class="lt" id="lt"></div><p class="ovt" id="ovt"></p><div class="ovf" id="ovf"><canvas id="ov" aria-label="Øvingsplate. Dra for å sikte, slipp for å støte."></canvas></div><div class="nede">${sjef() ? '<button class="go" data-k="start">Start spillet</button><div class="to"><button data-x="innst">Innstillinger</button><button data-x="regler">Regler</button></div>' : '<button data-x="regler">Slik spiller dere</button>'}<button class="link" data-x="ut" style="min-height:40px">Forlat spillet</button></div>`;
+  M.innerHTML = `<div class="lt" id="lt"></div><p class="ovt" id="ovt"></p><div class="ovf" id="ovf"><canvas id="ov" aria-label="Øvingsplate. Dra for å sikte, slipp for å støte."></canvas></div><div class="nede">${sjef() ? '<button class="go" data-k="start">Start spillet</button><div class="to"><button data-x="innst">Innstillinger</button><button data-x="regler">Regler</button></div><button data-x="bytt">Bytt spill</button>' : '<button data-x="regler">Slik spiller dere</button>'}<button class="link" data-x="ut" style="min-height:40px">Forlat spillet</button></div>`;
   const c = $('#ov'), d = Math.min(3, devicePixelRatio || 1), b = Math.round((c.clientWidth || 260) * d); c.width = c.height = b; ovNy(); const f = $('#ovf');
   const v = e => { if (R3) return pkt3(e, f); const r = c.getBoundingClientRect(), k = 214 / r.width; return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
   f.onpointerdown = e => { if (O.S || O.ut || e.button > 0) return; e.preventDefault(); f.setPointerCapture(e.pointerId); O.d = v(e) };
@@ -137,12 +138,14 @@ function sikteside() {
   C = $('#c'); X = C.getContext('2d'); plt = B.plate(S.map); maal(); const f = $('#fl'); f.onpointerdown = ned; f.onpointermove = flytt; f.onpointerup = f.onpointercancel = opp;
 }
 function maal() { const f = $('#fl'); if (!f) return; if (R3) return male(); const d = Math.min(3, devicePixelRatio || 1), b = Math.floor(Math.min(f.clientWidth, f.clientHeight)); if (b < 40) return; C.style.width = C.style.height = b + 'px'; C.width = C.height = Math.round(b * d); px = C.width / 214 * B.zoom(B.krymp(S.sh)); male() }
+const rekk = () => S.vri?.id === 'storhammer' ? B.vri('storhammer').hr : B.HR; // hvor langt hammeren når
+const slagP = () => sikt?.m === 'slag' ? B.slagPiler(plt, Object.values(S.pl).filter(q => !q.u).map(q => ({ x: q.x, y: q.y, r: q.s })), sikt.x, sikt.y, rekk()) : [];
 const vind = () => S.vri?.id === 'vind' ? { vind: S.vri.a } : {};
 const mu = () => B.MU / (plt.mu || B.MU); // på glatt plate rekker samme støt lenger
 function male3() {
-  const p = jeg(), f = $('#fl'); if (!f || !p) return; const m = mal3(C, f, B.zoom(B.krymp(S.sh))); if (!m) return; R3.d = m.d; X = C.getContext('2d'); const hr = S.vri?.id === 'storhammer' ? 74 : B.HR, mm = (S.malm || '').split('|').filter(Boolean).map(z => z.split(' ').map(Number)), L = Object.entries(S.pl).filter(([, q]) => !q.u).map(([u, q]) => ({ id: u, x: q.x, y: q.y, sikt: u === me ? sikt : null })), naa = performance.now();
+  const p = jeg(), f = $('#fl'); if (!f || !p) return; const m = mal3(C, f, B.zoom(B.krymp(S.sh))); if (!m) return; R3.d = m.d; X = C.getContext('2d'); const hr = rekk(), mm = (S.malm || '').split('|').filter(Boolean).map(z => z.split(' ').map(Number)), L = Object.entries(S.pl).filter(([, q]) => !q.u).map(([u, q]) => ({ id: u, x: q.x, y: q.y, sikt: u === me ? sikt : null })), naa = performance.now();
   if (male3.k !== S.k) { male3.k = S.k; film.nullstill() }
-  if (!film.bilde({ p: plt, s: B.krymp(S.sh), neste: B.krymp(S.sh + 1), L, malm: mm, a: null, naa, ...m, helning: .95, rolig: ROLIG, visFast: true, vind: vind().vind, hammer: sikt?.m === 'slag' ? { x: sikt.x, y: sikt.y, r: hr, f: '#F9A800' } : null, ...(sikt?.m === 'dytt' && !p.u ? pil3(p, p.s, sikt.a, sikt.l * mu(), B.spor(plt, S.sh, { ...p, r: p.s }, sikt, vind())) : {}), info: u => { const q = S.pl[u]; return { r: q.s, f: farge(q), bot: !!q.bot, v: Math.max(0, q.c) % 6, meg: u === me, krone: S.vri?.id === 'dusor' && S.vri.u === u } } })) return flat();
+  if (!film.bilde({ p: plt, s: B.krymp(S.sh), neste: B.krymp(S.sh + 1), L, malm: mm, a: null, naa, ...m, helning: .95, rolig: ROLIG, visFast: true, vind: vind().vind, hammer: sikt?.m === 'slag' ? { x: sikt.x, y: sikt.y, r: hr, f: '#F9A800' } : null, piler: slagP().map(([a, b, c, d]) => ({ f: '#ff6a1f', b: 2.2, P: [[a, b], [c, d]] })), ...(sikt?.m === 'dytt' && !p.u ? pil3(p, p.s, sikt.a, sikt.l * mu(), B.spor(plt, S.sh, { ...p, r: p.s }, sikt, vind())) : {}), info: u => { const q = S.pl[u]; return { r: q.s, f: farge(q), bot: !!q.bot, v: Math.max(0, q.c) % 6, meg: u === me, krone: S.vri?.id === 'dusor' && S.vri.u === u } } })) return flat();
   X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); for (const q of L) tekst3(X, q.id === me ? 'Du' : S.pl[q.id].n, q, S.pl[q.id].s, q.id === me ? '#F9A800' : '#fff', L.length > 10 ? 5.8 : 7.2);
 }
 function male() {
@@ -152,18 +155,21 @@ function male() {
   for (const m of (S.malm || '').split('|').filter(Boolean)) { const [x, y] = m.split(' '); B.tegnMalm(X, +x, +y) }
   const L = Object.entries(S.pl).filter(([, q]) => !q.u).sort(([a]) => a === me ? 1 : -1); for (const [u, q] of L) B.tegnSmed(X, q.x, q.y, q.s, farge(q), { meg: u === me, fast: u === me && sikt?.m === 'fast', ser: u === me && sikt?.m === 'dytt' ? sikt.a : Math.PI / 2 }); if (S.vri?.id === 'dusor') { const q = S.pl[S.vri.u]; if (q && !q.u) B.tegnKrone(X, q.x, q.y, q.s) }
   X.textAlign = 'center'; X.textBaseline = 'top'; X.lineJoin = 'round'; for (const [u, q] of L) { X.font = `700 ${L.length > 10 ? 5.4 : 6.6}px Inter,sans-serif`; X.lineWidth = 2; X.strokeStyle = '#101010'; const t = u === me ? 'Du' : q.n; X.strokeText(t, q.x, q.y + q.s * 1.25); X.fillStyle = u === me ? '#F9A800' : '#fff'; X.fillText(t, q.x, q.y + q.s * 1.25) }
-  if (sikt?.m === 'dytt') B.tegnPil(X, p.x, p.y, p.s, sikt.a, sikt.l * mu(), '#F9A800', { spok: true, w: 3.4, vei: B.spor(plt, S.sh, { ...p, r: p.s }, sikt, vind()) }); if (sikt?.m === 'slag') B.tegnHammer(X, sikt.x, sikt.y, 1, '#F9A800', 0, S.vri?.id === 'storhammer' ? 74 : B.HR);
+  if (sikt?.m === 'dytt') B.tegnPil(X, p.x, p.y, p.s, sikt.a, sikt.l * mu(), '#F9A800', { spok: true, w: 3.4, vei: B.spor(plt, S.sh, { ...p, r: p.s }, sikt, vind()) }); for (const [a, b, c, d] of slagP()) B.tegnPil(X, a, b, 0, Math.atan2(d - b, c - a), Math.hypot(c - a, d - b), '#ff6a1f', { w: 3 }); if (sikt?.m === 'slag') B.tegnHammer(X, sikt.x, sikt.y, 1, '#F9A800', 0, rekk());
   if (klar) { X.setTransform(1, 0, 0, 1, 0, 0) }
 }
 const vriTekst = () => { const v = B.vri(S.vri.id), n = S.vri.u === me ? 'Du' : S.pl[S.vri.u]?.n; return `<span class="vri">${v.navn}:</span> ${v.id === 'dusor' && n ? S.vri.u === me ? '+5 til den som dytter deg ut' : `+5 for å dytte ut ${esc(n)}` : v.id === 'kjempe' && n ? S.vri.u === me ? 'du er blitt kjempestor' : `${esc(n)} er blitt kjempestor` : v.om}` };
+const venter = () => jeg().u && S.ham !== me && (!jeg().h || !!S.ham), sikter = () => Object.entries(S.pl).filter(([u, q]) => !q.bot && (!q.u || u === S.ham || u === me)); // venter = ute, og hammeren er brukt eller tatt av en annen
 function oppdater() {
-  const p = jeg(), t = $('#tx'); if (!t) return; const T = S.pause ? ['Pause', ''] : klar ? ['Klar!', `${Object.values(S.pl).filter(q => !q.bot && q.d && q !== p).length + 1} av ${Object.values(S.pl).filter(q => !q.bot).length} er klare`]
-    : p.u ? sikt ? ['Trykk Klar når hammeren er på plass', 'Den dytter alle i ringen utover'] : [S.sh ? p.av ? `${esc(p.av)} dyttet deg ut` : 'Du havnet i smelta' : 'Du er med fra neste runde', 'Trykk på plata der hammeren skal slå']
+  if (venter()) { sikt = drar = null; klar = false }
+  const p = jeg(), t = $('#tx'); if (!t) return; const T = S.pause ? ['Pause', ''] : klar ? ['Klar!', `${sikter().filter(([u, q]) => q.d && u !== me).length + 1} av ${sikter().length} er klare`]
+    : p.u && !p.h && S.ham !== me ? ['Du har brukt hammeren', 'Du er med på plata igjen neste runde'] : venter() ? [`${esc(S.pl[S.ham]?.n || 'En annen')} var først til hammeren`, 'Du har slaget ditt til et senere støt']
+    : p.u ? sikt ? [S.ham === me ? 'Du fikk hammeren!' : 'Slipp for å ta hammeren', 'Pilene viser hvem den dytter, hvis de står stille'] : ['Førstemann får hammeren!', `${S.sh ? p.av ? `${esc(p.av)} dyttet deg ut. ` : '' : 'Du er med fra neste runde. '}Trykk på plata der den skal slå`]
     : sikt?.m === 'fast' ? ['Du står fast', 'Du er tung å flytte, men kommer ingen vei'] : sikt ? ['Trykk Klar når du er fornøyd', 'Du kan sikte så mange ganger du vil'] : ['Dra dit du vil støte', S.sh === 0 ? S.vri ? vriTekst() : `${plt.navn}: ${plt.om}` : 'Den stripete kanten faller av etterpå'];
-  const h = `<b>${T[0]}</b><p class="mute">${T[1]}</p>`; if (t.dataset.h !== h) { t.innerHTML = h; t.dataset.h = h } const k = $('#klar'); k.disabled = !sikt || S.pause; k.textContent = klar ? 'Endre' : 'Klar'; const f = $('#fast'); if (f) { f.setAttribute('aria-pressed', sikt?.m === 'fast'); f.disabled = klar || S.pause } $('#fl').style.opacity = S.pause ? .35 : klar ? .75 : 1; male(); klokke();
+  const h = `<b>${T[0]}</b><p class="mute">${T[1]}</p>`; if (t.dataset.h !== h) { t.innerHTML = h; t.dataset.h = h } const k = $('#klar'); k.closest('.nede').style.visibility = venter() ? 'hidden' : ''; k.disabled = !sikt || S.pause; k.textContent = klar ? 'Endre' : 'Klar'; const f = $('#fast'); if (f) { f.setAttribute('aria-pressed', sikt?.m === 'fast'); f.disabled = klar || S.pause } $('#fl').style.opacity = S.pause ? .35 : klar ? .75 : 1; male(); klokke();
 }
 const verden = e => { if (R3) return pkt3(e, $('#fl')); const r = C.getBoundingClientRect(), k = 214 / r.width / B.zoom(B.krymp(S.sh)); return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
-function ned(e) { if (klar || S.pause || e.button > 0) return; e.preventDefault(); $('#fl').setPointerCapture(e.pointerId); drar = { id: e.pointerId, fra: verden(e), for: sikt }; if (jeg().u) flytt(e) }
+function ned(e) { if (klar || S.pause || venter() || e.button > 0) return; e.preventDefault(); $('#fl').setPointerCapture(e.pointerId); drar = { id: e.pointerId, fra: verden(e), for: sikt }; if (jeg().u) flytt(e) }
 function flytt(e) {
   if (!drar || drar.id !== e.pointerId) return; const [x, y] = verden(e);
   if (jeg().u) sikt = { m: 'slag', x: Math.max(-100, Math.min(100, x)), y: Math.max(-100, Math.min(100, y)) };
@@ -181,11 +187,12 @@ setInterval(klokke, 200); addEventListener('resize', () => maal()); document.fon
 /* ---- Menyen for den som styrer ---- */
 const poeng = () => Object.entries(S.pl).filter(([, p]) => !p.bot).sort((a, b) => a[1].r - b[1].r).map(([u, p]) => `<div class="rad"><i class="dot" style="background:${farge(p)}"></i><span>${esc(p.n)}</span><button data-p="${esc(u)}|-1" aria-label="Ett poeng mindre til ${esc(p.n)}">−</button><b>${fmt(p.tot)}</b><button data-p="${esc(u)}|1" aria-label="Ett poeng mer til ${esc(p.n)}">+</button></div>`).join('');
 function meny(rull = 0) {
-  const ask = S.ph === 'aim'; M.innerHTML = `<h1>${ask ? 'Pause' : 'Meny'}</h1><p class="mute">Runde ${S.i + 1} av ${S.n}</p><h2>Rett poeng</h2>${poeng()}<div class="kol">${ask ? '<button data-k="hopp">Hopp over runden</button>' : ''}${styrRad()}${MENY.lenke('Innstillinger og spillere', '', 'data-x="innst"')}</div><div class="slutt-rad"><button class="avsl" data-k="slutt">Avslutt og vis resultatet</button></div><div class="nede">${ask ? '<button class="go" data-k="pause" data-v="0">Fortsett</button>' : '<button class="go" data-x="lukk">Tilbake til spillet</button>'}</div>`; M.scrollTop = rull;
+  const ask = S.ph === 'aim'; M.innerHTML = `<h1>${ask ? 'Pause' : 'Meny'}</h1><p class="mute">Runde ${S.i + 1} av ${S.n}</p><h2>Rett poeng</h2>${poeng()}<div class="kol">${ask ? '<button data-k="hopp">Hopp over runden</button>' : ''}${Bytt.rad()}${styrRad()}${MENY.lenke('Innstillinger og spillere', '', 'data-x="innst"')}</div><div class="slutt-rad"><button class="avsl" data-k="slutt">Avslutt og vis resultatet</button></div><div class="nede">${ask ? '<button class="go" data-k="pause" data-v="0">Fortsett</button>' : '<button class="go" data-x="lukk">Tilbake til spillet</button>'}</div>`; M.scrollTop = rull;
 }
 const andre = () => Object.entries(S.pl).filter(([u, p]) => u !== me && !p.bot).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => [u, p.n, farge(p)]);
 const styrRad = () => andre().length ? MENY.lenke('La en annen styre', '', 'data-x="styr"') : '';
 function overlat() { const r = M.dataset.p === 'styr' ? M.scrollTop : 0; if (!S.pl[ny0]) ny0 = ''; side = M.dataset.p = 'styr'; M.innerHTML = MENY.styr(andre(), ny0); M.scrollTop = r }
+function spillvalg() { const r = M.dataset.p === 'bytt' ? M.scrollTop : 0; if (M.dataset.p === 'bytt' && M.querySelector('.go')?.dataset.venter) return; side = M.dataset.p = 'bytt'; M.innerHTML = Bytt.side(S, by0); M.scrollTop = r }
 const tilbake = () => { pane = S.ph === 'aim' || S.ph === 'round' ? 'meny' : ''; side = ''; tegn() };
 function innstillinger(rull = 0) {
   side = M.dataset.p = 'innst'; const o = S.opt;
@@ -194,12 +201,13 @@ function innstillinger(rull = 0) {
 }
 M.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset, sikker = t => d.sikker ? true : (d.sikker = 1, b.textContent = t, false);
-  if (d.hv) { ny0 = d.hv; return overlat() }
+  if (d.hv) { ny0 = d.hv; return overlat() } if (d.til) { by0 = d.til; M.querySelectorAll('.go').forEach(x => delete x.dataset.venter); return spillvalg() }
+  if (d.bytt) { b.disabled = true; d.venter = 1; b.textContent = 'Bytter spill …'; setTimeout(() => { if (!b.isConnected) return; delete d.venter; spillvalg(); beskjed('Fikk ikke byttet spill. Sjekk at TV-en har nett, og prøv igjen.') }, 12000); return kmd('bytt', d.bytt) }
   if (d.s === 'fast') { sikt = sikt?.m === 'fast' ? null : { m: 'fast' }; if (sikt) sendSikt(); rist(15); oppdater() }
   else if (d.s === 'rk') { const k = rk = S.k; b.disabled = true; b.textContent = 'Klar!'; rist(20); $('#rkt').innerHTML = rundetekst(); sendA({ k: k + 'r', v: 1 }).catch(() => { if (S?.k === k && S.ph === 'round') { rk = ''; nett(false); side = ''; tegn() } }) }
   else if (d.s === 'klar') { klar = !klar; rist(20); sendSikt(); oppdater() }
   else if (d.k) { if (d.k === 'slutt' && !sikker('Trykk igjen for å avslutte')) return; b.disabled = true; setTimeout(() => b.disabled = false, 1500); if (d.k === 'slutt' || d.k === 'hopp') pane = ''; kmd(d.k, d.k === 'next' || d.k === 'hopp' ? naa() : d.v) }
-  else if (d.x === 'tilbake') tilbake(); else if (d.x === 'innst' || d.x === 'styr' || d.x === 'lukk' || d.x === 'regler') { ny0 = ''; pane = d.x === 'lukk' ? '' : d.x; side = ''; tegn() }
+  else if (d.x === 'tilbake') tilbake(); else if (d.x === 'innst' || d.x === 'styr' || d.x === 'bytt' || d.x === 'lukk' || d.x === 'regler') { ny0 = by0 = ''; pane = d.x === 'lukk' ? '' : d.x; side = ''; tegn() }
   else if (d.p) { const [u, n] = d.p.split('|'); S.pl[u].tot += +n; b.parentNode.querySelector('b').textContent = fmt(S.pl[u].tot); kmd('poeng', d.p) }
   else if (d.barn) { S.pl[d.barn].barn = !S.pl[d.barn].barn; innstillinger(M.scrollTop); kmd('barn', d.barn) }
   else if (d.gi) { b.disabled = true; setTimeout(() => b.disabled = false, 1500); kmd('gi', d.gi) } else if (d.kast) { if (sikker('Sikker?')) kmd('kast', d.kast) }

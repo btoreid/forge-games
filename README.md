@@ -67,6 +67,8 @@ Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*
 
 `live/quiz-tv.html` er skjermen og `live/quiz.html` er mobilen: fire svar, med A, B, C og D, farge og smieikon. Rommene, reglene i databasen og `felles.js` er de samme som i Forge0-100, og mobilen svarer med 0 til 3 i `a.v`. Rommet har `s.spill = 'quiz'`. `live/index.html` sender koden videre til `live/<spill>.html`, så én kodeside virker for alle spillene.
 
+«Vis svaret» og «Hopp over» i ForgeQuiz, ForgeJunior og Forge0-100 spør først (`MENY.sikker` i `live/meny.js`), både på mobilen og på TV-en, fordi «Neste spørsmål» nettopp sto på samme sted. Den som ikke rakk å svare før svaret ble vist, beholder rekken sin (`kort`). Test: `sikker`.
+
 Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
 
 Innhentingsbonusen (`innhenting` i `quizfelles.js`, bryteren `opt.hent`, på fra start, også i ForgeJunior på TV) gir den som ligger i nederste halvdel 50, 100 eller 150 ekstra for to, tre eller flere rette på rad. Den er aldri mer enn halve avstanden til den som leder, så den gir aldri ledelsen alene. `regn()` regner den ut fra stillingen før hvert spørsmål, så en retting flytter den riktig. Hvor fort hver spiller svarte (`p.od`), gir både tidsbonusen, kolonnen «Svarte» på TV-en og forklaringen på mobilen (`forklar`). Endrer noen svaret, teller det siste. Test: `quiz-hent`.
@@ -89,7 +91,7 @@ Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og
 
 ## ForgeRumble på TV
 
-`live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres.
+`live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres. Hammeren: høyst én per støt (`G.ham`, førstemann som plasserer den, avgjøres i `taHammer`), ett slag per spiller som er ute per runde (`G.hb`), og den treffer `HT` sekunder ut i støtet, mens alle glir.
 
 `live/rumble3d.js` tegner smedene, platene og smelta i 3D med WebGL2, uten biblioteker og bildefiler. `Rumble3D` er tegneren og formene, og `RumbleFilm` gjør fysikken om til bevegelser. Mangler WebGL2, eller er maskinen for treg, går spillet trinnvis ned til den flate tegningen (`enklere`). `localStorage['forge.rumble.flat'] = '1'` tvinger den fram.
 
@@ -124,6 +126,10 @@ Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder 
 ## Tester
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.
+
+## Bytte TV-spill i samme rom
+
+`live/bytt.js`: den som styrer, velger «Bytt spill» på mobilen (lobbyen, menyen, sluttskjermen) eller på PC-en. Rommet, koden, spillerne, fargene og hvem som styrer, blir med. TV-en går til siden for det nye spillet og overtar rommet (`Bytt.arv` i `nyttRom`), og mobilene går etter når `s.spill` skifter (`Bytt.folg` i `inn`). Åpnes et annet TV-spill fra forsiden på samme skjerm mens mobilene er med, overtar det rommet også. En runde som ikke er ferdig, avsluttes uten resultat. Et nytt TV-spill legges i `SPILL` og kaller de fem funksjonene som står øverst i filen. Test: `bytt`.
 
 ## Brukte spørsmål i live-spillene
 
