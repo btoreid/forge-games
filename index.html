@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forge Games</title>
-<meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads, sign-in or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble). Daily puzzles with a streak. Progress stays on the phone.">
+<meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble). Daily puzzles with a streak. Progress stays on the phone, or follows an optional Google account.">
 <meta name="theme-color" content="#0F0F0F">
 <script>
 /* Fremgang fra den gamle adressen (tools/flytting/index.html). Bare derfra, bare én gang, og aldri over noe som er lagret her. stop() hindrer at spillene starter og lagrer først. */
@@ -17,6 +17,60 @@ localStorage.setItem('forgegames.flyttet','1')}catch(e){}location.reload()})()}}
 try{const s=sessionStorage.getItem('forgegames.inn');if(s){sessionStorage.removeItem('forgegames.inn');const d=JSON.parse(s),mine=Object.keys(localStorage).filter(k=>/^forge(?!\.)/.test(k)),gml=mine.map(k=>[k,localStorage.getItem(k)]);
 try{mine.forEach(k=>localStorage.removeItem(k));for(const k in d)localStorage.setItem(k,d[k]);sessionStorage.setItem('forgegames.svar','ok')}
 catch(e){Object.keys(d).forEach(k=>localStorage.removeItem(k));gml.forEach(([k,v])=>localStorage.setItem(k,v));sessionStorage.setItem('forgegames.svar','full')}}}catch(e){}
+/* Google-konto (kortet «Ta vare på framgangen»): forgeSky slår sammen framgangen på telefonen med den på kontoen. Ligger her fordi det må skje før spillene leser noe. Resten står nederst i fila. */
+window.forgeSky=(()=>{
+const K={base:'forge.konto.base',vent:'forge.konto.vent',endret:'forge.konto.endret'};
+const les=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}};
+/* Følger ikke kontoen: telefonens egne valg, og Forge0-100, som har navnene på dem som spilte */
+const IKKE=/^forge(games\.(sound|view|inn|svar|flyttet)|duko\.vib$|100\.)/,HTML=/<[a-z!\/]/i;
+const med=(k,v)=>/^forge(?!\.)/.test(k)&&!IKKE.test(k)&&typeof v=='string'&&!HTML.test(v);
+const samle=()=>{const d={};for(const k of Object.keys(localStorage)){const v=localStorage.getItem(k);if(med(k,v))d[k]=v}return d};
+const hash=s=>{let a=0xdeadbeef,b=0x41c6ce57;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^a>>>16,2246822507)^Math.imul(b^b>>>13,3266489909);b=Math.imul(b^b>>>16,2246822507)^Math.imul(a^a>>>13,3266489909);return'#'+(b>>>0).toString(36)+(a>>>0).toString(36)};
+/* Når begge har endret det samme siden sist (o = det de hadde felles): */
+const sum=(a,b,o)=>{a=+a||0;b=+b||0;return o!=null&&a>=+o&&b>=+o?a+b-o:Math.max(a,b)};   // antall: begge legges til
+const maks=(a,b)=>Math.max(+a||0,+b||0),minst=(a,b)=>a&&b?Math.min(a,b):a||b,eller=(a,b)=>a|b,forst=a=>a;
+const er=x=>x!==null&&typeof x=='object';
+const hver=f=>(a,b,o)=>{if(!er(a)||!er(b))return er(a)?a:b;const r=Array.isArray(a)?[...a]:{...a};for(const k in b)r[k]=k in a?f(a[k],b[k],er(o)?o[k]:undefined,k):b[k];return r};
+const felt=m=>hver((a,b,o,k)=>(m[k]||maks)(a,b,o)),alle=(a,b)=>[...new Set([...a,...b])];
+const best=f=>(a,b)=>{for(const g of f){const x=g(a),y=g(b);if(x!=y)return x>y?a:b}};       // undefined: like gode, da vinner den nyeste
+const REGEL=[
+[/^forge(placement|puzzle|search|shapes|water|willy)\.solved$|^forgefloor\.(kos|things)$|^forgepairs\.got$/,hver(sum)],
+[/^forge(rummy\.wins|solitaire\.won|floor\.orders|hammer\.(xp|blows)|yatzy\.games)$/,sum],
+[/^forge(blast|slide|yatzy)\.best(\.\w+)?$|\.(taught|two|tarp)$|^forgewilly\.seen$/,maks],
+[/^forge(shapes\.fig|frost\.seen)$/,hver(maks)],[/^forgeassembly\.done$/,hver(hver(maks))],[/^forgechain\.fig$/,hver(felt({}))],
+[/^forgefrost\.best$/,hver(felt({st:hver(maks)}))],[/^forgefloor\.goals$/,hver(eller)],
+[/^forgefloor\.best$/,hver(felt({n:sum,w:sum}))],[/^forgecargo\.done$/,hver(felt({n:sum,s:sum}))],[/^forge(pairs|chain)\.done$/,hver((a,b,o,k)=>er(a)?felt({n:sum,b:minst})(a,b,o):sum(a,b,o))],
+[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
+[/^forgehammer\.day$/,best([x=>x.d,x=>x.q])],[/^forgemarch\.v1$/,best([x=>x.road,x=>x.lit,x=>x.best])]];
+const flettTekst=(k,a,b,o)=>{
+  if(k=='forgegames.hjelp')return alle(a.split(','),b.split(',')).filter(Boolean).join(',');
+  if(k.startsWith('forgeart.p.')&&a.length==b.length){let s='';for(let i=0;i<a.length;i++)s+=a[i]=='1'?'1':b[i];return s}
+  const r=REGEL.find(r=>r[0].test(k));if(!r)return;
+  try{const v=r[1](JSON.parse(a),JSON.parse(b),o?JSON.parse(o):undefined);return v===undefined?v:JSON.stringify(v)}catch(e){}
+};
+const regel=k=>REGEL.some(r=>r[0].test(k));
+/* base: {nøkkel: verdien, eller bare hash når den ikke trengs til å regne med} */
+const lagBase=d=>{const b={};for(const k in d)b[k]=regel(k)?d[k]:hash(d[k]);return b};
+const lik=(v,o)=>v===undefined||o===undefined?v===o:v===o||hash(v)===o;
+/* o = base, a = telefonen, b = kontoen, ta og tb = når det sist ble endret */
+const flett=(o,a,b,ta={},tb={})=>{const m={},t={};
+  for(const k of new Set([...Object.keys(a),...Object.keys(b)])){
+    const x=a[k],y=b[k],z=o[k];let v;
+    if(x===y||lik(y,z))v=x;else if(lik(x,z))v=y;else if(x===undefined)v=y;else if(y===undefined)v=x;
+    else{v=flettTekst(k,x,y,typeof z=='string'&&z[0]!='#'?z:undefined);if(v===undefined)v=(ta[k]||0)>(tb[k]||0)?x:y}
+    if(v!==undefined){m[k]=v;t[k]=v===y?tb[k]||0:v===x?ta[k]||0:Math.max(ta[k]||0,tb[k]||0)}
+  }return{m,t}};
+/* Framgang fra kontoen som venter på å bli lagt inn: s = slik telefonen var da den ble slått sammen, m = slik det skal bli (null = bort) */
+const leggInn=()=>{const v=les(K.vent);if(!v)return;const rett=sessionStorage.getItem('forge.konto.rett');sessionStorage.removeItem('forge.konto.rett');
+  const gml={};try{for(const k in v.m){const naa=localStorage.getItem(k)??undefined,s=v.s[k]??undefined;let ny=v.m[k]??undefined;gml[k]=naa;
+    if(!rett&&naa!==s)ny=flett(s===undefined?{}:{[k]:s},naa===undefined?{}:{[k]:naa},ny===undefined?{}:{[k]:ny},{[k]:1}).m[k];
+    if(ny===undefined)localStorage.removeItem(k);else if(ny!==naa)localStorage.setItem(k,ny)}
+    localStorage.removeItem(K.vent)}
+  catch(e){for(const k in gml)try{gml[k]===undefined?localStorage.removeItem(k):localStorage.setItem(k,gml[k])}catch(e){}localStorage.removeItem(K.vent);localStorage.removeItem(K.base)}};
+try{if(/^#(.*&)?(id_token|error)=/.test(location.hash)&&localStorage.getItem('forge.konto.inn')){sessionStorage.setItem('forge.konto.svar',location.hash.slice(1));history.replaceState(null,'',location.pathname)}}catch(e){}
+try{leggInn()}catch(e){}
+return{K,les,med,samle,hash,lagBase,lik,flett};
+})();
 </script>
 <link rel="stylesheet" href="fonts.css">
 <style>
@@ -890,6 +944,13 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .filter button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#111}
 #hub .skjul{display:none}
 #hub .omknapp{flex:none;width:auto;min-height:44px;margin-top:-14px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#hub .omknapp[hidden]{display:none}
+.om .gknapp{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:16px 0 12px;padding:0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font:500 16px/1 Inter,system-ui,sans-serif}
+.gknapp svg{width:20px;height:20px;flex:none}
+.om .liten{color:var(--mute);font-size:14px}
+.om #kontoHvem{overflow-wrap:anywhere}
+.om .slett{min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.om .slett.sikker{color:var(--bad)}
 .om p{line-height:1.45}.om a{color:var(--ember)}
 .om h3{margin:20px 0 6px;color:var(--ink);font:600 16px/1.3 Inter,system-ui,sans-serif}
 .om textarea{width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:#0F0F0F;color:var(--ink);font:16px/1.3 ui-monospace,monospace;resize:none}
@@ -1670,8 +1731,9 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.133 · 26.12.2026 05:48</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.134 · 26.12.2026 11:00</p>
 
+  <button type="button" class="omknapp" id="kontoBtn" hidden>Logg inn med Google</button>
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
 
@@ -2972,10 +3034,33 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 
+<div class="ov" id="kontoSetOv" hidden>
+  <div class="card om" role="dialog" aria-modal="true" aria-labelledby="kontoTittel">
+    <h2 id="kontoTittel">Ta vare på framgangen</h2>
+    <div id="kontoUte">
+      <p>Logg inn med Google, så følger rekorder, brett og dagens oppgaver med til en ny telefon. Spillene virker like godt uten.</p>
+      <button type="button" class="gknapp" id="kontoInn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Logg inn med Google</button>
+      <p class="liten">Vi lagrer e-postadressen din og framgangen i spillene. Er du under 13 år, må en voksen si ja først. <a href="personvern.html">Personvern</a></p>
+    </div>
+    <div id="kontoValg" hidden>
+      <p>Telefonen har framgang fra en annen konto. Hva vil du gjøre med den?</p>
+      <div class="row"><button type="button" class="pri" id="kontoBytt">Bruk bare min</button><button type="button" id="kontoSlaa">Slå sammen</button></div>
+    </div>
+    <div id="kontoInne" hidden>
+      <p>Innlogget som <b id="kontoHvem"></b></p>
+      <div class="row"><button type="button" class="pri" id="kontoNaa">Lagre nå</button><button type="button" id="kontoUt">Logg ut</button></div>
+      <p class="liten">Navnene og loggen i Forge0-100 blir bare på denne telefonen.</p>
+      <button type="button" class="slett" id="kontoSlett">Slett kontoen og kopien</button>
+    </div>
+    <p class="omsvar" id="kontoSvar" role="status"></p>
+    <div class="row"><button type="button" id="kontoLukk">Lukk</button></div>
+  </div>
+</div>
+
 <div class="ov" id="omSetOv" hidden>
   <div class="card om" role="dialog" aria-modal="true" aria-labelledby="omTittel">
     <h2 id="omTittel">Om Forge Games</h2>
-    <p>Ingen reklame, ingen innlogging og ingen sporing. Framgangen din ligger bare på denne telefonen. <a href="personvern.html">Personvern</a></p>
+    <p>Ingen reklame og ingen sporing. Framgangen din ligger på denne telefonen, og på kontoen din hvis du har logget inn med Google. <a href="personvern.html">Personvern</a></p>
     <h3>Ta med framgangen til en ny telefon</h3>
     <p>Lag en kopi her, og hent den inn på den nye telefonen. Ta gjerne en kopi av og til, i tilfelle telefonen blir borte.</p>
     <div class="row"><button type="button" class="pri" id="omFil">Lagre fil</button><button type="button" id="omKode">Kopier kode</button></div>
@@ -16518,6 +16603,140 @@ $('omInn').oninput=sjekk;$('omFinn').onclick=()=>$('omVelg').click();
 $('omVelg').onchange=async()=>{const f=$('omVelg').files[0];if(!f)return;$('omInn').value=(await f.text()).trim();$('omVelg').value='';sjekk()};
 $('omHent').onclick=()=>{if(!klar)return;try{sessionStorage.setItem('forgegames.inn',JSON.stringify(klar))}catch(e){svar('Kopien er for stor for denne telefonen.');return}location.reload()};
 try{const r=sessionStorage.getItem('forgegames.svar');if(r){sessionStorage.removeItem('forgegames.svar');aapne();svar(r=='ok'?'Framgangen er hentet inn.':'Det var ikke plass til kopien. Ingenting er endret.')}}catch(e){}
+}
+
+</script>
+<script>
+// ---- Google account: keeps the progress on the player's own account, so it follows them to a new phone. Optional, and hidden until KLIENT is set. ----
+// Sign-in goes to Google's own page and back (#id_token), then to Firebase over REST, without any Google script in the app.
+// Stored at lagring/<uid> in the database (rules: tools/live/regler.json): z = everything, gzipped as text, r = version, f = the version it was made from.
+// The rules refuse a write whose f is not the version there, so two phones never overwrite each other; the last one fetches and merges (forgeSky.flett in <head>).
+// What comes from the account is laid in by forgeSky after a reload, only from the menu, because the games keep their own state while they run.
+// localStorage: forge.konto = who, .base = what phone and account last agreed on, .endret = when a key was changed here, .vent = waiting to be laid in.
+{
+const KLIENT='988437397974-SETT-INN.apps.googleusercontent.com',ADRESSE='https://forge-games-live.web.app';
+const API='AIzaSyDjtVtRfSejVAxHm_DihJus3FqFjM5uXdw',DB='https://forge-games-live-default-rtdb.europe-west1.firebasedatabase.app';
+const EMU=location.hostname=='localhost',{K,les,med,samle,hash,lagBase,lik,flett}=forgeSky;
+const KLAR=EMU||(!KLIENT.includes('SETT-INN')&&location.origin==ADRESSE&&!!window.CompressionStream);
+if(KLAR){
+const $=id=>document.getElementById(id),ov=$('kontoSetOv'),ID=EMU?'http://localhost:9099/identitytoolkit.googleapis.com':'https://identitytoolkit.googleapis.com',TK=EMU?'http://localhost:9099/securetoken.googleapis.com':'https://securetoken.googleapis.com';
+const sett=(k,v)=>v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));
+const til=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>(x%36).toString(36)).join('');
+const strom=(b,t)=>new Response(new Blob([b]).stream().pipeThrough(t));
+const svar=t=>{$('kontoSvar').textContent=t};
+const hub=()=>document.body.dataset.view=='hub'&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden&&o!=ov);
+let A=les('forge.konto',null),valg=null,opptatt=null,sjekket=0,sist=0;
+
+// ---------- sign-in ----------
+async function tilGoogle(hva){
+  const s=til(),n=til()+til(),h=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(n)))].map(x=>x.toString(16).padStart(2,'0')).join('');
+  sett('forge.konto.inn',{s,n,h,hva,t:Date.now()});
+  location.href='https://accounts.google.com/o/oauth2/v2/auth?'+new URLSearchParams({client_id:KLIENT,redirect_uri:location.origin+'/',response_type:'id_token',scope:'openid email',state:s,nonce:h,prompt:'select_account',...(hva=='slett'&&A?.e?{login_hint:A.e}:{})});
+}
+async function post(u,b){const r=await fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}),d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error?.message||r.status);return d}
+async function tilbake(tekst){
+  const inn=les('forge.konto.inn'),p=new URLSearchParams(tekst);localStorage.removeItem('forge.konto.inn');
+  if(!inn||p.get('state')!=inn.s||Date.now()-inn.t>18e5)throw Error('state');
+  if(p.get('error'))throw Error(p.get('error'));
+  const t=p.get('id_token'),c=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(t.split('.')[1].replace(/-/g,'+').replace(/_/g,'/')),x=>x.charCodeAt(0))));
+  if(c.nonce!=inn.h||c.aud!=KLIENT)throw Error('nonce');
+  const d=await post(`${ID}/v1/accounts:signInWithIdp?key=${API}`,{postBody:new URLSearchParams({id_token:t,providerId:'google.com',nonce:inn.n}).toString(),requestUri:location.origin,returnSecureToken:true,returnIdpCredential:false});
+  const ny={u:d.localId,e:c.email||'',k:d.idToken,r:d.refreshToken,x:Date.now()+(d.expiresIn-120)*1000};
+  if(inn.hva=='slett'){if(!A||ny.u!=A.u)throw Error('feil konto');A=ny;await kall('DELETE');await post(`${ID}/v1/accounts:delete?key=${API}`,{idToken:A.k});for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(null);return'Kontoen og kopien er slettet. Framgangen på denne telefonen er her fortsatt.'}
+  const b=les(K.base,null);
+  if(b&&b.u!=ny.u){valg=ny;vis();return''}
+  hvem(ny);return await synk(true);
+}
+function hvem(a){A=a;sett('forge.konto',a);vis()}
+let venter=null;
+const token=()=>A.x>Date.now()?A.k:venter??=(async()=>{const u=A.u,r=await fetch(`${TK}/v1/token?key=${API}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:A.r})});
+  if(r.status==400||r.status==403){if(A?.u==u)hvem(null);throw Error('ute')}if(!r.ok)throw Error('token');const d=await r.json();if(A?.u!=u)throw Error('ute');sett('forge.konto',A={...A,k:d.id_token,r:d.refresh_token,x:Date.now()+(d.expires_in-120)*1000});return A.k})().finally(()=>venter=null);
+
+// ---------- the copy on the account ----------
+async function kall(m,sti='',b){
+  const s=b&&JSON.stringify(b),u=A.u,r=await fetch(`${DB_()}/lagring/${u}${sti}.json?auth=${await token()}${EMU?'&ns=forge':''}`,{method:m,body:s,keepalive:!!s&&s.length<6e4});
+  if(r.status==401||r.status==403)throw Object.assign(Error('nei'),{nei:1});if(!r.ok)throw Error('db '+r.status);return r.json();
+}
+const DB_=()=>EMU?'http://localhost:9000':DB;
+const pakk=async o=>{const u=new Uint8Array(await strom(JSON.stringify(o),new CompressionStream('gzip')).arrayBuffer());let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode(...u.subarray(i,i+8192));return btoa(s)};
+const pakkUt=async z=>JSON.parse(await strom(Uint8Array.from(atob(z),c=>c.charCodeAt(0)),new DecompressionStream('gzip')).text());
+const denne=()=>{let d=les('forge.konto.id',null);if(!d)sett('forge.konto.id',d=til());return d};
+// when each key was changed here, noted every time the menu opens or the app is left
+function merk(L,B){const e=les(K.endret,{}),n={},t=Date.now();for(const k of new Set([...Object.keys(L),...Object.keys(B)]))if(!lik(L[k],B[k])){const h=L[k]===undefined?'':hash(L[k]);n[k]=e[k]?.[0]===h?e[k]:[h,t]}sett(K.endret,n);return n}
+const tider=e=>Object.fromEntries(Object.entries(e).map(([k,v])=>[k,v[1]]));
+
+// skriv: m with times t, made from version f. enh = the last version each phone wrote, so a write whose answer got lost is not counted twice
+async function skriv(m,t,f,enh){
+  const r=til(),d=denne(),b=lagBase(m);sett('forge.konto.paavei',{u:A.u,r,b,t});
+  const z=await pakk({v:1,d:{...enh,[d]:r},k:Object.fromEntries(Object.keys(m).map(k=>[k,[m[k],t[k]||0]]))});
+  await kall('PUT','',{r,f,z,t:{'.sv':'timestamp'}});
+  return{u:A.u,r,b,t,d:{...enh,[d]:r}};
+}
+const lagBasen=b=>{sett(K.base,b);localStorage.removeItem('forge.konto.paavei')};
+// spurt = the player asked, so always look at the account. bare = take the account as it is, nothing from this phone
+function synk(spurt,bare){return opptatt??=jobb(spurt,bare).finally(()=>opptatt=null)}
+async function jobb(spurt,bare){
+  if(!A)return'';
+  if(les(K.vent)){legg();return''}
+  let B=les(K.base,null);if(B&&B.u!=A.u)B=null;
+  const her=samle(),L=bare?{}:her,e=merk(L,B?.b||{}),nye=Object.keys(e).length;
+  if(B&&!nye&&!spurt&&Date.now()-sjekket<6e4)return'';
+  // only this phone has news: write straight away, the rules say no if the account has moved on
+  if(B&&nye&&!spurt&&Date.now()-sjekket<6e4){const t={...B.t,...tider(e)};try{lagBasen(await skriv(L,t,B.r,B.d));sist=Date.now();vis();return''}catch(x){if(!x.nei)throw x}}
+  for(let n=0;n<4;n++){
+    if(B&&!nye&&await kall('GET','/r')===B.r){sjekket=sist=Date.now();vis();return'Alt er lagret.'}
+    const F=await kall('GET');let R={},tR={},enh={};
+    if(F){const o=await pakkUt(F.z);enh=o.d||{};for(const k in o.k)if(med(k,o.k[k][0])){R[k]=o.k[k][0];tR[k]=o.k[k][1]}
+      const p=les('forge.konto.paavei',null);if(p&&p.u==A.u&&enh[denne()]===p.r)B={u:A.u,b:p.b,t:p.t}}
+    else if(B){for(const k of[K.base,K.endret])localStorage.removeItem(k);hvem(null);throw Error('slettet')} // deleted from another phone: never bring it back
+    // first time on this phone: progress is merged, but boards and settings come from the account
+    const{m,t}=flett(B?.b||{},L,R,B?tider(e):{},tR),likt=F&&Object.keys({...m,...R}).every(k=>m[k]===R[k]);
+    let ny;try{ny=likt?{u:A.u,r:F.r,b:lagBase(m),t,d:enh}:await skriv(m,t,F?.r||'',enh)}catch(x){if(x.nei&&n<3)continue;throw x}
+    const ulik=Object.keys({...m,...her}).filter(k=>m[k]!==her[k]);
+    if(ulik.length)sett(K.vent,{s:Object.fromEntries(ulik.map(k=>[k,her[k]??null])),m:Object.fromEntries(ulik.map(k=>[k,m[k]??null]))});
+    lagBasen(ny);sjekket=sist=Date.now();vis();
+    if(ulik.length)legg();return'Alt er lagret.';
+  }
+}
+// laid in by the script in <head>: at once from the menu, otherwise the next time the player is there
+function legg(){
+  if(!hub()||document.hidden)return;const v=les(K.vent);if(!v)return;
+  // something may have been played since: that is merged here, and the reload takes the result as it is
+  for(const k in v.m){const naa=localStorage.getItem(k)??undefined,s=v.s[k]??undefined;if(naa!==s)v.m[k]=flett(s===undefined?{}:{[k]:s},naa===undefined?{}:{[k]:naa},v.m[k]===null?{}:{[k]:v.m[k]},{[k]:1}).m[k]??null}
+  sett(K.vent,v);sessionStorage.setItem('forge.konto.rett','1');if(!ov.hidden)sessionStorage.setItem('forge.konto.vis','1');location.reload();
+}
+const stille=()=>{if(A)synk().catch(()=>{})};
+new MutationObserver(()=>{if(document.body.dataset.view=='hub')stille()}).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+// the games save on the same event, so wait until they have
+document.addEventListener('visibilitychange',()=>setTimeout(stille,0));addEventListener('online',stille);
+
+// ---------- the card ----------
+const kl=t=>new Date(t).toLocaleTimeString('nb-NO',{hour:'2-digit',minute:'2-digit'});
+function vis(){
+  $('kontoUte').hidden=!!A||!!valg;$('kontoValg').hidden=!valg;$('kontoInne').hidden=!A||!!valg;$('kontoHvem').textContent=A?.e||'Google';
+  $('kontoBtn').textContent=A?'Google-konto':'Logg inn med Google';
+  if(A&&!valg&&!ov.hidden&&sist&&/^(Lagret kl.*)?$/.test($('kontoSvar').textContent))svar('Lagret kl. '+kl(sist)+'.');
+}
+const feil=e=>{const m=e?.message||'';return m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
+const prov=async(t,f)=>{svar(t);try{const s=await f();if(s!=null)svar(s)}catch(e){vis();svar(feil(e))}};
+const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';ov.hidden=false;vis()},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
+$('kontoBtn').hidden=false;$('kontoBtn').onclick=aapne;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
+addEventListener('keydown',e=>{if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
+$('kontoInn').onclick=()=>prov('Åpner Google …',()=>tilGoogle('inn'));
+$('kontoNaa').onclick=()=>prov('Lagrer …',()=>synk(true));
+$('kontoSlaa').onclick=()=>{const a=valg;valg=null;for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(a);prov('Lagrer …',()=>synk(true))};
+// only mine: the other player's progress leaves this phone, it is still on their account
+$('kontoBytt').onclick=()=>{const a=valg;prov('Henter …',async()=>{
+  A=a;try{await kall('GET','/r')}catch(e){A=null;throw e}
+  valg=null;for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(a);return synk(true,true)})};
+$('kontoUt').onclick=()=>prov('Lagrer først …',async()=>{try{await synk(true)}catch(e){}hvem(null);return'Du er logget ut. Framgangen er på telefonen fortsatt.'});
+$('kontoSlett').onclick=()=>{const b=$('kontoSlett');if(!b.classList.contains('sikker')){b.classList.add('sikker');b.textContent='Trykk en gang til for å slette';svar('Google spør deg én gang til hvem du er. Framgangen på denne telefonen blir ikke slettet.');return}prov('Åpner Google …',()=>tilGoogle('slett'))};
+vis();
+const s=sessionStorage.getItem('forge.konto.svar');sessionStorage.removeItem('forge.konto.svar');
+if(s){aapne();prov('Logger inn …',()=>tilbake(s))}
+else{if(sessionStorage.getItem('forge.konto.vis')){sessionStorage.removeItem('forge.konto.vis');aapne();svar('Framgangen fra kontoen er hentet inn.')}
+  setTimeout(stille,600)}
+}
 }
 
 </script>
