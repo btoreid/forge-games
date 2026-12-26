@@ -152,7 +152,7 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 .tile h2{margin:0 0 4px;font:900 24px/1 Outfit,system-ui,sans-serif;color:var(--ember)}
 .tile h2 b{font-weight:900;color:var(--bg);margin-left:.04em;text-shadow:1px 0 var(--ember),-1px 0 var(--ember),0 1px var(--ember),0 -1px var(--ember),.8px .8px var(--ember),-.8px -.8px var(--ember),.8px -.8px var(--ember),-.8px .8px var(--ember)}
 .tile p{margin:0;color:var(--mute);font-size:14px;line-height:1.35}
-.tile .st{display:block;margin-top:8px;color:var(--ink);font-weight:600;font-size:13px}
+.tile .st{display:block;margin-top:6px;color:var(--ink);font-weight:600;font-size:13px}
 /* Forge Blast */
 #fb{--bw:max(240px,min(calc(100vw - 20px),calc((100vh - 190px) / 1.4),560px));height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
 @supports(height:100dvh){#fb{--bw:max(240px,min(calc(100vw - 20px),calc((100dvh - 190px) / 1.4),560px))}}
@@ -1428,67 +1428,67 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.102" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
-      <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene. Én i hver rad, kolonne og farge, og de rører aldri hverandre.</p><span class="st" id="stDuko"></span></span>
+      <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene, én i hver rad og farge.</p><span class="st" id="stDuko"></span></span>
     </button>
     <button type="button" class="tile" data-go="blast" data-v="1.82" data-kat="hjerne">
       <span class="pic" id="picBlast" style="grid-template-columns:repeat(5,1fr)"></span>
-      <span><h2>Forge<b>Blast</b></h2><p>Dra brikker inn på brettet. Fulle rader og kolonner smelter bort. Lad hammeren og slå deg fri.</p><span class="st" id="stBlast"></span></span>
+      <span><h2>Forge<b>Blast</b></h2><p>Fyll rader og kolonner, og se dem smelte bort.</p><span class="st" id="stBlast"></span></span>
     </button>
         <button type="button" class="tile" data-go="place" data-v="1.92" data-kat="hjerne">
       <span class="pic fpic" id="picPlace" style="grid-template-columns:repeat(5,1fr)"></span>
-      <span><h2>Forge<b>Placement</b></h2><p>Snu og speil brikkene til de fyller rammen helt. Hver oppgave har en løsning.</p><span class="st" id="stPlace"></span></span>
+      <span><h2>Forge<b>Placement</b></h2><p>Få alle brikkene til å fylle rammen helt.</p><span class="st" id="stPlace"></span></span>
     </button>
     <button type="button" class="tile" data-go="shapes" data-v="1.82" data-barn data-kat="hjerne">
       <span class="pic fspic" id="picShapes"></span>
-      <span><h2>Forge<b>Shapes</b></h2><p>Sju klassiske brikker. Snu og legg dem så de fyller figuren helt.</p><span class="st" id="stShapes"></span></span>
+      <span><h2>Forge<b>Shapes</b></h2><p>Sju brikker, og én figur de skal fylle.</p><span class="st" id="stShapes"></span></span>
     </button>
     <button type="button" class="tile" data-go="yatzy" data-v="1.101" data-kat="kort">
       <span class="pic fypic" id="picYatzy"></span>
-      <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger. Ta brikker for ubrukte kast, eller spill rett ned.</p><span class="st" id="stYatzy"></span></span>
+      <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger.</p><span class="st" id="stYatzy"></span></span>
     </button>
     <button type="button" class="tile" data-go="sol" data-v="1.82" data-kat="kort">
       <span class="pic sopic" id="picSol"></span>
-      <span><h2>Forge<b>Solitaire</b></h2><p>Klassisk kabal. Bygg fire bunker fra ess til konge.</p><span class="st" id="stSol"></span></span>
+      <span><h2>Forge<b>Solitaire</b></h2><p>Klassisk kabal, fra ess til konge.</p><span class="st" id="stSol"></span></span>
     </button>
     <button type="button" class="tile" data-go="rummy" data-v="1.101" data-kat="kort">
       <span class="pic frpic" id="picRummy"></span>
-      <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Legg ut serier og like kort, legg på hos andre, først til 500.</p><span class="st" id="stRummy"></span></span>
+      <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Først til 500 vinner.</p><span class="st" id="stRummy"></span></span>
     </button>
     <button type="button" class="tile" data-go="assembly" data-v="1.82" data-barn>
       <span class="pic fapic" id="picAssembly"></span>
-      <span><h2>Forge<b>Assembly</b></h2><p>Bygg en bil, en TV, en PC og mye mer, del for del. Lær hva delene heter og hva de gjør.</p><span class="st" id="stAssembly"></span></span>
+      <span><h2>Forge<b>Assembly</b></h2><p>Bygg bil, TV, PC og mer, og lær hva delene gjør.</p><span class="st" id="stAssembly"></span></span>
     </button>
     <button type="button" class="tile" data-go="puzzle" data-v="1.82" data-barn>
       <span class="pic pzpic" id="picPuzzle"></span>
-      <span><h2>Forge<b>Puzzle</b></h2><p>Puslespill med maskiner. Dra brikkene på plass til bildet er helt.</p><span class="st" id="stPuzzle"></span></span>
+      <span><h2>Forge<b>Puzzle</b></h2><p>Puslespill med maskiner.</p><span class="st" id="stPuzzle"></span></span>
     </button>
     <button type="button" class="tile" data-go="art" data-v="1.82" data-barn>
       <span class="pic arpic" id="picArt"></span>
-      <span><h2>Forge<b>Art</b></h2><p>Mal etter tall. Velg en farge og fyll rutene med samme tall til tegningen er ferdig.</p><span class="st" id="stArt"></span></span>
+      <span><h2>Forge<b>Art</b></h2><p>Mal etter tall til tegningen er ferdig.</p><span class="st" id="stArt"></span></span>
     </button>
     <button type="button" class="tile" data-go="search" data-v="1.89" data-barn>
       <span class="pic srpic" id="picSearch"></span>
-      <span><h2>Forge<b>Search</b></h2><p>Et travelt bilde fullt av ting. Finn alt som står nederst. Nye bilder hver gang.</p><span class="st" id="stSearch"></span></span>
+      <span><h2>Forge<b>Search</b></h2><p>Finn tingene som er gjemt i et travelt bilde.</p><span class="st" id="stSearch"></span></span>
     </button>
     <button type="button" class="tile" data-go="willy" data-v="1.82" data-barn>
       <span class="pic wipic" id="picWilly"></span>
-      <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
+      <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i mylderet.</p><span class="st" id="stWilly"></span></span>
     </button>
     <button type="button" class="tile" data-go="floor" data-v="1.85" data-kat="action">
       <span class="pic ffpic" id="picFloor"></span>
-      <span><h2>Forge<b>Floor</b></h2><p>Kjør digelen ut i en løkke og støp gulvet du ringer inn. Kutt strømmen til de andre og ta mest gulv før tiden er ute.</p><span class="st" id="stFloor"></span></span>
+      <span><h2>Forge<b>Floor</b></h2><p>Ring inn gulvet og støp det før de andre.</p><span class="st" id="stFloor"></span></span>
     </button>
     <button type="button" class="tile" data-go="chain" data-v="1.90" data-kat="hjerne">
       <span class="pic fcpic" id="picChain"></span>
-      <span><h2>Forge<b>Chain</b></h2><p>Trekk kjettingene ut av floken, én om gangen. Møter den en annen, stopper den der.</p><span class="st" id="stChain"></span></span>
+      <span><h2>Forge<b>Chain</b></h2><p>Trekk kjettingene ut i riktig rekkefølge.</p><span class="st" id="stChain"></span></span>
     </button>
     <button type="button" class="tile" data-go="pairs" data-v="1.94" data-kat="hjerne">
       <span class="pic prpic" id="picPairs"></span>
-      <span><h2>Forge<b>Pairs</b></h2><p>To halvdeler blir én ting. Finn delene som er løse i haugen, og sett dem sammen til alt er borte.</p><span class="st" id="stPairs"></span></span>
+      <span><h2>Forge<b>Pairs</b></h2><p>Finn to halvdeler i haugen, og sett dem sammen.</p><span class="st" id="stPairs"></span></span>
     </button>
     <button type="button" class="tile" data-go="march" data-v="1.99" data-kat="action">
       <span class="pic mrpic" id="picMarch"></span>
-      <span><h2>Forge<b>March</b></h2><p>Dra følget sidelengs, smi deg sterkere i farten og knus rusten. Hver vei ender ved en varde som skal tennes.</p><span class="st" id="stMarch"></span></span>
+      <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
     <button type="button" class="tile" data-go="frost" data-v="1.104" data-kat="action">
       <span class="pic fzpic" id="picFrost"></span>
@@ -1496,30 +1496,30 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     </button>
     <button type="button" class="tile" data-go="hammer" data-v="1.83" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
-      <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
+      <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd og sjakkbrikker.</p><span class="st" id="stHammer"></span></span>
     </button>
     <button type="button" class="tile" data-go="slide" data-v="1.82" data-kat="hjerne action">
       <span class="pic slpic" id="picSlide"></span>
-      <span><h2>Forge<b>Slide</b></h2><p>Skyv barrene sideveis og la dem falle. Fulle rader smelter bort, og en ny rad presser seg opp nedenfra.</p><span class="st" id="stSlide"></span></span>
+      <span><h2>Forge<b>Slide</b></h2><p>Skyv barrer og smelt rader før smia er full.</p><span class="st" id="stSlide"></span></span>
     </button>
     <button type="button" class="tile" data-go="water" data-v="1.92" data-kat="hjerne">
       <span class="pic wtpic" id="picWater"></span>
-      <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
+      <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
     <button type="button" class="tile" data-go="hundre" data-v="1.100" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
-      <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
+      <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
     <button type="button" class="tile" data-go="quiz" data-v="1.93" data-live="live/quiz.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
-      <span><h2>Forge<b>Quiz</b></h2><p>Fire svar å velge mellom, og poeng for å være rask. Spørsmålene står på TV-en.</p><span class="st"></span></span>
+      <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
     <button type="button" class="tile" data-go="rumble" data-v="1.103" data-live="live/rumble.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
-      <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
+      <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.104 · 26.12.2026 03:23</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.105 · 26.12.2026 03:23</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
