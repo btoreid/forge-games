@@ -220,5 +220,118 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
     tips: () => 'Skru på én bryter om gangen, og se hva den gjør med den gule kurven. Få høyden og bredden riktig først, så de små krusningene.',
     hint(s) { const j = [0, 1, 2, 3, 4].find(j => j < s.v.length && s.v[j] !== s.m[j]); return j === undefined || this.lik(s) ? 'Kurvene ligger likt. Slipp bryterne.' : `${s.niva ? 'Bryter ' + 'ABCDE'[s.b.indexOf(j)] : BRY[j]} skal stå på ${s.m[j]}.` },
   };
+
+  /* ---- Bokstavhjulene: morse og innskriften ender begge i et ord ---- */
+  const ORD4 = 'BOLT MAST KYST SMIL TORN GULV STOL SKAP LUKE KNIV VIND HAVN SALT PLAN KART KODE HJUL SEIL FISK LYKT RING TANK BENK STEG TRON VASK MYNT HEST LAKS SPOR GRAV PORT SKOG BREV DAMP TAUS'.split(' '), ORD5 = 'KRONE PLATE SPEIL LAMPE GNIST KISTE MASKE TIGER PRINS SKIVE TAVLE VINGE KLOVN TRONE KNUTE DRAGE STORM SVERD HJELM FRUKT STIGE KRAFT RUBIN NATUR LYSET SKJUL MUREN BANKE'.split(' ');
+  const ordgaate = (n, niva) => { const o = en(n > 4 || niva > 1 ? ORD5 : ORD4), L = new Set(o); for (const c of stokk([...'ADEGIKLMNOPRSTUV'])) if (L.size < 12) L.add(c); return { o, al: [...L].sort().join(''), v: [...o].map(() => -1) } };
+  const ordhjul = {
+    kort: s => s.v.map(v => v < 0 ? '–' : s.al[v]).join(' '), hd: s => [...s.v.map(v => ({ v })), { spak: 1, klar: s.v.every(v => v >= 0) ? 1 : 0 }],
+    gjor(s, i, v, hen) { if (s.ferdig || s.sperr > 0) return false; if (i < s.v.length) { if (!s.al[v]) return false; s.v[i] = v; hen.push({ e: 'tall', i }); return true } if (s.v.some(v => v < 0)) { hen.push({ e: 'opptatt' }); return false } const r = s.v.filter((v, j) => s.al[v] === s.o[j]).length; if (r === s.o.length) vunnet(s, hen); else { s.r = s.niva ? null : r; bom(s, hen) } return true },
+    hint(s) { const i = s.v.findIndex((v, i) => s.al[v] !== s.o[i]); return i < 0 ? 'Ordet er riktig. Dra i spaken.' : `Bokstav ${i + 1} er ${s.o[i]}.` },
+  };
+  const MORSE = { A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.', G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..', M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.', S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-', Y: '-.--', Z: '--..' };
+  /* Når lampa lyser: [bokstav, tegn, start, slutt] i sekunder, og hvor lang hele runden er */
+  const morseplan = s => { const e = [.3, .26, .22][s.niva], L = []; let t = 1; [...s.o].forEach((c, i) => { [...MORSE[c]].forEach((m, j) => { const d = e * (m === '.' ? 1 : 3.2); L.push([i, j, t, t + d]); t += d + e }); t += 1.3 }); return { L, T: t + 1.2 } };
+  G.morse = {
+    navn: 'Morsesignalet', oppdrag: () => 'Lampa blinker et ord. Finn bokstavene på mobilene, og still inn hjulene.', kort: ordhjul.kort, MORSE, plan: morseplan,
+    lag({ n, niva }) { const s = { niva, ...ordgaate(n, niva), tid: 0, bok: -1, paa: 0, vist: 0 }, k = mel(3, 6, n), L = stokk([...s.al]); s.led = Array.from({ length: k }, (_, i) => L.filter((_, j) => j % k === i).sort().join('')); return s },
+    hender: s => s.v.length + 1, spor: s => s.led.length, tlf: s => ({ l: laas(s), r: s.r, al: s.al, hd: ordhjul.hd(s), sp: s.led.map(b => ({ b })) }), gjor: ordhjul.gjor,
+    tikk(s, c, hen) { sperret(s, c.dt); if (s.ferdig) return; const { L, T } = morseplan(s); s.tid += c.dt; if (s.tid >= T) { s.tid = 0; s.vist = 0 } const i = L.findIndex(q => s.tid >= q[2] && s.tid < q[3]), paa = i >= 0 ? i + 1 : 0; if (paa && paa !== s.paa) { s.bok = L[i][0]; s.vist = paa; hen.push({ e: 'pip', d: L[i][3] - L[i][2] }) } s.paa = paa },
+    tips: s => s.niva > 1 ? 'Ta én bokstav i runden. Én sier «kort» og «lang» høyt, og den som har mønsteret, roper bokstaven.' : 'Et kort blink er en prikk, og et langt er en strek. Les mønsteret høyt, så finner en av dere bokstaven på mobilen.',
+    hint: ordhjul.hint,
+  };
+  const VERS = ['DEN SOM VOKTER PORTEN SOVER ALDRI', 'TRE KONGER DELTE EN KAPPE AV GULL', 'NÅR SOLA SYNKER VÅKNER STEINEN', 'INGEN HUSKER NAVNET PÅ MESTEREN', 'BAK HVER MASKE BOR ET ANSIKT', 'VANNET FINNER ALLTID VEIEN UT', 'DRONNINGEN SKJULTE RINGEN I BRØDET', 'BARE STØVET VET HVEM SOM KOM', 'LEGG ØRET MOT GULVET OG LYTT', 'KATTEN SÅ ALT MEN SA INGENTING', 'FJERDE DØR TIL VENSTRE ER FALSK', 'UNDER TREET LIGGER ET BREV', 'JAKTEN SLUTTET DER DEN BEGYNTE', 'GJESTEN DRAKK OPP OG FORSVANT', 'EN KNUST KLOKKE LYVER ALDRI'];
+  G.bokkode = {
+    navn: 'Innskriften', oppdrag: () => 'Finn bokstavene i teksten på TV-en, og still inn ordet.', kort: ordhjul.kort,
+    lag({ n, niva }) {
+      return prov(300, () => {
+        const s = { niva, ...ordgaate(n, niva), T: stokk(VERS).slice(0, 6) }, brukt = new Set(), O = s.T.map(r => r.split(' ')), led = [];
+        for (const [i, c] of [...s.o].entries()) { const P = []; O.forEach((r, y) => r.forEach((o, x) => [...o].forEach((b, j) => b === c && !brukt.has(`${y} ${x}`) && P.push([y, x, j, o])))); if (!P.length) return null; const [y, x, j, o] = en(P); brukt.add(`${y} ${x}`); const bak = niva && rnd() < .5, h = niva && x && rnd() < .5; led.push(`Bokstav ${i + 1}: rad ${y + 1}, ${h ? `ordet etter ${O[y][x - 1]}` : niva > 1 && rnd() < .5 ? `ord ${O[y].length - x} bakfra` : `ord ${x + 1}`}, ${bak ? j === o.length - 1 ? 'siste bokstav' : `bokstav ${o.length - j} bakfra` : `bokstav ${j + 1}`}.`) }
+        s.led = stokk(led); return s;
+      });
+    },
+    hender: s => s.v.length + 1, spor: s => s.led.length, tlf: s => ({ l: laas(s), r: s.r, al: s.al, hd: ordhjul.hd(s), sp: s.led.map(t => ({ t })) }), gjor: ordhjul.gjor, tikk: (s, c) => { sperret(s, c.dt) },
+    tips: () => 'Les ett spor om gangen, og tell sammen på TV-en: først raden, så ordet, så bokstaven. Tallet foran sier hvilket hjul den skal på.', hint: ordhjul.hint,
+  };
+
+  /* Klokkene: hver klokke går etter sin egen tid */
+  const BYER = ['Fjellheim', 'Sjøvik', 'Granlia', 'Nordnes', 'Elvely', 'Solbakken'], KL = v => v || 12;
+  G.klokker = {
+    navn: 'Klokkene', oppdrag: () => 'Still hver klokke på riktig time, og dra i spaken når alle stemmer.', kort: s => `${s.v.length} klokker`,
+    lag({ n, niva }) {
+      const k = n > 2 || niva ? 4 : 3, N = stokk(BYER).slice(0, k), RET = { 0: 'rett opp', 3: 'rett mot høyre', 6: 'rett ned', 9: 'rett mot venstre' }; let alle = [[]]; for (let i = 0; i < k; i++) alle = alle.flatMap(a => Array.from({ length: 12 }, (_, x) => [...a, x]));
+      return prov(200, () => {
+        const f = N.map(() => tal(0, 11)), kand = []; if (new Set(f).size < k) return null;
+        for (let a = 0; a < k; a++) { if (f[a] in RET) kand.push({ f: x => x[a] === f[a], t: `Viseren i ${N[a]} peker ${RET[f[a]]}.` }); kand.push({ f: x => KL(x[a]) % 2 === KL(f[a]) % 2, t: `Klokka i ${N[a]} viser et ${f[a] % 2 ? 'oddetall' : 'partall'}.` }); if (f.every((q, i) => i === a || KL(q) < KL(f[a]))) kand.push({ f: x => x.every((q, i) => i === a || KL(q) < KL(x[a])), t: `Det høyeste tallet står i ${N[a]}.` });
+          for (let b = 0; b < k; b++) if (a !== b) { const d = (f[b] - f[a] + 12) % 12; if (d === 6) { if (a < b) kand.push({ f: x => (x[b] - x[a] + 12) % 12 === 6, t: `Viserne i ${N[a]} og ${N[b]} peker hver sin vei.` }) } else { const t = tal(1, 12); kand.push({ f: x => (x[b] - x[a] + 12) % 12 === d, t: rnd() < .5 ? `Når klokka er ${t} i ${N[a]}, er den ${KL((t + d) % 12)} i ${N[b]}.` : d < 6 ? `${N[b]} ligger ${d} ${d === 1 ? 'time' : 'timer'} foran ${N[a]}.` : `${N[b]} ligger ${12 - d} ${d === 11 ? 'time' : 'timer'} bak ${N[a]}.` }) } if (a < b) kand.push({ f: x => KL(x[a]) + KL(x[b]) === KL(f[a]) + KL(f[b]), t: `Tallene i ${N[a]} og ${N[b]} blir ${KL(f[a]) + KL(f[b])} til sammen.` }) } }
+        const a = tal(0, k - 1), L = finn(alle, kand, niva ? [] : [{ f: x => x[a] === f[a], t: `Klokka er ${KL(f[a])} i ${N[a]}.` }]); if (!L || L.length < 3 || L.length > 6) return null; const v = f.map(() => tal(0, 11)); return v.some((x, i) => x === f[i]) ? null : { niva, N, f, v, led: stokk(L).map(r => r.t) };
+      });
+    },
+    hender: s => s.v.length + 1, spor: s => s.led.length, tlf: s => ({ l: laas(s), r: s.r, hd: [...s.v.map((v, i) => ({ n: s.N[i], v: KL(v) })), { spak: 1, klar: 1 }], sp: s.led.map(t => ({ t })) }),
+    gjor(s, i, v, hen) { if (s.ferdig || s.sperr > 0) return false; if (i < s.v.length) { s.v[i] = (s.v[i] + (v > 0 ? 1 : 11)) % 12; hen.push({ e: 'tall', i }); return true } const r = s.v.filter((v, j) => v === s.f[j]).length; if (r === s.f.length) vunnet(s, hen); else { s.r = s.niva ? null : r; bom(s, hen) } return true },
+    tikk: (s, c) => { sperret(s, c.dt) },
+    tips: () => 'Finn sporet som sier mest om én klokke. Regn så videre til de andre, og husk at det går rundt etter tolv.',
+    hint(s) { const i = s.v.findIndex((v, i) => v !== s.f[i]); return i < 0 ? 'Alle klokkene går riktig. Dra i spaken.' : `I ${s.N[i]} skal klokka være ${KL(s.f[i])}.` },
+  };
+
+  /* Lasterommet: skyv kassene så den gule kommer ut til høyre. Brettene er 6 x 6 og regnet ut på forhånd. Tallet til slutt er det korteste antallet skyv */
+  const BRETT = ['....DHGGG.DHAA.I.HC..IEECFFBBB......13 DFFI.GD..I.GAAH...K.H.B.K.CCBJEE..BJ12 HHGD....GDI.AAGDI..B..EE.B..FF.B.CC.12 ..BKK.FFB..EAA.DJE..CDJ.H.CIGGH..I..14 DDD..G..EE.GAAH.....HBIFCCCBIFJJ.BI.14 ...FFF...EEEAA.B...I.B.GHICCCGH...DD12 BHHH..B.G..IAAG.FIJCD.FIJCD.F....EEE12 J.KK.CJ.EEECAABHDCF.BHD.F.GG...II...14 ..GGHD....HDAAF.H.CCF.BB.JJJ.EKK.IIE13 KD.FLHKD.FLHAAG.LJB.GC.JBEGC...EII..12 I.CCG.I..DG.AA.DH..EEDH....BBB..FFF.12 GGLLDF.KKJDFAAIJ.FBCI.HHBCI.....EE..14 D..G.ED..G.EAA...EI..BC.IFFBC.I..BHH12 ...KK.II.L..AAELH..BE.HGFBJCCGF.J.DD12 D..GGID...HIAAJCHF..JCEF..JCEF....BB13 ..C.HH..CGGGAAC.F.B...F.BD..II.D.EEE13', '.GGKKC.BBBJCAAIFJ.L.IF.DLEEE.D..HH..22 .G.JJ..GF..IAAF..ID.F..BDCCEHB...EH.27 C...BBC.H.GJAAHEGJ..HEFF.DDD.I.....I22 ..IKLL..IKG.AACFG..HCF.DEHBB.DEH..JJ20 .KGG...KJHDFAAJHDF.BBB..C.IEE.C.I...26 HDDIGGH.EI..AAE.F.....FCBBB..C......23 KK......FGGGAAF.B...H.BCEIHJJCEI.DDD26 ....F...H.F.AAH.J.GGC.JEB.CDDEB..III21 ..B.II..BDGKAABDGK..CCCKJF..HHJF.EE.23 .DIII..DH...AAH.CB.FFFCB..EEJBGG..J.21 .BBB.KGG.FCKAA.FCJHEE.CJH.ILLJH.IDD.28 .FHGDD.FHG..AAHC..BKKCI.BEE.I....JJ.28 H..D..H.CDJJAAC..K.GC.EK.GIIEKFFBBB.21 E...BCEJJJBCAA.GB...IG.KD.IHHKD..FF.24 FFHHHB..EEKBAAJ.K..IJLL.CIJD.GCI.D.G20 ..C.G...CEG.AA.E.BIF.E.BIF.HHBI..DD.24', '..E.HH..ED..AAKD....KDCGFBJJCGFBIIC.38 .J.CCC.JFFD.AA..D.HBBBDEH.IGGEH.I...32 IIJJ....CF.HAACF.HL.CBEELKKB...DDGG.32 ..BBBJ..H.KJAAH.K.FCCCDEF..GDEF..GII33 JJBG.D..BG.DAABGC.FF..C.I..EEHI....H30 ...GG...FH.BAAFH.B.CFHIB.CDDI.....EE37 ..H.F...H.FDAAH.FD....CCB..IGGBEEI..35 LL.F.I...FGIAAE.GI..EJKKHB.JDDHB.CCC37 I..DK.IBBDK.AAC.K...CGJJFFFG.H...EEH39 GGFL....FLEEAAF..I..DDCIKBB.CIKJJHHH34 ..JJ.I.CCCEIAAB.E.DDB.G.HKKFG.HLLF..30 .KK.BH..JFBHAAJFBCD.J..CDE.IIC.E.GG.41 ...DEE..FD.HAAFD.HC.FIIHC...BB..GG..31 GG.DFF...D.EAAH.JEIKH.JEIKH.CC.BBB..37 .DE....DE...AAEG...HHG.BI..GFBI.CCFB31 KEE...KGGG.DAAJC.D..JCFFI.J..BIHHH.B31'];
+  const kassebrett = t => { const D = {}; [...t.slice(0, 36)].forEach((c, i) => { if (c !== '.') (D[c] ??= []).push(i) }); return Object.keys(D).sort().map(c => ({ h: D[c][1] - D[c][0] === 1 ? 1 : 0, l: D[c].length, p: D[c][0] })) };
+  const kassefri = (K, P, i, r) => { const c = K[i], st = c.h ? 1 : 6, e = r < 0 ? P[i] - st : P[i] + c.l * st; if (e < 0 || e > 35 || c.h && (e / 6 | 0) !== (P[i] / 6 | 0)) return false; return !K.some((q, j) => { for (let a = 0; a < q.l; a++) if (P[j] + a * (q.h ? 1 : 6) === e) return true; return false }) };
+  function kassevei(s) { const ko = [{ P: s.p }], sett = new Set([s.p.join()]); for (let q = 0; q < ko.length && q < 40000; q++) { const o = ko[q]; if (o.P[0] % 6 === 4) { let x = o; const L = []; while (x.fra) { L.unshift([x.i, x.r]); x = x.fra } return L } s.k.forEach((c, i) => { for (const r of [-1, 1]) if (kassefri(s.k, o.P, i, r)) { const P = [...o.P]; P[i] += r * (c.h ? 1 : 6); const n = P.join(); if (!sett.has(n)) { sett.add(n); ko.push({ P, i, r, fra: o }) } } }) } return null }
+  G.kasser = {
+    navn: 'Lasterommet', oppdrag: () => 'Skyv kassene til den gule kommer ut til høyre. Hver av dere flytter bare sine egne.', kort: s => `${s.igjen} skyv igjen`, vei: kassevei, fri: (s, i, r) => kassefri(s.k, s.p, i, r),
+    lag({ niva }) { const t = en(BRETT[niva].split(' ')), d = +t.slice(36), k = kassebrett(t); if (rnd() < .5) for (const c of k) { const y = c.p / 6 | 0; c.p = c.p % 6 + (6 - y - (c.h ? 1 : c.l)) * 6 } const start = k.map(c => c.p), maks = Math.round(d * [2.6, 2.2, 1.9][niva]) + 8; return { niva, k, start, p: [...start], maks, igjen: maks } },
+    hender: s => s.k.length, spor: () => 0, tlf: s => ({ g: s.igjen, hd: s.k.map((c, i) => ({ ...c, p: s.p[i], v: s.ferdig ? 0 : (kassefri(s.k, s.p, i, -1) ? 1 : 0) + (kassefri(s.k, s.p, i, 1) ? 2 : 0) })) }),
+    gjor(s, i, v, hen) { if (s.ferdig || s.sperr > 0 || !s.k[i]) return false; const r = v > 0 ? 1 : -1; if (!kassefri(s.k, s.p, i, r)) { hen.push({ e: 'opptatt' }); return false } s.p[i] += r * (s.k[i].h ? 1 : 6); s.igjen--; hen.push({ e: 'skyv', i }); if (s.p[0] % 6 === 4) vunnet(s, hen); else if (s.igjen <= 0) { s.p = [...s.start]; s.igjen = s.maks; s.sperr = 2; hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } return true },
+    tikk: (s, c) => { sperret(s, c.dt) },
+    tips: () => 'Se hva som sperrer for den gule kassa, og hva som sperrer for den igjen. Bli enige først, for alt går tilbake når skyvene er brukt opp.',
+    hint(s) { const v = kassevei(s); if (!v || !v.length) return 'Den gule kassa er framme.'; const L = []; for (const [i, r] of v) { const l = L[L.length - 1]; if (l && l[0] === i && l[1] === r) l[2]++; else { if (L.length === 2) break; L.push([i, r, 1]) } } return `${L.map(([i, r, n]) => `Kasse ${i + 1}: ${n} ${s.k[i].h ? r > 0 ? 'mot høyre' : 'mot venstre' : r > 0 ? 'ned' : 'opp'}`).join('. ')}.` },
+  };
+
+  /* Mosaikken: naboene skal ha samme farge der de møtes. Hver flis er [opp, høyre, ned, venstre], og -1 er kanten */
+  const mosok = (s, a, c, B) => { const x = c % s.w, y = c / s.w | 0, f = s.f[a], n = (d, bx, by, m) => { if (bx < 0 || by < 0 || bx >= s.w || by >= s.h) return f[d] < 0; if (f[d] < 0) return false; const b = B[by * s.w + bx]; return b < 0 || s.f[b][m] === f[d] }; return n(0, x, y - 1, 2) && n(1, x + 1, y, 3) && n(2, x, y + 1, 0) && n(3, x - 1, y, 1) };
+  const mosant = s => { const N = s.w * s.h, B = Array(N).fill(-1), br = Array(N).fill(false); let ant = 0; const g = c => { if (c === N) { ant++; return } for (let a = 0; a < N && ant < 2; a++) if (!br[a] && mosok(s, a, c, B)) { br[a] = true; B[c] = a; g(c + 1); B[c] = -1; br[a] = false } }; g(0); return ant };
+  const RUTE = (s, c) => 'ABCD'[c % s.w] + ((c / s.w | 0) + 1);
+  G.mosaikk = {
+    navn: 'Mosaikken', oppdrag: () => 'Legg flisene slik at fargene møtes langs alle kantene. Den lyse kanten skal ytterst.', kort: s => `${s.a.filter(a => a >= 0).length} av ${s.a.length} fliser ligger`, FARGE: ['#d8433a', '#2f86d6', '#f0b429', '#3aa65a', '#9a5fd0'], RUTE,
+    brett: s => { const B = Array(s.w * s.h).fill(-1); s.a.forEach((c, a) => { if (c >= 0) B[c] = a }); return B }, passer: (s, a) => mosok(s, a, s.a[a], G.mosaikk.brett(s)),
+    lag({ n, niva }) {
+      const w = n < 3 && !niva ? 3 : 4, h = 3, N = w * h, F = [5, 4, 4][niva];
+      return prov(2000, () => { const H = Array.from({ length: N }, (_, c) => c % w < w - 1 ? tal(0, F - 1) : -1), V = Array.from({ length: N }, (_, c) => c < N - w ? tal(0, F - 1) : -1), T = H.map((_, c) => [c >= w ? V[c - w] : -1, H[c], V[c], c % w ? H[c - 1] : -1]), r = stokk(T.map((_, i) => i)), s = { niva, w, h, f: r.map(c => T[c]), fas: r, a: r.map(() => -1) }; return new Set(T.map(String)).size === N && mosant(s) === 1 ? s : null });
+    },
+    hender: s => s.f.length, spor: () => 0, tlf: s => ({ w: s.w, h: s.h, tatt: Array.from({ length: s.w * s.h }, (_, c) => s.a.indexOf(c)), hd: s.f.map((f, i) => ({ f, a: s.a[i] })) }),
+    gjor(s, i, v, hen) { if (s.ferdig || !s.f[i]) return false; if (v >= 0 && (v >= s.a.length || s.a.includes(v))) { hen.push({ e: 'opptatt' }); return false } s.a[i] = v < 0 ? -1 : v; hen.push({ e: v < 0 ? 'av' : 'paa', i }); if (s.a.every((c, j) => c === s.fas[j])) vunnet(s, hen); return true },
+    tikk() {},
+    tips: () => 'Begynn med hjørnene. De har lys kant på to sider. Spør så etter en flis som har samme farge der den skal møte naboen.',
+    hint(s) { const i = s.a.findIndex((c, j) => c !== s.fas[j]), h = s.a.indexOf(s.fas[i]); return h >= 0 ? `Flisa i rute ${RUTE(s, s.fas[i])} hører ikke hjemme der.` : `Flis ${i + 1} skal ligge i rute ${RUTE(s, s.fas[i])}.` },
+  };
+
+  /* Reaktoren: ordrene kommer på én mobil, og bryteren sitter ofte på en annen */
+  const BRYT = ['Turbinen', 'Kjølepumpa', 'Vifta', 'Generatoren', 'Trykkluka', 'Dampventilen', 'Ankerspillet', 'Radaren', 'Varmeveksleren', 'Oksygenet', 'Magneten', 'Roret'], smaab = t => t[0].toLowerCase() + t.slice(1);
+  const nyordre = s => { const F = s.v.map((_, i) => i).filter(i => !s.o.some(o => o && o.h === i)), h = en(F); return { h, v: en([0, 1, 2, 3].filter(x => x !== s.v[h])), t: s.T } };
+  G.reaktor = {
+    navn: 'Kontrollrommet', oppdrag: () => 'Rop ut ordrene, og utfør dem før tiden går ut. Rør ingenting uten ordre.', kort: s => `${Math.floor(s.m)} av ${s.maal} ordrer`,
+    lag({ n, niva }) { const s = { niva, N: stokk(BRYT).slice(0, mel(6, 12, n * 2)), m: 0, maal: [10, 14, 18][niva] + mel(0, 6, n), T: [20, 16, 13][niva], o: [], sen: [] }; s.v = s.N.map(() => tal(0, 3)); for (let i = mel(2, 6, n); i > 0; i--) { const o = nyordre(s); o.t += i * 2; s.o.push(o) } return s },
+    hender: s => s.N.length, spor: s => s.o.length, tlf: s => ({ hd: s.v.map((v, i) => ({ n: s.N[i], v })), sp: s.o.map(o => ({ t: `${s.N[o.h]} på ${o.v}`, s: Math.max(0, Math.ceil(o.t)) })) }),
+    gjor(s, i, v, hen) { if (s.ferdig || !(i in s.v) || !(v >= 0 && v <= 3) || v === s.v[i]) return false; s.v[i] = v; const j = s.o.findIndex(o => o.h === i && o.v === v); if (j >= 0) { s.m = Math.min(s.maal, s.m + 1); hen.push({ e: 'ordre', i }); if (s.m >= s.maal) { vunnet(s, hen); return true } s.o[j] = nyordre(s) } else if (!s.sen.some(o => o.h === i && o.v === v)) { s.m = Math.max(0, s.m - 1); hen.push({ e: 'alarm', i }) } return true },
+    tikk(s, c, hen) { if (s.ferdig) return; s.sen = s.sen.filter(o => (o.t -= c.dt) > -2.5); s.o.forEach((o, j) => { o.t -= c.dt; if (o.t <= 0) { s.sen.push({ ...o }); s.o[j] = nyordre(s); s.m = Math.max(0, s.m - 1); hen.push({ e: 'alarm', i: o.h }) } }) },
+    tips: () => 'Les ordren din høyt med en gang, og hør etter navnene på dine egne brytere. Snakk én om gangen. Feil bryter setter dere ett steg tilbake.',
+    hint(s) { return s.o.slice().sort((a, b) => a.t - b.t).slice(0, 2).map(o => `${s.N[o.h]} skal på ${o.v}.`).join(' ') },
+  };
+
+  /* Graveringen: noen ser figuren, og andre fører nåla. Punktene står i 7 x 5, og et strøk går mellom to naboer */
+  const strok = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`, GX = 7, GY = 5;
+  function figur(s) { prov(3000, () => { const L = [8, 10, 13][s.niva] + s.r * 2; let p = tal(1, 5) + tal(1, 3) * GX, forr = -1, sving = 0; const v = [p], S = []; for (let i = 0; i < L; i++) { const M = [0, 1, 2, 3].filter(d => { const x = p % GX + [0, 1, 0, -1][d], y = (p / GX | 0) + [-1, 0, 1, 0][d]; return x >= 0 && x < GX && y >= 0 && y < GY && !S.includes(strok(p, y * GX + x)) }); if (!M.length) return false; const d = en(M), q = p + [-GX, 1, GX, -1][d]; if (d !== forr) sving++; forr = d; S.push(strok(p, q)); p = q; v.push(p) } if (sving < L * .5 || new Set(v.map(q => q % GX)).size < 4) return false; s.vei = v; s.S = [...new Set(S)].sort(); return true }); s.p = [s.vei[0]] }
+  const tegnet_ = s => [...new Set(s.p.slice(1).map((q, i) => strok(s.p[i], q)))].sort();
+  G.tegning = {
+    navn: 'Graveringen', oppdrag: () => 'Før nåla så strekene blir som på figuren. Bare mobilene viser den, og alle har hver sin bit.', kort: s => `Figur ${s.r + 1} av ${s.R}`, GX, GY, strekene: tegnet_,
+    lag({ n, niva }) { const m = mel(2, 3, n), s = { niva, r: 0, R: 2, del: Array.from({ length: m }, (_, i) => [Math.round(6 * i / m), Math.round(6 * (i + 1) / m)]) }; figur(s); return s },
+    hender: () => 5, spor: s => s.del.length, tlf: s => ({ st: s.vei[0], p: s.p[s.p.length - 1], hd: [0, 1, 2, 3].map(d => ({ d })).concat({ spak: 1, klar: s.p.length > 1 ? 1 : 0 }), sp: s.del.map(([a, b]) => ({ a, b, S: s.S.filter(q => { const [x, y] = q.split('-').map(q => q % GX); return Math.min(x, y) >= a && Math.max(x, y) <= b }) })) }),
+    gjor(s, i, v, hen) { if (s.ferdig || s.vent) return false; if (i === 4) { if (s.p.length < 2) return false; s.p.pop(); hen.push({ e: 'av' }); return true } const p = s.p[s.p.length - 1], x = p % GX + [0, 1, 0, -1][i], y = (p / GX | 0) + [-1, 0, 1, 0][i]; if (!(x >= 0 && x < GX && y >= 0 && y < GY)) return false; s.p.push(y * GX + x); if (s.p.length > 60) s.p = [s.vei[0]]; hen.push({ e: 'riss' }); if (String(tegnet_(s)) === String(s.S)) { if (s.r + 1 >= s.R) vunnet(s, hen); else { s.vent = 1.8; hen.push({ e: 'delvis' }) } } return true },
+    tikk(s, c, hen) { if (s.vent) { s.vent -= c.dt; if (s.vent <= 0) { s.vent = 0; s.r++; figur(s); hen.push({ e: 'nytt' }) } } },
+    tips: () => 'Start i ringen. Den som ser biten der nåla er, sier hvor den skal. Går det galt, tar dere strøket tilbake med «Angre».',
+    hint(s) { let j = 0; while (j + 1 < s.p.length && s.p[j + 1] === s.vei[j + 1]) j++; const til = j + 1 < s.p.length ? s.p.length - 1 - j : 0; if (til) return `Angre ${til} ${til === 1 ? 'gang' : 'ganger'}.`; const L = []; for (; j + 1 < s.vei.length && L.length < 4; j++) { const d = s.vei[j + 1] - s.vei[j]; L.push(d === 1 ? 'høyre' : d === -1 ? 'venstre' : d > 0 ? 'ned' : 'opp') } return `Neste strøk: ${L.join(', ')}.` },
+  };
 };
 if (typeof module === 'object') module.exports = ESCMER;
