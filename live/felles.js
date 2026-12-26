@@ -141,4 +141,6 @@ const Vekk = {
   liste() { const l = [...Object.keys(P).filter(u => !G.pl[u]), ...Object.keys(G.pl).filter(u => G.pl[u].vk)]; return l.length ? { vk: Object.fromEntries(l.map(u => [u, 1])) } : {} },
 };
 /* Skjermen skal ikke sovne midt i en runde */
-function vaaken() { let l; const f = async () => { try { if (!document.hidden) l = await navigator.wakeLock?.request('screen') } catch (e) {} }; document.addEventListener('visibilitychange', f); addEventListener('pointerdown', f, { once: true }); f() }
+function vaaken() { // låsen slippes når siden skjules eller strømmen er lav, så den hentes på nytt ved neste trykk
+  let l, i = false; const f = async () => { if (document.hidden || i || l && !l.released) return; i = true; try { l = await navigator.wakeLock?.request('screen') } catch (e) {} i = false }; document.addEventListener('visibilitychange', f); addEventListener('pointerdown', f); f();
+}

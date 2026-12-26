@@ -2,7 +2,7 @@
    Hver gåte har en tilstand som er ren JSON, og TV-en eier den. Tre ting går igjen:
    hender = det spillerne kan gjøre noe med (ventiler, tannhjul, retninger), spor = det bare én av dem får lese, og TV-en = det alle ser.
    Håndtak og spor til samme ting deles ut til hver sin spiller, så ingen kan løse en gåte alene når de er flere.
-   En ny gåte er en post i GATER: navn, oppdrag, lag, hender, spor, tlf, gjor, tikk og hint. Et nytt rom er en post i ROM og et sett i escape3d.js. */
+   En ny gåte er en post i GATER: navn, oppdrag, lag, hender, spor, tlf, gjor, tikk, tips (det første hintet: hvordan dere skal tenke) og hint (de neste: ett svar om gangen). Et nytt rom er en post i ROM og et sett i escape3d.js. */
 'use strict';
 const ESC = (() => {
   const mel = (a, b, x) => Math.max(a, Math.min(b, x)), TAU = Math.PI * 2;
@@ -56,6 +56,15 @@ const ESC = (() => {
     return E;
   }
 
+  /* Hvem som har hva mens gåten pågår. eier[i] = de kortet tilhører, og det endrer seg ikke så lenge de er med i spillet. Den som legger bort mobilen, eier kortet sitt fortsatt:
+     en annen låner det så lenge, og gir det fra seg når eieren er tilbake. alle = alle i spillet, her = de som er til stede. Gir { eier, naa, laan }, der laan[i] er 1 for det som er lånt */
+  function hold(ant, gammel, alle, her, skift = 0, enkel = false) {
+    const F = her.length ? her : alle; if (!gammel?.eier || gammel.eier.length !== ant) { const eier = fordel(ant, gammel?.eier, F, skift, enkel); return { eier, naa: eier.map(e => [...e]), laan: eier.map(() => 0) } }
+    const eier = gammel.eier.map(e => e.filter(u => alle.includes(u))), minst = (l, L) => { const n = u => L.filter(e => e.includes(u)).length; return l.reduce((a, u) => n(u) < n(a) ? u : a, l[0]) };
+    if (F.length) eier.forEach(e => { if (!e.length) e.push(minst(F, eier)) }); if (!enkel && ant) for (const u of F) if (!eier.some(e => e.includes(u))) eier.reduce((a, e) => e.length < a.length ? e : a).push(u); // en som kommer sent, deler med en annen
+    const naa = eier.map(e => e.filter(u => F.includes(u))), laan = naa.map(e => e.length ? 0 : 1); naa.forEach((e, i) => { if (!laan[i] || !F.length) return; const f = gammel.laan?.[i] && gammel.naa[i].find(u => F.includes(u)); e.push(f || minst(F, naa)) }); return { eier, naa, laan };
+  }
+
   /* ---- Gåtene. c = { dt, lys: [{ u, x, y }], sted: id => { x, y }, hold: [u], n } i tikk. hen er en liste med hendelser til TV-en ---- */
   const G = {};
   const HOLD = (s, ok, dt, tid, hen) => { s.ro = ok ? (s.ro || 0) + dt : 0; if (s.ro >= tid && !s.ferdig) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } };
@@ -69,6 +78,7 @@ const ESC = (() => {
       for (const [i, m] of s.m.entries()) { if (m.f) continue; const p = c.sted(m.id), L = p ? c.lys.filter(l => Math.hypot((l.x - p.x) * c.asp, l.y - p.y) < .085) : [], ok = L.length >= (m.to ? 2 : 1); m.n = L.length; m.p = mel(0, 1, m.p + (ok ? c.dt / 1.1 : -c.dt)); if (m.p >= 1) { m.f = 1; hen.push({ e: 'funn', i, u: L.map(l => l.u) }) } }
       if (!s.ferdig && s.m.every(m => m.f)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) }
     },
+    tips: () => 'Del rommet mellom dere, og les sporene høyt. Hold lyset stille på en sikring til den er løs. Noen trenger to lykter samtidig.',
     hint(s) { const m = s.m.find(x => !x.f && !x.g) || s.m.find(x => !x.f); m.g = 1; return `Se etter et svakt gult skinn. ${STED[m.id][0]} ligger det en sikring.` },
   };
 
@@ -94,6 +104,7 @@ const ESC = (() => {
       s.ro = this.diff(s) === 0 ? (s.ro || 0) + c.dt : 0; if (s.ro < 1.3 || s.ferdig) return; s.ro = 0;
       if (s.r + 1 < s.R) { s.vent = 2; hen.push({ e: 'delvis' }) } else { s.ferdig = 1; hen.push({ e: 'ferdig' }) }
     },
+    tips: s => s.r ? 'Noen lodd er merket feil. Les sporene høyt, regn ut hva loddene egentlig veier, og finn en sum som er lik klumpen.' : 'Den tyngste siden synker. Begynn med store lodd, og bytt til mindre når dere nærmer dere.',
     hint(s) { const i = s.l.findIndex((l, i) => !l.paa === s.fasit.includes(i)); if (i < 0) return 'Vekta er snart i vater. Vent litt.'; const l = s.l[i]; return `Loddet av ${LODD[l.met][0]} som er merket ${l.kg} kilo, skal ${l.paa ? 'ikke ligge' : 'ligge'} på vekta.` },
   };
 
@@ -123,6 +134,7 @@ const ESC = (() => {
     hender: s => s.h.length, spor: () => 0, tlf: s => ({ n: s.ak.length, tatt: s.ak.map((_, a) => s.h.findIndex(h => h.a === a)), hd: s.h.map(h => ({ t: h.t, a: h.a })) }),
     gjor(s, i, v, hen, u) { const h = s.h[i]; if (!h || s.ferdig) return false; if (v < 0) { h.a = -1; hen.push({ e: 'av' }); return true } if (!s.ak[v] || s.h.some((x, j) => j !== i && x.a === v)) { hen.push({ e: 'opptatt', u }); return false } h.a = v; hen.push({ e: 'paa', i, klem: this.gang(s).klem.length > 0 }); return true },
     tikk(s, c, hen) { HOLD(s, this.gang(s).hel, c.dt, 1.6, hen) },
+    tips: () => 'Store hjul passer der det er langt mellom akslene, små der det er kort. Begynn ved drivhjulet, og gå mot låsen. Tennene skal så vidt møtes.',
     hint(s) { const i = s.h.findIndex(h => h.a < 0 || h.a !== h.rett && RAD[h.t] !== RAD[s.h.find(x => x.rett === h.a)?.t]); if (i < 0) return 'Alle hjulene henger riktig.'; return `Et hjul med ${TENN[s.h[i].t]} tenner passer på aksel ${'ABCDEFG'[s.h[i].rett]}.` },
   };
 
@@ -145,6 +157,7 @@ const ESC = (() => {
       s.v = this.steg(s, s.v, d); hen.push({ e: 'kjor', d }); const k = s.nk.find(k => !k.t && k.c === s.v); if (k) { k.t = 1; hen.push({ e: 'nokkel' }) } if (s.v === s.ut) { if (s.nk.every(k => k.t)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } else hen.push({ e: 'stengt' }) } return true;
     },
     tikk() {},
+    tips: () => 'Mobilene har hver sin bit av kartet. Bruk bokstavene og tallene, og bli enige om hele veien til nøkkelen før dere kjører.',
     hint(s) { const mal = s.nk.filter(k => !k.t).map(k => k.c), D = this.avstander(s, s.v), til = mal.length ? mal.sort((a, b) => D[a] - D[b])[0] : s.ut, F = this.avstander(s, til), L = []; let c = s.v; while (c !== til && L.length < 5) { const d = [0, 1, 2, 3].find(d => this.aapen(s, c, d) && F[this.steg(s, c, d)] < F[c]); L.push(['opp', 'høyre', 'ned', 'venstre'][d]); c = this.steg(s, c, d) } return `Herfra: ${L.join(', ')}.` },
   };
 
@@ -156,13 +169,14 @@ const ESC = (() => {
       const k = mel(3, 6, n + (niva ? 1 : 0) + (n < 2 ? 1 : 0));
       return prov(3000, () => {
         const w = Array.from({ length: k }, () => { const a = [0, 0, 0], [x, y] = stokk([0, 1, 2]); a[x] = en([1, 2]); a[y] = niva ? en([-1, 1, -2]) : en([-1, 1]); return a }), f = w.map(() => tal(0, 4)), b = [0, 1, 2].map(() => tal(2, 8)), v = w.map(() => 0), s = { w, f, b, v }, m = this.les(s, f, 1);
-        if (new Set(w.map(String)).size < k || [0, 1, 2].some(j => w.filter(a => a[j]).length < 2) || f.filter(x => x).length < Math.min(k, 3) || m.some((x, j) => x < 1 || x > 11 || Math.abs(x - b[j]) < 1)) return null; return { ...s, mal: m, bort: 0 };
+        if (new Set(w.map(String)).size < k || [0, 1, 2].some(j => w.filter(a => a[j]).length < 2) || f.filter(x => x).length < Math.min(k, 3) || m.some((x, j) => x < 1 || x > 11 || Math.abs(x - b[j]) < 1)) return null; return { ...s, mal: m, niva };
       });
     },
     les: (s, v = s.v, raa) => [0, 1, 2].map(j => { const x = s.b[j] + v.reduce((a, q, i) => a + q * s.w[i][j], 0); return raa ? x : mel(0, 12, x) }),
-    hender: s => s.w.length, spor: () => 3, tlf: s => ({ hd: s.v.map(v => ({ v })), sp: s.mal.map((m, j) => ({ t: `Måleren ${MALER[j]} skal stå på ${m}.`, f: G.trykk.les(s)[j] === m ? 1 : 0 })) }),
-    gjor(s, i, v, hen) { if (!(i in s.v) || s.ferdig || v < 0 || v > 4) return false; s.v[i] = v | 0; hen.push({ e: 'skru', i }); return true },
+    hender: s => s.w.length, spor: () => 3, tlf: s => ({ hd: s.v.map((v, i) => ({ v, ...(s.vis || s.niva < 2 && s.pr?.[i] ? { e: s.w[i].map((x, j) => [j, x]).filter(x => x[1]) } : {}) })), sp: s.mal.map((m, j) => ({ t: `Måleren ${MALER[j]} skal stå på ${m}.`, f: G.trykk.les(s)[j] === m ? 1 : 0 })) }),
+    gjor(s, i, v, hen) { if (!(i in s.v) || s.ferdig || v < 0 || v > 4) return false; if (s.v[i] !== v) (s.pr ||= {})[i] = 1; s.v[i] = v | 0; hen.push({ e: 'skru', i }); return true },
     tikk(s, c, hen) { HOLD(s, this_ok(s) === 3, c.dt, 1.8, hen) },
+    tips: () => 'Hver ventil flytter to målere, opp eller ned. Skru på én om gangen. Mobilen viser hva ventilen gjør, så regn sammen til alle tre stemmer.',
     hint(s) { const i = s.v.findIndex((v, i) => v !== s.f[i]); return i < 0 ? 'Slipp ventilene. Alt står riktig.' : `Ventil ${i + 1} skal stå på ${s.f[i]}.` },
   };
   const this_ok = s => G.trykk.les(s).filter((x, j) => x === s.mal[j]).length;
@@ -180,6 +194,7 @@ const ESC = (() => {
       s.pos++; hen.push({ e: 'slag', i }); if (s.pos < s.sek.length) return true; if (s.r + 1 < s.R) { s.r++; taktrunde(s); s.t = -1.4; hen.push({ e: 'delvis' }, { e: 'nytt' }) } else { s.ferdig = 1; hen.push({ e: 'ferdig' }) } return true;
     },
     tikk(s, c, hen) { if (s.fase !== 'vis') return; const f = Math.floor((s.t - this.START) / this.TAKT); s.t += c.dt; const g = Math.floor((s.t - this.START) / this.TAKT); if (g !== f && g >= 0 && g < s.sek.length) hen.push({ e: 'syng', i: s.skjult.includes(g) ? -1 : s.sek[g], nr: g }); if (g >= s.sek.length) { s.fase = 'svar'; hen.push({ e: 'svar' }) } },
+    tips: s => s.r ? 'Noen slag er mørke på TV-en. Fargen står på en av mobilene, så les opp nummeret og fargen før dere slår.' : 'Si fargene høyt sammen mens krystallene synger. Da vet alle når det er deres tur.',
     hint(s) { return `Neste slag er den ${KRY[s.k[s.sek[s.pos]]][1]} krystallen, og så ${s.sek[s.pos + 1] === undefined ? 'er dere i mål' : `den ${KRY[s.k[s.sek[s.pos + 1]]][1]}`}.` },
     igjen(s) { s.fase = 'vis'; s.t = 0; s.pos = 0 },
   };
@@ -202,6 +217,7 @@ const ESC = (() => {
       for (const [i, b] of s.b.entries()) { if (b.f) continue; const L = c.lys.filter(l => Math.hypot((l.x - b.x) * 1.78, l.y - b.y) < .06 && (!this.delt(s) || !c.hd?.[i]?.length || c.hd[i].includes(l.u))); b.p = mel(0, 1, b.p + (L.length ? c.dt / 1.2 : -c.dt * 1.5)); if (b.p >= 1) { b.f = 1; hen.push({ e: 'funn', i, u: L.map(l => l.u) }) } }
       if (!s.ferdig && s.b.every(b => b.f)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) }
     },
+    tips: s => G.stjerner.delt(s) ? 'Den som har bildet, forklarer formen. Den som leter, holder midt i stjernebildet på TV-en til det lyser. Det kan stå litt på skrå.' : 'Finn de samme prikkene på TV-en som på mobilen, og hold midt i stjernebildet til det lyser.',
     hint(s) { const b = s.b.find(b => !b.f && !b.g) || s.b.find(b => !b.f); b.g = 1; return `${b.id} står ${b.y < .42 ? 'høyt' : b.y > .62 ? 'lavt' : 'midt på himmelen'}${b.y < .42 || b.y > .62 ? ' på himmelen' : ''}, ${b.x < .36 ? 'til venstre' : b.x > .64 ? 'til høyre' : 'nær midten'}. Den blinker nå.` },
   };
 
@@ -229,6 +245,7 @@ const ESC = (() => {
     hender: s => s.sp.length, spor: s => s.led.length, tlf: s => ({ hd: s.sp.map(p => ({ k: p.k })), sp: s.led.map(t => ({ t })) }),
     gjor(s, i, v, hen) { const p = s.sp[i]; if (!p || s.ferdig) return false; p.k = (p.k + (v > 0 ? 1 : 7)) % 8; hen.push({ e: 'vri', i }); return true },
     tikk(s, c, hen) { const t = this.straale(s).treff; if (t !== s.sistT) { s.sistT = t; s.gal = 0; s.ro = 0 } if (t >= 0 && t !== s.mal) { const f = s.gal; s.gal += c.dt; if (f < 1.6 && s.gal >= 1.6) hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } HOLD(s, t === s.mal, c.dt, 1.5, hen) },
+    tips: () => 'Les alle sporene, så er det bare én krystall igjen. Følg strålen fra lampa, og vri ett speil om gangen til den går mot det neste.',
     hint(s) { const L = this.straale(s).truffet, i = L.find(i => s.sp[i].k !== s.sp[i].f) ?? s.sp.findIndex(p => p.k !== p.f); if (i < 0) return 'Alle speilene står riktig.'; const v = ((s.sp[i].f - s.sp[i].k) % 8 + 8) % 8; return `Speil ${i + 1} skal vris ${v > 4 ? 8 - v : v} hakk mot ${v > 4 ? 'venstre' : 'høyre'}.` },
   };
 
@@ -252,6 +269,7 @@ const ESC = (() => {
     hender: s => s.k.length, spor: s => s.led.length, tlf: s => ({ hd: s.k.map((id, i) => ({ id, nr: s.tr.indexOf(i) })), sp: s.led.map(t => ({ t })), feil: s.feil }),
     gjor(s, i, v, hen) { if (s.ferdig || s.vent || !(i in s.k)) return false; const j = s.tr.indexOf(i); if (j >= 0) { s.tr.splice(j, 1); hen.push({ e: 'av', i }); return true } s.tr.push(i); s.feil = null; hen.push({ e: 'rune', i, nr: s.tr.length }); if (s.tr.length === s.k.length) s.vent = 1; return true },
     tikk(s, c, hen) { if (!s.vent || s.ferdig) return; s.vent -= c.dt; if (s.vent > 0) return; s.vent = 0; const r = s.tr.filter((x, i) => x === s.fas[i]).length; if (r === s.k.length) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } else { s.feil = r; s.tr = []; hen.push({ e: 'feil', r }, { e: 'straff', s: 10 }) } },
+    tips: () => 'Les opp alle sporene. Sett først runen som har fast plass, og så de andre rundt den. Vent med å trykke til hele rekken er klar.',
     hint(s) { const i = s.tr.findIndex((x, i) => x !== s.fas[i]), n = i < 0 ? s.tr.length : i; return `${TEGN[s.k[s.fas[n]]][0]} kommer ${n ? 'som nummer ' + (n + 1) : 'først'}${n + 1 < s.k.length ? `, og så kommer ${TEGN[s.k[s.fas[n + 1]]][0].toLowerCase()}` : ''}.` },
   };
 
@@ -269,6 +287,7 @@ const ESC = (() => {
       if (s.fase === 'kode') { s.ro = s.h.every(h => h.v === h.m) ? (s.ro || 0) + c.dt : 0; if (s.ro >= 1.2) { s.fase = 'hold'; s.p = 0; hen.push({ e: 'delvis' }, { e: 'nytt' }) } return }
       if (s.ferdig) return; const ok = c.n > 0 && c.hold.length >= c.n; s.hn = c.hold.length; s.p = mel(0, 1, (s.p || 0) + (ok ? c.dt / 3 : -c.dt)); if (s.p >= 1) { s.ferdig = 1; hen.push({ e: 'ferdig' }) }
     },
+    tips: s => s.fase === 'hold' ? 'Alle som er med, må holde fingeren på knappen til bolten er helt ute.' : 'Hvert spor hører til ett tegn på døra. Den som har plata, sier tallet på den. Resten teller dere på TV-en.',
     hint(s) { if (s.fase === 'hold') return 'Alle som er med, må holde fingeren på knappen til bolten er helt ute.'; const i = s.h.findIndex(h => h.v !== h.m); return i < 0 ? 'Alle hjulene står riktig.' : `Hjulet med ${TEGN[s.ik[i]][0].toLowerCase()} skal stå på ${s.h[i].m}.` },
   };
 
@@ -283,6 +302,6 @@ const ESC = (() => {
   const poeng = ({ lost, igjen, hint, ute }) => Math.max(0, lost * 100 + (ute ? Math.floor(igjen / 1000) : 0));
   /* Siktet pakkes i ett tall fra 0 til 100, som databasen tar imot: tusendeler av bredden og høyden */
   const pakk = (x, y) => Math.round(mel(0, 1, x) * 999) / 10 + Math.round(mel(0, 1, y) * 999) / 10000, pakkUt = v => { const n = Math.round(v * 10000), a = Math.floor(n / 1000); return { x: a / 999, y: (n - a * 1000) / 999 } };
-  return { GATER: G, ROM, NIVA, TID, TEGN, KRY, LODD, STED, BILDER, RAD, TENN, PLATE, MALER, fordel, stjerner, poeng, pakk, pakkUt, veier, tal, mel, stokk, fro(f) { R = f || Math.random } };
+  return { GATER: G, ROM, NIVA, TID, TEGN, KRY, LODD, STED, BILDER, RAD, TENN, PLATE, MALER, fordel, hold, stjerner, poeng, pakk, pakkUt, veier, tal, mel, stokk, fro(f) { R = f || Math.random } };
 })();
 if (typeof module === 'object') module.exports = ESC;
