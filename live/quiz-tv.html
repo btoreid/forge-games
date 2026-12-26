@@ -36,8 +36,8 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 .tab.tett div:not(.hode) .sv{font-size:1.6rem}.tab.tett .rp,.tab.tett.rund b{font-size:1.15rem}.tab.tett .fork{margin:0;font-size:1rem}
 .lob.mange{align-content:center;row-gap:1.4rem!important}.mange .qr{width:20rem;height:20rem}.mange h2{font-size:3rem;margin:0 0 .5rem}.mange .kode{font-size:5.2rem;margin:.6rem 0}.mange p{margin:.3rem 0;font-size:1.5rem}.mange .rgl{margin:.6rem 0 0}.mange .fl{grid-column:1/-1;margin:0;gap:.5rem;justify-content:center}.mange .fl span{font-size:1.3rem;padding:.3rem .9rem .3rem .4rem}.svml .qr{width:16rem;height:16rem}.svml .rgl{display:none}
 .lob .lite{color:var(--ember);font-size:1.4rem;margin:.9rem 0 0}.rgl{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 0}.rgl span{border:.12rem solid #444;border-radius:.8rem;padding:.35rem .9rem;font-size:1.35rem}
-</style></head><body><div id="a"><header><h1>ForgeQuiz</h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script src="quizbank.js"></script><script src="flagg.js"></script><script src="quizvalg.js"></script><script src="quizfelles.js"></script><script src="qr.js"></script><script>
+</style><link rel="stylesheet" href="meny.css"></head><body><div id="a"><header><h1>ForgeQuiz</h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
+<script src="config.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script src="quizbank.js"></script><script src="flagg.js"></script><script src="quizvalg.js"></script><script src="quizfelles.js"></script><script src="qr.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set([...QBANK, ...BANK].map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = 'forge.quiz.spill', TK = 'forge.quiz.tommel';
 const N = Nett('tv'), B = Brukt(N, 'forge.quiz.brukt'); let me, P = {}, G, tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
@@ -46,21 +46,19 @@ const rot = () => 'rooms/' + G.code;
 const gem = () => lagre(GK, { ...G, lagra: Date.now() });
 
 /* Trekning: har = spørsmål som allerede er med, n = antall til slutt. Høyst hvert tredje spørsmål har tall som svar. */
-const LVW = { easy: [1, .05, .002], mix: [1, 1, .6], hard: [.002, .12, 1] };
+const TVBANK = QBANK.filter(b => !forSolo(b)), SOLOQ = new Set(QBANK.filter(forSolo).map(b => b.q)), TALL = BANK.filter(b => !SOLOQ.has(b.q)); // noen få står i begge bankene
 function trekk(har = [], n = G.opt.n, ikke) {
-  const o = G.opt, ok = b => !o.off.includes(b.c) && b.q !== ikke && tommel[b.q] !== -1, ord = QBANK.filter(ok), tall = BANK.filter(ok), qs = [...har];
+  const o = G.opt, ok = b => !o.off.includes(b.c) && b.q !== ikke && tommel[b.q] !== -1, ord = TVBANK.filter(ok), tall = TALL.filter(ok), qs = [...har];
   while (qs.length < n) {
     const i = new Set(qs.map(b => b.id)), ledig = l => l.filter(b => !i.has(b.q)), nt = qs.filter(b => b.tall).length;
     let f = [], T = (nt + 1) * 3 <= n && Math.random() < .33 ? [tall, ord] : [ord, tall]; for (const l of T) if (!f.length) f = ledig(l).filter(b => !B.har(b.q));
     for (const l of T) if (!f.length) f = B.velg(ledig(l)); // alt er brukt, så de eldste kommer igjen
     if (!f.length) break;
-    const g = {}, k = {}; qs.forEach(b => { g[b.g] = (g[b.g] || 0) + 1; k[b.c] = (k[b.c] || 0) + 1 }); const st = {}; f.forEach(b => st[b.c] = (st[b.c] || 0) + 1);
-    const w = f.map(b => LVW[o.lvl][b.l - 1] * .08 ** (g[b.g] || 0) * .4 ** (k[b.c] || 0) * (tommel[b.q] ? 2 : 1) * (b.g === 'flagg' ? 10 : 1) / Math.sqrt(st[b.c])); let x = Math.random() * w.reduce((a, b) => a + b, 0), v = f[f.length - 1]; for (let j = 0; j < f.length; j++) if ((x -= w[j]) < 0) { v = f[j]; break }
-    qs.push({ ...VALG.lag(v, BANK), id: v.q });
+    const v = plukk(f, qs, o.lvl, tommel); qs.push({ ...VALG.lag(v, BANK), id: v.q });
   }
   return qs;
 }
-const nye = () => { const o = G.opt; return B.ledige([...QBANK, ...BANK].filter(b => !o.off.includes(b.c) && LVW[o.lvl][b.l - 1] >= .5 && tommel[b.q] !== -1)) };
+const nye = () => { const o = G.opt; return B.ledige([...TVBANK, ...TALL].filter(b => !o.off.includes(b.c) && LVW[o.lvl][b.l - 1] >= .5 && tommel[b.q] !== -1)) };
 const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
 const spillere = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p }));
 const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
@@ -97,7 +95,7 @@ function regn() {
   const m = G.ph === 'ask' || G.ph === 'lobby' ? G.i : G.i + 1;
   for (const p of Object.values(G.pl)) { p.pt = []; p.bn = []; p.rk = 0;
     for (let i = 0; i < m; i++) { const x = G.qs[i], v = p.sv?.[i]; if (v === undefined) continue; p.pt[i] = p.bn[i] = 0; if (x.strok) continue; if (v !== x.r) { p.rk = 0; continue }
-      p.rk++; if (x.rk) p.bn[i] = Math.min(50, (p.rk - 1) * 10); p.pt[i] = 100 + p.bn[i] + (x.f && p.od[i] != null ? Math.round(100 * (1 - Math.min(1, p.od[i] / x.t / 1000))) : 0); if (x.dob) { p.pt[i] *= 2; p.bn[i] *= 2 } } }
+      [p.pt[i], p.bn[i]] = poengFor(x, ++p.rk, p.od[i]) } }
 }
 /* Hopper over spørsmålet: et nytt kommer i stedet, og ingen får poeng */
 function hopp() { if (G.ph !== 'ask') return; const r = G.qs.filter((_, i) => i !== G.i), n = trekk(r, r.length + 1, q().id)[r.length]; G.h = (G.h || 0) + 1; G.pause = 0; if (n) G.qs[G.i] = n; else G.qs.splice(G.i, 1); if (G.i < G.qs.length) sporr(); else kommando('slutt') }
@@ -169,8 +167,8 @@ function knapper() {
 }
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'ask' || G.ph === 'reveal') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
 function panel() {
-  const o = G.opt, d = $('#inn'), pr = (l, on, v) => `<button type="button" aria-pressed="${on}" data-o="${esc(v)}">${esc(l)}</button>`, fok = document.activeElement?.dataset?.o, rull = d.scrollTop, spill = G.ph === 'ask' || G.ph === 'reveal';
-  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}<h3>Antall spørsmål</h3><div>${QN.map(n => pr(n, o.n === n, 'n:' + n)).join('')}</div><h3>Sekunder per spørsmål</h3><div>${QT.map(n => pr(n, o.t === n, 't:' + n)).join('')}</div><h3>Vanskelighetsgrad</h3><div>${NIVAA.map(([k, l]) => pr(l, o.lvl === k, 'lvl:' + k)).join('')}</div><h3>Ekstra regler</h3><div>${QREGEL.map(([k, l]) => pr(l, o[k], k + ':')).join('')}</div><h3>Kategorier</h3><div>${KATS.map(k => pr(k, !o.off.includes(k), 'kat:' + k)).join('')}</div>${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${spill ? '<button type="button" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
+  const o = G.opt, d = $('#inn'), fok = document.activeElement?.dataset?.o, rull = d.scrollTop, spill = G.ph === 'ask' || G.ph === 'reveal';
+  d.innerHTML = `<h2>Innstillinger</h2>${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', QN, o.n)}${MENY.seg('Sekunder', 't', QT, o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${QREGEL.map(([k, l]) => MENY.bryter(l, '', o[k], `data-o="${k}:"`)).join('')}${MENY.kategorier(KATS, o.off)}${spillere().length ? `<h3>Ta ut en spiller</h3><div>${spillere().map(p => `<button type="button" data-kast="${p.u}">${esc(p.n)}</button>`).join('')}</div>` : ''}<h3></h3><div><button type="button" class="pri" data-lukk>Ferdig</button>${spill ? '<button type="button" class="avsl" data-slutt>Avslutt og vis resultatet</button>' : ''}</div>`;
   d.scrollTop = rull; if (fok) d.querySelector(`[data-o="${CSS.escape(fok)}"]`)?.focus();
 }
 addEventListener('pointermove', rort); addEventListener('focusin', rort); document.addEventListener('fullscreenchange', () => G && knapper());

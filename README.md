@@ -21,14 +21,17 @@ Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. 
 
 ## Nytt enspillerspill: det som er felles
 
-- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle.
+- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Dagens oppgave:** `forgeDag.reg('id', d => …)`. `d` er datoen, eller `null` for spillerens egen runde. De to lagres hver for seg. Lag brettet med `forgeDag.seed('id', d, lagBrett)`, så blir det likt for alle, og meld fra med `forgeDag.done('id', d, '3:12')`. Navnet på flisa står i `NAVN` i skriptet for dagens oppgaver.
 - **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med i sikkerhetskopien. Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
 
 Tester: `enspiller`, `dag`, `kopi` og `forside`.
+
+## Menyer
+
+Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
 
 ## Spørsmålene i Forge0-100
 
@@ -56,6 +59,8 @@ Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*
 
 Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
 
+`live/quiz-solo.html` er ForgeQuiz for én spiller på én mobil, uten TV og uten nett. Hvert tredje ordspørsmål (`forSolo` i `quizfelles.js`) er satt av til solospillet og vises aldri på TV, og solospillet skriver aldri til den felles listen over brukte spørsmål. Rekorder, valg og en påbegynt runde ligger i `forgequiz.v1` på mobilen. En flis på forsiden får knappen «Alene på mobilen» med `data-solo="adresse"`, og filene som skal virke uten nett, står i `SOLO` i `tools/pwa.py`.
+
 Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året. `tools/quiz/kontrollert.txt` viser hvilke spørsmål som er slått opp, og hvor.
 
 Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsmål teller dobbelt, og spillet kan gå videre av seg selv (`dobbel` og `auto` i valgene). Klokka står når TV-en er uten nett, og mobilen sender et svar på nytt til det kommer fram.
@@ -65,6 +70,10 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 ## ForgeRumble på TV
 
 `live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres.
+
+`live/rumble3d.js` tegner smedene, platene og smelta i 3D med WebGL2, uten biblioteker og bildefiler. `Rumble3D` er tegneren og formene, og `RumbleFilm` gjør fysikken om til bevegelser. Mangler WebGL2, eller er maskinen for treg, går spillet trinnvis ned til den flate tegningen (`enklere`). `localStorage['forge.rumble.flat'] = '1'` tvinger den fram.
+
+`live/rumble-tv.html?alene` er spillet for én person mot datasmeder på egen mobil (`live/rumble-alene.js`). Det bruker de samme reglene og sender ikke noe til databasen. Et spill i `live/` som kan spilles alene, får `data-solo` på flisa og filene sine i `SOLO` i `tools/pwa.py`, så det virker uten nett.
 
 ## ForgeFrost
 
