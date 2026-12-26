@@ -17,5 +17,5 @@ const f=await tv.evaluate(()=>G.pl[G.master].n);await tv.evaluate(()=>{Vekk.rydd
 await ns.click('text=Neste spørsmål');await tv.waitForSelector('.ur');await tv.evaluate(()=>clearInterval(x));
 // nettbrudd på en mobil
 const p=ns;await p.waitForSelector('.keys');await p.context().setOffline(true);await p.locator('[data-n="5"]').tap();await p.locator('[data-n=ok]').tap();await p.waitForTimeout(900);await p.context().setOffline(false);await tv.waitForFunction(()=>Object.values(G.pl).some(p=>p.v===5),null,{timeout:9000});console.log('svar kom fram etter nettbrudd');
-await tv.keyboard.press('ArrowRight');await tv.waitForSelector('.fas');for(let k=0;k<40&&!(await tv.locator('.pall').count());k++){await tv.keyboard.press('ArrowRight');await tv.waitForTimeout(40)}await tv.waitForTimeout(1800);await tv.screenshot({path:D+'k4.png'});
+await tv.evaluate(()=>{if(G.ph==='ask')kommando('next')});await tv.waitForSelector('.fas');for(let k=0;k<40&&!(await tv.locator('.pall').count());k++){await tv.evaluate(()=>kommando('next'));await tv.waitForTimeout(40)}await tv.waitForTimeout(1800);await tv.screenshot({path:D+'k4.png'});
 console.log('b-tagg slapp inn?',await tv.locator('.tab .nm b').count(),'feil',[...new Set(err)]);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
