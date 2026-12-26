@@ -4,7 +4,7 @@ const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,heig
 const tv=await side(1280,720,false,'tv.html');await tv.waitForSelector('.kode');const kode=await tv.locator('.kode').innerText();console.log('kode',kode);
 const N=['Anna','Per','Kari','Ola','Christopher'],M=[];for(const n of N){const p=await side(...(M.length%2?[360,640]:[412,850]),true,'#'+kode);await p.fill('#navn',n);await p.click('.go');await p.waitForSelector('text=Du er med');M.push(p)}
 await tv.waitForFunction(()=>document.querySelectorAll('.fl span').length===5);await tv.screenshot({path:D+'tv1.png'});await M[0].screenshot({path:D+'m1.png'});
-await M[0].click('text=Innstillinger');await M[0].click('[data-o="n:5"]');await M[0].waitForTimeout(500);await M[0].screenshot({path:D+'m2.png'});await M[0].click('.nede .go');await tv.waitForSelector('text=5 spørsmål');
+await M[0].click('text=Kategorier og spillere');await M[0].click('[data-o="n:5"]');await M[0].waitForTimeout(500);await M[0].screenshot({path:D+'m2.png'});await M[0].click('.nede .go');await tv.waitForSelector('text=5 spørsmål');
 const t0=Date.now();await M[0].click('text=Start spillet');await M[4].waitForSelector('.keys');console.log('start til siste mobil ms',Date.now()-t0);
 const svar=async(p,v)=>{for(const d of String(v))await p.locator(`[data-n="${d}"]`).tap();await p.locator('[data-n=ok]').tap()};
 await svar(M[1],50);await svar(M[2],7);await M[0].locator('[data-n="4"]').tap();await M[0].screenshot({path:D+'m3.png'});await tv.waitForFunction(()=>document.querySelectorAll('.svar .ok').length===2);await tv.screenshot({path:D+'tv2.png'});await M[1].screenshot({path:D+'m4.png'});

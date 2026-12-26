@@ -10,6 +10,8 @@ const COL = ['#d9405f', '#1f7ae0', '#12a06a', '#f27a1a', '#8a3ffc', '#0097a5', '
 const les = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d } catch (e) { return d } };
 const lagre = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)) } catch (e) {} };
 const SV = { '.sv': 'timestamp' };
+/* Reglene for runden i korte ord, til forsiden på TV-en og mobilene */
+const regler = (o, av, k) => [o.n + ' spørsmål', o.t + ' sekunder', 'Nivå: ' + NIVAA.find(x => x[0] === o.lvl)[1].toLowerCase(), av.length ? `${k - av.length} av ${k} kategorier` : 'Alle kategorier', ...(o.bull ? ['Helt riktig gir −10 poeng'] : []), ...(o.fart ? ['Tempo teller'] : [])];
 const NIVAA = [['easy', 'Lettere'], ['mix', 'Blandet'], ['hard', 'Vanskeligere']];
 
 /* rolle: 'tv' eller 'mobil'. De har hver sin anonyme bruker, og den huskes så en låst mobil kommer tilbake som samme spiller. */
