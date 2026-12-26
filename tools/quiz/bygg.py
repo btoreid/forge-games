@@ -3,6 +3,7 @@ Leser sporsmal.txt og tabell.txt, lager «hvem/hvilket»-spørsmål av banken ti
 Kjør den på nytt når bygg.py i tools/forge100 er kjørt. Tallspørsmålene gjøres om til fire valg av live/quizvalg.js mens spillet går."""
 import json, pathlib, re
 from collections import Counter
+from flagg import FLAGG
 H = pathlib.Path(__file__).parent; ROOT = H.parent.parent
 BANK = json.loads(re.search(r'const BANK=(\[.*\])\.map', (ROOT / 'live/bank.js').read_text(encoding='utf-8'), re.S)[1])
 KATS = {b[0] for b in BANK}; ut = []; sett = set()
@@ -24,6 +25,11 @@ for l in linjer('tabell.txt'):
         # de nærmeste i lista står først, så de gale svarene varierer uten å bli tilfeldige
         legg(mal[0], min(3, int(mal[1]) + n.startswith('*')), mal[2].replace('{}', n.lstrip('*')), s, [x for x in svar if x != s][:8], mal[3].replace('{}', n.lstrip('*')), 'tab%d' % nr)
 # Av banken til Forge0-100: hvem sang, hvem skrev, hvilket grunnstoff og hvilket land
+# Nivået i banken gjelder årstallet. Hvem som står bak, er ofte mye lettere, så det settes her.
+LETT = {'Yesterday', 'Hey Jude', 'Imagine', 'Bohemian Rhapsody', 'Dancing Queen', 'We Are the Champions', 'The Winner Takes It All', 'The Final Countdown', 'Like a Prayer', 'All I Want for Christmas Is You', 'Wannabe', 'Barbie Girl', '...Baby One More Time', 'Umbrella', 'Poker Face', 'Rolling in the Deep', 'Gangnam Style', 'The Fox', 'Happy', 'Shape of You', 'Hunting High and Low', 'Abbey Road', 'Let It Be', 'Bad', 'Nevermind', 'Spice', '1989', '21', '25',
+    'Pippi Langstrømpe', 'Karius og Baktus', 'Ronja Røverdatter', 'Brødrene Løvehjerte', 'Snømannen', 'Charlie og sjokoladefabrikken', 'Matilda', 'Hobbiten', 'Sofies verden'}
+VANSKELIG = {'American Pie', 'Smoke on the Water', 'Tainted Love', 'Forever Young', 'Wuthering Heights', 'Torn', 'What Is Love', 'Bitter Sweet Symphony', 'Good Vibrations', 'Never Mind the Bollocks', 'London Calling', 'Automatic for the People', 'Definitely Maybe', 'Hybrid Theory', 'Elephant', 'Come Away with Me', 'Graceland', 'Ten', 'The Number of the Beast', 'Appetite for Destruction',
+    'Moby Dick', 'Ulysses', 'Peter Kanin', 'Alberte og Jakob', 'Den store Gatsby', 'Fluenes herre', 'Drep ikke en sangfugl', 'Rosens navn', 'Skatten på sjørøverøya', 'Forbudt for barn', 'Den lille larven Aldrimett', 'Alkymisten'}
 def naer(l, i):  # de åtte andre navnene som ligger nærmest i tid
     n, y = l[i][1], l[i][2]; return [x[1] for x in sorted(l, key=lambda x: abs(x[2] - y)) if x[1] != n and x[1] not in n and n not in x[1]]
 for g, re_, sp in (('lat', r'låta «(.+)» med (.+)\?', 'Hvem har låta «{}»?'), ('album', r'albumet «(.+)» av (.+)\?', 'Hvem har laget albumet «{}»?'), ('bok', r'boka «(.+)» av (.+) ut\?', 'Hvem skrev boka «{}»?')):
@@ -33,10 +39,13 @@ for g, re_, sp in (('lat', r'låta «(.+)» med (.+)\?', 'Hvem har låta «{}»?
     for i, (t, n, y, b) in enumerate(l):
         if n in t or any(x[1] == t and x[2] == n for x in ut): continue
         if g == 'bok' and any(f'«{t}»' in u[1] for u in ut): continue
-        legg(b[0], b[6], sp.replace('{}', t), n, list(dict.fromkeys(naer(l, i)))[:7], f'Fra {y}.', 'hvem' + g)
+        legg(b[0], 1 if t in LETT else 3 if t in VANSKELIG else 2, sp.replace('{}', t), n, list(dict.fromkeys(naer(l, i)))[:7], f'Fra {y}.', 'hvem' + g)
 A = sorted([(re.search(r'atomnummer har (.+)\?', b[1])[1], b[2], b) for b in BANK if b[4] == 'atom'], key=lambda x: x[1])
 for n, a, b in A: legg('Naturvitenskap', min(3, b[6] + (a > 2)), f'Hvilket grunnstoff har atomnummer {a}?', n.capitalize(), [x[0].capitalize() for x in sorted(A, key=lambda x: abs(x[1] - a))[1:8]], '', 'atomnavn')
 T = [(re.search(r'landkode har (.+) på', b[1])[1], b[2], b) for b in BANK if b[4] == 'landkode']
 for n, a, b in T: legg('Verden', b[6], f'Hvilket land har landkode +{a} på telefonen?', n, [x[0] for x in sorted(T, key=lambda x: abs(x[1] - a))[1:8]], '', 'landnavn')
+# Bildespørsmål. Koden etter # skiller dem fra hverandre i listen over brukte spørsmål, og vises aldri
+for k, n, l, _, w, e in FLAGG: legg('Verden', l, f'Hvilket land har dette flagget?#{k}', n, w, e, 'flagg')
+(ROOT / 'live/flagg.js').write_text('/* Laget av tools/quiz/bygg.py fra tools/quiz/flagg.py. FLAGG(kode) gir flagget som svg. */\n\'use strict\';\nconst FLAGG=(F=>k=>F[k]?`<svg class="flagg" viewBox="0 0 60 40" role="img" aria-label="Et flagg">${F[k]}</svg>`:\'\')(' + json.dumps({f[0]: f[3] for f in FLAGG}, separators=(',', ':')) + ');\n', encoding='utf-8')
 (ROOT / 'live/quizbank.js').write_text('/* Laget av tools/quiz/bygg.py */\nconst QBANK=' + json.dumps(ut, ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,r,w,l,e,g])=>({c,q,r,w,l,e,g}));\n', encoding='utf-8')
 print(len(ut), 'flervalgsspørsmål', Counter(u[0] for u in ut).most_common()); print('nivå', Counter(u[4] for u in ut))
