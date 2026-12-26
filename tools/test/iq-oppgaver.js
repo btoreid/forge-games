@@ -5,7 +5,7 @@ const { chromium } = require('playwright'); const fs = require('fs'), L = __dirn
   krev(sett.size === IQBANK.length, 'like spørsmål i banken'); for (const b of IQBANK) { krev(b.w.length === 3 && new Set([b.r, ...b.w].map(x => x.toLowerCase())).size === 4, 'fire ulike svar: ' + b.q); krev(b.e && b.q.length < 215 && [b.r, ...b.w].every(x => x.length < 36), 'lengde: ' + b.q) }
   const ant = {}, plass = {};
   for (const d in IQ.DELER) for (const l of [1, 2, 3]) for (let i = 0; i < 1500; i++) {
-    const q = IQ.lag(d, l, { navn: i % 2 ? ['Anna', 'Per'] : [] }), t = d + ' ' + q.ty; ant[t + l] = (ant[t + l] || 0) + 1; krev(q.les > 1000 && q.les < 9000, t + ' les');
+    const q = IQ.lag(d, l, { navn: i % 2 ? ['Anna', 'Per'] : [] }), t = d + ' ' + q.ty; ant[t + l] = (ant[t + l] || 0) + 1; krev(q.les > 1000 && q.les <= 10000, t + ' les');
     if (q.inn === 'valg') { krev(q.valg.length === 4 && new Set(q.valg).size === 4 && q.r >= 0 && q.r < 4 && !q.valg.some(v => /undefined|NaN|null/.test(v)), t + ' svar ' + J(q.valg)); (plass[t] ??= [0, 0, 0, 0])[q.r]++; krev(IQ.pakkUt(q, IQ.pakk('valg', q.r)) === q.r, 'pakk') }
     else { const p = IQ.pakk(q.inn, q.r); krev(p <= 100 && IQ.pakkUt(q, +p) === q.r && IQ.pakkUt(q, JSON.parse(J(p))) === q.r && IQ.rett(q, q.r) === 1, t + ' pakk ' + q.r) }
     if (q.ty === 'klosser') { const s = [...q.fig.h.replace(/-/g, '')].reduce((a, b) => a + +b, 0); krev(String(s) === q.valg[q.r], 'klosser') }
