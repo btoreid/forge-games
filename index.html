@@ -1537,6 +1537,7 @@ body:not([data-view=water])>#wt{display:none}
 .wtl i.z svg{display:none}
 /* the pour is drawn on this canvas, which reaches 90px outside the stage */
 .wtc{position:absolute;left:-90px;top:-90px;pointer-events:none;z-index:5;display:none}
+.wtt.fly{opacity:0}
 .tile .pic.wtpic{display:flex;align-items:flex-end;justify-content:center;gap:8%;padding:10% 12% 12%;box-sizing:border-box}
 .wtpic b{flex:none;width:17%;height:86%;border:2px solid #4a4a46;border-top:0;border-radius:2px 2px 12px 12px;display:flex;flex-direction:column-reverse;padding:2px;overflow:hidden;position:relative}
 .wtpic b::before{content:"";position:absolute;left:-3px;right:-3px;top:0;height:3px;background:#4a4a46;border-radius:2px}
@@ -1791,7 +1792,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic slpic" id="picSlide"></span>
       <span><h2>Forge<b>Slide</b></h2><p>Skyv barrer og smelt rader før smia er full.</p><span class="st" id="stSlide"></span></span>
     </button>
-    <button type="button" class="tile" data-go="water" data-v="1.92" data-kat="hjerne">
+    <button type="button" class="tile" data-go="water" data-v="1.150" data-kat="hjerne">
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
@@ -1808,7 +1809,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.149 · 26.12.2026 12:55</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.150 · 26.12.2026 12:52</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -14130,7 +14131,7 @@ function layout(){
 function unitHTML(ch,top,z){return`<i class="${top?'top':''}${z?' z':''}" style="--c:${COL[ch]}">${sym?`<svg viewBox="0 0 24 24">${SYM[ch]}</svg>`:''}</i>`}
 function tubeHTML(t){return t.split('').map((ch,k)=>unitHTML(ch,k==t.length-1)).join('')}
 function build(){
-  const L=layout();if(!L){requestAnimationFrame(build);return}
+  landAll();const L=layout();if(!L){requestAnimationFrame(build);return}
   stage.style.setProperty('--tw',L.tw.toFixed(1)+'px');stage.style.setProperty('--uh',(L.tw*.95).toFixed(1)+'px');
   stage.style.setProperty('--tg',(L.tw*.6).toFixed(1)+'px');stage.style.setProperty('--cap',T.cap);
   const n=T.t.length,rows=[];let i=0;
@@ -14139,12 +14140,10 @@ function build(){
   els=[...stage.querySelectorAll('.wtt')];
   render();
 }
-function render(){
-  T.t.forEach((t,i)=>{const el=els[i];if(!el)return;el.firstChild.innerHTML=tubeHTML(t);
-    el.classList.toggle('done',t.length==T.cap&&X.uni(t));el.classList.toggle('sel',i==sel);
-    el.setAttribute('aria-label',`Rør ${i+1}: `+(t?t.length+' av '+T.cap:'tomt'))});
-  hud();
-}
+function renderTube(i){const el=els[i],t=T.t[i];if(!el)return;el.firstChild.innerHTML=tubeHTML(t);
+  el.classList.toggle('done',t.length==T.cap&&X.uni(t));el.classList.toggle('sel',i==sel);
+  el.setAttribute('aria-label',`Rør ${i+1}: `+(t?t.length+' av '+T.cap:'tomt'))}
+function render(){landAll();T.t.forEach((t,i)=>renderTube(i));hud()}
 function hud(){
   $('wtLvl').textContent=(dag?'Dagens · ':'')+LV[T.lv].name+' · '+LV[T.lv].n+' farger'+(T.cap!=4?' · '+T.cap+' lag':'');
   $('wtTime').textContent=fmt(T.ms);
@@ -14157,8 +14156,8 @@ function hud(){
 function canPour(i,j){const s=T.t[i],u=T.t[j];return i!=j&&s&&u.length<T.cap&&(!u||u[u.length-1]==s[s.length-1])}
 function clearTip(){clearTimeout(tipT);els.forEach(e=>e.classList.remove('hs','ht'))}
 stage.addEventListener('click',e=>{
-  const el=e.target.closest('.wtt');if(!el||busy||!T||T.done)return;
-  const i=+el.dataset.i;clearTip();
+  const el=e.target.closest('.wtt');if(!el||!T||T.done)return;
+  const i=+el.dataset.i;clearTip();if(sel<0||sel==i)land(i);
   if(sel<0){if(!T.t[i]){msg('Det røret er tomt.');return}sel=i;el.classList.add('sel');buzz(6,'loft');return}
   if(sel==i){el.classList.remove('sel');sel=-1;return}
   if(canPour(sel,i)){pour(sel,i);return}
@@ -14172,14 +14171,6 @@ stage.addEventListener('click',e=>{
 // whatever the angle. Times: move 300 ms, pour 200-300 ms, back 200 ms (motion tokens, one ease).
 const ease=t=>{const c=[.2,0,0,1];let lo=0,hi=1,x=t;for(let n=0;n<18;n++){const m=(lo+hi)/2,bx=3*c[0]*m*(1-m)**2+3*c[2]*m*m*(1-m)+m**3;if(bx<t)lo=m;else hi=m;x=m}return 3*c[1]*x*(1-x)**2+3*c[3]*x*x*(1-x)+x**3};
 const OVM=90; // the canvas reaches this far outside the stage, so a lifted tube is not cut off
-let cv=null;
-function canvas(){
-  if(!cv){cv=document.createElement('canvas');cv.className='wtc';}
-  if(cv.parentNode!=stage)stage.appendChild(cv);
-  const P=Math.min(devicePixelRatio||1,3),w=stage.clientWidth+2*OVM,h=stage.clientHeight+2*OVM;
-  cv.width=Math.round(w*P);cv.height=Math.round(h*P);cv.style.width=w+'px';cv.style.height=h+'px';cv.__p=P;
-  return cv;
-}
 // polygon helpers: area of the part below the line y=c (y grows downwards)
 function areaBelow(pts,c){
   const out=[];for(let n=0;n<pts.length;n++){const A=pts[n],B=pts[(n+1)%pts.length],ia=A[1]>=c,ib=B[1]>=c;
@@ -14205,7 +14196,7 @@ function tipAngle(g,V,s){
   for(let n=0;n<22;n++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}return hi;
 }
 function drawTube(x,g,T0,A,runs,units,stream){
-  const P=cv.__p;x.setTransform(P,0,0,P,0,0);x.clearRect(0,0,cv.width,cv.height);
+  const cv=x.canvas,P=cv.__p;x.setTransform(P,0,0,P,0,0);x.clearRect(0,0,cv.width,cv.height);
   // glass and lip, in the tube's own coordinates
   x.save();x.translate(T0[0],T0[1]);x.rotate(A);
   const tw=g.tw,Ht=g.Ht,R=tw/2;
@@ -14226,63 +14217,76 @@ function drawTube(x,g,T0,A,runs,units,stream){
   x.restore();
   if(stream){x.fillStyle=COL[stream.c];x.beginPath();x.roundRect?x.roundRect(stream.x-stream.w/2,stream.y0,stream.w,Math.max(0,stream.y1-stream.y0),stream.w/2):x.rect(stream.x-stream.w/2,stream.y0,stream.w,Math.max(0,stream.y1-stream.y0));x.fill()}
 }
-const frames=(ms,fn)=>new Promise(res=>{const t0=performance.now();const step=()=>{const t=Math.min(1,(performance.now()-t0)/ms);fn(t);if(t<1)requestAnimationFrame(step);else res()};requestAnimationFrame(step)});
-async function animatePour(a,b,before,k,c){
-  const g=tubeGeo(a);canvas();cv.style.display='block';const x=cv.getContext('2d');
-  const cr=cv.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();
-  const lift=a.classList.contains('sel')?16:0;
-  const home=[ar.left-cr.left+ar.width/2,ar.bottom-cr.top],rest=[home[0],home[1]+lift];
+// Every pour flies on its own canvas and never blocks: the next tap works at once (Bjørn 2026-12-26: "uten venting").
+// The game state changes the moment you tap; the flight only shows it. A new move that touches a tube
+// still in flight lands that flight at once.
+const flights=new Set();
+function land(idx){for(const f of[...flights])if(idx==null||f.i==idx||f.j==idx)f.stop()}
+const landAll=()=>land(null);
+function fly(i,j,before,k,c,ar,lifted){
+  const a=els[i],b=els[j],g=tubeGeo(a);
+  const cv=document.createElement('canvas');cv.className='wtc';stage.appendChild(cv);
+  const P0=Math.min(devicePixelRatio||1,3),W=stage.clientWidth+2*OVM,H=stage.clientHeight+2*OVM;
+  cv.width=Math.round(W*P0);cv.height=Math.round(H*P0);cv.style.width=W+'px';cv.style.height=H+'px';cv.__p=P0;cv.style.display='block';
+  const x=cv.getContext('2d');
+  const cr=cv.getBoundingClientRect(),br=b.getBoundingClientRect();
+  const home=[ar.left-cr.left+ar.width/2,ar.bottom-cr.top],rest=[home[0],home[1]+(lifted?16:0)];
   const s=br.left+br.width/2>=ar.left+ar.width/2?1:-1;
   // runs of the source, bottom first; the top run shrinks by k while pouring
   const runs=[];for(const ch of before){if(runs.length&&runs[runs.length-1][0]==ch)runs[runs.length-1][1]++;else runs.push([ch,1])}
-  const n0=before.length,V0=g.vol(n0),V1=g.vol(n0-k);
-  const A0=tipAngle(g,V0,s),A1=Math.max(A0,tipAngle(g,V1,s));
-  const lipL=[s*g.tw/2,-g.Ht];
-  const tx=br.left-cr.left+br.width/2,ty=br.top-cr.top;
-  const P=[tx-s*2,ty-Math.max(10,g.tw*.3)];
-  const Tfor=(lip,A)=>{const q=rot([lipL],A)[0];return[lip[0]-q[0],lip[1]-q[1]]};
-  const homeLip=[home[0]+lipL[0],home[1]+lipL[1]];
-  a.style.visibility='hidden';
-  // 1: glide over the target and tip until the water reaches the lip
-  await frames(M.slow,t=>{const e=ease(t),lip=[homeLip[0]+(P[0]-homeLip[0])*e,homeLip[1]+(P[1]-homeLip[1])*e],A=s*A0*e;drawTube(x,g,Tfor(lip,A),A,runs,n0,null)});
-  window.forgeSound?.play('hell');
-  // 2: pour; the target fills in step with the stream
-  const dst=b.firstChild,ms=k>1?M.slow:M.base,uh=g.uh,bl=br.bottom-cr.top-5,lv0=b.firstChild.children.length;
-  dst.querySelectorAll('.top').forEach(q=>q.classList.remove('top'));
-  for(let n=0;n<k;n++)dst.insertAdjacentHTML('beforeend',unitHTML(c,n==k-1,true));
-  const add=[...dst.querySelectorAll('.z')];add.forEach(q=>q.style.transitionDuration=ms+'ms');dst.offsetWidth;add.forEach(q=>q.classList.remove('z'));
-  const sw=Math.max(3,g.tw*.12);
-  await frames(ms,t=>{const e=ease(t),A=s*(A0+(A1-A0)*e),r=runs.map(q=>q.slice());r[r.length-1][1]-=k*e;
-    const surf=bl-(lv0+k*e)*uh,y0=P[1]+(t>.75?(t-.75)/.25*(surf-P[1]):0),y1=P[1]+Math.min(1,t/.2)*(surf-P[1]);
-    drawTube(x,g,Tfor(P,A),A,r,n0-k*e,{c,x:P[0]+s*1,y0,y1,w:sw})});
-  // 3: back to its place, upright
+  const n0=before.length,A0=tipAngle(g,g.vol(n0),s),A1=Math.max(A0,tipAngle(g,g.vol(n0-k),s));
+  const lipL=[s*g.tw/2,-g.Ht],Tfor=(lip,A)=>{const q=rot([lipL],A)[0];return[lip[0]-q[0],lip[1]-q[1]]};
+  const tx=br.left-cr.left+br.width/2,ty=br.top-cr.top,P=[tx-s*2,ty-Math.max(10,g.tw*.3)];
+  const homeLip=[home[0]+lipL[0],home[1]+lipL[1]],restLip=[rest[0]+lipL[0],rest[1]+lipL[1]];
+  const ms=k>1?M.slow:M.base,t1=M.slow,t2=t1+ms,t3=t2+M.base;
+  const lv0=T.t[j].length-k,bl=br.bottom-cr.top-5,sw=Math.max(3,g.tw*.12);
   const after=runs.map(q=>q.slice());after[after.length-1][1]-=k;
-  const restLip=[rest[0]+lipL[0],rest[1]+lipL[1]];
-  await frames(M.base,t=>{const e=ease(t),lip=[P[0]+(restLip[0]-P[0])*e,P[1]+(restLip[1]-P[1])*e],A=s*A1*(1-e);drawTube(x,g,Tfor(lip,A),A,after,n0-k,null)});
-  add.forEach(q=>q.style.transitionDuration='');
-  a.style.transition='none';a.classList.remove('sel');a.offsetWidth;a.style.transition='';
+  // the target: the new water rises with CSS while the stream runs
+  const dst=b.firstChild;dst.innerHTML=T.t[j].split('').map((ch,n)=>unitHTML(ch,n==T.t[j].length-1,n>=lv0)).join('');
+  const add=[...dst.querySelectorAll('.z')];add.forEach(q=>{q.style.transitionDuration=ms+'ms';q.style.transitionDelay=t1+'ms'});dst.offsetWidth;add.forEach(q=>q.classList.remove('z'));
+  a.classList.add('fly');
+  let raf=0,sound=false;const t0=performance.now();
+  const f={i,j,stop(){if(!flights.has(f))return;flights.delete(f);cancelAnimationFrame(raf);cv.remove();a.classList.remove('fly');renderTube(j)}};
+  flights.add(f);
+  const step=()=>{
+    const t=performance.now()-t0;
+    if(t<t1){const e=ease(t/t1),lip=[homeLip[0]+(P[0]-homeLip[0])*e,homeLip[1]+(P[1]-homeLip[1])*e],A=s*A0*e;drawTube(x,g,Tfor(lip,A),A,runs,n0,null)}
+    else if(t<t2){
+      if(!sound){sound=true;window.forgeSound?.play('hell')}
+      const u=(t-t1)/ms,e=ease(u),A=s*(A0+(A1-A0)*e),rr=runs.map(q=>q.slice());rr[rr.length-1][1]-=k*e;
+      const surf=bl-(lv0+k*e)*g.uh,y0=P[1]+(u>.75?(u-.75)/.25*(surf-P[1]):0),y1=P[1]+Math.min(1,u/.2)*(surf-P[1]);
+      drawTube(x,g,Tfor(P,A),A,rr,n0-k*e,{c,x:P[0]+s,y0,y1,w:sw});
+    }
+    else if(t<t3){const e=ease((t-t2)/M.base),lip=[P[0]+(restLip[0]-P[0])*e,P[1]+(restLip[1]-P[1])*e],A=s*A1*(1-e);drawTube(x,g,Tfor(lip,A),A,after,n0-k,null)}
+    else{f.stop();return}
+    raf=requestAnimationFrame(step);
+  };
+  step();
+  return t3;
 }
-async function pour(i,j){
-  busy=true;msg('');
+function pour(i,j){
+  msg('');land(i);land(j);
   const before=T.t[i],c=before[before.length-1],k=Math.min(X.run(before),T.cap-T.t[j].length);
   T.hist.push(T.t.slice());if(T.hist.length>200)T.hist.shift();
   T.t=X.pour(T.t,[i,j,k]);T.moves++;sel=-1;
-  const a=els[i],b=els[j];
-  if(!reduced.matches){try{await animatePour(a,b,before,k,c)}catch(e){console.error(e)}}
-  a.classList.remove('sel');
-  render();a.style.visibility='';if(cv){cv.style.display='none'}buzz(10);
+  const a=els[i],lifted=a.classList.contains('sel'),ar=a.getBoundingClientRect();
+  a.style.transition='none';a.classList.remove('sel');a.offsetWidth;a.style.transition='';
+  renderTube(i);
+  let dur=0;
+  if(reduced.matches)renderTube(j);else{try{dur=fly(i,j,before,k,c,ar,lifted)}catch(e){console.error(e);land(i);renderTube(j)}}
+  hud();buzz(10);
   if(T.t[j].length==T.cap&&X.uni(T.t[j])){buzz([12,40,18],'ferdig');msg('Et rør er ferdig.')}
-  if(X.won(T.t,T.cap)){T.done=true;if(dag)forgeDag.done('water',dag,T.moves+' trekk');solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(()=>window.forgeSound?.play('vinn'),M.slow);setTimeout(winCard,M.slow);return}
+  if(X.won(T.t,T.cap)){T.done=true;if(dag)forgeDag.done('water',dag,T.moves+' trekk');solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();setTimeout(()=>window.forgeSound?.play('vinn'),dur+M.slow);setTimeout(winCard,dur+M.slow);return}
   if(!X.moves(T.t,T.cap,false).length)msg('Ingen trekk igjen. Angre, ta et ekstra rør eller start igjen.');
-  save();busy=false;
+  save();
 }
-$('wtUndo').onclick=()=>{if(busy||!T.hist.length||T.done)return;T.t=T.hist.pop();sel=-1;clearTip();
+$('wtUndo').onclick=()=>{landAll();if(busy||!T.hist.length||T.done)return;T.t=T.hist.pop();sel=-1;clearTip();
   // an undo after the extra tube came keeps it (the extra stays empty in older states)
   while(T.t.length<els.length)T.t.push('');
   render();save();buzz(6);msg('')};
-$('wtAdd').onclick=()=>{if(busy||T.extra||T.done)return;T.extra=true;T.t.push('');T.hist=T.hist.map(h=>h.concat(''));sel=-1;clearTip();build();save();buzz(10);msg('Et ekstra tomt rør.')};
-$('wtReset').onclick=()=>{if(busy)return;T.t=T.start.slice();T.hist=[];T.extra=false;T.moves=0;sel=-1;clearTip();build();save();buzz(10);msg('Samme brett fra start.')};
-$('wtHint').onclick=()=>{
+$('wtAdd').onclick=()=>{landAll();if(busy||T.extra||T.done)return;T.extra=true;T.t.push('');T.hist=T.hist.map(h=>h.concat(''));sel=-1;clearTip();build();save();buzz(10);msg('Et ekstra tomt rør.')};
+$('wtReset').onclick=()=>{landAll();if(busy)return;T.t=T.start.slice();T.hist=[];T.extra=false;T.moves=0;sel=-1;clearTip();build();save();buzz(10);msg('Samme brett fra start.')};
+$('wtHint').onclick=()=>{landAll();
   if(busy||!T||T.done)return;clearTip();
   if(sel>=0){els[sel].classList.remove('sel');sel=-1}
   T.hints++;save();
@@ -14338,7 +14342,7 @@ window.forgeWater={
     if(!T){T=load();if(!T){requestAnimationFrame(()=>fresh());return}}
     requestAnimationFrame(()=>{build();if(T.done)winCard()});
   },
-  hide(){clearTip();if(sel>=0){sel=-1}closeOv()},
+  hide(){landAll();clearTip();if(sel>=0){sel=-1}closeOv()},
   stat(){const n=Object.values(solved).reduce((a,b)=>a+b,0);return n?'Løst: '+n:''},
 };
 }
