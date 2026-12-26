@@ -1027,35 +1027,6 @@ body:not([data-view=hammer])>#hm{display:none}
 .hmgrid b{display:block;color:var(--ink);font-weight:600}
 .tile .pic.hmpic{background:#0c0c0c}
 
-/* ---- ForgePairs (put the halves together) ---- */
-body:not([data-view=pairs])>#pr{display:none}
-#pr{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
-#pr>*{width:var(--pw)}
-#pr header{gap:8px}
-#pr h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
-#pr h1.home b{letter-spacing:.04em}
-#pr h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
-.prbar{align-items:baseline}
-
-#prLvl{color:var(--ember);font-weight:600}
-.prq{margin-left:auto;font-size:13px;color:var(--mute)}
-.prq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
-.prstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
-.prstage canvas{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;pointer-events:none}
-.prmsg{margin:0;height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
-.prmsg.off{opacity:0}
-#pr .bottom{flex:none;min-height:0;display:grid;gap:8px}
-.prtools{grid-template-columns:repeat(3,minmax(0,1fr))}
-.prtools button:disabled{opacity:.35}
-#prHint{background:transparent;border-color:var(--ember);color:var(--ember)}
-#prMix.now{border-color:var(--ember);background:#33260a}
-.prstars{display:flex;gap:4px;margin:0 0 12px}
-.prstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
-.prstars svg.on{fill:var(--ember)}
-#prEndOv .row button:not([data-home]){flex-basis:70px}
-.tile .pic.prpic{background:#0c0c0c}
-/* ---- /ForgePairs ---- */
-
 /* ---- ForgeFloor (cast the floor in loops against other smiths) ---- */
 body:not([data-view=floor])>#ff{display:none}
 #ff{--pw:min(calc(100vw - 16px),900px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1297,6 +1268,49 @@ body:not([data-view=chain])>#fc{display:none}
 .fcgrid em svg{width:14px;height:14px;fill:var(--ember)}
 .tile .pic.fcpic{background:#0c0c0c}
 /* ---- /ForgeChain ---- */
+
+/* ---- ForgePairs (put the halves together) ---- */
+body:not([data-view=pairs])>#pr{display:none}
+#pr{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#pr>*{width:var(--pw)}
+#pr header{gap:8px}
+#pr h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#pr h1.home b{letter-spacing:.04em}
+#pr h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.prbar{align-items:baseline}
+
+#prLvl{color:var(--ember);font-weight:600}
+.prq{margin-left:auto;font-size:13px;color:var(--mute)}
+.prq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
+.prstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.prstage canvas{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;pointer-events:none}
+.prmsg{margin:0;height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
+.prmsg.off{opacity:0}
+#pr .bottom{flex:none;min-height:0;display:grid;gap:8px}
+.prtools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.prtools button:disabled{opacity:.35}
+#prHint{background:transparent;border-color:var(--ember);color:var(--ember)}
+#prMix.now{border-color:var(--ember);background:#33260a}
+.prstars{display:flex;gap:4px;margin:0 0 12px}
+.prstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
+.prstars svg.on{fill:var(--ember)}
+#prEndOv .row button:not([data-home]){flex-basis:70px}
+.tile .pic.prpic{background:#0c0c0c}
+#prWallBtn{margin:0 -8px}
+.card.prwall{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
+.prwall p b{color:var(--ember)}
+.prscroll{overflow:auto;overscroll-behavior:contain;min-height:0;margin:0 0 14px}
+.prgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.prgrid div{position:relative;display:grid;justify-items:center;align-content:center;gap:4px;min-height:86px;padding:8px 2px;border-radius:12px;background:#ECE6D8;color:#1a1a1a;font-size:11px;line-height:1.2}
+.prgrid div.off{background:#101010;color:var(--mute)}
+.prgrid canvas{width:46px;height:46px}
+.prgrid i{font:800 24px/1 "Big Shoulders Display",sans-serif}
+.prgrid em{position:absolute;top:4px;right:6px;font:800 14px/1 "Big Shoulders Display",sans-serif;color:#6b5a2c}
+.prup{display:flex;align-items:center;gap:12px;margin:0 0 14px;padding:8px;border-radius:12px;background:#ECE6D8;color:#1a1a1a;font-size:13px;line-height:1.35}
+.prup[hidden]{display:none}
+.prup canvas{width:48px;height:48px;flex:none}
+.prup b{display:block;font-size:14px}
+/* ---- /ForgePairs ---- */
 
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
 body:not([data-view=water])>#wt{display:none}
@@ -1546,7 +1560,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic fcpic" id="picChain"></span>
       <span><h2>Forge<b>Chain</b></h2><p>Trekk kjettingene ut i riktig rekkefølge.</p><span class="st" id="stChain"></span></span>
     </button>
-    <button type="button" class="tile" data-go="pairs" data-v="1.94" data-kat="hjerne">
+    <button type="button" class="tile" data-go="pairs" data-v="1.126" data-kat="hjerne">
       <span class="pic prpic" id="picPairs"></span>
       <span><h2>Forge<b>Pairs</b></h2><p>Finn to halvdeler i haugen, og sett dem sammen.</p><span class="st" id="stPairs"></span></span>
     </button>
@@ -1583,7 +1597,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.125 · 26.12.2026 04:23</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.126 · 26.12.2026 04:24</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -2384,59 +2398,6 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 
-<!-- ForgePairs -->
-<section id="pr" aria-label="ForgePairs">
-  <header>
-    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Pairs</b></span></h1>
-    <span class="t" id="prTime">0:00</span>
-    <button type="button" class="gear" id="prSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
-  </header>
-  <div class="fpbar prbar"><span id="prLvl"></span><span class="prq">Par igjen<b id="prN">0</b></span></div>
-  <div class="prstage" id="prStage" aria-label="Haugen"><canvas id="prCv"></canvas></div>
-  <div class="bottom">
-    <p class="prmsg off" id="prMsg" aria-live="polite"></p>
-    <div class="tools prtools">
-      <button type="button" id="prUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
-      <button type="button" id="prMix"><svg viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 3-1.200 4-2.800M13.500 9.800c1-1.600 2.300-2.800 4-2.800H21"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Bland</button>
-      <button type="button" id="prHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
-    </div>
-  </div>
-</section>
-
-<div class="ov" id="prSetOv" data-hjelp="pairs" hidden>
-  <div class="card">
-    <h2>Innstillinger</h2>
-    <label class="set" for="prVib">Vibrasjon<input type="checkbox" class="sw" id="prVib" checked></label>
-    <div class="set stl">Vanskelighetsgrad</div>
-    <input type="range" id="prLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
-    <div class="ticks" id="prTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
-    <div class="row">
-      <button type="button" id="prNewBtn">Ny haug</button>
-      <button type="button" class="pri" id="prSetDone">Ferdig</button>
-    </div>
-  </div>
-</div>
-
-<div class="ov" id="prEndOv" hidden>
-  <div class="card">
-    <h2 class="won" id="prEndTitle"></h2>
-    <p id="prEndText"></p>
-    <div class="prstars" id="prStars" role="img"></div>
-    <div class="big" id="prEndStats"></div>
-    <div class="endlvl" id="prLvlBox">
-      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
-      <input type="range" id="prEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
-      <div class="ticks" id="prEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
-    </div>
-    <div class="row">
-      <button type="button" data-home>Meny</button>
-      <button type="button" id="prAgain">Igjen</button>
-      <button type="button" class="pri" id="prNext">Neste</button>
-    </div>
-  </div>
-</div>
-<!-- /ForgePairs -->
-
 <!-- ForgeFloor -->
 <section id="ff" aria-label="ForgeFloor">
   <header>
@@ -2675,6 +2636,70 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 <!-- /ForgeChain -->
+
+<!-- ForgePairs -->
+<section id="pr" aria-label="ForgePairs">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Pairs</b></span></h1>
+    <span class="t" id="prTime">0:00</span>
+    <button type="button" class="gear" id="prWallBtn" aria-label="Hylla med tingene dine"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <button type="button" class="gear" id="prSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar prbar"><span id="prLvl"></span><span class="prq">Par igjen<b id="prN">0</b></span></div>
+  <div class="prstage" id="prStage" aria-label="Haugen"><canvas id="prCv"></canvas></div>
+  <div class="bottom">
+    <p class="prmsg off" id="prMsg" aria-live="polite"></p>
+    <div class="tools prtools">
+      <button type="button" id="prUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
+      <button type="button" id="prMix"><svg viewBox="0 0 24 24"><path d="M3 7h3.500c5 0 6 10 11 10H21M3 17h3.500c1.700 0 3-1.200 4-2.800M13.500 9.800c1-1.600 2.300-2.800 4-2.800H21"/><path d="M18 4l3 3-3 3M18 14l3 3-3 3"/></svg>Bland</button>
+      <button type="button" id="prHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="prSetOv" data-hjelp="pairs" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="prVib">Vibrasjon<input type="checkbox" class="sw" id="prVib" checked></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="prLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="prTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="prNewBtn">Ny haug</button>
+      <button type="button" class="pri" id="prSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="prEndOv" hidden>
+  <div class="card">
+    <h2 class="won" id="prEndTitle"></h2>
+    <p id="prEndText"></p>
+    <div class="prstars" id="prStars" role="img"></div>
+    <div class="big" id="prEndStats"></div>
+    <div class="prup" id="prUp" hidden></div>
+    <div class="endlvl" id="prLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="prEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="prEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" id="prAgain">Igjen</button>
+      <button type="button" class="pri" id="prNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="prWallSetOv" hidden>
+  <div class="card prwall">
+    <h2>Hylla</h2>
+    <p id="prWallText"></p>
+    <div class="prscroll"><div class="prgrid" id="prGrid"></div></div>
+    <div class="row"><button type="button" class="pri" id="prWallDone">Ferdig</button></div>
+  </div>
+</div>
+<!-- /ForgePairs -->
 
 <section id="wt" aria-label="ForgeWater">
   <header>
@@ -10071,267 +10096,6 @@ window.forgeHammer={
 }
 </script>
 <script>
-// ---- ForgePairs: the pile of halves, making one that can be solved (no drawing here, runs in node too) ----
-// Every tile is half of a thing. The left half has its broken edge to the right, the right half to the left.
-// A half is loose when nothing lies on it and nothing lies against its broken edge. Two loose halves of one thing make it whole.
-// Places are in half tiles: a tile covers 2 x 2, z is the layer.
-const FPC=(()=>{
-const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const LEVELS=[
-  {n:'Lett',w:5,h:5,z:2,kinds:10,same:1},
-  {n:'Middels',w:6,h:7,z:3,kinds:16,same:2},
-  {n:'Vanskelig',w:7,h:8,z:4,kinds:20,same:2},
-  {n:'Ekspert',w:7,h:9,z:5,kinds:24,same:3},
-];
-function layout(L,R){
-  const at=[];let under=null;
-  for(let z=0;z<L.z;z++){
-    const w=L.w-z,h=L.h-z,m=new Set();if(w<1||h<1)break;
-    const cut=R()*3|0,hole=R();
-    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
-      const a=Math.min(i,w-1-i),b=Math.min(j,h-1-j); // the same in all four corners
-      let ok=true;
-      if(cut==1&&a+b<1)ok=false;if(cut==2&&a==0&&b%2==0&&w>3)ok=false;
-      if(z&&(a+b<z*.5+hole*1.5||(hole>.7&&a==Math.floor((w-1)/2)&&b%2)))ok=false;
-      if(ok&&z){const x=2*i+z,y=2*j+z;for(const[p,q]of[[-1,-1],[1,-1],[-1,1],[1,1]])if(!under.has((x+p)+','+(y+q)))ok=false}
-      if(ok)m.add((2*i+z)+','+(2*j+z));
-    }
-    for(const k of m){const[x,y]=k.split(',').map(Number);at.push({x,y,z})}
-    under=m;if(!m.size)break;
-  }
-  return at;
-}
-const covers=(a,b)=>a.z==b.z+1&&Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2;
-const beside=(t,o,s)=>o.z==t.z&&Math.abs(o.y-t.y)<2&&o.x-t.x==2*s; // s 1 right, -1 left
-const open=(L,t,s)=>!L.some(o=>o!=t&&(covers(o,t)||beside(t,o,s)));
-const fits=(a,b)=>a.k==b.k&&a.s!=b.s; // s 0 left half, 1 right half
-// its own other half right beside it is not in the way
-const loose=(L,t)=>{const s=t.s?-1:1;return!L.some(o=>o!=t&&(covers(o,t)||(beside(t,o,s)&&!(fits(o,t)&&o.y==t.y))))};
-// give the places halves so that the whole pile can be cleared: take pairs away from a full pile, and remember them
-function deal(at,kinds,R){
-  for(let t=0;t<80;t++){
-    let L=at.slice();const list=[];
-    while(L.length){
-      const r=L.filter(q=>open(L,q,1)),l=L.filter(q=>open(L,q,-1));if(!r.length||!l.length)break;
-      // high tiles first, so the pile does not end as one tower
-      const pick=(A,not)=>{const B=A.filter(q=>q!=not);if(!B.length)return null;const top=Math.max(...B.map(q=>q.z));const C=R()<.72?B.filter(q=>q.z>=top-1):B;return C[R()*C.length|0]};
-      let a=null,b=null;for(let k=0;k<20&&!(a&&b);k++){a=pick(r);b=pick(l,a)}
-      if(!a||!b)break;list.push([a,b]);L=L.filter(q=>q!=a&&q!=b);
-    }
-    if(L.length)continue;
-    return list.map(([a,b],i)=>[{...a,s:0,k:kinds[i]},{...b,s:1,k:kinds[i]}]);
-  }
-  return null;
-}
-const mix=(A,R)=>{A=A.slice();for(let i=A.length-1;i>0;i--){const j=R()*(i+1)|0;[A[i],A[j]]=[A[j],A[i]]}return A};
-function make(lv,seed,all=24){
-  const L=LEVELS[lv],R=rng(seed);
-  for(let t=0;t<60;t++){
-    let at=layout(L,R);if(at.length%2){const top=Math.max(...at.map(q=>q.z)),c=at.filter(q=>q.z==top);at=at.filter(q=>q!=c[c.length/2|0])}
-    const n=at.length/2,want=[[9,14],[20,32],[34,50],[50,70]][lv];if(n<want[0]||n>want[1])continue;
-    const set=mix([...Array(all).keys()],R).slice(0,L.kinds),ks=[];while(ks.length<n)ks.push(...mix(set,R));
-    const P=deal(at,mix(ks.slice(0,n),R),R);if(!P)continue;
-    let id=1;return{lv,w:L.w*2,h:L.h*2,z:Math.max(...at.map(q=>q.z))+1,L:P.flat().map(q=>({...q,id:id++})),pairs:n};
-  }
-  return null;
-}
-function moves(L){const f=L.filter(t=>loose(L,t)),o=[];for(const a of f)if(!a.s)for(const b of f)if(b.s&&fits(a,b))o.push([a,b]);return o}
-// is there a way to the end? depth first, with a limit; undefined when it gives up
-function solve(L,limit=1500){
-  const seen=new Set();let n=0,gave=false;
-  const go=L=>{if(!L.length)return[];if(++n>limit){gave=true;return null}const k=L.map(t=>t.id).join();if(seen.has(k))return null;seen.add(k);
-    const m=moves(L);
-    // the last two halves of a thing can always go at once
-    const safe=m.find(([a])=>L.filter(t=>t.k==a.k).length==2);
-    for(const[a,b]of safe?[safe]:m.sort((p,q)=>q[0].z+q[1].z-p[0].z-p[1].z)){const s=go(L.filter(t=>t!=a&&t!=b));if(s)return[[a.id,b.id],...s];if(gave)return null}return null};
-  const s=go(L);return s||(gave?undefined:null);
-}
-// deal the halves that are left once more, on the same places
-function again(L,seed){const R=rng(seed),ks=mix(L.filter(t=>!t.s).map(t=>t.k),R),P=deal(L.map(({x,y,z})=>({x,y,z})),ks,R);if(!P)return null;let id=1+Math.max(...L.map(t=>t.id));return P.flat().map(q=>({...q,id:id++}))}
-return{LEVELS,make,moves,solve,again,loose,open,covers,fits,rng};
-})();
-// ---- things to put together: [fill, path, line colour, line width] in a box of 48, broken down the middle ----
-const FPI=[
-['Ambolt',[['#3d444c','M3 13h9V9h33v9c-6 1-11 4-13 8v6l8 4v5H12v-5l8-4v-6C10 25 5 20 3 13z'],['#6f7a86','M12 9h33v4H12z']]],
-['Hammer',[['#a86a35','M21 18h6v27h-6z'],['#8a5427','M24 18h3v27h-3z'],['#59636e','M6 5h28l8 7v8H6z'],['#8a96a3','M6 5h28l5 4H6z']]],
-['Sverd',[['#c9d2da','M24 1l8 8v22H16V9z'],['#97a3ae','M24 1l8 8v22h-8z'],['#e0a020','M6 30h36v6H6z'],['#7a4a22','M20 36h8v6h-8z'],['#e0a020','M17 41h14v5H17z']]],
-['Skjold',[['#b9402f','M24 3c6 4 12 5 18 5 0 18-5 30-18 37C11 38 6 26 6 8c6 0 12-1 18-5z'],['#e8e2d4','M20 6h8v35l-4 4-4-4z'],['#e8e2d4','M6 18h36v8H7z'],['#e0a020','M24 15a7 7 0 1 0 .1 0z']]],
-['Nøkkel',[['#e0a020','M24 3a11 11 0 1 0 .1 0zM24 9a5 5 0 1 1-.1 0z'],['#e0a020','M21 24h6v21h-6z'],['#b87d0c','M27 32h9v5h-9zM27 40h12v5H27z'],['#e0a020','M12 40h9v5h-9z']]],
-['Hengelås',[[null,'M14 22v-6a10 10 0 0 1 20 0v6','#8a96a3',5],['#e0a020','M7 21h34v23H7z'],['#b87d0c','M24 21h17v23H24z'],['#3a2a08','M24 27a4 4 0 0 1 2 7l1 6h-6l1-6a4 4 0 0 1 2-7z']]],
-['Hestesko',[[null,'M12 42C4 26 8 8 24 8s20 18 12 34','#7a8591',8],['#2f353b','M9 20h3v3H9zM12 12h3v3h-3zM33 12h3v3h-3zM36 20h3v3h-3zM10 30h3v3h-3zM35 30h3v3h-3z']]],
-['Klokke',[['#e0a020','M24 5c10 0 13 9 13 18 0 7 2 10 6 13H5c4-3 6-6 6-13 0-9 3-18 13-18z'],['#b87d0c','M24 5c10 0 13 9 13 18 0 7 2 10 6 13H24z'],['#8a5a08','M24 34a5.500 5.500 0 1 0 .1 0z'],['#8a5a08','M20 2h8v5h-8z']]],
-['Lykt',[[null,'M16 11a8 8 0 0 1 16 0','#59636e',3],['#59636e','M12 11h24v5H12zM10 40h28v5H10z'],['#ffd873','M13 16h22v24H13z'],['#f07c22','M24 20c6 7 6 9 6 12a6 6 0 0 1-12 0c0-3 0-5 6-12z'],['#59636e','M12 16h3v24h-3zM33 16h3v24h-3z']]],
-['Krone',[['#e0a020','M4 12l10 12L24 6l10 18 10-12-4 28H8z'],['#b9402f','M24 27a4 4 0 1 0 .1 0z'],['#3c5fcb','M13 29a3 3 0 1 0 .1 0zM35 29a3 3 0 1 0 .1 0z'],['#b87d0c','M8 38h32v5H8z']]],
-['Tannhjul',[[null,'M24 4v40M4 24h40M10 10l28 28M38 10 10 38','#6a7580',8],['#6a7580','M24 9a15 15 0 1 0 .1 0z'],['#e9e4d8','M24 17a7 7 0 1 0 .1 0z']]],
-['Øks',[['#a86a35','M21 6h6v40h-6z'],['#c9d2da','M27 8c8 0 14-2 17-5 2 8 2 16 0 24-3-4-9-6-17-6z'],['#59636e','M8 10h19v10H8z']]],
-['Magnet',[[null,'M12 40V22a12 12 0 0 1 24 0v18','#c43b30',10],['#d8dde2','M7 34h10v10H7zM31 34h10v10H31z']]],
-['Kaffekopp',[[null,'M35 20h3a6 6 0 0 1 0 13h-4','#2f7f8f',4],['#2f7f8f','M6 14h30v17c0 8-4 11-9 11H15c-5 0-9-3-9-11z'],['#5a3318','M8 14h26v4H8z'],[null,'M15 9c-3-3 3-4 0-7M26 9c-3-3 3-4 0-7','#9aa4ae',2.5]]],
-['Ring',[[null,'M24 20a12 12 0 1 0 .1 0z','#e0a020',5],['#53b9d6','M15 5h18l5 6-14 13L10 11z'],['#a8e4f2','M15 5h9l-5 6h-9zM24 5h9l5 6h-9z']]],
-['Timeglass',[['#8a5427','M8 3h32v5H8zM8 40h32v5H8z'],['#cfe6ee','M12 8h24c0 9-8 12-8 16s8 7 8 16H12c0-9 8-12 8-16s-8-7-8-16z'],['#e0a020','M15 14h18c-2 5-8 7-9 11-1-4-7-6-9-11zM14 40c1-6 8-7 10-10 2 3 9 4 10 10z']]],
-['Hjelm',[['#7a8591','M7 30C7 12 14 5 24 5s17 7 17 25v5H7z'],['#59636e','M24 5c10 0 17 7 17 25v5H24z'],['#e0a020','M5 28h38v6H5z'],['#e0a020','M21 5h6v39h-6z'],['#59636e','M9 34h8v9l-6-3zM39 34h-8v9l6-3z']]],
-['Skive',[['#7d231b','M24 3a21 21 0 1 0 .1 0z'],['#c43b30','M24 5a19 19 0 1 0 .1 0z'],['#e8e2d4','M24 12a12 12 0 1 0 .1 0z'],['#c43b30','M24 17a7 7 0 1 0 .1 0z'],['#e0a020','M24 21a3 3 0 1 0 .1 0z']]],
-['Saks',[[null,'M16 32 34 4M32 32 14 4','#9aa4ae',5],[null,'M13 32a6 6 0 1 0 .1 0zM35 32a6 6 0 1 0 .1 0z','#c43b30',4]]],
-['Kjele',[[null,'M10 18C10 2 38 2 38 18','#59636e',3],['#3d444c','M4 18h40v4h-2c0 14-7 21-18 21S6 36 6 22H4z'],['#79b648','M9 18c2-4 6-1 8-3s5-3 8 0 5-2 8 0 4 0 6 3z'],['#59636e','M12 43l-3 4M36 43l3 4','#59636e',3]]],
-['Anker',[[null,'M24 13v30M14 19h20M6 29c2 10 9 14 18 14s16-4 18-14','#3c5fcb',5],[null,'M24 3a5 5 0 1 0 .1 0z','#3c5fcb',4],['#3c5fcb','M2 32l5-9 6 8zM46 32l-5-9-6 8z']]],
-['Vekt',[['#8a5427','M22 6h4v34h-4zM12 40h24v5H12z'],[null,'M7 11h34','#e0a020',4],[null,'M9 12 3 28M9 12l7 16M39 12l-7 16M39 12l6 16','#7a8591',1.6],['#e0a020','M2 28h15c0 5-3 8-7.500 8S2 33 2 28zM31 28h15c0 5-3 8-7.500 8S31 33 31 28z']]],
-['Flamme',[['#e2502a','M24 2c3 9 15 14 15 28a15 15 0 0 1-30 0c0-7 4-10 6-15 2 3 3 4 4 6 4-5 5-11 5-19z'],['#f7a02c','M24 20c2 5 8 8 8 15a8 8 0 0 1-16 0c0-6 6-8 8-15z'],['#ffe28a','M24 32c1 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z']]],
-['Trillebår',[['#4f9a5f','M4 14h34l-6 18H14z'],['#3b7a49','M24 14h14l-6 18h-8z'],[null,'M32 24l13-8M16 32l-3 9M29 32l3 9','#8a5427',3.5],['#3d444c','M10 32a7 7 0 1 0 .1 0z'],['#c9d2da','M10 36a3 3 0 1 0 .1 0z']]],
-];
-// ---- ForgePairs: the view ----
-// Glue: window.forgePairs {show,hide,stat}; keys forgepairs.v1 (round), .lvl, .done {level:{n,best ms}}; shared forgeduko.vib and forgegames.sound
-if(document.getElementById('pr')){
-const $=id=>document.getElementById(id),X=FPC,TAU=Math.PI*2;
-const M=window.MOTION||{fast:120,base:200,slow:300};
-const calm=matchMedia('(prefers-reduced-motion: reduce)');
-const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
-const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-window.forgeHelp?.add('pairs',['forgepairs.v1'],'Hver brikke er en halv ting. Sett halvdelene sammen til haugen er borte.',['Trykk på en halvdel, og så på den andre halvdelen av samme ting.','En brikke er løs når ingenting ligger oppå, og ingenting ligger mot bruddkanten.','Bruddkanten er den takkete siden. Mørke brikker sitter fast.','Fast? Angre, eller bland brikkene som er igjen.']);
-const LVN=X.LEVELS.map(l=>l.n);
-let ac=null,out=null;
-function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-18;out.ratio.value=6;out.connect(ac.destination)}return ac}catch(e){return null}}
-function tone(f,v,len,at=0,type='sine'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
-const NOTE=[0,2,4,7,9,12,14,16,19,21,24];
-const snd={up(){tone(520,.06,.08,0,'triangle')},no(){tone(180,.1,.1)},join(k){const f=392*2**(NOTE[Math.min(10,k)]/12);tone(1500,.05,.06,.26,'triangle');tone(f,.09,.45,.28);tone(f*2.01,.035,.3,.28)},mix(){for(let i=0;i<9;i++)tone(400+Math.random()*700,.04,.06,i*.03,'triangle')},win(){[0,4,7,12,16].forEach((n,i)=>tone(392*2**(n/12),.08,.7,i*.08))}};
-
-const stage=$('prStage'),cv=$('prCv'),cx=cv.getContext('2d');
-// S={lv,L:[tiles],pairs,wx,hy,z,hist:[[a,b]],ms,help,done}
-let S=null,W=0,H=0,P=1,tw=40,th=52,lift=5,ox=0,oy=0,raf=0,sel=0,tip=[],nudge=null,join=[],bornT=0,free=new Set(),dimT=new Map(),msgT=0,row=0,rowT=0,sprites=new Map(),mixT=0;
-let done={};try{done=JSON.parse(ls.get('forgepairs.done','{}'))||{}}catch(e){}
-const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgepairs.lvl',0)||0));
-const fmt=ms=>{const s=ms/1000|0;return(s/60|0)+':'+String(s%60).padStart(2,'0')};
-const save=()=>{if(S)ls.set('forgepairs.v1',JSON.stringify(S))};
-function load(){try{const s=JSON.parse(ls.get('forgepairs.v1','null'));if(s&&Array.isArray(s.L)&&Array.isArray(s.hist)&&LVN[s.lv]&&s.L.every(t=>FPI[t.k]))return s}catch(e){}return null}
-function fresh(lv){
-  if(lv==null)lv=getLv();const g=X.make(lv,Math.random()*1e9|0,FPI.length);
-  // the box round the pile, so an uneven pile still fills the screen
-  const x0=Math.min(...g.L.map(t=>t.x)),y0=Math.min(...g.L.map(t=>t.y));g.L.forEach(t=>{t.x-=x0;t.y-=y0});
-  S={lv,L:g.L,pairs:g.pairs,wx:Math.max(...g.L.map(t=>t.x))+2,hy:Math.max(...g.L.map(t=>t.y))+2,z:g.z,hist:[],ms:0,help:0,done:false};
-  begin();save();say('');
-}
-function begin(){sel=0;tip=[];nudge=null;join=[];row=0;dimT.clear();bornT=performance.now();$('prEndOv').hidden=$('prSetOv').hidden=true;resize();look();hud();wake()}
-function resize(){
-  const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;
-  const A=1.24;tw=Math.min(74,(W-14)/(S.wx/2+.13*S.z),(H-10)/(S.hy/2*A+.13*S.z));th=tw*A;lift=tw*.13;
-  ox=(W-S.wx/2*tw+(S.z-1)*lift*0)/2;oy=(H-S.hy/2*th+(S.z-2)*lift)/2;sprites.clear();
-}
-const px=t=>[ox+t.x/2*tw,oy+t.y/2*th-t.z*lift];
-function look(){const now=performance.now(),f=new Set(S.L.filter(t=>X.loose(S.L,t)).map(t=>t.id));for(const t of S.L)if(f.has(t.id)!=free.has(t.id))dimT.set(t.id,now);free=f}
-function say(t,stay){const m=$('prMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),3600)}
-function hud(){$('prLvl').textContent=LVN[S.lv];$('prN').textContent=S.L.length/2;$('prTime').textContent=fmt(S.ms);$('prUndo').disabled=!S.hist.length||S.done;$('prMix').disabled=$('prHint').disabled=S.done;$('prMix').classList.remove('now')}
-const ov=()=>window.forgeHelp?.isOpen()||!$('prSetOv').hidden||!$('prEndOv').hidden;
-const by=id=>S.L.find(t=>t.id==id);
-
-function tap(id){
-  if(!S||S.done)return;const t=by(id),now=performance.now();tip=[];
-  if(!t){sel=0;wake();return}
-  if(!free.has(id)){nudge={id,t:now};snd.no();buzz(14);const top=S.L.some(o=>X.covers(o,t));say(top?'Den ligger under en annen.':'Noe ligger mot bruddkanten.');wake();return}
-  if(sel==id){sel=0;snd.up();wake();return}
-  const a=sel&&by(sel);
-  if(a&&X.fits(a,t)){pair(a,t);return}
-  if(a&&a.k==t.k)say('To like sider. Finn den motsatte halvdelen.');
-  sel=id;snd.up();buzz(5);wake();
-}
-function pair(a,b){
-  const l=a.s?b:a,r=a.s?a:b,now=performance.now();S.hist.push([a,b]);if(S.hist.length>200)S.hist.shift();S.L=S.L.filter(t=>t!=a&&t!=b);sel=0;
-  const[x1,y1]=px(l),[x2,y2]=px(r);let mx=(x1+x2+tw)/2,my=(y1+y2)/2;mx=Math.max(tw+4,Math.min(W-tw-4,mx));
-  join.push({k:l.k,x1,y1,x2,y2,mx,my,t:now});row=now-rowT<5000?row+1:0;rowT=now;snd.join(row);buzz([6,240,16]);
-  look();hud();save();wake();
-  if(!S.L.length)win();
-  else if(!X.moves(S.L).length){say('Ingen halvdeler passer nå. Angre eller bland.',1);$('prMix').classList.add('now')}
-}
-$('prUndo').onclick=()=>{if(!S||S.done||!S.hist.length)return;S.L.push(...S.hist.pop());sel=0;tip=[];buzz(4);window.forgeSound?.play('tick');say('');look();hud();save();wake()};
-$('prMix').onclick=()=>{if(!S||S.done||S.L.length<2)return;const L=X.again(S.L,Math.random()*1e9|0);if(!L){say('De siste kan ikke blandes. Angre i stedet.');return}S.L=L;S.hist=[];S.help++;sel=0;tip=[];mixT=performance.now();snd.mix();buzz([8,30,8,30,8]);say('');look();hud();save();wake()};
-$('prHint').onclick=()=>{if(!S||S.done)return;buzz(4);const m=X.moves(S.L);if(!m.length){say('Ingen halvdeler passer nå. Angre eller bland.',1);$('prMix').classList.add('now');return}
-  const s=X.solve(S.L);S.help++;sel=0;
-  if(s===null){say('Haugen går ikke opp lenger. Angre eller bland.',1);$('prMix').classList.add('now');return}
-  tip=s?s[0]:m[0].map(t=>t.id);say(FPI[by(tip[0]).k][0]+'.');save();wake()};
-const stars=()=>S.help?S.help<3?2:1:3;
-const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
-function win(){S.done=true;const d=done[S.lv]=done[S.lv]||{n:0,b:0};S.rec=d.b&&S.ms<d.b;d.n++;d.b=d.b?Math.min(d.b,S.ms):S.ms;ls.set('forgepairs.done',JSON.stringify(done));save();hud();const me=S;setTimeout(()=>{if(S!=me)return;snd.win();buzz([12,30,12,30,30]);if(document.body.dataset.view=='pairs')endCard(true)},1000)}
-function endCard(anim){
-  const s=stars(),d=done[S.lv]||{n:1,b:S.ms};$('prEndTitle').textContent='Alt er helt igjen!';$('prEndText').textContent=`${S.pairs} ting satt sammen · ${LVN[S.lv]}`;
-  $('prStars').innerHTML=STAR.repeat(3);$('prStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('prStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
-  $('prEndStats').innerHTML=`<div>Tid<b>${fmt(S.ms)}</b></div><div>${S.rec?'Ny rekord':'Beste tid'}<b>${fmt(d.b)}</b></div><div>Hjelp<b>${S.help}</b></div>`;
-  $('prEndLvl').value=S.lv;$('prLvlBox').classList.add('rnd');ticks('prEndLvl','prEndTicks');$('prEndOv').hidden=false;
-}
-
-// ---------- drawing ----------
-const paths=FPI.map(([,p])=>p.map(([f,d,s,w])=>[f,new Path2D(d),s,w]));
-function icon(g,k){g.lineCap=g.lineJoin='round';for(const[f,d,s,w]of paths[k]){if(f){g.fillStyle=f;g.fill(d,'evenodd')}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke(d)}}}
-// a tile outline from 0,0 to w,h with the broken edge on the right (s 0) or the left (s 1); the two edges fit each other
-function edge(g,w,h,s){
-  const r=w*.13,z=w*.075,n=6,Q=i=>(i%2?1:-1)*z*(i==0||i==n?0:1);g.beginPath();
-  if(!s){g.moveTo(r,0);g.lineTo(w,0);for(let i=1;i<=n;i++)g.lineTo(w+Q(i),h*i/n);g.lineTo(r,h);g.arcTo(0,h,0,h-r,r);g.lineTo(0,r);g.arcTo(0,0,r,0,r)}
-  else{g.moveTo(w-r,0);g.lineTo(0,0);for(let i=1;i<=n;i++)g.lineTo(Q(i),h*i/n);g.lineTo(w-r,h);g.arcTo(w,h,w,h-r,r);g.lineTo(w,r);g.arcTo(w,0,w-r,0,r)}
-  g.closePath();
-}
-function tileOn(g,k,s,w,h,d,thick,hi){
-  const gap=w*.035;
-  g.save();if(thick){g.translate(1.5,thick+2);edge(g,w,h,s);g.fillStyle='#00000059';g.fill();g.translate(-1.5,-2);edge(g,w,h,s);g.fillStyle=hi?'#8a5c00':'#8d8674';g.fill();g.lineWidth=1;g.strokeStyle='#0d0d0d';g.stroke();g.translate(0,-thick)}
-  edge(g,w,h,s);g.fillStyle=hi?'#FFF3D2':'#ECE6D8';g.fill();g.save();g.clip();
-  const u=Math.min(w*.9,h*.46)/24;g.translate(s?0:w,h/2);g.scale(u,u);g.translate(-24,-24);icon(g,k);g.restore();
-  edge(g,w,h,s);if(d){g.fillStyle=`rgba(15,15,15,${d})`;g.fill()}
-  g.lineWidth=hi?w*.06:1;g.strokeStyle=hi?'#F9A800':'#0d0d0d';g.stroke();g.restore();
-}
-function sprite(k,s,hi,dark){const id=k*8+s*4+(hi?2:0)+(dark?1:0);let c=sprites.get(id);if(!c){c=document.createElement('canvas');const m=tw*.12;c.width=Math.ceil((tw+2*m)*P);c.height=Math.ceil((th+lift+2*m)*P);const g=c.getContext('2d');g.scale(P,P);g.translate(m,m);tileOn(g,k,s,tw-1,th-1,dark?.52:0,lift,hi);sprites.set(id,c)}return c}
-const ease=f=>1-(1-Math.max(0,Math.min(1,f)))**3;
-function draw(now){
-  raf=0;if(document.body.dataset.view!='pairs'||!S)return;let more=false;const g=cx,m=tw*.12;
-  g.setTransform(P,0,0,P,0,0);g.clearRect(0,0,W,H);
-  const put=(k,s,hi,dark,x,y,a=1)=>{g.globalAlpha=a;g.drawImage(sprite(k,s,hi,dark),x-m,y-m,tw+2*m,th+lift+2*m);g.globalAlpha=1};
-  const born=calm.matches?1:(now-bornT)/M.slow,mx=calm.matches?1:(now-mixT)/M.slow;if(born<1||mx<1)more=true;
-  const L=S.L.slice().sort((a,b)=>a.z-b.z||a.y-b.y||a.x-b.x);
-  for(const t of L){
-    let[x,y]=px(t);const on=t.id==sel||tip.includes(t.id);
-    if(nudge&&nudge.id==t.id){const f=(now-nudge.t)/M.base;if(f<1){x+=Math.sin(f*Math.PI*2)*tw*.05;more=true}else nudge=null}
-    const f=Math.min(1,(now-(dimT.get(t.id)??-1e9))/M.base),fr=free.has(t.id);if(f<1)more=true;
-    let al=1;if(born<1){const q=ease(born*1.6-t.z*.15);al=q;y-=(1-q)*tw*.25}
-    if(mx<1)al=Math.min(1,.2+mx);
-    if(on){y-=lift*.8;put(t.k,t.s,1,0,x,y,al);continue}
-    if(f<1&&al==1){put(t.k,t.s,0,fr,x,y);put(t.k,t.s,0,!fr,x,y,f)}else put(t.k,t.s,0,!fr,x,y,al);
-  }
-  // two halves on their way together; then the whole thing, a moment
-  join=join.filter(j=>now-j.t<900);
-  for(const j of join){const e=now-j.t,f=calm.matches?1:ease(e/M.slow),l=j.mx-tw,yl=j.y1+(j.my-j.y1)*f,yr=j.y2+(j.my-j.y2)*f;more=true;
-    if(e<M.slow){put(j.k,0,1,0,j.x1+(l-j.x1)*f,yl);put(j.k,1,1,0,j.x2+(j.mx-j.x2)*f,yr);continue}
-    const q=(e-M.slow)/M.base,a=e>700?Math.max(0,1-(e-700)/M.base):1;g.globalAlpha=a;
-    g.fillStyle='#8a5c00';g.beginPath();g.roundRect(l,j.my+lift,tw*2-1,th-1,tw*.13);g.fill();g.fillStyle='#FFF3D2';g.beginPath();g.roundRect(l,j.my,tw*2-1,th-1,tw*.13);g.fill();g.strokeStyle='#F9A800';g.lineWidth=tw*.06;g.stroke();
-    g.save();const u=Math.min(tw*.9,th*.46)/24;g.translate(j.mx-.5,j.my+th/2);g.scale(u,u);g.translate(-24,-24);icon(g,j.k);g.restore();
-    if(q<1&&!calm.matches){g.globalAlpha=(1-q)*a;g.fillStyle='#fff';g.beginPath();g.roundRect(l,j.my,tw*2-1,th-1,tw*.13);g.fill();g.strokeStyle='#F9A800';g.lineWidth=2;const o=q*tw*.4;g.beginPath();g.roundRect(l-o,j.my-o,tw*2+2*o,th+2*o,tw*.2+o);g.stroke()}
-    g.globalAlpha=1}
-  if(more)wake();
-}
-function wake(){if(!raf)raf=requestAnimationFrame(draw)}
-function pick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null;for(const t of S.L){const[a,c]=px(t);if(x>=a&&x<a+tw&&y>=c&&y<c+th+lift&&(!b||t.z>b.z||t.z==b.z&&t.y>b.y))b=t}return b?b.id:0}
-stage.addEventListener('pointerdown',e=>{if(!S||S.done||ov()||!e.isPrimary)return;audio();e.preventDefault();tap(pick(e))});
-
-// ---------- cards ----------
-function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
-$('prEndLvl').oninput=()=>{$('prLvlBox').classList.remove('rnd');ticks('prEndLvl','prEndTicks');buzz(4)};
-$('prLvlBox').querySelector('[data-rnd]').onclick=()=>{$('prLvlBox').classList.add('rnd');buzz(4)};
-$('prNext').onclick=()=>{const l=$('prLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('prEndLvl').value;ls.set('forgepairs.lvl',l);fresh(l)};
-$('prAgain').onclick=()=>{const L=S.hist.flat();if(L.length!=S.pairs*2){fresh(S.lv);return}S={...S,L,hist:[],ms:0,help:0,done:false};begin();save()};
-$('prSetBtn').onclick=()=>{$('prVib').checked=ls.get('forgeduko.vib','1')!=='0';$('prLvlIn').value=S?S.lv:getLv();ticks('prLvlIn','prTicks');$('prSetOv').hidden=false};
-$('prLvlIn').oninput=()=>{ticks('prLvlIn','prTicks');buzz(4)};
-$('prVib').onchange=()=>{const v=$('prVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
-$('prSetDone').onclick=()=>{const l=+$('prLvlIn').value;ls.set('forgepairs.lvl',l);$('prSetOv').hidden=true;if(S&&l!=S.lv)fresh(l)};
-$('prNewBtn').onclick=()=>{const l=+$('prLvlIn').value;ls.set('forgepairs.lvl',l);fresh(l)};
-addEventListener('keydown',e=>{if(document.body.dataset.view!='pairs')return;if(e.key=='Escape'){$('prSetOv').hidden=true;return}if(ov())return;if(e.key=='z'||e.key=='Backspace')$('prUndo').click();if(e.key=='h')$('prHint').click()});
-addEventListener('resize',()=>{if(document.body.dataset.view=='pairs'&&S){resize();wake()}});
-setInterval(()=>{if(document.body.dataset.view!='pairs'||document.hidden||ov()||!S||S.done)return;S.ms+=1000;$('prTime').textContent=fmt(S.ms);if(S.ms%10000==0)save()},1000);
-
-// ---------- menu picture: two halves of an anchor about to meet ----------
-{const pic=$('picPairs');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);const g=c.getContext('2d');g.scale(Z/100,Z/100);
-  g.save();g.translate(6,30);g.rotate(-.08);tileOn(g,20,0,38,48,0,5,0);g.restore();g.save();g.translate(56,24);g.rotate(.08);tileOn(g,20,1,38,48,0,5,0);g.restore()}}
-window.forgePairs={
-  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}begin();if(S.done)endCard();else if(S.L.length&&!X.moves(S.L).length)say('Ingen halvdeler passer nå. Angre eller bland.',1)})},
-  hide(){sel=0;tip=[];save();$('prSetOv').hidden=$('prEndOv').hidden=true},
-  stat(){const n=Object.values(done).reduce((a,b)=>a+b.n,0);return n?'Løst: '+n:''},
-  _s:()=>({S,tw,th,px,free}),
-};
-}
-</script>
-<script>
 // ---- ForgeFloor: the floor, the crucibles and the rules (no drawing here, runs in node too) ----
 // Every smith drives a crucible that leaves a glowing stream on the floor. Back on your own metal, the loop is cast:
 // everything inside it becomes yours, and a smith caught inside is knocked out. Cross somebody's stream to break it.
@@ -12199,6 +11963,318 @@ window.forgeChain={
   hide(){sel=tip=0;$('fcSetOv').hidden=$('fcEndOv').hidden=$('fcWallSetOv').hidden=true},
   stat(){const n=Object.values(done).reduce((a,b)=>a+b.n,0);const k=Object.keys(fig).length;return k?`${k} av ${X.SHAPES.length} figurer`:''},
   _s:()=>({S,u,ox,oy}),
+};
+}
+</script>
+<script>
+// ---- ForgePairs: the pile of halves, making one that can be solved (no drawing here, runs in node too) ----
+// Every tile is half of a thing. The left half has its broken edge to the right, the right half to the left.
+// A half is loose when nothing lies on it and nothing lies against its broken edge. Two loose halves of one thing make it whole.
+// Places are in half tiles: a tile covers 2 x 2, z is the layer.
+const FPC=(()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const LEVELS=[
+  {n:'Lett',w:5,h:5,z:2,kinds:10,same:1},
+  {n:'Middels',w:6,h:7,z:3,kinds:16,same:2},
+  {n:'Vanskelig',w:7,h:7,z:4,kinds:20,locks:2},
+  {n:'Ekspert',w:8,h:8,z:5,kinds:24,locks:4},
+];
+// the thing that opens padlocks: a padlocked half is stuck until the key is whole
+const KEY=4;
+// shape: a figure f(x,y) in a box from -1 to 1; the bottom layer follows it, and the rest lies on top
+function layout(L,R,shape){
+  const at=[];let under=null;
+  for(let z=0;z<L.z;z++){
+    const w=L.w-z,h=L.h-z,m=new Set();if(w<1||h<1)break;
+    const cut=R()*3|0,hole=R();
+    for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+      const a=Math.min(i,w-1-i),b=Math.min(j,h-1-j); // the same in all four corners
+      let ok=true;
+      if(cut==1&&a+b<1)ok=false;if(cut==2&&a==0&&b%2==0&&w>3)ok=false;
+      if(z&&(a+b<z*.5+hole*1.5||(hole>.7&&a==Math.floor((w-1)/2)&&b%2)))ok=false;
+      if(shape)ok=z?a+b>=z*.5:shape((i+.5)/w*2-1,(j+.5)/h*2-1);
+      if(ok&&z){const x=2*i+z,y=2*j+z;for(const[p,q]of[[-1,-1],[1,-1],[-1,1],[1,1]])if(!under.has((x+p)+','+(y+q)))ok=false}
+      if(ok)m.add((2*i+z)+','+(2*j+z));
+    }
+    for(const k of m){const[x,y]=k.split(',').map(Number);at.push({x,y,z})}
+    under=m;if(!m.size)break;
+  }
+  return at;
+}
+const covers=(a,b)=>a.z==b.z+1&&Math.abs(a.x-b.x)<2&&Math.abs(a.y-b.y)<2;
+const beside=(t,o,s)=>o.z==t.z&&Math.abs(o.y-t.y)<2&&o.x-t.x==2*s; // s 1 right, -1 left
+const open=(L,t,s)=>!L.some(o=>o!=t&&(covers(o,t)||beside(t,o,s)));
+const fits=(a,b)=>a.k==b.k&&a.s!=b.s; // s 0 left half, 1 right half
+// its own other half right beside it is not in the way
+const shut=(L,t)=>!!t.lock&&L.some(o=>o.k==KEY);
+const loose=(L,t)=>{if(shut(L,t))return false;const s=t.s?-1:1;return!L.some(o=>o!=t&&(covers(o,t)||(beside(t,o,s)&&!(fits(o,t)&&o.y==t.y))))};
+// give the places halves so that the whole pile can be cleared: take pairs away from a full pile, and remember them
+function deal(at,kinds,R){
+  for(let t=0;t<80;t++){
+    let L=at.slice();const list=[];
+    while(L.length){
+      const r=L.filter(q=>open(L,q,1)),l=L.filter(q=>open(L,q,-1));if(!r.length||!l.length)break;
+      // high tiles first, so the pile does not end as one tower
+      const pick=(A,not)=>{const B=A.filter(q=>q!=not);if(!B.length)return null;const top=Math.max(...B.map(q=>q.z));const C=R()<.72?B.filter(q=>q.z>=top-1):B;return C[R()*C.length|0]};
+      let a=null,b=null;for(let k=0;k<20&&!(a&&b);k++){a=pick(r);b=pick(l,a)}
+      if(!a||!b)break;list.push([a,b]);L=L.filter(q=>q!=a&&q!=b);
+    }
+    if(L.length)continue;
+    return list.map(([a,b],i)=>[{...a,s:0,k:kinds[i]},{...b,s:1,k:kinds[i]}]);
+  }
+  return null;
+}
+const mix=(A,R)=>{A=A.slice();for(let i=A.length-1;i>0;i--){const j=R()*(i+1)|0;[A[i],A[j]]=[A[j],A[i]]}return A};
+// padlocks go on things that the known way out takes after the key
+function lockUp(P,n,R){const i=P.findIndex(([a])=>a.k==KEY);if(i<0)return;const o=mix(P.slice(i+1).flat(),R).slice(0,n);for(const t of o)t.lock=1}
+// all: how many of the things may be used; must: one that has to be there; own: a level of its own
+function make(lv,seed,{all=24,must,shape,own}={}){
+  const L=own||LEVELS[lv],R=rng(seed);
+  for(let t=0;t<60;t++){
+    let at=layout(L,R,t<30?shape:null);if(at.length%2){const top=Math.max(...at.map(q=>q.z)),c=at.filter(q=>q.z==top);at=at.filter(q=>q!=c[c.length/2|0])}
+    const n=at.length/2,want=L.want||[[9,14],[20,32],[32,48],[44,70]][lv];if(n<want[0]*(shape&&t<30?.75:1)||n>want[1])continue;
+    const set=mix([...Array(all).keys()].filter(k=>k!=must&&!(L.locks&&k==KEY)),R).slice(0,L.kinds),ks=[];if(must!=null&&!(L.locks&&must==KEY))set.unshift(must);while(ks.length<n)ks.push(...(ks.length?mix(set,R):set));
+    const kk=mix(ks.slice(0,n),R);if(L.locks)kk[n*(.25+R()*.25)|0]=KEY;const P=deal(at,kk,R);if(!P)continue;if(L.locks)lockUp(P,L.locks,R);
+    let id=1;return{lv,w:L.w*2,h:L.h*2,z:Math.max(...at.map(q=>q.z))+1,fig:!!shape&&t<30,L:P.flat().map(q=>({...q,id:id++})),pairs:n};
+  }
+  return null;
+}
+function moves(L){const f=L.filter(t=>loose(L,t)),o=[];for(const a of f)if(!a.s)for(const b of f)if(b.s&&fits(a,b))o.push([a,b]);return o}
+// is there a way to the end? depth first, with a limit; undefined when it gives up
+function solve(L,limit=1500){
+  const seen=new Set();let n=0,gave=false;
+  const go=L=>{if(!L.length)return[];if(++n>limit){gave=true;return null}const k=L.map(t=>t.id).join();if(seen.has(k))return null;seen.add(k);
+    const m=moves(L);
+    // the last two halves of a thing can always go at once
+    const safe=m.find(([a])=>L.filter(t=>t.k==a.k).length==2);
+    for(const[a,b]of safe?[safe]:m.sort((p,q)=>q[0].z+q[1].z-p[0].z-p[1].z)){const s=go(L.filter(t=>t!=a&&t!=b));if(s)return[[a.id,b.id],...s];if(gave)return null}return null};
+  const s=go(L);return s||(gave?undefined:null);
+}
+// deal the halves that are left once more, on the same places
+function again(L,seed){const R=rng(seed),ks=mix(L.filter(t=>!t.s).map(t=>t.k),R),n=L.filter(t=>t.lock).length,i=ks.indexOf(KEY),j=ks.length*.3|0;if(i>=0)[ks[i],ks[j]]=[ks[j],ks[i]];const P=deal(L.map(({x,y,z})=>({x,y,z})),ks,R);if(!P)return null;if(n)lockUp(P,n,R);let id=1+Math.max(...L.map(t=>t.id));return P.flat().map(q=>({...q,id:id++}))}
+return{KEY,shut,LEVELS,make,moves,solve,again,loose,open,covers,fits,rng};
+})();
+// ---- things to put together: [fill, path, line colour, line width] in a box of 48, broken down the middle ----
+const FPI=[
+['Ambolt',[['#3d444c','M3 13h9V9h33v9c-6 1-11 4-13 8v6l8 4v5H12v-5l8-4v-6C10 25 5 20 3 13z'],['#6f7a86','M12 9h33v4H12z']]],
+['Hammer',[['#a86a35','M21 18h6v27h-6z'],['#8a5427','M24 18h3v27h-3z'],['#59636e','M6 5h28l8 7v8H6z'],['#8a96a3','M6 5h28l5 4H6z']]],
+['Sverd',[['#c9d2da','M24 1l8 8v22H16V9z'],['#97a3ae','M24 1l8 8v22h-8z'],['#e0a020','M6 30h36v6H6z'],['#7a4a22','M20 36h8v6h-8z'],['#e0a020','M17 41h14v5H17z']]],
+['Skjold',[['#b9402f','M24 3c6 4 12 5 18 5 0 18-5 30-18 37C11 38 6 26 6 8c6 0 12-1 18-5z'],['#e8e2d4','M20 6h8v35l-4 4-4-4z'],['#e8e2d4','M6 18h36v8H7z'],['#e0a020','M24 15a7 7 0 1 0 .1 0z']]],
+['Nøkkel',[['#e0a020','M24 3a11 11 0 1 0 .1 0zM24 9a5 5 0 1 1-.1 0z'],['#e0a020','M21 24h6v21h-6z'],['#b87d0c','M27 32h9v5h-9zM27 40h12v5H27z'],['#e0a020','M12 40h9v5h-9z']]],
+['Hengelås',[[null,'M14 22v-6a10 10 0 0 1 20 0v6','#8a96a3',5],['#e0a020','M7 21h34v23H7z'],['#b87d0c','M24 21h17v23H24z'],['#3a2a08','M24 27a4 4 0 0 1 2 7l1 6h-6l1-6a4 4 0 0 1 2-7z']]],
+['Hestesko',[[null,'M12 42C4 26 8 8 24 8s20 18 12 34','#7a8591',8],['#2f353b','M9 20h3v3H9zM12 12h3v3h-3zM33 12h3v3h-3zM36 20h3v3h-3zM10 30h3v3h-3zM35 30h3v3h-3z']]],
+['Klokke',[['#e0a020','M24 5c10 0 13 9 13 18 0 7 2 10 6 13H5c4-3 6-6 6-13 0-9 3-18 13-18z'],['#b87d0c','M24 5c10 0 13 9 13 18 0 7 2 10 6 13H24z'],['#8a5a08','M24 34a5.500 5.500 0 1 0 .1 0z'],['#8a5a08','M20 2h8v5h-8z']]],
+['Lykt',[[null,'M16 11a8 8 0 0 1 16 0','#59636e',3],['#59636e','M12 11h24v5H12zM10 40h28v5H10z'],['#ffd873','M13 16h22v24H13z'],['#f07c22','M24 20c6 7 6 9 6 12a6 6 0 0 1-12 0c0-3 0-5 6-12z'],['#59636e','M12 16h3v24h-3zM33 16h3v24h-3z']]],
+['Krone',[['#e0a020','M4 12l10 12L24 6l10 18 10-12-4 28H8z'],['#b9402f','M24 27a4 4 0 1 0 .1 0z'],['#3c5fcb','M13 29a3 3 0 1 0 .1 0zM35 29a3 3 0 1 0 .1 0z'],['#b87d0c','M8 38h32v5H8z']]],
+['Tannhjul',[[null,'M24 4v40M4 24h40M10 10l28 28M38 10 10 38','#6a7580',8],['#6a7580','M24 9a15 15 0 1 0 .1 0z'],['#e9e4d8','M24 17a7 7 0 1 0 .1 0z']]],
+['Øks',[['#a86a35','M21 6h6v40h-6z'],['#c9d2da','M27 8c8 0 14-2 17-5 2 8 2 16 0 24-3-4-9-6-17-6z'],['#59636e','M8 10h19v10H8z']]],
+['Magnet',[[null,'M12 40V22a12 12 0 0 1 24 0v18','#c43b30',10],['#d8dde2','M7 34h10v10H7zM31 34h10v10H31z']]],
+['Kaffekopp',[[null,'M35 20h3a6 6 0 0 1 0 13h-4','#2f7f8f',4],['#2f7f8f','M6 14h30v17c0 8-4 11-9 11H15c-5 0-9-3-9-11z'],['#5a3318','M8 14h26v4H8z'],[null,'M15 9c-3-3 3-4 0-7M26 9c-3-3 3-4 0-7','#9aa4ae',2.5]]],
+['Ring',[[null,'M24 20a12 12 0 1 0 .1 0z','#e0a020',5],['#53b9d6','M15 5h18l5 6-14 13L10 11z'],['#a8e4f2','M15 5h9l-5 6h-9zM24 5h9l5 6h-9z']]],
+['Timeglass',[['#8a5427','M8 3h32v5H8zM8 40h32v5H8z'],['#cfe6ee','M12 8h24c0 9-8 12-8 16s8 7 8 16H12c0-9 8-12 8-16s-8-7-8-16z'],['#e0a020','M15 14h18c-2 5-8 7-9 11-1-4-7-6-9-11zM14 40c1-6 8-7 10-10 2 3 9 4 10 10z']]],
+['Hjelm',[['#7a8591','M7 30C7 12 14 5 24 5s17 7 17 25v5H7z'],['#59636e','M24 5c10 0 17 7 17 25v5H24z'],['#e0a020','M5 28h38v6H5z'],['#e0a020','M21 5h6v39h-6z'],['#59636e','M9 34h8v9l-6-3zM39 34h-8v9l6-3z']]],
+['Skive',[['#7d231b','M24 3a21 21 0 1 0 .1 0z'],['#c43b30','M24 5a19 19 0 1 0 .1 0z'],['#e8e2d4','M24 12a12 12 0 1 0 .1 0z'],['#c43b30','M24 17a7 7 0 1 0 .1 0z'],['#e0a020','M24 21a3 3 0 1 0 .1 0z']]],
+['Saks',[[null,'M16 32 34 4M32 32 14 4','#9aa4ae',5],[null,'M13 32a6 6 0 1 0 .1 0zM35 32a6 6 0 1 0 .1 0z','#c43b30',4]]],
+['Kjele',[[null,'M10 18C10 2 38 2 38 18','#59636e',3],['#3d444c','M4 18h40v4h-2c0 14-7 21-18 21S6 36 6 22H4z'],['#79b648','M9 18c2-4 6-1 8-3s5-3 8 0 5-2 8 0 4 0 6 3z'],['#59636e','M12 43l-3 4M36 43l3 4','#59636e',3]]],
+['Anker',[[null,'M24 13v30M14 19h20M6 29c2 10 9 14 18 14s16-4 18-14','#3c5fcb',5],[null,'M24 3a5 5 0 1 0 .1 0z','#3c5fcb',4],['#3c5fcb','M2 32l5-9 6 8zM46 32l-5-9-6 8z']]],
+['Vekt',[['#8a5427','M22 6h4v34h-4zM12 40h24v5H12z'],[null,'M7 11h34','#e0a020',4],[null,'M9 12 3 28M9 12l7 16M39 12l-7 16M39 12l6 16','#7a8591',1.6],['#e0a020','M2 28h15c0 5-3 8-7.500 8S2 33 2 28zM31 28h15c0 5-3 8-7.500 8S31 33 31 28z']]],
+['Flamme',[['#e2502a','M24 2c3 9 15 14 15 28a15 15 0 0 1-30 0c0-7 4-10 6-15 2 3 3 4 4 6 4-5 5-11 5-19z'],['#f7a02c','M24 20c2 5 8 8 8 15a8 8 0 0 1-16 0c0-6 6-8 8-15z'],['#ffe28a','M24 32c1 3 4 4 4 7a4 4 0 0 1-8 0c0-3 3-4 4-7z']]],
+['Trillebår',[['#4f9a5f','M4 14h34l-6 18H14z'],['#3b7a49','M24 14h14l-6 18h-8z'],[null,'M32 24l13-8M16 32l-3 9M29 32l3 9','#8a5427',3.5],['#3d444c','M10 32a7 7 0 1 0 .1 0z'],['#c9d2da','M10 36a3 3 0 1 0 .1 0z']]],
+['Stige',[[null,'M14 45 18 3M34 45 30 3','#a86a35',4.5],[null,'M17 11h14M16.500 20h15M16 29h16M15 38h18','#c98a4a',4]]],
+['Spade',[['#a86a35','M21 10h6v20h-6z'],[null,'M15 5h18l-5 8h-8z','#59636e',4],['#8a96a3','M11 27h26c1 9-4 16-13 20-9-4-14-11-13-20z'],['#59636e','M24 27h13c1 9-4 16-13 20z']]],
+['Bøtte',[[null,'M7 17C8-1 40-1 41 17','#59636e',3],['#5C93CC','M6 16h36l-5 29H11z'],['#3f6f9f','M24 16h18l-5 29H24z'],['#c9d2da','M4 14h40v6H4z']]],
+['Tønne',[['#a86a35','M11 4h26c7 12 7 28 0 40H11C4 32 4 16 11 4z'],['#8a5427','M24 4h13c7 12 7 28 0 40H24z'],['#3d444c','M9 9h30l1.500 5h-33zM7.500 34h33L39 39H9z']]],
+['Pokal',[[null,'M12 9H4c0 9 4 13 10 14M36 9h8c0 9-4 13-10 14','#b87d0c',4],['#e0a020','M10 4h28c0 15-4 25-14 25S10 19 10 4z'],['#b87d0c','M24 4h14c0 15-4 25-14 25z'],['#e0a020','M21 28h6v9h-6z'],['#7a4a22','M12 36h24v9H12z']]],
+['Lupe',[['#cfe6ee','M24 5a13 13 0 1 0 .1 0z'],['#ffffff','M17 12c2-3 5-4 8-3l-1 3c-2 0-3 0-5 2z'],['#8a5427','M20 31h8v15h-8z'],[null,'M24 5a13 13 0 1 0 .1 0z','#e0a020',5]]],
+['Sommerfugl',[['#5C93CC','M23 8C16 2 6 3 1 8c1 11 7 18 12 22 3 5 7 7 10 7zM25 8c7-6 17-5 22 0-1 11-7 18-12 22-3 5-7 7-10 7z'],[null,'M20 14C14 9 9 9 5 11M20 21c-5-4-8-4-11-3M20 28c-3-2-5-2-7-1M28 14c6-5 11-5 15-3M28 21c5-4 8-4 11-3M28 28c3-2 5-2 7-1','#2b4c6e',2.5],['#e0a020','M24 4a4 4 0 0 1 4 4v32l-4 6-4-6V8a4 4 0 0 1 4-4z']]],
+['Kompass',[['#b87d0c','M24 3a21 21 0 1 0 .1 0z'],['#f3efe4','M24 8a16 16 0 1 0 .1 0z'],['#c43b30','M24 10l5 14H19z'],['#3d444c','M24 38l-5-14h10z'],[null,'M11 24h2M35 24h2','#3d444c',2.5]]],
+['Ballong',[['#c43b30','M24 2c12 0 18 9 17 17-1 7-7 11-11 15H18C14 30 8 26 7 19 6 11 12 2 24 2z'],['#f0b03a','M24 2c5 0 7 9 7 17 0 6-2 11-3 15h-8c-1-4-3-9-3-15 0-8 2-17 7-17z'],[null,'M19 34l1 5M29 34l-1 5','#59636e',2],['#8a5427','M17 38h14l-2 9H19z']]],
+['Ugle',[['#8a5427','M8 5l9 5h14l9-5c2 12 2 38-16 40C6 43 6 17 8 5z'],['#c98a4a','M24 24c7 0 9 5 9 10 0 6-4 10-9 11-5-1-9-5-9-11 0-5 2-10 9-10z'],['#f3efe4','M16 11a7.500 7.500 0 1 0 .1 0zM32 11a7.500 7.500 0 1 0 .1 0z'],['#161616','M17 15a3.500 3.500 0 1 0 .1 0zM31 15a3.500 3.500 0 1 0 .1 0z'],['#e0a020','M24 21l4 4-4 6-4-6z']]],
+['Fyrtårn',[['#8fa6b8','M16 14h16l4 31H12z'],['#c43b30','M15 21h18l1 8H14zM13 37h22l1 8H12z'],['#59636e','M12 12h24v4H12z'],['#ffd873','M17 6h14v7H17z'],['#c43b30','M24 0l9 7H15z'],[null,'M12 9 3 6M36 9l9-3','#e0a020',3]]],
+['Tog',[['#59636e','M9 38l-5 8M39 38l5 8M7 45h34','#59636e',3],['#3b7a49','M11 6h26c3 0 5 3 5 6v26H6V12c0-3 2-6 5-6z'],['#cfe6ee','M11 11h11v11H11zM26 11h11v11H26z'],['#e0a020','M6 26h36v4H6z'],['#ffd873','M13 32a2.800 2.800 0 1 0 .1 0zM35 32a2.800 2.800 0 1 0 .1 0z'],['#c43b30','M20 1h8v5h-8z']]],
+];
+// ---- ForgePairs: the view ----
+// Glue: window.forgePairs {show,hide,stat}; keys forgepairs.v1 (round), .v1.dag (today's), .got {thing:n joined}, .lvl, .done {level:{n,best ms}}; shared forgeduko.vib and forgegames.sound
+if(document.getElementById('pr')){
+const $=id=>document.getElementById(id),X=FPC,TAU=Math.PI*2;
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+window.forgeHelp?.add('pairs',['forgepairs.v1'],'Hver brikke er en halv ting. Sett halvdelene sammen til haugen er borte.',['Trykk på en halvdel, og så på den andre halvdelen av samme ting.','En brikke er løs når ingenting ligger oppå, og ingenting ligger mot bruddkanten.','Bruddkanten er den takkete siden. Mørke brikker sitter fast.','Hengelås? Sett sammen nøkkelen, så åpner alle låsene.','Hver haug du løser, gir en ny ting på hylla.']);
+const LVN=X.LEVELS.map(l=>l.n);
+let ac=null,out=null;
+function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-18;out.ratio.value=6;out.connect(ac.destination)}return ac}catch(e){return null}}
+function tone(f,v,len,at=0,type='sine'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
+const NOTE=[0,2,4,7,9,12,14,16,19,21,24];
+const snd={open(){[0,5,9].forEach((n,i)=>tone(700*2**(n/12),.16,.25,.3+i*.06,'triangle'))},up(){tone(660,.14,.08,0,'triangle')},no(){tone(330,.2,.1,0,'triangle')},join(k){const f=392*2**(NOTE[Math.min(10,k)]/12);tone(1700,.12,.06,.26,'triangle');tone(f,.2,.45,.28,'triangle');tone(f*2.01,.08,.3,.28)},mix(){for(let i=0;i<9;i++)tone(600+Math.random()*700,.1,.06,i*.03,'triangle')},win(){[0,4,7,12,16].forEach((n,i)=>tone(440*2**(n/12),.17,.7,i*.08,'triangle'))}};
+
+const stage=$('prStage'),cv=$('prCv'),cx=cv.getContext('2d');
+// S={lv,L:[tiles],pairs,wx,hy,z,hist:[[a,b]],ms,help,done}
+let S=null,W=0,H=0,P=1,tw=40,th=52,lift=5,ox=0,oy=0,raf=0,sel=0,tip=[],nudge=null,join=[],bornT=0,free=new Set(),dimT=new Map(),msgT=0,row=0,rowT=0,sprites=new Map(),mixT=0;
+let done={};try{done=JSON.parse(ls.get('forgepairs.done','{}'))||{}}catch(e){}
+const obj=(k,d)=>{try{const v=JSON.parse(ls.get(k,'null'));return v&&typeof v=='object'?v:d}catch(e){return d}};
+// the shelf: 16 things to begin with, one more for every pile
+let got=obj('forgepairs.got',{}),dag=null;
+const solved=()=>Object.values(done).reduce((a,b)=>a+b.n,0),have=(n=solved())=>Math.min(FPI.length,16+n);
+const FIG=typeof FCC=='undefined'?[]:FCC.SHAPES.filter(s=>['skjold','hjerte','ambolt','krone','hus','diamant','ring','sopp','katt','eple','maane'].includes(s.id));
+const KEY1=()=>'forgepairs.v1'+(dag?'.dag':'');
+const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgepairs.lvl',0)||0));
+const fmt=ms=>{const s=ms/1000|0;return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+const save=()=>{if(S)ls.set(KEY1(),JSON.stringify(S))};
+function load(){try{const s=JSON.parse(ls.get(KEY1(),'null'));if(s&&Array.isArray(s.L)&&Array.isArray(s.hist)&&LVN[s.lv]&&s.L.every(t=>FPI[t.k]))return s}catch(e){}return null}
+function fresh(lv,d){
+  if(lv==null)lv=getLv();const n=solved(),first=!d&&!n&&!ls.get('forgepairs.v1');if(first)lv=0;
+  // some piles are laid as a figure; the newest thing on the shelf is always with
+  const deal=(all,must)=>{const f=lv&&FIG.length&&Math.random()<.6?FIG[Math.random()*FIG.length|0]:null,g=X.make(lv,Math.random()*1e9|0,{all,must,shape:f&&f.f});g.name=g.fig?f.n:'';return g};
+  const g=first?X.make(0,TUT,{all:16,own:{w:3,h:3,z:2,kinds:6,want:[4,6]}}):d?forgeDag.seed('pairs',d,()=>deal(FPI.length)):deal(have(n),n&&have(n)<=FPI.length&&n<=FPI.length-16?have(n)-1:undefined);
+  // the box round the pile, so an uneven pile still fills the screen
+  const x0=Math.min(...g.L.map(t=>t.x)),y0=Math.min(...g.L.map(t=>t.y));g.L.forEach(t=>{t.x-=x0;t.y-=y0});
+  S={lv,L:g.L,pairs:g.pairs,wx:Math.max(...g.L.map(t=>t.x))+2,hy:Math.max(...g.L.map(t=>t.y))+2,z:g.z,hist:[],ms:0,help:0,done:false,dag:d||undefined,name:g.name,tut:first?1:0};
+  begin();save();if(first)teach();else say(g.L.some(t=>t.lock)?'Hengelås? Sett sammen nøkkelen først.':g.name?`Haugen er lagt som ${g.name.toLowerCase()}.`:'');
+}
+// the first pile points out two pairs, then tells what the dark ones are
+const TUT=11;
+function teach(){
+  if(!S||!S.tut||S.done)return;if(S.tut>3){S.tut=0;tip=[];save();return}
+  const m=X.solve(S.L);if(!m||!m.length){S.tut=0;return}
+  if(S.tut<3)tip=m[0].slice();say(['','Trykk på de to halvdelene med gul kant.','Hel igjen! Ta disse to også.','Mørke brikker sitter fast. Ta det som ligger oppå eller mot bruddkanten.'][S.tut],1);if(S.tut==3)S.tut=4;wake();
+}
+function begin(){sel=0;tip=[];nudge=null;join=[];row=0;dimT.clear();bornT=performance.now();$('prEndOv').hidden=$('prSetOv').hidden=$('prWallSetOv').hidden=true;resize();look();hud();wake()}
+function resize(){
+  const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;
+  const A=1.24;tw=Math.min(74,(W-14)/(S.wx/2+.13*S.z),(H-10)/(S.hy/2*A+.13*S.z));th=tw*A;lift=tw*.13;
+  ox=(W-S.wx/2*tw+(S.z-1)*lift*0)/2;oy=(H-S.hy/2*th+(S.z-2)*lift)/2;sprites.clear();
+}
+const px=t=>[ox+t.x/2*tw,oy+t.y/2*th-t.z*lift];
+function look(){const now=performance.now(),f=new Set(S.L.filter(t=>X.loose(S.L,t)).map(t=>t.id));for(const t of S.L)if(f.has(t.id)!=free.has(t.id))dimT.set(t.id,now);free=f}
+function say(t,stay){const m=$('prMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),3600)}
+function hud(){$('prLvl').textContent=dag?'Dagens haug':S.tut?'Første haug':LVN[S.lv];$('prN').textContent=S.L.length/2;$('prTime').textContent=fmt(S.ms);$('prUndo').disabled=!S.hist.length||S.done;$('prMix').disabled=$('prHint').disabled=S.done;$('prMix').classList.remove('now')}
+const ov=()=>window.forgeHelp?.isOpen()||!$('prSetOv').hidden||!$('prEndOv').hidden||!$('prWallSetOv').hidden;
+const by=id=>S.L.find(t=>t.id==id);
+
+function tap(id){
+  if(!S||S.done)return;const t=by(id),now=performance.now();if(!(S.tut&&S.tut<3&&tip.includes(id)))tip=[];
+  if(!t){sel=0;wake();return}
+  if(!free.has(id)){nudge={id,t:now};snd.no();buzz(14);const top=S.L.some(o=>X.covers(o,t));say(X.shut(S.L,t)?'Låst. Sett sammen nøkkelen først.':top?'Den ligger under en annen.':'Noe ligger mot bruddkanten.');wake();return}
+  if(sel==id){sel=0;snd.up();wake();return}
+  const a=sel&&by(sel);
+  if(a&&X.fits(a,t)){pair(a,t);return}
+  if(a&&a.k==t.k)say('To like sider. Finn den motsatte halvdelen.');
+  sel=id;snd.up();buzz(5);wake();
+}
+function pair(a,b){
+  const l=a.s?b:a,r=a.s?a:b,now=performance.now();S.hist.push([a,b]);if(S.hist.length>200)S.hist.shift();S.L=S.L.filter(t=>t!=a&&t!=b);sel=0;
+  const[x1,y1]=px(l),[x2,y2]=px(r);let mx=(x1+x2+tw)/2,my=(y1+y2)/2;mx=Math.max(tw+4,Math.min(W-tw-4,mx));
+  join.push({k:l.k,x1,y1,x2,y2,mx,my,t:now});row=now-rowT<5000?row+1:0;rowT=now;snd.join(row);buzz([6,240,16]);got[l.k]=(got[l.k]||0)+1;ls.set('forgepairs.got',JSON.stringify(got));tip=[];
+  if(l.k==X.KEY&&S.L.some(t=>t.lock)&&!S.L.some(t=>t.k==X.KEY)){snd.open();say('Alle låsene er åpne.')}else if(S.tut)S.tut++;
+  look();hud();save();wake();
+  if(!S.L.length)win();
+  else if(!X.moves(S.L).length){say('Ingen halvdeler passer nå. Angre eller bland.',1);$('prMix').classList.add('now')}
+  else if(S.tut)teach();
+}
+$('prUndo').onclick=()=>{if(!S||S.done||!S.hist.length)return;{const h=S.hist.pop();S.L.push(...h);got[h[0].k]=Math.max(0,(got[h[0].k]||1)-1)};sel=0;tip=[];buzz(4);window.forgeSound?.play('tick');say('');look();hud();save();wake()};
+$('prMix').onclick=()=>{if(!S||S.done||S.L.length<2)return;const L=X.again(S.L,Math.random()*1e9|0);if(!L){say('De siste kan ikke blandes. Angre i stedet.');return}S.L=L;S.hist=[];S.help++;sel=0;tip=[];mixT=performance.now();snd.mix();buzz([8,30,8,30,8]);say('');look();hud();save();wake()};
+$('prHint').onclick=()=>{if(!S||S.done)return;buzz(4);const m=X.moves(S.L);if(!m.length){say('Ingen halvdeler passer nå. Angre eller bland.',1);$('prMix').classList.add('now');return}
+  const s=X.solve(S.L);S.help++;sel=0;
+  if(s===null){say('Haugen går ikke opp lenger. Angre eller bland.',1);$('prMix').classList.add('now');return}
+  tip=s?s[0]:m[0].map(t=>t.id);say(FPI[by(tip[0]).k][0]+'.');save();wake()};
+const stars=()=>S.help?S.help<3?2:1:3;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
+function win(){S.done=true;const d=done[S.lv]=done[S.lv]||{n:0,b:0};S.rec=d.b&&S.ms<d.b;const h0=have();d.n++;S.neu=have()>h0?h0:0;if(dag)forgeDag.done('pairs',dag,fmt(S.ms));d.b=d.b?Math.min(d.b,S.ms):S.ms;ls.set('forgepairs.done',JSON.stringify(done));save();hud();const me=S;setTimeout(()=>{if(S!=me)return;snd.win();buzz([12,30,12,30,30]);if(document.body.dataset.view=='pairs')endCard(true)},1000)}
+function endCard(anim){
+  const s=stars(),d=done[S.lv]||{n:1,b:S.ms};$('prEndTitle').textContent='Alt er helt igjen!';$('prEndText').textContent=dag?`${S.pairs} ting satt sammen. ${forgeDag.tekst()}.`:`${S.pairs} ting satt sammen · ${LVN[S.lv]}`;$('prUp').hidden=!S.neu;if(S.neu){$('prUp').innerHTML=`<canvas width="120" height="120"></canvas><span><b>Ny ting på hylla</b>${FPI[S.neu][0]}, nummer ${S.neu+1} av ${FPI.length}</span>`;thing($('prUp').firstChild,S.neu)}
+  $('prStars').innerHTML=STAR.repeat(3);$('prStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('prStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
+  $('prEndStats').innerHTML=`<div>Tid<b>${fmt(S.ms)}</b></div><div>${S.rec?'Ny rekord':'Beste tid'}<b>${fmt(d.b)}</b></div><div>Hjelp<b>${S.help}</b></div>`;
+  $('prEndLvl').value=S.lv;$('prLvlBox').classList.add('rnd');ticks('prEndLvl','prEndTicks');$('prNext').textContent='Neste';window.forgeDag?.kort($('prLvlBox'),$('prNext'),dag);$('prEndOv').hidden=false;
+}
+
+// ---------- drawing ----------
+const paths=FPI.map(([,p])=>p.map(([f,d,s,w])=>[f,new Path2D(d),s,w]));
+function icon(g,k){g.lineCap=g.lineJoin='round';for(const[f,d,s,w]of paths[k]){if(f){g.fillStyle=f;g.fill(d,'evenodd')}if(s){g.strokeStyle=s;g.lineWidth=w;g.stroke(d)}}}
+// a tile outline from 0,0 to w,h with the broken edge on the right (s 0) or the left (s 1); the two edges fit each other
+function edge(g,w,h,s){
+  const r=w*.13,z=w*.075,n=6,Q=i=>(i%2?1:-1)*z*(i==0||i==n?0:1);g.beginPath();
+  if(!s){g.moveTo(r,0);g.lineTo(w,0);for(let i=1;i<=n;i++)g.lineTo(w+Q(i),h*i/n);g.lineTo(r,h);g.arcTo(0,h,0,h-r,r);g.lineTo(0,r);g.arcTo(0,0,r,0,r)}
+  else{g.moveTo(w-r,0);g.lineTo(0,0);for(let i=1;i<=n;i++)g.lineTo(Q(i),h*i/n);g.lineTo(w-r,h);g.arcTo(w,h,w,h-r,r);g.lineTo(w,r);g.arcTo(w,0,w-r,0,r)}
+  g.closePath();
+}
+function tileOn(g,k,s,w,h,d,thick,hi){
+  const gap=w*.035;
+  g.save();if(thick){g.translate(1.5,thick+2);edge(g,w,h,s);g.fillStyle='#00000059';g.fill();g.translate(-1.5,-2);edge(g,w,h,s);g.fillStyle=hi?'#8a5c00':'#8d8674';g.fill();g.lineWidth=1;g.strokeStyle='#0d0d0d';g.stroke();g.translate(0,-thick)}
+  edge(g,w,h,s);g.fillStyle=hi?'#FFF3D2':'#ECE6D8';g.fill();g.save();g.clip();
+  const u=Math.min(w*.9,h*.46)/24;g.translate(s?0:w,h/2);g.scale(u,u);g.translate(-24,-24);icon(g,k);g.restore();
+  edge(g,w,h,s);if(d){g.fillStyle=`rgba(15,15,15,${d})`;g.fill()}
+  g.lineWidth=hi?w*.06:1;g.strokeStyle=hi?'#F9A800':'#0d0d0d';g.stroke();g.restore();
+}
+// a padlock on the outer side of the half
+function padlock(g,s){const r=tw*.2;g.save();g.translate(s?tw*.74:tw*.24,th*.8);g.fillStyle='#0d0d0d';g.beginPath();g.arc(0,0,r*1.25,0,TAU);g.fill();g.strokeStyle='#F9A800';g.lineWidth=r*.24;g.beginPath();g.moveTo(-r*.4,-r*.1);g.lineTo(-r*.4,-r*.4);g.arc(0,-r*.4,r*.4,Math.PI,0);g.lineTo(r*.4,-r*.1);g.stroke();g.fillStyle='#F9A800';g.fillRect(-r*.65,-r*.15,r*1.3,r*.95);g.restore()}
+function sprite(k,s,hi,dark){const id=k*8+s*4+(hi?2:0)+(dark?1:0);let c=sprites.get(id);if(!c){c=document.createElement('canvas');const m=tw*.12;c.width=Math.ceil((tw+2*m)*P);c.height=Math.ceil((th+lift+2*m)*P);const g=c.getContext('2d');g.scale(P,P);g.translate(m,m);tileOn(g,k,s,tw-1,th-1,dark?.46:0,lift,hi);sprites.set(id,c)}return c}
+const ease=f=>1-(1-Math.max(0,Math.min(1,f)))**3;
+function draw(now){
+  raf=0;if(document.body.dataset.view!='pairs'||!S)return;let more=false;const g=cx,m=tw*.12;
+  g.setTransform(P,0,0,P,0,0);g.clearRect(0,0,W,H);
+  const put=(k,s,hi,dark,x,y,a=1)=>{g.globalAlpha=a;g.drawImage(sprite(k,s,hi,dark),x-m,y-m,tw+2*m,th+lift+2*m);g.globalAlpha=1};
+  const born=calm.matches?1:(now-bornT)/M.slow,mx=calm.matches?1:(now-mixT)/M.slow;if(born<1||mx<1)more=true;
+  const keyed=S.L.some(t=>t.k==X.KEY),bolt=(t,x,y)=>{if(t.lock&&keyed){g.save();g.translate(x,y);padlock(g,t.s);g.restore()}};
+  const L=S.L.slice().sort((a,b)=>a.z-b.z||a.y-b.y||a.x-b.x);
+  for(const t of L){
+    let[x,y]=px(t);const on=t.id==sel||tip.includes(t.id);
+    if(nudge&&nudge.id==t.id){const f=(now-nudge.t)/M.base;if(f<1){x+=Math.sin(f*Math.PI*2)*tw*.05;more=true}else nudge=null}
+    const f=Math.min(1,(now-(dimT.get(t.id)??-1e9))/M.base),fr=free.has(t.id);if(f<1)more=true;
+    let al=1;if(born<1){const q=ease(born*1.6-t.z*.15);al=q;y-=(1-q)*tw*.25}
+    if(mx<1)al=Math.min(1,.2+mx);
+    if(on){y-=lift*.8;put(t.k,t.s,1,0,x,y,al);continue}
+    if(f<1&&al==1){put(t.k,t.s,0,fr,x,y);put(t.k,t.s,0,!fr,x,y,f)}else put(t.k,t.s,0,!fr,x,y,al);bolt(t,x,y);
+  }
+  // two halves on their way together; then the whole thing, a moment
+  join=join.filter(j=>now-j.t<900);
+  for(const j of join){const e=now-j.t,f=calm.matches?1:ease(e/M.slow),l=j.mx-tw,yl=j.y1+(j.my-j.y1)*f,yr=j.y2+(j.my-j.y2)*f;more=true;
+    if(e<M.slow){put(j.k,0,1,0,j.x1+(l-j.x1)*f,yl);put(j.k,1,1,0,j.x2+(j.mx-j.x2)*f,yr);continue}
+    const q=(e-M.slow)/M.base,a=e>700?Math.max(0,1-(e-700)/M.base):1;g.globalAlpha=a;
+    g.fillStyle='#8a5c00';g.beginPath();g.roundRect(l,j.my+lift,tw*2-1,th-1,tw*.13);g.fill();g.fillStyle='#FFF3D2';g.beginPath();g.roundRect(l,j.my,tw*2-1,th-1,tw*.13);g.fill();g.strokeStyle='#F9A800';g.lineWidth=tw*.06;g.stroke();
+    g.save();const u=Math.min(tw*.9,th*.46)/24;g.translate(j.mx-.5,j.my+th/2);g.scale(u,u);g.translate(-24,-24);icon(g,j.k);g.restore();
+    if(q<1&&!calm.matches){g.globalAlpha=(1-q)*a;g.fillStyle='#fff';g.beginPath();g.roundRect(l,j.my,tw*2-1,th-1,tw*.13);g.fill();g.strokeStyle='#F9A800';g.lineWidth=2;const o=q*tw*.4;g.beginPath();g.roundRect(l-o,j.my-o,tw*2+2*o,th+2*o,tw*.2+o);g.stroke()}
+    g.globalAlpha=1}
+  if(more)wake();
+}
+function wake(){if(!raf)raf=requestAnimationFrame(draw)}
+function pick(e){const r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null;for(const t of S.L){const[a,c]=px(t);if(x>=a&&x<a+tw&&y>=c&&y<c+th+lift&&(!b||t.z>b.z||t.z==b.z&&t.y>b.y))b=t}return b?b.id:0}
+stage.addEventListener('pointerdown',e=>{if(!S||S.done||ov()||!e.isPrimary)return;audio();e.preventDefault();tap(pick(e))});
+
+// ---------- cards ----------
+function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
+$('prEndLvl').oninput=()=>{$('prLvlBox').classList.remove('rnd');ticks('prEndLvl','prEndTicks');buzz(4)};
+$('prLvlBox').querySelector('[data-rnd]').onclick=()=>{$('prLvlBox').classList.add('rnd');buzz(4)};
+$('prNext').onclick=()=>{if(dag){forgeDag.videre($('prNext'));return}const l=$('prLvlBox').classList.contains('rnd')?(solved()<2?0:Math.random()*4|0):+$('prEndLvl').value;ls.set('forgepairs.lvl',l);fresh(l)};
+$('prAgain').onclick=()=>{const L=S.hist.flat();if(L.length!=S.pairs*2){fresh(S.lv);return}S={...S,L,hist:[],ms:0,help:0,done:false};begin();save()};
+$('prSetBtn').onclick=()=>{$('prVib').checked=ls.get('forgeduko.vib','1')!=='0';$('prLvlIn').value=S?S.lv:getLv();ticks('prLvlIn','prTicks');$('prSetOv').hidden=false};
+$('prLvlIn').oninput=()=>{ticks('prLvlIn','prTicks');buzz(4)};
+$('prVib').onchange=()=>{const v=$('prVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('prSetDone').onclick=()=>{const l=+$('prLvlIn').value;ls.set('forgepairs.lvl',l);$('prSetOv').hidden=true;if(S&&!dag&&l!=S.lv)fresh(l)};
+$('prNewBtn').onclick=()=>{dag=null;const l=+$('prLvlIn').value;ls.set('forgepairs.lvl',l);fresh(l)};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='pairs')return;if(e.key=='Escape'){$('prWallSetOv').hidden=true;$('prSetOv').hidden=true;return}if(ov())return;if(e.key=='z'||e.key=='Backspace')$('prUndo').click();if(e.key=='h')$('prHint').click()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='pairs'&&S){resize();wake()}});
+setInterval(()=>{if(document.body.dataset.view!='pairs'||document.hidden||ov()||!S||S.done)return;S.ms+=1000;$('prTime').textContent=fmt(S.ms);if(S.ms%10000==0)save()},1000);
+
+// ---------- the shelf: every thing, and how many the player has put together ----------
+function thing(c,k){const g=c.getContext('2d');g.setTransform(1,0,0,1,0,0);g.scale(120/52,120/52);g.translate(2,2);icon(g,k)}
+function wall(){
+  const n=have(),sum=Object.values(got).reduce((a,b)=>a+b,0);$('prWallText').innerHTML=`<b>${n}</b> av ${FPI.length} ting på hylla. ${sum?`Du har satt sammen ${sum}.`:''} ${n<FPI.length?'Løs en haug for å få en ny.':''}`;
+  $('prGrid').innerHTML=FPI.map((t,i)=>`<div class="${i<n?'':'off'}">${i<n?'<canvas width="120" height="120"></canvas>':'<i>?</i>'}<span>${i<n?t[0]:''}</span><em>${i<n&&got[i]?got[i]:''}</em></div>`).join('');
+  $('prGrid').querySelectorAll('canvas').forEach((c,i)=>thing(c,i));$('prWallSetOv').hidden=false;$('prWallSetOv').querySelector('.prscroll').scrollTop=0;
+}
+$('prWallBtn').onclick=()=>{if(S&&S.done&&$('prEndOv').hidden)return;buzz(4);wall()};$('prWallDone').onclick=()=>{$('prWallSetOv').hidden=true};
+
+// ---------- menu picture: two halves of an anchor about to meet ----------
+{const pic=$('picPairs');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);const g=c.getContext('2d');g.scale(Z/100,Z/100);
+  g.save();g.translate(6,30);g.rotate(-.08);tileOn(g,20,0,38,48,0,5,0);g.restore();g.save();g.translate(56,24);g.rotate(.08);tileOn(g,20,1,38,48,0,5,0);g.restore()}}
+window.forgeDag?.reg('pairs',d=>{if(d==dag&&(!d||S))return;save();dag=d;S=load();if(d&&S?.dag!=d){S=null;fresh(forgeDag.lv(d),d)}});
+window.forgePairs={
+  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}begin();if(S.done)endCard();else if(S.L.length&&!X.moves(S.L).length)say('Ingen halvdeler passer nå. Angre eller bland.',1);else teach()})},
+  hide(){sel=0;tip=[];save();$('prSetOv').hidden=$('prEndOv').hidden=$('prWallSetOv').hidden=true},
+  stat(){const n=Object.values(done).reduce((a,b)=>a+b.n,0);return n?`${have()} av ${FPI.length} ting`:''},
+  _s:()=>({S,tw,th,px,free}),
 };
 }
 </script>
@@ -15803,7 +15879,7 @@ hub.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDef
 <script>
 // ---- hub: today's puzzles (forgeDag) ----
 {
-const hub=document.getElementById('hub'),NAVN={duko:'Duko',place:'Placement',water:'Water',hammer:'Hammer',chain:'Chain'},LV=['Lett','Middels','Vanskelig'];
+const hub=document.getElementById('hub'),NAVN={duko:'Duko',place:'Placement',water:'Water',hammer:'Hammer',chain:'Chain',pairs:'Pairs'},LV=['Lett','Middels','Vanskelig'];
 const ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
 // ForgeHammer has had its own piece of the day all along; it joins once the player has been through the tutorial
 if(window.forgeHammer&&document.getElementById('hmDay')){
