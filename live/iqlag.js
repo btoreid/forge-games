@@ -7,7 +7,9 @@ const IQ = (() => {
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), en = l => l[rnd(0, l.length - 1)], bland = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = rnd(0, i);[l[i], l[j]] = [l[j], l[i]] } return l };
   const J = JSON.stringify, lik = (a, b) => J(a) === J(b), T3 = [0, 1, 2];
   const DELER = { monster: 'Mønster', rekker: 'Rekker', rom: 'Former i rommet', husk: 'Hukommelse', logikk: 'Logikk', lure: 'Lurespørsmål' };
-  const OM = { monster: 'Finn ut hva som mangler.', rekker: 'Finn regelen, og hva som kommer nå.', rom: 'Vri og brett i hodet.', husk: 'Følg godt med på TV-en. Det blir borte.', logikk: 'Tenk deg fram til det som må stemme.', lure: 'Les nøye. Det første du tenker på, er ofte feil.' };
+  const OM = { monster: 'Finn ut hva som mangler.', rekker: 'Finn regelen, og hva som kommer nå.', rom: 'Vri og brett i hodet.', husk: 'Følg godt med på TV-en. Det blir borte.', logikk: 'Les oppgaven, og tenk deg fram.' };
+  /* Et lurespørsmål skal ikke røpes på forhånd: fram til svaret vises, heter det Logikk, og det ligger blandet med logikkoppgavene */
+  const vist = d => d === 'lure' ? 'logikk' : d;
   const valg = (o, a, w) => { const v = bland([a, ...w]); return { inn: 'valg', ...o, valg: v, r: v.indexOf(a) } };
   const figvalg = (o, a, w) => ({ ...valg(o, J(a), w.map(x => J(x))), vf: true });
   /* Tre gale tall ved siden av det riktige, som havner like ofte på hver plass når de sorteres. ekte = gale svar det er lett å komme til, og de går foran */
@@ -150,7 +152,8 @@ const IQ = (() => {
     const naa = har[har.length - 1]?.d, ant = Object.fromEntries(D.map((d, i) => [d, Math.floor(n / D.length) + (i < n % D.length ? 1 : 0)])), R = naa && D.includes(naa) ? [naa, ...D.filter(d => d !== naa)] : D;
     for (const d of [...R, ...R]) while (ut.length < n && (ut.filter(q => q.d === d).length < ant[d])) { const m = ut.filter(q => q.d === d); ut.push(lag(d, NIV[lvl][m.length % 4], { ...x, brukt: m.map(q => q.ty), har: ut.map(q => q.id) })) }
     for (let i = 0; ut.length < n; i++) ut.push(lag(D[i % D.length], NIV[lvl][1], { ...x, har: ut.map(q => q.id) }));
-    return ut;
+    const ny = ut.slice(har.length), L = ny.filter(q => vist(q.d) === 'logikk'), i = vist(naa) === 'logikk' ? 0 : ny.findIndex(q => vist(q.d) === 'logikk'), R2 = ny.filter(q => vist(q.d) !== 'logikk');
+    return L.length ? [...har, ...R2.slice(0, i), ...bland(L), ...R2.slice(i)] : ut;
   }
 
   /* ---- Svar ---- */
@@ -226,8 +229,7 @@ const IQ = (() => {
     rekker: '<g fill="url(#iqg)"><rect x="42" y="112" width="26" height="42" rx="6"/><rect x="78" y="86" width="26" height="68" rx="6"/><rect x="114" y="60" width="26" height="94" rx="6"/></g><path d="M48 92l50-46M74 44h26v26" fill="none" stroke="#F5F5F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
     rom: '<path d="M100 40l54 30-54 30-54-30z" fill="#ffc35a"/><path d="M46 74l51 29v58l-51-29z" fill="#F9A800"/><path d="M154 74l-51 29v58l51-29z" fill="#a86a00"/>',
     husk: '<path d="M30 100c18-34 42-50 70-50s52 16 70 50c-18 34-42 50-70 50s-52-16-70-50z" fill="#F5F5F2"/><circle cx="100" cy="100" r="33" fill="url(#iqg)"/><circle cx="100" cy="100" r="15" fill="#111"/><circle cx="111" cy="89" r="6" fill="#fff"/>',
-    logikk: '<path d="M100 34a48 48 0 0 0-27 88c6 4 8 9 8 15h38c0-6 2-11 8-15a48 48 0 0 0-27-88z" fill="url(#iqg)"/><g fill="#8b949d"><rect x="80" y="143" width="40" height="9" rx="4.500"/><rect x="85" y="157" width="30" height="9" rx="4.500"/></g><path d="M78 78a24 24 0 0 1 20-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>',
-    lure: tkst(72, 148, 140, '?', 'url(#iqg)') + tkst(142, 148, 140, '!', '#F5F5F2') };
+    logikk: '<path d="M100 34a48 48 0 0 0-27 88c6 4 8 9 8 15h38c0-6 2-11 8-15a48 48 0 0 0-27-88z" fill="url(#iqg)"/><g fill="#8b949d"><rect x="80" y="143" width="40" height="9" rx="4.500"/><rect x="85" y="157" width="30" height="9" rx="4.500"/></g><path d="M78 78a24 24 0 0 1 20-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>' };
   const ikon = d => sv(200, 200, plate(200) + MERKE[d], '');
   /* Tallene kommer ett og ett. ms = tid siden figuren kom */
   const sifferNaa = (f, ms) => { const i = Math.floor((ms - 300) / TALLTID); return ms > 300 && i < f.s.length && (ms - 300) % TALLTID < 1150 ? f.s[i] : '' };
@@ -246,6 +248,6 @@ const IQ = (() => {
   const TITTEL = [[130, 'Mestersmed'], [118, 'Skarp som en nyslipt kniv'], [106, 'Godt smidd'], [95, 'Helt vanlig stål'], [82, 'Trenger litt sliping'], [0, 'Sløv, men sterk']], tittel = iq => TITTEL.find(x => iq >= x[0])[1];
   /* Andelen av folk som ligger under, på en normalfordeling med 100 i midten og 15 i spredning */
   const bedreEnn = iq => { const z = (iq - 100) / 15, t = 1 / (1 + .2316419 * Math.abs(z)), p = .3989423 * Math.exp(-z * z / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return Math.round(100 * (z > 0 ? 1 - p : p)) };
-  return { DELER, OM, TYPER, FRA, lag, trekk, tegn, svarfigur, fasit, sifferNaa, pakk, pakkUt, rett, bits, tekst, farget, steg, endring, verdi, tittel, bedreEnn, lysrute, ikon, TING, SETN, samme };
+  return { DELER, OM, TYPER, FRA, lag, trekk, vist, tegn, svarfigur, fasit, sifferNaa, pakk, pakkUt, rett, bits, tekst, farget, steg, endring, verdi, tittel, bedreEnn, lysrute, ikon, TING, SETN, samme };
 })();
 if (typeof module !== 'undefined') module.exports = IQ;
