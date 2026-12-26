@@ -2,6 +2,7 @@
 const E=require('../../live/escape.js');const krev=(v,t)=>{if(!v)throw Error(t)};let ant=0;
 const tikk=(G,s,sek,x={})=>{const h=[];for(let t=0;t<sek;t+=.05)G.tikk(s,{dt:.05,lys:[],hold:[],n:1,asp:1.78,sted:()=>null,...x},h);return h};
 const galt=(G,s)=>{krev(!s.ferdig&&s.sperr>0,'galt svar ble godtatt');const l=[];krev(!G.gjor(s,0,1,l),'låst');tikk(G,s,6.2);krev(!(s.sperr>0),'låser seg opp')};
+const ord=(G,s)=>{const x=[...s.o].map(c=>s.al.indexOf(c));krev(x.every(v=>v>=0),'bokstav');x.forEach((v,i)=>G.gjor(s,i,i?v:(v+1)%12,[]));G.gjor(s,x.length,1,[]);galt(G,s);G.gjor(s,0,x[0],[]);G.gjor(s,x.length,1,[])};
 const LOS={
  vekt:(G,s)=>{for(let r=0;r<s.R;r++){krev(s.r===r,'runde');krev(G.diff(s)!==0,'løst fra start');s.fasit.forEach(i=>G.gjor(s,i,1,[]));krev(G.diff(s)===0,'fasiten stemmer ikke');G.gjor(s,s.l.length,1,[]);if(r+1<s.R)tikk(G,s,2.2)}},
  hjul:(G,s)=>{krev(!G.gang(s).hel,'løst fra start');krev(!G.gjor(s,s.h.length,1,[]),'spaken går uten hjul');for(const[i,h]of s.h.entries())krev(G.gjor(s,i,h.rett,[]),'får ikke satt på hjul');const g=G.gang(s);krev(g.hel,'kjeden går ikke');G.gjor(s,s.h.length,1,[]);tikk(G,s,2)},
@@ -21,6 +22,13 @@ const LOS={
  vitner:(G,s)=>{for(let r=0;r<s.R;r++){if(!r){s.p.forEach((p,i)=>i!==(s.t?0:1)&&G.gjor(s,i,1,[]));G.gjor(s,s.N,1,[]);galt(G,s);krev(!s.ned.some(Boolean),'bildene snus tilbake')}s.p.forEach((p,i)=>i!==s.t&&G.gjor(s,i,1,[]));G.gjor(s,s.N,1,[]);if(r+1<s.R)tikk(G,s,2)}},
  safe:(G,s)=>{for(let r=0;r<s.R;r++){krev(s.r===r,'runde');s.m.forEach((m,i)=>{while(s.v[i]!==m)G.gjor(s,i,1,[])});krev(G.tlf(s).sp.every(x=>x.k),'klikk');tikk(G,s,1.8);if(r+1<s.R)tikk(G,s,2)}},
  bolger:(G,s)=>{for(let r=0;r<s.R;r++){krev(s.r===r&&!G.lik(s),'runde');s.b.forEach((j,i)=>{while(s.v[j]!==s.m[j])G.gjor(s,i,s.v[j]<s.m[j]?1:-1,[])});tikk(G,s,1.7);if(r+1<s.R)tikk(G,s,1.8)}},
+ morse:(G,s)=>{const sett=new Set();for(let t=0;t<40;t+=.05){G.tikk(s,{dt:.05},[]);if(s.paa)sett.add(s.paa)}krev(sett.size===[...s.o].reduce((n,c)=>n+G.MORSE[c].length,0),'blinkene');krev([...s.o].every(c=>s.led.join('').includes(c)),'nøkkelen mangler bokstaver');ord(G,s)},
+ bokkode:(G,s)=>{krev(s.led.length===s.o.length,'spor');ord(G,s)},
+ klokker:(G,s)=>{G.gjor(s,s.v.length,1,[]);galt(G,s);s.f.forEach((v,i)=>{while(s.v[i]!==v)G.gjor(s,i,1,[])});G.gjor(s,s.v.length,1,[])},
+ kasser:(G,s)=>{const v=G.vei(s);krev(v&&v.length>=10&&v.length<s.maks,'vei');for(const[i,r]of v)krev(G.gjor(s,i,r,[]),'skyv')},
+ mosaikk:(G,s)=>{s.fas.forEach((c,i)=>krev(G.gjor(s,i,c,[]),'legg'));krev(s.f.every((_,i)=>G.passer(s,i)),'kantene')},
+ reaktor:(G,s)=>{let n=0;while(!s.ferdig&&n++<99){const o=s.o[0];G.gjor(s,o.h,o.v,[]);krev(new Set(s.o.map(o=>o.h)).size===s.o.length,'to ordrer på samme bryter');tikk(G,s,.5)}},
+ tegning:(G,s)=>{for(let r=0;r<s.R;r++){krev(s.r===r,'runde');krev(new Set(G.tlf(s).sp.flatMap(x=>x.S)).size===s.S.length,'mobilene viser ikke hele figuren');for(let j=1;j<s.vei.length;j++)G.gjor(s,[-7,1,7,-1].indexOf(s.vei[j]-s.vei[j-1]),1,[]);if(r+1<s.R)tikk(G,s,2)}},
  dor:(G,s)=>{s.h.forEach((h,i)=>{krev(h.m>=0&&h.m<=9,'tall '+h.m);while(h.v!==h.m)G.gjor(s,i,1,[])});tikk(G,s,1.4);krev(s.fase==='hold','hold');tikk(G,s,4,{hold:['a'],n:2});krev(!s.ferdig,'én var nok');tikk(G,s,4,{hold:['a','b'],n:2})}};
 for(const[t,G]of Object.entries(E.GATER))for(let niva=0;niva<3;niva++)for(let n=1;n<=10;n++)for(let k=0;k<12;k++){let st='';try{const o={n,niva,plater:[E.tal(0,9),E.tal(0,9),E.tal(0,9)],rom:'smia'};const s=JSON.parse(JSON.stringify(G.lag(o)));st=JSON.stringify(s);const f=Array.from({length:n},(_,i)=>'u'+i);
  const hd=E.fordel(G.hender(s),null,f),sp=E.fordel(G.spor(s),null,f,1);if(G.hender(s))krev(f.every(u=>hd.some(e=>e.includes(u)))&&hd.every(e=>e.length),'utdeling');const T=G.tlf(s);krev((T.hd||[]).length===G.hender(s)||t==='dor','hender');krev((T.sp||[]).length===G.spor(s),'spor');krev(!/undefined|NaN/.test(JSON.stringify(T)+G.oppdrag(s)+G.kort(s)),'tekst '+JSON.stringify(T));

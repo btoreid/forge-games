@@ -22,7 +22,7 @@ function Escape3DMer(K) {
     const D = S.dor = lagDor(...o.dor); sett(D.g, 0, 0, 10.75, 0, PI); g.add(D.g); D.nytt = n => { D.telle.clear(); for (const [x, y] of ESC.stokk([[-3.3, 3.4], [-4.15, 2.7], [-3.25, 1.9], [-4.1, 1.2], [3.3, 3.5], [4.15, 2.75], [3.25, 2], [4.1, 1.25]]).slice(0, n)) til(D.telle, o.telle(), x, y, -.05) };
     o.ting(st, g, S); bak(st);
     til(g, new T.HemisphereLight(...o.himmel)); const l = til(g, new T.SpotLight(o.sol[0], o.sol[1], 24, .75, .6, 1.4), 2.6, 5.3, 5.2); l.target.position.set(-.6, .4, -3.2); g.add(l.target); skyggelys(l); til(g, new T.PointLight(o.sol[2], 26, 10, 1.6), 0, 3.6, 7.2); const sx = til(g, stov(80, [7, 5, 6], o.stov ?? 0xffd9a0, .035, .35), 0, 0, 2); S.gaa.push((dt, t) => sx.userData.gaa(dt, t, .03));
-    S.st.lobby = { p: V(1.4, 2.2, 3), m: V(-6.25, 1.65, .5), f: 48 }; S.st.dor = { p: V(0, 2.3, 3.6), m: V(0, 2.12, 10.7), f: 42 }; return S;
+    S.st.lobby = o.lobby ?? { p: V(1.4, 2.2, 3), m: V(-6.25, 1.65, .5), f: 48 }; S.st.dor = { p: V(0, 2.3, 3.6), m: V(0, 2.12, 10.7), f: 42 }; return S;
   }
   const stol = (n, r, h, ma, k = m.messing) => { const g = gruppe(sett(syl(r * .84, r, h, ma, n), 0, h / 2, 0), sett(boks(r * 2.7, .22, r * 2.7, ma), 0, .11, 0), sett(syl(r * 1.25, r * .9, .35, ma, 24), 0, h - .3, 0), sett(boks(r * 2.7, .2, r * 2.7, ma), 0, h - .05, 0)); til(g, ring(r * 1.02, .05, k), 0, .32, 0, PI / 2); til(g, ring(r * .86, .05, k), 0, h - .52, 0, PI / 2); return g };
 
@@ -190,4 +190,5 @@ function Escape3DMer(K) {
     },
     hend(h) { const P = K.P; if (h.e === 'delvis' || h.e === 'ferdig') for (const q of [-2.5, 0, 2.5]) gnist(w(q, .5), 18, 0x7dffa8, 3) }, anker: s => s.b.map((j, i) => ({ p: w(K.P.x(i), -1.62, .3), t: s.niva ? 'ABCDE'[i] : ['Høyde', 'Bredde', 'Forskyvning', 'Krusning', 'Tetthet'][j], k: s.niva ? 'lite' : 'navn', i })), ut() { slutt('bolger') },
   };
+  Escape3DFlere(K, { lagRom, tavle, spak, start, slutt, w, mot, plass, farget, glass, egen, ark, stol });
 }
