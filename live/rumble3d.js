@@ -318,7 +318,10 @@ void main(){vec3 c=texture(uA,vQ).rgb+texture(uB,vQ).rgb*uG;vec2 q=vQ-.5;c*=1.-.
       const n = N[N.length - 1], w = b * 2.5, sp2 = [E[0], y * .75, E[1]], mt = [A[0], y + 1.1, A[1]]; for (const s of [-1, 1]) { const k = kant(A, n, s * w, .5); fl(mt, k, sp2); fl(mt, k, kant(A, n, 0, .5)) } }
     if (v.length) { gl.bindBuffer(gl.ARRAY_BUFFER, pil.b); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW) } return v.length / 12;
   }
-  return { tegn, kamera, pek, treff, storrelse, get niva() { return niva }, sett(n) { if (n === niva) return; niva = n; W = 0; if (skT) { gl.deleteTexture(skT); gl.deleteFramebuffer(skF); skT = null } }, get tapt() { return tapt }, gl, varm(l) { for (const k of l) form(k) } };
+  /* Tida ett bilde tar på denne maskinen, i ms. readPixels venter til skjermkortet er ferdig. Skiller en treg maskin fra en nettleser som bare slipper til sjelden (skjult vindu, strømsparing) */
+  const vent = () => gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+  const kostnad = f => { vent(); const t = performance.now(); f(); vent(); return performance.now() - t };
+  return { tegn, kamera, pek, treff, kostnad, storrelse, get niva() { return niva }, sett(n) { if (n === niva) return; niva = n; W = 0; if (skT) { gl.deleteTexture(skT); gl.deleteFramebuffer(skF); skT = null } }, get tapt() { return tapt }, gl, varm(l) { for (const k of l) form(k) } };
 }
 /* Filmen: gjør støtet fra rumble.js om til figurer som lener seg, slår, tumler utfor og plasker i smelta. Husker hver smed fra bilde til bilde.
    b: { p, s, neste, L, malm, a, naa, info, cx, cy, px, piler, vind, rolig }. info(id) = { r, f, v, bot, krone, meg } */

@@ -314,7 +314,7 @@ let D = null; function demo(naa) {
 }
 let sisteBilde = 0; function bilde() {
   const naa = performance.now(), dt = naa - sisteBilde; sisteBilde = naa;
-  if ((A || R3) && G && !document.hidden) { treg = dt > 34 && dt < 1500 ? treg + Math.min(6, dt / 34) : Math.max(0, treg - 1); if (treg > 45) { treg = 0; enklere() } }
+  if ((A || R3) && G && !document.hidden) { treg = dt > 34 && dt < 1500 ? treg + Math.min(6, dt / 34) : Math.max(0, treg - 1); if (treg > 45) { treg = 0; if (!R3 || R3.kostnad(() => tegn(naa)) > 24) enklere() } }
   if (!G) { if (tegn.ny) { tegn.ny = false; tegn(naa) } return } if (A) { kjor(naa); tegn(naa); tegn.ny = true } else if (R3 || G.ph === 'lobby' || RP || tegn.ny) { tegn.ny = tegn.igjen = false; tegn(naa); if (tegn.igjen) tegn.ny = true }
 }
 /* Svak TV-boks: ett trinn enklere om gangen, så bevegelsene går jevnt. Til slutt den flate tegningen */
