@@ -13,13 +13,13 @@
 2|Hvilket dyr har fingeravtrykk som ligner mest på menneskets, bortsett fra apene?|Koala|Vaskebjørn|Katt|Bjørn|Avtrykkene er så like at de er vanskelige å skille i mikroskop.
 2|Hvor lever pingviner i naturen?|På den sørlige halvkule|I Arktis|På Grønland|På Svalbard|Noen få lever helt oppe ved ekvator, på Galápagos.
 2|Hvilken fugl kan fly baklengs?|Kolibri|Svale|Albatross|Falk|Vingene beveger seg i et åttetall.
-2|Hvilken fugl stuper raskest?|Vandrefalk|Kongeørn|Hubro|Havørn|Den er målt til over 300 kilometer i timen.
+2|Hvilken fugl stuper raskest?|Vandrefalk|Kongeørn|Hubro|Havørn|En trent falk ble målt til 389 kilometer i timen i stup i 2005.
 2|Hva heter Norges nasjonalfugl?|Fossekall|Kjøttmeis|Rype|Havørn|Lytterne i NRK stemte den fram i 1963. Den dykker etter mat i rennende vann.
 1|Hvilket dyr kalles skogens konge i Norge?|Elg|Bjørn|Ulv|Hjort|En stor okse kan veie over 500 kilo.
 2|Hva er en narhval kjent for?|En lang støttann|Tre hjerter|Å lyse i mørket|Å bygge rede|Tannen kan bli over to meter lang.
 1|Hvilken gruppe dyr hører edderkopper til?|Edderkoppdyr|Insekter|Krepsdyr|Bløtdyr|De har åtte bein, mens insekter har seks.
 2|Hva slags dyr er en salamander?|Amfibium|Reptil|Fisk|Pattedyr|Den trenger vann for å formere seg, som frosken.
-3|Hvilket dyr er en okapi nærmest i slekt med?|Sjiraff|Sebra|Hest|Antilope|Den er stripet på beina som en sebra, men har blå sjirafftunge.
+3|Hvilket dyr er en okapi nærmest i slekt med?|Sjiraff|Sebra|Hest|Antilope|Den er stripet på beina som en sebra, men har lang, mørk tunge som sjiraffen.
 2|Hvilken farge har isbjørnens hud under pelsen?|Svart|Hvit|Rosa|Grå|Pelshårene er egentlig gjennomsiktige.
 2|Hvilket sjødyr får hannen til å gå gravid?|Sjøhest|Delfin|Blekksprut|Hai|Hunnen legger eggene i en lomme på magen hans.
 3|Hva kalles frykten for edderkopper?|Araknofobi|Klaustrofobi|Agorafobi|Akrofobi|Etter det greske ordet for edderkopp, «arachne».
@@ -100,11 +100,11 @@
 1|Hvilket land overfalt Norge 9. april 1940?|Tyskland|Sovjetunionen|Sverige|Italia|
 2|Hvilken krysser ble senket i Oslofjorden 9. april 1940?|Blücher|Bismarck|Tirpitz|Scharnhorst|Den ble truffet av kanoner og torpedoer fra Oscarsborg.
 3|Hvor produserte tyskerne tungtvann i Norge?|Vemork ved Rjukan|Odda|Mo i Rana|Kirkenes|
-3|Hvem oppdaget Vinland rundt år 1000?|Leiv Eiriksson|Eirik Raude|Olav Tryggvason|Harald Hårfagre|
+3|Hvem gikk i land i Vinland rundt år 1000?|Leiv Eiriksson|Eirik Raude|Olav Tryggvason|Harald Hårfagre|Bjarne Herjolfsson hadde sett kysten før ham, men gikk ikke i land.
 2|Hvem grunnla mongolriket?|Djengis Khan|Kublai Khan|Attila|Tamerlan|
 2|Hvem var den siste tsaren i Russland?|Nikolaj 2.|Aleksander 3.|Peter den store|Ivan den grusomme|Han gikk av i 1917 og ble drept med familien året etter.
 2|Hvilken hendelse utløste første verdenskrig?|Skuddene i Sarajevo|Angrepet på Pearl Harbor|Invasjonen av Polen|Senkingen av Titanic|Erkehertug Franz Ferdinand ble drept 28. juni 1914.
-1|Hvilket land ga Frihetsgudinnen til USA?|Frankrike|Storbritannia|Spania|Italia|Gustave Eiffel tegnet stålskjelettet inni statuen.
+1|Hvilket land ga Frihetsgudinnen til USA?|Frankrike|Storbritannia|Spania|Italia|Gustave Eiffel tegnet jernskjelettet inni statuen.
 2|Hvilken dronning var den siste faraoen i Egypt?|Kleopatra|Nefertiti|Hatsjepsut|Nefertari|
 2|Hvem skrev de 95 tesene i 1517?|Martin Luther|Jean Calvin|Erasmus av Rotterdam|Huldrych Zwingli|Han skal ha slått dem opp på kirkedøra i Wittenberg.
 2|Hvilken union gikk Norge ut av i 1905?|Unionen med Sverige|Unionen med Danmark|Kalmarunionen|EFTA|
@@ -112,7 +112,7 @@
 2|Hvilken romferd tok mennesker rundt månen i 2026?|Artemis II|Apollo 18|Gemini 13|Sojuz 5|De fire om bord var lenger fra jorda enn noen hadde vært før.
 1|Hvilken romferd landet på månen i 1969?|Apollo 11|Apollo 13|Gemini 8|Vostok 1|Apollo 13 måtte snu i 1970 etter en eksplosjon om bord.
 3|Hvilken by lå under aske i vulkanutbruddet sammen med Pompeii?|Herculaneum|Ostia|Kartago|Sparta|Byen lå vest for Vesuv og ble dekket av varm aske og gass.
-1|Hva het skipet som sank etter å ha truffet et isfjell i 1912?|Titanic|Lusitania|Britannic|Olympic|Over 1 500 mennesker døde.
+1|Hva het skipet som sank etter å ha truffet et isfjell i 1912?|Titanic|Lusitania|Britannic|Olympic|Rundt 1 500 mennesker døde.
 2|Hvilken borgerkrig sto mellom nordstater og sørstater?|Den amerikanske|Den spanske|Den russiske|Den engelske|Krigen varte fra 1861 til 1865.
 3|Hvilken mur bygde romerne tvers over Nord-England?|Hadrians mur|Berlinmuren|Den kinesiske mur|Antonius' mur|Keiser Hadrian satte i gang byggingen i år 122.
 2|Hva var vikingenes viktigste angrepsskip kjent som?|Langskip|Galeon|Karavell|Fregatt|Det kunne seile over åpent hav og ros opp grunne elver.
@@ -343,7 +343,7 @@
 1|Hvem kalles «The King of Pop»?|Michael Jackson|Elvis Presley|Prince|James Brown|Elvis Presley ble kalt kongen av rock.
 1|Hvilken norsk artist vant Eurovision med «Fairytale»?|Alexander Rybak|Elisabeth Andreassen|KEiiNO|Jahn Teigen|Han vant med 387 poeng i Moskva i 2009.
 1|Hvilken gruppe vant Eurovision for Norge med «La det swinge»?|Bobbysocks|Secret Garden|Dollie de Luxe|Ketil Stokkan|Det var Norges første seier, i 1985.
-2|Hvem vant Eurovision for Norge med «Nocturne»?|Secret Garden|Bobbysocks|Alexander Rybak|Sissel Kyrkjebø|Låta har bare 24 ord tekst.
+2|Hvem vant Eurovision for Norge med «Nocturne»?|Secret Garden|Bobbysocks|Alexander Rybak|Sissel Kyrkjebø|Låta er nesten uten tekst.
 2|Hvilken familie hører saksofonen til?|Treblåserne|Messingblåserne|Strykerne|Slagverket|Den er av messing, men har rørblad som klarinetten.
 2|Hva betyr «forte» i noter?|Sterkt|Svakt|Fort|Sakte|
 2|Hva betyr «piano» i noter?|Svakt|Sterkt|Fort|Lyst|
@@ -413,8 +413,6 @@
 1|Hvilken by kalles Nordens Paris?|Tromsø|Bergen|Ålesund|Bodø|
 2|Hvilken by brant i 1904 og ble bygd opp igjen i jugendstil?|Ålesund|Molde|Kristiansund|Trondheim|Rundt 850 hus brant, men bare én person døde.
 3|Hvilken by kalles rosenes by?|Molde|Ålesund|Lillesand|Halden|
-1|Hvor ligger Nidarosdomen?|Trondheim|Oslo|Bergen|Stavanger|
-1|Hvor ligger Bryggen?|Bergen|Trondheim|Stavanger|Ålesund|Trehusene er på UNESCOs verdensarvliste.
 2|Hvor ligger Preikestolen?|Rogaland|Vestland|Møre og Romsdal|Agder|Toppen er 604 meter over Lysefjorden.
 2|Hvor ligger Trollstigen?|Møre og Romsdal|Vestland|Innlandet|Nordland|
 1|Hva heter Norges sørligste punkt på fastlandet?|Lindesnes|Lista|Nordkapp|Stad|
