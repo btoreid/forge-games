@@ -80,8 +80,17 @@ function stoet(p, s, pk, malm, slag = [], v = {}) { // v: vind = retning, hr = h
   return S;
 }
 
-/* Hjelp til barn: et støt som ville sklidd utfor av seg selv, stopper på trygg plate i stedet. neste = det som er igjen etter støtet */
-function trygt(p, neste, q, s) { if (s?.m !== 'dytt') return s; const f = MU / (p.mu || MU); for (let l = s.l; l > 6; l -= 3) { let ok = true; for (let d = 0; ok && d <= l * f; d += 5) ok = paa(p, d > l * f - 5 ? neste : 1, q.x + Math.cos(s.a) * d, q.y + Math.sin(s.a) * d); if (ok && paa(p, neste, q.x + Math.cos(s.a) * l * f, q.y + Math.sin(s.a) * l * f)) return { ...s, l } } return { ...s, l: 6 } }
+/* Veien et støt tar når det ikke treffer noen. Bare der den ikke er rett: nagler, virvel, magnet og vind. Ellers null, og pila er en strek */
+function spor(p, sh, q, s, v = {}) {
+  if (s?.m !== 'dytt' || !(p.virvel || p.magnet || v.vind != null || naglene(p, krymp(sh)).length)) return null;
+  const S = stoet(p, krymp(sh), [{ id: 0, x: q.x, y: q.y, r: q.r, sikt: s }], [], [], v), k = S.K[0], L = [[q.x, q.y]]; for (let i = 1; i < 1500 && !S.ferdig && !k.ute; i++) { S.step(1 / 120); if (i % 3 === 0) L.push([k.x, k.y]) } L.push([k.x, k.y]); return L;
+}
+/* Hjelp til barn: et støt som ville sklidd utfor av seg selv, kortes ned til det stopper på trygg plate. Prøves i selve fysikken, så nagler, virvel og vind er med. sh = støtet i runden, v = vind og hammer */
+function trygt(p, sh, q, s, v) {
+  if (s?.m !== 'dytt') return s; const na = krymp(sh), ne = krymp(sh + 1);
+  for (let l = s.l; l > 6; l -= 4) { const S = stoet(p, na, [{ id: 0, x: q.x, y: q.y, r: q.r || 10, barn: true, sikt: { ...s, l } }], [], [], v), k = S.K[0]; for (let i = 0; i < 1500 && !S.ferdig && !k.ute; i++) S.step(1 / 120); if (!k.ute && paa(p, ne, k.x, k.y)) return { ...s, l } }
+  return { ...s, l: 6 };
+}
 
 /* Datasmed: prøver en del støt i hodet og velger det beste. skarp 0-1 */
 function tenk(p, s, neste, pk, malm, meg, skarp, vr) {
@@ -137,10 +146,13 @@ function tegnSmed(c, x, y, r, farge, o = {}) {
 }
 function tegnMalm(c, x, y, z = 1) { c.save(); c.translate(x, y); c.scale(z, z); c.beginPath(); [[-4, 1], [-2.4, -3.2], [1.6, -3.8], [4.2, -.6], [2.8, 3.2], [-2, 3.6]].forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.closePath(); c.fillStyle = '#FFC02E'; c.fill(); c.lineWidth = 1; c.strokeStyle = '#111'; c.stroke(); c.beginPath(); c.moveTo(-1.8, -1.8); c.lineTo(.8, -2.3); c.strokeStyle = '#fff'; c.lineWidth = .9; c.stroke(); c.restore() }
 /* Pil fra smeden til der den stopper hvis den ikke treffer noe */
-function tegnPil(c, x, y, r, a, l, farge, o = {}) {
-  const ux = Math.cos(a), uy = Math.sin(a); if (l < 3) return; const e = Math.max(r + 3, l), w = o.w || 3; c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
-  for (const [f, b] of [['#111', w + 1.8], [farge, w]]) { c.strokeStyle = f; c.lineWidth = b; c.beginPath(); c.moveTo(x + ux * r, y + uy * r); c.lineTo(x + ux * e, y + uy * e); const h = w * 1.9; c.moveTo(x + ux * e - (ux + uy) * h, y + uy * e - (uy - ux) * h); c.lineTo(x + ux * e, y + uy * e); c.lineTo(x + ux * e - (ux - uy) * h, y + uy * e - (uy + ux) * h); c.stroke() }
-  if (o.spok) { c.setLineDash([2.5, 2.5]); c.lineWidth = 1; c.strokeStyle = '#fff'; c.beginPath(); c.arc(x + ux * l, y + uy * l, r, 0, TAU); c.stroke() } c.restore();
+function tegnPil(c, x, y, r, a, l, farge, o = {}) { // o.vei = punktene pila skal følge, ellers rett fram
+  if (l < 3) return; const w = o.w || 3, V = o.vei, E = V ? V[V.length - 1] : [x + Math.cos(a) * l, y + Math.sin(a) * l]; let P = V ? V.filter(q => Math.hypot(q[0] - x, q[1] - y) >= r) : [];
+  if (P.length < 2) { const e = Math.max(r + 3, V ? 0 : l); P = [[x + Math.cos(a) * r, y + Math.sin(a) * r], [x + Math.cos(a) * e, y + Math.sin(a) * e]] }
+  const [ex, ey] = P[P.length - 1]; let f = P[0]; for (let i = P.length - 2; i >= 0; i--) if (Math.hypot(ex - P[i][0], ey - P[i][1]) > 4) { f = P[i]; break } const b = Math.atan2(ey - f[1], ex - f[0]), ux = Math.cos(b), uy = Math.sin(b), h = w * 1.9;
+  c.save(); c.lineCap = 'round'; c.lineJoin = 'round';
+  for (const [st, br] of [['#111', w + 1.8], [farge, w]]) { c.strokeStyle = st; c.lineWidth = br; c.beginPath(); P.forEach((q, i) => i ? c.lineTo(q[0], q[1]) : c.moveTo(q[0], q[1])); c.moveTo(ex - (ux + uy) * h, ey - (uy - ux) * h); c.lineTo(ex, ey); c.lineTo(ex - (ux - uy) * h, ey - (uy + ux) * h); c.stroke() }
+  if (o.spok) { c.setLineDash([2.5, 2.5]); c.lineWidth = 1; c.strokeStyle = '#fff'; c.beginPath(); c.arc(E[0], E[1], r, 0, TAU); c.stroke() } c.restore();
 }
 function tegnVind(c, a, s = 1) { c.save(); c.rotate(a); c.lineCap = c.lineJoin = 'round'; c.lineWidth = 3; c.strokeStyle = '#8fd0ff66'; for (const [x, y] of [[-48, -26], [6, -40], [30, 6], [-24, 18], [14, 44], [-60, 46]]) { c.beginPath(); c.moveTo(x * s - 10, y * s); c.lineTo(x * s + 10, y * s); c.moveTo(x * s + 4, y * s - 6); c.lineTo(x * s + 10, y * s); c.lineTo(x * s + 4, y * s + 6); c.stroke() } c.restore() }
 function tegnKrone(c, x, y, r) { c.save(); c.translate(x, y - r * 1.12); c.scale(r / 10, r / 10); c.beginPath(); [[-7, 1], [-8, -8], [-3.6, -4], [0, -10], [3.6, -4], [8, -8], [7, 1]].forEach(([a, b], i) => i ? c.lineTo(a, b) : c.moveTo(a, b)); c.closePath(); c.fillStyle = '#FFC02E'; c.fill(); c.lineWidth = 1.5; c.lineJoin = 'round'; c.strokeStyle = '#111'; c.stroke(); c.restore() }
@@ -148,6 +160,6 @@ function tegnHammer(c, x, y, z = 1, farge = '#F9A800', lft = 0, hr = HR) { // lf
   c.save(); c.translate(x, y); c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, hr, 0, TAU); c.fillStyle = farge + '22'; c.fill(); c.setLineDash([4, 3]); c.lineWidth = 1.1; c.strokeStyle = farge; c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
   c.scale(z, z); c.translate(0, -lft * 26); c.rotate(-lft * .5); c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.fillStyle = farge; c.beginPath(); c.rect(-8, -13, 16, 13); c.fill(); c.stroke(); c.fillStyle = '#6b4a2a'; c.beginPath(); c.rect(8, -9, 19, 5); c.fill(); c.stroke(); c.restore();
 }
-return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, TAU };
+return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, spor, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, TAU };
 })();
 if (typeof module !== 'undefined') module.exports = Rumble;

@@ -72,7 +72,7 @@ const REGLER = `<div class="rgl"><div><b>Dra</b> fra smeden din dit du vil støt
 const minSmed = u => { const c = $('.smed'); if (c) B.tegnSmed(c.getContext('2d'), 110, 104, 78, farge(jeg()), { ute: u }) };
 function tegn() {
   if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + pane, rull = side === ny ? M.scrollTop : 0; if (S.ph !== 'run') vp = false;
-  $('#hv').textContent = (S.ph === 'lobby' || S.ph === 'end' ? '' : `${p.tot} p · ${plass()}`) || p.n; topp();
+  $('#hv').textContent = (S.ph === 'lobby' || S.ph === 'end' ? '' : sjef() ? `${p.tot} p · nr. ${p.r}` : `${p.tot} p · ${plass()}`) || p.n; topp();
   if (pane === 'innst') { M.className = ''; return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0) } M.dataset.p = pane; if (pane === 'meny') { M.className = ''; side = ny; return meny(rull) }
   if (pane === 'regler') { M.className = ''; if (side !== ny) M.innerHTML = `<h1>Slik spiller dere</h1>${REGLER}<div class="nede"><button class="go" data-x="lukk">Skjønner</button></div>`; side = ny; return }
   if (S.ph === 'lobby') { M.className = ''; const k = ny + sjef() + p.c; if (side !== k || !$('#ov')) forside(); side = k; return forsidetekst() }
@@ -116,6 +116,7 @@ function sikteside() {
   C = $('#c'); X = C.getContext('2d'); plt = B.plate(S.map); maal(); const f = $('#fl'); f.onpointerdown = ned; f.onpointermove = flytt; f.onpointerup = f.onpointercancel = opp;
 }
 function maal() { const f = $('#fl'); if (!f) return; const d = Math.min(3, devicePixelRatio || 1), b = Math.floor(Math.min(f.clientWidth, f.clientHeight)); if (b < 40) return; C.style.width = C.style.height = b + 'px'; C.width = C.height = Math.round(b * d); px = C.width / 214 * B.zoom(B.krymp(S.sh)); male() }
+const vind = () => S.vri?.id === 'vind' ? { vind: S.vri.a } : {};
 const mu = () => B.MU / (plt.mu || B.MU); // på glatt plate rekker samme støt lenger
 function male() {
   if (!X || !S || S.ph !== 'aim') return; const p = jeg(), s = B.krymp(S.sh), ne = B.krymp(S.sh + 1); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.setTransform(px, 0, 0, px, C.width / 2, C.height / 2 - 2 * px); B.tegnPlate(X, plt, s, ne, px);
@@ -123,7 +124,7 @@ function male() {
   for (const m of (S.malm || '').split('|').filter(Boolean)) { const [x, y] = m.split(' '); B.tegnMalm(X, +x, +y) }
   const L = Object.entries(S.pl).filter(([, q]) => !q.u).sort(([a]) => a === me ? 1 : -1); for (const [u, q] of L) B.tegnSmed(X, q.x, q.y, q.s, farge(q), { meg: u === me, fast: u === me && sikt?.m === 'fast', ser: u === me && sikt?.m === 'dytt' ? sikt.a : Math.PI / 2 }); if (S.vri?.id === 'dusor') { const q = S.pl[S.vri.u]; if (q && !q.u) B.tegnKrone(X, q.x, q.y, q.s) }
   X.textAlign = 'center'; X.textBaseline = 'top'; X.lineJoin = 'round'; for (const [u, q] of L) { X.font = `700 ${L.length > 10 ? 5.4 : 6.6}px Inter,sans-serif`; X.lineWidth = 2; X.strokeStyle = '#101010'; const t = u === me ? 'Du' : q.n; X.strokeText(t, q.x, q.y + q.s * 1.25); X.fillStyle = u === me ? '#F9A800' : '#fff'; X.fillText(t, q.x, q.y + q.s * 1.25) }
-  if (sikt?.m === 'dytt') B.tegnPil(X, p.x, p.y, p.s, sikt.a, sikt.l * mu(), '#F9A800', { spok: true, w: 3.4 }); if (sikt?.m === 'slag') B.tegnHammer(X, sikt.x, sikt.y, 1, '#F9A800', 0, S.vri?.id === 'storhammer' ? 74 : B.HR);
+  if (sikt?.m === 'dytt') B.tegnPil(X, p.x, p.y, p.s, sikt.a, sikt.l * mu(), '#F9A800', { spok: true, w: 3.4, vei: B.spor(plt, S.sh, { ...p, r: p.s }, sikt, vind()) }); if (sikt?.m === 'slag') B.tegnHammer(X, sikt.x, sikt.y, 1, '#F9A800', 0, S.vri?.id === 'storhammer' ? 74 : B.HR);
   if (klar) { X.setTransform(1, 0, 0, 1, 0, 0) }
 }
 const vriTekst = () => { const v = B.vri(S.vri.id), n = S.vri.u === me ? 'Du' : S.pl[S.vri.u]?.n; return `<span class="vri">${v.navn}:</span> ${v.id === 'dusor' && n ? S.vri.u === me ? '+5 til den som dytter deg ut' : `+5 for å dytte ut ${esc(n)}` : v.id === 'kjempe' && n ? S.vri.u === me ? 'du er blitt kjempestor' : `${esc(n)} er blitt kjempestor` : v.om}` };
@@ -138,7 +139,7 @@ function ned(e) { if (klar || S.pause || e.button > 0) return; e.preventDefault(
 function flytt(e) {
   if (!drar || drar.id !== e.pointerId) return; const [x, y] = verden(e);
   if (jeg().u) sikt = { m: 'slag', x: Math.max(-100, Math.min(100, x)), y: Math.max(-100, Math.min(100, y)) };
-  else { const dx = x - drar.fra[0], dy = y - drar.fra[1], l = Math.hypot(dx, dy); if (l < 6 && !drar.i) return; drar.i = true; sikt = { m: 'dytt', a: Math.atan2(dy, dx), l: Math.max(4, Math.min(B.MAKS, l / mu())) }; if (jeg().barn) sikt = B.trygt(plt, B.krymp(S.sh + 1), jeg(), sikt) }
+  else { const dx = x - drar.fra[0], dy = y - drar.fra[1], l = Math.hypot(dx, dy); if (l < 6 && !drar.i) return; drar.i = true; sikt = { m: 'dytt', a: Math.atan2(dy, dx), l: Math.max(4, Math.min(B.MAKS, l / mu())) }; if (jeg().barn) sikt = B.trygt(plt, S.sh, { ...jeg(), r: jeg().s }, sikt, vind()) }
   male();
 }
 function opp(e) { if (!drar || drar.id !== e.pointerId) return; drar = null; if (sikt) sendSikt(); oppdater() }

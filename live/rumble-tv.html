@@ -4,8 +4,8 @@
 *{box-sizing:border-box}html{font-size:min(1.25vw,2.2222vh);height:100%}body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:500 1.5rem/1.25 Inter,system-ui,sans-serif;overflow:hidden}
 #c{position:fixed;inset:0;width:100%;height:100%}
 #a{position:fixed;inset:0;padding:1.4rem 2.4rem 1.6rem;display:flex;flex-direction:column;pointer-events:none}#a button,#m.lob{pointer-events:auto}
-header{white-space:nowrap;display:flex;align-items:center;gap:1.4rem;flex:none;height:3rem}h1,h2,.stort{font-family:Outfit,system-ui,sans-serif;font-weight:900}header h1{font-size:2.2rem;line-height:1;color:var(--ember);margin:0}header h1 b{color:#0f0f0f;-webkit-text-stroke:.2rem var(--ember);paint-order:stroke fill;letter-spacing:.03em}header .r{flex:none;margin-left:1rem}header .r b{letter-spacing:.12em;color:var(--ember)}
-#kn{margin-left:auto;display:flex;gap:.6rem;z-index:3;transition:opacity var(--motion-slow) var(--ease)}#kn.gjemt{opacity:0}button{font:700 1.3rem Inter,system-ui,sans-serif;color:var(--ink);background:#2a2a2a;border:0;border-radius:.8rem;padding:.55rem 1.1rem;min-height:2.8rem;cursor:pointer;transition:scale var(--motion-fast) var(--ease)}button:active{scale:.97}button:hover{background:#3a3a3a}.pri,[aria-pressed=true]{background:var(--ember);color:#111}.pri:hover,[aria-pressed=true]:hover{background:#ffbd33}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
+header{white-space:nowrap;display:flex;align-items:center;gap:1.1rem;flex:none;height:3rem}h1,h2,.stort{font-family:Outfit,system-ui,sans-serif;font-weight:900}header h1{font-size:2.2rem;line-height:1;color:var(--ember);margin:0}header h1 b{color:#0f0f0f;-webkit-text-stroke:.2rem var(--ember);paint-order:stroke fill;letter-spacing:.03em}header .r{flex:none}#hv{overflow:hidden;text-overflow:ellipsis}header h1,#kn{flex:none}header .r b{letter-spacing:.12em;color:var(--ember)}
+#kn button{padding-inline:.75rem;font-size:1.2rem}#kn{margin-left:auto;display:flex;gap:.35rem;z-index:3;transition:opacity var(--motion-slow) var(--ease)}#kn.gjemt{opacity:0}button{font:700 1.3rem Inter,system-ui,sans-serif;color:var(--ink);background:#2a2a2a;border:0;border-radius:.8rem;padding:.55rem 1.1rem;min-height:2.8rem;cursor:pointer;transition:scale var(--motion-fast) var(--ease)}button:active{scale:.97}button:hover{background:#3a3a3a}.pri,[aria-pressed=true]{background:var(--ember);color:#111}.pri:hover,[aria-pressed=true]:hover{background:#ffbd33}button:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.45;cursor:default}
 #m{flex:1;min-height:0;margin-top:1rem;position:relative}
 .side{overflow:hidden;position:absolute;right:0;top:0;bottom:0;width:27rem;display:flex;flex-direction:column;gap:.9rem;background:#121212;border-radius:1.4rem;padding:1.4rem 1.5rem;animation:inn var(--motion-base) var(--ease)}@keyframes inn{from{opacity:0}}
 .side h2{font-size:2.6rem;line-height:1.05;margin:0;color:var(--ember)}.side p{margin:0}.mute{color:var(--mute)}
@@ -77,17 +77,17 @@ function velgVri() {
 }
 function sikte() {
   G.ph = 'aim'; A = null; for (const p of [...Object.values(G.pl), ...Object.values(G.bot)]) { p.klar = false; p.sikt = null }
-  const lang = G.sh === 0 ? 5500 : 500; G.pause = G.vilpause ? sek() * 1000 : 0; G.vilpause = 0; dl = N.tid() + sek() * 1000 + lang; if (!G.sh) rop(`<b>${esc(plata().navn)}</b><span>${esc(G.vri ? B.vri(G.vri.id).navn + ': ' + vriTekst() : plata().om)}</span>`, 2600); vis(); send(); gem(); tenker = Object.keys(G.bot);
+  const lang = G.sh === 0 ? 5500 : 500; G.pause = G.vilpause ? sek() * 1000 : 0; G.vilpause = 0; dl = N.tid() + sek() * 1000 + lang; if (!G.sh) rop(`<b>${esc(plata().navn)}</b><span>${G.vri ? B.vri(G.vri.id).navn + ': ' + vriTekst() : plata().om}</span>`, 2600); vis(); send(); gem(); tenker = Object.keys(G.bot);
 }
 let tenker = []; // én datasmed om gangen, så bildet ikke hakker
 function tenkEn() {
   const u = tenker.pop(), b = G.bot[u], q = pk(u); if (!b || !q || b.klar) return; const L = levende().map(x => ({ ...x, r: R(x) }));
   b.sikt = q.ute ? B.tenkSlag(L, u) : B.tenk(plata(), B.krymp(G.sh), B.krymp(G.sh + 1), L, G.malm, u, SKARP[G.opt.skarp], vr()); b.klar = true; status(); send();
 }
-function lesSikt() { for (const [u, p] of Object.entries(G.pl)) { const a = P[u]?.a; p.sikt = null; if (a?.k !== nk()) continue; const s = B.pakkUt(a.v), q = pk(u); if (!s || (s.m === 'slag') !== (!q || !!q.ute)) continue; p.sikt = p.barn && q ? B.trygt(plata(), B.krymp(G.sh + 1), q, s) : s } }
+function lesSikt() { for (const [u, p] of Object.entries(G.pl)) { const a = P[u]?.a; p.sikt = null; if (a?.k !== nk()) continue; const s = B.pakkUt(a.v), q = pk(u); if (!s || (s.m === 'slag') !== (!q || !!q.ute)) continue; p.sikt = p.barn && q ? B.trygt(plata(), G.sh, { ...q, r: R(q) }, s, vr()) : s } }
 function avfyr() {
   if (G.ph !== 'aim') return; while (tenker.length) tenkEn(); lesSikt(); G.ph = 'run'; G.pause = 0; const f = { fast: 0, slag: [] };
-  const L = levende().map(q => ({ id: q.id, x: q.x, y: q.y, r: R(q), barn: hvem(q.id)?.barn, sikt: hvem(q.id)?.sikt || null })); for (const p of alle()) if (p.sikt?.m === 'slag') f.slag.push({ id: p.u, x: p.sikt.x, y: p.sikt.y });
+  const L = levende().map(q => ({ id: q.id, x: q.x, y: q.y, r: R(q), barn: hvem(q.id)?.barn, sikt: hvem(q.id)?.sikt || null })); for (const q of L) q.vei = B.spor(plata(), G.sh, q, q.sikt, vr()); for (const p of alle()) if (p.sikt?.m === 'slag') f.slag.push({ id: p.u, x: p.sikt.x, y: p.sikt.y });
   ropStopp(); A = { t0: performance.now(), pk: L, poeng: [], teller: {}, ute: 0, slag: f.slag, S: null, fall: [], gnist: [], fase: 0 }; vis(); send();
 }
 const dyttet = (id, av) => { const q = pk(id); if (q.ute) return; q.ute = true; q.av = av && hvem(av) ? av : null; const p = hvem(id); if (p) p.st.ut++; q.nr = ++A.ute + G.sh * 100; if (q.av) { (G.rp[av] ||= {}).dytt = (G.rp[av].dytt || 0) + 1; hvem(av).st.dytt++; const dus = G.vri?.id === 'dusor' && G.vri.u === id; if (dus) G.rp[av].dusor = 1; const k = av + '>' + id; G.par[k] = (G.par[k] || 0) + 1; const t = A.teller[av] = (A.teller[av] || 0) + 1; A.poeng.push({ id: av, t: performance.now(), s: dus ? '+5' : '+2' }); if (t > 1 || dus) rop(`<b>${esc(hvem(av).n)}</b><span>${dus ? 'tok dusøren' : t === 2 ? 'dyttet ut to på én gang' : `dyttet ut ${t} på én gang`}</span>`, 1700); if (pk(av)?.ute && A.slag.some(s => s.id === av)) hvem(av).st.slag++ } G.log.push(q.av ? [av, id] : [null, id]); status() };
@@ -162,7 +162,7 @@ function liste(T, ferdig) { return `<div class="tab${T.length > 16 ? ' tett to m
 const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/CrKey/.test(navigator.userAgent);
 function knapper() {
   if (!PC) return; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
-  k.innerHTML = (f === 'aim' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over runden', 'hopp') : b('Støt nå', 'next')) : f === 'run' ? b(G.vilpause ? 'Pauser snart' : 'Pause', 'pause') : f === 'round' ? b(G.i + 1 < G.n ? 'Neste runde' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + b(G.opt.lyd ? 'Lyd på' : 'Lyd av', 'lyd') + b('Innstillinger', 'inn') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm', 'full') : '');
+  k.innerHTML = (f === 'aim' ? b(G.pause ? 'Fortsett' : 'Pause', 'pause') + (G.pause ? b('Hopp over', 'hopp') : b('Støt nå', 'next')) : f === 'run' ? b(G.vilpause ? 'Pauser snart' : 'Pause', 'pause') : f === 'round' ? b(G.i + 1 < G.n ? 'Neste runde' : 'Se resultatet', 'next', 'pri') : b(f === 'end' ? 'Spill igjen' : 'Start spillet', 'start', 'pri') + (f === 'end' ? b('Tilbake til start', 'lobby') : '')) + b(G.opt.lyd ? 'Lyd på' : 'Lyd av', 'lyd') + b('Innstillinger', 'inn') + (document.fullscreenEnabled ? b(document.fullscreenElement ? 'Vindu' : 'Fullskjerm', 'full') : '');
   if (f === 'lobby') k.querySelector('.pri').disabled = !Object.keys(G.pl).length; if (fok) k.querySelector(`[data-k="${fok}"]`)?.focus(); if ($('#inn').open) panel(); rort();
 }
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'aim' || G.ph === 'run') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
@@ -217,9 +217,9 @@ setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'aim' &
   if (N.tid() > dl + 900 || (!tenker.length && paa.length && paa.every(([, p]) => p.klar))) avfyr() }, 200);
 
 /* ---- Tegningen ---- */
-const C = $('#c'), X = C.getContext('2d'); let W, H, px, mx, my, lava;
+const C = $('#c'), X = C.getContext('2d'); let W, H, px, mx, my, lava, kval = 1, treg = 0;
 function storrelse() {
-  const d = Math.min(1.5, devicePixelRatio || 1); W = C.width = Math.round(innerWidth * d); H = C.height = Math.round(innerHeight * d); const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) * d; storrelse.rem = rem; lagLava(); tegn.ny = true;
+  const d = Math.min(1.5, devicePixelRatio || 1) * kval; W = C.width = Math.round(innerWidth * d); H = C.height = Math.round(innerHeight * d); const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) * d; storrelse.rem = rem; lagLava(); tegn.ny = true;
 }
 /* Størknet skorpe med glødende sprekker. Tegnes én gang */
 function lagLava() {
@@ -239,7 +239,7 @@ function scene(p, s, neste, L, malm, a, naa, info) {
   for (const m of malm) B.tegnMalm(X, m[0], m[1]);
   for (const f of a?.fall || []) { const t = (naa - f.t) / FALL; if (t < 1) { B.tegnSmed(X, f.x, f.y + t * 5, info(f.id).r, info(f.id).f, { z: 1 - t * .6, alfa: 1 - t * t, ute: true }) } if (t < 2) { X.beginPath(); X.arc(f.x, f.y + 5, 5 + t * 9, 0, B.TAU); X.lineWidth = 2.4 * (1 - t / 2); X.strokeStyle = `rgba(255,170,60,${1 - t / 2})`; X.stroke() } }
   const pil = a && a.fase === 0; for (const q of L) { const i = info(q.id), o = { fast: q.sikt?.m === 'fast' && a && a.fase < 2 }; o.ser = q.vx || q.vy ? Math.atan2(q.vy, q.vx) : pil && q.sikt?.m === 'dytt' ? q.sikt.a : i.ser ?? Math.PI / 2; if (q.vx || q.vy) i.sett?.(o.ser); B.tegnSmed(X, q.x, q.y, i.r, i.f, o); if (i.krone) B.tegnKrone(X, q.x, q.y, i.r) }
-  if (pil) for (const q of L) if (q.sikt?.m === 'dytt') B.tegnPil(X, q.x, q.y, info(q.id).r, q.sikt.a, q.sikt.l * B.MU / (p.mu || B.MU), info(q.id).f === BOTFARGE ? '#d5d7da' : info(q.id).f, { w: 2.6 });
+  if (pil) for (const q of L) if (q.sikt?.m === 'dytt') B.tegnPil(X, q.x, q.y, info(q.id).r, q.sikt.a, q.sikt.l * B.MU / (p.mu || B.MU), info(q.id).f === BOTFARGE ? '#d5d7da' : info(q.id).f, { w: 2.6, vei: q.vei });
   for (const q of L) { const i = info(q.id); if (i.n) navn(q, i.n, i.r, i.min || 4.6) }
   if (a?.slag.length) { const t = naa - a.t0; if (t < VENT + 300) for (const h of a.slag) { const i = info(h.id); X.save(); X.globalAlpha = t < VENT ? 1 : 1 - (t - VENT) / 300; B.tegnHammer(X, h.x, h.y, 1, i.f === BOTFARGE ? '#b9bdc2' : i.f, t < VENT - 120 ? 1 : Math.max(0, (VENT - t) / 120), info.hr); X.restore(); if (i.n && t < VENT) navn({ x: h.x, y: h.y - (info.hr || B.HR) - 7 }, i.n, 1, 4.8) } }
   for (const g of a?.gnist || []) { const t = (naa - g.t) / 200; if (t >= 1) continue; const n = 6, l = Math.min(9, 3 + g.v / 14); X.lineWidth = 1.1 * (1 - t); X.lineCap = 'round'; X.strokeStyle = '#ffd25e'; X.beginPath(); for (let i = 0; i < n; i++) { const v = i / n * B.TAU + g.x; X.moveTo(g.x + Math.cos(v) * l * t, g.y + Math.sin(v) * l * t); X.lineTo(g.x + Math.cos(v) * l * (t * .5 + .7), g.y + Math.sin(v) * l * (t * .5 + .7)) } X.stroke() }
@@ -270,7 +270,8 @@ let D = null; function demo(naa) {
     else if (a.fase === 3 && naa - a.t2 > 700) { D.L = a.S.K.filter(q => !q.ute).map(q => ({ id: q.id, x: q.x, y: q.y, r: 10 })); D.malm = a.S.M.filter(m => !m.tatt && B.paa(D.p, ne, m.x, m.y)).map(m => [m.x, m.y]); D.sh++; D.a = null; D.neste = naa + 1100; if (D.L.length < 2 || D.sh > 5) return scene(D.p, ne, ne, D.L, D.malm, null, naa, info) } }
   const b = D.a; scene(D.p, B.krymp(D.sh), B.krymp(D.sh + 1), b?.S ? b.S.K.filter(q => !q.ute) : D.L, b?.S ? b.S.M.filter(m => !m.tatt).map(m => [m.x, m.y]) : D.malm, b, naa, info);
 }
-let sisteBilde = 0; function bilde() { const naa = performance.now(); sisteBilde = naa; if (!G) { if (tegn.ny) { tegn.ny = false; tegn(naa) } return } if (A) { kjor(naa); tegn(naa); tegn.ny = true } else if (G.ph === 'lobby' || tegn.ny) { tegn.ny = tegn.igjen = false; tegn(naa); if (tegn.igjen) tegn.ny = true } }
+let sisteBilde = 0; function bilde() { const naa = performance.now(), dt = naa - sisteBilde; sisteBilde = naa; if (A && kval === 1 && !document.hidden) { treg = dt > 34 && dt < 300 ? treg + 1 : Math.max(0, treg - 1); if (treg > 30) { kval = .6; storrelse() } } // svak TV-boks: tegner grovere, så bevegelsene går jevnt
+  if (!G) { if (tegn.ny) { tegn.ny = false; tegn(naa) } return } if (A) { kjor(naa); tegn(naa); tegn.ny = true } else if (G.ph === 'lobby' || tegn.ny) { tegn.ny = tegn.igjen = false; tegn(naa); if (tegn.igjen) tegn.ny = true } }
 (function lokke() { bilde(); requestAnimationFrame(lokke) })(); setInterval(() => { if (performance.now() - sisteBilde > 400) bilde() }, 100); // går videre selv om fanen ligger bak en annen
 storrelse(); addEventListener('resize', storrelse); document.fonts?.ready.then(() => tegn.ny = true);
 
