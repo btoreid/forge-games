@@ -38,7 +38,7 @@
       ".read": "auth != null && root.child('eier').val() === auth.uid",
       "$u": {
         ".read": "auth != null && auth.uid === $u",
-        ".write": "auth != null && (root.child('eier').val() === auth.uid || (auth.uid === $u && data.child('av').val() !== true && (!newData.exists() || (!data.exists() && newData.child('h').val() === 'google' && auth.token.firebase.sign_in_provider === 'google.com' && root.child('lagring/' + auth.uid).exists()))))",
+        ".write": "auth != null && (root.child('eier').val() === auth.uid || (auth.uid === $u && data.child('av').val() !== true && (!newData.exists() || (!data.exists() && newData.child('h').val() === 'google' && auth.token.firebase.sign_in_provider === 'google.com' && root.child('lagring/' + auth.uid).exists()))) || (!data.exists() && newData.child('h').val() === 'tv' && newData.hasChildren(['n', 'k']) && auth.token.firebase.sign_in_provider === 'google.com' && (root.child('medlem/' + auth.uid + '/t').exists() && root.child('medlem/' + auth.uid + '/av').val() !== true)))",
         ".validate": "newData.hasChildren(['h', 't'])",
         "h": {
           ".validate": "newData.val() === 'google' || newData.val() === 'tv'"
