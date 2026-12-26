@@ -67,6 +67,14 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 
 `live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`.
 
+## ForgeJunior (barnequiz)
+
+Quiz for barn på tre nivåer: 5–6, 7–8 og 9–10 år. `live/junior.html` er for ett barn på mobilen, uten klokke, uten nett, med stjerner og klistremerker. På TV brukes ForgeQuiz-sidene: `live/quiz-tv.html?junior` skrur på barnemodusen (`JR`), og rommet har `s.spill = 'quiz'` og `s.jr`, så `live/quiz.html` følger med av seg selv. Barnespørsmålene skrives aldri til den felles listen over brukte spørsmål.
+
+Spørsmålene ligger i `tools/junior/sporsmal.txt` og bildene i `tools/junior/bilder.txt`. `python3 tools/junior/bygg.py` kontrollerer dem og skriver `live/juniorbank.js`; med mappen til Fluent-bildene som argument lages også `live/junior.webp`. Den må lages på nytt når `bilder.txt` endres. Omtrent fire av ti spørsmål lages underveis i `LAG` i `live/juniorvalg.js` (tell, finn, regn, klokka, flagg). Bildene er Fluent Emoji fra Microsoft (MIT, `tools/junior/LISENS.txt`).
+
+Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og mangler der det ikke finnes en norsk stemme. Knappen skjules da. Tester: `junior` og `junior-tv`.
+
 ## ForgeRumble på TV
 
 `live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres.
