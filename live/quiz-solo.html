@@ -51,11 +51,11 @@ async function hentTv() { if (!KLAR || nye({ ...D.o, off: [], lvl: 'mix' }).leng
 
 function vis(s, html, rull = 0) { side = s; $('#ut').hidden = s !== 'hjem' && s !== 'slutt'; $('#pa').hidden = s !== 'spor' && s !== 'svar'; M.innerHTML = html; M.scrollTop = rull }
 function hjem(rull = 0) {
-  const o = D.o, r = D.best[rekNokkel(o)], n = nye(o).length; L.musikk(null);
+  const o = D.o, r = D.best[rekNokkel(o)], n = nye(o).length, tomt = o.off.length >= KATS.length; L.musikk(null);
   vis('hjem', `<h1>Spill alene</h1><p class="mute">Fire svar, ett er riktig. Raske svar og flere rette på rad gir mer.</p>${r ? `<div class="rek"><span>Rekorden din med disse valgene</span><b>${fmt(r)}</b></div>` : ''}
-<div class="innst">${MENY.seg('Spørsmål', 'n', QN, o.n)}${MENY.seg('Sekunder', 't', TID, o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.kategorier(KATS, o.off)}</div>
-<p class="mute" style="margin-top:14px">${n >= o.n ? `${fmt(n)} spørsmål igjen som du ikke har fått her.` : 'Du har vært gjennom nesten alt med disse valgene, så noen spørsmål kommer igjen.'}</p><p style="margin-bottom:14px"><a href="quiz.html">Spill sammen med andre på TV</a></p>${LOGGKNAPP('data-x="logg"')}
-<div class="nede">${G ? `<button class="go" data-x="fortsett">Fortsett runden (${G.i + 1} av ${G.qs.length})</button><button data-x="start">Start en ny runde</button>` : '<button class="go" data-x="start">Start</button>'}</div>`, rull);
+<div class="innst">${MENY.seg('Spørsmål', 'n', QN, o.n)}${MENY.seg('Sekunder', 't', TID, o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.kategorier(KATS, o.off, true)}</div>
+<p class="mute" style="margin-top:14px">${tomt ? '' : n >= o.n ? `${fmt(n)} spørsmål igjen som du ikke har fått her.` : 'Du har vært gjennom nesten alt med disse valgene, så noen spørsmål kommer igjen.'}</p><p style="margin-bottom:14px"><a href="quiz.html">Spill sammen med andre på TV</a></p>${LOGGKNAPP('data-x="logg"')}
+<div class="nede">${G ? `<button class="go" data-x="fortsett">Fortsett runden (${G.i + 1} av ${G.qs.length})</button><button data-x="start"${tomt ? ' disabled' : ''}>Start en ny runde</button>` : `<button class="go" data-x="start"${tomt ? ' disabled>Velg minst én kategori' : '>Start'}</button>`}</div>`, rull);
 }
 function start() {
   const o = D.o, qs = trekk(o); if (!qs.length) return; if (G) loggfor(); qs[qs.length - 1].dob = true;
@@ -111,7 +111,7 @@ M.addEventListener('click', e => {
   if (side === 'svar') return neste(); const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
   if (d.n) return svar(+d.n); if (d.logg) { if (!d.s) { d.s = 1; b.textContent = 'Sikker?'; return } LG.slett(d.logg); return logg(M.scrollTop) }
   if (d.x) return ({ start, neste, fortsett, logg: () => logg(), hjem: () => history.state?.v ? history.back() : hjem() })[d.x]();
-  if (d.o) { const [k, ...r] = d.o.split(':'), v = r.join(':'), o = D.o; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else { const off = o.off.includes(v) ? o.off.filter(x => x !== v) : [...o.off, v]; if (off.length < KATS.length) o.off = off } gem(); hjem(M.scrollTop); [...M.querySelectorAll('[data-o]')].find(x => x.dataset.o === d.o)?.focus({ preventScroll: true }) }
+  if (d.o) { const [k, ...r] = d.o.split(':'), v = r.join(':'), o = D.o; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else o.off = v === '*' ? [] : v === '-' ? [...KATS] : o.off.includes(v) ? o.off.filter(x => x !== v) : [...o.off, v]; gem(); hjem(M.scrollTop); [...M.querySelectorAll('[data-o]')].find(x => x.dataset.o === d.o)?.focus({ preventScroll: true }) }
 });
 addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; if (side === 'svar' && (e.key === 'Enter' || e.key === ' ') && !e.target.closest('header')) { e.preventDefault(); return neste() } if ( e.key.length !== 1) return; const i = 'abcd1234'.indexOf(e.key.toLowerCase()); if (i >= 0) svar(i % 4) });
 if (G && !(G.qs?.[G.i]?.valg)) { G = null; delete D.runde } hjem(); hentTv();

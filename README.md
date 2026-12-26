@@ -77,6 +77,8 @@ Innhentingsbonusen (`innhenting` i `quizfelles.js`, bryteren `opt.hent`, på fra
 
 Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året. `tools/quiz/kontrollert.txt` viser hvilke spørsmål som er slått opp, og hvor.
 
+Kategoriene har «Velg alle» og «Velg bort alle» også her og i solospillet. Uten kategorier kan ingen starte (`tomt`), og en runde som er i gang, går videre som den er. Test: `quiz-kat`.
+
 Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsmål teller dobbelt, og spillet kan gå videre av seg selv (`dobbel` og `auto` i valgene). Klokka står når TV-en er uten nett, og mobilen sender et svar på nytt til det kommer fram.
 
 `live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`.
@@ -138,6 +140,17 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 - «Ta ut en spiller» (`taUt`) er noe annet: da er poengene borte, men de kan bli med på nytt.
 
 Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. Testene er `vekk` og `tatt-ut`.
+
+## Ny versjon midt i kvelden
+
+Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/oppdater.js` gjør det, og bare i lobbyen og på sluttskjermen, aldri midt i et spill.
+
+- `tools/pwa.py --sw` lager `live/versjon.js` av innholdet i `live/`. Kjør den etter hver endring der. Får fila konflikt i en fletting, kjører man bare skriptet på nytt.
+- Når noen starter et spill, ser TV-en etter en ny versjon. Finnes den, lastes siden på nytt, rommet og spillerne er de samme, og spillet starter av seg selv fem sekunder etter. TV-en ser også etter mens den står i ro mellom to spill.
+- TV-en sender versjonen sin i `s.ver`. En mobil med en annen versjon laster seg på nytt én gang og går rett inn igjen.
+- Kan ikke versjonen hentes, starter spillet som vanlig.
+
+Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom`, `Oppdater.tv` på TV-siden og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
 
 ## Bytte TV-spill i samme rom
 
