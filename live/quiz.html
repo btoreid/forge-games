@@ -107,7 +107,7 @@ const nyeNaa = () => S.ny == null ? '' : `<p class="mute" style="margin-top:16px
 function meny(rull = 0) {
   const ask = S.ph === 'ask', T = Object.entries(S.pl).sort((a, b) => a[1].r - b[1].r), tb = (v, l, t) => `<button data-tom="${v}" aria-pressed="${S.tm === v}" aria-label="${l}">${t}</button>`;
   M.innerHTML = `<h1>${ask ? 'Pause' : 'Meny'}</h1><p class="mute">Spørsmål ${S.i + 1} av ${S.n}: ${esc(S.q)}</p><div class="to">${ask ? '<button data-k="hopp">Hopp over</button>' : ''}${tb(1, 'Tommel opp, mer av dette', '👍')}${tb(-1, 'Tommel ned, ikke vis igjen', '👎')}</div>${ask ? '<p class="mute">Hopper du over, får dere et nytt spørsmål, og ingen får poeng for dette.</p>' : ''}
-${MENY.seg('Nivå videre', 'lvl', NIVAA, S.opt.lvl)}
+${MENY.seg('Nivå', 'lvl', NIVAA, S.opt.lvl)}
 ${MENY.lyd('Musikk på TV-en', S.lyd)}
 <h2>Stillingen</h2>${T.map(([u, p]) => `<div class="rad"><span>${p.r}. ${esc(p.n)}</span><b>${fmt(p.tot)}</b></div>`).join('')}
 <div class="kol">${S.h ? ''+MENY.lenke('Rett et svar', '', 'data-x="rett"') : ''}${MENY.lenke('Innstillinger og spillere', '', 'data-x="innst"')}</div><div class="slutt-rad"><button class="avsl" data-k="slutt">Avslutt og vis resultatet</button></div><div class="nede">${ask ? '<button class="go" data-k="pause" data-v="0">Fortsett</button>' : '<button class="go" data-x="lukk">Tilbake til spillet</button>'}</div>`; M.scrollTop = rull;
