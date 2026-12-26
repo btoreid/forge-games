@@ -122,7 +122,7 @@ Når ble Gro Harlem Brundtland statsminister for første gang? Svar med de to si
 Når vant Bobbysocks Eurovision? Svar med de to siste sifrene.|85|1985.
 Når vant ABBA Eurovision med «Waterloo»? Svar med de to siste sifrene.|74|1974.
 Når ble Olav 5. konge? Svar med de to siste sifrene.|57|1957.
-Når slo Norge Brasil i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.
+Når slo Norge Brasil i Marseille i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.
 Når erklærte USA seg uavhengig? Svar med de to siste sifrene.|76|1776.
 Når kom Columbus til Amerika? Svar med de to siste sifrene.|92|1492.
 Når sto Eiffeltårnet ferdig? Svar med de to siste sifrene.|89|1889.
@@ -165,7 +165,7 @@ Hvor mange lag var med i fotball-VM for menn i 2026?|48
 Hvor mange OL-gull vant svømmeren Michael Phelps?|23
 Hvor mange etapper har Tour de France for menn vanligvis?|21
 Hvor mange seriemål scoret Erling Braut Haaland i Premier League-sesongen 2022/23?|36
-Hva er Karsten Warholms verdensrekord på 400 meter hekk fra OL i Tokyo, i sekunder og avrundet?|46|45,94 sekunder.
+Hvor mange sekunder brukte Karsten Warholm på 400 meter hekk da han vant OL-gull i Tokyo, avrundet?|46|45,94 sekunder.
 Hvor mange ganger hadde Brasil vunnet fotball-VM for menn til og med 2022?|5
 Omtrent hvor mange kilometer i timen var Usain Bolts toppfart da han satte verdensrekord på 100 meter?|45
 @Hverdag|hverdag

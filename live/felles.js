@@ -12,6 +12,8 @@ const lagre = (k, v) => { try { v == null ? localStorage.removeItem(k) : localSt
 const SV = { '.sv': 'timestamp' };
 /* Reglene for runden i korte ord, til forsiden på TV-en og mobilene */
 const regler = (o, av, k) => [o.n + ' spørsmål', o.t + ' sekunder', 'Nivå: ' + NIVAA.find(x => x[0] === o.lvl)[1].toLowerCase(), av.length ? `${k - av.length} av ${k} kategorier` : 'Alle kategorier', ...(o.bull ? ['Helt riktig gir −10 poeng'] : []), ...(o.fart ? ['Tempo teller'] : [])];
+/* Forge0-100 på én linje, for den som aldri har spilt før */
+const IDE = 'Alle svar er tall fra 0 til 100. Bommer du med 7, får du 7 poeng. Lavest sum vinner.';
 /* Varsel når det er lite igjen av ubrukte spørsmål. ny = antall ubrukte med valgene som er gjort, n = spørsmål i runden */
 const fåNye = (ny, n) => ny == null || ny >= 3 * n ? '' : ny ? `Bare ${ny} ${ny === 1 ? 'nytt' : 'nye'} spørsmål igjen med disse valgene.` : 'Alle spørsmål med disse valgene er brukt. De som er lengst siden, kommer igjen.';
 /* Spørsmålet uten svarhjelpen, til bruk når fasiten er vist */

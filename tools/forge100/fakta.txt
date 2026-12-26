@@ -353,6 +353,9 @@ Hvor mange år var Gro Harlem Brundtland statsminister til sammen, avrundet?|10
 Hvor mange hele år satt Haakon 7. som konge?|51
 Hvor mange år satt Olav 5. som konge?|33
 Hvor mange medaljer vant Norge i vinter-OL i 2022?|37
+Hvor mange medaljer vant Norge i vinter-OL i 2026?|41
+Hvor mange gull vant Norge i vinter-OL i 2026?|18
+Hvor mange OL-gull hadde Johannes Høsflot Klæbo etter vinter-OL i 2026?|11
 Hvor mange gull vant Norge i vinter-OL i 2018?|14
 Hvor mange gull vant Norge i vinter-OL på Lillehammer?|10
 Hvor mange gull vant Bjørn Dæhlie i OL?|8
@@ -502,7 +505,7 @@ Hvor mange skorsteiner hadde Titanic?|4
 Hvor mange livbåter hadde Titanic med?|20
 Hvor mange underverker hadde oldtiden?|7
 Hvor mange av oldtidens sju underverker står fortsatt?|1
-Hvilket nummer hadde den siste norske kongen som het Haakon?|7
+Hvilket nummer har kong Haakon, som ble konge i 2026?|8
 Hvor mange franske konger het Ludvig etter nummeret på den siste?|18
 Hvor mange paver har tatt navnet Johannes ifølge nummeret til den siste?|23
 Hvor mange teser hengte Luther opp?|95
@@ -762,6 +765,8 @@ Hvor mange landslagsmål scoret Tore André Flo?|23
 Hvor mange landskamper spilte Ole Gunnar Solskjær?|67
 Hvor mange mål scoret Just Fontaine i fotball-VM i 1958?|13
 Hvor mange mål scoret Miroslav Klose til sammen i fotball-VM?|16
+Hvor mange mål hadde Kylian Mbappé scoret i fotball-VM etter mesterskapet i 2026?|22
+Hvor mange mål hadde Lionel Messi scoret i fotball-VM etter mesterskapet i 2026?|21
 Hvor mange landslagsmål scoret Diego Maradona for Argentina?|34
 Hvor mange landslagsmål scoret Pelé for Brasil?|77
 Hvor mange landslagsmål scoret Zlatan Ibrahimović for Sverige?|62
