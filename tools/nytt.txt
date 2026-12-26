@@ -1,6 +1,7 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
-1.179|Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt.
+1.181|Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt.
+1.178|ForgeEscape: kortene blir liggende hos samme spiller, og dere kan få tips og skrive notater.
 1.177|ForgeIQ er nytt: IQ-oppgaver og lurespørsmål på TV-en, der alle svarer på mobilen.
 1.176|Går du ut av et TV-spill, kommer du inn igjen med samme navn og poeng.
 1.176|TV-en og mobilene henter ny versjon selv mellom spillene.
