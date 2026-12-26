@@ -1,7 +1,7 @@
 /* Lages av tools/pwa.py fra tools/versjon.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/versjon.js for hånd.
    Lastes sammen med siden, så VERSJON er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
 'use strict';
-const VERSJON = '1.174', NYTT = [["1.174", ["Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt."]], ["1.173", ["ForgeQuiz har spørsmål med bilder, og alle kategorier kan velges bort med ett trykk."]], ["1.172", ["ForgeRumble: hammeren slår så hardt som plassen på lista tilsier."]], ["1.171", ["TV-spillene spør før svaret vises eller et spørsmål hoppes over."]], ["1.170", ["ForgeRumble: bare én hammer per støt."]], ["1.169", ["Bytt TV-spill uten at mobilene må koble til på nytt."]]];
+const VERSJON = '1.176', NYTT = [["1.176", ["Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt."]], ["1.175", ["ForgeEscape er nytt: et rømningsrom der dere løser gåtene sammen på TV-en og mobilene."]], ["1.174", ["ForgeRumble: lettere å sikte."]], ["1.173", ["ForgeQuiz har spørsmål med bilder, og alle kategorier kan velges bort med ett trykk."]], ["1.172", ["ForgeRumble: hammeren slår så hardt som plassen på lista tilsier."]], ["1.171", ["TV-spillene spør før svaret vises eller et spørsmål hoppes over."]]];
 (() => {
   const liste = NYTT.map(([v, l]) => `<section><h3>${v}</h3>${l.map(t => `<p>${t}</p>`).join('')}</section>`).join('');
   const hub = document.getElementById('verBtn');
@@ -17,12 +17,12 @@ const VERSJON = '1.174', NYTT = [["1.174", ["Versjonen står øverst på alle sk
   document.head.insertAdjacentHTML('beforeend', `<style>
 header>h1,header>b{position:relative;overflow:visible!important;padding-bottom:var(--vnp)!important}
 :root{--vnp:13px;--vns:12px}@media(min-width:900px){body:has(#kn){--vnp:1.1rem;--vns:1.1rem}}
-#vn,#vn:hover{position:absolute;inset:0 0 -6px;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:0 0 6px;display:flex;align-items:flex-end;border:0;border-radius:.3em;background:none;color:#c9c9c2;-webkit-text-stroke:0;letter-spacing:0;font:500 var(--vns)/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer}
+#vn,#vn:hover{position:absolute;inset:0 0 -6px;width:auto;min-width:0;height:auto;min-height:0;margin:0;padding:0 0 6px;display:flex;align-items:flex-end;border:0;border-radius:.3em;background:none;color:#c9c9c2;-webkit-text-stroke:0;letter-spacing:0;font:500 var(--vns)/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;cursor:pointer}#vn::after{content:attr(data-v)}
 #nytt{box-sizing:border-box;width:30em;max-width:calc(100vw - 32px);max-height:86vh;overflow:auto;padding:1.4em;border:0;border-radius:1.1em;background:var(--panel);color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif}#nytt::backdrop{background:#000b}body:has(#kn) #nytt{font-size:max(16px,1.3rem)}
 #nytt h2{font:900 1.6em/1.1 Outfit,system-ui,sans-serif;margin:0 0 .5em;color:var(--ink)}#nytt section{display:flex;flex-wrap:wrap;padding:.6em 0 .6em 3.6em;border-bottom:1px solid #2b2b2a}
 #nytt h3{font:700 1em/1.4 Inter,system-ui,sans-serif;width:3.6em;margin:0 0 0 -3.6em;color:var(--ember);font-variant-numeric:tabular-nums}#nytt p{flex:1 0 100%;margin:0;font-size:1em}#nytt h3+p{flex:1 1 0}#nytt p+p{margin-top:.3em}
 #nytt button{display:block;width:100%;min-height:3em;margin-top:1.1em;border:0;border-radius:.8em;background:var(--ember);color:#0f0f0f;font:700 1em Inter,system-ui,sans-serif}</style>`);
-  const b = document.createElement('button'); b.type = 'button'; b.id = 'vn'; b.dataset.ver = ''; b.textContent = VERSJON; b.setAttribute('aria-label', `Versjon ${VERSJON}. Se hva som er nytt`);
+  const b = document.createElement('button'); b.type = 'button'; b.id = 'vn'; b.dataset.ver = ''; b.dataset.v = VERSJON; /* vises med ::after, så teksten i overskriften fortsatt bare er navnet */ b.setAttribute('aria-label', `Versjon ${VERSJON}. Se hva som er nytt`);
   const heng = () => { if (b.parentNode !== navn) navn.append(b) }; // siden kan skrive navnet på nytt (ForgeJunior)
   heng(); new MutationObserver(heng).observe(navn, { childList: true });
   document.addEventListener('click', e => { // alt med data-ver åpner lista

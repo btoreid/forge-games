@@ -9,7 +9,7 @@ SPILL = {'duko': ('', ['const Engine=', '// Muted forge metals of similar lightn
          'puzzle': ('pz', ['---- Forge Puzzle pictures']), 'art': ('ar', ['---- ForgeArt pictures']), 'search': ('sr', ['---- ForgeSearch things']),
          'willy': ('fw', ['---- ForgeSmith art']), 'slide': ('fsl', ['// ForgeSlide:']), 'hammer': ('hm', ['---- ForgeHammer:']), 'floor': ('ff', ['---- ForgeFloor: the floor']), 'chain': ('fc', ['---- ForgeChain: the chains']), 'pairs': ('pr', ['---- ForgePairs: the pile']), 'march': ('mr', ['---- ForgeMarch:']), 'frost': ('fz', ['---- ForgeFrost:']), 'cargo': ('cg', ['---- ForgeCargo: the yard']), 'scratch': ('sk', ['---- ForgeScratch: the plate']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
 # Spill som ligger i egne filer og ikke i index.html
-FILER = {'quiz': ['quiz.html', 'quiz-tv.html', 'quiz-solo.html', 'quizbank.js', 'quizvalg.js', 'quizfelles.js', 'quizbilder.js', 'flagg.js', 'logg.js'], 'junior': ['junior.html', 'juniorbank.js', 'juniorvalg.js'], 'rumble': ['rumble.html', 'rumble-tv.html', 'rumble.js', 'rumble-lyd.js', 'rumble3d.js', 'rumble-alene.js', 'logg.js']}
+FILER = {'quiz': ['quiz.html', 'quiz-tv.html', 'quiz-solo.html', 'quizbank.js', 'quizvalg.js', 'quizfelles.js', 'quizbilder.js', 'flagg.js', 'logg.js'], 'junior': ['junior.html', 'juniorbank.js', 'juniorvalg.js'], 'rumble': ['rumble.html', 'rumble-tv.html', 'rumble.js', 'rumble-lyd.js', 'rumble3d.js', 'rumble-alene.js', 'logg.js'], 'escape': ['escape.html', 'escape-tv.html', 'escape.js', 'escape3d.js', 'escape-lyd.js', 'logg.js']}
 
 def deler(html):
     ut, skript = {}, re.findall(r'<script>(.*?)</script>', html, re.S)

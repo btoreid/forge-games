@@ -112,9 +112,9 @@ function forside() {
   M.innerHTML = `<div class="lt" id="lt"></div><p class="ovt" id="ovt"></p><div class="ovf" id="ovf"><canvas id="ov" aria-label="Øvingsplate. Dra for å sikte, slipp for å støte."></canvas></div><div class="nede">${sjef() ? '<button class="go" data-k="start">Start spillet</button><div class="to"><button data-x="innst">Innstillinger</button><button data-x="regler">Regler</button></div><button data-x="bytt">Bytt spill</button>' : '<button data-x="regler">Slik spiller dere</button>'}<button class="link" data-x="ut" style="min-height:40px">Forlat spillet</button></div>`;
   const c = $('#ov'), d = Math.min(3, devicePixelRatio || 1), b = Math.round((c.clientWidth || 260) * d); c.width = c.height = b; ovNy(); const f = $('#ovf');
   const v = e => { if (R3) return pkt3(e, f); const r = c.getBoundingClientRect(), k = 214 / r.width; return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
-  f.onpointerdown = e => { if (O.S || O.ut || e.button > 0) return; e.preventDefault(); f.setPointerCapture(e.pointerId); O.d = v(e) };
-  f.onpointermove = e => { if (!O.d) return; const [x, y] = v(e), dx = x - O.d[0], dy = y - O.d[1], l = Math.hypot(dx, dy); O.s = l < 6 ? null : { m: 'dytt', a: Math.atan2(dy, dx), l: Math.min(B.MAKS, l) }; ovTegn() };
-  f.onpointerup = f.onpointercancel = () => { O.d = null; if (!O.s) return; O.S = B.stoet(B.PLATER[0], 1, O.L.map(q => ({ ...q, sikt: q.id === 'jeg' ? O.s : null })), []); O.s = null; O.t = performance.now(); O.rest = 0; O.fall = []; rist(15); requestAnimationFrame(ovGaar) };
+  f.onpointerdown = e => { if (O.S || O.ut || e.button > 0) return; e.preventDefault(); f.setPointerCapture(e.pointerId); O.d = true; T2.ned(v(e), O.L.find(q => q.id === 'jeg') || { x: 0, y: 0, r: 10 }, null) };
+  f.onpointermove = e => { if (!O.d) return; O.s = T2.flytt(v(e)) || O.s; ovTegn() };
+  f.onpointerup = f.onpointercancel = () => { O.d = null; if (!O.s) return; O.s = T2.opp() || O.s; O.S = B.stoet(B.PLATER[0], 1, O.L.map(q => ({ ...q, sikt: q.id === 'jeg' ? O.s : null })), []); O.s = null; O.t = performance.now(); O.rest = 0; O.fall = []; rist(15); requestAnimationFrame(ovGaar) };
 }
 function ovNy() { const F = ['#d5a021', '#2b2e33', '#2b2e33', '#2b2e33']; film?.nullstill(); O = { L: B.plasser(B.PLATER[0], .8, 4, 10).map((q, i) => ({ id: i ? 'b' + i : 'jeg', x: q[0], y: q[1], r: 10, f: i ? F[i] : farge(jeg()) })), fall: [] }; ovTekst('Øv deg: dra dit du vil støte, og slipp'); ovTegn() }
 const ovTekst = t => { const e = $('#ovt'); if (e) e.textContent = t };
@@ -132,17 +132,19 @@ function ovTegn(t = 0) {
 function forsidetekst() { const p = jeg(), n = Object.keys(S.pl).length, h = `<h1>Du er med, ${esc(p.n)}</h1><p class="mute">${sjef() ? `Du styrer. ${n} med så langt, kode ${R}.` : `${n} med så langt. ${esc(S.pl[S.master]?.n || 'Den som styrer')} starter.`}</p>`, e = $('#lt'); if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h } }
 
 /* ---- Siktet ---- */
-let C, X, px, plt;
+let C, X, px, plt; const T1 = B.Trekk(), T2 = B.Trekk(); // T1 = i spillet, T2 = øvingsplata
 function sikteside() {
   const u = jeg().u; M.className = 'sp'; M.innerHTML = `<div class="ur"><i id="ub"></i></div><div class="tx" id="tx"></div><div class="flate" id="fl"><canvas id="c" aria-label="Plata. Dra for å sikte."></canvas></div><div class="nede"><div class="to">${u ? '' : '<button class="fast" id="fast" data-s="fast">Stå fast</button>'}<button class="go" id="klar" data-s="klar" style="width:auto">Klar</button></div></div>`;
   C = $('#c'); X = C.getContext('2d'); plt = B.plate(S.map); maal(); const f = $('#fl'); f.onpointerdown = ned; f.onpointermove = flytt; f.onpointerup = f.onpointercancel = opp;
 }
 function maal() { const f = $('#fl'); if (!f) return; if (R3) return male(); const d = Math.min(3, devicePixelRatio || 1), b = Math.floor(Math.min(f.clientWidth, f.clientHeight)); if (b < 40) return; C.style.width = C.style.height = b + 'px'; C.width = C.height = Math.round(b * d); px = C.width / 214 * B.zoom(B.krymp(S.sh)); male() }
 const rekk = () => S.vri?.id === 'storhammer' ? B.vri('storhammer').hr : B.HR; // hvor langt hammeren når
+const siktNaa = () => T1.glatt(sikt, performance.now());
 const slagP = () => sikt?.m === 'slag' ? B.slagPiler(plt, Object.values(S.pl).filter(q => !q.u).map(q => ({ x: q.x, y: q.y, r: q.s })), sikt.x, sikt.y, rekk(), jeg().hn) : [];
 const vind = () => S.vri?.id === 'vind' ? { vind: S.vri.a } : {};
 const mu = () => B.MU / (plt.mu || B.MU); // på glatt plate rekker samme støt lenger
 function male3() {
+  const sikt = siktNaa();
   const p = jeg(), f = $('#fl'); if (!f || !p) return; const m = mal3(C, f, B.zoom(B.krymp(S.sh))); if (!m) return; R3.d = m.d; X = C.getContext('2d'); const hr = rekk(), mm = (S.malm || '').split('|').filter(Boolean).map(z => z.split(' ').map(Number)), L = Object.entries(S.pl).filter(([, q]) => !q.u).map(([u, q]) => ({ id: u, x: q.x, y: q.y, sikt: u === me ? sikt : null })), naa = performance.now();
   if (male3.k !== S.k) { male3.k = S.k; film.nullstill() }
   if (!film.bilde({ p: plt, s: B.krymp(S.sh), neste: B.krymp(S.sh + 1), L, malm: mm, a: null, naa, ...m, helning: .95, rolig: ROLIG, visFast: true, vind: vind().vind, hammer: sikt?.m === 'slag' ? { x: sikt.x, y: sikt.y, r: hr, f: '#F9A800' } : null, piler: slagP().map(([a, b, c, d]) => ({ f: '#ff6a1f', b: 2.2, P: [[a, b], [c, d]] })), ...(sikt?.m === 'dytt' && !p.u ? pil3(p, p.s, sikt.a, sikt.l * mu(), B.spor(plt, S.sh, { ...p, r: p.s }, sikt, vind())) : {}), info: u => { const q = S.pl[u]; return { r: q.s, f: farge(q), bot: !!q.bot, v: Math.max(0, q.c) % 6, meg: u === me, krone: S.vri?.id === 'dusor' && S.vri.u === u } } })) return flat();
@@ -150,7 +152,7 @@ function male3() {
 }
 function male() {
   if (R3) return S?.ph === 'aim' && C ? male3() : undefined;
-  if (!X || !S || S.ph !== 'aim') return; const p = jeg(), s = B.krymp(S.sh), ne = B.krymp(S.sh + 1); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.setTransform(px, 0, 0, px, C.width / 2, C.height / 2 - 2 * px); B.tegnPlate(X, plt, s, ne, px);
+  if (!X || !S || S.ph !== 'aim') return; const sikt = siktNaa(); if (sikt?.glir) { cancelAnimationFrame(male.r); male.r = requestAnimationFrame(male) } const p = jeg(), s = B.krymp(S.sh), ne = B.krymp(S.sh + 1); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.setTransform(px, 0, 0, px, C.width / 2, C.height / 2 - 2 * px); B.tegnPlate(X, plt, s, ne, px);
   if (S.vri?.id === 'vind') B.tegnVind(X, S.vri.a, s);
   for (const m of (S.malm || '').split('|').filter(Boolean)) { const [x, y] = m.split(' '); B.tegnMalm(X, +x, +y) }
   const L = Object.entries(S.pl).filter(([, q]) => !q.u).sort(([a]) => a === me ? 1 : -1); for (const [u, q] of L) B.tegnSmed(X, q.x, q.y, q.s, farge(q), { meg: u === me, fast: u === me && sikt?.m === 'fast', ser: u === me && sikt?.m === 'dytt' ? sikt.a : Math.PI / 2 }); if (S.vri?.id === 'dusor') { const q = S.pl[S.vri.u]; if (q && !q.u) B.tegnKrone(X, q.x, q.y, q.s) }
@@ -166,18 +168,19 @@ function oppdater() {
   const p = jeg(), t = $('#tx'); if (!t) return; const T = S.pause ? ['Pause', ''] : klar ? ['Klar!', `${sikter().filter(([u, q]) => q.d && u !== me).length + 1} av ${sikter().length} er klare`]
     : p.u && !p.h && S.ham !== me ? ['Du har brukt hammeren', 'Du er med på plata igjen neste runde'] : venter() ? [`${esc(S.pl[S.ham]?.n || 'En annen')} var først til hammeren`, 'Du har slaget ditt til et senere støt']
     : p.u ? sikt ? [S.ham === me ? 'Du fikk hammeren!' : 'Slipp for å ta hammeren', `${styrke()} Pilene viser hvem den dytter`] : ['Førstemann får hammeren!', `${S.sh ? p.av ? `${esc(p.av)} dyttet deg ut. ` : '' : 'Du er med fra neste runde. '}Trykk der den skal slå. ${styrke()}`]
-    : sikt?.m === 'fast' ? ['Du står fast', 'Du er tung å flytte, men kommer ingen vei'] : sikt ? ['Trykk Klar når du er fornøyd', 'Du kan sikte så mange ganger du vil'] : ['Dra dit du vil støte', S.sh === 0 ? S.vri ? vriTekst() : `${plt.navn}: ${plt.om}` : 'Den stripete kanten faller av etterpå'];
+    : sikt?.m === 'fast' ? ['Du står fast', 'Du er tung å flytte, men kommer ingen vei'] : sikt ? ['Trykk Klar når du er fornøyd', 'Dra igjen for å justere pila'] : ['Dra dit du vil støte', S.sh === 0 ? S.vri ? vriTekst() : `${plt.navn}: ${plt.om}` : 'Den stripete kanten faller av etterpå'];
   const h = `<b>${T[0]}</b><p class="mute">${T[1]}</p>`; if (t.dataset.h !== h) { t.innerHTML = h; t.dataset.h = h } const k = $('#klar'); k.closest('.nede').style.visibility = venter() ? 'hidden' : ''; k.disabled = !sikt || S.pause; k.textContent = klar ? 'Endre' : 'Klar'; const f = $('#fast'); if (f) { f.setAttribute('aria-pressed', sikt?.m === 'fast'); f.disabled = klar || S.pause } $('#fl').style.opacity = S.pause ? .35 : klar ? .75 : 1; male(); klokke();
 }
 const verden = e => { if (R3) return pkt3(e, $('#fl')); const r = C.getBoundingClientRect(), k = 214 / r.width / B.zoom(B.krymp(S.sh)); return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
-function ned(e) { if (klar || S.pause || venter() || e.button > 0) return; e.preventDefault(); $('#fl').setPointerCapture(e.pointerId); drar = { id: e.pointerId, fra: verden(e), for: sikt }; if (jeg().u) flytt(e) }
+function ned(e) { if (klar || S.pause || venter() || e.button > 0) return; e.preventDefault(); $('#fl').setPointerCapture(e.pointerId); drar = { id: e.pointerId, u: jeg().u }; if (jeg().u) flytt(e); else T1.ned(verden(e), { ...jeg(), r: jeg().s }, sikt, mu()) }
+const settPil = n => sikt = jeg().barn ? B.trygt(plt, S.sh, { ...jeg(), r: jeg().s }, n, vind()) : n;
 function flytt(e) {
   if (!drar || drar.id !== e.pointerId) return; const [x, y] = verden(e);
   if (jeg().u) sikt = { m: 'slag', x: Math.max(-100, Math.min(100, x)), y: Math.max(-100, Math.min(100, y)) };
-  else { const dx = x - drar.fra[0], dy = y - drar.fra[1], l = Math.hypot(dx, dy); if (l < 6 && !drar.i) return; drar.i = true; sikt = { m: 'dytt', a: Math.atan2(dy, dx), l: Math.max(4, Math.min(B.MAKS, l / mu())) }; if (jeg().barn) sikt = B.trygt(plt, S.sh, { ...jeg(), r: jeg().s }, sikt, vind()) }
+  else { const n = T1.flytt([x, y]); if (!n) return; settPil(n) }
   male();
 }
-function opp(e) { if (!drar || drar.id !== e.pointerId) return; drar = null; if (sikt) sendSikt(); oppdater() }
+function opp(e) { if (!drar || drar.id !== e.pointerId) return; const n = !drar.u && T1.opp(); drar = null; if (n) settPil(n); if (sikt) sendSikt(); oppdater() }
 /* To sendinger tett på hverandre kan komme fram i feil rekkefølge. Da ville det første siktet lagt seg over «Klar», og TV-en ventet til tiden var ute. Blir en eldre sending ferdig etter en nyere, sendes den nyeste på nytt */
 let sendNr = 0;
 async function sendA(a) { const nr = ++sendNr, rom = R, ut = () => N.patch(`rooms/${rom}/p/${me}`, { a, t: SV, b: false }); sendA.siste = ut; try { await ut() } finally { if (nr < sendNr && rom === R) sendA.siste().catch(() => {}) } }
