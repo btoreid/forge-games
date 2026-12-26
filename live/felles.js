@@ -69,9 +69,10 @@ function Nett(rolle) {
       x.onerror = () => { if (x !== es) return; feil++; status(false); igjen(Math.min(8000, 400 * 2 ** feil)) };
     }
     const vakt = setInterval(() => { if (es && Date.now() - sist > 65000) igjen(0) }, 5000);
-    const synlig = () => { if (!document.hidden && Date.now() - sist > 3000) igjen(0) };
-    document.addEventListener('visibilitychange', synlig); addEventListener('online', synlig);
-    opne(); return () => { stopp = true; es?.close(); clearInterval(vakt); clearTimeout(plan); document.removeEventListener('visibilitychange', synlig); removeEventListener('online', synlig) };
+    const synlig = e => { if (!document.hidden && (e?.type === 'online' || Date.now() - sist > 3000)) igjen(0) };
+    const borte = () => { status(false); igjen(3000) };
+    document.addEventListener('visibilitychange', synlig); addEventListener('online', synlig); addEventListener('offline', borte);
+    opne(); return () => { stopp = true; es?.close(); clearInterval(vakt); clearTimeout(plan); document.removeEventListener('visibilitychange', synlig); removeEventListener('online', synlig); removeEventListener('offline', borte) };
   }
   return { uid: async () => { await token(); return A.u }, put: (p, b) => kall('PUT', p, b), patch: (p, b) => kall('PATCH', p, b), get: p => kall('GET', p), del: p => kall('DELETE', p), lytt,
     tid: () => Date.now() + skeiv, stillKlokka: t => { if (typeof t === 'number') skeiv = t - Date.now() } };

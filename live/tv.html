@@ -216,10 +216,12 @@ function vis() { knapper(); musikk();
 /* Lange tekster og tidslinjer krympes litt, så alt får plass */
 function passe(e) { const m = M.getBoundingClientRect(), for_stor = () => e.scrollWidth > e.clientWidth || [...e.children].some(c => { const r = c.getBoundingClientRect(); return r.bottom > m.bottom + 10 || r.top < m.top - 4 }); for (let z = .95; z >= .6 && for_stor(); z -= .05) for (const c of e.children) c.style.zoom = z }
 function klokke() { const u = $('#ur'); if (!u || G.pause) return; const v = Math.max(0, dl - N.tid()), s = Math.min(G.opt.t, Math.ceil(v / 1000)); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / G.opt.t)})` }
-setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'ask') vis() } if (G.ph !== 'ask' || G.pause) return; klokke();
+setInterval(() => { if (!G) return; if (styrer()) { send(); if (G.ph !== 'ask') vis() } if (G.ph !== 'ask' || G.pause || nede) return; klokke();
   const L = Object.entries(G.pl), her = L.filter(([u]) => paa(u)); // ferdig når alle som er til stede har svart, eller 1,2 s etter at tiden er ute
   if (N.tid() > dl + 1200 || (L.some(([, p]) => p.v != null) && her.every(([, p]) => p.v != null))) avslor() }, 200);
 
+/* Mister TV-en nettet, venter spørsmålet til den er tilbake, så ingen mister et svar de har sendt */
+let nede = false; function nettet(ok) { $('#nett').hidden = ok; if (ok && nede && G.ph === 'ask' && !G.pause && dl < N.tid() + 5000) { dl = N.tid() + 5000; send() } nede = !ok }
 let av; async function nyttRom() {
   av?.(); const g = les(GK, null); me = await N.uid();
   if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; if (G.ph === 'ask') { dl = N.tid() + (G.pause || G.opt.t * 1000); } }
@@ -228,7 +230,7 @@ let av; async function nyttRom() {
     const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
     try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, r: '0', qs: [], opt: g?.opt || STD, pl: {}, ut: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
   }
-  nyttRom.n = 1; av = N.lytt(rot() + '/p', innkomst, ok => $('#nett').hidden = ok); vis(); send(); utsending(); gem(); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
+  nyttRom.n = 1; av = N.lytt(rot() + '/p', innkomst, nettet); vis(); send(); utsending(); gem(); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
 }
 setInterval(utsending, 3000);
 addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() });
