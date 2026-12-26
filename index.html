@@ -85,6 +85,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .gear{width:44px;height:44px;border:0;background:transparent;color:var(--mute);display:grid;place-items:center;margin-right:-8px}
 .gear svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .set{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:52px;font-size:16px;margin-bottom:12px}
+.ov[id$=SetOv] label.set{min-height:54px;margin-bottom:0;border-bottom:1px solid var(--edge)}
 .sw{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:15px;background:#3a3a3a;position:relative;cursor:pointer;margin:0;flex:none;transition:background-color var(--motion-fast) var(--ease)}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform var(--motion-fast) var(--ease)}
 .sw:checked{background:var(--ember)}
@@ -873,7 +874,9 @@ body:not([data-view=willy])>#fw{display:none}
 /* the games are made for an upright phone; the installed app is locked to it, a browser is not */
 @media (orientation:landscape) and (max-height:430px) and (min-width:560px) and (pointer:coarse){body:not([data-view=hub]):not([data-view=hundre])::after{content:"Snu telefonen på høykant for å spille";position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;background:#0F0F0F;color:var(--ink);font:600 20px/1.3 Inter,system-ui,sans-serif;text-align:center}}
 body>section,body>main{isolation:isolate} /* cards and pieces with their own z-index stay below the dialogs */
-.hjknapp{display:block;width:100%;min-height:48px;margin:0 0 14px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
+/* Hjelp er ikke et valg og ikke en handling i runden: stille lenke med ikon */
+.hjknapp{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;font-weight:500}
+.hjknapp::before{content:"?";flex:none;box-sizing:border-box;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font:700 13px/19px Inter,system-ui,sans-serif;text-align:center}
 .ov .card{max-height:100%;overflow:auto}
 .ov .card .set+.hjknapp{margin-top:4px}
 .hjelp .hjhode{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;margin-bottom:18px}
@@ -1460,7 +1463,7 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .pl b{flex:1;font-weight:500;overflow-wrap:anywhere}
 #nh .dot{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid #111}
 #nh input[type=text]{height:46px;border:2px solid #333;border-radius:12px;background:var(--bg);padding:0 10px;user-select:text;-webkit-user-select:text}
-#nh form{display:flex;gap:8px}#nh form input{flex:1;background:var(--panel)!important}#nh form button{background:var(--ember);color:#111;padding:0 18px;font-weight:700}
+#nh form{display:flex;gap:8px}#nh form input{flex:1;background:var(--panel)!important}#nh form button{background:#2a2a2a;padding:0 18px;font-weight:700}
 #nh .rank{display:grid;grid-template-columns:34px 1fr auto;gap:8px;align-items:baseline;padding:12px 16px;border-radius:14px;background:var(--panel);margin-bottom:8px}
 #nh .rank.first{background:var(--ember);color:#111;font-size:22px}
 #nh .rank b{overflow-wrap:anywhere}#nh .rank small{display:block;font-size:14px;font-weight:400}
@@ -1514,9 +1517,23 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh.kbd .bar,#nh.kbd header{display:none}
 #nh .big .cen{opacity:.55}
 #nh .top>span:last-child{display:flex;gap:4px}
-#nh .cats button{display:inline-flex;align-items:center;gap:8px;padding:0 14px 0 12px;color:var(--mute)}#nh .cats button[aria-pressed=true]{color:#111}
-#nh .cats i{width:12px;height:12px;border-radius:50%;border:2px solid currentColor;box-sizing:border-box}#nh .cats [aria-pressed=true] i{background:currentColor}
-#nh .cats small{font-size:13px;font-weight:500}
+/* Menyrader. Gult betyr «dette er på» eller «start» */
+#nh .hero{display:flex;align-items:center;gap:16px;margin:10px 0 0}#nh .mini{flex:none;width:92px}#nh .hero b{display:block;font:800 21px/1.15 Outfit,system-ui,sans-serif}#nh .hero span{color:var(--mute);font-size:15px}
+#nh .how summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:44px;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px}#nh .how summary::-webkit-details-marker{display:none}#nh .how p{margin:0 0 12px;font-size:15px}
+#nh .mrad{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;width:100%;min-height:58px;padding:4px 0;border:0;border-bottom:1px solid #2b2b2a;border-radius:0;background:none;font-weight:500;text-align:left}
+#nh .mrad>span{flex:1 1 0;min-width:max-content}#nh button.mrad>span{min-width:0}#nh .mrad small{display:block;color:var(--mute);font-size:14px}
+#nh .rader{border-top:1px solid #2b2b2a}#nh .tvr{border-top:1px solid #2b2b2a}#nh .tvr svg{flex:none;color:var(--ember)}
+#nh .seg{display:flex;flex:none;background:var(--panel);border-radius:13px;padding:3px}#nh .seg button{min-height:44px;min-width:44px;padding:0 10px;border-radius:10px;background:none;color:var(--mute);font-size:15px;font-weight:500}#nh .seg [aria-pressed=true]{background:#34332f;color:var(--ember);font-weight:700}
+#nh .br::after{content:"";flex:none;width:50px;height:29px;border-radius:15px;background:radial-gradient(circle at 14.5px 50%,#fff 10.5px,#fff0 11.3px) #3a3a3a}#nh .br[aria-pressed=true]::after{background:radial-gradient(circle at 35.5px 50%,#fff 10.5px,#fff0 11.3px) var(--ember)}
+#nh .vid::after,#nh summary.mrad::after{content:"";flex:none;width:8px;height:8px;margin-right:4px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#nh summary.mrad{list-style:none;cursor:pointer}#nh summary.mrad::-webkit-details-marker{display:none}#nh summary.mrad b{font-weight:500;color:var(--mute)}#nh summary.mrad::after{transform:translateY(-2px) rotate(135deg)}#nh [open]>summary.mrad{border-color:transparent}#nh [open]>summary.mrad::after{transform:translateY(2px) rotate(-45deg)}
+#nh #nhKat .note{display:flex;align-items:center;justify-content:space-between;margin:0;text-align:left}
+#nh .ks{display:grid;grid-template-columns:repeat(auto-fill,minmax(146px,1fr));gap:0 12px;padding-bottom:10px;border-bottom:1px solid #2b2b2a}#nh .ks button{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;background:none;color:var(--mute);font-size:15px;font-weight:500;text-align:left}#nh .ks small{display:block;font-size:12px;color:var(--mute)}
+#nh .ks button::before{content:"";flex:none;box-sizing:border-box;width:22px;height:22px;border:2px solid #666;border-radius:6px}#nh .ks [aria-pressed=true]{color:var(--ink)}#nh .ks [aria-pressed=true]::before{border-color:var(--ember);background:var(--ember) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23111' stroke-width='2.6'%3E%3Cpath d='M3 8.5l3.4 3.3L13 4.8'/%3E%3C/svg%3E") center/100%}
+/* Historikk og tilbakemeldinger er ikke valg for runden: ikon over liten tekst, uten flate */
+#nh .mer{display:flex;justify-content:center;gap:28px;margin:26px 0 12px}#nh .mer button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:56px;padding:4px 8px;background:none;color:var(--mute);font-size:14px;font-weight:500}#nh .mer button:active{color:var(--ink)}
+#nh .pl{background:none;border-radius:0;border-bottom:1px solid #2b2b2a;padding-left:0;margin-bottom:0}#nh #nhPls:not(:empty){margin-top:6px}#nh .pl.drag{background:var(--panel);border-radius:14px}
+#nh .tips{text-align:left;margin:6px 0 0}#nh .tips:empty{display:none}
 #nh .tb{background:none;width:44px;min-height:44px;padding:0;display:grid;place-items:center;flex:none;color:var(--mute)}#nh .tb.dn{justify-self:start}#nh .tb svg{width:20px;height:20px}
 #nh .tb[aria-pressed=true]{color:var(--ember)}#nh .tb[aria-pressed=true]:not(.dn) svg{fill:currentColor}#nh .tb.dn[aria-pressed=true]{color:var(--ink)}
 /* svarsiden skal få plass uten rulling: skiven gir fra seg høyden som mangler */
@@ -1655,20 +1672,20 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.110" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.140" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.139" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.140" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.138" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
+    <button type="button" class="tile" data-go="rumble" data-v="1.140" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.139 · 26.12.2026 11:08</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.140 · 26.12.2026 11:11</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -16592,30 +16609,33 @@ function dial(on){
 function marks(){const m=$('#nhMarks');if(!m)return;const put=[];m.innerHTML=S.players.map((p,k)=>{const v=S.g[p.id]?.[S.i];if(typeof v!=='number')return'';const l=put.filter(x=>Math.abs(x-v)<8).length;put.push(v);const[x,y]=pos(v,Math.max(40,114-l*21));return`<circle cx="${x}" cy="${y}" r="10" fill="${COL[p.c%8]}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${esc([...p.name][0]||'')}</text>`}).join('')}
 const press=(l,on,a)=>`<button data-a="${a}" aria-pressed="${on}">${l}</button>`;
 const pls=del=>S.players.map(p=>`<div class="pl" data-pl="${p.id}"><button class="hd" data-h aria-label="Flytt ${esc(p.name)}. Dra, eller bruk piltastene."><svg width="20" height="14" aria-hidden="true"><path d="M0 2h20M0 7h20M0 12h20" stroke="currentColor" stroke-width="2.5"/></svg></button><i class="dot" style="background:${COL[p.c%8]}"></i><b>${esc(p.name)}</b>${del?`<button class="link" data-a="del:${p.id}" aria-label="Fjern ${esc(p.name)}">Fjern</button>`:''}</div>`).join('');
-function setup(){app.innerHTML=`${dial(null)}
-${window.FORGE_LIVE?.apiKey?'<div class="chips" style="justify-content:center;margin-top:12px"><button data-a="tv">Spill på TV, alle svarer på egen mobil</button></div>':''}
-<p style="text-align:center;margin-top:12px">Les spørsmålet høyt. Alle skriver et tall på lappen sin, og tallene legges inn før svaret vises. Avviket fra svaret er poengene, og lavest sum vinner. For årstall går tallene i ring, så 99 og 01 er to fra hverandre.</p>
-<h2>Spillere</h2><p>Legg inn navn hvis appen skal regne poengene. Dere kan også spille uten.</p>
+/* Menyrader: navn til venstre, valg til høyre. Samme utseende som live/meny.css */
+const seg=(t,k,l,now)=>`<div class="mrad"><span>${t}</span><div class="seg" role="group" aria-label="${t}">${l.map(([v,n])=>press(n,v===now,k+':'+v)).join('')}</div></div>`;
+const bryter=(t,s,on,a)=>`<button class="mrad br" data-a="${a}" aria-pressed="${on}"><span>${t}<small>${s}</small></span></button>`;
+const IK={tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',menu:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>'};
+const ik=n=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IK[n]}</svg>`;
+const MINI=(()=>{let t='';for(let v=10;v<=90;v+=10){const[a,b]=pos(v,168),[c,d]=pos(v,142);t+=`M${a} ${b}L${c} ${d}`}return`<svg class="mini" viewBox="0 0 400 214" aria-hidden="true"><path d="M14 200a186 186 0 0 1 372 0" fill="none" stroke="#3a3a3a" stroke-width="22" stroke-linecap="round"/><path d="${t}" stroke="#F5F5F2" stroke-width="9"/><path d="M191 186L292 74 213 206z" fill="#F9A800"/><circle cx="200" cy="196" r="17" fill="#F9A800"/></svg>`})();
+let katOpen=false;app.addEventListener('toggle',e=>{if(e.target.id==='nhKat')katOpen=e.target.open},true);
+const tips=()=>S.players.length>1?'Dra i strekene for å endre rekkefølgen.':S.players.length?'':'Uten navn regner dere poengene selv.';
+function setup(){app.innerHTML=`<div class="hero">${MINI}<div><b>Hvor nær kommer dere?</b><span>Alle svar er tall fra 0 til 100.</span></div></div>
+<details class="how"><summary>Slik spiller dere</summary><p>Les spørsmålet høyt. Alle skriver et tall på lappen sin, og tallene legges inn før svaret vises. Avviket fra svaret er poengene, og lavest sum vinner. For årstall går tallene i ring, så 99 og 01 er to fra hverandre.</p></details>
+${window.FORGE_LIVE?.apiKey?`<button class="mrad vid tvr" data-a="tv">${ik('tv')}<span>Spill på TV<small>Alle svarer på egen mobil</small></span></button>`:''}
+<h2>Spillere</h2>
 <form id="nhAdd"><input type="text" id="nhName" maxlength="20" placeholder="Navn" aria-label="Navn på spiller" autocomplete="off" enterkeyhint="done"><button>Legg til</button></form>
 <p id="nhMsg" role="status" style="min-height:0"></p><div id="nhQuick">${quick()}</div>
-<div id="nhPls">${pls(1)}</div><p class="note" style="text-align:left">Dra i strekene for å endre rekkefølgen.</p>
-<h2>Antall spørsmål</h2><div class="chips">${[5,10,15,20].map(n=>press(n,S.n===n,'n:'+n)).join('')}</div>
-<h2>Når vises svaret?</h2><div class="chips">${press('Etter hvert spørsmål',S.mode==='each','mode:each')}${press('Alle til slutt',S.mode==='end','mode:end')}</div>
-<div id="nhTune">${tune()}</div>
-<h2>Bonus</h2><div class="chips">${press('Helt riktig gir −10 poeng',S.bull,'bull')}</div><h2>Mer</h2><div class="chips"><button data-a="menu">Tilbakemeldinger</button>${LOG.length?'<button data-a="log">Se tidligere spill</button>':''}</div><div style="height:20px"></div>
+<div id="nhPls">${pls(1)}</div><p class="note tips" id="nhTips">${tips()}</p>
+<h2>Runden</h2><div class="rader">${seg('Spørsmål','n',[5,10,15,20].map(n=>[n,n]),S.n)}${seg('Vis svaret','mode',[['each','Hver gang'],['end','Til slutt']],S.mode)}${tune()}${bryter('Bonus for helt riktig','10 poeng mindre når noen treffer blink',S.bull,'bull')}</div>
+<div class="mer"><button data-a="log">${ik('log')}Tidligere spill</button><button data-a="menu">${ik('menu')}Tilbakemeldinger</button></div>
 <div class="bar"><button class="go" data-a="start"${nOn()?'':' disabled'}>Start spillet</button></div>`}
 const TH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4.5-8c1.7 0 2.8 1.3 2.4 3L13 9h6.2c1.3 0 2.2 1.2 1.9 2.4l-2 8c-.2.9-1 1.6-2 1.6H7"/></svg>';
 const nOn=()=>CATS.length-S.off.length;
-function tune(){const p=pool();return`<h2>Vanskelighetsgrad</h2><div class="chips">${press('Lettere',S.lvl==='easy','lvl:easy')}${press('Blandet',S.lvl==='mix','lvl:mix')}${press('Vanskeligere',S.lvl==='hard','lvl:hard')}</div>
-<h2>Kategorier</h2><p role="status">${nOn()?`${nOn()} av ${CATS.length} er på. ${String(p.length).replace(/\B(?=(\d{3})+$)/g,' ')} spørsmål.`:'Skru på minst én kategori.'}</p>
-<div class="chips cats">${CATS.map(c=>{const t=lim((TC[c]||0)*.3,1.5);return press(`<i></i>${c}${Math.abs(t)>=.6?`<small>${t>0?'oftere':'sjeldnere'}</small>`:''}`,!S.off.includes(c),'cat:'+c)}).join('')}</div>
-<p>${S.off.length?'<button class="link" data-a="cats:on">Skru på alle</button>':''}${nOn()?'<button class="link" data-a="cats:off">Skru av alle</button>':''}</p>`}
+function tune(){const p=pool(),n=nOn();return`${seg('Nivå','lvl',[['easy','Lettere'],['mix','Blandet'],['hard','Vanskeligere']],S.lvl)}
+<details id="nhKat"${katOpen||!n?' open':''}><summary class="mrad"><span>Kategorier</span><b>${n===CATS.length?'Alle':n?`${n} av ${CATS.length}`:'Ingen'}</b></summary><p class="note" role="status">${n?String(p.length).replace(/\B(?=(\d{3})+$)/g,' ')+' spørsmål å trekke fra.':'Skru på minst én kategori.'}<button class="link" data-a="cats:${n===CATS.length?'off':'on'}">Skru ${n===CATS.length?'av':'på'} alle</button></p>
+<div class="ks">${CATS.map(c=>{const t=lim((TC[c]||0)*.3,1.5);return press(`<span>${c}${Math.abs(t)>=.6?`<small>${t>0?'oftere':'sjeldnere'}</small>`:''}</span>`,!S.off.includes(c),'cat:'+c)}).join('')}</div></details>`}
 const fbBtn=a=>{const u=a==='up';return`<button class="tb${u?'':' dn'}" data-a="${a}" aria-pressed="${FB[S.qs[S.i]]?.v===(u?1:-1)}" aria-label="${u?'Tommel opp, mer av dette':'Tommel ned, mindre av dette'}">${TH}</button>`};
 const fbList=()=>Object.entries(FB).map(([q,f])=>({b:BANK.find(x=>x.q===q),f})).filter(x=>x.b).sort((a,b)=>b.f.t-a.f.t);
 const fbTxt=f=>[f.v===1?'Tommel opp':f.v===-1?'Tommel ned':'',...(f.k||[]).map(x=>KIND[x])].filter(Boolean).join(', ');
-function menu(){const l=fbList(),live=['ask','reveal'].includes(S.mback);app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Spørsmålene</div>${live?'<p>Endringer gjelder fra neste spørsmål.</p>':''}
-<div id="nhTune">${tune()}</div>
-<h2>Tilbakemeldinger</h2><p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende.</p>
+function menu(){const l=fbList(),live=['ask','reveal'].includes(S.mback);app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${live?'Spørsmålene':'Tilbakemeldinger'}</div>${live?`<p>Endringer gjelder fra neste spørsmål.</p><div class="rader">${tune()}</div><h2>Tilbakemeldinger</h2>`:''}<p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende.</p>
 ${l.length?`<p><button class="link" data-a="fbshare">Del listen</button><button class="link" data-a="fbreset">Nullstill alt</button></p>${l.map(({b,f})=>`<div class="lg"><div class="hdr"><span>${fbTxt(f)}</span><button class="link" data-a="fbdel:${esc(b.q)}">Angre</button></div>${b.q} <b>${ansTxt(b)}</b></div>`).join('')}`:'<p>Ingen ennå. Tomlene vises sammen med svaret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="menuback"${nOn()?'':' disabled'}>${live?'Tilbake til spillet':'Ferdig'}</button></div>`}
 /* «i»-knappen: kort begrunnelse for svaret. Teksten (e) og figurkoden (v) lages av tools/forge100/forklar.py */
 const WHY=document.getElementById('nhWhy');
@@ -16712,7 +16732,7 @@ const quick=()=>{const n=names();return n.length?`<div class="chips quick" role=
 function logg(){const P={};LOG.forEach(g=>g.p.forEach(x=>{const k=P[x.name.toLowerCase()]??={name:x.name,g:0,w:0,t:0,q:0};k.g++;k.t+=x.t;k.q+=g.n-x.m;if(g.done&&g.p.length>1&&x.k===1)k.w++}));
   const L=Object.values(P).filter(x=>x.q).sort((a,b)=>b.w-a.w||a.t/a.q-b.t/b.q);
   const D=t=>new Date(t).toLocaleString('nb-NO',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
-  app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Logg</div>${LOG.length?`<h2 style="margin-top:0">Spillere</h2><table><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>Snitt per spørsmål</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.g}</td><td>${x.w}</td><td>${(x.t/x.q).toFixed(1).replace('.',',').replace('-','−')}</td></tr>`).join('')}</tbody></table><p class="note" style="text-align:left;margin-top:8px">Lavest snitt er best.</p>
+  app.innerHTML=`<div class="ttl" role="heading" aria-level="2">Tidligere spill</div>${LOG.length?`<h2 style="margin-top:0">Spillere</h2><table><thead><tr><th>Navn</th><th>Spill</th><th>Seire</th><th>Snitt per spørsmål</th></tr></thead><tbody>${L.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.g}</td><td>${x.w}</td><td>${(x.t/x.q).toFixed(1).replace('.',',').replace('-','−')}</td></tr>`).join('')}</tbody></table><p class="note" style="text-align:left;margin-top:8px">Lavest snitt er best.</p>
 <h2>Spill</h2>${LOG.map(g=>`<div class="lg"><div class="hdr"><span>${D(g.t)}<br>${g.done?g.n+' spørsmål':`Avbrutt etter ${g.n} av ${g.of}`}</span><button class="link" data-a="logdel:${g.id}">Slett</button></div>${g.p.map(x=>`<div class="ln${x.k===1&&g.done?' w':''}"><span>${x.k||'–'}</span><span>${esc(x.name)}${x.m?` (mangler ${x.m})`:''}</span><span>${fmt(x.t)} p</span></div>`).join('')}</div>`).join('')}`:'<p style="text-align:center">Ingen spill er lagret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="logback">Tilbake</button></div>`}
 function result(){const r=tally(S.qs.map((_,i)=>i));
   const full=r.filter(x=>!x.m),plass=x=>1+full.filter(y=>y.t<x.t).length,bom=x=>Math.max(...S.qs.map((_,i)=>pts(x.p,i)||0));
@@ -16726,7 +16746,7 @@ function result(){const r=tally(S.qs.map((_,i)=>i));
   app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${full.length?full.filter(x=>x.t===full[0].t).map(x=>esc(x.p.name)).join(' og ')+' vant':'Resultat'}</div>
 ${pall}${ban}${r.length?r.map(x=>{const pl=x.m?'–':1+full.filter(y=>y.t<x.t).length,g=gap(r,x),gt=!g||g.n==null?'':g.n===0?'Delt førsteplass':g.up?(g.top===g.n?'':`${g.top} p bak førsteplassen, `)+`${g.n} p bak ${esc(g.w.p.name)}`:`${g.n} p foran ${esc(g.w.p.name)}`;return`<div class="rank ${pl===1?'first':''}"><b>${pl}</b><b>${esc(x.p.name)}${sist(x)&&!ban?`<small class="ff">Finfin ${pl}. plass</small>`:''}<small>${x.m?`Mangler ${x.m} svar`:[gt,x.b?`${x.b} helt riktig`:'',x.s?`Gjennomsnitt på ${x.s} spørsmål`:''].filter(Boolean).join('. ')}</small></b><b>${fmt(x.t)} p</b></div>`}).join(''):'<p style="text-align:center">Legg sammen avvikene på lappene. Lavest sum vinner.</p>'}
 <h2>Alle svarene</h2>${r.length?'<p>Trykk på et spørsmål for å rette tallene.</p>':''}<div>${S.qs.map((_,i)=>`<div class="far"><button class="fa" data-a="edit:${i}"><span>${Q(i).q}</span><b>${ansTxt(Q(i))}</b></button>${iBtn(i)}</div>`).join('')}</div><div style="height:20px"></div>
-<div class="bar">${LOG.length?'<button class="sec" data-a="log">Logg</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
+<div class="bar">${LOG.length?'<button class="sec" data-a="log">Tidligere spill</button>':''}<button class="sec" data-a="start">Spill igjen</button><button class="go" data-a="setup">Nytt spill</button></div>`}
 color();let at=0;
 function render(top=true){WHY.close();if(S.phase==='result')log(true,S.qs.map((_,i)=>i));save();({setup,ask,reveal,result,log:logg,menu}[S.phase]||setup)();board();app.parentNode.classList.toggle('wide',!['ask','reveal'].includes(S.phase));if(top)app.scrollTo(0,0);at=Date.now();fit()}
 // dragbar kant på høyre side, og oppsett som får plass over tastaturet
@@ -16778,7 +16798,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='result'){S.phase='result';S.edit=false}
   if(a==='edit'){S.i=+v;S.edit=true;S.phase='reveal'}
   render()});
-app.addEventListener('submit',e=>{e.preventDefault();const n=$('#nhName').value.trim();if(!n){$('#nhName').blur();return}const dup=S.players.some(p=>p.name.toLowerCase()===n.toLowerCase());$('#nhMsg').textContent=dup?n+' er allerede med.':'';if(dup)return;S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:n});color();save();$('#nhPls').innerHTML=pls(1);$('#nhQuick').innerHTML=quick();$('#nhName').value='';edge()});
+app.addEventListener('submit',e=>{e.preventDefault();const n=$('#nhName').value.trim();if(!n){$('#nhName').blur();return}const dup=S.players.some(p=>p.name.toLowerCase()===n.toLowerCase());$('#nhMsg').textContent=dup?n+' er allerede med.':'';if(dup)return;S.players.push({id:'s'+Date.now().toString(36)+S.players.length,name:n});color();save();$('#nhPls').innerHTML=pls(1);$('#nhTips').textContent=tips();$('#nhQuick').innerHTML=quick();$('#nhName').value='';edge()});
 const tapG=id=>{cur=S.phase==='reveal'&&cur===id?null:id;fresh=true;const k=$('#nhKeys');if(S.phase==='reveal'){if(cur&&!k)$('#nhRb').insertAdjacentHTML('afterbegin',keys());else if(!cur)k?.remove()}upd()};
 app.addEventListener('click',e=>{const g=e.target.closest('[data-g]');if(g)tapG(g.dataset.g);const k=e.target.closest('[data-k]');if(k&&e.detail===0)key(k.dataset.k)});
 app.addEventListener('pointerdown',e=>{const k=e.target.closest('[data-k]');if(k){e.preventDefault();key(k.dataset.k)}
