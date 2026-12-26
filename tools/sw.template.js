@@ -4,6 +4,7 @@ const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   __FILES__
 ];
+const SOLO = [__SOLO__];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
@@ -15,9 +16,10 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // live/: alltid nettet først, og aldri lagret over index.html. Spill som kan spilles alene (SOLO i tools/pwa.py), ligger i lageret for når nettet er borte
-  if (new URL(req.url).pathname.includes('/live/')) {
-    e.respondWith(fetch(req).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || Response.error())));
+  // live/ (TV og mobiler) trenger nett uansett, og må aldri lagres over index.html. Solospillene der har en kopi til når nettet er borte.
+  const sti = new URL(req.url).pathname;
+  if (sti.includes('/live/')) {
+    if (SOLO.some(f => sti.endsWith('/' + f))) e.respondWith(fetch(req).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
   if (req.mode === 'navigate') {

@@ -21,10 +21,9 @@ Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. 
 
 ## Nytt enspillerspill: det som er felles
 
-- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle.
+- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Dagens oppgave:** `forgeDag.reg('id', d => …)`. `d` er datoen, eller `null` for spillerens egen runde. De to lagres hver for seg. Lag brettet med `forgeDag.seed('id', d, lagBrett)`, så blir det likt for alle, og meld fra med `forgeDag.done('id', d, '3:12')`. Navnet på flisa står i `NAVN` i skriptet for dagens oppgaver.
 - **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med i sikkerhetskopien. Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
 
@@ -55,6 +54,8 @@ Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*
 `live/quiz-tv.html` er skjermen og `live/quiz.html` er mobilen: fire svar, med A, B, C og D, farge og smieikon. Rommene, reglene i databasen og `felles.js` er de samme som i Forge0-100, og mobilen svarer med 0 til 3 i `a.v`. Rommet har `s.spill = 'quiz'`. `live/index.html` sender koden videre til `live/<spill>.html`, så én kodeside virker for alle spillene.
 
 Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
+
+`live/quiz-solo.html` er ForgeQuiz for én spiller på én mobil, uten TV og uten nett. Hvert tredje ordspørsmål (`forSolo` i `quizfelles.js`) er satt av til solospillet og vises aldri på TV, og solospillet skriver aldri til den felles listen over brukte spørsmål. Rekorder, valg og en påbegynt runde ligger i `forgequiz.v1` på mobilen. En flis på forsiden får knappen «Alene på mobilen» med `data-solo="adresse"`, og filene som skal virke uten nett, står i `SOLO` i `tools/pwa.py`.
 
 Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året. `tools/quiz/kontrollert.txt` viser hvilke spørsmål som er slått opp, og hvor.
 
