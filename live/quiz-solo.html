@@ -30,8 +30,8 @@ D.o = { n: 10, t: 20, lvl: 'mix', off: [], ...D.o }; const gem = () => lagre(K, 
 let G = D.runde || null, side = 'hjem', fraTid = 0, tikk = 0, visFra = 0, visTid = 0, laas = 0; // fraTid = når klokka gikk sist, 0 når den står
 const q = () => G.qs[G.i], sum = () => G.pt.reduce((a, b) => a + b, 0), lese = () => 900 + q().q.length * 45; // tid til å lese før klokka går
 const gatt = () => G.ms + (fraTid ? Date.now() - fraTid : 0), brukt = () => Math.max(0, gatt() - lese());
-const LG = Logg('forge.quiz.alene');
-const loggfor = (g = G) => { const n = g.sv.length; if (g.sv.some(v => v >= 0)) LG.skriv({ id: g.id ||= Date.now().toString(36), n, of: g.qs.length, niv: nivaNavn(g.o.lvl), p: [{ n: '', p: g.pt.reduce((a, b) => a + b, 0), r: g.sv.filter((v, i) => v === g.qs[i].r).length, k: 1 }] }) };
+const LG = Logg('forgequiz.logg');
+const loggfor = (g = G) => { const n = g.sv.length; if (innlogget() && g.sv.some(v => v >= 0)) LG.skriv({ id: g.id ||= Date.now().toString(36), n, of: g.qs.length, niv: nivaNavn(g.o.lvl), p: [{ n: '', p: g.pt.reduce((a, b) => a + b, 0), r: g.sv.filter((v, i) => v === g.qs[i].r).length, k: 1 }] }) };
 const rekNokkel = o => [o.n, o.t, o.lvl, KATS.filter(k => o.off.includes(k)).join('|')].join();
 
 /* Trekning: først egne spørsmål som ikke er vist her, så dem TV-en alt har brukt, til slutt de som er lengst siden */

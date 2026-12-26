@@ -33,7 +33,7 @@ Tester: `enspiller`, `dag`, `kopi` og `forside`.
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
 
-`live/logg.js` er «Tidligere spill» i ForgeQuiz og ForgeJunior på TV, og i ForgeQuiz alene. Loggen har navn på andre spillere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. På TV ligger loggen i nettleseren på skjermen, og mobilen som styrer, åpner den der (`k: 'logg'`).
+`live/logg.js` er «Tidligere spill» i ForgeQuiz og ForgeJunior på TV, og i ForgeQuiz alene. Bare de som er logget inn med Google, kommer i loggen: mobilen sender kommandoen `konto` når den blir med, og TV-en setter `p.g`. Gjester blir bare telt. TV-loggen har navn på andre spillere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`), følger kontoen. På TV ligger loggen i nettleseren på skjermen, og mobilen som styrer, åpner den der (`k: 'logg'`).
 
 ## Spørsmålene i Forge0-100
 

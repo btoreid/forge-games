@@ -48,6 +48,7 @@ async function blimed(kode, navn) {
   try {
     me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.'); if (s.spill !== 'quiz') { lagre('forge.live.rom', { R: kode, t: Date.now() }); return location.replace('./#' + kode) } // koden hører til Forge0-100
     const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t); Inngang.bilde(N, `rooms/${kode}/p/${me}`);
+    if (innlogget()) N.patch(`rooms/${kode}/p/${me}`, { c: { id: N.tid(), k: 'konto' } }).catch(() => {}); // TV-en logger bare dem som er logget inn. Sendt som en kommando, siden databasen bare tar imot felt den kjenner
   } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
   R = kode; medlem = false; pane = ''; vm = null; S = null; sk = ''; side = ''; lagre(RK, { R, t: Date.now() }); history.replaceState(history.state, '', '#' + kode); vakt(); vaaken();
   av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`;

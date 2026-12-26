@@ -49,8 +49,8 @@ const gem = () => lagre(GK, { ...G, lagra: Date.now() });
 /* Loggen skrives når resultatet vises, og på nytt når et svar rettes der. Er spillet slettet fra loggen, kommer det ikke tilbake. */
 const LG = Logg(JR ? 'forge.junior.logg' : 'forge.quiz.logg');
 function loggfor() {
-  const n = G.qs.filter(x => !x.strok).length; if (G.ph !== 'end' || G.ul === G.r || !n || !spillere().some(p => p.sv?.some(v => v != null))) return;
-  LG.skriv({ id: G.r, n, of: n + Math.max(0, (G.av || 0) - G.qs.length), niv: nivaNavn(G.opt.lvl), p: tavle().map(p => ({ n: p.n, p: p.tot, r: rette(p), k: p.r, q: G.qs.filter((x, i) => !x.strok && p.sv?.[i] !== undefined).length })) });
+  const n = G.qs.filter(x => !x.strok).length; if (G.ph !== 'end' || G.ul === G.r || !n) return; const alle = tavle(), inne = alle.filter(p => p.g && p.sv?.some(v => v != null)); if (!inne.length) return LG.slett(G.r);
+  LG.skriv({ id: G.r, n, of: n + Math.max(0, (G.av || 0) - G.qs.length), niv: nivaNavn(G.opt.lvl), gj: alle.filter(p => !p.g).length, p: inne.map(p => ({ n: p.n, p: p.tot, r: rette(p), k: p.r, q: G.qs.filter((x, i) => !x.strok && p.sv?.[i] !== undefined).length })) });
 }
 /* På TV uten mus får bare de siste spillene plass, og mobilen som styrer, åpner og lukker loggen */
 function visLogg(paa) {
@@ -149,11 +149,12 @@ function innkomst(d) {
     if (G.ut[u] || !x.n || !P[u]) continue; let p = G.pl[u];
     if (!p) { // samme navn fra en annen nettleser mens den gamle er borte: samme spiller, som beholder poeng og styring
       const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !paa(w));
-      if (g) { p = G.pl[u] = g[1]; p.cid = 0; delete G.pl[g[0]]; husk()[u] = p.nr; if (P[g[0]]) { delete P[g[0]]; borte.add(g[0]); N.del(rot() + '/p/' + g[0]).catch(() => {}) } ny = true }
+      if (g) { p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[g[0]]; husk()[u] = p.nr; if (P[g[0]]) { delete P[g[0]]; borte.add(g[0]); N.del(rot() + '/p/' + g[0]).catch(() => {}) } ny = true }
     }
     if (!p) { if (Object.keys(G.pl).length >= 24) continue; const b = Object.values(G.pl).map(z => z.c); let c = 0; while (b.includes(c)) c++; const T = tavle();
       p = G.pl[u] = { n: '', c, v: null, pt: [], start: 0, nr: husk()[u] ??= G.nr++, cid: 0 }; if (G.ph !== 'lobby' && T.length) { const gj = G.ph === 'ask' ? G.i : G.i + 1; if (gj) p.start = Math.min(...T.map(z => z.tot)) } ny = true }
     const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true }
+    if (x.f || x.c?.k === 'konto') p.g = 1; // logget inn med Google: kommer med i loggen
     if ((p.f || '') !== bildeOk(x.f)) { p.f = bildeOk(x.f); ny = true }
     if (G.ph === 'ask' && !G.pause && p.v == null && x.a?.k === qk() && [0, 1, 2, 3].includes(x.a.v) && N.tid() > fra() - 500) { p.ms = Math.max(0, Math.min(G.t * 1000, x.t - fra())); p.v = x.a.v; ny = true }
   }
