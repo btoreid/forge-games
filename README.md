@@ -66,6 +66,10 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 
 `live/rumble-tv.html` er skjermen og `live/rumble.html` er mobilen. `live/rumble.js` har platene, fysikken, datasmedene og tegningen, og `live/rumble-lyd.js` har støtlydene. Alle sikter i hemmelighet på mobilen, og TV-en regner ut støtet for alle samtidig. Siktet pakkes i tallet `a.v` (`pakk` og `pakkUt`), så databasereglene er de samme som i de andre spillene. Rommet har `s.spill = 'rumble'`. En ny plate legges i `PLATER`: en kant rundt (0,0), og eventuelt hull, nagler, glatthet, magnet eller virvel. `VRIER` er vriene som gjelder én runde (fra runde 2): vind, dusør på lederen, kjempe, gullrush, lynrunde og storhammer. `spor` regner ut veien pila viser når den ikke er rett, og `trygt` er barnehjelpen: støtet kortes ned til det stopper på trygg plate. På mobilen kan alle øve på forsiden, og det sendes ikke noe sted. `reprise` viser kampens støt før seierspallen: samme sikt gir samme støt, så bare utgangspunktet lagres.
 
+## ForgeFrost
+
+Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøres i node), tegning og knapper i samme skript under «the view». Et nytt brett er en linje i `MAPS`: veien som punkter, siste punkt er smia. Plassene til våpnene regnes ut fra veien. `KM` sier hvor seig isen er på hvert brett.
+
 ## Tester
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.
