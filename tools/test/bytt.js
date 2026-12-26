@@ -14,6 +14,7 @@ await tilSpill('quiz',/quiz-tv\.html$/,'quiz.html','ForgeQuiz');
 await A.click('[data-k=start]');for(const p of alle)await p.waitForFunction(()=>S.ph==='ask');
 // midt i en runde, fra menyen
 await A.click('#hb');await A.waitForSelector('h1:has-text("Pause")');await tilSpill('junior',/junior$/,'quiz.html','ForgeJunior');
+await tilSpill('iqtest',/iqtest-tv\.html$/,'iqtest.html','ForgeIQ');
 await tilSpill('rumble',/rumble-tv\.html$/,'rumble.html','ForgeRumble');
 await A.click('[data-k=start]');for(const p of alle)await p.waitForFunction(()=>S.ph==='aim');
 // TV-en lastes på nytt: samme spill, samme runde
