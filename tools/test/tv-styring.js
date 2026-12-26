@@ -12,7 +12,7 @@ await A.click('#hb');await A.waitForSelector('text=Hopp over');await tv.waitForS
 await A.click('text=Hopp over');await B.waitForSelector('.keys');krev('nytt spørsmål uten poeng etter hopp',await tv.evaluate(q0=>q().q!==q0&&G.qs.length===10&&G.i===0&&Object.values(G.pl).every(p=>!p.pt.length&&p.v==null),q0));
 // tempo: først ute får 0 ekstra, neste 1; Ola svarer ikke
 await tv.evaluate(()=>{G.qs[0]=BANK.find(x=>x.v==='P'&&x.a===60);G.r='t';vis();send()});await A.waitForFunction(()=>S.k.startsWith('t'));await svar(B,50);await B.waitForSelector('text=registrert');await svar(A,50);await A.waitForSelector('text=registrert');await A.click('text=Vis svaret');await C.waitForSelector('text=Svaret er');
-let a=await pl('Bjørn'),k=await pl('Kari'),o=await pl('Ola');krev(`tempo ${k.pt} ${a.pt} ${o.pt}`,k.pt[0]===10&&a.pt[0]===11&&o.pt[0]===12);await tv.waitForTimeout(1500);await tv.screenshot({path:D+'s-tv.png'});await A.screenshot({path:D+'s-svar.png'});
+let a=await pl('Bjørn'),k=await pl('Kari'),o=await pl('Ola');krev(`tempo ${k.pt} ${a.pt} ${o.pt}`,k.pt[0]===10&&a.pt[0]===11&&o.pt[0]===20);await tv.waitForTimeout(1500);await tv.screenshot({path:D+'s-tv.png'});await A.screenshot({path:D+'s-svar.png'});
 // Olas svar ble borte: rettes av den som styrer
 await A.click('#hb');await A.click('text=Rett et svar');await A.locator('label:has-text("Ola") input').fill('58');await A.screenshot({path:D+'s-rett.png'});await A.click('text=Lagre');await tv.waitForFunction(()=>Object.values(G.pl).find(p=>p.n==='Ola').pt[0]===2);krev('rettet svar gir nye poeng',true);await A.click('#hb');
 // dobbelttrykk på neste treffer ikke spørsmålet etter
