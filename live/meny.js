@@ -15,6 +15,8 @@ const MENY = (() => {
     fold,
     /* alle = true gir knapper for å velge og velge bort alt. Siden må da tåle at ingen kategorier er valgt (kat:* og kat:-) */
     kategorier: (K, av, alle) => fold('kat', 'Kategorier', av.length === K.length ? 'Ingen' : av.length ? `${K.length - av.length} av ${K.length}` : 'Alle', `${alle ? `<div class="kalle"><button type="button" data-o="kat:*"${av.length ? '' : ' disabled'}>Velg alle</button><button type="button" data-o="kat:-"${av.length < K.length ? '' : ' disabled'}>Velg bort alle</button></div>` : ''}<div class="ks">${K.map(k => valg('kat', k, k, !av.includes(k))).join('')}</div>`),
+    /* La en annen styre: velg et navn, og bekreft med den gule knappen. l = [[id, navn, farge], …] uten den som styrer nå, valgt = id */
+    styr: (l, valgt) => { const v = l.find(x => x[0] === valgt); return `<h1>La en annen styre</h1><p class="mute">Den du velger, får knappene for å starte, pause og endre spillet. Du spiller videre som før.</p><div class="sty" role="group" aria-label="Hvem skal styre?">${l.map(([u, n, f]) => `<button type="button" data-hv="${esc(u)}" aria-pressed="${u === valgt}"><i class="dot" style="background:${f}"></i><span>${esc(n)}</span></button>`).join('')}</div><div class="nede"><button type="button" class="go" ${v ? `data-gi="${esc(v[0])}"` : 'disabled'}>${v ? `La ${esc(v[1])} styre` : 'Velg hvem som skal styre'}</button></div>` },
     lyd: (t, on) => MENY.bryter(t, '', on, `data-k="lyd" data-v="${on ? 0 : 1}"`),
   };
 })();

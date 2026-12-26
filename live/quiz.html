@@ -23,7 +23,7 @@ label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), N = Nett('mobil'), RK = 'forge.quiz.rom', NK = 'forge.live.navn';
 const L = Lyd('forge.live.lyd'), STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="Bonus"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
-let me, R = null, S = null, av = null, sendt = null, rs = {}, hort = '', sk = '', side = '', pane = '', rq = 0, vm = null, medlem = false, puls;
+let me, R = null, S = null, av = null, sendt = null, rs = {}, hort = '', sk = '', side = '', pane = '', rq = 0, ny0 = '', angret = '', forr = null, vm = null, medlem = false, puls;
 let JR = new URLSearchParams(location.search).has('junior'); // ForgeJunior bruker denne siden også
 const merke = () => { document.title = (JR ? 'ForgeJunior' : 'ForgeQuiz') + ': bli med'; $('header b').textContent = JR ? 'ForgeJunior' : 'ForgeQuiz' }; merke();
 const minKode = () => (location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/) || [''])[0];
@@ -59,15 +59,15 @@ function ut(feil) { av?.(); av = null; clearInterval(puls); R = S = null; medlem
 function inn(s) {
   if (!s) return ut('Spillet er avsluttet på TV-en.'); S = s; if (!!S.jr !== JR) { JR = !!S.jr; merke() } if (jeg()) medlem = true; else if (medlem) return ut('Du er tatt ut av spillet.'); else return;
   if (S.k !== sk) { sk = S.k; sendt = null; pane = '' }
-  if (vm === false && sjef()) { beskjed('Nå er det du som styrer spillet.'); navigator.vibrate?.([60, 80, 60]) } vm = sjef(); if (!vm) pane = '';
-  if (S.ph === 'ask' && vm) { if (S.pause) pane ||= 'meny'; else pane = '' } else if (S.ph === 'lobby' && pane !== 'innst') pane = ''; lydknapp(); tegn();
+  if (vm === false && sjef()) { beskjed('Nå er det du som styrer spillet.'); navigator.vibrate?.([60, 80, 60]) } if (vm && !sjef() && S.pl[S.master]) beskjed(`Nå er det ${S.pl[S.master].n} som styrer spillet.`); vm = sjef(); if (!vm) pane = '';
+  if (S.ph === 'ask' && vm) { if (S.pause) pane ||= 'meny'; else pane = '' } else if (S.ph === 'lobby' && pane !== 'innst' && pane !== 'styr') pane = ''; lydknapp(); tegn();
   if (S.ph === 'reveal' && hort !== S.k) { hort = S.k; const p = jeg(); if (!S.x && p) { L.fx(p.v === S.a ? 'rett' : 'feil'); navigator.vibrate?.(p.v === S.a ? 40 : [30, 60, 30]) } }
 }
 const lydknapp = () => { const b = $('#lyd'); b.innerHTML = HOYT(!L.paa); b.setAttribute('aria-label', L.paa ? 'Slå av lyden på mobilen' : 'Slå på lyden på mobilen'); b.setAttribute('aria-pressed', L.paa) };
 $('#lyd').onclick = () => { L.sett(!L.paa); if (L.paa) L.fx('trykk'); lydknapp() }; lydknapp();
 /* Knappen øverst til høyre er alltid synlig for den som styrer */
-const topp = () => { const b = $('#hb'), t = !sjef() ? '' : pane === 'rett' ? 'Avbryt' : pane === 'innst' ? 'Ferdig' : S.ph === 'ask' ? S.pause ? 'Fortsett' : 'Pause' : S.ph === 'reveal' ? pane ? 'Tilbake' : 'Meny' : ''; b.hidden = !t; if (b.textContent !== t) b.textContent = t };
-const lukk = () => { if (pane === 'rett' || pane === 'innst') tilbake(); else if (S.ph === 'ask') kmd('pause', '0'); else { pane = ''; side = ''; tegn() } };
+const topp = () => { const b = $('#hb'), t = !sjef() ? '' : pane === 'rett' || pane === 'styr' ? 'Avbryt' : pane === 'innst' ? 'Ferdig' : S.ph === 'ask' ? S.pause ? 'Fortsett' : 'Pause' : S.ph === 'reveal' ? pane ? 'Tilbake' : 'Meny' : ''; b.hidden = !t; if (b.textContent !== t) b.textContent = t };
+const lukk = () => { if (pane === 'rett' || pane === 'innst' || pane === 'styr') tilbake(); else if (S.ph === 'ask') kmd('pause', '0'); else { pane = ''; side = ''; tegn() } };
 $('#hb').onclick = () => { if (pane) lukk(); else if (S.ph === 'ask') kmd('pause', '1'); else { pane = 'meny'; if (S.au) kmd('vent'); tegn() } };
 /* Tilbakeknappen på mobilen lukker menyen, og kaster ingen ut av spillet ved et uhell */
 const vakt = () => { if (R && !history.state?.v) history.pushState({ v: 1 }, '') };
@@ -78,34 +78,42 @@ function tegn() {
   if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + pane; if (pane === 'rett' && side === 'rett' + rq) return; const rull = side === ny ? M.scrollTop : 0;
   $('#hv').textContent = (S.ph === 'reveal' || (S.ph === 'ask' && S.i) ? `${plass()} · ` : '') + p.n;
   topp();
-  if (pane === 'innst') return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0); M.dataset.p = pane;
+  if (pane === 'innst') return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0); if (pane === 'styr') return overlat(); M.dataset.p = pane;
   if (pane === 'rett') return retting(); if (pane === 'meny') { side = ny; return meny(rull) }
   if (S.ph === 'ask') { if (side !== ny || M.dataset.d !== dkey()) sporsmal(); side = ny; return }
   side = ny;
-  if (S.ph === 'lobby') M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1><p>${sjef() ? 'Du styrer spillet. Start når alle er med.' : `Vent til ${esc(S.pl[S.master]?.n || 'den som styrer')} starter.`}</p><p class="mute">${Object.keys(S.pl).length} med så langt. Kode ${R}.</p>${sjef() ? '' : `<h2>Slik spiller dere</h2><div class="rgl">${qregler(S.opt, avslaatt(), S.kat ? S.kat.split('|').length : 0).map(t => `<span>${esc(t)}</span>`).join('')}</div>`}</div>${sjef() ? `<div class="innst">${valg()}${MENY.lenke('Spillere og lyd', '', 'data-x="innst"')}</div>${nyeNaa()}${loggTv(S.lg)}` : ''}<div class="nede">${sjef() ? `<button class="go" data-k="start">Start spillet</button>` : ''}<button class="link" data-x="ut">Forlat spillet</button></div>`;
+  if (S.ph === 'lobby') M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1><p>${sjef() ? 'Du styrer spillet. Start når alle er med.' : `Vent til ${esc(S.pl[S.master]?.n || 'den som styrer')} starter.`}</p><p class="mute">${Object.keys(S.pl).length} med så langt. Kode ${R}.</p>${sjef() ? '' : `<h2>Slik spiller dere</h2><div class="rgl">${qregler(S.opt, avslaatt(), S.kat ? S.kat.split('|').length : 0).map(t => `<span>${esc(t)}</span>`).join('')}</div>`}</div>${sjef() ? `<div class="innst">${valg()}${styrRad()}${MENY.lenke('Spillere og lyd', '', 'data-x="innst"')}</div>${nyeNaa()}${loggTv(S.lg)}` : ''}<div class="nede">${sjef() ? `<button class="go" data-k="start">Start spillet</button>` : ''}<button class="link" data-x="ut">Forlat spillet</button></div>`;
   else if (S.ph === 'reveal') { const ja = p.v === S.a, k = i => `<div class="v fast v${i}${i === S.a ? ' rik' : ''}">${valgt(i)}</div>`;
     M.innerHTML = `<div class="midt"><p class="res${ja && !S.x ? ' ja' : ''}">${S.x ? 'Spørsmålet er strøket' : ja ? 'Riktig!' : p.v < 0 ? 'Ikke noe svar' : JR ? 'Ikke helt' : 'Feil'}</p>${S.x ? '' : `<div class="poe">${p.p ? '+' + fmt(p.p) : '0'}</div>`}${p.b ? `<p>${STJ} ${p.b} av dem er bonus for ${p.rk} rette på rad</p>` : ''}<p class="mute">${fmt(p.tot)} poeng totalt, ${plass()}</p><p class="q" style="font-size:17px;margin-top:22px">${esc(S.q)}</p>${k(S.a)}${!ja && p.v >= 0 ? `<p class="mute" style="margin-top:14px">Du svarte</p>${k(p.v)}` : ''}${S.e ? `<p class="mute" style="margin-top:14px">${esc(S.e)}</p>` : ''}</div>${styr(S.i + 1 < S.n ? 'Neste spørsmål' : 'Se resultatet')}` }
-  else { const l = Object.values(S.pl), sist = l.length > 3 && p.tot < Math.max(...l.map(x => x.tot)) && p.tot === Math.min(...l.map(x => x.tot)); M.innerHTML = `<div class="midt"><p class="mute">Du kom på</p><div class="stor">${p.r}.</div><h1 style="margin-top:4px">${p.r === 1 ? 'Du vant!' : sist ? `Finfin ${p.r}. plass` : 'plass'}</h1><p>${fmt(p.tot)} poeng${p.rt == null ? '' : ` og ${p.rt} av ${S.n} riktige`}</p>${sjef() && fåNye(S.ny, S.opt.n) ? `<p class="mute" style="margin-top:16px;color:var(--ember)">${fåNye(S.ny, S.opt.n)}</p>` : ''}</div>${sjef() ? loggTv(S.lg) : ''}<div class="nede">${sjef() ? '<button class="go" data-k="start">Spill igjen</button><div class="to"><button data-k="lobby">Tilbake til start</button><button data-x="rett">Rett et svar</button></div>' : ''}<button class="link" data-x="ut">Forlat spillet</button></div>` }
+  else { const l = Object.values(S.pl), sist = l.length > 3 && p.tot < Math.max(...l.map(x => x.tot)) && p.tot === Math.min(...l.map(x => x.tot)); M.innerHTML = `<div class="midt"><p class="mute">Du kom på</p><div class="stor">${p.r}.</div><h1 style="margin-top:4px">${p.r === 1 ? 'Du vant!' : sist ? `Finfin ${p.r}. plass` : 'plass'}</h1><p>${fmt(p.tot)} poeng${p.rt == null ? '' : ` og ${p.rt} av ${S.n} riktige`}</p>${sjef() && fåNye(S.ny, S.opt.n) ? `<p class="mute" style="margin-top:16px;color:var(--ember)">${fåNye(S.ny, S.opt.n)}</p>` : ''}</div>${sjef() ? loggTv(S.lg) : ''}<div class="nede">${sjef() ? '<button class="go" data-k="start">Spill igjen</button><div class="to"><button data-k="lobby">Tilbake til start</button><button data-x="rett">Rett et svar</button></div>' + (andre().length ? '<button class="link" data-x="styr">La en annen styre</button>' : '') : ''}<button class="link" data-x="ut">Forlat spillet</button></div>` }
   M.scrollTop = rull;
 }
 const fra = () => S.dl - S.t * 1000, apent = () => !S.pause && S.dl && N.tid() >= fra();
-const dkey = () => { const p = jeg(), f = !!(p.d || sendt != null); return [f, S.pause, sjef(), f && p.d, f && S.svart, apent(), !!S.intro].join() };
+/* Har jeg et svar som gjelder? angret = spørsmålet der jeg har tatt svaret mitt tilbake, også før TV-en har fått det med seg */
+const har = () => sendt != null || (jeg()?.d && angret !== S.k);
+/* Svaret kan angres så lenge klokka går. S.an = TV-en kan ta imot det */
+const kanAngre = () => S.an && S.ph === 'ask' && !S.pause && har() && (S.fri || S.dl - N.tid() > 1000);
+/* Svar og angring sendes etter hverandre, så et gammelt forsøk aldri kommer etter et nytt */
+let ko = Promise.resolve(); const skriv = b => { const r = ko.then(() => N.patch(`rooms/${R}/p/${me}`, { ...b, t: SV, b: false })); ko = r.catch(() => {}); return r };
+const dkey = () => { const p = jeg(), f = !!har(); return [f, S.pause, sjef(), f && p.d, f && S.svart, apent(), !!S.intro].join() };
 /* Et svar: tegn, bokstav og tekst, eller bokstav, bilde og tekst i barnequizen */
 const valgt = i => `${S.vb ? '' : SMIE.ikon(i)}<b>${BOK[i]}</b>${S.vb ? `<i class="pl">${JUNIOR.bilde(S.vb[i])}</i>` : ''}<span>${esc(JUNIOR.tekst(S, i))}</span>`;
 function sporsmal() {
-  const p = jeg(), ferdig = p.d || sendt != null, mitt = sendt ?? rs[S.k]; M.dataset.d = dkey();
+  const p = jeg(), ferdig = har(), mitt = sendt ?? rs[S.k]; M.dataset.d = dkey();
   const topp = `<div class="kat">${esc(S.c)}${S.dob ? ' · Teller dobbelt' : ''}</div>${S.fl ? FLAGG(S.fl) : S.b ? `<div class="bk"><i>${JUNIOR.bilde(S.b, 1)}</i></div>` : ''}<div class="q">${esc(S.q)}</div>${JR && JUNIOR.stemme !== false ? `<button type="button" class="hor" data-x="hor">${HOYT(false)}Hør</button>` : ''}<div class="ur"><i id="ub"></i></div>`, st = sjef() ? `<div class="nede" style="padding-top:8px"><div class="to" style="font-size:16px"><button data-k="next">${S.intro ? 'Hopp over reglene' : 'Vis svaret'}</button></div></div>` : '';
   if (S.intro && !S.pause) return M.innerHTML = `<div class="midt" style="width:100%"><h1>Slik spiller dere</h1>${[JR ? 'Se på TV-en.' : 'Les spørsmålet på TV-en.', JR ? 'Trykk på svaret her.' : 'Trykk på svaret her. Farge, tegn og bokstav er de samme som på TV-en.', S.opt.fart ? 'Riktig svar gir poeng, og raske svar gir flere.' : 'Riktig svar gir poeng.'].map((t, i) => `<div class="trinn"><b>${i + 1}</b><span>${t}</span></div>`).join('')}</div>${st}`;
-  M.innerHTML = S.pause ? `${S.intro ? '' : topp}<div class="midt"><h1>Pause</h1></div>` : ferdig ? `${topp}<div class="midt" style="width:100%">${mitt != null ? `<p class="mute">Du svarte</p><div class="v fast v${mitt}">${valgt(mitt)}</div>` : ''}${p.d ? `<p class="reg" style="margin-top:18px">✓ Svaret er registrert</p><p class="mute">${S.svart} av ${Object.keys(S.pl).length} har svart.</p>` : '<p class="reg v" style="background:none;min-height:0;display:block;margin-top:18px">Sender svaret …</p>'}</div>${st}`
+  M.innerHTML = S.pause ? `${S.intro ? '' : topp}<div class="midt"><h1>Pause</h1></div>` : ferdig ? `${topp}<div class="midt" style="width:100%">${mitt != null ? `<p class="mute">Du svarte</p><div class="v fast v${mitt}">${valgt(mitt)}</div>` : ''}${p.d ? `<p class="reg" style="margin-top:18px">✓ Svaret er registrert</p><p class="mute">${S.svart} av ${Object.keys(S.pl).length} har svart.</p>` : '<p class="reg v" style="background:none;min-height:0;display:block;text-align:center;margin-top:18px">Sender svaret …</p>'}<button type="button" class="angre" data-x="angre" hidden>Angre</button></div>${st}`
     : !apent() ? `${topp}<div class="midt">${SMIE.laster('Les spørsmålet. Svarene kommer straks.')}</div>${st}`
     : `${topp}<div class="vlg inn${S.vb ? ' br' : ''}">${S.valg.map((t, i) => `<button type="button" class="v v${i}" data-n="${i}">${valgt(i)}</button>`).join('')}</div>${st}`;
   klokke();
 }
-function svar(v) { if (sendt != null || !apent() || jeg()?.d) return; const k = S.k; sendt = v; rs = { [k]: v }; lagre('forge.quiz.svar', rs); navigator.vibrate?.(20); L.fx('trykk'); sporsmal();
+/* Tar svaret tilbake og viser valgene igjen. Rekker man ikke å velge på nytt, gjelder det gamle svaret */
+function angre() { if (!kanAngre()) return; forr = sendt ?? rs[S.k] ?? null; sendt = null; angret = S.k; navigator.vibrate?.(20); sporsmal(); skriv({ a: null, c: { id: N.tid(), k: 'angre', v: S.k } }).catch(() => nett(false)) }
+function svar(v) { if (har() || !apent()) return; const k = S.k; sendt = v; angret = ''; rs = { [k]: v }; lagre('forge.quiz.svar', rs); navigator.vibrate?.(20); L.fx('trykk'); sporsmal();
   sendSvar(k, v) }
 /* Prøver igjen til svaret er kommet fram eller spørsmålet er over, så ingen må trykke på nytt når nettet hikker */
-const sendSvar = (k, v) => N.patch(`rooms/${R}/p/${me}`, { a: { k, v }, t: SV, b: false }).then(() => nett(true), () => { if (S?.k === k && S.ph === 'ask' && sendt === v) { nett(false); setTimeout(() => S?.k === k && S.ph === 'ask' && sendt === v && !jeg()?.d && sendSvar(k, v), 1200) } });
-function klokke() { if (S?.ph !== 'ask' || S.pause || !S.dl || pane) return; if (M.dataset.d !== dkey() && jeg()) return sporsmal(); const v = S.dl - N.tid(), u = $('#ub'); if (u) u.style.transform = `scaleX(${Math.max(0, Math.min(1, v / 1000 / S.t))})` }
+const sendSvar = (k, v) => skriv({ a: { k, v } }).then(() => nett(true), () => { if (S?.k === k && S.ph === 'ask' && sendt === v) { nett(false); setTimeout(() => S?.k === k && S.ph === 'ask' && sendt === v && !jeg()?.d && sendSvar(k, v), 1200) } });
+function klokke() { const an = $('.angre'); if (an) an.hidden = !kanAngre(); if (S?.ph !== 'ask' || S.pause || !S.dl || pane) return; if (M.dataset.d !== dkey() && jeg()) return sporsmal(); const v = S.dl - N.tid(), u = $('#ub'); if (v < 150 && angret === S.k && forr != null && !har()) return svar(forr); if (u) u.style.transform = `scaleX(${Math.max(0, Math.min(1, v / 1000 / S.t))})` }
 setInterval(klokke, 100); rs = les('forge.quiz.svar', {}) || {};
 const avslaatt = () => S.opt.off ? S.opt.off.split('|') : [];
 const valg = () => { const o = S.opt; return `${MENY.seg('Spørsmål', 'n', QN, o.n)}${MENY.seg('Sekunder', 't', QT, o.t)}${nivaRad(o)}${regelRader(o).map(([k, l]) => MENY.bryter(l, '', o[k], `data-o="${k}:"`)).join('')}${JR ? '' : MENY.kategorier(S.kat.split('|'), avslaatt())}` };
@@ -117,7 +125,7 @@ function meny(rull = 0) {
 ${nivaRad(S.opt)}
 ${MENY.lyd('Musikk på TV-en', S.lyd)}
 <h2>Stillingen</h2>${T.map(([u, p]) => `<div class="rad"><span>${p.r}. ${esc(p.n)}</span><b>${fmt(p.tot)}</b></div>`).join('')}
-<div class="kol">${S.h ? ''+MENY.lenke('Rett et svar', '', 'data-x="rett"') : ''}${MENY.lenke('Innstillinger og spillere', '', 'data-x="innst"')}</div><div class="slutt-rad"><button class="avsl" data-k="slutt">Avslutt og vis resultatet</button></div><div class="nede">${ask ? '<button class="go" data-k="pause" data-v="0">Fortsett</button>' : '<button class="go" data-x="lukk">Tilbake til spillet</button>'}</div>`; M.scrollTop = rull;
+<div class="kol">${S.h ? ''+MENY.lenke('Rett et svar', '', 'data-x="rett"') : ''}${styrRad()}${MENY.lenke('Innstillinger og spillere', '', 'data-x="innst"')}</div><div class="slutt-rad"><button class="avsl" data-k="slutt">Avslutt og vis resultatet</button></div><div class="nede">${ask ? '<button class="go" data-k="pause" data-v="0">Fortsett</button>' : '<button class="go" data-x="lukk">Tilbake til spillet</button>'}</div>`; M.scrollTop = rull;
 }
 /* Retter svar i spørsmål som er vist. Tegnes ikke på nytt mens noen skriver. */
 function retting() {
@@ -129,22 +137,26 @@ function lagreRett() {
   const s = [...M.querySelectorAll('[data-sp]')].filter(e => e.dataset.ny !== e.dataset.v).map(e => [+e.dataset.sp, +e.dataset.ny < 0 ? null : +e.dataset.ny]), x = $('[data-stryk]').getAttribute('aria-pressed') === 'true';
   if (s.length || x !== !!S.h[rq].x) { kmd('rett', JSON.stringify({ i: rq, s, x })); beskjed('Rettet. Poengene er regnet ut på nytt.') } tilbake();
 }
+const andre = () => Object.entries(S.pl).filter(([u]) => u !== me).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => [u, p.n, COL[p.c % COL.length]]);
+const styrRad = () => andre().length ? MENY.lenke('La en annen styre', '', 'data-x="styr"') : '';
+function overlat() { const r = M.dataset.p === 'styr' ? M.scrollTop : 0; if (!S.pl[ny0]) ny0 = ''; side = M.dataset.p = 'styr'; M.innerHTML = MENY.styr(andre(), ny0); M.scrollTop = r }
 const tilbake = () => { pane = S.ph === 'ask' || S.ph === 'reveal' ? 'meny' : ''; side = ''; tegn() };
 function innstillinger(rull = 0) {
   side = M.dataset.p = 'innst'; const av = avslaatt(), K = S.kat.split('|');
   M.innerHTML = `${S.ph === 'lobby' ? '<h1>Spillere og lyd</h1>' : `<h1>Innstillinger</h1><p class="mute">Gjelder fra neste spørsmål.</p>${valg()}${nyeNaa()}`}
-<h2>Spillere</h2>${Object.entries(S.pl).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => `<div class="rad"><i class="dot" style="background:${COL[p.c % COL.length]}"></i><span>${esc(p.n)}</span>${u === me ? '' : `<button class="link" data-gi="${esc(u)}" aria-label="La ${esc(p.n)} styre">La styre</button><button class="link" data-kast="${esc(u)}" aria-label="Ta ut ${esc(p.n)}">Ta ut</button>`}</div>`).join('')}
+<h2>Spillere</h2>${Object.entries(S.pl).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => `<div class="rad"><i class="dot" style="background:${COL[p.c % COL.length]}"></i><span>${esc(p.n)}</span>${u === me ? '' : `<button class="link" data-kast="${esc(u)}" aria-label="Ta ut ${esc(p.n)}">Ta ut</button>`}</div>`).join('')}
 <h2>Lyd</h2>${MENY.lyd('Musikk på TV-en', S.lyd)}<div class="nede"><button class="go" data-x="tilbake">Ferdig</button></div>`; M.scrollTop = rull;
 }
 M.addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.n) return svar(+d.n); if (d.c) { const p = b.closest('[data-sp]'); p.dataset.ny = d.c; p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return } if ('stryk' in d) return b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.hv) { ny0 = d.hv; return overlat() } if (d.n) return svar(+d.n); if (d.c) { const p = b.closest('[data-sp]'); p.dataset.ny = d.c; p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return } if ('stryk' in d) return b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
   if (d.k === 'lyd') { S.lyd = d.v === '1'; b.setAttribute('aria-pressed', S.lyd); kmd('lyd', d.v); d.v = S.lyd ? 0 : 1; return }
   if (d.k) { if (d.k === 'slutt' && !d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å avslutte'; return } b.disabled = true; setTimeout(() => b.disabled = false, 1500); if (d.k === 'slutt') pane = ''; kmd(d.k, d.k === 'next' || d.k === 'hopp' ? naa() : d.v) }
   else if (d.x === 'hor') JUNIOR.si(JUNIOR.tale({ q: S.q, t: S.tt, valg: S.valg, vb: S.vb })); else if (d.x === 'tilbake') tilbake(); else if (d.x === 'lagre') lagreRett();
-  else if (d.x === 'innst' || d.x === 'meny' || d.x === 'rett' || d.x === 'lukk') { pane = d.x === 'lukk' ? '' : d.x; if (d.x === 'rett') rq = 99; side = ''; tegn() }
+  else if (d.x === 'innst' || d.x === 'meny' || d.x === 'rett' || d.x === 'styr' || d.x === 'lukk') { ny0 = ''; pane = d.x === 'lukk' ? '' : d.x; if (d.x === 'rett') rq = 99; side = ''; tegn() }
   else if (d.bla) { rq += +d.bla; retting() }
   else if (d.tom) { S.tm = S.tm === +d.tom ? 0 : +d.tom; kmd('tom', naa(S.tm)); meny(M.scrollTop) }
-  else if (d.gi) { if (!d.sikker) { d.sikker = 1; b.textContent = 'Sikker?'; return } kmd('gi', d.gi) }
+  else if (d.gi) { b.disabled = true; setTimeout(() => b.disabled = false, 1500); kmd('gi', d.gi) }
+  else if (d.x === 'angre') angre()
   else if (d.x === 'ut') { if (!d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å forlate'; return } N.del(`rooms/${R}/p/${me}`).catch(() => {}); ut('') }
   else if (d.kast) { if (!d.sikker) { d.sikker = 1; b.textContent = 'Sikker?'; return } kmd('kast', d.kast) }
   else if (d.o) { const [k, ...r] = d.o.split(':'), v = r.join(':'), o = { ...S.opt, off: S.opt.off ? S.opt.off.split('|') : [] }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (JREGEL.some(r => r[0] === k)) o[k] = !o[k]; else o.off = o.off.includes(v) ? o.off.filter(x => x !== v) : [...o.off, v]; if (!JR && o.off.length >= S.kat.split('|').length) return; S.opt = { ...o, off: o.off.join('|') }; pane === 'meny' ? meny(M.scrollTop) : pane ? innstillinger(M.scrollTop) : tegn(); kmd('opt', JSON.stringify(o)) }

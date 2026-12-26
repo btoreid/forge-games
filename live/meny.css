@@ -29,3 +29,7 @@ summary.mrad{list-style:none;cursor:pointer}summary.mrad::-webkit-details-marker
 #logg{width:76rem;font-size:1.25rem}#logg div{display:block}#logg .lgh,#logg .lgn,#logg .topl{display:flex;flex-wrap:nowrap}#logg .topl{justify-content:space-between;align-items:center;gap:1rem;margin-bottom:.8rem}#logg .lgl{display:grid;grid-template-columns:1fr 1fr;gap:0 2.4rem}
 #logg.kort{overflow:hidden;font-size:1.3rem}#logg .mute{color:var(--mute)}#logg.kort section{padding:.6em 0}#logg.kort .lgh button{display:none}#logg.kort .lgl{grid-template-columns:repeat(3,1fr)}#kn .iko{padding:.2rem .7rem;display:grid;place-items:center}
 @media(max-width:700px){#logg .lgl{grid-template-columns:1fr}}
+/* La en annen styre: ett navn per rad, med ring som fylles når navnet er valgt */
+.sty{margin-top:1em;border-top:1px solid #2b2b2a}.sty button{display:flex;align-items:center;gap:.8em;width:100%;min-height:3.6em;padding:0 .25em;border:0;border-bottom:1px solid #2b2b2a;border-radius:0;background:none;color:var(--ink);font:500 1.06em/1.25 Inter,system-ui,sans-serif;text-align:left}
+.sty button:hover{background:none}.sty span{flex:1;min-width:0;overflow-wrap:anywhere}.sty button::after{content:"";flex:none;box-sizing:border-box;width:1.5em;height:1.5em;border:2px solid #777;border-radius:50%}.sty button[aria-pressed=true]{font-weight:700}.sty button[aria-pressed=true]::after{border:.45em solid var(--ember)}
+.angre{align-self:center;margin-top:18px;min-height:48px;padding:0 28px;font-weight:700}
