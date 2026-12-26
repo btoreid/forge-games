@@ -59,7 +59,7 @@ html = spillversjon.oppdater(html)
 files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
         sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())
 # Solospillene i live/ skal virke uten nett. Resten av live/ trenger nett uansett.
-SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'felles.js', 'brukt.js', 'smie.js', 'lyd.js', 'quizbank.js', 'flagg.js', 'quizvalg.js', 'quizfelles.js')]
+SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'felles.js', 'meny.js', 'meny.css', 'brukt.js', 'smie.js', 'lyd.js', 'quizbank.js', 'flagg.js', 'quizvalg.js', 'quizfelles.js')]
 files += SOLO
 h = hashlib.sha256(html.encode())
 for f in files[2:]:

@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = '8355430f76';
+const VERSION = 'c68ac9ba38';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -21,6 +21,8 @@ const FILES = [
   'live/quiz-solo.html',
   'live/config.js',
   'live/felles.js',
+  'live/meny.js',
+  'live/meny.css',
   'live/brukt.js',
   'live/smie.js',
   'live/lyd.js',
@@ -29,7 +31,7 @@ const FILES = [
   'live/quizvalg.js',
   'live/quizfelles.js'
 ];
-const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/felles.js', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizvalg.js', 'live/quizfelles.js'];
+const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/felles.js', 'live/meny.js', 'live/meny.css', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizvalg.js', 'live/quizfelles.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });
