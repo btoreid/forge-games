@@ -61,6 +61,8 @@ Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*
 
 Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 tools/quiz/bygg.py` kontrollerer dem, lager flere av banken til Forge0-100 og skriver `live/quizbank.js`. Tallspørsmålene fra Forge0-100 får fire valg mens spillet går (`live/quizvalg.js`), og er høyst hvert tredje spørsmål.
 
+Innhentingsbonusen (`innhenting` i `quizfelles.js`, bryteren `opt.hent`, på fra start, også i ForgeJunior på TV) gir den som ligger i nederste halvdel 50, 100 eller 150 ekstra for to, tre eller flere rette på rad. Den er aldri mer enn halve avstanden til den som leder, så den gir aldri ledelsen alene. `regn()` regner den ut fra stillingen før hvert spørsmål, så en retting flytter den riktig. Test: `quiz-hent`.
+
 `live/quiz-solo.html` er ForgeQuiz for én spiller på én mobil, uten TV og uten nett. Hvert tredje ordspørsmål (`forSolo` i `quizfelles.js`) er satt av til solospillet og vises aldri på TV, og solospillet skriver aldri til den felles listen over brukte spørsmål. Rekorder, valg og en påbegynt runde ligger i `forgequiz.v1` på mobilen. En flis på forsiden får knappen «Alene på mobilen» med `data-solo="adresse"`, og filene som skal virke uten nett, står i `SOLO` i `tools/pwa.py`.
 
 Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året. `tools/quiz/kontrollert.txt` viser hvilke spørsmål som er slått opp, og hvor.
