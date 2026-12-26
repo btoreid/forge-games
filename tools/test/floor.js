@@ -8,9 +8,11 @@ const n0=await s(()=>{const S=forgeFloor._s();S.ps.slice(1).forEach(q=>q.dead=99
 // en firkant ut og hjem igjen: flytt smeden til midten av sitt eget først
 await s(()=>{const S=forgeFloor._s(),q=S.ps[0],h=FLC.home(S,q);q.x=h[0];q.y=h[1];q.tr=[]});
 const mot=await s(()=>{const q=forgeFloor._s().ps[0];return Math.atan2(28-q.y,28-q.x)});
-await p.mouse.move(X,Y);await p.mouse.down();for(const a of[0,1.57,3.14,4.71,6.0]){await p.mouse.move(X+Math.cos(mot+a)*30,Y+Math.sin(mot+a)*30,{steps:3});await p.waitForTimeout(700)}
-await p.mouse.move(X+Math.cos(mot)*30,Y+Math.sin(mot)*30);await p.waitForTimeout(300);
-await s(()=>{const S=forgeFloor._s(),q=S.ps[0];if(q.tr.length){const h=FLC.home(S,q);q.ta=Math.atan2(h[1]-q.y,h[0]-q.x)}});await p.waitForTimeout(1500);
+// styrer etter hvor smeden er, ikke etter klokka, så testen tåler en treg maskin
+const spor=()=>s(()=>forgeFloor._s().ps[0].tr.length),til=async f=>{for(let i=0;i<160&&!await f();i++)await p.waitForTimeout(50)};
+await p.mouse.move(X,Y);await p.mouse.down();await p.mouse.move(X+Math.cos(mot)*30,Y+Math.sin(mot)*30,{steps:3});await til(async()=>await spor()>=6);
+await p.mouse.move(X+Math.cos(mot+1.57)*30,Y+Math.sin(mot+1.57)*30,{steps:3});await til(async()=>await spor()>=13);
+await til(()=>s(()=>{const S=forgeFloor._s(),q=S.ps[0];if(!q.tr.length)return true;const h=FLC.home(S,q);q.ta=Math.atan2(h[1]-q.y,h[0]-q.x);return false}));await til(()=>s(()=>forgeFloor._s().t<73));
 krev('klokka går',await s(()=>forgeFloor._s().t)<73);krev('støpte noe',await s(()=>forgeFloor._s().ps[0].n)>n0+20);await p.mouse.up();
 await p.click('#ffSetBtn');const t1=await s(()=>forgeFloor._s().t);await p.waitForTimeout(400);krev('pause i innstillingene',await s(()=>forgeFloor._s().t)==t1);
 await p.click('#ffSetDone');await p.screenshot({path:D+'floor-1.png'});
