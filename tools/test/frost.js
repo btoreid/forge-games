@@ -1,13 +1,13 @@
 // Tester ForgeFrost: hjelpekort, bygge, bølge, hammer, frosset våpen, omlasting, tap med ny bølge, seier og at hvert brett kan spilles
 const {chromium}=require('playwright');const D=process.cwd()+'/',U=process.env.URL||'http://localhost:8123/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
 const c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});c.setDefaultTimeout(7000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));
-await p.goto(U+'#forge-frost');await p.waitForSelector('#hjelpSetOv:not([hidden])');await p.click('#hjelpOk');await p.waitForTimeout(300);
+await p.goto(U+'#forge-frost');await p.waitForSelector('#hjelpSetOv:not([hidden])');krev('to punkter første gang',await p.locator('#hjelpSetOv li').count()===2);await p.click('#hjelpOk');krev('starter på Lett',await p.evaluate(()=>forgeFrost._().S.lv)===0);await p.evaluate(()=>{localStorage.removeItem('forgefrost.v1');localStorage.setItem('forgefrost.lvl',1)});await p.reload();await p.waitForTimeout(400);if(await p.locator('#hjelpOk').isVisible())await p.click('#hjelpOk');await p.waitForTimeout(300);
 const r=await p.locator('#fzStage').boundingBox(),k=Math.min(r.width/360,r.height/506),X=r.x+(r.width-360*k)/2,Y=r.y+(r.height-506*k)/2;
 const trykk=async i=>{const q=await p.evaluate(i=>FFC.MAPS[forgeFrost._().S.map].pads[i],i);await p.mouse.click(X+q[0]*k,Y+q[1]*k);await p.waitForTimeout(60)},spol=t=>p.evaluate(t=>{const{N}=forgeFrost._();for(let i=0;i<t*30&&!N.S.over;i++)FFC.step(N,1/30)},t),S=f=>p.evaluate('(()=>{const{S,N}=forgeFrost._();return '+f+'})()');
 krev('ingen sideveis rulling',await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
 await p.click('#fzNext');krev('starter ikke uten våpen',await S('S.wave')===0);
 await trykk(2);await p.click('#fzBuild [data-f=bolt]');await trykk(3);await p.click('#fzBuild [data-f=slegge]');krev('to våpen, jernet er brukt',await S('S.w.filter(Boolean).length')===2&&await S('S.fe')===20);
-await trykk(2);krev('oppgradering koster 18',/18/.test(await p.innerText('#fzUp .m')));await p.click('#fzUp .m');krev('nivå 2',await S('S.w[2].l')===2);
+await trykk(2);krev('jernet lyser når det rekker',await p.locator('#fzIron.up').count()===1);krev('oppgradering koster 18',/18/.test(await p.innerText('#fzUp .m')));await p.click('#fzUp .m');krev('nivå 2',await S('S.w[2].l')===2);
 await p.click('#fzNext');krev('bølge 1 går',await S('S.wave')===1);await p.waitForTimeout(500);await p.reload();await p.waitForTimeout(600);krev('omlasting: samme våpen, bølgen på nytt',await S('S.wave')===0&&await S('S.w.filter(Boolean).length')===2);await p.click('#fzNext');
 await S('S.ch=100');await spol(4);await p.waitForTimeout(100);await p.click('#fzHam');await p.mouse.click(X+180*k,Y+60*k);await p.waitForTimeout(60);krev('hammeren falt',await S('S.ch')<60);
 await S('(N.live[3].ice=3,N.live[3].cold=9)');for(let i=0;i<3;i++)await trykk(3);krev('isen er hamret løs',await S('N.live[3].ice')===0);await p.screenshot({path:D+'frost-1.png'});
