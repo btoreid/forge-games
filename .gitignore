@@ -1,1 +1,3 @@
 tools/test/ut/
+gha-creds-*.json
+__pycache__/
