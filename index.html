@@ -1019,6 +1019,36 @@ body:not([data-view=floor])>#ff{display:none}
 .tile .pic.ffpic{background:#0c0c0c}
 /* ---- /ForgeFloor ---- */
 
+/* ---- ForgeChain (pull the chains out of the tangle) ---- */
+body:not([data-view=chain])>#fc{display:none}
+#fc{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#fc>*{width:var(--pw)}
+#fc header{gap:8px}
+#fc h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#fc h1.home b{letter-spacing:.04em}
+#fc h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.fcbar{align-items:baseline}
+#fc .gear{margin-left:auto}
+#fcLvl{color:var(--ember);font-weight:600}
+.fcq{margin-left:auto;font-size:13px;color:var(--mute)}
+.fcq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
+.fcstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+/* the canvas reaches the edges of the screen, so a chain is seen all the way out */
+.fcstage canvas{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;pointer-events:none}
+.fcmsg{margin:0;height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
+.fcmsg.off{opacity:0}
+#fc .bottom{flex:none;min-height:0;display:grid;gap:8px}
+.fctools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fctools button:disabled{opacity:.35}
+#fcHint{background:transparent;border-color:var(--ember);color:var(--ember)}
+#fcUndo.now{border-color:var(--ember);background:#33260a}
+.fcstars{display:flex;gap:4px;margin:0 0 12px}
+.fcstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
+.fcstars svg.on{fill:var(--ember)}
+#fcEndOv .row button:not([data-home]){flex-basis:70px}
+.tile .pic.fcpic{background:#0c0c0c}
+/* ---- /ForgeChain ---- */
+
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
 body:not([data-view=water])>#wt{display:none}
 #wt{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1251,7 +1281,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic arpic" id="picArt"></span>
       <span><h2>Forge<b>Art</b></h2><p>Mal etter tall. Velg en farge og fyll rutene med samme tall til tegningen er ferdig.</p><span class="st" id="stArt"></span></span>
     </button>
-    <button type="button" class="tile" data-go="search" data-v="1.82" data-barn>
+    <button type="button" class="tile" data-go="search" data-v="1.89" data-barn>
       <span class="pic srpic" id="picSearch"></span>
       <span><h2>Forge<b>Search</b></h2><p>Et travelt bilde fullt av ting. Finn alt som står nederst. Nye bilder hver gang.</p><span class="st" id="stSearch"></span></span>
     </button>
@@ -1263,7 +1293,11 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic ffpic" id="picFloor"></span>
       <span><h2>Forge<b>Floor</b></h2><p>Kjør digelen ut i en løkke og støp gulvet du ringer inn. Kutt strømmen til de andre og ta mest gulv før tiden er ute.</p><span class="st" id="stFloor"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.83">
+    <button type="button" class="tile" data-go="chain" data-v="1.90" data-kat="hjerne">
+      <span class="pic fcpic" id="picChain"></span>
+      <span><h2>Forge<b>Chain</b></h2><p>Trekk kjettingene ut av floken, én om gangen. Møter den en annen, stopper den der.</p><span class="st" id="stChain"></span></span>
+    </button>
+    <button type="button" class="tile" data-go="hammer" data-v="1.83" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
     </button>
@@ -1283,7 +1317,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar å velge mellom, og poeng for å være rask. Spørsmålene står på TV-en.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.76" data-live="live/rumble.html">
+    <button type="button" class="tile" data-go="rumble" data-v="1.88" data-live="live/rumble.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
@@ -2132,6 +2166,58 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 </div>
 <!-- /ForgeFloor -->
 
+<!-- ForgeChain -->
+<section id="fc" aria-label="ForgeChain">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Chain</b></span></h1>
+    <button type="button" class="gear" id="fcSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar fcbar"><span id="fcLvl"></span><span class="fcq">Trekk<b id="fcN">0</b><span id="fcPar"></span></span></div>
+  <div class="fcstage" id="fcStage" aria-label="Floken"><canvas id="fcCv"></canvas></div>
+  <div class="bottom">
+    <p class="fcmsg off" id="fcMsg" aria-live="polite"></p>
+    <div class="tools fctools">
+      <button type="button" id="fcUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
+      <button type="button" id="fcRe"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg>Forfra</button>
+      <button type="button" id="fcHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="fcSetOv" data-hjelp="chain" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="fcVib">Vibrasjon<input type="checkbox" class="sw" id="fcVib" checked></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="fcLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="fcTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="fcNewBtn">Ny floke</button>
+      <button type="button" class="pri" id="fcSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="fcEndOv" hidden>
+  <div class="card">
+    <h2 class="won" id="fcEndTitle"></h2>
+    <p id="fcEndText"></p>
+    <div class="fcstars" id="fcStars" role="img"></div>
+    <div class="big" id="fcEndStats"></div>
+    <div class="endlvl" id="fcLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="fcEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="fcEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" id="fcAgain">Igjen</button>
+      <button type="button" class="pri" id="fcNext">Neste</button>
+    </div>
+  </div>
+</div>
+<!-- /ForgeChain -->
+
 <section id="wt" aria-label="ForgeWater">
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Water</b></span></h1>
@@ -2368,9 +2454,11 @@ window.forgeHelp={open:aapne,add(v,keys,inn,pkt){H[v]=[keys,inn,pkt];if(keys.som
   first(v){if(!H[v]||kjent.has(v))return;kjent.add(v);lagre();aapne(v)}};
 
 // ---------- the same rows in every settings card ----------
+document.addEventListener('click',e=>{if(e.target.closest('.gear'))document.querySelectorAll('[data-lyd]').forEach(i=>i.checked=on())},true);
 const KORT={setOv:'duko',fbSetOv:'blast',fpSetOv:'place',fsSetOv:'shapes',soSetOv:'sol',frSetOv:'rummy',slSetOv:'slide',wtSetOv:'water',arSetOv:'art',pzSetOv:'puzzle',srSetOv:'search'};
 for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){
-  const vib=[...ov.querySelectorAll('input.sw')].find(i=>/vib/i.test(i.id));if(!vib||ov.querySelector('[data-lyd]'))continue;
+  const vib=[...ov.querySelectorAll('input.sw')].find(i=>/vib/i.test(i.id));if(!vib)continue;
+  if([...ov.querySelectorAll('input')].some(i=>/snd|lyd/i.test(i.id)||'lyd'in i.dataset))continue; // the game has its own sound switch
   const r=document.createElement('label');r.className='set';r.innerHTML='Lyd<input type="checkbox" class="sw" data-lyd>';
   const i=r.firstElementChild;i.checked=on();i.onchange=()=>window.forgeSound.set(i.checked);vib.closest('.set').before(r);
   const v=ov.dataset.hjelp||KORT[ov.id];
@@ -7285,11 +7373,24 @@ const items=[
 ['crystal','krystall','R',[PUR,TEA,PNK,BLU],c=>g(`<path d="M14 56l12-10 8 48H18zM86 62l-10-8-8 40h14z" fill="${sh(c,.2)}"/><path d="M50 4l22 30-8 60H36l-8-60z" fill="${c}"/><path d="M50 4L28 34l22 10z" fill="${sh(c,.45)}"/><path d="M50 44v50M28 34l22 10 22-10" fill="none" stroke="${sh(c,-.35)}"/>`)],
 ['flag','flagg','RSL',[RED,BLU,GRN,ORA],c=>g(`<path d="M22 6v88" fill="none" stroke-width="6"/><path d="M24 12c14-8 26 8 40 0s20-4 26-2v40c-8-4-14-4-26 2s-26-8-40 0z" fill="${c}"/><circle cx="22" cy="6" r="5" fill="${YEL}"/>`)],
 ['rock','månestein','R',['#8C8377','#6F7B8A','#A0705A'],c=>g(`<path d="M22 30l26-16 30 8 14 26-10 30-30 14-32-10L8 56z" fill="${c}"/><circle cx="40" cy="42" r="9" fill="${sh(c,-.3)}"/><circle cx="66" cy="60" r="7" fill="${sh(c,-.3)}"/><circle cx="36" cy="70" r="5" fill="${sh(c,-.3)}"/><path d="M48 16l6 10M78 24l-8 6" fill="none" stroke="${sh(c,.4)}" stroke-width="2.5"/>`)],
+// added 2026-12-26 for the sky, the pond and the sea, so Ekspert repeats itself less (see NEW in compose)
+['plane','fly','HS',[RED,BLU,YEL],c=>g(`<path d="M14 24l12-2 12 20H22z" fill="${c}"/><path d="M20 40h50c14 0 24 6 24 14s-10 12-24 12H40c-12 0-22-10-26-26z" fill="${WHT}"/><path d="M70 40c8 0 14 2 18 6l-12 4h-8z" fill="#9ED3EE"/><path d="M42 54h22L44 82H32z" fill="${c}"/><path d="M36 48h.1M46 48h.1M56 48h.1" stroke-width="6"/>`)],
+['airship','luftballong','HS',[PUR,ORA,TEA],c=>g(`<path d="M42 72l2 10M58 72l-2 10" fill="none" stroke-width="2.5"/><path d="M50 4c-20 0-32 14-32 30 0 18 16 28 22 40h20c6-12 22-22 22-40C82 18 70 4 50 4z" fill="${c}"/><path d="M50 4c-10 6-14 18-14 30 0 16 6 28 8 40h12c2-12 8-24 8-40C64 22 60 10 50 4z" fill="${sh(c,.45)}"/><rect x="40" y="82" width="20" height="14" rx="3" fill="${BRN}"/>`)],
+['helicopter','helikopter','HS',[GRN,RED,BLU],c=>g(`<path d="M8 18h72M44 18v14" fill="none" stroke-width="5"/><path d="M60 46l32-6 4-12 4 22-34 14z" fill="${sh(c,-.25)}"/><path d="M12 54c0-14 14-22 30-22s30 8 30 20-12 22-30 22S12 68 12 54z" fill="${c}"/><path d="M14 54c0-12 10-19 24-20v22z" fill="#9ED3EE"/><path d="M30 74v10M52 74v10M18 86h48" fill="none" stroke-width="4"/>`)],
+['dragonfly','øyenstikker','H',[TEA,BLU,GRN],c=>g(`<path d="M46 36C30 18 12 16 8 24s18 18 38 16zM54 36c16-18 34-20 38-12s-18 18-38 16zM46 42C32 40 16 46 16 54s18 6 30-8zM54 42c14-2 30 4 30 12s-18 6-30-8z" fill="#D6EEF6"/><path d="M45 34h10l-2 56c0 6-6 6-6 0z" fill="${c}"/><path d="M46 56h8M46 68h8M47 79h6" fill="none" stroke-width="2.5"/><circle cx="50" cy="26" r="11" fill="${sh(c,-.15)}"/><circle cx="44" cy="23" r="3" fill="${O}"/><circle cx="56" cy="23" r="3" fill="${O}"/>`)],
+['frog','frosk','H',[GRN,TEA],c=>g(`<path d="M18 84c-12-4-10-22 4-26 4-14 14-22 28-22s24 8 28 22c14 4 16 22 4 26z" fill="${c}"/><circle cx="32" cy="32" r="13" fill="${c}"/><circle cx="68" cy="32" r="13" fill="${c}"/><circle cx="32" cy="31" r="7" fill="#fff"/><circle cx="68" cy="31" r="7" fill="#fff"/><circle cx="33" cy="32" r="2.5" fill="${O}"/><circle cx="67" cy="32" r="2.5" fill="${O}"/><path d="M34 54c10 9 22 9 32 0" fill="none"/><path d="M30 84c0-10 6-14 12-14M70 84c0-10-6-14-12-14" fill="none"/>`)],
+['lily','vannlilje','H',[PNK,WHT,YEL],c=>g(`<ellipse cx="50" cy="72" rx="44" ry="16" fill="${GRN}"/><path d="M50 72L88 62" fill="none" stroke="${sh(GRN,-.35)}"/><path d="M50 70C26 66 20 48 22 40c12 2 22 12 28 30zM50 70c24-4 30-22 28-30-12 2-22 12-28 30z" fill="${sh(c,-.12)}"/><path d="M50 70C34 52 36 32 50 20c14 12 16 32 0 50z" fill="${c}"/><circle cx="50" cy="62" r="5" fill="${ORA}"/>`)],
+['turtle','skilpadde','S',[GRN,TEA,BRN],c=>g(`<path d="M24 66L8 82h18zM70 66l12 18H64z" fill="#9CC36B"/><ellipse cx="86" cy="50" rx="12" ry="10" fill="#9CC36B"/><circle cx="90" cy="47" r="2.5" fill="${O}"/><path d="M10 66c0-24 16-40 36-40s34 16 34 40z" fill="${c}"/><path d="M10 66h70" stroke-width="7"/><path d="M34 34l-8 16 10 14M58 34l8 16-10 14M26 50h40" fill="none" stroke="${sh(c,-.4)}"/>`)],
+['octopus','blekksprut','S',[PUR,PNK,ORA],c=>g(`<path d="M22 56c-2 16-16 14-16 28 0 10 14 8 12-2 12 4 16-6 18-14 0 10-4 24 6 26 8 0 8-10 8-22 0 12 0 22 8 22 10-2 6-16 6-26 2 8 6 18 18 14-2 10 12 12 12 2 0-14-14-12-16-28z" fill="${c}"/><path d="M18 40C18 18 32 6 50 6s32 12 32 34c0 14-4 24-10 28H28c-6-4-10-14-10-28z" fill="${c}"/><circle cx="38" cy="42" r="8" fill="#fff"/><circle cx="62" cy="42" r="8" fill="#fff"/><circle cx="40" cy="43" r="3" fill="${O}"/><circle cx="60" cy="43" r="3" fill="${O}"/><path d="M44 58c4 4 8 4 12 0" fill="none"/>`)],
+['whale','hval','S',[BLU,'#5B7C99'],c=>g(`<path d="M44 26c0-10-10-10-14-6M44 26c0-10 10-10 14-6" fill="none" stroke="#fff" stroke-width="4"/><path d="M6 58c0-20 18-30 40-30 18 0 30 10 34 24 6 0 8-6 6-14 8 2 12 8 10 16-2 16-16 32-44 32C24 86 6 76 6 58z" fill="${c}"/><path d="M8 66c14 6 40 8 60 6-6 8-16 14-30 14-16 0-26-8-30-20z" fill="${WHT}"/><circle cx="24" cy="54" r="4" fill="${O}"/>`)],
+['submarine','ubåt','S',[YEL,RED],c=>g(`<path d="M44 34V14h14" fill="none" stroke-width="6"/><path d="M36 32h26v14H36z" fill="${sh(c,-.15)}"/><path d="M88 44v32l-10-10V54z" fill="${GRY}"/><rect x="6" y="42" width="76" height="36" rx="18" fill="${c}"/><circle cx="26" cy="60" r="8" fill="#9ED3EE"/><circle cx="46" cy="60" r="8" fill="#9ED3EE"/><circle cx="66" cy="60" r="8" fill="#9ED3EE"/>`)],
+['galaxy','galakse','R',[PUR,PNK,BLU],c=>g(`<path d="M50 50c-6-16 14-30 30-20 18 12 12 44-12 54C36 96 6 76 8 46 10 26 24 12 42 8 28 20 22 34 26 50c4 18 24 26 38 18 14-8 12-26 2-30-8-2-14 4-16 12z" fill="${c}"/><circle cx="52" cy="48" r="8" fill="#FFF1A8"/><path d="M84 14h.1M92 62h.1M22 88h.1" stroke="#FFF1A8" stroke-width="7"/>`)],
+['station','romstasjon','R',[GRY,YEL],c=>g(`<path d="M10 50h80" stroke-width="7"/><path d="M6 24h18v52H6zM76 24h18v52H76z" fill="${BLU}"/><path d="M6 41h18M6 59h18M76 41h18M76 59h18M15 24v52M85 24v52" fill="none" stroke="#fff" stroke-width="2"/><rect x="34" y="30" width="32" height="40" rx="8" fill="${c}"/><circle cx="50" cy="46" r="8" fill="#9ED3EE"/><path d="M50 30V14M42 14h16" fill="none"/>`)],
 ];
 const IT=items.map(([id,name,th,cols,svg])=>({id,name,th,cols,svg}));
 // rough shape of every thing: 16 rows of 16 bits (4 hex digits a row) over the 100x100 box. Made by a script from
 // the drawings above; a thing with no entry counts as a disc. Used to tell how much of a thing can still be seen.
-/*MK*/const MK={hammer:'000000007ff87ffc7fee7fe4018001800180018003c003c003c003c003c00000',wrench:'00003c003c003c003c003e001f000f8007c003e001f000f8007c003c001c0000',screwdriver:'018001800180018001800180018003c007e007e007e007e003c003c003c003c0',gear:'000003c013c83ffc3ffc1ff81ff87ffe7ffe7ffe1ff81ff83ffc1bd803c00180',nut:'00000000018007e01ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff807e003c00000',anvil:'00000000000000007ff87ffe7ffe3ff00fe00fe007c007c01fe01fe00fe00000',bulb:'000007e00ff01ff81ff81ff81ff80ff00ff007e003c003c003c003c001800000',paintcan:'0000000007e01ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff80000',key:'000000003e007e007f007f007f003f001f8003c003e001f001f800f800f80000',mug:'00000240028004801ff03ff83ffc3ff63ff23ffe3ffc3ff03ff01ff01ff00000',teapot:'000000000180018003c207e60ffe7ffc7ff8dff85ff87ff81ff00ff003c00000',apple:'000000b000f800f01ff81ff83ffc3ffc3ffc3ffc3ffc3ffc1ff80ff007e00000',pear:'008000e001c003c003c003c007e00ff01ff81ff81ff83ffc1ff81ff80ff00000',banana:'00000000300030003c003c003c003c001c001e000f000f8007fe01fc00300000',carrot:'0000066007c007e00ff00ff00ff00ff007e007e007e003c003c003c001800000',fish:'00000000004000e007f09ff8fffcfffefffefffc9ffc0ff803e0000000000000',bird:'00000000000000c007f00ff01ff81ffe1ffe1ff81ff81ff00fe007c002000000',mushroom:'000000000ff01ff83ffc3ffc7ffe7ffe7ffe7ffe07e007e007e007e007e003c0',flower:'018003c00ff01ff81ff80ff01ff81ff81ff003c007800f800780018001800000',leaf:'0000001c00fe03fc07fc0ffc0ffc1ffc1ff83ff83ff03ff03fc03f8018000000',snail:'00000000000003000fc71fe73ff73ffe3fff3fff3fff1fff1fff7fff7ffe0000',wateringcan:'0000000000000fc0084218673ffe3ffc3ffc3ff83ff03ff03ff03ff03ff00000',butterfly:'0000000000007a5e7ffe7ffe7ffe3ffc07e00ff01ff81ff81ff81c3800000000',shell:'0000000007e00ff01ff83ffc3ffc3ffc3ffc1ff80ff007e003c0018003c00180',starfish:'000001800180018003c00ff07ffe3ffc1ff80ff00ff00ff00e701c3810080000',crab:'0000300c781e700e7bde33cc324c1ff81ff81ff81ff83ffc7ffe23c420040000',bucket:'000003c00e7018181ff83ffc3ffc3ffc1ff81ff81ff81ff81ff81ff81ff80000',ball:'0000000007e01ff81ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc1ff80ff00000',boat:'0000008000c001e003f007f807f80ffc0ffc0ffc0ffc7ffe7ffe3ffc3ffc0000',parasol:'01800ff03ffc3ffc7ffe7ffeffff018001800180018001800180018001800000',dice:'00000000018007e01ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff807e001800000',teddy:'00001ff83ffc1ff81ff80ff00ff007e007e00ff00ff01ff81ff83ffc3ffc1c38',car:'0000000000000000000007e007f00ff87ffe7ffe7ffe7ffe7ffe3c3c18180000',rocket:'0180018003c007e007e007e007e007e00ff00ff01ff83ffc3bdc03c001800000',crown:'0000000001800180418263c677ee7ffe3ffc3ffc3ffc3ffc3ffc1ff800000000',kite:'0080018003c007e00ff01ff81ff81ff80ff007e003c001800180018001800000',balloon:'03c00ff00ff01ff81ff83ffc3ffc1ff81ff80ff00ff003c00180000000000000',book:'000000003ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ff80000',pencil:'00f001f001f003e007e007c00f800f801f001f001e001c001800000000000000',star:'00000180018003c003c03ffc7ffe3ffc1ff80ff00ff00ff00ff01c3800000000',planet:'00000000000003c007fe0fff1ffb1ffe1ffc7ff86ff0ffe07bc0000000000000',ufo:'00000000000003c007e007e00ff07ffe7ffe7ffe3ffc0ff00420081008100000',helmet:'000007e00ff01ff83ffc3ffc7ffe7ffe7ffe7ffe3ffc3ffc1ff81ff81ff80000',satellite:'000000000000183878c0fdc07fc07fcc33fe03fe01bf001e0018000000000000',moon:'00c007c00f801f003f003e003f003f003f003f003f803ff61ffe0ffc07f80000',robot:'018001000ff00ff00ff00ff00ff00ff01ff83ffc7ffe5ffa1ff80ff004200420',clock:'300c781e7bde3ffc1ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff80ff00ff00000',cheese:'000000000000003800fc07fe1ffe7ffe7ffe7ffe7ffe7ffe7ffe000000000000',bread:'000000000000000003c01ff83ffc3ffc7ffe7ffe7ffe7ffe7ffe7ffe1ff80000',cactus:'00000000018003c00bc01fd81ff81ff81ff803c003c007e007e007e007e00000',heart:'00001e783ffc7ffe7ffe7ffe7ffe7ffe7ffe3ffc1ff80ff007e003c001800000',lantern:'0180024007e007e007e007e007e007e007e007e007e007e00ff00ff00ff00000',duck:'00000000000001e003f003f007fc07fc1ff03ffc3ffe3ffe3ffc1ffc07f00000',bell:'00000180018007e00ff00ff01ff81ff81ff81ff81ff83ffc7ffe03c001800000',umbrella:'000007e01ff83ffc7ffe7ffeffff899101800180018001800180078003000000',hat:'0000000007e00ff00ff00ff00ff00ff00ff00ff03ffc7ffe7ffe1ff800000000',sock:'07c00fe00fe00fe00fe00fe00fe00fe00fe00ff00ff80ff807fc07fc03f80000',strawberry:'0000000005a007e00ff01ff83ffc3ffc3ffc1ff81ff80ff00ff007e001800000',cherry:'0000007800bc0128032002200620041004383e7c3ffc3ffc3ffc3f7c1e380000',egg:'000003c007e00ff01ff81ff81ff83ffc3ffc3ffc3ffc3ffc1ff81ff807e00000',tin:'000007e01ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff807e0',spoon:'018003c007e007e007e007e007e003c001800180018001800180018001800000',sun:'000009900db00ff07ffe3ffc1ff87ffe7ffe1ff83ffc7ffe0ff00db009900000',comet:'00004000600070003c003e70fffc7ffc1ffe3ffe63fe01fc00f8002000000000',brush:'00000180018003c003c003c003c0018001800180018001800180018001800000',cup:'00000ff01ff80ff00ff00ff00ff00ff00ff00ff00ff00ff00ff007e007e00000',blocks:'0000000000001ff81ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc0000',shovel:'03c003c001800180018001800180018007e00ff00ff00ff00ff007e003c00000',saw:'00000000000078007e007e007e007f807ff03ffe3ffe03fe001c000000000000',pliers:'000003c00180018003c003c007e00ff00e700e700c301c381c381c3818180000',screw:'000000001ff81ff80ff00ff003c003c003c003c0038001800180018001800000',toolbox:'00000000000007e0042004207ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe0000',horseshoe:'000003c00ff01ff83ffc3ffc3c3c381c381c381c381c3c3c3c3c3c3c1c380000',magnet:'0000000007e00ff01ff83ffc3e7c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c0000',battery:'000003c00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00000',pot:'00000000018003c00ff07ffe7ffeffff7ffe7ffe7ffe7ffe3ffc3ffc3ffc0000',cupcake:'00000000018003e007f00ff01ffc3ffc3ffc3ffc1ff80ff00ff00ff00ff00000',lemon:'00000000000007e01ff83ffc3ffe7ffe7ffe7ffefffc7ffc3ff80ff001000000',icecream:'000003c007e00ff00ff01ff81ff81ff80ff007e007e003c003c0018001800000',donut:'00000000000007e01ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc0ff003c00000',pumpkin:'000000c001c001800ff01ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc0ff00000',ladybug:'0000000003c017e80ff00ff01ff83ffc7ffe3ffc3ffc7ffe3ffc1ff80ff00000',bee:'00000e701ff81ff81ff81ff01ff03ff83ffcfffc7ffc3ffc1ff80fe001800000',acorn:'0000008001800ff01ff83ffc3ffc3ffc1ff80ff00ff00ff00ff007e003c00000',birdhouse:'0000018003c007e00ff01c383ffc3ffc1ff81ff81ff81ff81ff8018001800180',anchor:'03c003c007e003c003c00ff01ff80ff061866186718e718e3ffc1ff80ff00000',lifebuoy:'000003c00ff01ff83ffc7ffe7c3e781e781e7c3e7c3e3ffc3ffc1ff80ff00000',flipflop:'000007e00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff007e007e00000',sunglasses:'000000000000000000008001ffff7ffe7e7e7e7e3c3c00000000000000000000',sandcastle:'000000c000e0008005a007e007e003c01bd87ffe7ffe7ffe7ffe7ffe7ffe0180',drum:'00000c1006200ff03ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc0ff00000',top:'01800180018003c01ff83ffc7ffe7ffe3ffc1ff80ff00ff007e003c001800000',train:'000000000000387e387e387e7ffe7ffe7ffe7ffe7ffe7ffe7ffefffefddc0000',alien:'100818180ff01ff83ffc3ffc3ffc3ffc3ffc1ff80ff007e01ff81fe80ff00000',telescope:'00000008003c00fe01fe07fc1ff03fc0ff807f80798013c007e005a00db00000',crystal:'0000018003c007e007e00ff00ff01ff03ff83ffc3ffc3ffc3ffc3ffc3ffc0000',flag:'38001e3e1ffe1ffe1ffe1ffe1ffe1ffe1be01000100010001000100010001000',rock:'0000000003c007f81ffc1ffc3ffe3ffe7ffe7ffe7ffc3ffc3ff81ff003c00000'};/*KM*/
+/*MK*/const MK={plane:'000000000000300038001c003ffc3ffe1ffe0ffe07fc07800700060000000000',airship:'01800ff01ff81ff81ff81ff81ff81ff80ff00ff007e003c0018003c003c00180',helicopter:'000000007ff8030003010fc13fef3fff3fff3ff83fe01fc008801fc000000000',dragonfly:'0000000001807bde7ffe3ffc0ff01ff83ffc1998018001800180018001800000',frog:'0000000000001e781e781ff81ff80ff01ff83ffc3ffc7ffe7ffe3ffc00000000',lily:'0000000000000180018003c01bd81ff80ff01ff87ffe7ffe7ffe1ff800000000',turtle:'000000000000000007c01fe03ffe3fff3fff7ffe7ff830303038303800000000',octopus:'000007e00ff01ff81ff81ff83ffc1ff81ff81ff83ffc3ffc7ffe77ee63c60000',whale:'000000000480030007801fe03ff67fff7fff7fff7ffe7ffc3ff81ff000000000',submarine:'0000000003c00300030007c01fe07ffe7ffe7ffe7ffe7ffe1ff0000000000000',galaxy:'000006001c041800387870fc71dc71de79de781e7c3e3ffc1ff81ff010000000',station:'000000000180700e73ce77ee77ee7ffe7ffe77ee77ee718e700e000000000000',hammer:'000000007ff87ffc7fee7fe4018001800180018003c003c003c003c003c00000',wrench:'00003c003c003c003c003e001f000f8007c003e001f000f8007c003c001c0000',screwdriver:'018001800180018001800180018003c007e007e007e007e003c003c003c003c0',gear:'000003c013c83ffc3ffc1ff81ff87ffe7ffe7ffe1ff81ff83ffc1bd803c00180',nut:'00000000018007e01ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff807e003c00000',anvil:'00000000000000007ff87ffe7ffe3ff00fe00fe007c007c01fe01fe00fe00000',bulb:'000007e00ff01ff81ff81ff81ff80ff00ff007e003c003c003c003c001800000',paintcan:'0000000007e01ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff80000',key:'000000003e007e007f007f007f003f001f8003c003e001f001f800f800f80000',mug:'00000240028004801ff03ff83ffc3ff63ff23ffe3ffc3ff03ff01ff01ff00000',teapot:'000000000180018003c207e60ffe7ffc7ff8dff85ff87ff81ff00ff003c00000',apple:'000000b000f800f01ff81ff83ffc3ffc3ffc3ffc3ffc3ffc1ff80ff007e00000',pear:'008000e001c003c003c003c007e00ff01ff81ff81ff83ffc1ff81ff80ff00000',banana:'00000000300030003c003c003c003c001c001e000f000f8007fe01fc00300000',carrot:'0000066007c007e00ff00ff00ff00ff007e007e007e003c003c003c001800000',fish:'00000000004000e007f09ff8fffcfffefffefffc9ffc0ff803e0000000000000',bird:'00000000000000c007f00ff01ff81ffe1ffe1ff81ff81ff00fe007c002000000',mushroom:'000000000ff01ff83ffc3ffc7ffe7ffe7ffe7ffe07e007e007e007e007e003c0',flower:'018003c00ff01ff81ff80ff01ff81ff81ff003c007800f800780018001800000',leaf:'0000001c00fe03fc07fc0ffc0ffc1ffc1ff83ff83ff03ff03fc03f8018000000',snail:'00000000000003000fc71fe73ff73ffe3fff3fff3fff1fff1fff7fff7ffe0000',wateringcan:'0000000000000fc0084218673ffe3ffc3ffc3ff83ff03ff03ff03ff03ff00000',butterfly:'0000000000007a5e7ffe7ffe7ffe3ffc07e00ff01ff81ff81ff81c3800000000',shell:'0000000007e00ff01ff83ffc3ffc3ffc3ffc1ff80ff007e003c0018003c00180',starfish:'000001800180018003c00ff07ffe3ffc1ff80ff00ff00ff00e701c3810080000',crab:'0000300c781e700e7bde33cc324c1ff81ff81ff81ff83ffc7ffe23c420040000',bucket:'000003c00e7018181ff83ffc3ffc3ffc1ff81ff81ff81ff81ff81ff81ff80000',ball:'0000000007e01ff81ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc1ff80ff00000',boat:'0000008000c001e003f007f807f80ffc0ffc0ffc0ffc7ffe7ffe3ffc3ffc0000',parasol:'01800ff03ffc3ffc7ffe7ffeffff018001800180018001800180018001800000',dice:'00000000018007e01ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff807e001800000',teddy:'00001ff83ffc1ff81ff80ff00ff007e007e00ff00ff01ff81ff83ffc3ffc1c38',car:'0000000000000000000007e007f00ff87ffe7ffe7ffe7ffe7ffe3c3c18180000',rocket:'0180018003c007e007e007e007e007e00ff00ff01ff83ffc3bdc03c001800000',crown:'0000000001800180418263c677ee7ffe3ffc3ffc3ffc3ffc3ffc1ff800000000',kite:'0080018003c007e00ff01ff81ff81ff80ff007e003c001800180018001800000',balloon:'03c00ff00ff01ff81ff83ffc3ffc1ff81ff80ff00ff003c00180000000000000',book:'000000003ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ff80000',pencil:'00f001f001f003e007e007c00f800f801f001f001e001c001800000000000000',star:'00000180018003c003c03ffc7ffe3ffc1ff80ff00ff00ff00ff01c3800000000',planet:'00000000000003c007fe0fff1ffb1ffe1ffc7ff86ff0ffe07bc0000000000000',ufo:'00000000000003c007e007e00ff07ffe7ffe7ffe3ffc0ff00420081008100000',helmet:'000007e00ff01ff83ffc3ffc7ffe7ffe7ffe7ffe3ffc3ffc1ff81ff81ff80000',satellite:'000000000000183878c0fdc07fc07fcc33fe03fe01bf001e0018000000000000',moon:'00c007c00f801f003f003e003f003f003f003f003f803ff61ffe0ffc07f80000',robot:'018001000ff00ff00ff00ff00ff00ff01ff83ffc7ffe5ffa1ff80ff004200420',clock:'300c781e7bde3ffc1ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc1ff80ff00ff00000',cheese:'000000000000003800fc07fe1ffe7ffe7ffe7ffe7ffe7ffe7ffe000000000000',bread:'000000000000000003c01ff83ffc3ffc7ffe7ffe7ffe7ffe7ffe7ffe1ff80000',cactus:'00000000018003c00bc01fd81ff81ff81ff803c003c007e007e007e007e00000',heart:'00001e783ffc7ffe7ffe7ffe7ffe7ffe7ffe3ffc1ff80ff007e003c001800000',lantern:'0180024007e007e007e007e007e007e007e007e007e007e00ff00ff00ff00000',duck:'00000000000001e003f003f007fc07fc1ff03ffc3ffe3ffe3ffc1ffc07f00000',bell:'00000180018007e00ff00ff01ff81ff81ff81ff81ff83ffc7ffe03c001800000',umbrella:'000007e01ff83ffc7ffe7ffeffff899101800180018001800180078003000000',hat:'0000000007e00ff00ff00ff00ff00ff00ff00ff03ffc7ffe7ffe1ff800000000',sock:'07c00fe00fe00fe00fe00fe00fe00fe00fe00ff00ff80ff807fc07fc03f80000',strawberry:'0000000005a007e00ff01ff83ffc3ffc3ffc1ff81ff80ff00ff007e001800000',cherry:'0000007800bc0128032002200620041004383e7c3ffc3ffc3ffc3f7c1e380000',egg:'000003c007e00ff01ff81ff81ff83ffc3ffc3ffc3ffc3ffc1ff81ff807e00000',tin:'000007e01ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff81ff807e0',spoon:'018003c007e007e007e007e007e003c001800180018001800180018001800000',sun:'000009900db00ff07ffe3ffc1ff87ffe7ffe1ff83ffc7ffe0ff00db009900000',comet:'00004000600070003c003e70fffc7ffc1ffe3ffe63fe01fc00f8002000000000',brush:'00000180018003c003c003c003c0018001800180018001800180018001800000',cup:'00000ff01ff80ff00ff00ff00ff00ff00ff00ff00ff00ff00ff007e007e00000',blocks:'0000000000001ff81ff83ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc0000',shovel:'03c003c001800180018001800180018007e00ff00ff00ff00ff007e003c00000',saw:'00000000000078007e007e007e007f807ff03ffe3ffe03fe001c000000000000',pliers:'000003c00180018003c003c007e00ff00e700e700c301c381c381c3818180000',screw:'000000001ff81ff80ff00ff003c003c003c003c0038001800180018001800000',toolbox:'00000000000007e0042004207ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe7ffe0000',horseshoe:'000003c00ff01ff83ffc3ffc3c3c381c381c381c381c3c3c3c3c3c3c1c380000',magnet:'0000000007e00ff01ff83ffc3e7c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c0000',battery:'000003c00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00000',pot:'00000000018003c00ff07ffe7ffeffff7ffe7ffe7ffe7ffe3ffc3ffc3ffc0000',cupcake:'00000000018003e007f00ff01ffc3ffc3ffc3ffc1ff80ff00ff00ff00ff00000',lemon:'00000000000007e01ff83ffc3ffe7ffe7ffe7ffefffc7ffc3ff80ff001000000',icecream:'000003c007e00ff00ff01ff81ff81ff80ff007e007e003c003c0018001800000',donut:'00000000000007e01ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc0ff003c00000',pumpkin:'000000c001c001800ff01ff83ffc7ffe7ffe7ffe7ffe7ffe3ffc3ffc0ff00000',ladybug:'0000000003c017e80ff00ff01ff83ffc7ffe3ffc3ffc7ffe3ffc1ff80ff00000',bee:'00000e701ff81ff81ff81ff01ff03ff83ffcfffc7ffc3ffc1ff80fe001800000',acorn:'0000008001800ff01ff83ffc3ffc3ffc1ff80ff00ff00ff00ff007e003c00000',birdhouse:'0000018003c007e00ff01c383ffc3ffc1ff81ff81ff81ff81ff8018001800180',anchor:'03c003c007e003c003c00ff01ff80ff061866186718e718e3ffc1ff80ff00000',lifebuoy:'000003c00ff01ff83ffc7ffe7c3e781e781e7c3e7c3e3ffc3ffc1ff80ff00000',flipflop:'000007e00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff00ff007e007e00000',sunglasses:'000000000000000000008001ffff7ffe7e7e7e7e3c3c00000000000000000000',sandcastle:'000000c000e0008005a007e007e003c01bd87ffe7ffe7ffe7ffe7ffe7ffe0180',drum:'00000c1006200ff03ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc3ffc0ff00000',top:'01800180018003c01ff83ffc7ffe7ffe3ffc1ff80ff00ff007e003c001800000',train:'000000000000387e387e387e7ffe7ffe7ffe7ffe7ffe7ffe7ffefffefddc0000',alien:'100818180ff01ff83ffc3ffc3ffc3ffc3ffc1ff80ff007e01ff81fe80ff00000',telescope:'00000008003c00fe01fe07fc1ff03fc0ff807f80798013c007e005a00db00000',crystal:'0000018003c007e007e00ff00ff01ff03ff83ffc3ffc3ffc3ffc3ffc3ffc0000',flag:'38001e3e1ffe1ffe1ffe1ffe1ffe1ffe1be01000100010001000100010001000',rock:'0000000003c007f81ffc1ffc3ffe3ffe7ffe7ffe7ffc3ffc3ff81ff003c00000'};/*KM*/
 
 // ---- scene kit: a place is built from layers, far to near. Each layer has furniture art, the surfaces
 // things lie on, and maybe front art (the near wall of a crate) drawn over the things of that layer ----
@@ -7329,7 +7430,7 @@ function mk(W,H,flF){
    sides(bx,c){B.bx=bx;const ye=vy+(fl-vy)*vx/(vx-bx);let s='';
      for(const m of[0,1]){const q=x=>m?W-x:x;s+=P([[q(0),0],[q(bx),0],[q(bx),fl],[q(0),ye]],c,K4);
        for(let k=1;k<4;k++){const t=k/4;s+=LN(`M${N(q(0))} ${N(ye*t)}L${N(q(bx))} ${N(fl*t)}`,sh(c,-.14),2.5)}}
-     cur.art+=s;for(const m of[0,1])B.surf({t:'area',x:m?W-bx+6:6,w:bx-12,y:fl*.07,h:fl*.8,d:.66,rot:.5,f:.8});return B},
+     cur.art+=s;for(const m of[0,1])B.surf({t:'area',x:m?W-bx+6:6,w:bx-12,y:fl*.07,h:fl*.8,d:.66,rot:.5,f:.8,hang:1});return B},
    floor(c,kind,c2){c2=c2||sh(c,-.08);let s=R(0,fl,W,H-fl,c);const xa=(xb,y)=>vx+(xb-vx)*(y-vy)/(H-vy);
      const n=7,ys=[];for(let i=0;i<=n;i++)ys.push(fl+(H-fl)*Math.pow(i/n,1.45));
      if(kind=='tiles'){const xs=[];for(let i=-10;i<=10;i++)xs.push(vx+i*W*.105);
@@ -7393,7 +7494,8 @@ function mk(W,H,flF){
   };
   return B}
 // ---- the places ----
-const AIR=['bird','butterfly','balloon','kite','bee'],WET=['fish','boat','duck','lifebuoy'],SKY=['star','planet','ufo','satellite','moon','sun','comet','rocket','rock'];
+const AIR=['bird','butterfly','balloon','kite','bee','plane','airship','helicopter','dragonfly'],WET=['fish','boat','duck','lifebuoy','lily','frog','turtle','octopus','whale','submarine'],FLY=['airship','helicopter','plane'],SKY=['galaxy','station','star','planet','ufo','satellite','moon','sun','comet','rocket','rock'];
+const WETFLY=[...WET,...FLY];
 const WOOD='#A9713F';
 // the near edge of every place: a ledge right under the viewer with the biggest things on it
 const ledge=(B,c,top)=>B.box(-20,B.Y(.957),B.W+40,B.Y(.06),B.Y(.052),c,{sh:0,top});
@@ -7432,7 +7534,7 @@ const places=[
   B.layer();B.top(ledge(B,'#B5813F'),{d:1.3});
   return B}},
 {id:'H',name:'Hagen',short:'Hage',scene(W,H){
-  const B=mk(W,H,.31),{X,Y,u,dF,fl}=B,FI=['fish'];   // only the fish must stay in the pond
+  const B=mk(W,H,.31),{X,Y,u,dF,fl}=B,FI=['fish','lily',...FLY];   // only the fish must stay in the pond
   B.layer();
   let s=`<defs><linearGradient id="srSkyH" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7EC3E8"/><stop offset="1" stop-color="#D6EEF7"/></linearGradient></defs>`+R(0,0,W,fl+4,'url(#srSkyH)');
   for(const[x,y,k]of[[.16,.045,1],[.5,.1,.8],[.42,.025,.55]])s+=`<g fill="#fff" stroke="${O}" stroke-width="3">`+E(X(x),Y(y),80*k,24*k*u,'#fff')+E(X(x)+34*k,Y(y)-16*k*u,44*k,22*k*u,'#fff')+`</g>`+E(X(x),Y(y),76*k,21*k*u,'#fff');
@@ -7523,25 +7625,25 @@ const places=[
   s='';let fo2=`M0 ${N(Y(.368))}`;for(let x=0;x<W;x+=100)fo2+=`q25 ${N(-14*u)} 50 0t50 0`;s+=`<path d="${fo2}V${N(Y(.378))}H0z" fill="#fff" ${K3}/>`+R(0,Y(.378),W,Y(.014),'#DCC492');
   for(let i=0;i<70;i++){const x=(i*157+40)%W,y=Y(.41)+((i*263)%Math.round(H*.58)),k=dF(y);s+=i%3?LN(`M${x} ${N(y)}q${N(10*k)} ${N(-6*k)} ${N(20*k)} 0`,'#D4B982',3):E(x,y,4*k,3*k,'#C9AE78')}
   B.a(s);
-  B.ground(Y(.4),Y(.425),{not:WET});
-  B.surf({t:'area',x:X(.03),y:Y(.012),w:X(.94),h:Y(.13),d:.66,only:['bird','kite','balloon'],f:.6});
+  B.ground(Y(.4),Y(.425),{not:WETFLY});
+  B.surf({t:'area',x:X(.03),y:Y(.012),w:X(.94),h:Y(.13),d:.66,only:['bird','kite','balloon',...FLY],f:.6});
   B.surf({t:'area',x:X(.33),y:Y(.2),w:X(.3),h:Y(.14),d2:.52,d:.72,only:WET,rot:.3,f:1.2});
   B.layer();
   // beach hut with shelves in the doorway, on a low deck
   {const x=X(.03),w=X(.29),y=Y(.2),h=Y(.215);s=R(x,y,w,h,'#F4F1E8',K4);for(let i=0;i<7;i+=2)s+=R(x+w*i/7,y,w/7,h,'#5FB7B0');
    s+=R(x,y,w,h,'none',K4)+P([[x-16,y+2*u],[x+w/2,y-Y(.08)],[x+w+16,y+2*u]],'#E0483E',K4)+E(x+w/2,y-Y(.03),14,14*u,'#F4F1E8',K3);
    B.a(s).orect(x,y,w,h).occ([[x-16,y],[x+w/2,y-Y(.08)],[x+w+16,y]]);
-   B.cabinet(x+w*.14,y+h*.16,w*.72,h*.8,2,'#EDE6D3',{d:.68,sh:0,inn:'#3d5560',not:WET});
-   B.top(B.box(x-14,Y(.432),w+44,Y(.022),Y(.026),'#C9A46A'),{d:.68,not:WET})}
+   B.cabinet(x+w*.14,y+h*.16,w*.72,h*.8,2,'#EDE6D3',{d:.68,sh:0,inn:'#3d5560',not:WETFLY});
+   B.top(B.box(x-14,Y(.432),w+44,Y(.022),Y(.026),'#C9A46A'),{d:.68,not:WETFLY})}
   // jetty out into the sea
   {const a=[[X(.6),Y(.44)],[X(.94),Y(.44)],[X(.81),Y(.215)],[X(.69),Y(.215)]];s='';
    for(const[k,t]of[[.62,0],[.9,0],[.66,.5],[.855,.5]])s+=R(X(k),Y(.44)-Y(.225)*t,16*(1-t*.5),Y(.05)*(1-t*.5)+8*u,'#7A5A3A',K3);
    s+=P(a,'#C29A5E',K4);for(let i=1;i<9;i++){const t=Math.pow(i/9,1.4),yy=Y(.215)+Y(.225)*t;s+=LN(`M${N(X(.69)-X(.09)*t)} ${N(yy)}H${N(X(.81)+X(.13)*t)}`,'#9c7a44',2.5)}
    s+=R(X(.6),Y(.44),X(.34),Y(.016),'#A9824A',K4);
    B.a(s).occ(a).orect(X(.6),Y(.44),X(.34),Y(.016));
-   B.surf({t:'stand',x:X(.62),w:X(.3),y:Y(.25),h:Y(.185),x2:X(.7),w2:X(.1),d2:.5,d:.7,not:WET})}
-  B.top(B.box(X(.36),Y(.418),X(.2),Y(.04),Y(.028),'#9A968C',{r:16,top:'#B6B2A8'}),{d:.68,not:WET});
-  B.layer();B.ground(Y(.475),Y(.55),{not:WET});
+   B.surf({t:'stand',x:X(.62),w:X(.3),y:Y(.25),h:Y(.185),x2:X(.7),w2:X(.1),d2:.5,d:.7,not:WETFLY})}
+  B.top(B.box(X(.36),Y(.418),X(.2),Y(.04),Y(.028),'#9A968C',{r:16,top:'#B6B2A8'}),{d:.68,not:WETFLY});
+  B.layer();B.ground(Y(.475),Y(.55),{not:WETFLY});
   B.layer();
   // rowing boat pulled up on the sand, full of things
   {const x=X(.03),w=X(.52),y=Y(.588),h=Y(.062),c='#3F86B8';
@@ -7550,21 +7652,21 @@ const places=[
      +LN(`M${N(x+w*.06)} ${N(y+h*.42)}Q${N(x+w/2)} ${N(y+h*.42+Y(.03))} ${N(x+w*.94)} ${N(y+h*.42)}`,'#F4F1E8',6)
      +LN(`M${N(x)} ${N(y)}Q${N(x+w/2)} ${N(y+Y(.036))} ${N(x+w)} ${N(y)}`,O,11)+LN(`M${N(x)} ${N(y)}Q${N(x+w/2)} ${N(y+Y(.036))} ${N(x+w)} ${N(y)}`,'#C29A5E',5));
    B.oell(x+w/2,y-Y(.005),w*.46,Y(.022)).occ([[x+w*.04,y+Y(.012)],[x+w*.96,y+Y(.012)],[x+w*.8,y+h],[x+w*.2,y+h]],1);
-   B.surf({t:'stand',x:x+w*.16,w:w*.68,x2:x+w*.2,w2:w*.6,y:y-Y(.018),h:Y(.04),pile:1,d:dF(Y(.65)),not:WET})}
+   B.surf({t:'stand',x:x+w*.16,w:w*.68,x2:x+w*.2,w2:w*.6,y:y-Y(.018),h:Y(.04),pile:1,d:dF(Y(.65)),not:WETFLY})}
   // cool box
-  {const g=B.box(X(.65),Y(.592),X(.24),Y(.062),Y(.035),'#EEF3F4',{top:'#3C9FBF',r:6});B.a(R(X(.65),Y(.61),X(.24),Y(.014),'#3C9FBF',K3));B.top(g,{d:dF(Y(.655)),not:WET})}
-  B.layer().rug(X(.3),Y(.7),X(.46),Y(.085),'#E66A9E','#F8F4EA');B.ground(Y(.667),Y(.79),{not:WET});
+  {const g=B.box(X(.65),Y(.592),X(.24),Y(.062),Y(.035),'#EEF3F4',{top:'#3C9FBF',r:6});B.a(R(X(.65),Y(.61),X(.24),Y(.014),'#3C9FBF',K3));B.top(g,{d:dF(Y(.655)),not:WETFLY})}
+  B.layer().rug(X(.3),Y(.7),X(.46),Y(.085),'#E66A9E','#F8F4EA');B.ground(Y(.667),Y(.79),{not:WETFLY});
   B.layer();
-  B.basket(X(.17),Y(.8),X(.29),Y(.075),'#D9A441',{d:dF(Y(.875)),not:WET});
+  B.basket(X(.17),Y(.8),X(.29),Y(.075),'#D9A441',{d:dF(Y(.875)),not:WETFLY});
   // rock pool
   {const cx=X(.8),cy=Y(.84),rx=X(.19),ry=Y(.05);s=E(cx,cy,rx+18,ry+14*u,'#A9A49A',K4);
    for(let i=0;i<10;i++){const a=i*Math.PI/5+.3;s+=LN(`M${N(cx+(rx+2)*Math.cos(a))} ${N(cy+(ry+2*u)*Math.sin(a))}l${N(16*Math.cos(a))} ${N(12*u*Math.sin(a))}`,'#86817a',3)}
    s+=E(cx,cy,rx,ry,'#7CCBE3',K4)+LN(`M${N(cx-rx*.5)} ${N(cy-ry*.4)}q18 ${N(-8*u)} 36 0M${N(cx+rx*.1)} ${N(cy+ry*.5)}q18 ${N(-8*u)} 36 0`,'#fff',3);
    B.a(s).oell(cx,cy,rx+18,ry+14*u);
    B.surf({t:'area',x:cx-rx*.7,y:cy-ry*.45,w:rx*1.4,h:ry*.9,d:.85,hr:ry*1.6,only:['fish','crab','starfish','shell','duck'],rot:.5,f:1.3})}
-  B.layer();B.ground(Y(.83),Y(.885),{x:X(.34),w:X(.24),x2:X(.34),w2:X(.24),not:WET});
+  B.layer();B.ground(Y(.83),Y(.885),{x:X(.34),w:X(.24),x2:X(.34),w2:X(.24),not:WETFLY});
   B.layer();
-  {const g=ledge(B,'#B98B52','#D1A76B');s='';for(let i=1;i<8;i++)s+=LN(`M${N(B.px(X(i/8),Y(.957),Y(.052)))} ${N(Y(.905))}L${N(X(i/8))} ${N(Y(.957))}`,'#a17c44',3);B.a(s);B.top(g,{d:1.3,not:WET})}
+  {const g=ledge(B,'#B98B52','#D1A76B');s='';for(let i=1;i<8;i++)s+=LN(`M${N(B.px(X(i/8),Y(.957),Y(.052)))} ${N(Y(.905))}L${N(X(i/8))} ${N(Y(.957))}`,'#a17c44',3);B.a(s);B.top(g,{d:1.3,not:WETFLY})}
   return B}},
 {id:'L',name:'Lekerommet',short:'Lekerom',scene(W,H){
   const B=mk(W,H,.43),{X,Y,u,dF}=B;
@@ -7654,10 +7756,12 @@ function grid(id){if(GRID[id])return GRID[id];const g=new Uint8Array(256),m=MK[i
   for(let j=0;j<16;j++){const row=m?parseInt(m.substr(j*4,4),16):0;for(let i=0;i<16;i++)g[j*16+i]=m?row>>(15-i)&1:+(Math.hypot(i-7.5,j-7.5)<6.6)}
   const c=[];for(let k=0;k<256;k++)if(g[k])c.push([(k%16)*6.25+3.125,(k>>4)*6.25+3.125]);CELL[id]=c;return GRID[id]=g}
 const inPoly=(p,x,y)=>{let c=false;for(let i=0,j=p.length-1;i<p.length;j=i++){const a=p[i],b=p[j];if((a[1]>y)!=(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
-function compose(seed,L,pl,H){
+// NEW: things that came with generator 3. A round saved with generator 2 (g:2) is made without them, so it comes back the same.
+const NEW=new Set(['plane','airship','helicopter','dragonfly','frog','lily','turtle','octopus','whale','submarine','galaxy','station']);
+function compose(seed,L,pl,H,g){
   const W=1000,RAD=Math.PI/180,rnd=mul(seed),PL=places.find(p=>p.id==pl)||places[0],SC=PL.scene(W,H);
   const rr=(a,b)=>a+rnd()*(b-a),pick=a=>a[rnd()*a.length|0];
-  const pool=PL.pool.slice();for(let i=pool.length-1;i>0;i--){const j=rnd()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
+  const pool=PL.pool.filter(t=>g!==2||!NEW.has(t));for(let i=pool.length-1;i>0;i--){const j=rnd()*(i+1)|0;[pool[i],pool[j]]=[pool[j],pool[i]]}
   const goal=pool.slice(0,L.types).map(t=>({t,c:pick(byId[t].cols),n:L.cnt[0]+(rnd()*(L.cnt[1]-L.cnt[0]+1)|0)}));
   const rest=pool.slice(L.types);
   const surfs=[],occ=[];SC.L.forEach(l=>{surfs.push(...l.surfs);occ.push(...l.occ)});
@@ -7689,7 +7793,7 @@ function compose(seed,L,pl,H){
     if(!best)return null;
     const lim=z.pile?20+L.rot:L.rot*(z.rot??(z.t=='area'?1:.4));let r=rr(-lim,lim);
     if(z.lie&&rnd()<(it.tg?L.lie*.5:L.lie))r=(rnd()<.5?-1:1)*rr(55,100);
-    const o={t:it.t,c:it.c,x:best.x,y:best.y,s:best.s,r,f:rnd()<.3?-1:1,tg:it.tg,l:z.l,b:best.b,sh:z.t=='stand'&&!z.pile?1:0,id:uid++};
+    const o={t:it.t,c:it.c,x:best.x,y:best.y,s:best.s,r,f:rnd()<.3?-1:1,tg:it.tg,l:z.l,b:best.b,sh:z.t=='stand'&&!z.pile?1:0,hg:z.hang?1:0,id:uid++};
     things.push(o);return o};
   // goal things first, so they get the open spots, then everything else in mixed order
   const gz=t=>{const zs=surfs.filter(z=>fits(z,t)&&(z.hr||1e9)>=gmin);let sum=0;for(const z of zs)sum+=z.n;
@@ -7724,12 +7828,12 @@ function compose(seed,L,pl,H){
       for(let k=0;k<80&&!ok;k++){const z=zf(),q=spot(z,rr(L.size[0],L.size[1])*hs);
         if(q.s<gmin){q.s=gmin;if(z.t=='stand')q.y=q.b-q.s*.44;else q.b=q.y+q.s*.5}
         if(things.some(o=>o.tg&&o!==a&&!o.dead&&Math.hypot(o.x-q.x,o.y-q.y)<(o.s+q.s)*.55))continue;
-        const keep={x:a.x,y:a.y,b:a.b,s:a.s,l:a.l,sh:a.sh};
-        Object.assign(a,q,{l:z.l,sh:z.t=='stand'&&!z.pile?1:0});
+        const keep={x:a.x,y:a.y,b:a.b,s:a.s,l:a.l,sh:a.sh,hg:a.hg};
+        Object.assign(a,q,{l:z.l,sh:z.t=='stand'&&!z.pile?1:0,hg:z.hang?1:0});
         if(vis(a).hard<=1-L.vis-.04&&clear(a))ok=true;else Object.assign(a,keep)}
       if(!ok)bad++}
     if(!bad)break}
-  const out=things.filter(o=>!o.dead).sort((a,b)=>later(a,b)?-1:1).map(o=>({t:o.t,c:o.c,x:o.x,y:o.y,s:o.s,r:o.r,f:o.f,tg:o.tg,l:o.l,b:o.b,sh:o.sh}));
+  const out=things.filter(o=>!o.dead).sort((a,b)=>later(a,b)?-1:1).map(o=>({t:o.t,c:o.c,x:o.x,y:o.y,s:o.s,r:o.r,f:o.f,tg:o.tg,l:o.l,b:o.b,sh:o.sh,hg:o.hg}));
   return{things:out,goal,P:PL,H,layers:SC.L.map(l=>({art:l.art,front:l.front})),vis:o=>{const a=things.find(q=>!q.dead&&q.x==o.x&&q.y==o.y&&q.t==o.t);return a?vis(a).v:0}};
 }
 const byId=Object.fromEntries(IT.map(t=>[t.id,t]));
@@ -7769,15 +7873,16 @@ const icon=(id,c,vb='-6 -6 112 112')=>`<svg viewBox="${vb}" aria-hidden="true">$
 // T={seed,lv,pl,H,g,found:[thing index],ms,hints,done}; S={things:[{t,c,x,y,s,r,f,tg,l,b,sh}],goal:[{t,c,n}],layers:[{art,front}]}
 // The place is a room built in layers from far to near (FSI.places); FSI.compose fills its surfaces with things,
 // already in drawing order, and sees to it that every goal thing can be found. GEN changes when old saves no longer fit.
-const GEN=2;
+const GEN=3;
 let T=null,S=null;
-function gen(){return FSI.compose(T.seed,LV[T.lv],T.pl,T.H)}
+function gen(){return FSI.compose(T.seed,LV[T.lv],T.pl,T.H,T.g)}
 let svgEl=null,ring=null;
 function draw(){
   const memo={},LY=S.layers,off='<g pointer-events="none">';let li=-1;
   let h=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${S.H}" width="${W}" height="${S.H}">`;
   // a layer: its furniture, the shadows of the things standing on it, the things, then its front parts
-  const open=l=>{let s=off+LY[l].art;S.things.forEach((o,i)=>{if(o.l==l&&o.sh&&!T.found.includes(i))s+=`<ellipse data-s="${i}" cx="${o.x.toFixed(1)}" cy="${o.b.toFixed(1)}" rx="${(o.s*.34).toFixed(1)}" ry="${(o.s*.07).toFixed(1)}" fill="#000" opacity=".2"/>`});return s+'</g>'};
+  const open=l=>{let s=off+LY[l].art;S.things.forEach((o,i)=>{if(o.l==l&&o.hg&&!T.found.includes(i)){const y=(o.y-o.s*.62).toFixed(1),x=o.x.toFixed(1);s+=`<g data-s="${i}"><path d="M${x} ${y}V${(o.y-o.s*.2).toFixed(1)}" stroke="#1d1a17" stroke-width="2.5"/><circle cx="${x}" cy="${y}" r="5" fill="#F4F1E8" stroke="#1d1a17" stroke-width="2.5"/></g>`}
+    if(o.l==l&&o.sh&&!T.found.includes(i))s+=`<ellipse data-s="${i}" cx="${o.x.toFixed(1)}" cy="${o.b.toFixed(1)}" rx="${(o.s*.34).toFixed(1)}" ry="${(o.s*.07).toFixed(1)}" fill="#000" opacity=".2"/>`});return s+'</g>'};
   const next=()=>{if(li>=0&&LY[li].front)h+=off+LY[li].front+'</g>';h+=open(++li)};
   S.things.forEach((o,i)=>{while(li<o.l)next();const k=o.t+o.c,inner=memo[k]||(memo[k]=FSI.byId[o.t].svg(o.c));
     h+=`<g data-i="${i}" class="${T.found.includes(i)?'gone':''}" transform="translate(${o.x.toFixed(1)} ${o.y.toFixed(1)}) rotate(${o.r.toFixed(1)}) scale(${(o.f*o.s/100).toFixed(4)} ${(o.s/100).toFixed(4)}) translate(-50 -50)">${inner}</g>`});
@@ -7804,7 +7909,7 @@ function fresh(lv,pl){
   save();build();
 }
 function save(){try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}}
-function load(){try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&t.g==GEN&&t.H&&PL.some(p=>p.id==t.pl)&&Array.isArray(t.found))return t}catch(e){}return null}
+function load(){try{const t=JSON.parse(localStorage.getItem(KEY));if(t&&(t.g==GEN||t.g==2)&&t.H&&PL.some(p=>p.id==t.pl)&&Array.isArray(t.found))return t}catch(e){}return null}
 function build(){S=gen();draw();trayDraw();bar();fit(false);$('srTime').textContent=fmt(T.ms)}
 
 // ---- looking around: zoom z, offset tx,ty in stage px ----
@@ -9755,6 +9860,279 @@ window.forgeFloor={
   hide(){pause();if(over){S=null;over=0}$('ffSetOv').hidden=$('ffEndOv').hidden=true},
   stat(){const w=Object.values(best).reduce((a,b)=>a+b.w,0);return w?`Seire: ${w}`:''},
   _s:()=>S,
+};
+}
+</script>
+<script>
+// ---- ForgeChain: the chains, making a tangle and solving it (no drawing here, runs in node too) ----
+// A chain is a line of cells, head first. A pull moves it straight ahead until it is out of the tangle or meets another chain,
+// and then it stays there. A few tangles have knots: nothing is free until some chain has been pulled a little way.
+const FCC=(()=>{
+const TAU=Math.PI*2,DIR=[[1,0],[0,1],[-1,0],[0,-1]];
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const key=(x,y)=>(y+60)*200+x+60;
+const poly=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[a,b]=P[i],[d,e]=P[j];if((b>y)!=(e>y)&&x<(d-a)*(y-b)/(e-b)+a)c=!c}return c};
+const cir=(x,y,a,b,r)=>Math.hypot(x-a,y-b)<r;
+// figures in a box from -1 to 1, with height/width a
+const SHAPES=[
+  {id:'skjold',n:'Et skjold',a:1.25,f:(x,y)=>y<0?Math.abs(x)<.96:Math.abs(x)<.96*Math.sqrt(Math.max(0,1-y*y*.98))},
+  {id:'hjerte',n:'Et hjerte',a:1,f:(x,y)=>cir(x,y,-.5,-.42,.52)||cir(x,y,.5,-.42,.52)||(y>-.45&&Math.abs(x)<1-(y+.3)*.82&&y<.98)},
+  {id:'ambolt',n:'En ambolt',a:.9,f:(x,y)=>poly([[-1,-.85],[-.45,-.85],[-.45,-1],[1,-1],[1,-.35],[.45,-.1],[.4,.35],[.85,.55],[.85,1],[-.75,1],[-.75,.55],[-.3,.35],[-.35,-.1],[-.8,-.35]],x,y)},
+  {id:'hammer',n:'En hammer',a:1.3,f:(x,y)=>(y<-.3&&Math.abs(x)<.98)||(Math.abs(x)<.32&&y<1)},
+  {id:'stjerne',n:'En stjerne',a:1,f:(x,y)=>poly(Array.from({length:10},(_,i)=>{const r=i%2?.52:1.08,t=i*TAU/10-TAU/4;return[Math.cos(t)*r,Math.sin(t)*r+.06]}),x,y)},
+  {id:'krone',n:'En krone',a:.85,f:(x,y)=>poly([[-1,-.75],[-.5,-.05],[0,-1],[.5,-.05],[1,-.75],[.85,1],[-.85,1]],x,y)},
+  {id:'hus',n:'Et hus',a:1.1,f:(x,y)=>poly([[0,-1.05],[1.05,-.2],[.8,-.2],[.8,1],[-.8,1],[-.8,-.2],[-1.05,-.2]],x,y)&&!(Math.abs(x)<.22&&y>.45)},
+  {id:'fisk',n:'En fisk',a:.75,f:(x,y)=>(x+.25)**2/.56+y*y/.75<1||poly([[.25,0],[1,-.85],[1,.85]],x,y)},
+  {id:'diamant',n:'En diamant',a:1,f:(x,y)=>poly([[-.55,-.9],[.55,-.9],[1.02,-.3],[0,1.08],[-1.02,-.3]],x,y)},
+  {id:'ring',n:'En ring',a:1,f:(x,y)=>Math.hypot(x,y)<1&&Math.hypot(x,y)>.36},
+  {id:'sopp',n:'En sopp',a:1.05,f:(x,y)=>(y<.12&&x*x+(y-.12)**2/1.25<.98)||(Math.abs(x)<.4&&y>0&&y<1)},
+  {id:'nokkel',n:'En nøkkel',a:1.7,f:(x,y)=>(Math.hypot(x,(y+.52)*1.7)<.82&&Math.hypot(x,(y+.52)*1.7)>.26)||(Math.abs(x)<.3&&y>-.1&&y<1)||(x>0&&x<.85&&((y>.35&&y<.55)||(y>.75&&y<1)))},
+  {id:'rakett',n:'En rakett',a:1.6,f:(x,y)=>(Math.abs(x)<.56*Math.sqrt(Math.max(0,1-((y+.1)/.92)**2))+.06&&y<.8)||(y>.2&&y<.95&&Math.abs(x)<.25+(y-.2)*.95)},
+  {id:'kanne',n:'En kaffekopp',a:.9,f:(x,y)=>(x>-1&&x<.5&&Math.abs(y)<.95)||(x>=.5&&Math.hypot(x-.5,(y+.1)*.95)<.52&&!(Math.hypot(x-.5,(y+.1)*.95)<.2))},
+];
+const LEVELS=[
+  {n:'Lett',w:8,len:[3,6],knots:0,locks:0,tries:4},
+  {n:'Middels',w:11,len:[3,7],knots:0,locks:0,tries:20},
+  {n:'Vanskelig',w:13,len:[3,7],knots:1,locks:1,tries:40},
+  {n:'Ekspert',w:15,len:[3,8],knots:2,locks:2,tries:60},
+];
+const MAXH=21;
+function mask(sh,w){
+  let h=Math.round(w*sh.a);if(h>MAXH){w=Math.round(w*MAXH/h);h=MAXH}
+  const m=[];for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(sh.f((x+.5)/w*2-1,(y+.5)/h*2-1))m.push([x,y]);
+  return{w,h,m};
+}
+// who lies where. T={w,h,ch:[{id,c:[[x,y]...],d}]}; gone chains are not in ch
+function grid(T){const g=new Map();for(const c of T.ch)for(const[x,y]of c.c)g.set(key(x,y),c.id);return g}
+// how far a pull goes: {n steps, hit id or 0 when it gets out}
+function pull(T,c,g=grid(T)){let[x,y]=c.c[0];const[dx,dy]=DIR[c.d];for(let n=0;;n++){x+=dx;y+=dy;if(x<0||y<0||x>=T.w||y>=T.h)return{n,hit:0};const k=g.get(key(x,y));if(k!==undefined)return{n,hit:k}}}
+const locked=(T,c)=>!!c.lock&&T.ch.some(k=>k.key==c.lock);
+const free=(T,c,g)=>!locked(T,c)&&!pull(T,c,g).hit;
+function move(T,id){
+  const c=T.ch.find(k=>k.id==id),p=pull(T,c);if(locked(T,c))return{T,n:0,hit:-1};
+  if(!p.hit)return{T:{...T,ch:T.ch.filter(k=>k!=c)},n:p.n,hit:0};
+  if(!p.n)return{T,n:0,hit:p.hit};
+  const[x,y]=c.c[0],[dx,dy]=DIR[c.d],nc=[];for(let i=p.n;i>0;i--)nc.push([x+dx*i,y+dy*i]);
+  return{T:{...T,ch:T.ch.map(k=>k==c?{...c,c:nc.concat(c.c).slice(0,c.c.length)}:k)},n:p.n,hit:p.hit};
+}
+// everything that can go, goes; taking a chain away never hurts
+function strip(T){const o=[];for(;;){const g=grid(T),f=T.ch.filter(c=>free(T,c,g));if(!f.length)return[T,o];for(const c of f)o.push(c.id);const s=new Set(f.map(c=>c.id));T={...T,ch:T.ch.filter(c=>!s.has(c.id))}}}
+// list of pulls, or null
+function solve(T,depth=4,seen=new Set()){
+  const[r,o]=strip(T);if(!r.ch.length)return o;if(!depth)return null;
+  const k=r.ch.map(c=>c.id+':'+c.c[0]).join();if(seen.has(k))return null;seen.add(k);
+  if(seen.size>150)return null;
+  const g=grid(r),opt=[];for(const c of r.ch){if(locked(r,c))continue;const p=pull(r,c,g);if(p.n)opt.push(c.id)}
+  for(const id of opt){const s=solve(move(r,id).T,depth-1,seen);if(s)return[...o,id,...s]}
+  return null;
+}
+function build(L,sh,R){
+  const M=mask(sh,L.w),inM=new Set(M.m.map(([x,y])=>key(x,y))),occ=new Map(),ch=[];
+  const has=(x,y)=>occ.has(key(x,y)),open=(x,y)=>inM.has(key(x,y))&&!has(x,y);
+  const ray=(x,y,d)=>{const r=[];for(let i=1;;i++){const a=x+DIR[d][0]*i,b=y+DIR[d][1]*i;if(a<0||b<0||a>=M.w||b>=M.h)return r;r.push(key(a,b));if(occ.has(key(a,b)))return null}};
+  let id=1,fails=0;const cx=(M.w-1)/2,cy=(M.h-1)/2;
+  // the last one out is laid first, so the way out is always clear of what is already there
+  while(fails<5){
+    const cand=[];
+    for(const[x,y]of M.m){if(has(x,y))continue;for(let d=0;d<4;d++){if(!open(x-DIR[d][0],y-DIR[d][1]))continue;const r=ray(x,y,d);if(!r)continue;
+      // long ways out over cells that will be filled later make good knots
+      cand.push({x,y,d,r,v:r.filter(k=>inM.has(k)).length*.8-Math.hypot(x-cx,y-cy)*.35+R()*4})}}
+    if(!cand.length)break;cand.sort((a,b)=>b.v-a.v);let made=null;
+    for(const q of cand.slice(0,12)){
+      const rs=new Set(q.r),c=[[q.x,q.y],[q.x-DIR[q.d][0],q.y-DIR[q.d][1]]],me=new Set(c.map(p=>key(...p)));if(me.size<2||rs.has(key(...c[1])))continue;
+      const want=L.len[0]+R()*(L.len[1]-L.len[0]+1)|0;let d=(q.d+2)%4;
+      while(c.length<want){const[x,y]=c[c.length-1],o=[];for(let k=0;k<4;k++){const a=x+DIR[k][0],b=y+DIR[k][1],kk=key(a,b);if(!open(a,b)||me.has(kk)||rs.has(kk))continue;
+          let nb=0;for(const[u,v]of DIR)if(!open(a+u,b+v)||me.has(key(a+u,b+v)))nb++;o.push([a,b,k,nb+R()*1.6+(k==d?.5:0)])}
+        if(!o.length)break;o.sort((a,b)=>b[3]-a[3]);c.push([o[0][0],o[0][1]]);me.add(key(o[0][0],o[0][1]));d=o[0][2]}
+      if(c.length>=3||(c.length==2&&fails>2)){made={id:id++,c,d:q.d,r:rs};break}
+    }
+    if(!made){fails++;continue}
+    fails=0;ch.push(made);for(const p of made.c)occ.set(key(...p),made.id);
+  }
+  // knots: draw a chain back, so its tail lies in the way of a free one
+  let knots=0;const T=()=>({w:M.w,h:M.h,ch:ch.map(({id,c,d})=>({id,c,d}))});
+  for(let t=0;t<200&&knots<L.knots;t++){
+    const A=ch[R()*ch.length|0],[ox,oy]=A.c[0],[dx,dy]=DIR[A.d];if(A.knot||!has(ox+dx,oy+dy))continue;
+    let s=1;while(s<A.c.length&&A.c[s][0]==ox-dx*s&&A.c[s][1]==oy-dy*s)s++;const mx=Math.min(3,s-2);if(mx<1)continue;
+    const c=A.c.slice(),me=new Set(c.map(p=>key(...p)));let n=0;
+    while(n<mx){const[x,y]=c[c.length-1],o=DIR.filter(([a,b])=>open(x+a,y+b)&&!me.has(key(x+a,y+b))&&!A.r.has(key(x+a,y+b)));if(!o.length)break;const[a,b]=o[R()*o.length|0];c.push([x+a,y+b]);me.add(key(x+a,y+b));n++}
+    if(!n)continue;const nc=c.slice(n),old=A.c,before=strip(T())[0].ch.length;A.c=nc;
+    if(strip(T())[0].ch.length>before&&solve(T())){knots++;A.knot=1;for(const p of old)occ.delete(key(...p));for(const p of nc)occ.set(key(...p),A.id);for(let i=1;i<=n;i++)occ.set(key(ox-dx*(i-1),oy-dy*(i-1)),-1)}
+    else A.c=old;
+  }
+  // tails grow into the gaps, never across the way out of a chain that leaves earlier
+  for(let go=true;go;){go=false;for(const i of ch.map((_,i)=>i).sort(()=>R()-.5)){const A=ch[i];if(A.knot||A.c.length>L.len[1]+3)continue;const[x,y]=A.c[A.c.length-1];
+    for(const[a,b]of DIR){const k=key(x+a,y+b);if(!open(x+a,y+b)||A.r.has(k)||ch.some((B,j)=>j>i&&B.r.has(k)))continue;A.c.push([x+a,y+b]);occ.set(k,A.id);go=true;break}}}
+  const t=T();let sol=solve(t);if(!sol)return null;
+  // padlocks: the key hangs on a chain that leaves earlier
+  let locks=0;const cnt=id=>sol.filter(v=>v==id).length;
+  for(let q=0;q<60&&locks<L.locks;q++){const a=R()*sol.length|0,b=R()*sol.length|0;if(b-a<3)continue;const A=t.ch.find(c=>c.id==sol[a]),B=t.ch.find(c=>c.id==sol[b]);if(A==B||cnt(A.id)>1||cnt(B.id)>1||A.key||A.lock||B.key||B.lock)continue;
+    A.key=B.lock=locks+1;if(solve(t))locks++;else delete A.key,delete B.lock}
+  sol=solve(t);if(!sol)return null;
+  // neighbours get different colours
+  const g=grid(t);for(const c of t.ch){const nb=new Set();for(const[x,y]of c.c)for(const[a,b]of DIR){const k=t.ch.find(q=>q.id==g.get(key(x+a,y+b)));if(k&&k.k!==undefined)nb.add(k.k)}const o=[0,1,2,3,4,5].filter(k=>!nb.has(k));c.k=(o.length?o:[0,1,2,3,4,5])[R()*(o.length||6)|0]}
+  const fr=t.ch.filter(c=>free(t,c,g)).length,cov=t.ch.reduce((a,c)=>a+c.c.length,0)/M.m.length;
+  return{T:t,par:sol.length,free:fr,n:t.ch.length,knots,locks,cov,cells:M.m,score:fr/t.ch.length+(L.knots-knots)*.3+(L.locks-locks)*.2+(1-cov)*2.2};
+}
+function make(lv,si,seed,ms=350){const L=LEVELS[lv],R=rng(seed);let b=null;const t0=Date.now();for(let k=0;k<L.tries||!b;k++){const x=build(L,SHAPES[si],R);if(x&&(!b||x.score<b.score))b=x;if(b&&Date.now()-t0>ms)break}return b}
+return{DIR,SHAPES,LEVELS,key,mask,grid,pull,locked,free,move,solve,make};
+})();
+// ---- ForgeChain: the view ----
+// Glue: window.forgeChain {show,hide,stat}; keys forgechain.v1 (round), .lvl, .done {level:{n,s stars}}, .last (figures lately); shared forgeduko.vib and forgegames.sound
+if(document.getElementById('fc')){
+const $=id=>document.getElementById(id),X=FCC,TAU=Math.PI*2;
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+window.forgeHelp?.add('chain',['forgechain.v1'],'Få alle kjettingene ut av floken.',['Trykk på en kjetting, så trekkes den dit pila peker.','Er veien fri, forsvinner den. Møter den en annen, blir den stående der.','Hold fingeren på en kjetting for å se veien den tar.','Hengelås? Få ut kjettingen med nøkkelen i samme farge først.','Bruk få trekk for å få tre stjerner.']);
+const LVN=X.LEVELS.map(l=>l.n);
+// [light, metal, dark]
+const COL=[['#FFD37A','#E9A52B','#6b4708'],['#F2A08A','#CE6248','#5f2417'],['#A9CDF0','#6A9FD4','#24425f'],['#9FDCC0','#58AE8B','#1f4a39'],['#CDB8F2','#A387D6','#43336a'],['#E4E2DB','#B9B6AC','#4b4a45']];
+const LOCK=['','#F9A800','#F5F5F2','#FF8A66'];
+let ac=null,out=null;
+function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-18;out.ratio.value=6;out.connect(ac.destination)}return ac}catch(e){return null}}
+function tone(f,v,len,at=0,type='sine'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.002);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
+const clink=(at,v)=>{const f=1900+Math.random()*900;tone(f,v,.07,at,'triangle');tone(f*2.4,v*.4,.04,at)};
+const snd={run(n,ms){const k=Math.min(16,Math.max(3,n));for(let i=0;i<k;i++)clink(i/k*ms/1000,.035)},stop(){tone(210,.16,.12);tone(1300,.06,.16)},no(){tone(170,.12,.1)},lock(){tone(900,.07,.05);tone(700,.07,.06,.07)},open(){[0,5,9].forEach((n,i)=>tone(700*2**(n/12),.07,.25,i*.06))},out(k){tone(392*2**([0,2,4,7,9,12,14,16][k%8]/12),.07,.35)},win(){[0,4,7,12,16].forEach((n,i)=>tone(392*2**(n/12),.08,.7,i*.08))}};
+
+const stage=$('fcStage'),cv=$('fcCv');let cx=cv.getContext('2d');const ctxSwap=g=>{cx=g};
+// S={lv,si,T,T0,par,cells,hist:[T],n pulls,out,done}
+let S=null,W=0,H=0,P=1,u=30,ox=0,oy=0,raf=0,anim=[],bare=new Map(),sel=0,tip=0,flash=null,winT=0,msgT=0,bumpT=null,combo=0;
+let done={};try{done=JSON.parse(ls.get('forgechain.done','{}'))||{}}catch(e){}
+const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgechain.lvl',1)||0));
+const save=()=>{if(S)ls.set('forgechain.v1',JSON.stringify({...S,hist:S.hist.slice(-40)}))};
+function load(){try{const s=JSON.parse(ls.get('forgechain.v1','null'));if(s&&s.T&&Array.isArray(s.T.ch)&&s.T0&&Array.isArray(s.hist)&&X.SHAPES[s.si]&&LVN[s.lv])return s}catch(e){}return null}
+function fresh(lv){
+  if(lv==null)lv=getLv();let last=[];try{last=JSON.parse(ls.get('forgechain.last','[]'))||[]}catch(e){}
+  const o=X.SHAPES.map((_,i)=>i).filter(i=>!last.includes(i)),si=ls.get('forgechain.last')?o[Math.random()*o.length|0]:2;ls.set('forgechain.last',JSON.stringify([si,...last].slice(0,8)));
+  const b=X.make(lv,si,Math.random()*1e9|0);S={lv,si,T:b.T,T0:b.T,par:b.par,cells:b.cells,hist:[],n:0,done:false};
+  begin();save();say(b.locks?'Få ut nøkkelen for å åpne låsen i samme farge.':b.knots?'Noen må kanskje trekkes et stykke først.':'Trykk på en kjetting som har fri vei.');
+}
+function begin(){anim=[];bare.clear();sel=tip=0;flash=bumpT=null;winT=0;combo=0;$('fcEndOv').hidden=$('fcSetOv').hidden=true;resize();hud();wake()}
+function resize(){const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;u=Math.min((W-20)/S.T.w,(H-12)/S.T.h,52);ox=(W-u*S.T.w)/2;oy=(H-u*S.T.h)/2}
+function say(t,stay){const m=$('fcMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),4200)}
+function hud(){$('fcLvl').textContent=LVN[S.lv];$('fcN').textContent=S.n;$('fcPar').textContent='mål '+S.par;$('fcUndo').disabled=!S.hist.length||S.done;$('fcRe').disabled=!S.hist.length||S.done;$('fcHint').disabled=S.done;$('fcUndo').classList.remove('now')}
+const ov=()=>window.forgeHelp?.isOpen()||!$('fcSetOv').hidden||!$('fcEndOv').hidden;
+const by=id=>S.T.ch.find(c=>c.id==id);
+
+function pull(id){
+  const c=by(id);if(!c||S.done)return;tip=0;
+  if(X.locked(S.T,c)){const k=S.T.ch.find(q=>q.key==c.lock);flash={id:k.id,t:performance.now()};bumpT={id,t:performance.now()};snd.lock();buzz([8,30,8]);say('Låst. Få ut kjettingen med nøkkelen først.');wake();return}
+  const r=X.move(S.T,id),now=performance.now();S.n++;
+  if(!r.n&&r.hit){bumpT={id,t:now};flash={id:r.hit,t:now};combo=0;snd.no();buzz(14);hud();save();wake();return}
+  S.hist.push(S.T);const g0=X.grid(S.T);S.T=r.T;
+  const [x,y]=c.c[0],[dx,dy]=X.DIR[c.d],n=r.hit?r.n:r.n+c.c.length+1,tr=[];for(let i=n;i>0;i--)tr.push([x+dx*i,y+dy*i]);
+  const ms=calm.matches?1:Math.max(M.base,Math.min(M.slow*2,n*26));
+  anim=anim.filter(a=>a.c.id!=id);anim.push({c,tr:tr.concat(c.c),n,t:now,ms,out:!r.hit});
+  snd.run(n,ms);buzz(r.hit?10:8);
+  if(r.hit){combo=0;setTimeout(()=>{flash={id:r.hit,t:performance.now()};snd.stop();buzz(16);wake()},ms)}
+  else{const k=combo++;setTimeout(()=>{snd.out(k);if(c.key)snd.open()},ms*.6)}
+  if(!S.T.ch.length){win(ms)}
+  else if(r.hit)setTimeout(check,ms+50,S.T);
+  hud();save();wake();
+}
+// nothing can be done from here: say so, instead of letting the player look in vain
+function check(T){if(!S||S.T!=T||S.done)return;const g=X.grid(T);if(T.ch.some(c=>X.free(T,c,g)))return;if(!X.solve(T)){say('Nå sitter alt fast. Angre det siste trekket.',1);$('fcUndo').classList.add('now')}}
+function undo(){if(!S||S.done||!S.hist.length)return;S.T=S.hist.pop();anim=[];tip=0;combo=0;buzz(4);window.forgeSound?.play('tick');say('');hud();save();wake()}
+$('fcUndo').onclick=undo;
+$('fcRe').onclick=()=>{if(!S||S.done||!S.hist.length)return;S.T=S.T0;S.hist=[];S.n=0;anim=[];tip=0;combo=0;buzz(8);say('');hud();save();wake()};
+$('fcHint').onclick=()=>{if(!S||S.done)return;buzz(4);const s=X.solve(S.T);if(!s){say('Nå sitter alt fast. Angre det siste trekket.',1);$('fcUndo').classList.add('now');return}
+  const c=by(s[0]),p=X.pull(S.T,c);tip=c.id;say(p.hit?'Trekk denne et stykke, så blir det plass til en annen.':'Denne har fri vei.');wake()};
+const stars=()=>S.n<=S.par?3:S.n<=S.par+Math.max(2,Math.round(S.par*.15))?2:1;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
+function win(ms){
+  S.done=true;const d=done[S.lv]=done[S.lv]||{n:0,s:0};d.n++;d.s+=stars();ls.set('forgechain.done',JSON.stringify(done));say('');
+  const me=S;setTimeout(()=>{if(S!=me)return;winT=performance.now();say(X.SHAPES[S.si].n+'!');snd.win();buzz([12,30,12,30,30]);wake();setTimeout(()=>{if(S==me&&document.body.dataset.view=='chain')endCard(true)},900)},ms);
+}
+function endCard(anim){
+  const s=stars();$('fcEndTitle').textContent=s==3?'Uten et eneste bomtrekk!':'Floken er løst!';$('fcEndText').textContent=`${X.SHAPES[S.si].n} · ${LVN[S.lv]}`;
+  $('fcStars').innerHTML=STAR.repeat(3);$('fcStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('fcStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
+  const all=Object.values(done);$('fcEndStats').innerHTML=`<div>Trekk<b>${S.n}</b></div><div>Mål<b>${S.par}</b></div><div>Floker løst<b>${all.reduce((a,b)=>a+b.n,0)}</b></div>`;
+  $('fcEndLvl').value=S.lv;$('fcLvlBox').classList.add('rnd');ticks('fcEndLvl','fcEndTicks');$('fcEndOv').hidden=false;
+}
+
+// ---------- drawing ----------
+// a point on the line of cell centres, s cells from its front, with rounded corners; past the ends it goes straight on
+function on(tr,s){
+  const n=tr.length-1,g=i=>i<0?[2*tr[0][0]-tr[1][0],2*tr[0][1]-tr[1][1]]:i>n?[2*tr[n][0]-tr[n-1][0],2*tr[n][1]-tr[n-1][1]]:tr[i];
+  const i=Math.max(0,Math.min(n,Math.round(s))),t=s-i+.5,a=g(i-1),b=g(i),c=g(i+1),A=[(a[0]+b[0])/2,(a[1]+b[1])/2],C=[(b[0]+c[0])/2,(b[1]+c[1])/2],q=1-t;
+  const x=q*q*A[0]+2*q*t*b[0]+t*t*C[0],y=q*q*A[1]+2*q*t*b[1]+t*t*C[1],dx=2*q*(b[0]-A[0])+2*t*(C[0]-b[0]),dy=2*q*(b[1]-A[1])+2*t*(C[1]-b[1]);
+  return[x,y,Math.atan2(-dy,-dx)];
+}
+const KEY=new Path2D('M15.500 3a5.500 5.500 0 1 1-4.900 8L5 16.600V20H2v-4.400l7.900-7.900A5.500 5.500 0 0 1 15.500 3zm1 3.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600z'),LOCKP=new Path2D('M4 10h16v12H4zM11 14.500v3.500h2v-3.500z');
+function chain(c,tr,off,hi,dim){
+  const[lt,md,dk]=COL[c.k],L=c.c.length,g=cx,at=[];for(let s=.52;s<L-.5;s+=.5)at.push(on(tr,s+off));
+  g.globalAlpha=dim?.45:1;
+  // shadow, or a light edge when it is held
+  g.lineWidth=.62;g.strokeStyle=hi?'#F5F5F2':'#0b0b0b';g.beginPath();for(let s=0;s<=L-.75;s+=.25){const p=on(tr,s+off);s?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1])}g.stroke();
+  if(hi){g.lineWidth=.48;g.strokeStyle='#0b0b0b';g.stroke()}
+  at.forEach(([x,y,a],i)=>{if(i%2)return;g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.ellipse(0,0,.34,.215,0,0,TAU);g.lineWidth=.17;g.strokeStyle=dk;g.stroke();g.lineWidth=.115;g.strokeStyle=md;g.stroke();g.beginPath();g.ellipse(0,-.015,.34,.215,0,Math.PI*1.08,Math.PI*1.8);g.lineWidth=.045;g.strokeStyle=lt;g.stroke();g.restore()});
+  at.forEach(([x,y,a],i)=>{if(!(i%2))return;g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(-.25,0);g.lineTo(.25,0);g.lineWidth=.2;g.strokeStyle=dk;g.stroke();g.lineWidth=.14;g.strokeStyle=md;g.stroke();g.beginPath();g.moveTo(-.2,-.03);g.lineTo(.2,-.03);g.lineWidth=.045;g.strokeStyle=lt;g.stroke();g.restore()});
+  const h=on(tr,off);g.save();g.translate(h[0],h[1]);g.rotate(h[2]);
+  g.beginPath();g.moveTo(.42,0);g.lineTo(-.06,-.4);g.lineTo(-.34,-.4);g.lineTo(-.34,.4);g.lineTo(-.06,.4);g.closePath();g.lineWidth=.16;g.strokeStyle=hi?'#F5F5F2':'#0b0b0b';g.stroke();g.fillStyle=md;g.fill();g.lineWidth=.05;g.strokeStyle=lt;g.stroke();
+  g.beginPath();g.moveTo(-.12,-.2);g.lineTo(.12,0);g.lineTo(-.12,.2);g.lineWidth=.13;g.strokeStyle=dk;g.stroke();g.restore();
+  if(c.key||c.lock&&S.T.ch.some(k=>k.key==c.lock)){const p=on(tr,off+Math.min(1.1,L-1));g.save();g.translate(p[0],p[1]);g.fillStyle='#0b0b0b';g.beginPath();g.arc(0,0,.5,0,TAU);g.fill();g.strokeStyle=g.fillStyle=LOCK[c.key||c.lock];g.lineWidth=.07;g.stroke();g.scale(.027,.027);g.translate(-12,-12.500);if(c.key)g.fill(KEY,'evenodd');else{g.fill(LOCKP,'evenodd');g.lineWidth=2.600;g.beginPath();g.moveTo(7.500,10);g.lineTo(7.500,7);g.arc(12,7,4.500,Math.PI,0);g.lineTo(16.500,10);g.stroke()}g.restore()}
+  g.globalAlpha=1;
+}
+function ray(c,strong){const p=X.pull(S.T,c),[x,y]=c.c[0],[dx,dy]=X.DIR[c.d],n=p.hit?p.n+.4:p.n+3;cx.setLineDash([.02,.4]);cx.lineCap='round';cx.lineWidth=.16;cx.strokeStyle=strong?'#F9A800':'#F5F5F2';cx.beginPath();cx.moveTo(x+dx*.8,y+dy*.8);cx.lineTo(x+dx*n,y+dy*n);if(n>.8)cx.stroke();cx.setLineDash([]);
+  if(p.hit){const X0=x+dx*(p.n+.52),Y0=y+dy*(p.n+.52);cx.lineWidth=.12;cx.beginPath();cx.moveTo(X0-dy*.38,Y0-dx*.38);cx.lineTo(X0+dy*.38,Y0+dx*.38);cx.stroke()}}
+function draw(now){
+  raf=0;if(document.body.dataset.view!='chain'||!S)return;const g=cx;let more=false;
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);const k=u*P;g.setTransform(k,0,0,k,(ox+u/2)*P,(oy+u/2)*P);g.lineJoin=g.lineCap='round';
+  // the plate under the tangle: bare places turn golden, and the figure shows
+  const occ=X.grid(S.T);for(const a of anim){const f=(now-a.t)/a.ms,o=a.n*ease(f);for(let s=o;s<o+a.c.c.length-.5;s++){const q=a.tr[Math.round(s)];if(q)occ.set(X.key(...q),1)}}
+  const win=winT?Math.min(1,(now-winT)/M.slow):0;
+  for(const[x,y]of S.cells){const kk=X.key(x,y);if(occ.has(kk))bare.delete(kk);else if(!bare.has(kk))bare.set(kk,S.T==S.T0?now-999:now);
+    const b=bare.has(kk)?Math.min(1,(now-bare.get(kk))/M.base):0;if(b>0&&b<1)more=true;
+    const w=winT?Math.max(0,Math.min(1,win*2-(x+y)/(S.T.w+S.T.h))):0;
+    g.fillStyle=`rgb(${lerp(29,88,b,249,w)},${lerp(29,65,b,168,w)},${lerp(29,14,b,0,w)})`;g.beginPath();const e=.47+w*.04;g.roundRect(x-e,y-e,2*e,2*e,.14*(1-w));g.fill()}
+  if(winT&&win<1)more=true;
+  const fl=flash&&now-flash.t<M.slow?flash.id:0;if(fl)more=true;
+  const act=sel||tip,ac=act&&by(act);
+  for(const c of S.T.ch){if(anim.some(a=>a.c.id==c.id)||c.id==act)continue;let off=0;
+    if(bumpT&&bumpT.id==c.id){const f=(now-bumpT.t)/M.fast;if(f<1){off=-Math.sin(f*Math.PI)*.14;more=true}else bumpT=null}
+    if(off)chain(c,[[c.c[0][0]+X.DIR[c.d][0],c.c[0][1]+X.DIR[c.d][1]],...c.c],1+off,c.id==fl);else chain(c,c.c,0,c.id==fl)}
+  if(ac){ray(ac,!sel);if(!anim.some(a=>a.c.id==act))chain(ac,ac.c,0,true)}
+  anim=anim.filter(a=>{const f=(now-a.t)/a.ms;if(f>=1&&a.out)return false;more=true;if(f>=1){chain(by(a.c.id)||a.c,a.tr,0,false);return false}chain(a.c,a.tr,a.n*(1-ease(f)),false);return true});
+  if(more)wake();
+}
+const ease=f=>{f=Math.max(0,Math.min(1,f));return 1-(1-f)**2.2};
+const lerp=(a,b,t,c,w)=>{const v=a+(b-a)*t;return v+(c-v)*w|0};
+function wake(){if(!raf)raf=requestAnimationFrame(draw)}
+
+// ---------- touch: down shows the way, up pulls, sliding off regrets ----------
+function pick(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-ox)/u-.5,y=(e.clientY-r.top-oy)/u-.5;let b=0,bd=.95;for(const c of S.T.ch)for(let i=0;i<c.c.length;i++){const d=Math.hypot(c.c[i][0]-x,c.c[i][1]-y)-(i?0:.12);if(d<bd){bd=d;b=c.id}}return b}
+let pid=null;
+stage.addEventListener('pointerdown',e=>{if(!S||S.done||ov()||pid!==null)return;pid=e.pointerId;try{stage.setPointerCapture(pid)}catch(x){}audio();sel=pick(e);if(sel)buzz(4);tip=0;e.preventDefault();wake()});
+stage.addEventListener('pointermove',e=>{if(e.pointerId!==pid)return;const p=pick(e);if(p!=sel){sel=p;wake()}});
+stage.addEventListener('pointerup',e=>{if(e.pointerId!==pid)return;pid=null;const id=sel;sel=0;wake();if(id)pull(id)});
+stage.addEventListener('pointercancel',e=>{if(e.pointerId!==pid)return;pid=null;sel=0;wake()});
+
+// ---------- cards ----------
+function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
+$('fcEndLvl').oninput=()=>{$('fcLvlBox').classList.remove('rnd');ticks('fcEndLvl','fcEndTicks');buzz(4)};
+$('fcLvlBox').querySelector('[data-rnd]').onclick=()=>{$('fcLvlBox').classList.add('rnd');buzz(4)};
+$('fcNext').onclick=()=>{const l=$('fcLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('fcEndLvl').value;ls.set('forgechain.lvl',l);fresh(l)};
+$('fcAgain').onclick=()=>{S={...S,T:S.T0,hist:[],n:0,done:false};begin();save()};
+$('fcSetBtn').onclick=()=>{$('fcVib').checked=ls.get('forgeduko.vib','1')!=='0';$('fcLvlIn').value=S?S.lv:getLv();ticks('fcLvlIn','fcTicks');$('fcSetOv').hidden=false};
+$('fcLvlIn').oninput=()=>{ticks('fcLvlIn','fcTicks');buzz(4)};
+$('fcVib').onchange=()=>{const v=$('fcVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('fcSetDone').onclick=()=>{const l=+$('fcLvlIn').value;ls.set('forgechain.lvl',l);$('fcSetOv').hidden=true;if(S&&l!=S.lv)fresh(l)};
+$('fcNewBtn').onclick=()=>{const l=+$('fcLvlIn').value;ls.set('forgechain.lvl',l);fresh(l)};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='chain')return;if(e.key=='Escape'){$('fcSetOv').hidden=true;return}if(ov())return;if(e.key=='z'||e.key=='Backspace')undo();if(e.key=='h')$('fcHint').click()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='chain'&&S){resize();wake()}});
+
+// ---------- menu picture ----------
+{const pic=$('picChain');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);
+  const keep=[cx,S];const g=c.getContext('2d');S={T:{ch:[]}};pictureTo(g,Z);S=keep[1]}}
+function pictureTo(g,Z){const real=cx;ctxSwap(g);g.scale(Z/5,Z/5);g.translate(.5,.5);g.lineJoin=g.lineCap='round';g.fillStyle='#4a380f';for(let y=0;y<5;y++)for(let x=0;x<5;x++){g.beginPath();g.roundRect(x-.46,y-.46,.92,.92,.14);g.fill()}
+  for(const[c,d,k]of[[[[2,0],[1,0],[0,0],[0,1],[0,2]],0,2],[[[4,1],[4,2],[4,3],[3,3],[3,4],[4,4]],3,1],[[[1,4],[1,3],[1,2],[1,1],[2,1],[3,1],[3,2],[2,2],[2,3]],1,0]])chain({k,c,d},c,0,false);ctxSwap(real)}
+window.forgeChain={
+  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}if(S.done){begin();winT=1;endCard();return}begin()})},
+  hide(){sel=tip=0;$('fcSetOv').hidden=$('fcEndOv').hidden=true},
+  stat(){const n=Object.values(done).reduce((a,b)=>a+b.n,0);return n?'Løst: '+n:''},
+  _s:()=>({S,u,ox,oy}),
 };
 }
 </script>
@@ -13069,6 +13447,7 @@ VIEWS['#forge-slide']='slide';HASH.slide='#forge-slide';
 VIEWS['#forge-100']='hundre';HASH.hundre='#forge-100';
 VIEWS['#forge-hammer']='hammer';HASH.hammer='#forge-hammer';
 VIEWS['#forge-floor']='floor';HASH.floor='#forge-floor';
+VIEWS['#forge-chain']='chain';HASH.chain='#forge-chain';
 VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
@@ -13096,6 +13475,7 @@ function show(v){
   if(was=='hundre'&&v!='hundre')window.forge100?.hide();
   if(was=='hammer'&&v!='hammer')window.forgeHammer?.hide();
   if(was=='floor'&&v!='floor')window.forgeFloor?.hide();
+  if(was=='chain'&&v!='chain')window.forgeChain?.hide();
   if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
@@ -13120,6 +13500,7 @@ function show(v){
   if(v=='hundre')window.forge100?.show();
   if(v=='hammer')window.forgeHammer?.show();
   if(v=='floor')window.forgeFloor?.show();
+  if(v=='chain')window.forgeChain?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
   window.forgeHelp?.first(v);
@@ -13162,6 +13543,7 @@ function stats(){
   if($('stHundre'))$('stHundre').textContent=window.forge100?.stat()||'';
   if($('stHammer'))$('stHammer').textContent=window.forgeHammer?.stat()||'';
   if($('stFloor'))$('stFloor').textContent=window.forgeFloor?.stat()||'';
+  if($('stChain'))$('stChain').textContent=window.forgeChain?.stat()||'';
   if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
@@ -13172,7 +13554,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='floor'||s=='hammer'||s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
