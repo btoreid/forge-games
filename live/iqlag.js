@@ -7,7 +7,9 @@ const IQ = (() => {
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), en = l => l[rnd(0, l.length - 1)], bland = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = rnd(0, i);[l[i], l[j]] = [l[j], l[i]] } return l };
   const J = JSON.stringify, lik = (a, b) => J(a) === J(b), T3 = [0, 1, 2];
   const DELER = { monster: 'Mønster', rekker: 'Rekker', rom: 'Former i rommet', husk: 'Hukommelse', logikk: 'Logikk', lure: 'Lurespørsmål' };
-  const OM = { monster: 'Finn ut hva som mangler.', rekker: 'Finn regelen, og hva som kommer nå.', rom: 'Vri og brett i hodet.', husk: 'Følg godt med på TV-en. Det blir borte.', logikk: 'Tenk deg fram til det som må stemme.', lure: 'Les nøye. Det første du tenker på, er ofte feil.' };
+  const OM = { monster: 'Finn ut hva som mangler.', rekker: 'Finn regelen, og hva som kommer nå.', rom: 'Vri og brett i hodet.', husk: 'Følg godt med på TV-en. Det blir borte.', logikk: 'Les oppgaven, og tenk deg fram.' };
+  /* Et lurespørsmål skal ikke røpes på forhånd: fram til svaret vises, heter det Logikk, og det ligger blandet med logikkoppgavene */
+  const vist = d => d === 'lure' ? 'logikk' : d;
   const valg = (o, a, w) => { const v = bland([a, ...w]); return { inn: 'valg', ...o, valg: v, r: v.indexOf(a) } };
   const figvalg = (o, a, w) => ({ ...valg(o, J(a), w.map(x => J(x))), vf: true });
   /* Tre gale tall ved siden av det riktige, som havner like ofte på hver plass når de sorteres. ekte = gale svar det er lett å komme til, og de går foran */
@@ -100,15 +102,16 @@ const IQ = (() => {
   }
 
   /* ---- Hukommelse ---- */
-  function lys(l) { const n = [0, 4, 6, 7][l], i = bland([...Array(16).keys()]).slice(0, n), m = i.reduce((a, b) => a | 1 << b, 0); return { inn: 'rute', n, q0: 'Husk hvilke plater som gløder.', q: `Trykk på de ${n} platene som glødet.`, r: m, e: '', fig: { k: 'lys', m }, skjul: true, les: [0, 3500, 4000, 3500][l] } }
+  function lys(l) { const n = [0, 4, 6, 7][l], i = bland([...Array(16).keys()]).slice(0, n), m = i.reduce((a, b) => a | 1 << b, 0); return { inn: 'rute', n, q0: 'Husk hvilke plater som gløder.', q: `Trykk på de ${n} platene som glødet.`, r: m, e: '', fig: { k: 'lys', m }, skjul: true, les: [0, 5000, 6000, 6000][l] } }
+  const TALLTID = 1400; // ett tall om gangen: vises i 1,15 sekund, og så et kort opphold
   function siffer(l) {
     const n = [0, 4, 6, 6][l], s = []; while (s.length < n) { const d = rnd(1, 9); if (d !== s[s.length - 1]) s.push(d) } const bak = l === 3, svar = bak ? [...s].reverse() : s;
-    return { inn: 'tast', n, ...(bak ? { bak: 1 } : {}), q0: bak ? 'Husk tallene. Du skal skrive dem baklengs.' : 'Husk tallene.', q: bak ? 'Skriv tallene baklengs.' : 'Skriv tallene i samme rekkefølge.', r: +('1' + svar.join('')), e: bak ? `Tallene var ${s.join(' ')}. Baklengs blir det ${svar.join(' ')}.` : '', fig: { k: 'siffer', s }, skjul: true, les: 900 + n * 950 };
+    return { inn: 'tast', n, ...(bak ? { bak: 1 } : {}), q0: bak ? 'Husk tallene. Du skal skrive dem baklengs.' : 'Husk tallene.', q: bak ? 'Skriv tallene baklengs.' : 'Skriv tallene i samme rekkefølge.', r: +('1' + svar.join('')), e: bak ? `Tallene var ${s.join(' ')}. Baklengs blir det ${svar.join(' ')}.` : '', fig: { k: 'siffer', s }, skjul: true, les: 700 + n * TALLTID };
   }
   const TING = ['hund', 'katt', 'hest', 'fisk', 'ku', 'frosk', 'eple', 'banan', 'brød', 'bil', 'buss', 'båt', 'fly', 'sykkel', 'hammer', 'saks', 'nøkkel', 'paraply', 'ball', 'gitar', 'hus', 'telt', 'hatt', 'sokk'];
   function ting(l) {
     const L = bland(TING.filter(t => typeof JBILDER === 'undefined' || JBILDER.some(b => b[0] === t))), n = [0, 6, 8, 10][l], paa = L.slice(0, n), av = L.slice(n), ikke = Math.random() < .5, st = t => t[0].toUpperCase() + t.slice(1), a = ikke ? av[0] : paa[0], w = ikke ? paa.slice(0, 3) : av.slice(0, 3);
-    return valg({ q0: 'Husk tingene på brettet.', q: ikke ? 'Hvilken av disse lå IKKE på brettet?' : 'Hvilken av disse lå på brettet?', e: '', fig: { k: 'ting', t: bland(paa) }, skjul: true, les: [0, 4500, 5500, 6000][l] }, st(a), w.map(st));
+    return valg({ q0: 'Husk tingene på brettet.', q: ikke ? 'Hvilken av disse lå IKKE på brettet?' : 'Hvilken av disse lå på brettet?', e: '', fig: { k: 'ting', t: bland(paa) }, skjul: true, les: [0, 7000, 8500, 10000][l] }, st(a), w.map(st));
   }
 
   /* ---- Logikk og lurespørsmål som lages underveis ---- */
@@ -121,7 +124,7 @@ const IQ = (() => {
   }
   const FARGE = { GUL: '#FFC83D', BLÅ: '#4DA3FF', RØD: '#FF5B4D', HVIT: '#FFFFFF' }, FN = Object.keys(FARGE), stf = f => f[0] + f.slice(1).toLowerCase();
   function farger(l) {
-    if (l === 1) { const [t, f] = bland(FN); return { ...valg({ q: 'Hvilken farge har bokstavene?', e: `Det står ${t.toLowerCase()}, men bokstavene er ${{ GUL: 'gule', BLÅ: 'blå', RØD: 'røde', HVIT: 'hvite' }[f]}.`, fig: { k: 'ord', t: [[t, f]] }, skjul: true, q0: 'Følg med.', les: 2200 }, stf(f), FN.filter(x => x !== f).map(stf)) } }
+    if (l === 1) { const [t, f] = bland(FN); return { ...valg({ q: 'Hvilken farge har bokstavene?', e: `Det står ${t.toLowerCase()}, men bokstavene er ${{ GUL: 'gule', BLÅ: 'blå', RØD: 'røde', HVIT: 'hvite' }[f]}.`, fig: { k: 'ord', t: [[t, f]] }, skjul: true, q0: 'Se på fargen og ordet.', les: 3000 }, stf(f), FN.filter(x => x !== f).map(stf)) } }
     const n = l === 2 ? 8 : 12, a = rnd(l, l + 2), W = bland([...Array(n).keys()].map(i => { const t = en(FN); return [t, i < a ? t : en(FN.filter(x => x !== t))] }));
     return tallvalg({ q: 'Hvor mange av ordene har den fargen de selv sier?', e: `Det var ${a}. De andre ordene har feil farge.`, fig: { k: 'ord', t: W }, les: 2500 }, a, [a + 1, a - 1, a + 2], 0);
   }
@@ -149,14 +152,20 @@ const IQ = (() => {
     const naa = har[har.length - 1]?.d, ant = Object.fromEntries(D.map((d, i) => [d, Math.floor(n / D.length) + (i < n % D.length ? 1 : 0)])), R = naa && D.includes(naa) ? [naa, ...D.filter(d => d !== naa)] : D;
     for (const d of [...R, ...R]) while (ut.length < n && (ut.filter(q => q.d === d).length < ant[d])) { const m = ut.filter(q => q.d === d); ut.push(lag(d, NIV[lvl][m.length % 4], { ...x, brukt: m.map(q => q.ty), har: ut.map(q => q.id) })) }
     for (let i = 0; ut.length < n; i++) ut.push(lag(D[i % D.length], NIV[lvl][1], { ...x, har: ut.map(q => q.id) }));
-    return ut;
+    const ny = ut.slice(har.length), L = ny.filter(q => vist(q.d) === 'logikk'), i = vist(naa) === 'logikk' ? 0 : ny.findIndex(q => vist(q.d) === 'logikk'), R2 = ny.filter(q => vist(q.d) !== 'logikk');
+    return L.length ? [...har, ...R2.slice(0, i), ...bland(L), ...R2.slice(i)] : ut;
   }
 
   /* ---- Svar ---- */
   const FAKTOR = { valg: 1, rute: 1e3, tast: 1e6 }, pakk = (inn, v) => v / FAKTOR[inn], pakkUt = (q, a) => { if (typeof a !== 'number' || !(a >= 0)) return null; const v = Math.round(a * FAKTOR[q.inn]); return q.inn === 'valg' ? v < 4 && v === a ? v : null : q.inn === 'rute' ? v < 65536 && bits(v) <= q.n ? v : null : /^1[1-9]*$/.test(v) && String(v).length <= q.n + 1 ? v : null };
   const bits = m => { let n = 0; for (; m; m &= m - 1) n++; return n };
   /* Hvor mye av svaret som er riktig, 0 til 1. Hukommelsesoppgavene gir delvis uttelling */
-  const rett = (q, v) => v == null ? 0 : q.inn === 'valg' ? +(v === q.r) : q.inn === 'rute' ? bits(v & q.r) / q.n : (() => { const a = String(q.r).slice(1), b = String(v).slice(1); let i = 0; while (i < a.length && a[i] === b[i]) i++; return i / a.length })();
+  const rett = (q, v) => v == null ? 0 : q.inn === 'valg' ? +(v === q.r) : q.inn === 'rute' ? bits(v & q.r) / q.n : sifre(q, v).filter(x => x[1]).length / q.n;
+  /* Tallene som ble skrevet, hvert med om det står riktig på sin plass */
+  const sifre = (q, v) => [...String(v).slice(1)].map((t, i) => [t, t === String(q.r)[i + 1]]);
+  const SETT = ok => `<svg class="mk ${ok ? 'ja' : 'nei'}" viewBox="0 0 24 24" role="img" aria-label="${ok ? 'Riktig' : 'Feil'}"><path d="${ok ? 'M4 13l5 5L20 6' : 'M6 6l12 12M18 6L6 18'}"/></svg>`;
+  /* Et svar med farge: grønt og hake for det som er rett, rødt og kryss, og strek under tallet, for det som er feil */
+  const farget = (q, v) => q.inn === 'tast' ? sifre(q, v).map(([t, ok]) => `<i class="${ok ? 'ja' : 'nei'}">${t}</i>`).join('') + SETT(rett(q, v) === 1) : q.inn === 'rute' ? (n => (n ? `<i class="ja">${n}</i>${SETT(true)}` : '') + (n < q.n ? `<i class="nei hel">${q.n - n}</i>${SETT(false)}` : ''))(bits(v & q.r)) : SETT(v === q.r);
   const tekst = (q, v) => v == null ? 'Ikke noe svar' : q.inn === 'rute' ? `${bits(v & q.r)} av ${q.n}` : q.inn === 'tast' ? String(v).slice(1).split('').join(' ') || '–' : BOKST[v];
   const BOKST = ['A', 'B', 'C', 'D'];
 
@@ -195,7 +204,8 @@ const IQ = (() => {
     P.push(skygge + papir(48, f.to ? 48 : S) + f.h.map(i => hullet(i, 16)).join(''));
     return sv(P.length * 134 - 30, 104, P.map((x, i) => `<g transform="translate(${i * 134 + 3} 3)">${x}${i ? `<path d="M-27 48h14m-6-6l6 6-6 6" fill="none" stroke="#A3A39C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>` : ''}</g>`).join(''), 'Et ark som brettes og får hull');
   }
-  const lysrute = (m, r) => sv(412, 412, Array.from({ length: 16 }, (_, i) => `<g transform="translate(${(i % 4) * 104} ${(i >> 2) * 104})">${plate()}${m >> i & 1 ? `<rect x="6" y="6" width="88" height="88" rx="9" fill="url(#iqglo)"/>` : ''}</g>`).join(''), r ? 'Rutene som glødet' : 'Ruter som gløder');
+  /* fas = masken som er riktig: da får rutene som ble valgt, grønn hake eller rødt kryss */
+  const lysrute = (m, r, fas) => sv(412, 412, Array.from({ length: 16 }, (_, i) => `<g transform="translate(${(i % 4) * 104} ${(i >> 2) * 104})">${plate()}${m >> i & 1 ? `<rect x="6" y="6" width="88" height="88" rx="9" fill="url(#iqglo)"/>${fas == null ? '' : fas >> i & 1 ? '<rect x="6" y="6" width="88" height="88" rx="9" fill="#1F9D57"/><path d="M28 52l16 16 30-34" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' : '<rect x="6" y="6" width="88" height="88" rx="9" fill="#C93A2C"/><path d="M32 32l36 36M68 32L32 68" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round"/>'}` : ''}</g>`).join(''), r ? 'Rutene som glødet' : 'Ruter som gløder');
   function tegn(f) {
     if (typeof f === 'string') f = JSON.parse(f);
     if (!f.k) return sv(100, 100, celle(f), 'En rute');
@@ -219,11 +229,10 @@ const IQ = (() => {
     rekker: '<g fill="url(#iqg)"><rect x="42" y="112" width="26" height="42" rx="6"/><rect x="78" y="86" width="26" height="68" rx="6"/><rect x="114" y="60" width="26" height="94" rx="6"/></g><path d="M48 92l50-46M74 44h26v26" fill="none" stroke="#F5F5F2" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>',
     rom: '<path d="M100 40l54 30-54 30-54-30z" fill="#ffc35a"/><path d="M46 74l51 29v58l-51-29z" fill="#F9A800"/><path d="M154 74l-51 29v58l51-29z" fill="#a86a00"/>',
     husk: '<path d="M30 100c18-34 42-50 70-50s52 16 70 50c-18 34-42 50-70 50s-52-16-70-50z" fill="#F5F5F2"/><circle cx="100" cy="100" r="33" fill="url(#iqg)"/><circle cx="100" cy="100" r="15" fill="#111"/><circle cx="111" cy="89" r="6" fill="#fff"/>',
-    logikk: '<path d="M100 34a48 48 0 0 0-27 88c6 4 8 9 8 15h38c0-6 2-11 8-15a48 48 0 0 0-27-88z" fill="url(#iqg)"/><g fill="#8b949d"><rect x="80" y="143" width="40" height="9" rx="4.500"/><rect x="85" y="157" width="30" height="9" rx="4.500"/></g><path d="M78 78a24 24 0 0 1 20-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>',
-    lure: tkst(72, 148, 140, '?', 'url(#iqg)') + tkst(142, 148, 140, '!', '#F5F5F2') };
+    logikk: '<path d="M100 34a48 48 0 0 0-27 88c6 4 8 9 8 15h38c0-6 2-11 8-15a48 48 0 0 0-27-88z" fill="url(#iqg)"/><g fill="#8b949d"><rect x="80" y="143" width="40" height="9" rx="4.500"/><rect x="85" y="157" width="30" height="9" rx="4.500"/></g><path d="M78 78a24 24 0 0 1 20-20" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".75"/>' };
   const ikon = d => sv(200, 200, plate(200) + MERKE[d], '');
   /* Tallene kommer ett og ett. ms = tid siden figuren kom */
-  const sifferNaa = (f, ms) => { const i = Math.floor((ms - 500) / 950); return ms > 500 && i < f.s.length && (ms - 500) % 950 < 800 ? f.s[i] : '' };
+  const sifferNaa = (f, ms) => { const i = Math.floor((ms - 300) / TALLTID); return ms > 300 && i < f.s.length && (ms - 300) % TALLTID < 1150 ? f.s[i] : '' };
   /* Figuren slik den vises sammen med fasiten */
   const fasit = q => !q.fig ? null : q.fig.k === 'nett' ? { ...q.fig, svar: JSON.parse(q.valg[q.r]) } : q.fig.k === 'rekke' ? { ...q.fig, svar: q.valg[q.r] } : q.fig.k === 'setning' ? { ...q.fig, vis: 1 } : q.fig;
 
@@ -239,6 +248,6 @@ const IQ = (() => {
   const TITTEL = [[130, 'Mestersmed'], [118, 'Skarp som en nyslipt kniv'], [106, 'Godt smidd'], [95, 'Helt vanlig stål'], [82, 'Trenger litt sliping'], [0, 'Sløv, men sterk']], tittel = iq => TITTEL.find(x => iq >= x[0])[1];
   /* Andelen av folk som ligger under, på en normalfordeling med 100 i midten og 15 i spredning */
   const bedreEnn = iq => { const z = (iq - 100) / 15, t = 1 / (1 + .2316419 * Math.abs(z)), p = .3989423 * Math.exp(-z * z / 2) * t * (.3193815 + t * (-.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274)))); return Math.round(100 * (z > 0 ? 1 - p : p)) };
-  return { DELER, OM, TYPER, FRA, lag, trekk, tegn, svarfigur, fasit, sifferNaa, pakk, pakkUt, rett, bits, tekst, steg, endring, verdi, tittel, bedreEnn, lysrute, ikon, TING, SETN, samme };
+  return { DELER, OM, TYPER, FRA, lag, trekk, vist, tegn, svarfigur, fasit, sifferNaa, pakk, pakkUt, rett, bits, tekst, farget, steg, endring, verdi, tittel, bedreEnn, lysrute, ikon, TING, SETN, samme };
 })();
 if (typeof module !== 'undefined') module.exports = IQ;

@@ -111,6 +111,9 @@ Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og
 - Kortet før hver del viser bare et merke og en strek som tømmes, aldri noe som kan ligne en oppgave. Folk begynner å løse det.
 - Den som styrer, kan rette svar underveis og fra resultatlista (`rett` i `iqtest-tv.html`). Da regnes IQ, rekkefølge, kurve og logg ut på nytt.
 - Svarboksene ligger likt på TV-en og mobilen: samme regel som i ForgeQuiz, med ett unntak: Ligger tekstsvarene under en bred figur på TV-en, er de to og to begge steder (`to2`). `iq-spill` sjekker det for hvert slag.
+- Et lurespørsmål skal ikke røpes på forhånd (Bjørn 26.12.2026). Det heter Logikk og ligger blandet med logikkoppgavene til svaret vises (`IQ.vist`).
+- Alt som skal huskes, får kortet `klar` først: «Gjør dere klare» og 3-2-1. Pauser noen mens det vises, begynner det på nytt. Oppgaver der svaret trykkes inn (`rute`, `tast`), får minst 15 sekunder.
+- Når svaret vises, er alle deltakernes svar grønne der de er rett og røde der de er feil, med hake og kryss (`IQ.farget`). Tall teller ett og ett, på sin plass.
 - Bildene på hukommelsesbrettet er de samme som i ForgeJunior.
 
 Tester: `iq-oppgaver` (lager tusenvis og sjekker at nøyaktig ett svar er riktig), `iq-poeng` (vanlige, gode og svake spillere simulert), `iq-spill` (en hel runde, og retting fra resultatlista) og `iq-plass` (alt får plass, også med 24 spillere).
