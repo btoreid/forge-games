@@ -2,7 +2,7 @@
    Plata ligger rundt (0,0) og er omtrent 100 enheter fra midten til kanten. Bare TV-en regner ut støtene. */
 'use strict';
 const Rumble = (() => {
-const TAU = Math.PI * 2, MU = 65, MAKS = 105, KRYMP = [1, .92, .84, .76, .67, .57, .46], HR = 34, SLAG = 65, HT = .3; // MAKS = lengste støt, HR = hvor langt hammerslaget når, SLAG = hvor hardt, HT = når det treffer
+const TAU = Math.PI * 2, MU = 65, MAKS = 105, KRYMP = [1, .92, .84, .76, .67, .57, .46], HR = 34, KRAFT = [28, 36, 43, 51, 58], HT = .3; // MAKS = lengste støt, HR = hvor langt hammerslaget når, KRAFT = hvor hardt på styrke 1-5, HT = når det treffer
 const polar = (f, n = 96) => Array.from({ length: n }, (_, i) => { const a = i / n * TAU, r = f(a); return [r * Math.cos(a), r * Math.sin(a)] });
 const naglar = (n, r, s, a0 = 0) => Array.from({ length: n }, (_, i) => ({ x: r * Math.cos(a0 + i / n * TAU), y: r * Math.sin(a0 + i / n * TAU), r: s }));
 const firkant = (a, b, e = 6) => t => (Math.abs(Math.cos(t) / a) ** e + Math.abs(Math.sin(t) / b) ** e) ** (-1 / e);
@@ -52,10 +52,13 @@ function plasser(p, s, n, r, opptatt = []) {
   return ut;
 }
 
-/* Farten hammeren gir en smed: d = avstand fra slaget, m = tyngden */
-const slagFart = (d, r, hr, m) => SLAG * Math.max(.35, 1 - Math.max(0, d - r) / hr) / Math.max(.8, m);
+/* Hammerens styrke følger lista: lederen har 1, den som ligger sist, har 5. sum = egen poengsum, alle = alles. Står flere likt, deler de plassen */
+const styrke = (sum, alle) => alle.length < 2 ? 3 : 1 + Math.round(4 * (alle.filter(x => x > sum).length + (alle.filter(x => x === sum).length - 1) / 2) / (alle.length - 1));
+const merker = n => `<span class="kr" role="img" aria-label="Styrke ${n} av 5">${[1, 2, 3, 4, 5].map(i => `<i${i <= n ? ' class="p"' : ''}></i>`).join('')}</span>`;
+/* Farten hammeren gir en smed: d = avstand fra slaget, m = tyngden, n = styrken 1-5 */
+const slagFart = (d, r, hr, m, n = 3) => KRAFT[n - 1] * Math.max(.35, 1 - Math.max(0, d - r) / hr) / Math.max(.8, m);
 /* Hvor hver smed i ringen dyttes hvis hammeren slår i x, y: [[fra x, fra y, til x, til y], …]. Bare til å vise mens man sikter */
-const slagPiler = (p, L, x, y, hr) => L.flatMap(q => { let dx = q.x - x, dy = q.y - y, d = Math.hypot(dx, dy); if (d > hr + q.r) return []; const v = slagFart(d, q.r, hr, (q.r / 9) ** 2); if (d < 1) { dx = q.x || 1; dy = q.y; d = Math.hypot(dx, dy) } const l = q.r + 11 + v * v / 2 / (p.mu || MU); dx /= d; dy /= d; return [[q.x + dx * q.r, q.y + dy * q.r, q.x + dx * l, q.y + dy * l]] });
+const slagPiler = (p, L, x, y, hr, n) => L.flatMap(q => { let dx = q.x - x, dy = q.y - y, d = Math.hypot(dx, dy); if (d > hr + q.r) return []; const v = slagFart(d, q.r, hr, (q.r / 9) ** 2, n); if (d < 1) { dx = q.x || 1; dy = q.y; d = Math.hypot(dx, dy) } const l = q.r + 11 + v * v / 2 / (p.mu || MU); dx /= d; dy /= d; return [[q.x + dx * q.r, q.y + dy * q.r, q.x + dx * l, q.y + dy * l]] });
 /* Et støt. pk: [{id,x,y,r,sikt}], sikt = {m:'dytt',a,l} | {m:'fast'} | null. slag: [{id,x,y}].
    src følger dyttet: treffer A B og B dytter C ut, er det A som får æren. */
 function stoet(p, s, pk, malm, slag = [], v = {}) { // v: vind = retning, hr = hvor langt hammeren når
@@ -63,7 +66,7 @@ function stoet(p, s, pk, malm, slag = [], v = {}) { // v: vind = retning, hr = h
   const M = malm.map((m, i) => ({ x: m[0], y: m[1], i, tatt: false })), N = naglene(p, s), mu = p.mu || MU, blas = v.vind, S = { K, M, t: 0, ferdig: false, step };
   const hr = v.hr || HR; let igjen = [...slag];
   /* Hammeren treffer mens alle glir (HT sekunder ut i støtet), så det er lov å komme seg unna. Sterkest i midten, svakt ute ved ringen */
-  const slaa = h => { const treff = []; for (const q of K) { if (q.ute) continue; let dx = q.x - h.x, dy = q.y - h.y, d = Math.hypot(dx, dy); if (d > hr + q.r) continue; if (d < 1) { dx = q.x || 1; dy = q.y; d = Math.hypot(dx, dy) } const v = slagFart(Math.hypot(q.x - h.x, q.y - h.y), q.r, hr, q.m); if (v > Math.hypot(q.vx, q.vy) * .5) q.src = h.id; q.vx += dx / d * v; q.vy += dy / d * v; treff.push(q.id) } return { e: 'hammer', id: h.id, x: h.x, y: h.y, treff } };
+  const slaa = h => { const treff = []; for (const q of K) { if (q.ute) continue; let dx = q.x - h.x, dy = q.y - h.y, d = Math.hypot(dx, dy); if (d > hr + q.r) continue; if (d < 1) { dx = q.x || 1; dy = q.y; d = Math.hypot(dx, dy) } const v = slagFart(Math.hypot(q.x - h.x, q.y - h.y), q.r, hr, q.m, h.n); if (v > Math.hypot(q.vx, q.vy) * .5) q.src = h.id; q.vx += dx / d * v; q.vy += dy / d * v; treff.push(q.id) } return { e: 'hammer', id: h.id, x: h.x, y: h.y, treff } };
   function step(dt) {
     const E = []; S.t += dt; let fart = false; if (igjen.length && S.t >= HT) { E.push(...igjen.map(slaa)); igjen = []; fart = true }
     for (const q of K) {
@@ -165,6 +168,26 @@ function tegnHammer(c, x, y, z = 1, farge = '#F9A800', lft = 0, hr = HR) { // lf
   c.save(); c.translate(x, y); c.globalAlpha = .9; c.beginPath(); c.arc(0, 0, hr, 0, TAU); c.fillStyle = farge + '22'; c.fill(); c.setLineDash([4, 3]); c.lineWidth = 1.1; c.strokeStyle = farge; c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
   c.scale(z, z); c.translate(0, -lft * 26); c.rotate(-lft * .5); c.lineJoin = 'round'; c.strokeStyle = '#fff'; c.lineWidth = 1.6; c.fillStyle = farge; c.beginPath(); c.rect(-8, -13, 16, 13); c.fill(); c.stroke(); c.fillStyle = '#6b4a2a'; c.beginPath(); c.rect(8, -9, 19, 5); c.fill(); c.stroke(); c.restore();
 }
-return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, spor, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, HT, slagPiler, TAU };
+/* Å sikte med fingeren. Pila starter alltid i smeden, og fingeren kan dra hvor som helst på plata. Første drag strekker pila lenger enn fingeren går.
+   Neste drag tar tak i pila der den er, med roligere bevegelse, så den kan rettes på. Starter draget på smeden selv, begynner pila på nytt.
+   mu = hvor mye lenger et støt rekker på plata. glatt() gir pila som skal tegnes: den glir mykt etter fingeren */
+function Trekk() {
+  const FORST = 1.9, RETT = 1.2, ro = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion:reduce)').matches; let V = [0, 0], p = [0, 0], fra = p, i = false, ny = true, M = 1, H = [], W = null, sist = 0;
+  const ut = () => ({ m: 'dytt', a: Math.atan2(V[1], V[0]), l: Math.max(4, Math.min(MAKS, Math.hypot(V[0], V[1]) / M)) });
+  return {
+    ned([x, y], q, sikt, mu = 1) { M = mu; const l = sikt?.m === 'dytt' ? sikt.l * M : 0; ny = !l || l > q.r * 2.6 && Math.hypot(x - q.x, y - q.y) < q.r * 1.3; V = ny ? [0, 0] : [Math.cos(sikt.a) * l, Math.sin(sikt.a) * l]; p = fra = [x, y]; i = false; H = [] },
+    flytt([x, y], t = performance.now()) {
+      if (!i && Math.hypot(x - fra[0], y - fra[1]) < (ny ? 3 : 1.5)) return null; i = true; const k = ny ? FORST : RETT; V = [V[0] + (x - p[0]) * k, V[1] + (y - p[1]) * k]; p = [x, y];
+      const l = Math.hypot(V[0], V[1]), m = MAKS * M; if (l > m) V = [V[0] * m / l, V[1] * m / l]; H.push([t, V]); if (H.length > 40) H.shift(); return ut();
+    },
+    /* Fingeren vrir seg litt idet den løftes. Et lite hopp de siste 60 ms teller derfor ikke */
+    opp(t = performance.now()) { if (!i) return null; const g = H.filter(h => t - h[0] >= 60).pop(), s = g && H.filter(h => t - h[0] < 60); if (g && s.length && Math.hypot(V[0] - g[1][0], V[1] - g[1][1]) < 6) V = g[1]; return ut() },
+    glatt(sikt, t) {
+      if (sikt?.m !== 'dytt') { W = null; return sikt } const X = Math.cos(sikt.a) * sikt.l, Y = Math.sin(sikt.a) * sikt.l; if (!W) { W = [0, 0]; sist = t - 16 } const k = ro() ? 1 : 1 - Math.exp(-Math.max(0, Math.min(100, t - sist)) / 45); sist = t; W = [W[0] + (X - W[0]) * k, W[1] + (Y - W[1]) * k];
+      if (Math.hypot(X - W[0], Y - W[1]) < .3) { W = [X, Y]; return sikt } return { m: 'dytt', a: Math.atan2(W[1], W[0]), l: Math.hypot(W[0], W[1]), glir: true };
+    }
+  };
+}
+return { PLATER, plate, paa, krymp, KRYMP, plasser, stoet, trygt, spor, tenk, tenkSlag, pakk, pakkUt, tegnPlate, tegnSmed, tegnMalm, tegnPil, tegnHammer, tegnVind, tegnKrone, VRIER, vri, zoom, storR, grunnR, naglene, MU, MAKS, HR, HT, slagPiler, styrke, merker, Trekk, TAU };
 })();
 if (typeof module !== 'undefined') module.exports = Rumble;
