@@ -992,6 +992,33 @@ body:not([data-view=hammer])>#hm{display:none}
 .hmgrid b{display:block;color:var(--ink);font-weight:600}
 .tile .pic.hmpic{background:#0c0c0c}
 
+/* ---- ForgeFloor (cast the floor in loops against other smiths) ---- */
+body:not([data-view=floor])>#ff{display:none}
+#ff{--pw:min(calc(100vw - 16px),900px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#ff>*{width:var(--pw)}
+#ff header{gap:8px}
+#ff h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#ff h1.home b{letter-spacing:.04em}
+#ff h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+#ffTime{font:800 26px/1 "Big Shoulders Display",sans-serif;color:var(--ink);margin-left:auto}
+#ffTime.low{color:var(--ember)}
+/* who owns how much of the floor */
+.ffbar{height:26px;flex:none;border-radius:8px;background:#1d1d1d;overflow:hidden;display:flex}
+.ffbar i{white-space:nowrap;display:flex;align-items:center;justify-content:center;flex:none;width:0;overflow:hidden;font:700 13px/1 Inter,sans-serif;font-style:normal;color:#111;font-variant-numeric:tabular-nums;border-right:1px solid #0F0F0F;transition:width var(--motion-slow) var(--ease)}
+.ffstage{flex:1;min-height:0;position:relative;overflow:hidden;border-radius:16px;background:#070707;touch-action:none;-webkit-user-select:none;user-select:none;outline-offset:-2px;cursor:grab}
+.ffstage canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ffmsg{position:absolute;left:16px;right:16px;bottom:18%;margin:0 auto;width:fit-content;max-width:320px;padding:10px 16px;border-radius:14px;background:#0f0f0fe0;text-align:center;font-size:16px;line-height:1.35;color:var(--ink);pointer-events:none;transition:opacity var(--motion-base) var(--ease)}
+.ffmsg.off{opacity:0}
+.fflist{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:6px}
+.fflist li{display:grid;grid-template-columns:18px 62px 1fr 52px;align-items:center;gap:8px;font-size:14px;color:var(--mute)}
+.fflist li.me{color:var(--ink);font-weight:700}
+.fflist i{height:14px;border-radius:4px;background:var(--c);transform-origin:0 0}
+.fflist b{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+#ffEndOv .card{max-height:calc(100dvh - 24px);overflow:auto}
+#ffEndOv .row button:not([data-home]){flex-basis:70px}
+.tile .pic.ffpic{background:#0c0c0c}
+/* ---- /ForgeFloor ---- */
+
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
 body:not([data-view=water])>#wt{display:none}
 #wt{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1232,7 +1259,11 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wipic" id="picWilly"></span>
       <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.83">
+    <button type="button" class="tile" data-go="floor" data-v="1.85" data-kat="action">
+      <span class="pic ffpic" id="picFloor"></span>
+      <span><h2>Forge<b>Floor</b></h2><p>Kjør digelen ut i en løkke og støp gulvet du ringer inn. Kutt strømmen til de andre og ta mest gulv før tiden er ute.</p><span class="st" id="stFloor"></span></span>
+    </button>
+    <button type="button" class="tile" data-go="hammer" data-v="1.83" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
     </button>
@@ -1244,7 +1275,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.73" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.81" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
@@ -1252,12 +1283,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar å velge mellom, og poeng for å være rask. Spørsmålene står på TV-en.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.82" data-live="live/rumble.html">
+    <button type="button" class="tile" data-go="rumble" data-v="1.88" data-live="live/rumble.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.85 · 26.12.2026 03:05</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.88 · 26.12.2026 03:07</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -2055,6 +2086,51 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     </div>
   </div>
 </div>
+
+<!-- ForgeFloor -->
+<section id="ff" aria-label="ForgeFloor">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Floor</b></span></h1>
+    <span class="t" id="ffTime">1:30</span>
+    <button type="button" class="gear" id="ffSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="ffbar" id="ffBar" role="img" aria-label="Hvem som eier gulvet"></div>
+  <div class="ffstage" id="ffStage" tabindex="0" role="application" aria-label="Gulvet. Dra fingeren eller bruk piltastene for å styre digelen."><canvas id="ffCv"></canvas><p class="ffmsg off" id="ffMsg" aria-live="polite"></p></div>
+</section>
+
+<div class="ov" id="ffSetOv" data-hjelp="floor" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="ffVib">Vibrasjon<input type="checkbox" class="sw" id="ffVib" checked></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="ffLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="ffTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="ffNewBtn">Ny runde</button>
+      <button type="button" class="pri" id="ffSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="ffEndOv" hidden>
+  <div class="card">
+    <h2 id="ffEndTitle"></h2>
+    <p id="ffEndText"></p>
+    <ol class="fflist" id="ffList"></ol>
+    <div class="big" id="ffEndStats"></div>
+    <div class="endlvl" id="ffLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="ffEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="ffEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" id="ffAgain">Igjen</button>
+      <button type="button" class="pri" id="ffNext">Neste</button>
+    </div>
+  </div>
+</div>
+<!-- /ForgeFloor -->
 
 <section id="wt" aria-label="ForgeWater">
   <header>
@@ -9324,6 +9400,365 @@ window.forgeHammer={
 }
 </script>
 <script>
+// ---- ForgeFloor: the floor, the crucibles and the rules (no drawing here, runs in node too) ----
+// Every smith drives a crucible that leaves a glowing stream on the floor. Back on your own metal, the loop is cast:
+// everything inside it becomes yours, and a smith caught inside is knocked out. Cross somebody's stream to break it.
+const FLC=(()=>{
+const G=112,C=.5,W=G*C,WALL=255,TAU=Math.PI*2;
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hyp=Math.hypot,o=W/2;
+// floors: is (x,y), measured from the middle, on the floor?
+const FLOORS=[
+  {n:'Rundsmia',f:(x,y)=>hyp(x,y)<25,p:[]},
+  {n:'Hallen',f:(x,y)=>Math.max(Math.abs(x),Math.abs(y))<23.5&&Math.abs(x)+Math.abs(y)<41,p:[[-10,-10,1.8],[10,-10,1.8],[-10,10,1.8],[10,10,1.8]]},
+  {n:'Ringen',f:(x,y)=>hyp(x,y)<26,p:[[0,0,7]]},
+  {n:'Åttetallet',f:(x,y)=>hyp(x,y-12.5)<14.5||hyp(x,y+12.5)<14.5,p:[[0,-13,2.4],[0,13,2.4]]},
+  {n:'Krysset',f:(x,y)=>(Math.abs(x)<10&&Math.abs(y)<26)||(Math.abs(y)<10&&Math.abs(x)<26)||hyp(x,y)<17,p:[]},
+  {n:'Kløveren',f:(x,y)=>[0,1,2].some(k=>hyp(x-12*Math.sin(k*TAU/3),y+12*Math.cos(k*TAU/3))<14.5),p:[[0,0,2.6]]},
+];
+const LEVELS=[
+  {n:'Lett',bots:3,skill:.15,sp:.84,time:90},
+  {n:'Middels',bots:4,skill:.45,sp:.93,time:90},
+  {n:'Vanskelig',bots:5,skill:.75,sp:1,time:90},
+  {n:'Ekspert',bots:5,skill:1,sp:1.05,time:90},
+];
+const SPEED=8.4,TURN=8.5,HIT=.75,OUT=2.2;
+const POW=['fart','frost','slag'];
+const at=(S,x,y)=>{const a=x/C|0,b=y/C|0;return x<0||y<0||a>=G||b>=G?WALL:S.own[b*G+a]};
+function make(lv,fl,seed){
+  const R=rng(seed),L=LEVELS[lv],F=FLOORS[fl],own=new Uint8Array(G*G);let free=0;
+  for(let b=0;b<G;b++)for(let a=0;a<G;a++){const x=(a+.5)*C-o,y=(b+.5)*C-o;if(!F.f(x,y)||F.p.some(p=>hyp(x-p[0],y-p[1])<p[2]))own[b*G+a]=WALL;else free++}
+  const S={lv,fl,seed,R,own,free,t:L.time,ps:[],items:[],ev:[],itemT:3,dirty:new Set()};
+  const n=L.bots+1,a0=R()*TAU;
+  for(let i=0;i<n;i++){
+    // as far from the middle as the floor allows, evenly round it
+    let best=null;for(let d=22;d>4&&!best;d-=.5)for(const w of[0,.15,-.15,.3,-.3]){const a=a0+(i+w)*TAU/n,x=o+Math.cos(a)*d,y=o+Math.sin(a)*d;if(clear(S,x,y,3.2)&&S.ps.every(q=>hyp(q.x-x,q.y-y)>7.5)){best=[x,y];break}}
+    if(!best)best=spot(S);
+    const p={i:i+1,x:best[0],y:best[1],a:Math.atan2(o-best[1],o-best[0]),ta:0,tr:[],dead:0,n:0,fast:0,cold:0,kos:0,loops:0,ai:i?{sk:Math.min(1,Math.max(0,L.skill+(R()-.5)*.25)),wp:[],t:0,mode:'home',look:0}:null,sp:i?L.sp*(.97+R()*.06):1};
+    p.ta=p.a;S.ps.push(p);disc(S,p,p.x,p.y,2.7);
+  }
+  count(S);return S;
+}
+function clear(S,x,y,r){for(let k=0;k<12;k++)if(at(S,x+Math.cos(k*TAU/12)*r,y+Math.sin(k*TAU/12)*r)==WALL)return false;return at(S,x,y)!=WALL}
+// a place for somebody who has nothing left: as empty as possible
+function spot(S){let b=null,bs=-1;for(let k=0;k<60;k++){const x=S.R()*W,y=S.R()*W;if(!clear(S,x,y,3))continue;let s=at(S,x,y)==0?6:0;s+=Math.min(12,...S.ps.map(q=>hyp(q.x-x,q.y-y)));if(s>bs){bs=s;b=[x,y]}}return b||[o,o+9]}
+function disc(S,p,x,y,r){const got=[],q=r/C|0,a0=x/C|0,b0=y/C|0;for(let b=b0-q-1;b<=b0+q+1;b++)for(let a=a0-q-1;a<=a0+q+1;a++){if(a<0||b<0||a>=G||b>=G)continue;const k=b*G+a;if(S.own[k]==WALL||S.own[k]==p.i||hyp((a+.5)*C-x,(b+.5)*C-y)>r)continue;S.dirty.add(S.own[k]);S.own[k]=p.i;got.push(k)}if(got.length)S.dirty.add(p.i);return got}
+function count(S){for(const p of S.ps)p.n=0;for(let k=0;k<G*G;k++){const v=S.own[k];if(v&&v!=WALL)S.ps[v-1].n++}}
+const share=(S,p)=>p.n/S.free*100;
+const seen=new Uint8Array(G*G),que=new Int32Array(G*G);
+function claim(S,p){
+  const got=[],t=p.tr;p.tr=[];
+  for(let k=0;k<t.length;k+=2){const x=t[k],y=t[k+1];got.push(...disc(S,p,x,y,.62));if(k){const mx=(x+t[k-2])/2,my=(y+t[k-1])/2;got.push(...disc(S,p,mx,my,.62))}}
+  // what the outside cannot reach is inside
+  seen.fill(0);let h=0,e=0;const add=k=>{if(!seen[k]&&S.own[k]!=p.i){seen[k]=1;que[e++]=k}};
+  for(let a=0;a<G;a++){add(a);add((G-1)*G+a);add(a*G);add(a*G+G-1)}
+  while(h<e){const k=que[h++],a=k%G;if(a)add(k-1);if(a<G-1)add(k+1);if(k>=G)add(k-G);if(k<G*(G-1))add(k+G)}
+  const inside=new Set();
+  for(let k=0;k<G*G;k++)if(!seen[k]&&S.own[k]!=p.i&&S.own[k]!=WALL){S.dirty.add(S.own[k]);S.own[k]=p.i;got.push(k);inside.add(k)}
+  if(got.length)S.dirty.add(p.i);
+  p.loops++;const before=p.n;count(S);
+  S.ev.push({k:'cast',p:p.i,got,gain:(p.n-before)/S.free*100});
+  for(const q of S.ps)if(q!=p&&!q.dead&&inside.has((q.y/C|0)*G+(q.x/C|0))){p.kos++;knock(S,q,p,'inside')}
+  for(const it of S.items.slice())if(at(S,it.x,it.y)==p.i&&got.includes((it.y/C|0)*G+(it.x/C|0)))take(S,p,it);
+}
+function take(S,p,it){
+  S.items.splice(S.items.indexOf(it),1);
+  if(it.k=='fart')p.fast=6;
+  if(it.k=='frost')for(const q of S.ps)if(q!=p)q.cold=4;
+  if(it.k=='slag'){const got=disc(S,p,it.x,it.y,5.5),before=p.n;count(S);S.ev.push({k:'cast',p:p.i,got,gain:(p.n-before)/S.free*100,slag:1})}
+  S.ev.push({k:'item',p:p.i,it:it.k,x:it.x,y:it.y});
+}
+function knock(S,q,by,how){if(q.dead)return;S.ev.push({k:'ko',p:q.i,by:by.i,how,x:q.x,y:q.y,tr:q.tr});q.dead=OUT;q.tr=[];q.fast=0;if(q.ai){q.ai.wp=[];q.ai.mode='home'}}
+function rise(S,q){
+  // back to the deepest of a few tries on your own metal
+  let best=null,bs=0;
+  if(q.n>24)for(let k=0;k<900;k++){const c=S.R()*G*G|0;if(S.own[c]!=q.i)continue;const x=(c%G+.5)*C,y=((c/G|0)+.5)*C;let s=1;for(let r=1;r<5;r++){if([0,1,2,3,4,5].every(j=>at(S,x+Math.cos(j*TAU/6)*r,y+Math.sin(j*TAU/6)*r)==q.i))s++;else break}if(s>bs){bs=s;best=[x,y]}}
+  if(!best){best=spot(S);disc(S,q,best[0],best[1],2.7);count(S)}
+  q.x=best[0];q.y=best[1];q.dead=0;q.a=q.ta=Math.atan2(o-q.y,o-q.x);S.ev.push({k:'back',p:q.i});
+}
+function step(S,dt){
+  S.t=Math.max(0,S.t-dt);
+  for(const p of S.ps){
+    if(p.dead){p.dead-=dt;if(p.dead<=0)rise(S,p);continue}
+    p.fast=Math.max(0,p.fast-dt);p.cold=Math.max(0,p.cold-dt);
+    if(p.ai)think(S,p,dt);
+    let d=(p.ta-p.a)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;const m=TURN*dt;p.a+=Math.abs(d)<m?d:Math.sign(d)*m;
+    const v=SPEED*p.sp*(p.fast?1.35:1)*(p.cold?.4:1)*dt,x=p.x+Math.cos(p.a)*v,y=p.y+Math.sin(p.a)*v;
+    const ox=p.x,oy=p.y;
+    if(free(S,x,y)){p.x=x;p.y=y}
+    else{ // glide along the wall instead of stopping
+      let ok=false;for(const w of[.35,-.35,.7,-.7,1.05,-1.05,1.4,-1.4,1.75,-1.75]){const X=p.x+Math.cos(p.a+w)*v,Y=p.y+Math.sin(p.a+w)*v;if(free(S,X,Y)){p.x=X;p.y=Y;ok=true;break}}
+      if(!ok&&p.ai)p.a+=Math.PI;
+    }
+    const own=at(S,p.x,p.y)==p.i;
+    if(own){if(p.tr.length){p.tr.push(p.x,p.y);claim(S,p)}}
+    else{if(!p.tr.length)p.tr.push(ox,oy);const t=p.tr,n=t.length;if(hyp(p.x-t[n-2],p.y-t[n-1])>.35)t.push(p.x,p.y)}
+  }
+  // broken streams
+  for(const p of S.ps){if(p.dead)continue;for(const q of S.ps){if(q==p||q.dead||!q.tr.length)continue;const t=q.tr;let hit=hyp(q.x-p.x,q.y-p.y)<HIT;for(let k=0;k<t.length&&!hit;k+=2)hit=(t[k]-p.x)**2+(t[k+1]-p.y)**2<HIT*HIT;
+    if(hit){p.kos++;knock(S,q,p,'cut')}}}
+  S.itemT-=dt;
+  if(S.itemT<=0&&S.items.length<3){S.itemT=6;for(let k=0;k<30;k++){const x=S.R()*W,y=S.R()*W;if(clear(S,x,y,1.4)&&S.items.every(i=>hyp(i.x-x,i.y-y)>10)&&S.ps.every(q=>hyp(q.x-x,q.y-y)>5)){const used=S.items.map(i=>i.k),c=POW.filter(q=>!used.includes(q));S.items.push({x,y,k:c[S.R()*c.length|0]});break}}}
+}
+const free=(S,x,y)=>at(S,x+.4,y)!=WALL&&at(S,x-.4,y)!=WALL&&at(S,x,y+.4)!=WALL&&at(S,x,y-.4)!=WALL;
+function home(S,p){let bx=0,by=0,b=1e9;for(let k=0;k<G*G;k++)if(S.own[k]==p.i){const x=(k%G+.5)*C,y=((k/G|0)+.5)*C,d=(x-p.x)**2+(y-p.y)**2;if(d<b){b=d;bx=x;by=y}}return b<1e9?[bx,by,Math.sqrt(b)]:null}
+function aim(S,p,x,y){
+  let a=Math.atan2(y-p.y,x-p.x);
+  for(const w of[0,.5,-.5,1,-1,1.6,-1.6,2.2,-2.2]){let ok=true;for(const r of[.9,1.8])if(!free(S,p.x+Math.cos(a+w)*r,p.y+Math.sin(a+w)*r))ok=false;if(ok){a+=w;break}}
+  p.ta=a;
+}
+function think(S,p,dt){
+  const A=p.ai,sk=A.sk,R=S.R;A.t-=dt;
+  if(A.t>0)return;A.t=.09+.12*(1-sk);
+  const out=p.tr.length>0;
+  if(out){
+    // somebody close to the stream? go home. The skilled ones see it earlier, and weigh it against the way home
+    const h=home(S,p);if(!h){A.mode='roam'}
+    else{
+      let near=1e9;for(const q of S.ps){if(q==p||q.dead)continue;for(let k=0;k<p.tr.length;k+=4)near=Math.min(near,hyp(p.tr[k]-q.x,p.tr[k+1]-q.y));near=Math.min(near,hyp(q.x-p.x,q.y-p.y))}
+      if(A.mode!='hunt'&&near<h[2]*(.5+sk*.7)+1.5*sk||p.tr.length>90+90*sk)A.mode='back';
+      if(A.mode=='back'){aim(S,p,h[0]+(h[0]-p.x)*.1,h[1]+(h[1]-p.y)*.1);return}
+    }
+  }else if(A.mode=='back'){A.mode='home';A.wp=[]}
+  // break a stream that can be reached
+  if(A.mode!='hunt'&&R()<.012+.05*sk){
+    let b=null,bd=4+5*sk;for(const q of S.ps){if(q==p||q.dead||!q.tr.length)continue;for(let k=0;k<q.tr.length;k+=4){const d=hyp(q.tr[k]-p.x,q.tr[k+1]-p.y);if(d<bd){bd=d;b=q}}}
+    if(b){A.mode='hunt';A.q=b.i;A.till=1.6+sk}
+  }
+  if(A.mode=='hunt'){
+    const q=S.ps[A.q-1];A.till-=.12;if(q.dead||!q.tr.length||A.till<0){A.mode=out?'back':'home';A.wp=[];return}
+    let bx=q.x,by=q.y,bd=1e9;for(let k=0;k<q.tr.length;k+=2){const d=hyp(q.tr[k]-p.x,q.tr[k+1]-p.y);if(d<bd){bd=d;bx=q.tr[k];by=q.tr[k+1]}}aim(S,p,bx,by);return;
+  }
+  if(!A.wp.length){
+    if(out){A.mode='back';return}
+    // a new loop: straight out, sideways, and home. Best of a few by how much is won
+    let best=null,bs=-1e9;const n=3+(sk*6|0);
+    for(let k=0;k<n;k++){
+      const a=R()*TAU,ca=Math.cos(a),sa=Math.sin(a);let d=0;while(d<30&&at(S,p.x+ca*d,p.y+sa*d)==p.i)d+=.7;
+      const D=3+R()*(3.5+5*sk),L=(3+R()*(4+6*sk))*(R()<.5?-1:1);
+      const B=[p.x+ca*(d+D),p.y+sa*(d+D)],Q=[B[0]-sa*L,B[1]+ca*L];if(at(S,...B)==WALL||at(S,...Q)==WALL)continue;
+      let g=0;for(let u=.15;u<1;u+=.2)for(let v=0;v<=1;v+=.25){const c=at(S,p.x+ca*(d+D*u)-sa*L*v,p.y+sa*(d+D*u)+ca*L*v);g+=c==WALL?-.6:c==p.i?0:c?1.15:1}
+      g=g*D*Math.abs(L)/25-d*.35;
+      for(const it of S.items){const u=(it.x-p.x)*ca+(it.y-p.y)*sa-d,v=(-(it.x-p.x)*sa+(it.y-p.y)*ca)/L;if(u>.5&&u<D-.5&&v>.1&&v<.9)g+=3*sk+1}
+      for(const q of S.ps)if(q!=p&&!q.dead)g-=Math.max(0,8-hyp(q.x-Q[0],q.y-Q[1]))*.35*sk;
+      if(g>bs){bs=g;best=[B,Q]}
+    }
+    if(!best){const h=S.R()*TAU;aim(S,p,p.x+Math.cos(h)*4,p.y+Math.sin(h)*4);A.t=.4;return}
+    A.wp=best;A.mode='loop';
+  }
+  const w=A.wp[0];if(hyp(w[0]-p.x,w[1]-p.y)<1.1){A.wp.shift();if(!A.wp.length&&out)A.mode='back';return}
+  aim(S,p,w[0],w[1]);
+}
+// the outline of everything smith i owns, as closed smooth lines (marching squares)
+function outline(S,i){
+  const next=new Map(),f=(a,b)=>a>=0&&b>=0&&a<G&&b<G&&S.own[b*G+a]==i?1:0,key=(x,y)=>x*1000+y;
+  const seg=(x0,y0,x1,y1)=>{const k=key(x0,y0);if(next.has(k))next.get(k).push([x1,y1,x0,y0]);else next.set(k,[[x1,y1,x0,y0]])};
+  for(let b=-1;b<G;b++)for(let a=-1;a<G;a++){
+    const m=f(a,b)|f(a+1,b)<<1|f(a+1,b+1)<<2|f(a,b+1)<<3;if(!m||m==15)continue;
+    const x=2*a+1,y=2*b+1,T=[x+1,y],r=[x+2,y+1],B=[x+1,y+2],l=[x,y+1];
+    const E={1:[[l,T]],2:[[T,r]],3:[[l,r]],4:[[r,B]],5:[[l,T],[r,B]],6:[[T,B]],7:[[l,B]],8:[[B,l]],9:[[B,T]],10:[[T,r],[B,l]],11:[[B,r]],12:[[r,l]],13:[[r,T]],14:[[T,l]]}[m];
+    for(const[p,q]of E)seg(p[0],p[1],q[0],q[1]);
+  }
+  const loops=[];
+  while(next.size){let[k,v]=next.entries().next().value;const L=[];for(;;){const v=next.get(k);if(!v)break;const s=v.pop();if(!v.length)next.delete(k);L.push([s[2]*C/2,s[3]*C/2]);k=key(s[0],s[1])}loops.push(L)}
+  return loops;
+}
+const rank=S=>S.ps.slice().sort((a,b)=>b.n-a.n);
+return{G,C,W,WALL,FLOORS,LEVELS,OUT,make,step,share,outline,rank,at,rng,think,home};
+})();
+// ---- ForgeFloor: the view ----
+// Glue: window.forgeFloor {show,hide,stat}; keys forgefloor.lvl, .best {level:{w wins,b best share}}, .taught; shared forgeduko.vib and forgegames.sound
+if(document.getElementById('ff')){
+const $=id=>document.getElementById(id),F=FLC,TAU=Math.PI*2;
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+window.forgeHelp?.add('floor',['forgefloor.best','forgefloor.taught'],'Kjør digelen og støp mest mulig av gulvet før tiden er ute.',['Dra fingeren hvor som helst. Digelen kjører den veien.','Kjør ut fra det gule og tilbake igjen. Alt innenfor løkka blir ditt.','Kryss strømmen til en annen for å slå smeden ut. Din egen kan kuttes så lenge du er ute.','Ring inn lynet, snøkrystallen eller hammeren for ekstra krefter.']);
+const LVN=F.LEVELS.map(l=>l.n);
+// [metal, side, stream]
+const COL=[null,['#F9A800','#8a5c00','#FFC94D'],['#C95B40','#6d2c1d','#FF8A66'],['#5C93CC','#2b4c6e','#8FC4FF'],['#4FA986','#235340','#7FE0BA'],['#9B7CD0','#4c3970','#C3A6FF'],['#D07AA8','#6e3855','#FFA9D4']];
+const NAMES=['','Du','Egil','Siv','Tora','Ulf','Runa'];
+const ICON={fart:new Path2D('M13 2 5 13.500h5.500L9.500 22 19 9.500h-6z'),frost:new Path2D('M12 2v20M3.300 7l17.400 10M20.700 7 3.300 17M9 3.500l3 3 3-3M9 20.500l3-3 3 3M3 11l4-1.200L6 5.700M21 13l-4 1.200 1 4.100M3 13l4 1.200-1 4.100M21 11l-4-1.200 1-4.100'),slag:new Path2D('M4 3h13l3 3v3H4zM10.300 9h3.400v13h-3.400z')};
+// sound: made here, no files
+let ac=null,noise=null,out=null;
+function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();
+  if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-16;out.ratio.value=6;out.connect(ac.destination);noise=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}return ac}catch(e){return null}}
+function tone(f,v,len,at=0,type='sine'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
+function hiss(type,f0,f1,v,len,at=0){const a=audio();if(!a)return;const t=a.currentTime+at,n=a.createBufferSource(),b=a.createBiquadFilter(),g=a.createGain();n.buffer=noise;n.loop=true;b.type=type;b.frequency.setValueAtTime(f0,t);b.frequency.exponentialRampToValueAtTime(f1,t+len);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+len);n.connect(b).connect(g).connect(out);n.start(t,Math.random()*.5);n.stop(t+len+.02)}
+const NOTE=[0,2,4,7,9,12,14,16,19];
+const snd={cast(g){const k=Math.min(8,Math.round(g/1.6));hiss('lowpass',900,160,.16,.35);tone(262*2**(NOTE[k]/12),.1,.5);tone(524*2**(NOTE[k]/12),.04,.35)},
+  cut(){tone(740,.09,.35);tone(1990,.05,.22);hiss('highpass',2500,5000,.08,.12)},ko(){tone(150,.22,.35);tone(98,.2,.5,.06);hiss('lowpass',700,120,.2,.4)},
+  item(){[0,4,7].forEach((n,i)=>tone(660*2**(n/12),.07,.3,i*.06))},tick(){tone(880,.05,.09)},end(w){(w?[0,4,7,12]:[7,4,0]).forEach((n,i)=>tone(392*2**(n/12),.09,.7,i*.1))}};
+
+const stage=$('ffStage'),cv=$('ffCv'),cx=cv.getContext('2d');
+let S=null,go=false,over=0,W=0,H=0,P=1,u=16,cam={x:28,y:28,u:16},raf=0,last=0,paths=[],arena=null,tiles=null,casts=[],bits=[],pops=[],joy=null,keys=new Set(),mini=null,miniT=0,msgT=0,lastSec=0,shake=0;
+let best={};try{best=JSON.parse(ls.get('forgefloor.best','{}'))||{}}catch(e){}
+const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgefloor.lvl',1)||0));
+
+const soft=(l,k)=>{for(;k--;){const n=l.length;l=l.map((q,i)=>{const a=l[(i+n-1)%n],b=l[(i+1)%n];return[(a[0]+2*q[0]+b[0])/4,(a[1]+2*q[1]+b[1])/4]})}return l};
+const toPath=(L,k=4)=>{const p=new Path2D();for(let l of L){const n=l.length;if(n<4)continue;l=soft(l,k);const m=k=>{const a=l[k%n],b=l[(k+1)%n];return[(a[0]+b[0])/2,(a[1]+b[1])/2]};p.moveTo(...m(0));for(let k=1;k<=n;k++){const c=l[k%n];p.quadraticCurveTo(c[0],c[1],...m(k))}p.closePath()}return p};
+function fresh(lv,fl){
+  if(lv==null)lv=getLv();const was=S?S.fl:-1;
+  if(fl==null)do fl=Math.random()*F.FLOORS.length|0;while(fl==was);
+  if(!ls.get('forgefloor.taught',0))fl=0;
+  S=F.make(lv,fl,Math.random()*1e9|0);go=false;over=0;casts=[];bits=[];pops=[];joy=null;paths=[];lastSec=0;
+  const z={own:S.own.map(v=>v==F.WALL?0:1)};arena=toPath(F.outline(z,1),10);
+  tiles=new Path2D();for(let k=2;k<F.W;k+=2){tiles.moveTo(k,0);tiles.lineTo(k,F.W);tiles.moveTo(0,k);tiles.lineTo(F.W,k)}
+  mini=document.createElement('canvas');mini.width=mini.height=F.G;miniT=0;
+  $('ffBar').innerHTML=S.ps.map(p=>`<i style="background:${COL[p.i][0]}"></i>`).join('');
+  $('ffSetOv').hidden=$('ffEndOv').hidden=true;
+  resize();cam.x=keep(S.ps[0].x,W);cam.y=keep(S.ps[0].y,H);cam.u=u;hud();
+  say(ls.get('forgefloor.taught',0)?F.FLOORS[fl].n+'. Dra for å starte.':'Dra fingeren for å styre. Kjør ut på gulvet og tilbake til det gule.',1);wake();
+}
+function resize(){const r=stage.getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,2);cv.width=W*P|0;cv.height=H*P|0;u=Math.max(12,Math.min(W/22,H/24,30));cam.u=over?fit():u}
+const fit=()=>Math.min(W,H)/(F.W+1);
+// no more than a strip of darkness outside the floor
+const keep=(v,L)=>{const h=L/u/2-2.5;return h>F.W/2?F.W/2:Math.max(h,Math.min(F.W-h,v))};
+function say(t,stay){const m=$('ffMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),2600)}
+const fmt=s=>{s=Math.ceil(s);return(s/60|0)+':'+String(s%60).padStart(2,'0')};
+function hud(){
+  const b=$('ffBar').children;S.ps.forEach((p,k)=>{const s=F.share(S,p);b[k].style.width=s+'%';b[k].textContent=s>=(k?6:10)?Math.round(s)+(k?'':' %'):''});
+  $('ffTime').textContent=fmt(S.t);$('ffTime').classList.toggle('low',S.t<=10);
+}
+const ov=()=>window.forgeHelp?.isOpen()||!$('ffSetOv').hidden||!$('ffEndOv').hidden;
+const on=()=>document.body.dataset.view=='floor'&&!document.hidden;
+
+function events(now){
+  const me=1;let changed=false;
+  for(const e of S.ev){
+    if(e.k=='cast'){changed=true;const p=new Path2D();for(const k of e.got)p.rect(k%F.G*F.C-.02,(k/F.G|0)*F.C-.02,F.C+.04,F.C+.04);casts.push({p,i:e.p,t:now});
+      if(e.p==me&&e.gain>.05){snd.cast(e.gain);buzz(Math.min(40,8+e.gain*3));const q=S.ps[0];pops.push({x:q.x,y:q.y,t:now,s:'+'+(e.gain<10?e.gain.toFixed(1).replace('.',','):Math.round(e.gain))+' %'});
+        if(!ls.get('forgefloor.taught',0)){ls.set('forgefloor.taught',1);say('Støpt! Mens du er ute, kan de andre kutte strømmen din. Du kan kutte deres.')}}}
+    if(e.k=='ko'){
+      const c=COL[e.p];if(!calm.matches){for(let k=0;k<12;k++){const a=k/12*TAU;bits.push({x:e.x,y:e.y,a,v:5+Math.random()*5,c:c[2],t:now})}for(let k=0;k<e.tr.length;k+=6)bits.push({x:e.tr[k],y:e.tr[k+1],a:Math.random()*TAU,v:1.5,c:c[2],t:now})}
+      if(e.p==me){snd.ko();buzz([30,40,60]);say(e.how=='cut'?`${NAMES[e.by]} kuttet strømmen din.`:`${NAMES[e.by]} støpte deg inne.`)}
+      else if(e.by==me){snd.cut();buzz([12,20,20]);say(e.how=='cut'?`Du kuttet ${NAMES[e.p]}!`:`Du støpte ${NAMES[e.p]} inne!`)}}
+    if(e.k=='item'){if(e.p==me){snd.item();say({fart:'Full fart!',frost:'De andre er frosset!',slag:'Storslag!'}[e.it])}else if(e.it=='frost')say(`${NAMES[e.p]} frøs dere ned.`)}
+    if(e.k=='back'){changed=true;if(e.p==me)joy=joy&&{...joy}}
+  }
+  S.ev=[];if(changed)hud();
+}
+function steer(){
+  const p=S.ps[0];let x=0,y=0;if(keys.has('ArrowLeft')||keys.has('a'))x--;if(keys.has('ArrowRight')||keys.has('d'))x++;if(keys.has('ArrowUp')||keys.has('w'))y--;if(keys.has('ArrowDown')||keys.has('s'))y++;
+  if(x||y){p.ta=Math.atan2(y,x);begin()}
+}
+function begin(){if(go||over||ov())return;go=true;last=performance.now();if(ls.get('forgefloor.taught',0))say('')}
+function frame(now){
+  raf=0;if(!on()||!S)return;
+  let dt=Math.min(.05,(now-last)/1000);last=now;
+  if(go&&!over&&!ov()){
+    steer();const n=Math.max(1,Math.ceil(dt/.017));for(let k=0;k<n&&S.t>0;k++)F.step(S,dt/n);events(now);
+    const s=Math.ceil(S.t);if(s!=lastSec){lastSec=s;$('ffTime').textContent=fmt(S.t);$('ffTime').classList.toggle('low',s<=10);if(s<=5&&s>0)snd.tick()}
+    if(S.t<=0)finish(now);
+  }else steer();
+  // camera: follows the crucible, a little ahead; at the end it pulls back to show the whole floor
+  const p=S.ps[0],k=1-Math.exp(-dt*6);
+  if(over){const e=calm.matches?1:Math.min(1,(now-over)/M.slow),q=1-(1-e)**3,f=fit();cam.u=cam.u0+(f-cam.u0)*q;cam.x=cam.x0+(F.W/2-cam.x0)*q;cam.y=cam.y0+(F.W/2-cam.y0)*q}
+  else{const lead=go?2.2:0,tx=p.x+Math.cos(p.a)*lead,ty=p.y+Math.sin(p.a)*lead;cam.x+=(keep(tx,W)-cam.x)*k;cam.y+=(keep(ty,H)-cam.y)*k}
+  draw(now);
+  if(go&&!ov()&&(!over||now-over<1500)||casts.length||bits.length||pops.length)wake();
+}
+function wake(){if(!raf){if(performance.now()-last>100)last=performance.now();raf=requestAnimationFrame(frame)}}
+function finish(now){
+  over=now;cam.u0=cam.u;cam.x0=cam.x;cam.y0=cam.y;joy=null;say('');
+  const r=F.rank(S),won=r[0]==S.ps[0],sh=F.share(S,S.ps[0]),b=best[S.lv]=best[S.lv]||{w:0,b:0,n:0};
+  S.rec=sh>b.b&&b.n>0;b.n++;if(won)b.w++;b.b=Math.max(b.b,sh);ls.set('forgefloor.best',JSON.stringify(best));
+  hud();snd.end(won);buzz(won?[15,40,15,40,40]:40);const me=S;setTimeout(()=>{if(S==me&&on())endCard()},1100);
+}
+function endCard(){
+  const r=F.rank(S),k=r.indexOf(S.ps[0]),t=$('ffEndTitle'),p=S.ps[0],mx=F.share(S,r[0]);
+  t.textContent=k?`Du ble nummer ${k+1}`:'Gulvet er ditt!';t.classList.toggle('won',!k);
+  $('ffEndText').textContent=`${F.FLOORS[S.fl].n} · ${LVN[S.lv]}`;
+  $('ffList').innerHTML=r.map((q,j)=>{const s=F.share(S,q);return`<li class="${q==p?'me':''}"><span>${j+1}</span><span>${NAMES[q.i]}</span><i style="--c:${COL[q.i][0]};width:${Math.max(2,s/mx*100)}%"></i><b>${s.toFixed(1).replace('.',',')} %</b></li>`}).join('');
+  const b=best[S.lv];$('ffEndStats').innerHTML=`<div>${S.rec?'Ny rekord':'Rekord'}<b>${b.b.toFixed(1).replace('.',',')} %</b></div><div>Slått ut<b>${p.kos}</b></div><div>Seire<b>${b.w} av ${b.n}</b></div>`;
+  $('ffEndLvl').value=S.lv;$('ffLvlBox').classList.add('rnd');ticks('ffEndLvl','ffEndTicks');$('ffEndOv').hidden=false;
+}
+
+function draw(now){
+  const c=cx,s=cam.u*P;c.setTransform(1,0,0,1,0,0);c.fillStyle='#070707';c.fillRect(0,0,cv.width,cv.height);
+  c.setTransform(s,0,0,s,cv.width/2-cam.x*s,cv.height/2-cam.y*s);c.lineJoin=c.lineCap='round';
+  for(const i of S.dirty)if(i)paths[i]=toPath(F.outline(S,i));S.dirty.clear();
+  // the slab
+  c.translate(0,.9);c.fillStyle='#3a332a';c.fill(arena);c.translate(0,-.9);c.fillStyle='#242424';c.fill(arena);c.strokeStyle='#4a4a46';c.lineWidth=.12;c.stroke(arena);
+  c.save();c.clip(arena);c.strokeStyle='#2f2f2f';c.lineWidth=.08;c.stroke(tiles);
+  // cast metal
+  c.translate(0,.38);for(const p of S.ps)if(paths[p.i]){c.fillStyle=COL[p.i][1];c.fill(paths[p.i])}c.translate(0,-.38);
+  for(const p of S.ps)if(paths[p.i]){c.fillStyle=COL[p.i][0];c.fill(paths[p.i]);c.strokeStyle='#ffffff40';c.lineWidth=.09;c.stroke(paths[p.i])}
+  c.restore();
+  casts=casts.filter(k=>now-k.t<M.slow);
+  for(const k of casts){const e=(now-k.t)/M.slow;c.save();if(paths[k.i])c.clip(paths[k.i]);c.globalAlpha=(1-e)**1.5;c.fillStyle=k.i==1?'#FFF3CF':'#FFD9A0';c.fill(k.p);c.restore()}
+  // things to ring in
+  for(const it of S.items){
+    c.save();c.translate(it.x,it.y);c.strokeStyle='#F5F5F2';c.lineWidth=.12;c.setLineDash([.5,.42]);c.beginPath();c.arc(0,0,1.35,0,TAU);c.stroke();c.setLineDash([]);c.fillStyle='#0f0f0f';c.beginPath();c.arc(0,0,1.02,0,TAU);c.fill();
+    c.scale(.06,.06);c.translate(-12,-12);if(it.k=='frost'){c.strokeStyle='#9ED8FF';c.lineWidth=2;c.stroke(ICON.frost)}else{c.fillStyle=it.k=='fart'?'#FFD34D':'#F5F5F2';c.fill(ICON[it.k])}c.restore();
+  }
+  // glowing streams
+  for(const p of S.ps){const t=p.tr;if(!t.length||p.dead)continue;const l=new Path2D();l.moveTo(t[0],t[1]);for(let k=2;k<t.length;k+=2)l.lineTo(t[k],t[k+1]);l.lineTo(p.x,p.y);
+    c.strokeStyle=COL[p.i][2]+'38';c.lineWidth=1.7;c.stroke(l);c.strokeStyle=COL[p.i][2];c.lineWidth=1;c.stroke(l);c.strokeStyle='#FFF6DC';c.lineWidth=.4;c.stroke(l)}
+  // crucibles
+  for(const p of S.ps.slice().reverse()){if(p.dead)continue;
+    c.save();c.translate(p.x,p.y);c.fillStyle='#00000066';c.beginPath();c.ellipse(.05,.4,1.05,.95,0,0,TAU);c.fill();c.rotate(p.a);
+    c.fillStyle='#101010';c.beginPath();c.arc(0,0,1.02,.5,TAU-.5);c.lineTo(1.45,0);c.closePath();c.fill();
+    c.fillStyle=p.cold?'#CFEBFF':COL[p.i][0];c.beginPath();c.arc(0,0,.86,.55,TAU-.55);c.lineTo(1.2,0);c.closePath();c.fill();
+    c.fillStyle='#101010';c.beginPath();c.arc(0,0,.6,0,TAU);c.fill();c.fillStyle=p.cold?'#7DB9E8':'#FFB52E';c.beginPath();c.arc(0,0,.48,0,TAU);c.fill();c.fillStyle='#FFF6DC';c.globalAlpha=.9;c.beginPath();c.arc(0,0,.24,0,TAU);c.fill();c.globalAlpha=1;
+    if(p.fast){c.strokeStyle='#FFD34D';c.lineWidth=.14;for(const y of[-.7,0,.7]){c.beginPath();c.moveTo(-1.5,y);c.lineTo(-2.5,y);c.stroke()}}
+    c.restore();
+    if(p.i>1&&!over){c.fillStyle='#F5F5F2';c.font='600 .95px Inter,sans-serif';c.textAlign='center';c.strokeStyle='#0f0f0f';c.lineWidth=.28;c.strokeText(NAMES[p.i],p.x,p.y-1.75);c.fillText(NAMES[p.i],p.x,p.y-1.75)}}
+  bits=bits.filter(b=>now-b.t<M.slow);for(const b of bits){const e=(now-b.t)/M.slow,d=b.v*e*(1-e*.5)*.6;c.globalAlpha=1-e;c.fillStyle=b.c;c.beginPath();c.arc(b.x+Math.cos(b.a)*d,b.y+Math.sin(b.a)*d,.24,0,TAU);c.fill()}c.globalAlpha=1;
+  pops=pops.filter(b=>now-b.t<1100);for(const b of pops){const e=now-b.t;c.globalAlpha=e<M.base?e/M.base:e>800?(1100-e)/M.slow:1;c.font='800 1.7px "Big Shoulders Display",sans-serif';c.textAlign='center';c.strokeStyle='#0f0f0f';c.lineWidth=.4;c.strokeText(b.s,b.x,b.y-2.2);c.fillStyle='#fff';c.fillText(b.s,b.x,b.y-2.2)}c.globalAlpha=1;
+  c.setTransform(P,0,0,P,0,0);
+  if(!over)minimap(c,now);
+  if(joy&&joy.on){c.strokeStyle='#ffffff30';c.lineWidth=2;c.beginPath();c.arc(joy.x,joy.y,44,0,TAU);c.stroke();c.fillStyle='#ffffff55';c.beginPath();c.arc(joy.x+joy.dx,joy.y+joy.dy,16,0,TAU);c.fill()}
+}
+function minimap(c,now){
+  const Z=Math.min(92,W*.24),x=W-Z-10,y=10;
+  if(now-miniT>250){miniT=now;const m=mini.getContext('2d'),d=m.createImageData(F.G,F.G);for(let k=0;k<S.own.length;k++){const v=S.own[k];if(v==F.WALL)continue;const h=v?COL[v][0]:'#3a3a3a';d.data[k*4]=parseInt(h.slice(1,3),16);d.data[k*4+1]=parseInt(h.slice(3,5),16);d.data[k*4+2]=parseInt(h.slice(5,7),16);d.data[k*4+3]=255}m.putImageData(d,0,0)}
+  c.fillStyle='#0a0a0ad0';c.beginPath();c.roundRect(x-5,y-5,Z+10,Z+10,10);c.fill();c.drawImage(mini,x,y,Z,Z);
+  for(const p of S.ps){if(p.dead)continue;c.fillStyle='#0f0f0f';c.beginPath();c.arc(x+p.x/F.W*Z,y+p.y/F.W*Z,p.i==1?4.5:3.2,0,TAU);c.fill();c.fillStyle=p.i==1?'#fff':COL[p.i][2];c.beginPath();c.arc(x+p.x/F.W*Z,y+p.y/F.W*Z,p.i==1?3:2,0,TAU);c.fill()}
+}
+
+// ---- one finger: drag from anywhere, the crucible goes that way ----
+const pos=e=>{const r=stage.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+stage.addEventListener('pointerdown',e=>{if(over||ov())return;try{stage.setPointerCapture(e.pointerId)}catch(x){}const[x,y]=pos(e);joy={id:e.pointerId,x,y,dx:0,dy:0,on:true};audio();e.preventDefault();stage.focus({preventScroll:true});wake()});
+stage.addEventListener('pointermove',e=>{
+  if(!joy||joy.id!=e.pointerId||over)return;const[x,y]=pos(e);let dx=x-joy.x,dy=y-joy.y;const d=Math.hypot(dx,dy);
+  if(d>44){joy.x=x-dx/d*44;joy.y=y-dy/d*44;dx=x-joy.x;dy=y-joy.y}
+  joy.dx=dx;joy.dy=dy;if(d>7){S.ps[0].ta=Math.atan2(dy,dx);begin()}wake();
+});
+const lift=e=>{if(joy&&joy.id==e.pointerId){joy=null;wake()}};
+stage.addEventListener('pointerup',lift);stage.addEventListener('pointercancel',lift);
+const K=e=>e.key.length==1?e.key.toLowerCase():e.key;
+addEventListener('keydown',e=>{if(document.body.dataset.view!='floor')return;if(e.key=='Escape'){$('ffSetOv').hidden=true;if($('ffEndOv').hidden)pause();return}if(ov())return;const k=K(e);if(/^Arrow/.test(k)||'wasd'.includes(k)){keys.add(k);e.preventDefault();wake()}});
+addEventListener('keyup',e=>keys.delete(K(e)));
+function pause(){if(!S||over)return;if(go){go=false;say('Dra for å fortsette.',1)}keys.clear();joy=null;wake()}
+
+// ---- cards ----
+function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
+$('ffEndLvl').oninput=()=>{$('ffLvlBox').classList.remove('rnd');ticks('ffEndLvl','ffEndTicks');buzz(4)};
+$('ffLvlBox').querySelector('[data-rnd]').onclick=()=>{$('ffLvlBox').classList.add('rnd');buzz(4)};
+$('ffNext').onclick=()=>{const l=$('ffLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('ffEndLvl').value;ls.set('forgefloor.lvl',l);fresh(l)};
+$('ffAgain').onclick=()=>fresh(S.lv,S.fl);
+$('ffSetBtn').onclick=()=>{pause();$('ffVib').checked=ls.get('forgeduko.vib','1')!=='0';$('ffLvlIn').value=S?S.lv:getLv();ticks('ffLvlIn','ffTicks');$('ffSetOv').hidden=false};
+$('ffLvlIn').oninput=()=>{ticks('ffLvlIn','ffTicks');buzz(4)};
+$('ffVib').onchange=()=>{const v=$('ffVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('ffSetDone').onclick=()=>{const l=+$('ffLvlIn').value;ls.set('forgefloor.lvl',l);$('ffSetOv').hidden=true;if(S&&l!=S.lv)fresh(l);else wake()};
+$('ffNewBtn').onclick=()=>{const l=+$('ffLvlIn').value;ls.set('forgefloor.lvl',l);fresh(l)};
+addEventListener('resize',()=>{if(document.body.dataset.view=='floor'&&S){resize();wake()}});
+document.addEventListener('visibilitychange',()=>{if(document.body.dataset.view!='floor')return;if(document.hidden)pause();else wake()});
+
+// ---- menu picture: a loop on its way home ----
+{const pic=$('picFloor');if(pic)pic.innerHTML='<svg viewBox="0 0 100 100" style="display:block;width:100%;height:100%"><rect width="100" height="100" fill="#1c1c1c"/><path d="M0 25H100M0 50H100M0 75H100M25 0V100M50 0V100M75 0V100" stroke="#2a2a2a"/><path d="M66 0H100V46C84 48 70 38 66 0Z" fill="#2b4c6e" transform="translate(0 3)"/><path d="M66 0H100V46C84 48 70 38 66 0Z" fill="#5C93CC"/><path d="M0 48C20 42 44 52 46 72C47 86 42 94 38 100H0Z" fill="#8a5c00" transform="translate(0 3)"/><path d="M0 48C20 42 44 52 46 72C47 86 42 94 38 100H0Z" fill="#F9A800"/><path d="M22 52C20 20 50 12 62 34C70 50 74 60 72 72" fill="none" stroke="#FFC94D" stroke-width="8" stroke-linecap="round"/><path d="M22 52C20 20 50 12 62 34C70 50 74 60 72 72" fill="none" stroke="#FFF6DC" stroke-width="3" stroke-linecap="round"/><circle cx="72" cy="74" r="11" fill="#101010"/><circle cx="72" cy="74" r="9" fill="#F9A800"/><circle cx="72" cy="74" r="5.500" fill="#101010"/><circle cx="72" cy="74" r="4" fill="#FFF6DC"/></svg>'}
+
+window.forgeFloor={
+  show(){requestAnimationFrame(()=>{if(!S||over)fresh();else{resize();wake()}})},
+  hide(){pause();if(over){S=null;over=0}$('ffSetOv').hidden=$('ffEndOv').hidden=true},
+  stat(){const w=Object.values(best).reduce((a,b)=>a+b.w,0);return w?`Seire: ${w}`:''},
+  _s:()=>S,
+};
+}
+</script>
+<script>
 // ---- ForgeWater: pour coloured water between tubes until each tube holds one colour (thread "Lag ForgeWater", 2026-12-18) ----
 // Rules: tap a tube, then tap where it should go. The top colour pours onto the same colour or into an empty tube,
 // as much as fits. Every round is generated and checked solvable by the solver below, which also gives the hint.
@@ -10014,7 +10449,7 @@ Historie|Hvor mange skorsteiner hadde Titanic?|4||histfakta|0|1|Bare tre av dem 
 Historie|Hvor mange livbåter hadde Titanic med?|20||histfakta|0|2|De hadde plass til 1 178. Det var over 2 200 om bord.|KTitanic;41.7;-49.9*50
 Historie|Hvor mange underverker hadde oldtiden?|7||histfakta|0|1|Pyramidene i Giza, de hengende hagene, Artemistempelet, Zevs-statuen, mausoleet i Halikarnassos, Kolossen på Rhodos og fyret i Alexandria.|
 Historie|Hvor mange av oldtidens sju underverker står fortsatt?|1||histfakta|0|2|Keopspyramiden i Giza. Den er også den eldste av de sju.|
-Historie|Hvilket nummer hadde den siste norske kongen som het Haakon?|7||histfakta|0|1|Haakon 7. var konge fra 1905 til 1957. Kronprins Haakon blir Haakon 8.|
+Historie|Hvilket nummer har kong Haakon, som ble konge i 2026?|8||histfakta|0|1|Han ble konge da kong Harald døde 28. august 2026. Haakon 7. var oldefaren hans.|
 Historie|Hvor mange franske konger het Ludvig etter nummeret på den siste?|18||histfakta|0|3|Ludvig 18. var konge fra 1814. Ludvig 17. var et barn og styrte aldri.|
 Historie|Hvor mange paver har tatt navnet Johannes ifølge nummeret til den siste?|23||histfakta|0|2|Johannes 23. var pave fra 1958 til 1963. Nummeret 20 ble hoppet over ved en feil.|
 Historie|Hvor mange teser hengte Luther opp?|95||histfakta|0|1|Tesene var mot avlatshandelen og kom 31. oktober 1517 i Wittenberg.|
@@ -10078,6 +10513,7 @@ Historie|Når fikk Abiy Ahmed Nobels fredspris? Svar med de to siste sifrene.|19
 Historie|Når fikk Verdens matvareprogram Nobels fredspris? Svar med de to siste sifrene.|20|2020.|fredspris|1|2||YVerdens matvareprogram
 Historie|Når fikk Narges Mohammadi Nobels fredspris? Svar med de to siste sifrene.|23|2023.|fredspris|1|2||YNarges Mohammadi
 Historie|Når fikk Nihon Hidankyo Nobels fredspris? Svar med de to siste sifrene.|24|2024.|fredspris|1|2||YNihon Hidankyo
+Historie|Når fikk María Corina Machado Nobels fredspris? Svar med de to siste sifrene.|25|2025.|fredspris|1|2||YMaría Corina Machado
 Hverdag|Hvor mange centimeter bredt er et A4-ark?|21||hverdag|0|1|A4 er 21 · 29,7 centimeter. Seksten slike ark er én kvadratmeter.|
 Hverdag|Hvor mange centimeter langt er et A4-ark, avrundet?|30|29,7 cm.|hverdag|0|1|A4 er 21 · 29,7 centimeter. Et A4-ark brettet på midten er et A5.|
 Hverdag|Hvor mange karat har rent gull?|24||hverdag|0|1|Karat er andelen gull i 24-deler.|
@@ -10199,6 +10635,7 @@ Kjente personer|Hvor gammel ble Einar Gerhardsen?|90|1897 til 1987.|alder|0|2|F�
 Kjente personer|Hvor gammel ble Trygve Lie?|72|1896 til 1968.|alder|0|2|Født 16. juli 1896, død 30. desember 1968. 1968 − 1896 = 72.|L1896;1968
 Kjente personer|Hvor gammel ble Haakon 7.?|85|1872 til 1957.|alder|0|2|Født 3. august 1872, død 21. september 1957. 1957 − 1872 = 85.|L1872;1957
 Kjente personer|Hvor gammel ble Olav 5.?|87|1903 til 1991.|alder|0|2|Født 2. juli 1903, død 17. januar 1991. Bursdagen var ennå ikke passert det året: 1991 − 1903 − 1 = 87.|L1903;1991
+Kjente personer|Hvor gammel ble kong Harald?|89|1937 til 2026.|alder|0|2|Født 21. februar 1937, død 28. august 2026. 2026 − 1937 = 89.|L1937;2026
 Kjente personer|Hvor gammel ble Dronning Maud?|68|1869 til 1938.|alder|0|2|Født 26. november 1869, død 20. november 1938. Bursdagen var ennå ikke passert det året: 1938 − 1869 − 1 = 68.|L1869;1938
 Kjente personer|Hvor gammel ble Kronprinsesse Märtha?|53|1901 til 1954.|alder|0|2|Født 28. mars 1901, død 5. april 1954. 1954 − 1901 = 53.|L1901;1954
 Kjente personer|Hvor gammel ble Sonja Henie?|57|1912 til 1969.|alder|0|2|Født 8. april 1912, død 12. oktober 1969. 1969 − 1912 = 57.|L1912;1969
@@ -10399,6 +10836,7 @@ Kjente personer|Hvor gammel var Erna Solberg da hun ble statsminister?|52|I 2013
 Kjente personer|Hvor gammel var Jonas Gahr Støre da han ble statsminister?|61|I 2021.|innsatt|0|2|Født 25. august 1960. Ble statsminister 14. oktober 2021. 2021 − 1960 = 61.|L1960;2021
 Kjente personer|Hvor gammel var Haakon 7. da han ble konge i Norge?|33|I 1905.|innsatt|0|2|Født 3. august 1872. Ble konge i Norge 18. november 1905. 1905 − 1872 = 33.|L1872;1905
 Kjente personer|Hvor gammel var Olav 5. da han ble konge i Norge?|54|I 1957.|innsatt|0|2|Født 2. juli 1903. Ble konge i Norge 21. september 1957. 1957 − 1903 = 54.|L1903;1957
+Kjente personer|Hvor gammel var Haakon 8. da han ble konge i Norge?|53|I 2026.|innsatt|0|2|Født 20. juli 1973. Ble konge i Norge 28. august 2026. 2026 − 1973 = 53.|L1973;2026
 Kjente personer|Hvor gammel var Dronning Elizabeth 2. da hun ble dronning?|25|I 1952.|innsatt|0|2|Født 21. april 1926. Ble dronning 6. februar 1952. Bursdagen var ennå ikke passert det året: 1952 − 1926 − 1 = 25.|L1926;1952
 Kjente personer|Hvor gammel var Charles 3. da han ble konge?|73|I 2022.|innsatt|0|2|Født 14. november 1948. Ble konge 8. september 2022. Bursdagen var ennå ikke passert det året: 2022 − 1948 − 1 = 73.|L1948;2022
 Kjente personer|Hvor gammel var Dronning Victoria da hun ble dronning?|18|I 1837.|innsatt|0|2|Født 24. mai 1819. Ble dronning 20. juni 1837. 1837 − 1819 = 18.|L1819;1837
@@ -10694,6 +11132,7 @@ Kultur og spill|Når fikk Bob Dylan Nobelprisen i litteratur? Svar med de to sis
 Kultur og spill|Når fikk Kazuo Ishiguro Nobelprisen i litteratur? Svar med de to siste sifrene.|17|2017.|litpris|1|3||YKazuo Ishiguro
 Kultur og spill|Når fikk Jon Fosse Nobelprisen i litteratur? Svar med de to siste sifrene.|23|2023.|litpris|1|3||YJon Fosse
 Kultur og spill|Når fikk Han Kang Nobelprisen i litteratur? Svar med de to siste sifrene.|24|2024.|litpris|1|3||YHan Kang
+Kultur og spill|Når fikk László Krasznahorkai Nobelprisen i litteratur? Svar med de to siste sifrene.|25|2025.|litpris|1|3||YLászló Krasznahorkai
 Mat og drikke|Omtrent hvor mange prosent av en agurk er vann?|98||matvann|0|2|100 gram har rundt 98 gram vann. De andre 2 er mest karbohydrater og fiber.|P
 Mat og drikke|Omtrent hvor mange prosent av en vannmelon er vann?|91||matvann|0|2|100 gram har rundt 91 gram vann. De andre 9 er mest karbohydrater og fiber.|P
 Mat og drikke|Omtrent hvor mange prosent av en rå potet er vann?|81||matvann|0|2|100 gram har rundt 81 gram vann. De andre 19 er mest karbohydrater og fiber.|P
@@ -10956,6 +11395,8 @@ Musikk|Når vant Måneskin med «Zitti e buoni» Eurovision? Svar med de to sist
 Musikk|Når vant Kalush Orchestra med «Stefania» Eurovision? Svar med de to siste sifrene.|22|2022.|esc|1|1||YKalush Orchestra med «Stefania»
 Musikk|Når vant Loreen med «Tattoo» Eurovision? Svar med de to siste sifrene.|23|2023.|esc|1|1||YLoreen med «Tattoo»
 Musikk|Når vant Nemo med «The Code» Eurovision? Svar med de to siste sifrene.|24|2024.|esc|1|1||YNemo med «The Code»
+Musikk|Når vant JJ med «Wasted Love» Eurovision? Svar med de to siste sifrene.|25|2025.|esc|1|1||YJJ med «Wasted Love»
+Musikk|Når vant Dara med «Bangaranga» Eurovision? Svar med de to siste sifrene.|26|2026.|esc|1|1||YDara med «Bangaranga»
 Naturvitenskap|Hvor mange prosent av lufta er nitrogen?|78||vitenskap|0|1|78 prosent nitrogen, 21 oksygen og knapt 1 argon. Karbondioksid er rundt 0,04.|P
 Naturvitenskap|Hvor mange prosent av lufta er oksygen?|21||vitenskap|0|1|78 prosent nitrogen, 21 oksygen og knapt 1 argon.|P
 Naturvitenskap|Omtrent hvor mange prosent av jordas overflate er dekket av vann?|71||vitenskap|0|1|Stillehavet alene er nesten halvparten av det.|P
@@ -11106,7 +11547,7 @@ Norge|Hvor mange OL-medaljer vant Marit Bjørgen?|15||norgefakta|0|2|8 gull, 4 s
 Norge|Hvor mange OL-gull vant Ole Einar Bjørndalen?|8||norgefakta|0|2|I Salt Lake City i 2002 vant han alle de fire øvelsene han kunne vinne.|
 Norge|Hvor mange medaljer vant Norge i vinter-OL på Lillehammer?|26||norgefakta|0|2|10 gull, 11 sølv og 5 bronse: 10 + 11 + 5 = 26.|
 Norge|Hvor mange medaljer vant Norge i vinter-OL i 2018?|39||norgefakta|0|2|14 gull, 14 sølv og 11 bronse: 14 + 14 + 11 = 39.|
-Norge|Hvor mange gull vant Norge i vinter-OL i 2022?|16||norgefakta|0|2|16 gull, 8 sølv og 13 bronse. 16 var rekord i ett vinter-OL.|
+Norge|Hvor mange gull vant Norge i vinter-OL i 2022?|16||norgefakta|0|2|16 gull, 8 sølv og 13 bronse. Det var rekord til Norge tok 18 gull i 2026.|
 Norge|Hvor gammel var kong Harald da han ble konge i januar 1991?|53|Han fylte 54 måneden etter.|norgefakta|0|2|Født 21. februar 1937. Han ble konge 17. januar 1991.|
 Norge|Hvor mange fylker hadde Norge fra 2020 til 2023?|11||norgefakta|0|2|19 fylker ble først 18 i 2018, så 11 i 2020 og 15 i 2024.|
 Norge|Hvor mange fylker hadde Norge før 2018?|19||norgefakta|0|1|I 2018 ble Nord-Trøndelag og Sør-Trøndelag slått sammen til Trøndelag.|
@@ -11154,6 +11595,9 @@ Norge|Hvor mange år var Gro Harlem Brundtland statsminister til sammen, avrunde
 Norge|Hvor mange hele år satt Haakon 7. som konge?|51||norgefakta|0|2|November 1905 til september 1957. Ingen norsk konge har sittet lenger i nyere tid.|
 Norge|Hvor mange år satt Olav 5. som konge?|33||norgefakta|0|2|September 1957 til januar 1991: 33 år.|
 Norge|Hvor mange medaljer vant Norge i vinter-OL i 2022?|37||norgefakta|0|2|16 gull, 8 sølv og 13 bronse: 16 + 8 + 13 = 37.|
+Norge|Hvor mange medaljer vant Norge i vinter-OL i 2026?|41||norgefakta|0|2|Flere enn noe land har tatt i ett vinter-OL før. 18 av dem var gull.|
+Norge|Hvor mange gull vant Norge i vinter-OL i 2026?|18||norgefakta|0|2|Rekord for ett land i ett vinter-OL. Den gamle var 16, også norsk, fra 2022.|
+Norge|Hvor mange OL-gull hadde Johannes Høsflot Klæbo etter vinter-OL i 2026?|11||norgefakta|0|2|Seks av dem kom i 2026. Ingen annen vinterolympier har så mange.|
 Norge|Hvor mange gull vant Norge i vinter-OL i 2018?|14||norgefakta|0|2|14 gull, 14 sølv og 11 bronse: 39 medaljer i alt.|
 Norge|Hvor mange gull vant Norge i vinter-OL på Lillehammer?|10||norgefakta|0|2|10 gull, 11 sølv og 5 bronse: 26 medaljer i alt.|
 Norge|Hvor mange gull vant Bjørn Dæhlie i OL?|8||norgefakta|0|2|3 i Albertville i 1992, 2 på Lillehammer i 1994 og 3 i Nagano i 1998: 3 + 2 + 3 = 8.|
@@ -11257,7 +11701,7 @@ Sport|Hvor mange lag var med i fotball-VM for menn i 2026?|48||sport|0|2|Det var
 Sport|Hvor mange OL-gull vant svømmeren Michael Phelps?|23||sport|0|2|Han vant også 3 sølv og 2 bronse. Ingen har flere OL-gull.|
 Sport|Hvor mange etapper har Tour de France for menn vanligvis?|21||sport|0|1|Fordelt på 23 dager med to hviledager.|
 Sport|Hvor mange seriemål scoret Erling Braut Haaland i Premier League-sesongen 2022/23?|36||sport|0|2|Det er rekord for én sesong. Den gamle var 34.|
-Sport|Hva er Karsten Warholms verdensrekord på 400 meter hekk fra OL i Tokyo, i sekunder og avrundet?|46|45,94 sekunder.|sport|0|2|Han slo sin egen rekord med 0,76 sekunder.|
+Sport|Hvor mange sekunder brukte Karsten Warholm på 400 meter hekk da han vant OL-gull i Tokyo, avrundet?|46|45,94 sekunder.|sport|0|2|45,94 sekunder. Det var verdensrekord til Alison dos Santos løp på 45,80 i 2026.|
 Sport|Hvor mange ganger hadde Brasil vunnet fotball-VM for menn til og med 2022?|5||sport|0|1|1958, 1962, 1970, 1994 og 2002.|
 Sport|Omtrent hvor mange kilometer i timen var Usain Bolts toppfart da han satte verdensrekord på 100 meter?|45||sport|0|2|44,7 kilometer i timen, mellom 60 og 80 meter i Berlin i 2009. Snittet over hele løpet var 37,6.|
 Sport|Hvor mange minutter varer en vanlig fotballkamp uten tillegg?|90||sport|0|1|To omganger på 45 minutter: 2 · 45 = 90.|
@@ -11375,8 +11819,10 @@ Sport|Hvor mange landslagsmål scoret Jørgen Juve?|33||sport|0|3|Juve satte rek
 Sport|Hvor mange landslagsmål scoret Ole Gunnar Solskjær?|23||sport|0|3|Solskjær spilte 67 landskamper fra 1995 til 2007.|
 Sport|Hvor mange landslagsmål scoret Tore André Flo?|23||sport|0|3|Flo spilte 76 landskamper og scoret mot Brasil i 1998.|
 Sport|Hvor mange landskamper spilte Ole Gunnar Solskjær?|67||sport|0|3|Han scoret 23 mål i dem.|
-Sport|Hvor mange mål scoret Just Fontaine i fotball-VM i 1958?|13||sport|0|3|Han scoret dem på seks kamper for Frankrike. Ingen har vært nær i ett VM siden.|
-Sport|Hvor mange mål scoret Miroslav Klose til sammen i fotball-VM?|16||sport|0|3|Fem i 2002, fem i 2006, fire i 2010 og to i 2014: 5 + 5 + 4 + 2 = 16.|
+Sport|Hvor mange mål scoret Just Fontaine i fotball-VM i 1958?|13||sport|0|3|Han scoret dem på seks kamper for Frankrike. Det er fortsatt rekord i ett VM.|
+Sport|Hvor mange mål scoret Miroslav Klose til sammen i fotball-VM?|16||sport|0|3|Fem i 2002, fem i 2006, fire i 2010 og to i 2014: 5 + 5 + 4 + 2 = 16. Det var rekord til 2026.|
+Sport|Hvor mange mål hadde Kylian Mbappé scoret i fotball-VM etter mesterskapet i 2026?|22||sport|0|2|12 før mesterskapet og 10 i 2026: 12 + 10 = 22. Det er rekord.|
+Sport|Hvor mange mål hadde Lionel Messi scoret i fotball-VM etter mesterskapet i 2026?|21||sport|0|2|13 før mesterskapet og 8 i 2026: 13 + 8 = 21. Bare Mbappé har flere.|
 Sport|Hvor mange landslagsmål scoret Diego Maradona for Argentina?|34||sport|0|3|Han spilte 91 landskamper.|
 Sport|Hvor mange landslagsmål scoret Pelé for Brasil?|77||sport|0|3|77 mål på 92 kamper. Neymar passerte ham i 2023.|
 Sport|Hvor mange landslagsmål scoret Zlatan Ibrahimović for Sverige?|62||sport|0|3|62 mål på 122 kamper, rekord for Sverige.|
@@ -11430,6 +11876,7 @@ Sport|Når var det vinter-OL i Vancouver? Svar med de to siste sifrene.|10|2010.
 Sport|Når var det vinter-OL i Sotsji? Svar med de to siste sifrene.|14|2014.|olvinter|1|1||YSotsji
 Sport|Når var det vinter-OL i Pyeongchang? Svar med de to siste sifrene.|18|2018.|olvinter|1|1||YPyeongchang
 Sport|Når var det vinter-OL i Beijing? Svar med de to siste sifrene.|22|2022.|olvinter|1|1||YBeijing
+Sport|Når var det vinter-OL i Milano og Cortina d'Ampezzo? Svar med de to siste sifrene.|26|2026.|olvinter|1|1||YMilano og Cortina d'Ampezzo
 Sport|Når ble fotball-VM for menn spilt i Uruguay? Svar med de to siste sifrene.|30|1930.|fotballvm|1|2||YUruguay
 Sport|Når ble fotball-VM for menn spilt i Sveits? Svar med de to siste sifrene.|54|1954.|fotballvm|1|2||YSveits
 Sport|Når ble fotball-VM for menn spilt i Sverige? Svar med de to siste sifrene.|58|1958.|fotballvm|1|2||YSverige
@@ -11442,6 +11889,7 @@ Sport|Når ble fotball-VM for menn spilt i Sør-Korea og Japan? Svar med de to s
 Sport|Når ble fotball-VM for menn spilt i Sør-Afrika? Svar med de to siste sifrene.|10|2010.|fotballvm|1|1||YSør-Afrika
 Sport|Når ble fotball-VM for menn spilt i Russland? Svar med de to siste sifrene.|18|2018.|fotballvm|1|1||YRussland
 Sport|Når ble fotball-VM for menn spilt i Qatar? Svar med de to siste sifrene.|22|2022.|fotballvm|1|1||YQatar
+Sport|Når ble fotball-VM for menn spilt i USA, Canada og Mexico? Svar med de to siste sifrene.|26|2026.|fotballvm|1|1||YUSA, Canada og Mexico
 Sport|Når ble fotballklubben Brann stiftet? Svar med de to siste sifrene.|8|1908.|klubb|1|3||YBrann
 Sport|Når ble fotballklubben Rosenborg stiftet? Svar med de to siste sifrene.|17|1917.|klubb|1|3||YRosenborg
 Sport|Når ble fotballklubben Vålerenga stiftet? Svar med de to siste sifrene.|13|1913.|klubb|1|3||YVålerenga
@@ -12077,7 +12525,7 @@ Verden|Omtrent hvor mange grader nord for ekvator ligger Oslo?|60||breddegrad|0|
 Verden|Omtrent hvor mange grader nord for ekvator ligger Stockholm?|59||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 59 · 111 = 6 500 kilometer fra ekvator.|BStockholm;59.3;18.1
 Verden|Omtrent hvor mange grader nord for ekvator ligger København?|56||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 56 · 111 = 6 200 kilometer fra ekvator.|BKøbenhavn;55.7;12.6
 Verden|Omtrent hvor mange grader nord for ekvator ligger Reykjavik?|64||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 64 · 111 = 7 100 kilometer fra ekvator.|BReykjavik;64.1;-21.9
-Verden|Omtrent hvor mange grader nord for ekvator ligger London?|51||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 51 · 111 = 5 700 kilometer fra ekvator.|BLondon;51.5;-0.1
+Verden|Omtrent hvor mange grader nord for ekvator ligger London?|52||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 52 · 111 = 5 800 kilometer fra ekvator.|BLondon;51.5;-0.1
 Verden|Omtrent hvor mange grader nord for ekvator ligger Paris?|49||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 49 · 111 = 5 400 kilometer fra ekvator.|BParis;48.9;2.4
 Verden|Omtrent hvor mange grader nord for ekvator ligger Berlin?|53||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 53 · 111 = 5 900 kilometer fra ekvator.|BBerlin;52.5;13.4
 Verden|Omtrent hvor mange grader nord for ekvator ligger Roma?|42||breddegrad|0|2|Fra ekvator til polen er det 90 grader, og hver grad er rundt 111 kilometer: 42 · 111 = 4 700 kilometer fra ekvator.|BRoma;41.9;12.5
@@ -12205,7 +12653,7 @@ Verden|Når ble Sveits med i FN? Svar med de to siste sifrene.|2|2002.|eunato|1|
 Årstall|Når vant Bobbysocks Eurovision? Svar med de to siste sifrene.|85|1985.|aarstall|1|3||Y
 Årstall|Når vant ABBA Eurovision med «Waterloo»? Svar med de to siste sifrene.|74|1974.|aarstall|1|3||Y
 Årstall|Når ble Olav 5. konge? Svar med de to siste sifrene.|57|1957.|aarstall|1|3||Y
-Årstall|Når slo Norge Brasil i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.|aarstall|1|2||Y
+Årstall|Når slo Norge Brasil i Marseille i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.|aarstall|1|2||Y
 Årstall|Når erklærte USA seg uavhengig? Svar med de to siste sifrene.|76|1776.|aarstall|1|3||Y
 Årstall|Når kom Columbus til Amerika? Svar med de to siste sifrene.|92|1492.|aarstall|1|3||Y
 Årstall|Når sto Eiffeltårnet ferdig? Svar med de to siste sifrene.|89|1889.|aarstall|1|3||Y
@@ -12620,6 +13068,7 @@ VIEWS['#forge-willy']='willy';HASH.willy='#forge-willy';
 VIEWS['#forge-slide']='slide';HASH.slide='#forge-slide';
 VIEWS['#forge-100']='hundre';HASH.hundre='#forge-100';
 VIEWS['#forge-hammer']='hammer';HASH.hammer='#forge-hammer';
+VIEWS['#forge-floor']='floor';HASH.floor='#forge-floor';
 VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
@@ -12646,6 +13095,7 @@ function show(v){
   if(was=='slide'&&v!='slide')window.forgeSlide?.hide();
   if(was=='hundre'&&v!='hundre')window.forge100?.hide();
   if(was=='hammer'&&v!='hammer')window.forgeHammer?.hide();
+  if(was=='floor'&&v!='floor')window.forgeFloor?.hide();
   if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
@@ -12669,6 +13119,7 @@ function show(v){
   if(v=='slide')window.forgeSlide?.show();
   if(v=='hundre')window.forge100?.show();
   if(v=='hammer')window.forgeHammer?.show();
+  if(v=='floor')window.forgeFloor?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
   window.forgeHelp?.first(v);
@@ -12710,6 +13161,7 @@ function stats(){
   if($('stSlide'))$('stSlide').textContent=window.forgeSlide?.stat()||'';
   if($('stHundre'))$('stHundre').textContent=window.forge100?.stat()||'';
   if($('stHammer'))$('stHammer').textContent=window.forgeHammer?.stat()||'';
+  if($('stFloor'))$('stFloor').textContent=window.forgeFloor?.stat()||'';
   if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
@@ -12720,7 +13172,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='hammer'||s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='floor'||s=='hammer'||s=='water'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
