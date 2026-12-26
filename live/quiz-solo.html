@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;border:0;border-radius:14px;background:var(--p
 const $ = s => document.querySelector(s), M = $('#m'), K = 'forgequiz.v1', L = Lyd('forge.live.lyd'), STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="På rad"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
 const D = { sett: {}, best: {}, tv: [], ...les(K, {}) }, KATS = [...new Set(QBANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), TID = [[10, '10'], [20, '20'], [30, '30'], [0, 'Uten tid']];
 D.o = { n: 10, t: 20, lvl: 'mix', off: [], ...D.o }; const gem = () => lagre(K, D);
-let G = D.runde || null, side = 'hjem', fraTid = 0, tikk = 0, visFra = 0, visTid = 0, laas = 0; // fraTid = når klokka gikk sist, 0 når den står
+let G = D.runde || null, side = 'hjem', fraTid = 0, visFra = 0, visTid = 0, laas = 0; // fraTid = når klokka gikk sist, 0 når den står
 const q = () => G.qs[G.i], sum = () => G.pt.reduce((a, b) => a + b, 0), lese = () => 900 + q().q.length * 45; // tid til å lese før klokka går
 const gatt = () => G.ms + (fraTid ? Date.now() - fraTid : 0), brukt = () => Math.max(0, gatt() - lese());
 const LG = Logg('forgequiz.logg');
@@ -61,10 +61,10 @@ async function start() { if (start.i) return;
   const o = D.o, vent = setTimeout(() => side === 'hjem' || side === 'slutt' ? vis('henter', `<div class="midt">${SMIE.laster('Henter bildene')}</div>`) : 0, 250); start.i = true; const qs = await medBilder(h => trekk(o, h), 3000); start.i = false; clearTimeout(vent); if (!qs.length) return hjem(); if (G) loggfor(); qs[qs.length - 1].dob = true;
   G = D.runde = { o: { ...o, off: [...o.off] }, qs, i: 0, sv: [], pt: [], rk: 0, ms: 0 }; vakt(); sporr();
 }
-const musikk = () => L.musikk(q().dob ? 'finale' : G.i % 2 ? 'spill2' : 'spill', () => G?.o.t ? Math.min(1, brukt() / G.o.t / 1000) : .2);
+const musikk = () => L.musikk(q().dob ? 'finale' : G.i % 2 ? 'spill2' : 'spill', () => G?.o.t ? Math.min(1, brukt() / G.o.t / 1000) : .2, () => side === 'spor' && G?.o.t && fraTid ? G.o.t - brukt() / 1000 : null);
 const topp = () => `<div class="pip" role="img" aria-label="Spørsmål ${G.i + 1} av ${G.qs.length}">${G.qs.map((x, i) => `<i class="${G.sv[i] !== undefined ? G.sv[i] === x.r ? 'r' : 'f' : i === G.i ? 'n' : ''}"></i>`).join('')}</div><div class="topp"><span class="kt">${G.sv[G.i] !== undefined && fotograf(q()) || esc(q().c)}</span><span>${fmt(sum())} poeng</span></div>${q().im ? foto(q()) : q().fl ? FLAGG(q().fl) : ''}<div class="q">${esc(q().q)}</div>`;
 function sporr() {
-  D.sett[q().id] = Date.now(); gem(); fraTid = Date.now(); tikk = 0; musikk();
+  D.sett[q().id] = Date.now(); gem(); fraTid = Date.now(); musikk();
   vis('spor', `${topp()}${G.o.t ? '<div class="ur"><i id="ub"></i></div>' : ''}<div class="vlg inn">${q().valg.map((t, i) => `<button type="button" class="v v${i}" data-n="${i}">${SMIE.ikon(i)}<b>${BOK[i]}</b><span>${esc(t)}</span></button>`).join('')}</div>
 <div class="svar" role="status"><div class="info">${q().dob ? 'Siste spørsmål teller dobbelt' : G.rk > 1 ? `${STJ} ${G.rk} rette på rad` : ''}</div></div>`); klokke();
 }
@@ -98,7 +98,7 @@ function fortsett() { vakt(); if (G.sv[G.i] !== undefined) fasit(0); else sporr(
 function klokke() {
   if (side === 'svar') { const g = (Date.now() - visFra) / visTid, u = $('#vb'); if (u) u.style.transform = `scaleX(${Math.min(1, g)})`; if (g >= 1) neste(); return }
   if (side !== 'spor' || !G.o.t || !fraTid) return; const igjen = 1 - brukt() / G.o.t / 1000, u = $('#ub'); if (u) u.style.transform = `scaleX(${Math.max(0, igjen)})`;
-  const s = Math.ceil(igjen * G.o.t); if (s <= 3 && s > 0 && s !== tikk) { tikk = s; L.fx('tikk') } if (igjen <= 0) svar(-1);
+  L.nedtell(igjen * G.o.t, 3); if (igjen <= 0) svar(-1);
 }
 setInterval(klokke, 100);
 const lydknapp = () => { const b = $('#lyd'); b.innerHTML = HOYT(!L.paa); b.setAttribute('aria-label', L.paa ? 'Slå av lyden' : 'Slå på lyden'); b.setAttribute('aria-pressed', L.paa) };
