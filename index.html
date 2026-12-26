@@ -11807,7 +11807,7 @@ favs.className='tiles favs';
 all.before(hFav,favs,hAll);
 const lives=[...all.querySelectorAll(':scope>.tile[data-live]')];
 if(lives.length){
-  const h=document.createElement('h3'),box=document.createElement('div');h.className='tilehd';h.textContent='Spill sammen';box.className='tiles lives';hFav.before(h,box);
+  const h=document.createElement('h3'),box=document.createElement('div');h.className='tilehd';h.textContent='Spill sammen';box.className='tiles felles';hFav.before(h,box);
   for(const t of lives){box.appendChild(t);const r=document.createElement('div');r.className='livevalg';
     r.innerHTML='<button type="button">På én mobil</button>';
     addEventListener('DOMContentLoaded',()=>{if(window.FORGE_LIVE?.apiKey)r.insertAdjacentHTML('afterbegin','<button type="button" data-tv>På TV, alle svarer på egen mobil</button>')}); // live/config.js er lastet da
