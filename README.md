@@ -33,7 +33,7 @@ Tester: `enspiller`, `dag`, `kopi` og `forside`.
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
 
-`live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
+`live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeIQ, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
 **Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
 
@@ -94,6 +94,17 @@ Quiz for barn på tre nivåer: 5–6, 7–8 og 9–10 år. `live/junior.html` er
 Spørsmålene ligger i `tools/junior/sporsmal.txt` og bildene i `tools/junior/bilder.txt`. `python3 tools/junior/bygg.py` kontrollerer dem og skriver `live/juniorbank.js`; med mappen til Fluent-bildene som argument lages også `live/junior.webp`. Den må lages på nytt når `bilder.txt` endres. Omtrent fire av ti spørsmål lages underveis i `LAG` i `live/juniorvalg.js` (tell, finn, regn, klokka, flagg). Bildene er Fluent Emoji fra Microsoft (MIT, `tools/junior/LISENS.txt`).
 
 Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og mangler der det ikke finnes en norsk stemme. Knappen skjules da. Tester: `junior` og `junior-tv`.
+
+## ForgeIQ på TV
+
+`live/iqtest-tv.html` er skjermen og `live/iqtest.html` er mobilen (`s.spill = 'iqtest'`). Alle starter på IQ 100. Oppgavene deler 40 poeng etter vanskelighet, så alt riktig gir 140 og alt feil 60, og raskt og riktig gir opptil 20 prosent mer (`IQ.endring`). Det er en lek og ingen ekte IQ-test, og det står på sluttskjermen.
+
+- `live/iqlag.js` lager oppgavene mens spillet går (`TYPER`, én funksjon per slag og nivå) og tegner figurene. Figurene sendes som små data, ikke som SVG, og mobilen tegner bare de slagene `svarfigur` kjenner.
+- `live/iqbank.js` har logikkoppgavene og lurespørsmålene: `d` del, `l` nivå 1–3, `q`, `r` rett, `w` tre gale, `e` forklaring. Brukte spørsmål føres i den felles lista (`live/brukt.js`).
+- `live/iqfelles.js` har valgene. Svarene går i tallet `a.v` også for rutenett og tall (`IQ.pakk` og `IQ.pakkUt`), så databasereglene er de samme som i de andre spillene.
+- Bildene på hukommelsesbrettet er de samme som i ForgeJunior.
+
+Tester: `iq-oppgaver` (lager tusenvis og sjekker at nøyaktig ett svar er riktig), `iq-spill` (en hel runde) og `iq-plass` (alt får plass, også med 24 spillere).
 
 ## ForgeRumble på TV
 
