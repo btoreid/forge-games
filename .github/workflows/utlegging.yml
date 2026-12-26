@@ -1,0 +1,21 @@
+# Legger hovedgrenen ut på https://forge-games-live.web.app/. Ingen lagret nøkkel: tilgangen er satt opp med tools/live/utlegging.sh.
+name: Legg ut
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency: utlegging
+jobs:
+  hosting:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: google-github-actions/auth@v3
+        with:
+          workload_identity_provider: projects/988437397974/locations/global/workloadIdentityPools/github/providers/repo-1498427619
+          service_account: github-utlegging@forge-games-live.iam.gserviceaccount.com
+      - run: npx --yes firebase-tools@15 deploy --only hosting --project forge-games-live --non-interactive
