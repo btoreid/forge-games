@@ -102,7 +102,7 @@ const valgt = i => `${S.vb ? '' : SMIE.ikon(i)}<b>${BOK[i]}</b>${S.vb ? `<i clas
 /* Hvordan poengene er satt sammen, og når du svarte */
 const forklar = (p, ja) => {
   const l = ja ? [[S.x2 ? 'Riktig svar, dobbelt' : 'Riktig svar', p.p - p.b - p.ib - p.tb], ...(S.opt.fart && p.ms >= 0 ? [['Tidsbonus', p.tb]] : []), ...(p.b ? [[`${STJ} ${p.rk} rette på rad`, p.b]] : []), ...(p.ib ? [[`${GLOD} Tar igjen de andre`, p.ib]] : [])] : [], n = Object.values(S.pl).filter(x => x.nr).length;
-  return `${l.length > 1 ? `<div class="pf">${l.map(([t, v]) => `<div><span>${t}</span><b>+${v}</b></div>`).join('')}</div>` : ''}${p.nr ? `<p class="mute">Du svarte ${n > 1 ? `som nummer ${p.nr} av ${n}, ` : ''}etter ${sekunder(p.ms)}</p>` : ''}`;
+  return `${l.length > 1 ? `<div class="pf">${l.map(([t, v]) => `<div><span>${t}</span><b>+${v}</b></div>`).join('')}</div>` : ''}${p.nr ? `<p class="mute">Du svarte ${n > 1 ? `som nummer ${p.nr} av ${n}, ` : ''}etter ${sekunder(p.ms)}</p>` : ''}${!ja && p.v < 0 && p.rk > 1 && S.opt.rekke ? `<p class="mute">Du beholder ${p.rk} rette på rad.</p>` : ''}`;
 };
 function sporsmal() {
   const p = jeg(), ferdig = har(), mitt = sendt ?? rs[S.k]; M.dataset.d = dkey();
@@ -158,6 +158,10 @@ M.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.hv) { ny0 = d.hv; return overlat() } if (d.til) { by0 = d.til; M.querySelectorAll('.go').forEach(x => delete x.dataset.venter); return spillvalg() }
   if (d.bytt) { b.disabled = true; d.venter = 1; b.textContent = 'Bytter spill …'; setTimeout(() => { if (!b.isConnected) return; delete d.venter; spillvalg(); beskjed('Fikk ikke byttet spill. Sjekk at TV-en har nett, og prøv igjen.') }, 12000); return kmd('bytt', d.bytt) } if (d.n) return svar(+d.n); if (d.c) { const p = b.closest('[data-sp]'); p.dataset.ny = d.c; p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return } if ('stryk' in d) return b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
   if (d.k === 'lyd') { S.lyd = d.v === '1'; b.setAttribute('aria-pressed', S.lyd); kmd('lyd', d.v); d.v = S.lyd ? 0 : 1; return }
+  if (S?.ph === 'ask' && !S.intro && (d.k === 'next' || d.k === 'hopp')) { // under et spørsmål må det bekreftes, for «Neste spørsmål» sto nettopp på samme sted
+    const v = naa(), P = () => Object.values(S.pl), svart = () => [P().filter(p => p.d).length, P().length], gjelder = () => S && sjef() && naa() === v, send = () => kmd(d.k, v), [a, n] = svart();
+    if (d.k === 'hopp') return MENY.sikkerHopp(gjelder, send); if (a < n) return MENY.sikkerSvar(svart, 'Den som ikke har svart, beholder rekken sin.', gjelder, send);
+  }
   if (d.k) { if (d.k === 'slutt' && !d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å avslutte'; return } b.disabled = true; setTimeout(() => b.disabled = false, 1500); if (d.k === 'slutt') pane = ''; kmd(d.k, d.k === 'next' || d.k === 'hopp' ? naa() : d.v) }
   else if (d.x === 'hor') JUNIOR.si(JUNIOR.tale({ q: S.q, t: S.tt, valg: S.valg, vb: S.vb })); else if (d.x === 'tilbake') tilbake(); else if (d.x === 'lagre') lagreRett();
   else if (d.x === 'innst' || d.x === 'meny' || d.x === 'rett' || d.x === 'styr' || d.x === 'bytt' || d.x === 'lukk') { ny0 = by0 = ''; pane = d.x === 'lukk' ? '' : d.x; if (d.x === 'rett') rq = 99; side = ''; tegn() }
