@@ -184,14 +184,14 @@ Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i t
 
 ## Ny versjon midt i kvelden
 
-Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/oppdater.js` gjør det, og bare i lobbyen og på sluttskjermen, aldri midt i et spill.
+Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/oppdater.js` gjør det, og bare når noen starter et spill, aldri midt i det. Flere versjoner på rad gir da én omlasting. TV-en sjekket først også i ro mellom to spill, men det ga «mye refreshs» da flere versjoner kom tett (Bjørn samme kveld).
 
 - `tools/pwa.py --sw` lager `live/versjon.js` av innholdet i `live/`. Kjør den etter hver endring der. Får fila konflikt i en fletting, kjører man bare skriptet på nytt.
-- Når noen starter et spill, ser TV-en etter en ny versjon. Finnes den, lastes siden på nytt, rommet og spillerne er de samme, og spillet starter av seg selv fem sekunder etter. TV-en ser også etter mens den står i ro mellom to spill.
+- Når noen starter et spill, ser TV-en etter en ny versjon. Finnes den, lastes siden på nytt, rommet og spillerne er de samme, og spillet starter av seg selv fem sekunder etter. Samme versjon forsøkes aldri to ganger.
 - TV-en sender versjonen sin i `s.ver`. En mobil med en annen versjon laster seg på nytt én gang og går rett inn igjen.
 - Kan ikke versjonen hentes, starter spillet som vanlig.
 
-Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom`, `Oppdater.tv` på TV-siden og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
+Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom` og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
 
 ## Bytte TV-spill i samme rom
 
