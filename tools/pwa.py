@@ -55,9 +55,12 @@ import spillversjon
 html = spillversjon.oppdater(html)
 (root / 'index.html').write_text(html, encoding='utf-8')
 
+# Filene i live/ som også må virke uten nett, fordi spillet kan spilles alene
+SOLO = ['live/' + f for f in ('config.js', 'felles.js', 'qr.js', 'smie.js', 'lyd.js', 'rumble-tv.html', 'rumble.js', 'rumble3d.js', 'rumble-alene.js', 'rumble-lyd.js')]
+
 # Service worker
 files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
-        sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())
+        sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir()) + SOLO
 h = hashlib.sha256(html.encode())
 for f in files[2:]:
     h.update(f.encode()); h.update((root / f).read_bytes())

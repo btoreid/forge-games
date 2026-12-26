@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = '1745ff6b1b';
+const VERSION = 'beb68e43fc';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -17,7 +17,17 @@ const FILES = [
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/maskable-192.png',
-  'icons/maskable-512.png'
+  'icons/maskable-512.png',
+  'live/config.js',
+  'live/felles.js',
+  'live/qr.js',
+  'live/smie.js',
+  'live/lyd.js',
+  'live/rumble-tv.html',
+  'live/rumble.js',
+  'live/rumble3d.js',
+  'live/rumble-alene.js',
+  'live/rumble-lyd.js'
 ];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -30,8 +40,11 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // live/ (TV og mobiler) trenger nett uansett, og må aldri lagres over index.html
-  if (new URL(req.url).pathname.includes('/live/')) return;
+  // live/: alltid nettet først, og aldri lagret over index.html. Spill som kan spilles alene (SOLO i tools/pwa.py), ligger i lageret for når nettet er borte
+  if (new URL(req.url).pathname.includes('/live/')) {
+    e.respondWith(fetch(req).catch(() => caches.match(req, { ignoreSearch: true }).then(hit => hit || Response.error())));
+    return;
+  }
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(r => { const copy = r.clone(); caches.open(CACHE).then(c => c.put('index.html', copy)); return r; })
       .catch(() => caches.match('index.html')));

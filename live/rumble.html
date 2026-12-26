@@ -15,10 +15,11 @@ label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54
 .ur{height:8px;border-radius:8px;background:#2a2a2a;overflow:hidden;margin:6px 0 8px;flex:none}.ur i{display:block;height:100%;background:var(--ember);transform-origin:left}
 .sp{overflow:hidden!important}.sp>.tx{text-align:center;min-height:46px;display:flex;flex-direction:column;justify-content:center}.sp>.tx b{font-size:19px}.sp>.tx p{margin:0;font-size:15px}.flate{flex:1 1 0!important;min-height:0;display:grid;place-items:center;margin:0 -12px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair}.flate canvas{display:block;max-width:100%;max-height:100%}.sp .nede{padding-top:8px}.fast[aria-pressed=true]{background:#d5d7da;color:#111;font-weight:700}
 .rgl{display:flex;flex-direction:column;gap:8px;text-align:left}.rgl div{background:var(--panel);border-radius:14px;padding:11px 14px;font-size:16px}.rgl b{color:var(--ember)}.ovf{display:grid;place-items:center;touch-action:none;user-select:none;-webkit-user-select:none;cursor:crosshair;margin:4px 0}.ovf canvas{height:min(76vw,40vh,340px);width:min(76vw,40vh,340px)}.lt h1{margin:8px 0 2px;font-size:26px;overflow-wrap:break-word}.lt p{margin:2px 0}.lt{text-align:center;margin-top:auto}.ovt{text-align:center;margin:10px 0 0;font-weight:700}.ovf+.nede{margin-top:auto}.vri{color:var(--ember);font-weight:700}.smed{width:110px;height:110px;display:block;margin:0 auto}
+.tre .flate{position:relative;overflow:hidden;border-radius:18px;margin:0}.tre .flate canvas,.tre .ovf canvas{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none}.tre .ovf{position:relative;height:min(82vw,42vh,380px);border-radius:18px;overflow:hidden;margin:8px 0}
 #besk{position:fixed;left:16px;right:16px;top:32%;pointer-events:none;background:#2f7d3b;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;z-index:5}#nett{position:fixed;left:16px;right:16px;bottom:90px;background:#7a1f1f;border-radius:14px;padding:10px 14px;text-align:center}[hidden]{display:none!important}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation-duration:var(--motion-fast)!important}}
 </style></head><body><div id="a"><header><b>Forge<i>Rumble</i></b><span id="hv"></span><button id="hb" hidden></button></header><main id="m"></main></div><div id="besk" role="status" hidden></div><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
-<script src="config.js"></script><script src="felles.js"></script><script src="smie.js"></script><script src="rumble.js"></script><script>
+<script src="config.js"></script><script src="felles.js"></script><script src="smie.js"></script><script src="rumble.js"></script><script src="rumble3d.js"></script><script>
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), B = Rumble, N = Nett('mobil'), RK = 'forge.rumble.rom', NK = 'forge.live.navn';
 let me, R = null, S = null, av = null, sikt = null, klar = false, sk = '', side = '', pane = '', vm = null, medlem = false, puls, drar = null, sendt = null, varUte = false;
@@ -69,7 +70,7 @@ addEventListener('popstate', () => { if (!R || !S) return; if (pane) { lukk(); v
 const plass = () => `${jeg().r}. av ${Object.keys(S.pl).length}`;
 const styr = t => `<div class="nede">${sjef() ? `<button class="go" data-k="next">${t}</button>` : `<p class="mute" style="text-align:center">${esc(S.pl[S.master]?.n || 'Den som styrer')} går videre.</p>`}</div>`;
 const REGLER = `<div class="rgl"><div><b>Dra</b> fra smeden din dit du vil støte. Pila viser hvor du stopper hvis du ikke treffer noen.</div><div>Ingen ser hva du sikter på. Alle støter <b>samtidig</b> på TV-en.</div><div>Den <b>stripete</b> kanten faller av etter støtet.</div><div>Er du ute, styrer du <b>hammeren</b> og kan dytte de andre ut.</div><div><b>+2</b> for hver du dytter ut, <b>+1</b> per gullklump og <b>+5</b> til den som står igjen. Gull gjør deg også større og tyngre.</div></div>`;
-const minSmed = u => { const c = $('.smed'); if (c) B.tegnSmed(c.getContext('2d'), 110, 104, 78, farge(jeg()), { ute: u }) };
+const minSmed = u => { const c = $('.smed'); if (c && R3) return portrett(c, u); if (c) B.tegnSmed(c.getContext('2d'), 110, 104, 78, farge(jeg()), { ute: u }) };
 function tegn() {
   if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + pane + (S.rep || ''), rull = side === ny ? M.scrollTop : 0; if (S.ph !== 'run') vp = false;
   $('#hv').textContent = (S.ph === 'lobby' || S.ph === 'end' ? '' : sjef() ? `${p.tot} p · nr. ${p.r}` : `${p.tot} p · ${plass()}`) || p.n; topp();
@@ -85,26 +86,39 @@ function tegn() {
   minSmed(S.ph !== 'end' && p.u); M.scrollTop = rull;
 }
 
+/* ---- 3D når mobilen klarer det. Ett lerret følger med fra side til side. Ellers den flate tegningen ---- */
+let R3 = null, film = null, G3, trapp = 0, treg = 0, kval = 1, sist3 = 0; const ROLIG = matchMedia('(prefers-reduced-motion:reduce)').matches;
+if (localStorage['forge.rumble.flat'] !== '1') { G3 = document.createElement('canvas'); G3.className = 'g3'; G3.setAttribute('aria-hidden', 'true'); try { R3 = Rumble3D(G3) } catch (e) {} if (R3) { film = RumbleFilm(R3); document.documentElement.classList.add('tre') } }
+const flat = () => { R3 = film = null; G3?.remove(); document.documentElement.classList.remove('tre'); side = ''; tegn() };
+/* Lerretet over (tekst) og under (3D) får samme mål som boksen de ligger i. zoom = hvor nær bildet er */
+function mal3(c, boks, zoom) { const d = Math.min(2, devicePixelRatio || 1), w = boks.clientWidth, h = boks.clientHeight; if (w < 40 || h < 40) return null; if (G3.parentNode !== boks) boks.prepend(G3); if (c.width !== Math.round(w * d) || c.height !== Math.round(h * d)) { c.width = Math.round(w * d); c.height = Math.round(h * d) } R3.storrelse(w * d * kval, h * d * kval); return { d: d * kval, cx: w / 2 * d * kval, cy: h * .52 * d * kval, px: Math.min(w / 209, h / 204) * zoom * d * kval, w, h } }
+const pkt3 = (e, boks) => { const r = boks.getBoundingClientRect(), k = R3.d; return R3.treff((e.clientX - r.left) * k, (e.clientY - r.top) * k) };
+const tekst3 = (x, t, q, r, farge, str) => { const [a, b, k] = R3.pek(q.x, q.y + r, 0); x.setTransform(k / kval, 0, 0, k / kval, a / kval, b / kval); x.font = `700 ${str}px Inter,sans-serif`; x.textAlign = 'center'; x.textBaseline = 'top'; x.lineJoin = 'round'; x.lineWidth = 2; x.strokeStyle = '#101010'; x.strokeText(t, 0, 2); x.fillStyle = farge; x.fillText(t, 0, 2) };
+(function lokke(naa) { requestAnimationFrame(lokke); if (!R3 || document.hidden || naa - sist3 < 24) return; const c = $('#c'), o = $('#ov'); if (!(c && S?.ph === 'aim') && !o) { sist3 = naa; treg = 0; return } const dt = naa - sist3; sist3 = naa; treg = dt > 52 && dt < 1500 ? treg + Math.min(5, dt / 52) : Math.max(0, treg - 1); if (treg > 40) { treg = 0; const T = [[1, 1], [1, .7], [0, .7], [0, .5]][trapp++]; if (!T) return flat(); R3.sett(T[0]); kval = T[1] } if (c) male(); else ovTegn(naa) })(0);
+const pil3 = (q, r, a, l, V) => { const e = V ? V[V.length - 1] : [q.x + Math.cos(a) * l, q.y + Math.sin(a) * l]; return { piler: [{ f: '#F9A800', b: 2.6, P: film.vei(q, r, V || [[q.x + Math.cos(a) * r * 1.06, q.y + Math.sin(a) * r * 1.06], e]) }], spok: [{ x: e[0], z: e[1], r: r * 1.1, a: .9, f: '#ffffff' }] } };
+/* Smeden din i stor utgave, til sidene mellom støtene */
+function portrett(c, ute) { const p = jeg(); R3.storrelse(330, 330); c.width = c.height = 330; c.style.borderRadius = '50%'; const f = RumbleFilm(R3); f.bilde({ p: B.PLATER[0], s: .46, neste: .46, L: [{ id: 'jeg', x: 0, y: 4 }], malm: [], a: null, naa: 5000, cx: 165, cy: 250, px: 5.2, helning: .5, rolig: true, info: () => ({ r: 17, f: farge(p), v: p.c % 6, ser: Math.PI / 2 - .3, varm: ute ? .35 : 0 }) }); c.getContext('2d').drawImage(G3, 0, 0) }
+
 /* ---- Forsiden: øving mens dere venter. Støtene regnes ut på mobilen og sendes ikke noe sted ---- */
 let O = null;
 function forside() {
   M.innerHTML = `<div class="lt" id="lt"></div><p class="ovt" id="ovt"></p><div class="ovf" id="ovf"><canvas id="ov" aria-label="Øvingsplate. Dra for å sikte, slipp for å støte."></canvas></div><div class="nede">${sjef() ? '<button class="go" data-k="start">Start spillet</button><div class="to"><button data-x="innst">Innstillinger</button><button data-x="regler">Regler</button></div>' : '<button data-x="regler">Slik spiller dere</button>'}<button class="link" data-x="ut" style="min-height:40px">Forlat spillet</button></div>`;
   const c = $('#ov'), d = Math.min(3, devicePixelRatio || 1), b = Math.round((c.clientWidth || 260) * d); c.width = c.height = b; ovNy(); const f = $('#ovf');
-  const v = e => { const r = c.getBoundingClientRect(), k = 214 / r.width; return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
+  const v = e => { if (R3) return pkt3(e, f); const r = c.getBoundingClientRect(), k = 214 / r.width; return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
   f.onpointerdown = e => { if (O.S || O.ut || e.button > 0) return; e.preventDefault(); f.setPointerCapture(e.pointerId); O.d = v(e) };
   f.onpointermove = e => { if (!O.d) return; const [x, y] = v(e), dx = x - O.d[0], dy = y - O.d[1], l = Math.hypot(dx, dy); O.s = l < 6 ? null : { m: 'dytt', a: Math.atan2(dy, dx), l: Math.min(B.MAKS, l) }; ovTegn() };
   f.onpointerup = f.onpointercancel = () => { O.d = null; if (!O.s) return; O.S = B.stoet(B.PLATER[0], 1, O.L.map(q => ({ ...q, sikt: q.id === 'jeg' ? O.s : null })), []); O.s = null; O.t = performance.now(); O.rest = 0; O.fall = []; rist(15); requestAnimationFrame(ovGaar) };
 }
-function ovNy() { const F = ['#d5a021', '#2b2e33', '#2b2e33', '#2b2e33']; O = { L: B.plasser(B.PLATER[0], .8, 4, 10).map((q, i) => ({ id: i ? 'b' + i : 'jeg', x: q[0], y: q[1], r: 10, f: i ? F[i] : farge(jeg()) })), fall: [] }; ovTekst('Øv deg: dra dit du vil støte, og slipp'); ovTegn() }
+function ovNy() { const F = ['#d5a021', '#2b2e33', '#2b2e33', '#2b2e33']; film?.nullstill(); O = { L: B.plasser(B.PLATER[0], .8, 4, 10).map((q, i) => ({ id: i ? 'b' + i : 'jeg', x: q[0], y: q[1], r: 10, f: i ? F[i] : farge(jeg()) })), fall: [] }; ovTekst('Øv deg: dra dit du vil støte, og slipp'); ovTegn() }
 const ovTekst = t => { const e = $('#ovt'); if (e) e.textContent = t };
 function ovGaar(t) {
-  if (!$('#ov') || !O.S) return; O.rest += Math.min(.05, (t - O.t) / 1000); O.t = t; while (O.rest > 1 / 120 && !O.S.ferdig) { O.rest -= 1 / 120; for (const e of O.S.step(1 / 120)) if (e.e === 'ut') { O.fall.push({ ...e, t }); rist(30) } }
+  if (!$('#ov') || !O.S) return; O.rest += Math.min(.05, (t - O.t) / 1000); O.t = t; while (O.rest > 1 / 120 && !O.S.ferdig) { O.rest -= 1 / 120; for (const e of O.S.step(1 / 120)) if (e.e === 'ut') { O.fall.push({ ...e, t }); rist(30) } else if (e.e === 'smell') (O.gn ||= []).push({ ...e, t }) }
   ovTegn(t); if (!O.S.ferdig || O.fall.some(f => t - f.t < 300)) return requestAnimationFrame(ovGaar);
   O.L = O.S.K.filter(q => !q.ute).map(q => ({ id: q.id, x: q.x, y: q.y, r: q.r, f: O.L.find(z => z.id === q.id).f })); O.S = null; ovTegn(); const meg = O.L.some(q => q.id === 'jeg');
   if (!meg || O.L.length < 2) { O.ut = true; ovTekst(meg ? 'Du ryddet plata!' : 'Oi, der røk du i smelta. Prøv igjen'); const o = O; setTimeout(() => { if (O === o && $('#ov')) ovNy() }, 1300) } else ovTekst(O.L.length < 4 ? `${O.L.length - 1} igjen` : 'Dytt de grå utfor kanten');
 }
 function ovTegn(t = 0) {
-  const c = $('#ov'); if (!c) return; const x = c.getContext('2d'), k = c.width / 214, p = B.PLATER[0]; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(k, 0, 0, k, c.width / 2, c.height / 2 - 2 * k); B.tegnPlate(x, p, 1, 1, k);
+  const c = $('#ov'); if (!c) return; if (R3) { if (!t || !O) return; const m = mal3(c, $('#ovf'), 1); if (!m) return; R3.d = m.d; const L3 = O.S ? O.S.K.filter(q => !q.ute) : O.L.map(q => q.id === 'jeg' && O.s ? { ...q, sikt: O.s } : q), j3 = O.s && L3.find(q => q.id === 'jeg'); film.bilde({ p: B.PLATER[0], s: 1, neste: 1, L: L3, malm: [], a: { fase: O.S ? 1 : 2, t0: t, t2: t, fall: O.fall, gnist: O.gn || [], slag: [] }, naa: t, ...m, helning: .95, rolig: ROLIG, ...(j3 ? pil3(j3, j3.r, O.s.a, O.s.l) : {}), info: id => ({ r: 10, f: id === 'jeg' ? farge(jeg()) : '#2b2e33', bot: id !== 'jeg', v: jeg().c % 6, meg: id === 'jeg' && !O.S, ser: Math.PI / 2 }) }); return } const x = c.getContext('2d'), k = c.width / 214, p = B.PLATER[0]; x.setTransform(1, 0, 0, 1, 0, 0); x.clearRect(0, 0, c.width, c.height); x.setTransform(k, 0, 0, k, c.width / 2, c.height / 2 - 2 * k); B.tegnPlate(x, p, 1, 1, k);
   const L = O.S ? O.S.K.filter(q => !q.ute).map(q => ({ ...q, f: O.L.find(z => z.id === q.id).f })) : O.L; for (const f of O.fall) { const u = (t - f.t) / 300; if (t && u < 1) B.tegnSmed(x, f.x, f.y + u * 5, 10, O.L.find(z => z.id === f.id)?.f || '#777', { z: 1 - u * .6, alfa: 1 - u * u, ute: true }) }
   for (const q of L) B.tegnSmed(x, q.x, q.y, q.r, q.f, { meg: q.id === 'jeg', ser: q.vx || q.vy ? Math.atan2(q.vy, q.vx) : q.id === 'jeg' && O.s ? O.s.a : Math.PI / 2 }); const j = O.s && L.find(q => q.id === 'jeg'); if (j) B.tegnPil(x, j.x, j.y, j.r, O.s.a, O.s.l, '#F9A800', { spok: true, w: 3.4 });
 }
@@ -116,10 +130,17 @@ function sikteside() {
   const u = jeg().u; M.className = 'sp'; M.innerHTML = `<div class="ur"><i id="ub"></i></div><div class="tx" id="tx"></div><div class="flate" id="fl"><canvas id="c" aria-label="Plata. Dra for å sikte."></canvas></div><div class="nede"><div class="to">${u ? '' : '<button class="fast" id="fast" data-s="fast">Stå fast</button>'}<button class="go" id="klar" data-s="klar" style="width:auto">Klar</button></div></div>`;
   C = $('#c'); X = C.getContext('2d'); plt = B.plate(S.map); maal(); const f = $('#fl'); f.onpointerdown = ned; f.onpointermove = flytt; f.onpointerup = f.onpointercancel = opp;
 }
-function maal() { const f = $('#fl'); if (!f) return; const d = Math.min(3, devicePixelRatio || 1), b = Math.floor(Math.min(f.clientWidth, f.clientHeight)); if (b < 40) return; C.style.width = C.style.height = b + 'px'; C.width = C.height = Math.round(b * d); px = C.width / 214 * B.zoom(B.krymp(S.sh)); male() }
+function maal() { const f = $('#fl'); if (!f) return; if (R3) return male(); const d = Math.min(3, devicePixelRatio || 1), b = Math.floor(Math.min(f.clientWidth, f.clientHeight)); if (b < 40) return; C.style.width = C.style.height = b + 'px'; C.width = C.height = Math.round(b * d); px = C.width / 214 * B.zoom(B.krymp(S.sh)); male() }
 const vind = () => S.vri?.id === 'vind' ? { vind: S.vri.a } : {};
 const mu = () => B.MU / (plt.mu || B.MU); // på glatt plate rekker samme støt lenger
+function male3() {
+  const p = jeg(), f = $('#fl'); if (!f || !p) return; const m = mal3(C, f, B.zoom(B.krymp(S.sh))); if (!m) return; R3.d = m.d; X = C.getContext('2d'); const hr = S.vri?.id === 'storhammer' ? 74 : B.HR, mm = (S.malm || '').split('|').filter(Boolean).map(z => z.split(' ').map(Number)), L = Object.entries(S.pl).filter(([, q]) => !q.u).map(([u, q]) => ({ id: u, x: q.x, y: q.y, sikt: u === me ? sikt : null })), naa = performance.now();
+  if (male3.k !== S.k) { male3.k = S.k; film.nullstill() }
+  if (!film.bilde({ p: plt, s: B.krymp(S.sh), neste: B.krymp(S.sh + 1), L, malm: mm, a: null, naa, ...m, helning: .95, rolig: ROLIG, visFast: true, vind: vind().vind, hammer: sikt?.m === 'slag' ? { x: sikt.x, y: sikt.y, r: hr, f: '#F9A800' } : null, ...(sikt?.m === 'dytt' && !p.u ? pil3(p, p.s, sikt.a, sikt.l * mu(), B.spor(plt, S.sh, { ...p, r: p.s }, sikt, vind())) : {}), info: u => { const q = S.pl[u]; return { r: q.s, f: farge(q), bot: !!q.bot, v: Math.max(0, q.c) % 6, meg: u === me, krone: S.vri?.id === 'dusor' && S.vri.u === u } } })) return flat();
+  X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); for (const q of L) tekst3(X, q.id === me ? 'Du' : S.pl[q.id].n, q, S.pl[q.id].s, q.id === me ? '#F9A800' : '#fff', L.length > 10 ? 5.8 : 7.2);
+}
 function male() {
+  if (R3) return S?.ph === 'aim' && C ? male3() : undefined;
   if (!X || !S || S.ph !== 'aim') return; const p = jeg(), s = B.krymp(S.sh), ne = B.krymp(S.sh + 1); X.setTransform(1, 0, 0, 1, 0, 0); X.clearRect(0, 0, C.width, C.height); X.setTransform(px, 0, 0, px, C.width / 2, C.height / 2 - 2 * px); B.tegnPlate(X, plt, s, ne, px);
   if (S.vri?.id === 'vind') B.tegnVind(X, S.vri.a, s);
   for (const m of (S.malm || '').split('|').filter(Boolean)) { const [x, y] = m.split(' '); B.tegnMalm(X, +x, +y) }
@@ -135,7 +156,7 @@ function oppdater() {
     : sikt?.m === 'fast' ? ['Du står fast', 'Du er tung å flytte, men kommer ingen vei'] : sikt ? ['Trykk Klar når du er fornøyd', 'Du kan sikte så mange ganger du vil'] : ['Dra dit du vil støte', S.sh === 0 ? S.vri ? vriTekst() : `${plt.navn}: ${plt.om}` : 'Den stripete kanten faller av etterpå'];
   const h = `<b>${T[0]}</b><p class="mute">${T[1]}</p>`; if (t.dataset.h !== h) { t.innerHTML = h; t.dataset.h = h } const k = $('#klar'); k.disabled = !sikt || S.pause; k.textContent = klar ? 'Endre' : 'Klar'; const f = $('#fast'); if (f) { f.setAttribute('aria-pressed', sikt?.m === 'fast'); f.disabled = klar || S.pause } $('#fl').style.opacity = S.pause ? .35 : klar ? .75 : 1; male(); klokke();
 }
-const verden = e => { const r = C.getBoundingClientRect(), k = 214 / r.width / B.zoom(B.krymp(S.sh)); return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
+const verden = e => { if (R3) return pkt3(e, $('#fl')); const r = C.getBoundingClientRect(), k = 214 / r.width / B.zoom(B.krymp(S.sh)); return [(e.clientX - r.left - r.width / 2) * k, (e.clientY - r.top - r.height / 2) * k + 2] };
 function ned(e) { if (klar || S.pause || e.button > 0) return; e.preventDefault(); $('#fl').setPointerCapture(e.pointerId); drar = { id: e.pointerId, fra: verden(e), for: sikt }; if (jeg().u) flytt(e) }
 function flytt(e) {
   if (!drar || drar.id !== e.pointerId) return; const [x, y] = verden(e);
