@@ -63,6 +63,8 @@ Svarene ligger i `rooms/<kode>/p/<uid>` og kan bare leses av TV-en og den som sv
 
 Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*.jar>`, og åpne `http://localhost:8123/live/tv.html`.
 
+**Skanne TV-koden:** `live/skann.js` åpner kameraet, fra kodesiden og fra forsiden. Leseren i nettleseren brukes der den finnes, og ZXing (`live/qrleser.js` og `.wasm`, hentes når kameraet åpnes) leser ved siden av den. Zoomen slår seg på etter 2,5 sekunder der mobilen har den. QR-koden på TV-en skal ha feilretting `L` og hvit marg (`margin: 5`): færre og større ruter leses på lengre avstand. Gjør den ikke mindre enn 19rem. Test: `skann`.
+
 ## ForgeQuiz på TV
 
 `live/quiz-tv.html` er skjermen og `live/quiz.html` er mobilen: fire svar, med A, B, C og D, farge og smieikon. Rommene, reglene i databasen og `felles.js` er de samme som i Forge0-100, og mobilen svarer med 0 til 3 i `a.v`. Rommet har `s.spill = 'quiz'`. `live/index.html` sender koden videre til `live/<spill>.html`, så én kodeside virker for alle spillene.
