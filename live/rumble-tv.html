@@ -236,7 +236,7 @@ function status() {
   const l = $('#li'); if (l) l.innerHTML = liste(tavle()); const hs = $('#hs'); if (hs) hs.innerHTML = G.ham ? `${HAMMER}<span><b>${esc(hvem(G.ham)?.n || '')}</b> har hammeren</span>${B.merker(styrkeAv(G.ham))}` : G.ph === 'aim' && kanSlaa().length ? `${HAMMER}<span>Hammeren er ledig. Førstemann får den</span>` : ''; tegn.ny = true; const o = $('#log'); if (!o) return; const L = (G.log || []).slice(alle().length > 8 ? -1 : alle().length > 5 ? -2 : -3), k = JSON.stringify(G.log); if (o.dataset.k === k) return; o.dataset.k = k;
   const b = u => `<b>${esc(hvem(u)?.n || 'Noen')}</b>`; o.innerHTML = L.map(([a, u]) => `<span>${a ? `${b(a)} dyttet ut ${b(u)}` : `${b(u)} havnet i smelta selv`}</span>`).join('');
 }
-function vis() { knapper(); const spill = G.ph === 'aim' || G.ph === 'run'; LYD.musikk(G.pause ? null : spill ? 'spill' : 'lobby', spill ? () => G.ph === 'run' ? 1 : 1 - Math.max(0, dl - N.tid()) / 1000 / sek() : undefined);
+function vis() { knapper(); const spill = G.ph === 'aim' || G.ph === 'run'; LYD.musikk(G.pause ? null : spill ? 'spill' : 'lobby', spill ? () => G.ph === 'run' ? 1 : 1 - Math.max(0, dl - N.tid()) / 1000 / sek() : undefined, () => !ALENE && G.ph === 'aim' ? (dl - N.tid()) / 1000 : null);
   if (ALENE) { $('#pau').hidden = true; tegn.ny = true; return AL.vis() }
   const flytt = Object.fromEntries([...document.querySelectorAll('.tab [data-u]')].map(e => [e.dataset.u, e.getBoundingClientRect().top]));
   $('#pau').hidden = !G.pause; $('#hh').innerHTML = `Kode <b>${G.code}</b>`; hode(); tegn.ny = true; const T = tavle(); if (G.ph === 'end') loggfor();
@@ -262,7 +262,7 @@ function vis() { knapper(); const spill = G.ph === 'aim' || G.ph === 'run'; LYD.
 function klokke() {
   if (ALENE) return AL.klokke();
   const u = $('#ur'); if (!u) return; if (G.ph === 'run') { u.hidden = true; $('#sv').textContent = 'Der gikk støtet!'; $('#ub').style.transform = 'scaleX(0)'; return }
-  const v = Math.max(0, G.pause || dl - N.tid()), s = Math.min(sek(), Math.ceil(v / 1000)); if (!G.pause && s <= 5 && s && s + '' !== u.textContent) RLYD.tikk(s); u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / sek())})`;
+  const v = Math.max(0, G.pause || dl - N.tid()), s = Math.min(sek(), Math.ceil(v / 1000)); if (!G.pause) { LYD.nedtell(v / 1000, 5, RLYD.tikk); clearTimeout(klokke.n); if (v && G.ph === 'aim') klokke.n = setTimeout(klokke, v % 1000 + 2) } u.textContent = s; u.classList.toggle('s', s <= 5); $('#ub').style.transform = `scaleX(${Math.min(1, v / 1000 / sek())})`;
   const L = tilstede().filter(p => !erUte(p.u) || p.u === G.ham), igjen = L.filter(p => !p.klar); $('#sv').textContent = L.length > 2 && igjen.length === 1 ? `Venter på ${igjen[0].n}` : `${L.length - igjen.length} av ${L.length} er klare`;
 }
 setInterval(() => { if (!G) return; if (!ALENE && G.ph !== 'run' && Vekk.rydd(avPlata)) { styrer(); send(); gem(); if (G.ph === 'aim') status(); else vis() } if (styrer()) { send(); if (G.ph !== 'aim' && G.ph !== 'run') vis() } if (G.ph === 'round' && !$('#inn').open) { const L = tilstede().filter(p => p.u !== G.master); if (L.length && L.every(p => rundeklar(p.u))) return neste() } if (G.ph !== 'aim' || G.pause) return; if (tenker.length) tenkEn(); klokke();
