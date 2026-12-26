@@ -302,6 +302,7 @@ main .lives svg{width:clamp(17px,5vw,22px)}
 .tiles .tile.lift{z-index:5;padding-inline:10px;margin-inline:-10px;background:#1b1b1b;box-shadow:0 12px 30px #000c,0 0 0 1px var(--ember)}
 .tilehd{margin:0 0 -14px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .tilehd[hidden],.tiles[hidden]{display:none}
+.livevalg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}.livevalg button{flex:1 1 auto;min-height:46px;padding:0 14px;border:2px solid #444;border-radius:12px;background:none;color:inherit;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.livevalg [data-tv]{background:var(--ember);border-color:var(--ember);color:#111}
 .tctl{display:flex;flex-direction:column;align-items:center;align-self:stretch;justify-content:space-between;padding:2px 0}
 .tfav,.tgrip{width:40px;height:40px;display:grid;place-items:center;border-radius:20px;color:#5a5a5a}
 .tfav svg,.tgrip svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -946,7 +947,7 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .nhapp{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;font-size:16px;scrollbar-width:none;padding:0 4px}
 #nh .nhapp>*{flex:none}
 #nh .ttl{font:900 38px/1.05 Outfit,system-ui,sans-serif;text-align:center;margin:14px 0 18px;color:var(--ember);overflow-wrap:anywhere}
-.tile .pic.nhpic{background:#0c0c0c;display:grid;place-items:center}
+.tile .pic.nhpic{background:#0c0c0c;display:grid;grid-template-columns:100%;place-items:center}
 .tile .pic.nhpic svg{width:94%}
 #nh h2{font-size:19px;font-weight:700;margin:24px 0 8px}
 #nh p{margin:6px 0}
@@ -1140,12 +1141,12 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.71">
+    <button type="button" class="tile" data-go="hundre" data-v="1.71" data-live data-v="1.72">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.71 · 26.12.2026 01:12</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.72 · 26.12.2026 01:24</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -11785,6 +11786,7 @@ show(v);
 <script>
 // ---- hub: favourites and the player's own order (Bjørn 2026-12-16, 2026-12-18) ----
 // Every tile gets a heart and a drag grip. Hearted games sit in "Favoritter" at the top, the rest under "Alle spill".
+// Tiles marked data-live are group games: they stay in "Spill sammen" at the very top, without heart and grip.
 // Drag by the grip (at once) or by holding a tile (~0.4 s); the other tiles glide out of the way (FLIP animation).
 // localStorage: forgegames.order = data-go ids in shown order, forgegames.favs = hearted ids.
 // Works for any .tile[data-go] in #hub .tiles, also games added later (they go last in "Alle spill").
@@ -11803,6 +11805,14 @@ const hFav=document.createElement('h3'),hAll=document.createElement('h3'),favs=d
 hFav.className=hAll.className='tilehd';hFav.textContent='Favoritter';hAll.textContent='Alle spill';
 favs.className='tiles favs';
 all.before(hFav,favs,hAll);
+const lives=[...all.querySelectorAll(':scope>.tile[data-live]')];
+if(lives.length){
+  const h=document.createElement('h3'),box=document.createElement('div');h.className='tilehd';h.textContent='Spill sammen';box.className='tiles felles';hFav.before(h,box);
+  for(const t of lives){box.appendChild(t);const r=document.createElement('div');r.className='livevalg';
+    r.innerHTML='<button type="button">På én mobil</button>';
+    addEventListener('DOMContentLoaded',()=>{if(window.FORGE_LIVE?.apiKey)r.insertAdjacentHTML('afterbegin','<button type="button" data-tv>På TV, alle svarer på egen mobil</button>')}); // live/config.js er lastet da
+    r.onclick=e=>{const b=e.target.closest('button');if(b)'tv'in b.dataset?location.href='live/':t.click()};box.appendChild(r)}
+}
 const tiles=box=>[...box.querySelectorAll(':scope>.tile[data-go]')];
 const allTiles=()=>[...tiles(favs),...tiles(all)];
 
@@ -11814,7 +11824,7 @@ function deck(t){
   t.appendChild(c);
 }
 const favSet=new Set(get(FKEY)||[]);
-function heads(){const n=tiles(favs).length;hFav.hidden=hAll.hidden=favs.hidden=!n}
+function heads(){const n=tiles(favs).length;hFav.hidden=favs.hidden=!n;hAll.hidden=!n&&!lives.length}
 {
   const ts=allTiles();ts.forEach(deck);
   const by=Object.fromEntries(ts.map(t=>[t.dataset.go,t])),o=get(OKEY)||[];
@@ -11848,7 +11858,7 @@ function toggleFav(t){
 let d=null,eat=false;
 function down(e){
   eat=false;
-  const t=e.target.closest('#hub .tile[data-go]');if(!t||d||e.button>0)return;
+  const t=e.target.closest('#hub .tile[data-go]:not([data-live])');if(!t||d||e.button>0)return;
   if(e.target.closest('.tfav'))return;
   d={t,id:e.pointerId,x0:e.clientX,y0:e.clientY,y:e.clientY,live:false};
   if(e.target.closest('.tgrip')){e.preventDefault();lift()}
