@@ -912,11 +912,12 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 
 /* ---- ForgeSlide (slide bars sideways, full rows melt, a new row pushes up) ---- */
 body:not([data-view=slide])>#fsl{display:none}
-#fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100vh - 210px) / 1.25),540px));height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
-@supports(height:100dvh){#fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100dvh - 210px) / 1.25),540px))}}
+#fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100vh - 238px) / 1.25),540px));height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left))}
+@supports(height:100dvh){#fsl{--sw:max(240px,min(calc(100vw - 20px),calc((100dvh - 238px) / 1.25),540px))}}
 #fsl>*{width:var(--sw)}
 #fsl .slbar{margin-top:auto}#fsl .fbmsg{margin-bottom:auto}
 #slHint{border-color:var(--edge)}
+#slBest{white-space:nowrap}
 #slHint:disabled{opacity:.4}
 /* the board: one surface with thin grid lines, 8 columns by 10 rows */
 .slb{position:relative;aspect-ratio:8/10;flex:none;overflow:hidden;background:#1d1d1d;background-image:linear-gradient(#0c0c0c 2px,transparent 2px),linear-gradient(90deg,#0c0c0c 2px,transparent 2px);background-position:0 -1px,-1px 0;background-size:12.5% 10%;border-radius:14px;box-shadow:0 0 0 1px #262626;touch-action:none;-webkit-user-select:none;user-select:none;transition:box-shadow var(--motion-base) var(--ease)}
@@ -935,6 +936,11 @@ body:not([data-view=slide])>#fsl{display:none}
 .slgo{position:absolute;left:0;top:0;border:2px dashed var(--ember);border-radius:8px;pointer-events:none;animation:m-fade var(--motion-base) var(--ease)}
 .slrow{position:absolute;left:0;right:0;background:linear-gradient(90deg,transparent,#F9A80055,transparent);pointer-events:none;opacity:0;transition:opacity var(--motion-base) var(--ease)}
 .slrow.on{opacity:1}
+/* the shift: how many rows are left of this one */
+.slsh{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mute);flex:none}
+.slsh b{color:var(--ember);font-weight:600}.slsh em{font-style:normal;font-variant-numeric:tabular-nums}
+.slsh span{flex:1;height:6px;border-radius:3px;background:#262626;overflow:hidden}.slsh i{display:block;height:100%;width:0;border-radius:3px;background:var(--ember);transition:width var(--motion-base) var(--ease)}
+.slnext i.g{box-shadow:0 0 6px #F9A800}
 /* the next row, waiting under the board */
 .slnext{position:relative;height:12px;flex:none;border-radius:6px;background:#141414;box-shadow:0 0 0 1px #262626}
 .slnext i{position:absolute;top:2px;bottom:2px;border-radius:4px;background:var(--c);transition:opacity var(--motion-base) var(--ease)}
@@ -1192,7 +1198,12 @@ body:not([data-view=pairs])>#pr{display:none}
 .prstars svg.on{fill:var(--ember)}
 #prEndOv .row button:not([data-home]){flex-basis:70px}
 .tile .pic.prpic{background:#0c0c0c}
-#prWallBtn{margin:0 -8px}
+#prWallBtn,#fsWallBtn{margin:0 -8px}
+#fsWinPic svg{display:block;width:96px;height:96px;margin:2px auto 6px}#fsWinPic:empty{display:none}
+#fsGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-height:52vh;overflow-y:auto;margin:4px 0 14px}
+#fsGrid div{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px 8px;border-radius:12px;background:#141414;min-height:104px}
+#fsGrid svg{width:58px;height:58px}#fsGrid span{font-size:13px;color:var(--mute)}
+#fsGrid .off{justify-content:center}#fsGrid i{font-style:normal;font-size:24px;color:#555}
 .card.prwall{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
 .prwall p b{color:var(--ember)}
 .prscroll{overflow:auto;overscroll-behavior:contain;min-height:0;margin:0 0 14px}
@@ -1574,7 +1585,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic fpic" id="picPlace" style="grid-template-columns:repeat(5,1fr)"></span>
       <span><h2>Forge<b>Placement</b></h2><p>Få alle brikkene til å fylle rammen helt.</p><span class="st" id="stPlace"></span></span>
     </button>
-    <button type="button" class="tile" data-go="shapes" data-v="1.82" data-barn data-kat="hjerne">
+    <button type="button" class="tile" data-go="shapes" data-v="1.133" data-barn data-kat="hjerne">
       <span class="pic fspic" id="picShapes"></span>
       <span><h2>Forge<b>Shapes</b></h2><p>Sju brikker, og én figur de skal fylle.</p><span class="st" id="stShapes"></span></span>
     </button>
@@ -1638,7 +1649,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd og sjakkbrikker.</p><span class="st" id="stHammer"></span></span>
     </button>
-    <button type="button" class="tile" data-go="slide" data-v="1.82" data-kat="hjerne action">
+    <button type="button" class="tile" data-go="slide" data-v="1.133" data-kat="hjerne action">
       <span class="pic slpic" id="picSlide"></span>
       <span><h2>Forge<b>Slide</b></h2><p>Skyv barrer og smelt rader før smia er full.</p><span class="st" id="stSlide"></span></span>
     </button>
@@ -1659,7 +1670,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.132 · 26.12.2026 05:47</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.133 · 26.12.2026 05:48</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -1780,6 +1791,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   <header>
     <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Shapes</b></span></h1>
     <span class="t" id="fsTime">0:00</span>
+    <button type="button" class="gear" id="fsWallBtn" aria-label="Figurene du har funnet"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
     <button type="button" class="gear" id="fsSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
   </header>
   <div class="fpbar"><span id="fsLvl"></span><span id="fsMsg"></span></div>
@@ -1809,10 +1821,20 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 
+<div class="ov" id="fsWallSetOv" hidden>
+  <div class="card">
+    <h2>Figurene</h2>
+    <p id="fsWallText"></p>
+    <div id="fsGrid"></div>
+    <div class="row"><button type="button" class="pri" id="fsWallDone">Ferdig</button></div>
+  </div>
+</div>
+
 <div class="ov" id="fsWinOv" hidden>
   <div class="card">
-    <h2>Figuren er fylt</h2>
-    <p>Alle sju brikkene passet.</p>
+    <h2 id="fsWinTitle">Figuren er fylt</h2>
+    <div id="fsWinPic"></div>
+    <p id="fsWinText">Alle sju brikkene passet.</p>
     <div class="big" id="fsWinStats"></div>
     <div class="endlvl" id="fsLvlBox">
       <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
@@ -2336,6 +2358,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <div class="heat" id="slHeat" aria-label="Glød"></div>
     <button type="button" class="hbtn" id="slHint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg><span>Hint</span></button>
   </div>
+  <div class="slsh"><b id="slShift">Skift 1</b><span><i id="slGoal"></i></span><em id="slGoalT"></em></div>
   <div class="slb" id="slBoard" aria-label="Brett"></div>
   <div class="slnext" id="slNext" aria-label="Neste rad"></div>
   <div class="fbmsg" id="slMsg"></div>
@@ -3057,10 +3080,10 @@ const H={
   duko:[['forgeduko.v1'],'Finn alle amboltene som er gjemt på brettet.',['Det er <b>én ambolt</b> i hver rad, i hver kolonne og i hvert fargefelt.','To ambolter rører aldri hverandre, heller ikke på skrå.','<b>Trykk</b> på en rute for å krysse den ut. Dra for å krysse ut flere.','<b>Trykk to ganger</b> for å sette en ambolt. Tre feil, og ilden slukker.']],
   blast:[['forgeblast.v1'],'Fyll rader og kolonner så de smelter bort.',['<b>Dra</b> en brikke inn på brettet. Du får tre nye når alle er lagt.','En full rad eller kolonne smelter og gir poeng.','Rydder du flere trekk på rad, øker <b>gløden</b>, og poengene ganges opp.','Linjer lader <b>hammeren</b>. Full hammer knuser en rute og de fire rundt.']],
   place:[['forgeplacement.v1'],'Fyll den gule rammen helt med brikkene.',['<b>Dra</b> en brikke inn i rammen.','<b>Trykk</b> på en brikke for å snu den.','Alle brikkene skal brukes, og ingen ruter skal stå tomme.']],
-  shapes:[['forgeshapes.v1'],'Legg de sju brikkene så de fyller figuren.',['<b>Dra</b> en brikke inn i figuren. Den smetter på plass når den passer.','<b>Trykk</b> på en brikke for å snu den.','Alle sju brikkene skal med, uten å ligge oppå hverandre.']],
+  shapes:[['forgeshapes.v1'],'Legg de sju brikkene, og se hva figuren blir.',['<b>Dra</b> en brikke inn i figuren. Den smetter på plass når den passer.','<b>Trykk</b> på en brikke for å snu den.','Alle sju brikkene skal med, uten å ligge oppå hverandre.']],
   sol:[['forgesolitaire.v1','forgesol.v1'],'Flytt alle kortene opp i fire bunker, fra ess til konge.',['I kolonnene legger du kortene <b>nedover</b>, annenhver rød og svart.','<b>Trykk</b> på et kort, så går det dit det passer. Du kan også dra det.','Trykk på bunken øverst til venstre for å få nye kort.','Bare en konge kan ligge i en tom kolonne.']],
   rummy:[['forgerummy.v1'],'Bli først til 500 poeng.',['<b>Trekk</b> fra bunken, eller ta fra kastebunken hvis du kan legge ut kortet med en gang.','<b>Legg ut</b> tre eller flere like, eller en serie på tre eller flere i samme sort.','Du kan også legge kort på det som ligger på bordet.','Avslutt turen med å <b>kaste</b> ett kort. Kortene du sitter igjen med, trekkes fra.']],
-  slide:[['forgeslide.v1'],'Hold stabelen nede så lenge du kan.',['<b>Dra</b> en barre sideveis. Alt faller ned i hullene.','En full rad smelter bort. Smelter flere rett etter hverandre, får du mer.','Etter hvert trekk presser en ny rad seg opp. Stripen under brettet viser den neste.','Når stabelen til toppen, er runden over.']],
+  slide:[['forgeslide.v1'],'Smelt nok rader til å fullføre skiftet.',['<b>Dra</b> en barre sideveis. Alt faller ned i hullene, og en full rad smelter bort.','Etter hvert trekk presser en ny rad seg opp. Når stabelen toppen, er runden over.','Et ferdig skift gir bonus og senker stabelen. En <b>glødebarre</b> smelter også det som ligger over og under.']],
   water:[['forgewater.v1'],'Samle hver farge i sitt eget rør.',['<b>Trykk</b> på et rør for å løfte det, og så på røret du vil helle i.','Du kan bare helle på samme farge eller i et tomt rør.','Står du fast, kan du angre så mye du vil, eller ta ett ekstra rør.','Ligner fargene på hverandre? Slå på tegn på fargene i innstillingene.']],
   art:[['forgeart.cur'],'Mal tegningen, tall for tall.',['Velg en <b>farge</b> nederst.','<b>Trykk eller dra</b> over rutene med samme tall.','Bruk to fingre for å gå nærmere og flytte bildet.','<b>Finn</b> viser en rute som mangler. <b>Bøtte</b> fyller en hel flekk.']],
   puzzle:[['forgepuzzle.v1'],'Legg brikkene så bildet blir helt.',['<b>Dra</b> en brikke opp på bildet. Den sitter når den ligger riktig.','<b>Kanter</b> viser bare kantbrikkene. Det er lurt å begynne med dem.','Flere brikker ligger lenger ned. Dra i bunken for å se dem.']],
@@ -4712,28 +4735,35 @@ function cover(sol,placed){
   for(const[x,y]of samples(S.concat(P),.1)){const a=S.some(p=>inside(p,x,y)),b=P.some(p=>inside(p,x,y));if(a){n++;if(!b)miss++}else if(b)out++}
   return{miss:miss/n,out:out/n};
 }
+// figures that look like something, made by hand from the seven pieces: name, width, height, then rot (+8 = flipped), x and y for each piece in TANS order
+const FIG={"hus":["Et hus",4,4,[[4,1.3333,1.3333],[6,2.6667,1.3333],[6,1.3333,3],[2,2.6667,2.3333],[4,1.6667,3.6667],[0,2.5,3.5],[0,2,2.5]]],"baat":["En seilbåt",5,3.8284,[[6,3.1667,2.1618],[7,2.0286,1.4142],[0,1,3.1618],[4,2.6667,3.4951],[0,4.3333,3.1618],[0,3.5,3.3284],[8,2,3.3284]]],"katt":["En katt",3,5.1213,[[0,0.6667,3.788],[4,1.3333,4.4547],[4,1,2.788],[3,0.5286,0.7071],[7,1.4714,0.7071],[1,1,1.4142],[2,2.5,4.1213]]],"fisk":["En fisk",4.8284,4.5355,[[1,1.4142,1.9428],[5,1.4142,2.8856],[2,3.4951,2.4142],[0,4.1618,1.7475],[6,4.1618,3.0809],[1,2.1213,3.8284],[2,0.9142,1]]],"rakett":["En rakett",4,5,[[0,1.6667,1.6667],[4,2.3333,2.3333],[4,2,0.6667],[4,0.6667,2.6667],[6,3.3333,2.6667],[0,2,3.5],[0,2.5,4.5]]],"tre":["Et juletre",2.8284,5.8284,[[1,1.4142,1.9428],[1,1.4142,3.357],[4,1.4142,0.6667],[6,0.7475,5.4951],[2,2.0809,5.1618],[0,1.4142,4.3284],[0,1.4142,5.3284]]],"krone":["En krone",4,3,[[6,0.6667,1.3333],[4,3.3333,1.3333],[0,3,2.3333],[6,1.3333,2.6667],[4,3.6667,2.6667],[0,0.5,2.5],[0,2,2.5]]],"sopp":["En sopp",5,3,[[0,2.1667,1.6667],[4,2.8333,2.3333],[4,1,0.6667],[2,2.6667,0.3333],[6,4.3333,0.6667],[0,3.5,0.5],[0,2,0.5]]],"glass":["Et glass",5,3,[[4,1.8333,2.3333],[6,3.1667,2.3333],[0,1,0.3333],[4,2.6667,0.6667],[0,4.3333,0.3333],[0,3.5,0.5],[8,2,0.5]]],"pil":["En pil",4,6,[[4,1.3333,1.3333],[6,2.6667,1.3333],[6,1.8333,5],[2,2.1667,3.3333],[4,2.1667,5.6667],[0,2,2.5],[10,2,4]]],"fugl":["En sommerfugl",4,3.4142,[[6,0.6667,1.3333],[4,3.3333,1.3333],[0,1,2.3333],[2,2.6667,2.3333],[0,3.3333,2.3333],[1,2,2.7071],[2,2.5,1]]],"padde":["En skilpadde",6,3,[[4,2.3333,1.3333],[6,3.6667,1.3333],[0,5,1.3333],[0,1.8333,2.3333],[2,4.1667,2.3333],[0,5.5,0.5],[8,1,1.5]]],"and":["En and",5,4,[[2,1.3333,2.6667],[0,2.6667,2.6667],[4,2,1.6667],[6,0.3333,1.6667],[4,4.6667,0.6667],[0,3.5,1.5],[8,4,0.5]]],"kirke":["En låve",3.5,3,[[0,0.6667,1.6667],[4,1.3333,2.3333],[4,2.5,0.6667],[0,2.3333,1.3333],[4,2.6667,1.6667],[0,2.5,2.5],[8,1,0.5]]],"is":["En diamant",5,3,[[2,1.8333,1.6667],[0,3.1667,1.6667],[4,1,0.6667],[2,2.6667,0.3333],[6,4.3333,0.6667],[0,3.5,0.5],[0,2,0.5]]]};
+const figure=(id,lv)=>{const[,W,H,p]=FIG[id];return{lv,W,H,sol:p.map(([o,x,y],k)=>({k,rot:o&7,flip:o>>3,x,y}))}};
 const same=(a,b)=>{const A=poly(a.k,a.rot,a.flip,a.x,a.y),B=poly(b.k,b.rot,b.flip,b.x,b.y);return A.every(p=>B.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-3))};
-return{TANS,LV,poly,overlap,contact,inside,bbox,generate,cover,same,cen};
+return{TANS,LV,FIG,figure,poly,overlap,contact,inside,bbox,generate,cover,same,cen};
 })();
 if(typeof module!='undefined')module.exports=FPT;
 // ---- UI (browser only). env: {buzz,motion,colors,win(stats),msg(text),lvl(name),hintShow(text,doLabel),hintHide()} ----
 if(typeof document!='undefined')FPT.ui=function(env){
-const KEY='forgeshapes.v1',LVKEY='forgeshapes.lvl',STKEY='forgeshapes.solved',MKEY='forgeshapes.mirror';
+const KEY='forgeshapes.v1',LVKEY='forgeshapes.lvl',STKEY='forgeshapes.solved',FGKEY='forgeshapes.fig',MKEY='forgeshapes.mirror';
 // mirroring is a setting, off by default (Bjørn 2026-12-16): then the parallelogram starts with the figure's handedness and Speil is hidden
 const mirrorOn=()=>{try{return localStorage.getItem(MKEY)==='1'}catch(e){return false}};
 const canFlip=()=>!!(T&&T.mirror);
 const svg=document.getElementById('fsTan'),NS='http://www.w3.org/2000/svg';
-let T=null,sel=-1,drag=null,hint=null,solvedN={},G={};
+let T=null,sel=-1,drag=null,hint=null,solvedN={},figs={},G={};
+try{figs=JSON.parse(localStorage.getItem(FGKEY))||{}}catch(e){}
+// figures[id] = the hardest level it is found on, plus one
 try{solvedN=JSON.parse(localStorage.getItem(STKEY))||{}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(T))}catch(e){}};
 const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.sol)&&s.sol.length==7){if(s.mirror===undefined)s.mirror=true;return s}}catch(e){}return null};
 const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 0};
 function fresh(lv=getLv()){
-  const P=FPT.generate(lv);if(!P)return;
+  // first the figures not found on this level yet, then a mix of those and made-up ones
+  const ids=Object.keys(FPT.FIG).filter(i=>i!=(T&&T.fig)),left=ids.filter(i=>!((figs[i]||0)>lv)),from=left.length?left:Math.random()<.5?ids:[];
+  const id=from.length?from[Math.random()*from.length|0]:'',P=id?FPT.figure(id,lv):FPT.generate(lv);if(!P)return;
   const lines=[0,1,2,3,4,5,6].sort(()=>Math.random()-.5).slice(0,FPT.LV[lv].lines);
   // pieces start in the tray, turned at random
   const mirror=mirrorOn(),pf=P.sol.find(s=>FPT.TANS[s.k].id=='P').flip;
-  T={lv,W:P.W,H:P.H,sol:P.sol,lines,pcs:FPT.TANS.map((t,k)=>({k,rot:Math.random()*8|0,flip:!mirror&&t.id=='P'?pf:0,x:0,y:0,at:false})),ms:0,done:false,hints:0,mirror};
+  T={lv,fig:id,W:P.W,H:P.H,sol:P.sol,lines,pcs:FPT.TANS.map((t,k)=>({k,rot:Math.random()*8|0,flip:!mirror&&t.id=='P'?pf:0,x:0,y:0,at:false})),ms:0,done:false,hints:0,mirror};
   sel=-1;sKeep=0;clearHint();save();draw();
 }
 // geometry of the view. The tray shows the pieces at the same size as the figure (Bjørn 01:05),
@@ -4786,7 +4816,7 @@ function draw(){
   if(drag&&drag.live)h+=`<polygon class="tp lift" fill="url(#tg${drag.i})" points="${piecePts(drag.i,drag.pos)}"/>`;
   svg.innerHTML=h;
   const left=T.pcs.filter(q=>!q.at).length;
-  env.msg(T.done?'Figuren er fylt!':left?`${left} ${left==1?'brikke':'brikker'} igjen`:'Noe stemmer ikke helt ennå');
+  env.msg(T.done?(T.fig&&FPT.FIG[T.fig]?FPT.FIG[T.fig][0]+'!':'Figuren er fylt!'):left?`${left} ${left==1?'brikke':'brikker'} igjen`:'Noe stemmer ikke helt ennå');
   env.lvl(FPT.LV[T.lv].name+(T.hints?` · ${T.hints} hint`:''),canFlip());
 }
 // magnet: move the piece so its nearest corner lands on a corner of the figure or another piece
@@ -4820,11 +4850,12 @@ function check(){
   const fit=roughFit();
   if(!fit){const c=FPT.cover(T.sol,T.pcs);if(c.miss>.03||c.out>.03)return}
   T.done=true;sel=-1;solvedN[T.lv]=(solvedN[T.lv]||0)+1;try{localStorage.setItem(STKEY,JSON.stringify(solvedN))}catch(e){}
+  if(T.fig&&FPT.FIG[T.fig]){T.ny=!figs[T.fig];figs[T.fig]=Math.max(figs[T.fig]||0,T.lv+1);try{localStorage.setItem(FGKEY,JSON.stringify(figs))}catch(e){}}
   if(fit)for(const[i,s]of fit)Object.assign(T.pcs[i],{rot:s.rot,flip:s.flip,x:s.x,y:s.y});
   else for(const q of T.pcs){const m=T.sol.find(s=>typ(s.k)==typ(q.k)&&FPT.same(s,{...q,k:s.k}));if(m){q.x=m.x;q.y=m.y}}
   save();draw();env.buzz([20,50,30,50,60],'vinn');
   if(env.motion)celebrate();
-  setTimeout(()=>env.win({ms:T.ms,n:7,solved:solvedN[T.lv],hints:T.hints||0,lvl:FPT.LV[T.lv].name}),env.motion?1500:0);
+  setTimeout(()=>env.win({ms:T.ms,n:7,solved:solvedN[T.lv],hints:T.hints||0,lvl:FPT.LV[T.lv].name,fig:T.fig,ny:T.ny}),env.motion?1500:0);
 }
 // finish: the pieces flash white-hot one after another, the outline glows and sparks fly off the figure
 function celebrate(){
@@ -4913,7 +4944,7 @@ return{
   tick(){if(T&&!T.done){T.ms+=1000;return T.ms}return null},
   ms:()=>T?T.ms:0,done:()=>T&&T.done,lv:()=>T?T.lv:getLv(),setLv(l){try{localStorage.setItem(LVKEY,l)}catch(e){}},
   solved:()=>Object.values(solvedN).reduce((a,b)=>a+b,0),
-  winStats:()=>({ms:T.ms,n:7,solved:solvedN[T.lv]||0,hints:T.hints||0,lvl:FPT.LV[T.lv].name}),
+  winStats:()=>({ms:T.ms,n:7,solved:solvedN[T.lv]||0,hints:T.hints||0,lvl:FPT.LV[T.lv].name,fig:T.fig,ny:T.ny}),figs:()=>figs,busy:()=>!!T&&T.done&&document.getElementById('fsWinOv').hidden,_t:()=>T,
   mirror:()=>!!(T&&T.mirror),mirrorOn,setMirror(on){try{localStorage.setItem(MKEY,on?'1':'0')}catch(e){}}
 };
 };
@@ -4925,9 +4956,22 @@ const COLORS=['#D98C4A','#7FA3C4','#79B39E','#A893C9','#D98A8A','#A9BE6B','#C9C4
 const motion=!matchMedia('(prefers-reduced-motion: reduce)').matches;
 const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));try{if(localStorage.getItem('forgeduko.vib')==='0')return}catch(e){}try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const fmt=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
-const ovOpen=()=>!$('fsSetOv').hidden||!$('fsWinOv').hidden;
-const closeOv=()=>{$('fsSetOv').hidden=true;$('fsWinOv').hidden=true};
-function winCard(w){$('fsWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Hint<b>${w.hints||0}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fsEndLvl').value=G.lv();$('fsLvlBox').classList.add('rnd');syncEnd();$('fsWinOv').hidden=false}
+const ovOpen=()=>!$('fsSetOv').hidden||!$('fsWinOv').hidden||!$('fsWallSetOv').hidden;
+const closeOv=()=>{$('fsSetOv').hidden=$('fsWinOv').hidden=$('fsWallSetOv').hidden=true};
+// a figure as a picture. On the finish card in the colours of the pieces, on the wall in the metal of the hardest level it is found on
+const METAL=['#C77B45','#A9B4BF','#F9A800','#E8E4D8'];
+const figSvg=(id,col)=>{const F=FPT.figure(id,0),s=80/Math.max(F.W,F.H),dx=(84-F.W*s)/2,dy=(84-F.H*s)/2;return`<svg viewBox="0 0 84 84" aria-hidden="true">${F.sol.map((q,i)=>{const c=typeof col=='string'?col:col[i];return`<polygon points="${FPT.poly(q.k,q.rot,q.flip,q.x,q.y).map(([x,y])=>(dx+x*s).toFixed(1)+','+(dy+y*s).toFixed(1)).join(' ')}" fill="${c}" stroke="${typeof col=='string'?c:'#0c0c0c'}" stroke-width="1" stroke-linejoin="round"/>`}).join('')}</svg>`};
+function wall(){
+  const f=G.figs(),ids=Object.keys(FPT.FIG),n=ids.filter(i=>f[i]).length;
+  $('fsWallText').innerHTML=`<b>${n}</b> av ${ids.length} figurer funnet. Vanskeligere nivå gir finere metall.`;
+  $('fsGrid').innerHTML=ids.map(i=>`<div class="${f[i]?'':'off'}">${f[i]?figSvg(i,METAL[f[i]-1]):'<i>?</i>'}<span>${f[i]?FPT.FIG[i][0].replace(/^E[nt] (.)/,(_,c)=>c.toUpperCase()):''}</span></div>`).join('');
+  $('fsWallSetOv').hidden=false;$('fsGrid').scrollTop=0;
+}
+$('fsWallBtn').onclick=()=>{if(G.busy())return;buzz(4);wall()};$('fsWallDone').onclick=()=>{$('fsWallSetOv').hidden=true};
+function winCard(w){const F=FPT.FIG[w.fig],f=G.figs();
+  $('fsWinTitle').textContent=F?F[0]+'!':'Figuren er fylt';$('fsWinPic').innerHTML=F?figSvg(w.fig,COLORS):'';
+  $('fsWinText').textContent=F&&w.ny?`Ny figur i samlingen. Du har ${Object.keys(f).length} av ${Object.keys(FPT.FIG).length}.`:'Alle sju brikkene passet.';
+  $('fsWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Hint<b>${w.hints||0}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fsEndLvl').value=G.lv();$('fsLvlBox').classList.add('rnd');syncEnd();$('fsWinOv').hidden=false}
 function syncEnd(){const l=+$('fsEndLvl').value;[...$('fsEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 const G=FPT.ui({buzz,motion,colors:COLORS,
   msg:t=>{$('fsMsg').textContent=t},lvl:(t,fl)=>{$('fsLvl').textContent=t;$('fsFlip').hidden=!fl},
@@ -4956,7 +5000,7 @@ addEventListener('resize',()=>{if(document.body.dataset.view=='shapes')G.draw()}
 setInterval(()=>{if(document.body.dataset.view!='shapes'||document.hidden||window.forgeHelp?.isOpen()||ovOpen())return;const t=G.tick();if(t!=null)$('fsTime').textContent=fmt(t)},1000);
 // hub picture: a small figure made of the seven pieces
 {const pic=$('picShapes');if(pic){
-  const P=FPT.generate(0),sc=76/Math.max(P.W,P.H),dx=(88-P.W*sc)/2,dy=(88-P.H*sc)/2;
+  const P=FPT.figure('katt',0),sc=76/Math.max(P.W,P.H),dx=(88-P.W*sc)/2,dy=(88-P.H*sc)/2;
   pic.innerHTML=`<svg viewBox="0 0 88 88" width="88" height="88">${P.sol.map((q,i)=>`<polygon points="${FPT.poly(q.k,q.rot,q.flip,q.x,q.y).map(([x,y])=>(dx+x*sc).toFixed(1)+','+(dy+y*sc).toFixed(1)).join(' ')}" fill="${COLORS[i]}" stroke="#0c0c0c" stroke-width="1.5" stroke-linejoin="round"/>`).join('')}</svg>`;
 }}
 Object.defineProperty(window,'forgeShapes',{value:{
@@ -9404,15 +9448,24 @@ function makeRow(){
       row.push({c,w,k:KW[w][Math.random()*2|0]});c+=w;
     }
     const n=row.reduce((a,b)=>a+b.w,0);
-    if(n>=L.lo&&n<=W-1&&row.length>=2)return row;
+    // from the second shift a bar glows now and then
+    if(n>=L.lo&&n<=W-1&&row.length>=2){if(S&&S.sh>1&&Math.random()<.22)row[Math.random()*row.length|0].g=1;return row}
   }
   return[{c:0,w:2,k:0},{c:3,w:3,k:3},{c:7,w:1,k:1}];
 }
+// what melts when these rows are full: the bars in them, and all bars touching the top or underside of a glowing one (which may glow too)
+function melting(bs,f){
+  const out=new Set(bs.filter(b=>f.includes(b.r)));
+  for(const g of out)if(g.g)for(const b of bs)if(Math.abs(b.r-g.r)==1&&b.c<g.c+g.w&&g.c<b.c+b.w)out.add(b);
+  return out;
+}
+// a shift is a number of rows to melt; each one is a little longer
+const goal=n=>4+2*n;
 // play one move on a copy: how many rows it clears in total (cascades included)
 function simulate(bs,id,c){
   const cp=bs.map(b=>({...b}));const b=cp.find(x=>x.id==id);b.c=c;
   let rows=0,steps=0;
-  for(;;){settle(cp);const f=fullRows(cp);if(!f.length)break;steps++;rows+=f.length;for(let i=cp.length-1;i>=0;i--)if(f.includes(cp[i].r))cp.splice(i,1)}
+  for(;;){settle(cp);const f=fullRows(cp);if(!f.length)break;steps++;rows+=f.length;const m=melting(cp,f);for(let i=cp.length-1;i>=0;i--)if(m.has(cp[i]))cp.splice(i,1)}
   const top=cp.length?Math.min(...cp.map(x=>x.r)):H;
   return{rows,steps,top,left:cp.length};
 }
@@ -9428,21 +9481,27 @@ function ingot(x,w,h,col){
   rr(m,m,w-2*m,h-2*m,r);x.fillStyle=g;x.fill();
   x.lineWidth=Math.max(1,h*.025);x.strokeStyle='rgba(255,255,255,.28)';rr(m+h*.07,m+h*.07,w-2*m-h*.14,h-2*m-h*.14,r*.6);x.stroke();
 }
-function art(w,k){
-  const key='|'+w+'|'+k+'|'+u.toFixed(1)+'|'+dpr();
+// a glowing bar: white-hot in the middle, yellow edge, light around it
+function glow(x,w,h){
+  x.save();x.shadowColor='#F9A800';x.shadowBlur=h*.3*dpr();ingot(x,w,h,'#F57C00');x.restore();
+  const g=x.createLinearGradient(0,h*.12,0,h*.88);g.addColorStop(0,'#FFB52E');g.addColorStop(.5,'#FFF3CF');g.addColorStop(1,'#F9A800');
+  x.beginPath();x.roundRect(h*.13,h*.13,w-h*.26,h*.74,h*.12);x.fillStyle=g;x.fill();x.lineWidth=Math.max(1.5,h*.05);x.strokeStyle='#F9A800';x.stroke();
+}
+function art(w,k,hot){
+  const key='|'+w+'|'+k+'|'+(hot?1:0)+'|'+u.toFixed(1)+'|'+dpr();
   let c=CACHE.get(key);if(c)return c;
   c=document.createElement('canvas');
   // always our own bar drawing: Blast styles split a piece into cells, and here a bar must read as one piece
   {const P=dpr(),p=u*PAD;c.width=Math.ceil((w*u+2*p)*P);c.height=Math.ceil((u+2*p)*P);c.style.width=w*u+2*p+'px';c.style.height=u+2*p+'px';
-    const x=c.getContext('2d');x.scale(P,P);x.translate(p,p);ingot(x,w*u,u,COLORS[k])}
+    const x=c.getContext('2d');x.scale(P,P);x.translate(p,p);if(hot)glow(x,w*u,u);else ingot(x,w*u,u,COLORS[k])}
   if(CACHE.size>200)CACHE.clear();CACHE.set(key,c);return c;
 }
 function paint(el,b){
   if(!(u>0))return;
-  const src=art(b.w,b.k);let cv=el.firstChild;if(!cv){cv=document.createElement('canvas');el.appendChild(cv)}
+  const src=art(b.w,b.k,b.g);let cv=el.firstChild;if(!cv){cv=document.createElement('canvas');el.appendChild(cv)}
   cv.width=src.width;cv.height=src.height;cv.style.width=src.style.width;cv.style.height=src.style.height;cv.style.left=cv.style.top=-u*PAD+'px';
   const x=cv.getContext('2d');x.clearRect(0,0,cv.width,cv.height);x.drawImage(src,0,0);
-  el.style.width=b.w*u+'px';el.style.height=u+'px';el.__p=b.w+'|'+b.k+'|'+styleKey;
+  el.style.width=b.w*u+'px';el.style.height=u+'px';el.__p=b.w+'|'+b.k+'|'+(b.g||0)+styleKey;
 }
 const place=(el,c,r)=>{el.style.transform=`translate(${c*u}px,${r*u}px)`};
 function sync(anim){
@@ -9450,7 +9509,7 @@ function sync(anim){
   for(const b of S.b){
     let el=els.get(b.id);
     if(!el){el=document.createElement('div');el.className='slk';el.dataset.id=b.id;board.appendChild(el);els.set(b.id,el);if(b.from!=null){place(el,b.c,b.from);el.offsetWidth}}
-    if(el.__p!=b.w+'|'+b.k+'|'+styleKey)paint(el,b);
+    if(el.__p!=b.w+'|'+b.k+'|'+(b.g||0)+styleKey)paint(el,b);
     el.classList.toggle('anim',!!anim);place(el,b.c,b.r);delete b.from;
   }
   board.classList.toggle('warn',S.b.some(b=>b.r<=1));
@@ -9462,25 +9521,26 @@ function resize(){
   sync(false);next();
 }
 function next(){
-  const n=$('slNext');n.innerHTML=S.n.map(b=>`<i style="left:calc(${b.c/W*100}% + 2px);width:calc(${b.w/W*100}% - 4px);--c:${COLORS[b.k]}"></i>`).join('');
+  const n=$('slNext');n.innerHTML=S.n.map(b=>`<i style="left:calc(${b.c/W*100}% + 2px);width:calc(${b.w/W*100}% - 4px);--c:${b.g?'#FFE08A':COLORS[b.k]}"${b.g?' class="g"':''}></i>`).join('');
 }
 const setH=(el,h)=>{if(el.__h!==h){el.__h=h;el.innerHTML=h}};
 function hud(){
   if(window.rollNum)window.rollNum($('slScore'),S.score);else $('slScore').textContent=S.score;
   $('slBest').textContent='Rekord '+best;
   setH($('slHeat'),[0,1,2,3,4].map(i=>FLAME(i<S.heat)).join('')+(S.heat?`<em>×${S.heat+1}</em>`:'<em></em>'));
+  $('slShift').textContent='Skift '+S.sh;$('slGoal').style.width=S.sr/goal(S.sh)*100+'%';$('slGoalT').textContent=S.sr+' av '+goal(S.sh)+' rader';
   board.classList.toggle('hot',S.heat>=3);
 }
 const msg=t=>{$('slMsg').textContent=t||''};
 
 // ---------- state ----------
 function save(){try{localStorage.setItem(KEY,JSON.stringify(S));localStorage.setItem(bkey(S.lv),best)}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.b)&&Array.isArray(s.n)&&typeof s.score=='number'){s.lv=LV[s.lv]?s.lv:1;return s}}catch(e){}return null}
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.b)&&Array.isArray(s.n)&&typeof s.score=='number'){s.lv=LV[s.lv]?s.lv:1;s.sh=s.sh||1;s.sr=s.sr||0;return s}}catch(e){}return null}
 function rise(bs,row,nid){for(const b of bs){b.from=b.r;b.r--}for(const x of row)bs.push({id:nid++,r:H-1,from:H,...x});return nid}
 function fresh(lv){
   if(!(lv>=0&&lv<4))lv=S?S.lv:getLv();
   try{localStorage.setItem(LVKEY,lv)}catch(e){}
-  best=getBest(lv);S={lv,b:[],n:[],score:0,heat:0,moves:0,rows:0,id:1,over:false};
+  best=getBest(lv);S={lv,b:[],n:[],score:0,heat:0,moves:0,rows:0,id:1,over:false,sh:1,sr:0};
   // start with a few rows, settled, with nothing ready to clear
   S.n=makeRow();for(let i=0;i<LV[lv].st;i++){S.id=rise(S.b,S.n,S.id);S.n=makeRow();settle(S.b);
     for(let f;(f=fullRows(S.b)).length;){S.b=S.b.filter(b=>!f.includes(b.r));settle(S.b)}}
@@ -9494,26 +9554,36 @@ function fresh(lv){
 async function play(b,c){
   busy=true;clearTip();msg('');
   b.c=c;S.moves++;
-  let step=0,got=0,pts=0;
+  let step=0,got=0,pts=0,up=false;
   for(;;){
     if(settle(S.b)){sync(true);await wait(MO().base)}
     const f=fullRows(S.b);if(!f.length)break;
     step++;got+=f.length;
-    const mult=(S.heat+1)*step,p=f.length*80*mult+(f.length>1?f.length*40:0);pts+=p;
+    const mult=(S.heat+1)*step,hot=melting(S.b,f),ex=[...hot].filter(x=>!f.includes(x.r)).length,p=f.length*80*mult+(f.length>1?f.length*40:0)+ex*60*(S.heat+1);pts+=p;
     for(const r of f){const g=document.createElement('div');g.className='slrow';g.style.top=r*u+'px';g.style.height=u+'px';board.appendChild(g);g.offsetWidth;g.classList.add('on');setTimeout(()=>g.remove(),MO().slow)}
-    for(const x of S.b)if(f.includes(x.r)){const el=els.get(x.id);el.classList.add('anim','melt')}
+    for(const x of hot){const el=els.get(x.id);el.classList.add('anim','melt')}
     buzz(f.length>1||step>1?[20,40,30]:18,'rydd');
     await wait(MO().base);
-    S.b=S.b.filter(x=>!f.includes(x.r));S.rows+=f.length;sync(false);
+    S.b=S.b.filter(x=>!hot.has(x));S.rows+=f.length;S.sr+=f.length;sync(false);
     S.score+=p;hud();
-    msg(step>1?`Kjede ×${step}! +${p}`:f.length>1?`${f.length} rader! +${p}`:`+${p}`);
+    msg(ex?`Glødebarren smeltet ${ex} til! +${p}`:step>1?`Kjede ×${step}! +${p}`:f.length>1?`${f.length} rader! +${p}`:`+${p}`);
   }
   if(got){S.heat=Math.min(4,S.heat+1);if(!S.b.length){S.score+=500;pts+=500;msg('Tomt brett! +500')}}
   else S.heat=Math.max(0,S.heat-1);
+  // the shift is done: a bonus, the two lowest rows go, and no new row this time
+  if(S.sr>=goal(S.sh)){
+    up=true;const p=S.sh*200;S.score+=p;S.sh++;S.sr=0;hud();buzz([20,40,30,40,50],'vinn');
+    for(const x of S.b)if(x.r>=H-2)els.get(x.id).classList.add('anim','melt');
+    msg(`Skift ${S.sh-1} er ferdig! +${p}`+(S.sh==2?' Nå kommer det glødebarrer.':''));await wait(MO().slow);
+    S.b=S.b.filter(x=>x.r<H-2);sync(false);settle(S.b);sync(true);await wait(MO().base);
+    for(let f;(f=fullRows(S.b)).length;){S.b=S.b.filter(x=>!f.includes(x.r));settle(S.b);sync(true)}
+    if(S.sh==2&&!S.n.some(x=>x.g))S.n[0].g=1;next();
+  }
   if(S.score>best)best=S.score;
   hud();
   // the next row pushes up; anything already in the top row is pushed out
   if(S.b.some(x=>x.r==0)){S.over=true;save();busy=false;showEnd();return}
+  if(up&&S.b.length>2){save();busy=false;return}
   if(got&&S.b.length>4&&Math.random()<LV[S.lv].rest){msg('Pust ut! Ingen ny rad.');save();busy=false;return}
   S.id=rise(S.b,S.n,S.id);S.n=makeRow();sync(true);next();
   await wait(MO().base);
@@ -9522,8 +9592,8 @@ async function play(b,c){
   save();busy=false;
 }
 function showEnd(){
-  $('slEndStats').innerHTML=`<div>Poeng<b>${S.score}</b></div><div>Rekord<b>${best}</b></div><div>Rader<b>${S.rows}</b></div>`;
-  const ny=S.score>=best&&S.score>0;$('slEndTitle').textContent=ny?'Ny rekord!':'Smia er full';$('slEndText').textContent='Stabelen nådde toppen på '+LV[S.lv].name.toLowerCase()+'.';
+  $('slEndStats').innerHTML=`<div>Poeng<b>${S.score}</b></div><div>Rekord<b>${best}</b></div><div>Skift<b>${S.sh}</b></div>`;
+  const ny=S.score>=best&&S.score>0;$('slEndTitle').textContent=ny?'Ny rekord!':'Smia er full';$('slEndText').textContent='Stabelen nådde toppen på '+LV[S.lv].name.toLowerCase()+'. Du smeltet '+S.rows+(S.rows==1?' rad.':' rader.');
   $('slEndLvl').value=S.lv;ticks('slEndLvl','slEndTicks');$('slEndOv').hidden=false;buzz([30,60,30],ny?'vinn':'tap');
 }
 

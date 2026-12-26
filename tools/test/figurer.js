@@ -1,0 +1,20 @@
+// ForgeShapes: figurene lar seg legge, samles i metall etter nivå, og gamle runder åpner. ForgeSlide: skift og glødebarrer, og gamle runder får skift 1
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch(),err=[],krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
+const U=process.env.URL||'http://localhost:8123/',ny=async(hash,init)=>{const c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});c.setDefaultTimeout(9000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));if(init)await p.addInitScript(init);await p.goto(U+hash);await p.waitForTimeout(600);return p};
+let p=await ny('#forge-shapes');await p.click('#hjelpOk');
+krev('hver figur er sju brikker uten overlapp',await p.evaluate(()=>Object.keys(FPT.FIG).every(id=>{const F=FPT.figure(id,0),P=F.sol.map(q=>FPT.poly(q.k,q.rot,q.flip,q.x,q.y));if(P.length!=7)return false;
+  for(let i=0;i<7;i++)for(let j=0;j<i;j++){const c=FPT.cen(P[i]);if(FPT.overlap(P[i].map(([x,y])=>[x*.999+c[0]*.001,y*.999+c[1]*.001]),P[j]))return false}
+  const[x0,y0,x1,y1]=FPT.bbox(P);return Math.abs(x0)+Math.abs(y0)+Math.abs(x1-F.W)+Math.abs(y1-F.H)<.01})));
+const løs=async()=>{for(let k=0;k<7;k++){await p.click('#fsHintBtn');await p.click('#fsHintDo')}await p.waitForSelector('#fsWinOv:not([hidden])')};
+await løs();const navn=await p.innerText('#fsWinTitle');krev('sluttkortet sier hva det ble: '+navn,/^E[nt] .+!$/.test(navn));krev('sluttkortet får plass',await p.evaluate(()=>{const k=document.querySelector('#fsWinOv .card').getBoundingClientRect();return k.top>=0&&k.bottom<=innerHeight}));
+await p.evaluate(()=>{const i=document.getElementById('fsEndLvl');i.value=2;i.oninput()});await p.click('#fsNext');await løs();await p.click('#fsNext');await p.waitForTimeout(200);await p.click('#fsWallBtn');
+krev('to figurer på veggen',/^[12] av 15/.test(await p.innerText('#fsWallText')));krev('metall etter nivå',await p.evaluate(()=>Object.values(JSON.parse(localStorage['forgeshapes.fig'])).includes(3)));
+p=await ny('#forge-slide',()=>{localStorage['forgeslide.v1']??='{"b":[{"id":1,"r":9,"c":0,"w":4,"k":4},{"id":2,"r":9,"c":5,"w":3,"k":3},{"id":3,"r":8,"c":4,"w":1,"k":1,"g":1},{"id":4,"r":7,"c":4,"w":1,"k":1},{"id":5,"r":8,"c":1,"w":1,"k":1}],"n":[{"c":0,"w":2,"k":0},{"c":3,"w":3,"k":3}],"score":240,"heat":0,"moves":9,"rows":3,"id":6,"over":false}'});
+krev('gammel runde får skift 1',await p.innerText('#slShift')==='Skift 1'&&await p.innerText('#slScore')==='240');
+// brikke 5 flyttes ett hakk: glødebarren (3) faller i hullet, raden smelter, og brikken over glødebarren går med
+const r=await p.locator('.slk[data-id="5"]').boundingBox();await p.mouse.move(r.x+r.width/2,r.y+r.height/2);await p.mouse.down();await p.mouse.move(r.x+r.width*1.5,r.y+r.height/2,{steps:4});await p.mouse.up();await p.waitForTimeout(1500);
+krev('glødebarren tok med seg barren over',await p.locator('.slk[data-id="4"]').count()===0&&await p.locator('.slk[data-id="3"]').count()===0&&await p.locator('.slk[data-id="5"]').count()===1);krev('raden teller i skiftet',/^1 av 6/.test(await p.innerText('#slGoalT')));
+p=await ny('#forge-slide',()=>{localStorage['forgeslide.v1']??='{"b":[{"id":1,"r":9,"c":0,"w":4,"k":4},{"id":2,"r":9,"c":5,"w":3,"k":3},{"id":3,"r":8,"c":5,"w":1,"k":1},{"id":4,"r":8,"c":0,"w":1,"k":1}],"n":[{"c":0,"w":2,"k":0},{"c":3,"w":3,"k":3}],"score":0,"heat":0,"moves":9,"rows":5,"id":5,"over":false,"sh":1,"sr":5}'});
+const q=await p.locator('.slk[data-id="3"]').boundingBox();await p.mouse.move(q.x+q.width/2,q.y+q.height/2);await p.mouse.down();await p.mouse.move(q.x-q.width/2,q.y+q.height/2,{steps:4});await p.mouse.up();await p.waitForTimeout(2200);
+krev('skift 2 og bonus',await p.innerText('#slShift')==='Skift 2'&&/^0 av 8/.test(await p.innerText('#slGoalT'))&&await p.innerText('#slScore')==='280');krev('første glødebarre kommer',await p.locator('#slNext .g').count()===1||await p.evaluate(()=>JSON.parse(localStorage['forgeslide.v1']).b.some(x=>x.g)));
+if(err.length)throw Error(err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
