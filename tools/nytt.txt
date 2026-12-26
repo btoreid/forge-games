@@ -5,6 +5,7 @@
 1.181|ForgeEscape: tre nye rom, Alkymistens kjeller, Skuta og Bankhvelvet, og ingen gåter kan løses med flaks.
 1.181|«Ferdig» i innstillingene er nå en egen gul knapp nederst.
 1.181|Færre omlastinger: TV-en og mobilene henter ny versjon bare når noen starter et spill.
+1.181|50 nye låter i TV-spillene, og egen stemning i hvert rom i ForgeEscape.
 1.180|ForgeIQ: IQ-en regnes strengere, dere kan velge 10 og 15 sekunder, og svar kan rettes fra resultatlista.
 1.180|TV-spillene: lyden følger nå nedtellingen.
 1.179|ForgeQuiz og ForgeJunior: svarene står likt på TV-en og mobilen, og TV-en sier fra når lyden trenger et klikk.
