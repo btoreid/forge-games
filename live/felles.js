@@ -116,5 +116,29 @@ async function tilgang(N, M) {
     await new Promise(r => { bedt = r; setTimeout(r, 4000) });
   }
 }
+/* TV-en: den som går ut av siden, forsvinner fra lista etter ett minutt uten livstegn, og med en gang når de velger «Forlat spillet». Spillet venter ikke på dem.
+   De blir liggende i G.pl med vk, så poengene står, og er på plass igjen når mobilen melder seg. spillere() og tavle() tar ikke med dem som har vk.
+   Bruker G, P, N og rot() fra TV-siden. nett(ok) kalles med tilstanden fra N.lytt, rydd() i innkomst og i den faste runden, glem() når et nytt spill starter, og liste() blir s.vk. */
+const Vekk = {
+  fra: Infinity, sist: 0, TID: 6e4,
+  fersk(x) { return !!x && N.tid() - x.t < this.TID },
+  /* Har TV-en vært uten nett eller sovet, er alt den vet gammelt. Da stilles klokka, og mobilene får tid til å melde seg før noen tas bort */
+  nett(ok) {
+    if (!ok) { this.fra = Infinity; return } if (this.fra < Infinity || this.spor) return; const jeg = this.spor = {};
+    N.put(rot() + '/t', SV).then(t => { N.stillKlokka(t); this.fra = Date.now() + 15e3 }, () => {}).finally(() => { if (this.spor === jeg) this.spor = null });
+  },
+  /* Sant når noen er tatt bort fra lista eller er kommet tilbake. ut(uid) kalles for hver som tas bort */
+  rydd(ut) {
+    const naa = Date.now(), sov = naa - this.sist > 5000; this.sist = naa; if (sov && this.fra < Infinity) { this.nett(false); this.nett(true) }
+    let ny = false; for (const [u, p] of Object.entries(G.pl)) { const x = P[u];
+      if (p.vk) { if (x?.n && !x.b && this.fersk(x)) { delete p.vk; ny = true } }
+      else if (G.ph !== 'end' && this.fra < Infinity && (x ? naa > this.fra && !this.fersk(x) : G.ph !== 'lobby')) { p.vk = 1; ny = true; ut?.(u) } } // resultatlista står urørt til neste spill
+    return ny;
+  },
+  /* Et nytt spill starter: de som er borte, er ikke med. Kommer de tilbake, blir de med som andre som kommer sent, med samme farge */
+  glem() { for (const [u, p] of Object.entries(G.pl)) if (p.vk || this.fra < Infinity && Date.now() > this.fra && !this.fersk(P[u])) { (G.arv ||= {})[u] = { c: p.c, cid: p.cid, ...(p.g ? { g: 1 } : {}) }; delete G.pl[u] } },
+  /* Alle som er borte fra lista, men ikke tatt ut av den som styrer. Mobilen deres venter da på å komme på plass igjen */
+  liste() { const l = [...Object.keys(P).filter(u => !G.pl[u]), ...Object.keys(G.pl).filter(u => G.pl[u].vk)]; return l.length ? { vk: Object.fromEntries(l.map(u => [u, 1])) } : {} },
+};
 /* Skjermen skal ikke sovne midt i en runde */
 function vaaken() { let l; const f = async () => { try { if (!document.hidden) l = await navigator.wakeLock?.request('screen') } catch (e) {} }; document.addEventListener('visibilitychange', f); addEventListener('pointerdown', f, { once: true }); f() }
