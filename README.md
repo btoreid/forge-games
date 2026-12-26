@@ -79,6 +79,8 @@ Innhentingsbonusen (`innhenting` i `quizfelles.js`, bryteren `opt.hent`, på fra
 
 Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året. `tools/quiz/kontrollert.txt` viser hvilke spørsmål som er slått opp, og hvor.
 
+Svarboksene ligger likt på TV-en og mobilen i alle TV-spillene (Bjørn 26.12.2026): tekstsvar i en liste med A øverst, og bilder eller figurer som svar i to ganger to med A og B øverst. Det gjelder også når svaret vises, og når spørsmålet har bilde. Tester for ForgeQuiz og ForgeJunior: `quiz-likt`.
+
 Omtrent 30 prosent av spørsmålene i en runde har et bilde eller et flagg (`BILDEANDEL` og `vilBilde` i `quizfelles.js`), så lenge kategoriene som er valgt, har bilder. Spørsmålene står i `tools/quiz/bilder.txt`, og fotograf, kilde, lisens og utsnitt i `tools/quiz/bildekilder.tsv`. Nytt bilde: legg en linje i begge filene, kjør `python3 tools/quiz/hentbilder.py` (lager `live/bilder/<kode>.webp`) og så `bygg.py`. Et bilde som endres, må få ny kode, for mobilene lagrer dem. Bruk bare bilder som kan selges videre (CC BY, CC0), uten ansikter som kan kjennes igjen og uten vannmerker. På TV-en ligger bildet ved siden av svarene, så klokka og navnene står på samme sted som ellers (test: `quiz-sprett`). Fotografen vises sammen med svaret, og alle står i `live/bilder.html`, som `bygg.py` lager. Runden trekkes på nytt uten bildene som ikke lot seg hente (`medBilder`), så solospillet virker uten nett. Test: `quiz-bilder`.
 
 Kategoriene har «Velg alle» og «Velg bort alle» også her og i solospillet. Uten kategorier kan ingen starte (`tomt`), og en runde som er i gang, går videre som den er. Test: `quiz-kat`.
@@ -104,7 +106,7 @@ Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og
 - `live/iqfelles.js` har valgene. Svarene går i tallet `a.v` også for rutenett og tall (`IQ.pakk` og `IQ.pakkUt`), så databasereglene er de samme som i de andre spillene.
 - Kortet før hver del viser bare et merke og en strek som tømmes, aldri noe som kan ligne en oppgave. Folk begynner å løse det.
 - Den som styrer, kan rette svar underveis og fra resultatlista (`rett` i `iqtest-tv.html`). Da regnes IQ, rekkefølge, kurve og logg ut på nytt.
-- Svarboksene ligger likt på TV-en og mobilen: figurer to og to, tekst i en liste. Ligger tekstsvarene under en bred figur på TV-en, er de to og to begge steder (`to2`). `iq-spill` sjekker det for hvert slag.
+- Svarboksene ligger likt på TV-en og mobilen: samme regel som i ForgeQuiz, med ett unntak: Ligger tekstsvarene under en bred figur på TV-en, er de to og to begge steder (`to2`). `iq-spill` sjekker det for hvert slag.
 - Bildene på hukommelsesbrettet er de samme som i ForgeJunior.
 
 Tester: `iq-oppgaver` (lager tusenvis og sjekker at nøyaktig ett svar er riktig), `iq-poeng` (vanlige, gode og svake spillere simulert), `iq-spill` (en hel runde, og retting fra resultatlista) og `iq-plass` (alt får plass, også med 24 spillere).
