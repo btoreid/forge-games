@@ -45,6 +45,8 @@ Skal bare ordlyden på et spørsmål endres, legges linja `gammel tekst|ny tekst
 
 Kategorien Verden ble 26.12.2026 delt i Geografi og Allmennkunnskap (Bjørns ønske). Allmennkunnskap er samfunn, organisasjoner, tro, skikker og uttrykk. Kategoriene i menyene kommer fra spørsmålene og trenger ingen egen liste.
 
+Årstall regnes i ring, så 97 mot 1 er 4 feil. Innstillingen «Årstall teller hele veien» (`hel`, av fra start) gir 96. Den finnes på TV-en, mobilen og på én telefon.
+
 Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og `niva.txt` overstyrer enkeltspørsmål. Trekningen i `index.html` (`draw1`) gir hvert spørsmål en vekt = nivå × tommel opp/ned × variasjon.
 
 ### Begrunnelsen bak «i»-knappen

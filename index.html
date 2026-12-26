@@ -1828,7 +1828,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.162" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.166" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
@@ -17297,7 +17297,7 @@ Teknologi|Når foreslo Tim Berners-Lee World Wide Web? Svar med de to siste sifr
 const CATS=[...new Set(BANK.map(x=>x.c))].sort((a,b)=>a.localeCompare(b,'nb')),COL=['#d9405f','#1f7ae0','#12a06a','#f27a1a','#8a3ffc','#00a9b8','#e85fc0','#7a5a3a'];
 const KEY='forge100.v1',app=document.getElementById('nhApp'),$=s=>app.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-let S={phase:'setup',n:10,lvl:'mix',off:[],mode:'each',bull:false,players:[],used:[],qs:[],i:0,g:{},edit:false};
+let S={phase:'setup',n:10,lvl:'mix',off:[],mode:'each',bull:false,hel:false,players:[],used:[],qs:[],i:0,g:{},edit:false};
 const ok=d=>d&&typeof d==='object'&&Array.isArray(d.players)&&Array.isArray(d.qs)&&d.qs.every(q=>BANK.some(b=>b.q===q)||d.qb?.[q]||GONE[q]);
 // spørsmål som er fjernet eller omskrevet i en ny versjon, virker ut runden: de ligger i qb, som lagres med runden
 const GONE={'Hvor mange meter langt er Gokstadskipet, avrundet?':{q:'Hvor mange meter langt er Gokstadskipet, avrundet?',a:23,n:'',c:'Historie',g:'histfakta',y:0,l:3}};
@@ -17337,7 +17337,7 @@ function retune(){const p=pool();if(!p.length)return;const open=S.qs.map((q,i)=>
 const year=q=>{const m=q.y&&q.n.match(/\d{3,4}/);return m?m[0]:''}; // hele årstallet, også århundret
 const ansTxt=q=>year(q)||q.a;
 const big=q=>{const y=year(q);return y?`<span class="cen">${y.slice(0,-2)}</span>${y.slice(-2)}`:q.a};
-const raw=(p,i)=>{const v=S.g[p.id]?.[i];if(typeof v!=='number')return null;const q=Q(i),e=Math.abs(v-q.a),d=q.y?Math.min(e,100-e):e;return d===0&&S.bull?-10:d};
+const raw=(p,i)=>{const v=S.g[p.id]?.[i];if(typeof v!=='number')return null;const q=Q(i),e=Math.abs(v-q.a),d=q.y&&!S.hel?Math.min(e,100-e):e;return d===0&&S.bull?-10:d};
 const mean=l=>{l=l.filter(x=>x!=null);return l.length?Math.round(l.reduce((a,b)=>a+b,0)/l.length):null};
 // 'avg' = opptatt spiller: snittet av egne poeng på spørsmål med vist svar, ellers snittet av de andre på dette spørsmålet
 const pts=(p,i)=>S.g[p.id]?.[i]!=='avg'?raw(p,i):mean((S.phase==='result'?S.qs.map((_,k)=>k):shown()).map(k=>raw(p,k)))??mean(S.players.map(o=>raw(o,i)));
@@ -17359,13 +17359,13 @@ const MINI=(()=>{let t='';for(let v=10;v<=90;v+=10){const[a,b]=pos(v,168),[c,d]=
 let katOpen=false;app.addEventListener('toggle',e=>{if(e.target.id==='nhKat')katOpen=e.target.open},true);
 const tips=()=>S.players.length>1?'Dra i strekene for å endre rekkefølgen.':S.players.length?'':'Uten navn regner dere poengene selv.';
 function setup(){app.innerHTML=`<div class="hero">${MINI}<div><b>Hvor nær kommer dere?</b><span>Alle svar er tall fra 0 til 100.</span></div></div>
-<details class="how"><summary>Slik spiller dere</summary><p>Les spørsmålet høyt. Alle skriver et tall på lappen sin, og tallene legges inn før svaret vises. Avviket fra svaret er poengene, og lavest sum vinner. For årstall går tallene i ring, så 99 og 01 er to fra hverandre.</p></details>
+<details class="how"><summary>Slik spiller dere</summary><p>Les spørsmålet høyt. Alle skriver et tall på lappen sin, og tallene legges inn før svaret vises. Avviket fra svaret er poengene, og lavest sum vinner. ${S.hel?'For årstall teller hele avstanden, så 97 og 1 er 96 fra hverandre.':'For årstall går tallene i ring, så 99 og 01 er to fra hverandre.'}</p></details>
 ${window.FORGE_LIVE?.apiKey?`<button class="mrad vid tvr" data-a="tv">${ik('tv')}<span>Spill på TV<small>Alle svarer på egen mobil</small></span></button>`:''}
 <h2>Spillere</h2>
 <form id="nhAdd"><input type="text" id="nhName" maxlength="20" placeholder="Navn" aria-label="Navn på spiller" autocomplete="off" enterkeyhint="done"><button>Legg til</button></form>
 <p id="nhMsg" role="status" style="min-height:0"></p><div id="nhQuick">${quick()}</div>
 <div id="nhPls">${pls(1)}</div><p class="note tips" id="nhTips">${tips()}</p>
-<h2>Runden</h2><div class="rader">${seg('Spørsmål','n',[5,10,15,20].map(n=>[n,n]),S.n)}${seg('Vis svaret','mode',[['each','Hver gang'],['end','Til slutt']],S.mode)}${tune()}${bryter('Bonus for helt riktig','10 poeng mindre når noen treffer blink',S.bull,'bull')}</div>
+<h2>Runden</h2><div class="rader">${seg('Spørsmål','n',[5,10,15,20].map(n=>[n,n]),S.n)}${seg('Vis svaret','mode',[['each','Hver gang'],['end','Til slutt']],S.mode)}${tune()}${bryter('Bonus for helt riktig','10 poeng mindre når noen treffer blink',S.bull,'bull')}${bryter('Årstall teller hele veien','97 mot 1 blir 96 feil, ikke 4',S.hel,'hel')}</div>
 <div class="mer"><button data-a="log">${ik('log')}Tidligere spill</button><button data-a="menu">${ik('menu')}Tilbakemeldinger</button></div>
 <div class="bar"><button class="go" data-a="start"${nOn()?'':' disabled'}>Start spillet</button></div>`}
 const TH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4.5-8c1.7 0 2.8 1.3 2.4 3L13 9h6.2c1.3 0 2.2 1.2 1.9 2.4l-2 8c-.2.9-1 1.6-2 1.6H7"/></svg>';
@@ -17514,10 +17514,10 @@ let quitAt=0;
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':'),v=r.join(':');
   if(a==='why'){why(+v);return}
   if((b.closest('.bar')||a==='logdel')&&Date.now()-at<450)return; // dobbelttrykk skal ikke avsløre neste svar
-  if(a==='n')S.n=+v;else if(a==='mode')S.mode=v;else if(a==='bull')S.bull=!S.bull;
+  if(a==='n')S.n=+v;else if(a==='mode')S.mode=v;else if(a==='bull')S.bull=!S.bull;else if(a==='hel')S.hel=!S.hel;
   else if(a==='lvl')S.lvl=v;else if(a==='cat')S.off=S.off.includes(v)?S.off.filter(c=>c!==v):[...S.off,v];else if(a==='cats')S.off=v==='on'?[]:[...CATS];
   else if(a==='del')S.players=S.players.filter(p=>p.id!==v);
-  if(['n','mode','bull','cat','cats','lvl','del'].includes(a)){if(S.phase==='menu')S.dirty=1;render(false);[...app.querySelectorAll('[data-a]')].find(x=>x.dataset.a===b.dataset.a)?.focus({preventScroll:true});return}
+  if(['n','mode','bull','hel','cat','cats','lvl','del'].includes(a)){if(S.phase==='menu')S.dirty=1;render(false);[...app.querySelectorAll('[data-a]')].find(x=>x.dataset.a===b.dataset.a)?.focus({preventScroll:true});return}
   if(['show','nextask','fasit'].includes(a)&&!b.dataset.sure){const m=S.players.filter(p=>S.g[p.id]?.[S.i]==null);
     if(m.length){b.dataset.sure=1;b.dataset.l=b.textContent;b.style.fontSize='17px';b.textContent=(m.length>2?`${m.length} spillere mangler tall`:m.map(p=>p.name).join(' og ')+' mangler tall')+'. Trykk igjen for å gå videre';cur=m[0].id;fresh=true;upd();at=Date.now();return}}
   if(a==='up'||a==='down'){const q=S.qs[S.i],f=FB[q]??={v:0,k:[]},t=a==='up'?1:-1;f.t=Date.now();f.v=f.v===t?0:t;
