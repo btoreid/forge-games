@@ -1495,7 +1495,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic prpic" id="picPairs"></span>
       <span><h2>Forge<b>Pairs</b></h2><p>Finn to halvdeler i haugen, og sett dem sammen.</p><span class="st" id="stPairs"></span></span>
     </button>
-    <button type="button" class="tile" data-go="march" data-v="1.113" data-kat="action">
+    <button type="button" class="tile" data-go="march" data-v="1.114" data-kat="action">
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
@@ -1528,7 +1528,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.113 · 26.12.2026 03:40</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.114 · 26.12.2026 03:43</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -11409,7 +11409,7 @@ function step(S,dt){
   S.heat=Math.max(0,S.heat-dt*.016/(1+2*(S.mods.belg||0)+.06*S.up.varme));
   while(S.q.length&&S.base+S.q[0].z<S.z+SIGHT){const o=S.q.shift();if(KIND[o.t])foe(S,o);else S.items.push({...o,z:S.base+o.z})}
   // throw
-  if(S.mods.vakt){S.vt+=dt*S.mods.vakt;if(S.vt>3.7){S.vt=0;S.n++;S.max=Math.max(S.max,S.n);S.ev.push({t:'vakt'})}}
+  if(S.mods.vakt){S.vt+=dt*S.mods.vakt;if(S.vt>3){S.vt=0;S.n++;S.max=Math.max(S.max,S.n);S.ev.push({t:'vakt'})}}
   if(S.mods.glo){S.glt-=dt;if(S.glt<=0){S.glt=.25;const d=power(S)*rate(S)*.25*(.12+.3*S.heat)*S.mods.glo;for(const f of S.foes)if(!f.dead&&f.t!='bur'&&Math.hypot(f.x-S.x,f.z-S.z)<R+3.2+f.r){if(f.sh>0)f.sh--;else hurt(S,f,d,false);S.ev.push({t:'svidd',x:f.x,z:f.z})}}}
   S.cd-=dt;const target=S.boss?.on||S.foes.some(f=>f.z<S.z+RANGE+3)||S.items.some(i=>i.t=='emne'&&!i.got&&i.z<S.z+RANGE+3&&i.z>S.z);
   if(S.cd<=0&&!target)S.cd=0;
@@ -11445,7 +11445,7 @@ function step(S,dt){
       if(i.z<=S.z+.2){i.got=true;const e=S.x<0?i.a:i.b,v=val(e);i.side=S.x<0?-1:1;
         if(e.k=='folk'){if(v>=0){S.n+=v;S.max=Math.max(S.max,S.n)}else lose(S,-v,i.side*2,i.z,true)}
         else if(e.k=='kraft')S.pow*=1+v/100;else if(e.k=='tempo')S.rate*=1+v/100;else S.hard+=v;
-        if(S.mods.smell){S.heat=Math.min(1,S.heat+.15);for(const f of S.foes)if(!f.dead&&f.t!='bur'&&f.z-S.z<24){f.sh=0;hurt(S,f,power(S)*3*S.mods.smell,false)}S.ev.push({t:'smell',x:S.x,z:S.z})}
+        if(S.mods.smell){S.heat=Math.min(1,S.heat+.15);for(const f of S.foes)if(!f.dead&&f.t!='bur'&&f.z-S.z<24){f.sh=0;hurt(S,f,power(S)*2*S.mods.smell,false)}S.ev.push({t:'smell',x:S.x,z:S.z})}
         S.ev.push({t:'tatt',k:e.k,v,x:i.side*2,z:i.z,full:v>=e.cap});if(S.phase=='tapt')return}}
     else if(i.t=='malm'){if(Math.abs(i.z-S.z)<R*.6+.6&&Math.abs(i.x-S.x)<R+.45){i.got=true;S.ore++;S.ev.push({t:'malm',x:i.x,z:i.z})}}
     else if(i.t=='esse'||i.t=='vann'){if(i.z<=S.z+.3){if(Math.abs(i.x-S.x)<1.75){i.got=true;
@@ -11473,7 +11473,7 @@ function step(S,dt){
   const live=a=>{let j=0;for(const o of a)if(!o.dead&&!o.gone)a[j++]=o;a.length=j};live(S.lobs);live(S.shots);live(S.foes);live(S.items)}
 function choices(S){if(S.road>1){const R=rng(S.seed*S.leg*77+3),o=[];for(const g of GROUP){const a=g.filter(m=>!o.includes(m)&&(S.road>2||m!='odd'&&m!='glo'));o.push(a[Math.floor(R()*a.length)])}return o}
   const R=rng(S.seed*S.leg*77+S.road),k=Object.keys(MODS).filter(m=>S.road>2||m!='odd'&&m!='skinn'),o=[];while(o.length<3)o.push(k.splice(Math.floor(R()*k.length),1)[0]);return o}
-function forge(S,m){S.mods[m]=(S.mods[m]||0)+1;if(m=='skinn'){S.hard+=9;S.n+=5}if(m=='folk'){S.n+=5+Math.round(S.n*.25);S.max=Math.max(S.max,S.n)}if(m=='odd')S.heat=Math.min(1,S.heat+.3);if(m=='belg')S.heat=Math.min(1,S.heat+.6);enter(S)}
+function forge(S,m){S.mods[m]=(S.mods[m]||0)+1;if(m=='skinn'){S.hard+=9;S.n+=5}if(m=='vakt'){S.n+=6;S.max=Math.max(S.max,S.n)}if(m=='folk'){S.n+=10+Math.round(S.n*.35);S.max=Math.max(S.max,S.n)}if(m=='odd')S.heat=Math.min(1,S.heat+.3);if(m=='belg')S.heat=Math.min(1,S.heat+.6);enter(S)}
 return{ADJ,GROUP,HALF,RANGE,SPEED,LEG,LV,UP,MODS,KIND,cost,theme,start,step,pack,choices,forge,radius,val,quench,red,power,rate,hot,yard,rng,bossKind,clamp}})();
 // ---- ForgeMarch drawing: a small WebGL2 renderer. Every shape is built here from boxes, turned profiles and rocks.
 const MRG=(()=>{
@@ -11688,7 +11688,7 @@ const keep=()=>ls.set(KEY,JSON.stringify(P));
 const IC={
  folk:'M8 7a4 4 0 1 1 8 0v3H8zM6 12h12l2 9H4z',kraft:'M10.700 10h2.600v12h-2.600zM4 3h13l3 3.500L17 10H4z',varme:'M12 1.500c.8 4 6 6 6 11.800A6 6 0 0 1 6 14c0-2.300 1.200-3.900 2.400-5 .2 1.700.9 2.600 1.800 2.900C9.700 8 10.200 4 12 1.500Z',herd:'M12 2l8 3v6.500c0 5-3.400 8.500-8 10.500-4.600-2-8-5.500-8-10.500V5z',
  spyd:'M12 1l4 7-2.700 1.200V23h-2.600V9.200L8 8z',slegge:'M10.600 11h2.800v12h-2.800zM3 2h18v9H3z',kniv:'M6 22l-2-2 5-5 2 2zM10 13L20 2l2 2v3L12.500 15.500z',tung:'M8.500 6.500a3.500 3.500 0 1 1 7 0L18 8l3 14H3L6 8z',odd:'M12 1.500c.8 4 6 6 6 11.800A6 6 0 0 1 6 14c0-2.300 1.200-3.900 2.400-5 .2 1.700.9 2.600 1.800 2.900C9.700 8 10.200 4 12 1.500Z',belg:'M2 5l13 4v6L2 19zM16 10.500h6v3h-6z',skinn:'M12 2l8 3v6.500c0 5-3.400 8.500-8 10.500-4.600-2-8-5.500-8-10.500V5z',hand:'M3 9h13V6h5v9h-5.500L14 18h2v3H6v-3h2l-1-3C4.500 14 3 12 3 9z',kile:'M4 3h16l-8 19z',kjetting:'M13 1L4 14h6l-1 9 10-14h-6z',glo:'M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10zM10.800 1h2.400v4h-2.400zM10.800 19h2.400v4h-2.400zM1 10.800h4v2.400H1zM19 10.800h4v2.400h-4z',vakt:'M10 2h4v3h-4zM7 6h10l1 3H6zM7 10h10v8H7zM6 19h12v3H6z',smell:'M12 1l2.500 6L20 4l-3 5.500 6 2.500-6 2.500L20 20l-5.500-3L12 23l-2.500-6L4 20l3-5.500L1 12l6-2.500L4 4l5.500 3z'};
-const MOD={spyd:['Spyd','Hvert kast går gjennom én fiende til.'],slegge:['Slegge','Treffer også dem som står tett rundt.'],kniv:['Lette hoder','45 % raskere kast. Bra mot skjell.'],tung:['Tunge hoder','60 % hardere kast. Bra mot store.'],odd:['Glødende odd','Varmere nå, og varmen gir mye hardere kast.'],belg:['Belg','Glovarm nå, og varmen varer mye lenger.'],skinn:['Herdet stål','Følget tåler mye mer, og fem til blir med.'],folk:['Flere folk','Følget vokser med en firedel og fem til.'],hand:['Øvd hånd','Emnene smis mye raskere og kan bli større.'],kile:['Kile','Tredobbel skade på klumper, hjul og kjemper.'],kjetting:['Kjetting','Hvert treff hopper videre til to fiender.'],glo:['Glohjerte','Rust som kommer nær følget, brenner. Varme hjelper.'],vakt:['Lyktevakt','En ny blir med hvert fjerde sekund.'],smell:['Fullt slag','Hvert emne du tar, sender et støt nedover veien.']};
+const MOD={spyd:['Spyd','Hvert kast går gjennom én fiende til.'],slegge:['Slegge','Treffer også dem som står tett rundt.'],kniv:['Lette hoder','45 % raskere kast. Bra mot skjell.'],tung:['Tunge hoder','60 % hardere kast. Bra mot store.'],odd:['Glødende odd','Varmere nå, og varmen gir mye hardere kast.'],belg:['Belg','Glovarm nå, og varmen varer mye lenger.'],skinn:['Herdet stål','Følget tåler mye mer, og fem til blir med.'],folk:['Flere folk','Følget vokser med en tredel, og ti til.'],hand:['Øvd hånd','Emnene smis mye raskere og kan bli større.'],kile:['Kile','Tredobbel skade på klumper, hjul og kjemper.'],kjetting:['Kjetting','Hvert treff hopper videre til to fiender.'],glo:['Glohjerte','Rust som kommer nær følget, brenner. Varme hjelper.'],vakt:['Lyktevakt','Seks til nå, og en ny hvert tredje sekund.'],smell:['Fullt slag','Hvert emne du tar, sender et støt nedover veien.']};
 const UPT={folk:['Følge',l=>`${7+l}`],kraft:['Hammer',l=>`${Math.round(100+5.5*l)} %`],varme:['Glo',l=>`${Math.round(35+4.5*l)} %`],herd:['Herding',l=>`${Math.round(100*l*.5/(l*.5+10))} %`]};
 const EM={folk:'Folk',kraft:'Slag',tempo:'Tempo',skjold:'Herding'},ITEM={folk:'i_folk',kraft:'i_kraft',tempo:'i_tempo',skjold:'i_skjold'};
 const svg=d=>`<svg viewBox="0 0 24 24"><path d="${d}"/></svg>`;
