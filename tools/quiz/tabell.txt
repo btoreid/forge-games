@@ -32,6 +32,6 @@ Muhammad Ali=Boksing; Michael Jordan=Basketball; Pelé=Fotball; Björn Borg=Tenn
 @Kultur og spill|2|Hvilken by ligger museet {} i?|
 Louvre=Paris; Prado=Madrid; Uffizi=Firenze; Rijksmuseum=Amsterdam; Eremitasjen=St. Petersburg; Tate Modern=London; *MoMA=New York; *Vasamuseet=Stockholm; *Louisiana=Humlebæk ved København
 @Mat og drikke|2|Hvilket land forbinder vi først med {}?|
-croissant=Frankrike; tzatziki=Hellas; gulasj=Ungarn; taco=Mexico; borsjtsj=Ukraina; wienerschnitzel=Østerrike; pad thai=Thailand; tikka masala=India; haggis=Skottland; pastéis de nata=Portugal; smørrebrød=Danmark; ramen=Japan
+croissant=Frankrike; tzatziki=Hellas; gulasj=Ungarn; taco=Mexico; borsjtsj=Ukraina; wienerschnitzel=Østerrike; pad thai=Thailand; samosa=India; haggis=Skottland; pastéis de nata=Portugal; smørrebrød=Danmark; ramen=Japan
 @Kjente personer|2|Hvilket land kommer {} fra?|
 Nelson Mandela=Sør-Afrika; Mahatma Gandhi=India; Frida Kahlo=Mexico; Pablo Picasso=Spania; Diego Maradona=Argentina; Björn Ulvaeus=Sverige; Roger Federer=Sveits; Bono=Irland; Bob Marley=Jamaica; Celine Dion=Canada; Margrethe 2.=Danmark; Shakira=Colombia; Luciano Pavarotti=Italia; *Björk=Island; *Linus Torvalds=Finland; *Marie Curie=Polen; *Sigmund Freud=Østerrike; *Rembrandt=Nederland
