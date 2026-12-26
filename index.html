@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forge Games</title>
-<meta name="claude:search" content="Forge Games is a small yellow and black game collection for phones with four original puzzle games and no ads. ForgeDuko is a logic puzzle where you find hidden anvils, one per row, column and coloured field, never touching. Forge Blast is a block placement puzzle: drag pieces onto an 8 by 8 grid, full rows and columns melt away, a heat combo multiplies points and a charged hammer smashes blocks. Forge Placement is a polyomino packing puzzle: turn and flip block pieces until they fill a yellow frame exactly. Forge Shapes is a tangram puzzle: fit the seven classic pieces into an organic figure. Similar in genre to queens puzzles, block puzzle games and pentomino puzzles.">
+<meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads, sign-in or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble). Daily puzzles with a streak. Progress stays on the phone.">
 <meta name="theme-color" content="#0F0F0F">
 <script>
 /* Fremgang fra den gamle adressen (tools/flytting/index.html). Bare derfra, bare én gang, og aldri over noe som er lagret her. stop() hindrer at spillene starter og lagrer først. */
@@ -65,6 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cell.a{background:var(--c)}
 .cell.a svg{width:80%}
 .cell.bad{background:color-mix(in srgb,var(--c) 26%,#0F0F0F);box-shadow:inset 0 0 0 3px var(--bad)}
+.kant .cell::before{content:"";position:absolute;inset:-2px;pointer-events:none;border:0 solid #fff;border-width:var(--k,0)}
 .cell.hl{box-shadow:inset 0 0 0 3px #F9A800,inset 0 0 0 5px #000;z-index:2}
 .cell.hc{box-shadow:inset 0 0 0 2px #fff}
 .cell.dn{transform:scale(.97)}
@@ -316,8 +317,8 @@ main .lives svg{width:clamp(17px,5vw,22px)}
 .tile.lift .tgrip{color:var(--ember);cursor:grabbing}
 .tiles .tile[data-v]::after{content:"v" attr(data-v);position:absolute;left:0;top:calc(50% + 49px);width:88px;text-align:center;font:500 9.5px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;color:#8a8a8a}
 .tiles .tile.lift::after{left:10px}
-.tile.pop .tfav svg{animation:tpop .38s cubic-bezier(.3,1.6,.5,1)}
-@keyframes tpop{0%{transform:scale(.6)}60%{transform:scale(1.3)}100%{transform:scale(1)}}
+.tile.pop .tfav svg{animation:tpop var(--motion-base) var(--ease)}
+@keyframes tpop{from{transform:scale(.6)}}
 
 /* ---- Forge Placement ---- */
 body:not([data-view=place])>#fp{display:none}
@@ -537,6 +538,8 @@ body:not([data-view=rummy])>#fr{display:none}
 /* players */
 .frpl{display:flex;gap:6px;flex:none}
 .frpl>div{flex:1 1 0;min-width:0;border:1px solid var(--edge);border-radius:12px;padding:5px 8px;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--mute);transition:border-color var(--motion-base) var(--ease)}
+.frpl.fire>div{flex-wrap:wrap;justify-content:space-between;gap:2px 4px;padding:5px 7px}
+.frpl.fire .nm{flex-basis:100%;font-size:12px;letter-spacing:-.01em}.frpl.fire .nm i{margin-right:4px}.frpl.fire .frs{margin-left:auto}
 .frpl>div.on{border-color:var(--ember);color:var(--ink)}
 .frpl .nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1 1 auto;min-width:0}
 .frpl .nm i{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px;background:var(--oc)}
@@ -565,7 +568,7 @@ body:not([data-view=rummy])>#fr{display:none}
 .frpiles{display:flex;gap:12px;align-items:center;flex:none;--w:var(--tw)}
 .frstock{border:0;padding:0;background:transparent;position:relative;flex:none;color:#0F0F0F;font:700 13px/1 Inter,sans-serif}
 .frstock .frc{box-shadow:2px 2px 0 #b57a00,4px 4px 0 #6b4900,0 1px 3px #000c,inset 0 0 0 calc(var(--w)*.07) var(--ember),inset 0 0 0 calc(var(--w)*.1) #0F0F0F}
-.frstock b{position:absolute;left:50%;bottom:-2px;transform:translate(-50%,100%);color:var(--mute);font-weight:600;font-size:11px;white-space:nowrap}
+.frstock b{position:absolute;left:50%;bottom:-7px;transform:translate(-50%,100%);color:var(--mute);font-weight:600;font-size:11px;white-space:nowrap}
 .frstock.go .frc{outline:2px solid var(--ember);outline-offset:3px}
 .frstock.empty .frc{background:transparent;box-shadow:inset 0 0 0 1px var(--edge)}
 .frstock.empty .frc svg{display:none}
@@ -867,6 +870,7 @@ body:not([data-view=willy])>#fw{display:none}
 .tile .pic.wipic{display:block;background:#C9C1B3}
 
 /* ---- Felles: hjelpekort og kategorier på forsiden ---- */
+body>section,body>main{isolation:isolate} /* cards and pieces with their own z-index stay below the dialogs */
 .hjknapp{display:block;width:100%;min-height:48px;margin:0 0 14px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
 .ov .card{max-height:100%;overflow:auto}
 .ov .card .set+.hjknapp{margin-top:4px}
@@ -1354,7 +1358,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
   <div class="tiles">
-    <button type="button" class="tile" data-go="duko" data-v="1.92" data-kat="hjerne">
+    <button type="button" class="tile" data-go="duko" data-v="1.102" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
       <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene. Én i hver rad, kolonne og farge, og de rører aldri hverandre.</p><span class="st" id="stDuko"></span></span>
     </button>
@@ -1370,7 +1374,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic fspic" id="picShapes"></span>
       <span><h2>Forge<b>Shapes</b></h2><p>Sju klassiske brikker. Snu og legg dem så de fyller figuren helt.</p><span class="st" id="stShapes"></span></span>
     </button>
-    <button type="button" class="tile" data-go="yatzy" data-v="1.82" data-kat="kort">
+    <button type="button" class="tile" data-go="yatzy" data-v="1.101" data-kat="kort">
       <span class="pic fypic" id="picYatzy"></span>
       <span><h2>Forge<b>Yatzy</b></h2><p>Maxi Yatzy med seks terninger. Ta brikker for ubrukte kast, eller spill rett ned.</p><span class="st" id="stYatzy"></span></span>
     </button>
@@ -1378,7 +1382,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic sopic" id="picSol"></span>
       <span><h2>Forge<b>Solitaire</b></h2><p>Klassisk kabal. Bygg fire bunker fra ess til konge.</p><span class="st" id="stSol"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rummy" data-v="1.82" data-kat="kort">
+    <button type="button" class="tile" data-go="rummy" data-v="1.101" data-kat="kort">
       <span class="pic frpic" id="picRummy"></span>
       <span><h2>Forge<b>Rummy</b></h2><p>Rummy 500 mot smia. Legg ut serier og like kort, legg på hos andre, først til 500.</p><span class="st" id="stRummy"></span></span>
     </button>
@@ -1414,7 +1418,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic prpic" id="picPairs"></span>
       <span><h2>Forge<b>Pairs</b></h2><p>To halvdeler blir én ting. Finn delene som er løse i haugen, og sett dem sammen til alt er borte.</p><span class="st" id="stPairs"></span></span>
     </button>
-    <button type="button" class="tile" data-go="march" data-v="1.98" data-kat="action">
+    <button type="button" class="tile" data-go="march" data-v="1.99" data-kat="action">
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Dra følget sidelengs, smi deg sterkere i farten og knus rusten. Hver vei ender ved en varde som skal tennes.</p><span class="st" id="stMarch"></span></span>
     </button>
@@ -1430,7 +1434,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.91" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.100" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>0 til 100 for hele gjengen. Alle gjetter et tall, og den som bommer minst, vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
@@ -1443,7 +1447,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.98 · 26.12.2026 03:15</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.102 · 26.12.2026 03:20</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -2536,6 +2540,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <h2>Innstillinger</h2>
     <label class="set" for="vibIn">Vibrasjon<input type="checkbox" class="sw" id="vibIn" checked></label>
     <label class="set" for="autoIn">Kryss ut automatisk<input type="checkbox" class="sw" id="autoIn" checked></label>
+    <label class="set" for="kantIn">Strek rundt hvert felt<input type="checkbox" class="sw" id="kantIn"></label>
     <div class="row"><button type="button" class="pri" id="closeSet">Ferdig</button></div>
   </div>
 </div>
@@ -2986,7 +2991,7 @@ function build(){
   const N=S.N,rg=S.reg,same=(i,dr,dc)=>{const r=(i/N|0)+dr,c=i%N+dc;return r>=0&&r<N&&c>=0&&c<N&&rg[r*N+c]==rg[i]};
   board.style.gridTemplate=`repeat(${N},minmax(0,1fr))/repeat(${N},minmax(0,1fr))`;board.style.setProperty('--n',N);
   board.classList.add('still');
-  board.innerHTML=rg.map((r,i)=>`<div class="cell" role="gridcell" data-i="${i}" style="--c:${COLORS[S.cm[r]]}"></div>`).join('');
+  board.innerHTML=rg.map((r,i)=>`<div class="cell" role="gridcell" data-i="${i}" style="--c:${COLORS[S.cm[r]]};--k:${[[-1,0],[0,1],[1,0],[0,-1]].map(([a,b])=>same(i,a,b)?0:'2px').join(' ')}"></div>`).join('');
   render();
   requestAnimationFrame(()=>requestAnimationFrame(()=>board.classList.remove('still')));
 }
@@ -3128,6 +3133,9 @@ $('vibIn').checked=vib;
 $('vibIn').onchange=()=>{vib=$('vibIn').checked;try{localStorage.setItem('forgeduko.vib',vib?'1':'0')}catch(e){}buzz(30)};
 $('autoIn').checked=auto;
 $('autoIn').onchange=()=>{auto=$('autoIn').checked;try{localStorage.setItem('forgeduko.auto',auto?'1':'0')}catch(e){}};
+// a line around every field, for players who mix the colours up (off by default)
+{let k=false;try{k=localStorage.getItem('forgeduko.kant')==='1'}catch(e){}$('kantIn').checked=k;board.classList.toggle('kant',k)}
+$('kantIn').onchange=()=>{const k=$('kantIn').checked;board.classList.toggle('kant',k);try{localStorage.setItem('forgeduko.kant',k?'1':'0')}catch(e){}};
 $('setBtn').onclick=()=>{$('setOv').hidden=false};
 $('closeSet').onclick=closeOv;
 $('lvlIn').oninput=syncLvl;
@@ -4681,7 +4689,7 @@ function msg(){
   if(S.done)t='Arket er fullt.';
   else if(!rolled())t=S.undo?'Angre siste føring, eller kast.':'Kast terningene.';
   else if(left()==0)t='Ingen kast igjen. Velg en rad.';
-  else t='Hold terninger eller velg rad.';
+  else t='Hold, eller velg rad.';
   $('fyMsg').textContent=t;
 }
 
@@ -5268,7 +5276,8 @@ const msg=h=>{$('frMsg').innerHTML=h};
 function render(){
   if(!S)return;
   // players
-  $('frPl').innerHTML=S.players.map((P,i)=>`<div class="${S.turn==i&&!S.roundOver?'on':''}" style="--oc:${OC[i]}"><span class="nm"><i></i>${P.name}</span>${i?`<span class="bk">${P.hand.length}</span>`:''}<span class="frs">${P.score}</span></div>`).join('');
+  const mi=v=>v<0?'−'+-v:v;$('frPl').classList.toggle('fire',S.players.length>3);
+  $('frPl').innerHTML=S.players.map((P,i)=>`<div class="${S.turn==i&&!S.roundOver?'on':''}" style="--oc:${OC[i]}"><span class="nm"><i></i>${P.name}</span>${i?`<span class="bk">${P.hand.length}</span>`:''}<span class="frs">${mi(P.score)}</span></div>`).join('');
   // table
   const tb=$('frTable');tb.innerHTML='';
   const my=S.turn==0&&S.phase=='play'&&!busy,ids=[...sel];
@@ -5393,7 +5402,8 @@ async function runAI(){
 }
 // ---- round and game end ----
 function table(el){
-  el.innerHTML='<tr><th></th><th>Lagt ut</th><th>Hånd</th><th>Runde</th><th>Totalt</th></tr>'+S.players.map((P,i)=>{const r=S.res.rows[i];return`<tr class="${i?'':'me'}"><td>${P.name}</td><td>${r.got}</td><td>${r.hand?'−'+r.hand:0}</td><td>${r.d>0?'+':''}${r.d}</td><td>${r.tot}</td></tr>`}).join('');
+  const mi=v=>v<0?'−'+-v:v;
+  el.innerHTML='<tr><th></th><th>Lagt ut</th><th>Hånd</th><th>Runde</th><th>Totalt</th></tr>'+S.players.map((P,i)=>{const r=S.res.rows[i];return`<tr class="${i?'':'me'}"><td>${P.name}</td><td>${r.got}</td><td>${r.hand?'−'+r.hand:0}</td><td>${r.d>0?'+'+r.d:mi(r.d)}</td><td>${mi(r.tot)}</td></tr>`}).join('');
 }
 function roundCard(){
   if(!S.res||document.body.dataset.view!='rummy')return;
@@ -10697,7 +10707,7 @@ const UP={folk:{max:30},kraft:{max:150},varme:{max:12},herd:{max:20}};
 const cost=(k,l)=>{const[b,g,m,d]=k=='kraft'?[14,1.13,24,24]:[18,1.2,11,26];return Math.round(b*Math.pow(g,Math.min(l,m))+d*Math.max(0,l-m))}; // dearer and dearer, then evenly
 // what can be forged at the smithy between the stretches
 const MODS={spyd:{},slegge:{},kniv:{},tung:{},odd:{},belg:{},skinn:{},folk:{},hand:{},kile:{}};
-const KIND={flak:{hp:2.7,v:2.3,bite:1,r:.42,ore:0},skall:{hp:3.4,v:1.7,bite:2,r:.5,ore:1,shell:7},klump:{hp:70,v:1.25,bite:10,r:1,ore:3},skrot:{hp:34,v:0,bite:7,r:.95,ore:3}};
+const KIND={flak:{hp:2.7,v:2.3,bite:1,r:.42,ore:0},skall:{hp:3.4,v:1.7,bite:2,r:.5,ore:1,shell:7},klump:{hp:70,v:1.25,bite:10,r:1,ore:3},skrot:{hp:34,v:0,bite:7,r:.95,ore:3},hjul:{hp:62,v:7.5,bite:9,r:.85,ore:3}};
 const THEMES=['flak','skall','klump','blandet'];
 
 // power a normal player has at road r, stretch l (0-3): the yardstick for hp and for how much hammering a step takes
@@ -10728,7 +10738,8 @@ function leg(r,l){ // things on the road, z measured from the start of the stret
     // between the anvils: hearth and trough, a rust pool, scrap
     const q=R(),s=R()<.5?-1:1;
     if(r>1&&(i==1||(i==3&&q<.6)))out.push({z:z+22,t:'esse',x:2.4*s},...(r>2||l>1?[{z:z+22,t:'vann',x:-2.4*s}]:[]));
-    else if(r>1&&q<.5)out.push({z:z+21,t:'dam',x:2.1*s,w:1.9,d:3.4});
+    else if(r>3&&q<.34)out.push({z:z+27,t:'hjul',x:1.9*s},...(r>8&&q<.2?[{z:z+32,t:'hjul',x:-1.9*s}]:[]));
+    else if(r>1&&q<.6)out.push({z:z+21,t:'dam',x:2.1*s,w:1.9,d:3.4});
     else if(q<.85)out.push({z:z+20,t:'skrot',x:1.9*s});
     const ox=(R()-.5)*5.6;for(let j=0;j<4;j++)out.push({z:z+5+j*1.7,t:'malm',x:clamp(ox+(R()-.5)*.5,-3.4,3.4)});
   }
@@ -10789,9 +10800,10 @@ function step(S,dt){
     const b=S.boss;if(b?.on&&s.z>b.z-1.2&&Math.abs(s.x-b.x)<2.3){b.hp-=s.d*(1+.9*(S.mods.kile||0));b.flash=.1;s.dead=true;S.ev.push({t:'treff',x:s.x,z:b.z-1.4})}}
   // the rust comes closer
   for(const f of S.foes){if(f.dead)continue;f.fl=Math.max(0,f.fl-dt);f.ph+=dt;
-    if(f.v&&(f.z-S.z<25||S.phase=='boss')){f.z-=f.v*dt;if(f.z-S.z<15&&f.z>S.z){const w=S.x+f.off*R*.9-f.x;f.x+=clamp(w,-1,1)*(f.t=='klump'?1:1.7)*dt}}
+    if(f.t=='hjul'){if(f.go||f.z-S.z<30){if(!f.go){f.go=true;S.ev.push({t:'ruller'})}f.z-=f.v*dt}}
+    else if(f.v&&(f.z-S.z<25||S.phase=='boss')){f.z-=f.v*dt;if(f.z-S.z<15&&f.z>S.z){const w=S.x+f.off*R*.9-f.x;f.x+=clamp(w,-1,1)*(f.t=='klump'?1:1.7)*dt}}
     const ex=f.r+R*.92,ez=f.r+R*.55;
-    if(Math.abs(f.x-S.x)<ex&&f.z-S.z<ez&&f.z-S.z>-ez){const K=KIND[f.t],big=f.t=='klump'||f.t=='skrot';
+    if(Math.abs(f.x-S.x)<ex&&f.z-S.z<ez&&f.z-S.z>-ez){const K=KIND[f.t],big=f.t=='klump'||f.t=='skrot'||f.t=='hjul';
       f.dead=true;S.ev.push({t:'bitt',k:f.t,x:f.x,z:f.z});lose(S,big?Math.max(1,K.bite*f.hp/f.max):K.bite,f.x,f.z);if(S.phase=='tapt')return}
     else if(f.z<S.z-7)f.dead=true}
   // things on the road
@@ -10819,6 +10831,7 @@ function step(S,dt){
           S.ev.push({t:'slag',zones:b.hit.z});b.hit=null;b.cd=b.wait;b.wait=Math.max(1.5,b.wait*.93);if(f>.06)lose(S,Math.min(1,f)*(3+S.n*.38),S.x,S.z)}}
       else if(b.cd<=0){b.n++;const z=b.k==0?[[clamp(S.x,-2.6,2.6),1.5]]:b.k==1?[[b.n%2?-2:2,2]]:[[-3,1.05],[clamp(S.x,-.4,.4),1.05]].concat(b.n%2?[]:[]);
         b.hit={t:Math.max(.85,1.35-.03*b.n),z,T:Math.max(.85,1.35-.03*b.n)};S.ev.push({t:'sikter'});
+        if(b.k==2&&S.road>3&&b.n%2==0)foe(S,{t:'hjul',x:clamp(S.x,-2.6,2.6),z:b.z-S.base-1});
         const m=Math.round(3+mean(S.road,2)*4);for(let i=0;i<m;i++)foe(S,{t:S.road>5&&i%4==3?'skall':'flak',x:(Math.random()-.5)*7,z:b.z-S.base-2-Math.random()*2})}}}
   else if(S.z>=S.end&&!S.foes.some(f=>!f.dead&&f.z>S.z)){S.leg++;S.phase=S.leg<=2?'smie':'march';if(S.leg==3)enter(S);S.ev.push({t:'strekning'})}
   const live=a=>{let j=0;for(const o of a)if(!o.dead&&!o.gone)a[j++]=o;a.length=j};live(S.shots);live(S.foes);live(S.items)}
@@ -10946,6 +10959,7 @@ klump(){const s=Shape();for(const d of[-1,1])s.box(.42,.6,.5,d*.42,.3,0,'#4a2012
   s.turn([[.001,.05],[.34,.05],[.36,0],[.34,-.05]],16,0,1.25,-.76,'#6b7178',{gear:.8,r:[-1.57,0,0],flat:1}).turn([[.001,.09],[.13,.07],[.14,0]],10,0,1.25,-.8,'#7ff5dc',{e:.8,r:[-1.57,0,0]});return s},
 skrot(){const s=Shape();s.rock(.5,31,-.35,.32,.1,RUST).rock(.42,32,.45,.3,-.1,RUST).box(.2,1.9,.24,-.1,.75,.05,STEEL,{r:[.25,.3,.75]}).box(.2,1.5,.2,.25,.7,.2,'#7a3018',{r:[-.4,0,-.5]});
   s.turn([[.001,.08],[.55,.08],[.58,0],[.55,-.08],[.001,-.08]],20,.35,.62,-.35,'#80868d',{gear:.84,r:[-1.2,0,.2],flat:1}).turn([[.001,.05],[.3,.05],[.32,-.05]],14,-.6,.75,-.32,'#a94c20',{gear:.8,r:[-1.3,0,-.3],flat:1});return s},
+hjul(){const s=Shape();s.turn([[.6,-.34],[.9,-.34],[.97,0],[.9,.34],[.6,.34]],22,0,0,0,'#c05a28',{gear:.84,r:[0,0,1.5708],flat:1}).turn([[.58,-.3],[.62,0],[.58,.3]],16,0,0,0,'#5a2a16',{r:[0,0,1.5708]});for(let i=0;i<3;i++)s.box(.16,1.36,.2,0,0,0,'#a94c20',{r:[i*1.047,0,0],b:.03});s.turn([[.001,-.42],[.24,-.39],[.24,.39],[.001,.42]],12,0,0,0,'#7ff5dc',{e:.9,r:[0,0,1.5708]});return s},
 kropp(){const s=Shape();for(const d of[-1,1])s.box(1.05,1.5,1.2,d*.95,.75,.1,'#3a1a10',{b:.18}).box(1.2,.4,1.5,d*.95,.2,-.05,STEEL,{b:.1}).turn([[.001,.22],[.85,.22],[.92,0],[.85,-.22],[.001,-.22]],20,d*1.75,3.75,0,'#70777f',{gear:.84,r:[0,0,d*1.35],flat:1});
   s.rock(1.9,77,0,2.7,.05,RUST,{sy:.86,sz:.72,j:.35}).rock(.85,78,0,4.55,-.25,RUST,{j:.4});
   s.box(1.3,.34,.5,0,4.28,-.72,STEEL,{b:.08});for(const d of[-1,1])s.box(.4,.2,.12,d*.32,4.66,-1.02,'#7ff5dc',{e:1.2,b:.04,r:[0,0,d*.25]});
@@ -11080,7 +11094,7 @@ function events(){for(const e of S.ev){switch(e.t){
   case'treff':spark(e.x,.7,e.z,1,EMB,2.5,.25,.09);snd('treff');break;
   case'klang':spark(e.x,.7,e.z-.5,2,[.35,1,.8],3,.3,.08);snd('klang');break;
   case'skallknus':for(let i=0;i<4;i++)spark(e.x,.7,e.z-.4,2,[.35,1,.8],4,.4,.1);snd('klang');break;
-  case'knust':{const b=e.k=='klump'||e.k=='skrot';crumble(e.x,e.z,b?14:4,b?2:1,b?4:2.6);if(b){spark(e.x,1,e.z,14,EMB,6,.6,.13);snd('stor');buzz(14)}else snd('knust');if(e.ore>1)pop('+'+e.ore,e.x,1.6,e.z);break}
+  case'knust':{const b=e.k!='flak'&&e.k!='skall';crumble(e.x,e.z,b?14:4,b?2:1,b?4:2.6);if(b){spark(e.x,1,e.z,14,EMB,6,.6,.13);snd('stor');buzz(14)}else snd('knust');if(e.ore>1)pop('+'+e.ore,e.x,1.6,e.z);break}
   case'bitt':crumble(e.x,e.z,e.k=='flak'?4:9,e.k=='flak'?1:1.8);spark(e.x,.6,e.z,4,[1,.25,.08],4,.4,.12);break;
   case'tap':snd('tap');buzz(e.n>3?30:12);hurtN+=e.n;hurtT=.25;break;
   case'malm':snd('malm');spark(e.x,.6,e.z,3,ORE,2.5,.3,.08);break;
@@ -11091,6 +11105,7 @@ function events(){for(const e of S.ev){switch(e.t){
   case'sikter':snd('sikter');break;
   case'slag':for(const[c,w]of e.zones){for(let i=0;i<7;i++)crumble(c+rnd(-w,w),S.z+rnd(-1.5,2.5),1,1.2,3);smoke(c,.2,S.z,5,[.35,.22,.15],1.3)}armS=1;snd('slag');buzz(24);break;
   case'fall':bossFall=.001;crumble(e.x,e.z,40,2.6,6);for(let i=0;i<4;i++)spark(e.x+rnd(-1.5,1.5),rnd(1,4),e.z-.5,14,EMB,8,1,.16);snd('stor');buzz([40,60,40]);pop('+'+e.ore+' malm',e.x,3,e.z-2);break;
+  case'ruller':snd('sikter');break;
   case'strekning':if(S.phase=='smie')openForge();else ls.set(RKEY,JSON.stringify(C.pack(S)));break;
   case'slutt':waitEnd=S.phase=='vunnet'?2.6:1.1;if(S.phase=='tapt'){snd('tapt');buzz(60)}ls.del(RKEY);bank();break;
   }}S.ev.length=0}
@@ -11121,6 +11136,7 @@ function draw(dt){
   for(const f of S.foes){const z=f.z-z0;if(z>58||z<-10)continue;const fl=f.fl*7,bob=Math.abs(Math.sin(f.ph*7))*.1,ya=f.v?Math.sin(f.ph*3.5)*.12:f.off;
     if(f.t=='flak'||f.t=='skall'){R.put('flak',f.x,bob,z,f.t=='skall'?1.12:1.05,ya,0,1,f.ph*9,f.t=='skall'?[.28,.2,.17,.6]:null,1.3,fl*.4,1);if(f.sh>0)R.put('skjell',f.x,bob*.6,z,1.02,ya,0,1,0,null,1,fl*.5);R.spot(2,f.x,.012,z,.62,.8,0,0,0,0,.6);R.spot(0,f.x,.5+bob,z-.4,.42,.7,0,.3,1,.82,.42,1)}
     else if(f.t=='klump'){R.put('klump',f.x,bob*.6,z,1.08,ya*.6,0,1,f.ph*5,null,1.4,fl*.14,1);R.spot(2,f.x,.012,z,1.6,.8,0,0,0,0,.65)}
+    else if(f.t=='hjul'){R.put('hjul',f.x,.95,z,1.05,0,f.go?-T*8:0,1,0,null,1.2,fl*.3);R.spot(2,f.x,.012,z,1,1.1,0,0,0,0,.6);if(f.go&&z>1){const len=Math.min(z,24);R.spot(4,f.x,.03,z-len/2,.95,len/1.9,1,1,.2,.08,.42)}if(f.go&&Math.random()<.5)spark(f.x,.1,f.z,1,EMB,3,.35,.1)}
     else{R.put('skrot',f.x,0,z,1.12,f.off*.6,0,1,0,null,1,fl*.14);R.spot(2,f.x,.012,z,1.5,.9,0,0,0,0,.65)}}
   // things along the road
   for(const i of S.items){const z=i.z-z0;if(z>58)continue;
@@ -11150,7 +11166,7 @@ function draw(dt){
         const y=-f*4.4+Math.sin(T*2)*.05,ya=C.clamp((S.x-b.x)*-.05,-.25,.25),wr=armS>0?-.3:0,fl=b.flash*1.2;
         R.put('kropp',b.x,y,z,bs,ya,wr*.3+f*.3,1,0,c,1.3,fl);
         for(const d of[-1,1]){const side=b.k==1&&b.hit?(Math.sign(b.hit.z[0][0])==d?1:.12):1,up=arms*side*2.5+Math.sin(T*2+d)*.06-(armS>.45?(armS-.45)*2.2*side:0);
-          R.put('arm',b.x+d*2.2*bs,y+3.7*bs,z-.15,bs*(b.k==1&&d==1?1.12:1),ya,up,1,0,c,1.2,fl+aim*.18*side)}
+          R.put('arm',b.x+d*2.2*bs,y+3.7*bs,z-.15,bs*(b.k==1?d==1?1.38:.8:b.k==2?.92:1),ya,up,1,0,c,1.2,fl+aim*.18*side)}
         R.spot(2,b.x,.012,z,3.4*(1-f),.8,0,0,0,0,.7);if(L.length<5)L.push([[b.x,3.4,z-3,7],[.12,.55,.46]])}
       if(b.hit){const t=1-b.hit.t/b.hit.T;for(const[cx,w]of b.hit.z)R.spot(4,cx,.03,1.2,w,6.4/w*.62,t,1,.2,.08,.62+.2*Math.sin(T*14))}}}
   // sparks and pieces
@@ -11693,8 +11709,8 @@ Dyr|Omtrent hvor mange meter lang kan en spermhval bli?|18||dyr|0|2|Hannene blir
 Dyr|Omtrent hvor mange meter høy kan en sjiraff bli?|6||dyr|0|2|Hannene blir 5 til 6 meter. Halsen har likevel bare sju virvler, som hos oss.|
 Dyr|Hvor mange pukler har en kamel?|2|Dromedaren har én.|dyr|0|1|Puklene er fett, ikke vann. De blir slappe når dyret har spist lite.|
 Dyr|Hvor mange prikker har en vanlig sjuprikket marihøne?|7||dyr|0|1|Tre på hver dekkvinge og én på midten: 3 + 3 + 1 = 7.|
-Film og TV|Når kom filmen «Snøhvit og de syv dvergene»? Svar med de to siste sifrene.|37|1937.|film|1|3||YSnøhvit og de syv dvergene
-Film og TV|Når kom filmen «Tatt av vinden»? Svar med de to siste sifrene.|39|1939.|film|1|3||YTatt av vinden
+Film og TV|Når kom filmen «Snøhvit og de syv dvergene»? Svar med de to siste sifrene.|37|1937.|film|1|3|Det var Disneys første lange tegnefilm.|YSnøhvit og de syv dvergene
+Film og TV|Når kom filmen «Tatt av vinden»? Svar med de to siste sifrene.|39|1939.|film|1|3|Justert for prisstigning regnes den som filmen som har tjent mest penger noensinne.|YTatt av vinden
 Film og TV|Når kom filmen «Trollmannen fra Oz»? Svar med de to siste sifrene.|39|1939.|film|1|3||YTrollmannen fra Oz
 Film og TV|Når kom filmen «Pinocchio»? Svar med de to siste sifrene.|40|1940.|film|1|3||YPinocchio
 Film og TV|Når kom filmen «Bambi»? Svar med de to siste sifrene.|42|1942.|film|1|3||YBambi
@@ -11703,7 +11719,7 @@ Film og TV|Når kom filmen «Askepott»? Svar med de to siste sifrene.|50|1950.|
 Film og TV|Når kom filmen «Peter Pan»? Svar med de to siste sifrene.|53|1953.|film|1|3||YPeter Pan
 Film og TV|Når kom filmen «Lady og Landstrykeren»? Svar med de to siste sifrene.|55|1955.|film|1|3||YLady og Landstrykeren
 Film og TV|Når kom filmen «Ben-Hur»? Svar med de to siste sifrene.|59|1959.|film|1|3||YBen-Hur
-Film og TV|Når kom filmen «Psycho»? Svar med de to siste sifrene.|60|1960.|film|1|3||YPsycho
+Film og TV|Når kom filmen «Psycho»? Svar med de to siste sifrene.|60|1960.|film|1|3|Blodet i dusjscenen er sjokoladesaus. Filmen er i svart-hvitt.|YPsycho
 Film og TV|Når kom filmen «West Side Story»? Svar med de to siste sifrene.|61|1961.|film|1|3||YWest Side Story
 Film og TV|Når kom filmen «Frokost hos Tiffany»? Svar med de to siste sifrene.|61|1961.|film|1|3||YFrokost hos Tiffany
 Film og TV|Når kom filmen «Fuglene»? Svar med de to siste sifrene.|63|1963.|film|1|3||YFuglene
@@ -11717,10 +11733,10 @@ Film og TV|Når kom filmen «A Clockwork Orange»? Svar med de to siste sifrene.
 Film og TV|Når kom filmen «Gudfaren»? Svar med de to siste sifrene.|72|1972.|film|1|3||YGudfaren
 Film og TV|Når kom filmen «Cabaret»? Svar med de to siste sifrene.|72|1972.|film|1|3||YCabaret
 Film og TV|Når kom filmen «Exorcisten»? Svar med de to siste sifrene.|73|1973.|film|1|3||YExorcisten
-Film og TV|Når kom filmen «Haisommer»? Svar med de to siste sifrene.|75|1975.|film|1|2||YHaisommer
-Film og TV|Når kom filmen «Flåklypa Grand Prix»? Svar med de to siste sifrene.|75|1975.|film|1|2||YFlåklypa Grand Prix
+Film og TV|Når kom filmen «Haisommer»? Svar med de to siste sifrene.|75|1975.|film|1|2|Den mekaniske haien gikk stadig i stykker, og derfor ser vi så lite til den.|YHaisommer
+Film og TV|Når kom filmen «Flåklypa Grand Prix»? Svar med de to siste sifrene.|75|1975.|film|1|2|Den har solgt over 5 millioner kinobilletter i Norge, flere enn det bodde folk her da den kom.|YFlåklypa Grand Prix
 Film og TV|Når kom filmen «Gjøkeredet»? Svar med de to siste sifrene.|75|1975.|film|1|2||YGjøkeredet
-Film og TV|Når kom filmen «Rocky»? Svar med de to siste sifrene.|76|1976.|film|1|2||YRocky
+Film og TV|Når kom filmen «Rocky»? Svar med de to siste sifrene.|76|1976.|film|1|2|Sylvester Stallone skrev manuset på få dager og nektet å selge det uten å få hovedrollen.|YRocky
 Film og TV|Når kom filmen «Taxi Driver»? Svar med de to siste sifrene.|76|1976.|film|1|2||YTaxi Driver
 Film og TV|Når kom filmen «Saturday Night Fever»? Svar med de to siste sifrene.|77|1977.|film|1|2||YSaturday Night Fever
 Film og TV|Når kom filmen «Grease»? Svar med de to siste sifrene.|78|1978.|film|1|2||YGrease
@@ -11733,7 +11749,7 @@ Film og TV|Når kom filmen «Ondskapens hotell»? Svar med de to siste sifrene.|
 Film og TV|Når kom filmen «Imperiet slår tilbake»? Svar med de to siste sifrene.|80|1980.|film|1|2||YImperiet slår tilbake
 Film og TV|Når kom filmen «Blues Brothers»? Svar med de to siste sifrene.|80|1980.|film|1|2||YBlues Brothers
 Film og TV|Når kom filmen «Jakten på den forsvunne skatten»? Svar med de to siste sifrene.|81|1981.|film|1|2||YJakten på den forsvunne skatten
-Film og TV|Når kom filmen «E.T.»? Svar med de to siste sifrene.|82|1982.|film|1|2||YE.T.
+Film og TV|Når kom filmen «E.T.»? Svar med de to siste sifrene.|82|1982.|film|1|2|E.T. følger etter et spor av godteriet Reese's Pieces, for M&M's sa nei.|YE.T.
 Film og TV|Når kom filmen «Blade Runner»? Svar med de to siste sifrene.|82|1982.|film|1|2||YBlade Runner
 Film og TV|Når kom filmen «Gandhi»? Svar med de to siste sifrene.|82|1982.|film|1|2||YGandhi
 Film og TV|Når kom filmen «Jedi-ridderen vender tilbake»? Svar med de to siste sifrene.|83|1983.|film|1|2||YJedi-ridderen vender tilbake
@@ -11743,12 +11759,12 @@ Film og TV|Når kom filmen «Amadeus»? Svar med de to siste sifrene.|84|1984.|f
 Film og TV|Når kom filmen «Terminator»? Svar med de to siste sifrene.|84|1984.|film|1|2||YTerminator
 Film og TV|Når kom filmen «The Karate Kid»? Svar med de to siste sifrene.|84|1984.|film|1|2||YThe Karate Kid
 Film og TV|Når kom filmen «Orions belte»? Svar med de to siste sifrene.|85|1985.|film|1|2||YOrions belte
-Film og TV|Når kom filmen «Tilbake til fremtiden»? Svar med de to siste sifrene.|85|1985.|film|1|2||YTilbake til fremtiden
+Film og TV|Når kom filmen «Tilbake til fremtiden»? Svar med de to siste sifrene.|85|1985.|film|1|2|Tidsmaskinen var et kjøleskap i et tidlig manus.|YTilbake til fremtiden
 Film og TV|Når kom filmen «Top Gun»? Svar med de to siste sifrene.|86|1986.|film|1|2||YTop Gun
 Film og TV|Når kom filmen «Aliens»? Svar med de to siste sifrene.|86|1986.|film|1|2||YAliens
 Film og TV|Når kom filmen «Platoon»? Svar med de to siste sifrene.|86|1986.|film|1|2||YPlatoon
 Film og TV|Når kom filmen «Dirty Dancing»? Svar med de to siste sifrene.|87|1987.|film|1|2||YDirty Dancing
-Film og TV|Når kom filmen «Veiviseren»? Svar med de to siste sifrene.|87|1987.|film|1|2||YVeiviseren
+Film og TV|Når kom filmen «Veiviseren»? Svar med de to siste sifrene.|87|1987.|film|1|2|Den ble nominert til Oscar, og nesten all tale er på samisk.|YVeiviseren
 Film og TV|Når kom filmen «Robocop»? Svar med de to siste sifrene.|87|1987.|film|1|2||YRobocop
 Film og TV|Når kom filmen «Predator»? Svar med de to siste sifrene.|87|1987.|film|1|2||YPredator
 Film og TV|Når kom filmen «Rain Man»? Svar med de to siste sifrene.|88|1988.|film|1|2||YRain Man
@@ -11771,12 +11787,12 @@ Film og TV|Når kom filmen «Bodyguard»? Svar med de to siste sifrene.|92|1992.
 Film og TV|Når kom filmen «Schindlers liste»? Svar med de to siste sifrene.|93|1993.|film|1|2||YSchindlers liste
 Film og TV|Når kom filmen «Mrs. Doubtfire»? Svar med de to siste sifrene.|93|1993.|film|1|2||YMrs. Doubtfire
 Film og TV|Når kom filmen «Philadelphia»? Svar med de to siste sifrene.|93|1993.|film|1|2||YPhiladelphia
-Film og TV|Når kom filmen «Løvenes konge»? Svar med de to siste sifrene.|94|1994.|film|1|2||YLøvenes konge
+Film og TV|Når kom filmen «Løvenes konge»? Svar med de to siste sifrene.|94|1994.|film|1|2|Historien ligner på «Hamlet» av Shakespeare.|YLøvenes konge
 Film og TV|Når kom filmen «Forrest Gump»? Svar med de to siste sifrene.|94|1994.|film|1|2||YForrest Gump
 Film og TV|Når kom filmen «Pulp Fiction»? Svar med de to siste sifrene.|94|1994.|film|1|2||YPulp Fiction
 Film og TV|Når kom filmen «Speed»? Svar med de to siste sifrene.|94|1994.|film|1|2||YSpeed
 Film og TV|Når kom filmen «Frihetens regn»? Svar med de to siste sifrene.|94|1994.|film|1|2||YFrihetens regn
-Film og TV|Når kom filmen «Toy Story»? Svar med de to siste sifrene.|95|1995.|film|1|2||YToy Story
+Film og TV|Når kom filmen «Toy Story»? Svar med de to siste sifrene.|95|1995.|film|1|2|Det var den første lange filmen som er laget bare med datagrafikk.|YToy Story
 Film og TV|Når kom filmen «Braveheart»? Svar med de to siste sifrene.|95|1995.|film|1|2||YBraveheart
 Film og TV|Når kom filmen «Kristin Lavransdatter»? Svar med de to siste sifrene.|95|1995.|film|1|2||YKristin Lavransdatter
 Film og TV|Når kom filmen «Seven»? Svar med de to siste sifrene.|95|1995.|film|1|2||YSeven
@@ -11795,7 +11811,7 @@ Film og TV|Når kom filmen «Mulan»? Svar med de to siste sifrene.|98|1998.|fil
 Film og TV|Når kom filmen «Armageddon»? Svar med de to siste sifrene.|98|1998.|film|1|2||YArmageddon
 Film og TV|Når kom filmen «Redd menig Ryan»? Svar med de to siste sifrene.|98|1998.|film|1|2||YRedd menig Ryan
 Film og TV|Når kom filmen «The Big Lebowski»? Svar med de to siste sifrene.|98|1998.|film|1|2||YThe Big Lebowski
-Film og TV|Når kom filmen «The Matrix»? Svar med de to siste sifrene.|99|1999.|film|1|2||YThe Matrix
+Film og TV|Når kom filmen «The Matrix»? Svar med de to siste sifrene.|99|1999.|film|1|2|Den grønne koden på skjermen er blant annet laget av tegn fra japanske sushioppskrifter.|YThe Matrix
 Film og TV|Når kom filmen «Den sjette sansen»? Svar med de to siste sifrene.|99|1999.|film|1|2||YDen sjette sansen
 Film og TV|Når kom filmen «Fight Club»? Svar med de to siste sifrene.|99|1999.|film|1|2||YFight Club
 Film og TV|Når kom filmen «Den grønne mil»? Svar med de to siste sifrene.|99|1999.|film|1|2||YDen grønne mil
@@ -11803,7 +11819,7 @@ Film og TV|Når kom filmen «Notting Hill»? Svar med de to siste sifrene.|99|19
 Film og TV|Når kom filmen «American Beauty»? Svar med de to siste sifrene.|99|1999.|film|1|2||YAmerican Beauty
 Film og TV|Når kom filmen «Gladiator»? Svar med de to siste sifrene.|0|2000.|film|1|2||YGladiator
 Film og TV|Når kom filmen «Cast Away»? Svar med de to siste sifrene.|0|2000.|film|1|2||YCast Away
-Film og TV|Når kom filmen «Shrek»? Svar med de to siste sifrene.|1|2001.|film|1|2||YShrek
+Film og TV|Når kom filmen «Shrek»? Svar med de to siste sifrene.|1|2001.|film|1|2|Den vant den første Oscaren som ble delt ut for beste animerte film.|YShrek
 Film og TV|Når kom filmen «Harry Potter og de vises stein»? Svar med de to siste sifrene.|1|2001.|film|1|2||YHarry Potter og de vises stein
 Film og TV|Når kom filmen «Ringens brorskap»? Svar med de to siste sifrene.|1|2001.|film|1|2||YRingens brorskap
 Film og TV|Når kom filmen «Elling»? Svar med de to siste sifrene.|1|2001.|film|1|2||YElling
@@ -11829,7 +11845,7 @@ Film og TV|Når kom filmen «Mamma Mia!»? Svar med de to siste sifrene.|8|2008.
 Film og TV|Når kom filmen «Max Manus»? Svar med de to siste sifrene.|8|2008.|film|1|1||YMax Manus
 Film og TV|Når kom filmen «The Dark Knight»? Svar med de to siste sifrene.|8|2008.|film|1|1||YThe Dark Knight
 Film og TV|Når kom filmen «Twilight»? Svar med de to siste sifrene.|8|2008.|film|1|1||YTwilight
-Film og TV|Når kom filmen «Avatar»? Svar med de to siste sifrene.|9|2009.|film|1|1||YAvatar
+Film og TV|Når kom filmen «Avatar»? Svar med de to siste sifrene.|9|2009.|film|1|1|Den ligger på toppen av listen over filmer som har tjent mest, uten å justere for prisstigning.|YAvatar
 Film og TV|Når kom filmen «Død snø»? Svar med de to siste sifrene.|9|2009.|film|1|1||YDød snø
 Film og TV|Når kom filmen «Se opp»? Svar med de to siste sifrene.|9|2009.|film|1|1||YSe opp
 Film og TV|Når kom filmen «Inception»? Svar med de to siste sifrene.|10|2010.|film|1|1||YInception
@@ -11848,14 +11864,14 @@ Film og TV|Når kom filmen «Bølgen»? Svar med de to siste sifrene.|15|2015.|f
 Film og TV|Når kom filmen «Innsiden ut»? Svar med de to siste sifrene.|15|2015.|film|1|1||YInnsiden ut
 Film og TV|Når kom filmen «Børning»? Svar med de to siste sifrene.|14|2014.|film|1|1||YBørning
 Film og TV|Når kom filmen «Birkebeinerne»? Svar med de to siste sifrene.|16|2016.|film|1|1||YBirkebeinerne
-Film og TV|Når kom filmen «La La Land»? Svar med de to siste sifrene.|16|2016.|film|1|1||YLa La Land
+Film og TV|Når kom filmen «La La Land»? Svar med de to siste sifrene.|16|2016.|film|1|1|På Oscar-utdelingen ble den ropt opp som beste film ved en feil. «Moonlight» hadde vunnet.|YLa La Land
 Film og TV|Når kom filmen «Kongens nei»? Svar med de to siste sifrene.|16|2016.|film|1|1||YKongens nei
 Film og TV|Når kom filmen «Thelma»? Svar med de to siste sifrene.|17|2017.|film|1|1||YThelma
 Film og TV|Når kom filmen «Dunkirk»? Svar med de to siste sifrene.|17|2017.|film|1|1||YDunkirk
 Film og TV|Når kom filmen «Den 12. mann»? Svar med de to siste sifrene.|17|2017.|film|1|1||YDen 12. mann
 Film og TV|Når kom filmen «Black Panther»? Svar med de to siste sifrene.|18|2018.|film|1|1||YBlack Panther
 Film og TV|Når kom filmen «Bohemian Rhapsody»? Svar med de to siste sifrene.|18|2018.|film|1|1||YBohemian Rhapsody
-Film og TV|Når kom filmen «Parasitt»? Svar med de to siste sifrene.|19|2019.|film|1|1||YParasitt
+Film og TV|Når kom filmen «Parasitt»? Svar med de to siste sifrene.|19|2019.|film|1|1|Den var den første filmen på et annet språk enn engelsk som vant Oscar for beste film.|YParasitt
 Film og TV|Når kom filmen «Joker»? Svar med de to siste sifrene.|19|2019.|film|1|1||YJoker
 Film og TV|Når kom filmen «Ut og stjæle hester»? Svar med de to siste sifrene.|19|2019.|film|1|1||YUt og stjæle hester
 Film og TV|Når kom filmen «Verdens verste menneske»? Svar med de to siste sifrene.|21|2021.|film|1|1||YVerdens verste menneske
@@ -12536,14 +12552,14 @@ Kultur og spill|Hvor mange spøkelser jager Pac-Man?|4||kultur|0|2|Blinky, Pinky
 Kultur og spill|Hvor mange ulike brikker finnes i Tetris?|7||kultur|0|2|Hver er satt sammen av fire ruter og har navn etter bokstaven den ligner: I, O, T, S, Z, J og L.|
 Kultur og spill|Hvilket nummer har Pikachu i Pokédexen?|25||kultur|0|2|Den første, Bulbasaur, er nummer 1.|
 Kultur og spill|Hvor mange kort får hver spiller fra start i UNO?|7||kultur|0|2|Resten av de 112 kortene legges i trekkbunken.|
-Kultur og spill|Når kom boka «Frankenstein» av Mary Shelley ut? Svar med de to siste sifrene.|18|1818.|bok|1|3||YFrankenstein
+Kultur og spill|Når kom boka «Frankenstein» av Mary Shelley ut? Svar med de to siste sifrene.|18|1818.|bok|1|3|Hun begynte på den da hun var 18, etter en konkurranse om å fortelle skrekkhistorier.|YFrankenstein
 Kultur og spill|Når kom boka «Oliver Twist» av Charles Dickens ut? Svar med de to siste sifrene.|38|1838.|bok|1|3||YOliver Twist
 Kultur og spill|Når kom boka «Moby Dick» av Herman Melville ut? Svar med de to siste sifrene.|51|1851.|bok|1|3||YMoby Dick
 Kultur og spill|Når kom boka «Alice i Eventyrland» av Lewis Carroll ut? Svar med de to siste sifrene.|65|1865.|bok|1|3||YAlice i Eventyrland
 Kultur og spill|Når kom boka «Skatten på sjørøverøya» av Robert Louis Stevenson ut? Svar med de to siste sifrene.|83|1883.|bok|1|3||YSkatten på sjørøverøya
 Kultur og spill|Når kom boka «Sult» av Knut Hamsun ut? Svar med de to siste sifrene.|90|1890.|bok|1|3||YSult
 Kultur og spill|Når kom boka «Dracula» av Bram Stoker ut? Svar med de to siste sifrene.|97|1897.|bok|1|3||YDracula
-Kultur og spill|Når kom boka «Peter Kanin» av Beatrix Potter ut? Svar med de to siste sifrene.|2|1902.|bok|1|3||YPeter Kanin
+Kultur og spill|Når kom boka «Peter Kanin» av Beatrix Potter ut? Svar med de to siste sifrene.|2|1902.|bok|1|3|Forlagene sa nei, så hun trykte de første 250 bøkene selv.|YPeter Kanin
 Kultur og spill|Når kom boka «Markens grøde» av Knut Hamsun ut? Svar med de to siste sifrene.|17|1917.|bok|1|3||YMarkens grøde
 Kultur og spill|Når kom boka «Ulysses» av James Joyce ut? Svar med de to siste sifrene.|22|1922.|bok|1|3||YUlysses
 Kultur og spill|Når kom boka «Den store Gatsby» av F. Scott Fitzgerald ut? Svar med de to siste sifrene.|25|1925.|bok|1|3||YDen store Gatsby
@@ -12552,7 +12568,7 @@ Kultur og spill|Når kom boka «Alberte og Jakob» av Cora Sandel ut? Svar med d
 Kultur og spill|Når kom boka «Mord på Orientekspressen» av Agatha Christie ut? Svar med de to siste sifrene.|34|1934.|bok|1|3||YMord på Orientekspressen
 Kultur og spill|Når kom boka «Hobbiten» av J.R.R. Tolkien ut? Svar med de to siste sifrene.|37|1937.|bok|1|3||YHobbiten
 Kultur og spill|Når kom boka «Den lille prinsen» av Antoine de Saint-Exupéry ut? Svar med de to siste sifrene.|43|1943.|bok|1|3||YDen lille prinsen
-Kultur og spill|Når kom boka «Pippi Langstrømpe» av Astrid Lindgren ut? Svar med de to siste sifrene.|45|1945.|bok|1|3||YPippi Langstrømpe
+Kultur og spill|Når kom boka «Pippi Langstrømpe» av Astrid Lindgren ut? Svar med de to siste sifrene.|45|1945.|bok|1|3|Lindgrens datter Karin fant på navnet da hun lå syk.|YPippi Langstrømpe
 Kultur og spill|Når kom boka «Animal Farm» av George Orwell ut? Svar med de to siste sifrene.|45|1945.|bok|1|3||YAnimal Farm
 Kultur og spill|Når kom boka «Nittenåttifire» av George Orwell ut? Svar med de to siste sifrene.|49|1949.|bok|1|3||YNittenåttifire
 Kultur og spill|Når kom boka «Karius og Baktus» av Thorbjørn Egner ut? Svar med de to siste sifrene.|49|1949.|bok|1|3||YKarius og Baktus
@@ -12568,7 +12584,7 @@ Kultur og spill|Når kom boka «Rosens navn» av Umberto Eco ut? Svar med de to 
 Kultur og spill|Når kom boka «Ronja Røverdatter» av Astrid Lindgren ut? Svar med de to siste sifrene.|81|1981.|bok|1|2||YRonja Røverdatter
 Kultur og spill|Når kom boka «Alkymisten» av Paulo Coelho ut? Svar med de to siste sifrene.|88|1988.|bok|1|2||YAlkymisten
 Kultur og spill|Når kom boka «Matilda» av Roald Dahl ut? Svar med de to siste sifrene.|88|1988.|bok|1|2||YMatilda
-Kultur og spill|Når kom boka «Sofies verden» av Jostein Gaarder ut? Svar med de to siste sifrene.|91|1991.|bok|1|2||YSofies verden
+Kultur og spill|Når kom boka «Sofies verden» av Jostein Gaarder ut? Svar med de to siste sifrene.|91|1991.|bok|1|2|Den er oversatt til over 60 språk.|YSofies verden
 Kultur og spill|Når kom boka «Da Vinci-koden» av Dan Brown ut? Svar med de to siste sifrene.|3|2003.|bok|1|2||YDa Vinci-koden
 Kultur og spill|Når kom boka «Ut og stjæle hester» av Per Petterson ut? Svar med de to siste sifrene.|3|2003.|bok|1|2||YUt og stjæle hester
 Kultur og spill|Når kom boka «Doppler» av Erlend Loe ut? Svar med de to siste sifrene.|4|2004.|bok|1|2||YDoppler
@@ -12578,9 +12594,9 @@ Kultur og spill|Når kom boka «Min kamp 1» av Karl Ove Knausgård ut? Svar med
 Kultur og spill|Når kom boka «Bienes historie» av Maja Lunde ut? Svar med de to siste sifrene.|15|2015.|bok|1|1||YBienes historie
 Kultur og spill|Når kom boka «Et dukkehjem» av Henrik Ibsen ut? Svar med de to siste sifrene.|79|1879.|bok|1|3||YEt dukkehjem
 Kultur og spill|Når kom spillet Pong? Svar med de to siste sifrene.|72|1972.|spill|1|3||YPong
-Kultur og spill|Når kom spillet Space Invaders? Svar med de to siste sifrene.|78|1978.|spill|1|2||YSpace Invaders
-Kultur og spill|Når kom spillet Donkey Kong? Svar med de to siste sifrene.|81|1981.|spill|1|2||YDonkey Kong
-Kultur og spill|Når kom spillet Super Mario Bros.? Svar med de to siste sifrene.|85|1985.|spill|1|2||YSuper Mario Bros.
+Kultur og spill|Når kom spillet Space Invaders? Svar med de to siste sifrene.|78|1978.|spill|1|2|Fiendene går fortere jo færre det er, fordi maskinen får mindre å tegne.|YSpace Invaders
+Kultur og spill|Når kom spillet Donkey Kong? Svar med de to siste sifrene.|81|1981.|spill|1|2|Helten het først Jumpman. Senere fikk han navnet Mario.|YDonkey Kong
+Kultur og spill|Når kom spillet Super Mario Bros.? Svar med de to siste sifrene.|85|1985.|spill|1|2|Skyene og buskene er samme tegning med ulik farge.|YSuper Mario Bros.
 Kultur og spill|Når kom spillet The Legend of Zelda? Svar med de to siste sifrene.|86|1986.|spill|1|2||YThe Legend of Zelda
 Kultur og spill|Når kom spillet SimCity? Svar med de to siste sifrene.|89|1989.|spill|1|2||YSimCity
 Kultur og spill|Når kom spillet Doom? Svar med de to siste sifrene.|93|1993.|spill|1|2||YDoom
@@ -12786,7 +12802,7 @@ Musikk|Når kom låta «Heartbreak Hotel» med Elvis Presley? Svar med de to sis
 Musikk|Når kom låta «Jailhouse Rock» med Elvis Presley? Svar med de to siste sifrene.|57|1957.|lat|1|3||YJailhouse Rock
 Musikk|Når kom låta «Johnny B. Goode» med Chuck Berry? Svar med de to siste sifrene.|58|1958.|lat|1|3||YJohnny B. Goode
 Musikk|Når kom låta «I Want to Hold Your Hand» med The Beatles? Svar med de to siste sifrene.|63|1963.|lat|1|3||YI Want to Hold Your Hand
-Musikk|Når kom låta «Yesterday» med The Beatles? Svar med de to siste sifrene.|65|1965.|lat|1|3||YYesterday
+Musikk|Når kom låta «Yesterday» med The Beatles? Svar med de to siste sifrene.|65|1965.|lat|1|3|Paul McCartney drømte melodien. Først het teksten «Scrambled Eggs».|YYesterday
 Musikk|Når kom låta «Satisfaction» med The Rolling Stones? Svar med de to siste sifrene.|65|1965.|lat|1|3||YSatisfaction
 Musikk|Når kom låta «Like a Rolling Stone» med Bob Dylan? Svar med de to siste sifrene.|65|1965.|lat|1|3||YLike a Rolling Stone
 Musikk|Når kom låta «Good Vibrations» med The Beach Boys? Svar med de to siste sifrene.|66|1966.|lat|1|3||YGood Vibrations
@@ -12796,7 +12812,7 @@ Musikk|Når kom låta «What a Wonderful World» med Louis Armstrong? Svar med d
 Musikk|Når kom låta «Space Oddity» med David Bowie? Svar med de to siste sifrene.|69|1969.|lat|1|3||YSpace Oddity
 Musikk|Når kom låta «My Way» med Frank Sinatra? Svar med de to siste sifrene.|69|1969.|lat|1|3||YMy Way
 Musikk|Når kom låta «Bridge over Troubled Water» med Simon & Garfunkel? Svar med de to siste sifrene.|70|1970.|lat|1|3||YBridge over Troubled Water
-Musikk|Når kom låta «Imagine» med John Lennon? Svar med de to siste sifrene.|71|1971.|lat|1|3||YImagine
+Musikk|Når kom låta «Imagine» med John Lennon? Svar med de to siste sifrene.|71|1971.|lat|1|3|Han spilte den inn hjemme i Tittenhurst Park.|YImagine
 Musikk|Når kom låta «American Pie» med Don McLean? Svar med de to siste sifrene.|71|1971.|lat|1|3||YAmerican Pie
 Musikk|Når kom låta «Smoke on the Water» med Deep Purple? Svar med de to siste sifrene.|72|1972.|lat|1|3||YSmoke on the Water
 Musikk|Når kom låta «Bohemian Rhapsody» med Queen? Svar med de to siste sifrene.|75|1975.|lat|1|2|Den varer i nesten seks minutter, og plateselskapet mente at den var for lang for radio.|YBohemian Rhapsody
@@ -12810,17 +12826,17 @@ Musikk|Når kom låta «I Will Survive» med Gloria Gaynor? Svar med de to siste
 Musikk|Når kom låta «The Winner Takes It All» med ABBA? Svar med de to siste sifrene.|80|1980.|lat|1|2||YThe Winner Takes It All
 Musikk|Når kom låta «Tainted Love» med Soft Cell? Svar med de to siste sifrene.|81|1981.|lat|1|2||YTainted Love
 Musikk|Når kom låta «Eye of the Tiger» med Survivor? Svar med de to siste sifrene.|82|1982.|lat|1|2||YEye of the Tiger
-Musikk|Når kom låta «Africa» med Toto? Svar med de to siste sifrene.|82|1982.|lat|1|2||YAfrica
+Musikk|Når kom låta «Africa» med Toto? Svar med de to siste sifrene.|82|1982.|lat|1|2|Låtskriveren David Paich hadde aldri vært i Afrika da han skrev den.|YAfrica
 Musikk|Når kom låta «Every Breath You Take» med The Police? Svar med de to siste sifrene.|83|1983.|lat|1|2||YEvery Breath You Take
 Musikk|Når kom låta «Sweet Dreams» med Eurythmics? Svar med de to siste sifrene.|83|1983.|lat|1|2||YSweet Dreams
 Musikk|Når kom låta «Girls Just Want to Have Fun» med Cyndi Lauper? Svar med de to siste sifrene.|83|1983.|lat|1|2||YGirls Just Want to Have Fun
 Musikk|Når kom låta «Do They Know It's Christmas?» med Band Aid? Svar med de to siste sifrene.|84|1984.|lat|1|2||YDo They Know It's Christmas?
-Musikk|Når kom låta «Last Christmas» med Wham!? Svar med de to siste sifrene.|84|1984.|lat|1|2||YLast Christmas
+Musikk|Når kom låta «Last Christmas» med Wham!? Svar med de to siste sifrene.|84|1984.|lat|1|2|Den nådde ikke førsteplassen i Storbritannia før i 2021.|YLast Christmas
 Musikk|Når kom låta «Forever Young» med Alphaville? Svar med de to siste sifrene.|84|1984.|lat|1|2||YForever Young
 Musikk|Når kom låta «We Are the World» med USA for Africa? Svar med de to siste sifrene.|85|1985.|lat|1|2||YWe Are the World
 Musikk|Når kom låta «The Final Countdown» med Europe? Svar med de to siste sifrene.|86|1986.|lat|1|2||YThe Final Countdown
 Musikk|Når kom låta «Livin' on a Prayer» med Bon Jovi? Svar med de to siste sifrene.|86|1986.|lat|1|2||YLivin' on a Prayer
-Musikk|Når kom låta «Never Gonna Give You Up» med Rick Astley? Svar med de to siste sifrene.|87|1987.|lat|1|2||YNever Gonna Give You Up
+Musikk|Når kom låta «Never Gonna Give You Up» med Rick Astley? Svar med de to siste sifrene.|87|1987.|lat|1|2|Å lure noen til å klikke seg inn på videoen kalles «rickrolling».|YNever Gonna Give You Up
 Musikk|Når kom låta «Don't Worry, Be Happy» med Bobby McFerrin? Svar med de to siste sifrene.|88|1988.|lat|1|2||YDon't Worry, Be Happy
 Musikk|Når kom låta «Fast Car» med Tracy Chapman? Svar med de to siste sifrene.|88|1988.|lat|1|2||YFast Car
 Musikk|Når kom låta «Like a Prayer» med Madonna? Svar med de to siste sifrene.|89|1989.|lat|1|2||YLike a Prayer
@@ -12833,11 +12849,11 @@ Musikk|Når kom låta «Creep» med Radiohead? Svar med de to siste sifrene.|92|
 Musikk|Når kom låta «All That She Wants» med Ace of Base? Svar med de to siste sifrene.|92|1992.|lat|1|2||YAll That She Wants
 Musikk|Når kom låta «What Is Love» med Haddaway? Svar med de to siste sifrene.|93|1993.|lat|1|2||YWhat Is Love
 Musikk|Når kom låta «Zombie» med The Cranberries? Svar med de to siste sifrene.|94|1994.|lat|1|2||YZombie
-Musikk|Når kom låta «All I Want for Christmas Is You» med Mariah Carey? Svar med de to siste sifrene.|94|1994.|lat|1|2||YAll I Want for Christmas Is You
+Musikk|Når kom låta «All I Want for Christmas Is You» med Mariah Carey? Svar med de to siste sifrene.|94|1994.|lat|1|2|Den nådde ikke førsteplassen i USA før i 2019.|YAll I Want for Christmas Is You
 Musikk|Når kom låta «Wonderwall» med Oasis? Svar med de to siste sifrene.|95|1995.|lat|1|2||YWonderwall
 Musikk|Når kom låta «Gangsta's Paradise» med Coolio? Svar med de to siste sifrene.|95|1995.|lat|1|2||YGangsta's Paradise
 Musikk|Når kom låta «Wannabe» med Spice Girls? Svar med de to siste sifrene.|96|1996.|lat|1|2||YWannabe
-Musikk|Når kom låta «Barbie Girl» med Aqua? Svar med de to siste sifrene.|97|1997.|lat|1|2||YBarbie Girl
+Musikk|Når kom låta «Barbie Girl» med Aqua? Svar med de to siste sifrene.|97|1997.|lat|1|2|Barbie-produsenten Mattel gikk til sak mot den, og tapte.|YBarbie Girl
 Musikk|Når kom låta «Bitter Sweet Symphony» med The Verve? Svar med de to siste sifrene.|97|1997.|lat|1|2||YBitter Sweet Symphony
 Musikk|Når kom låta «Torn» med Natalie Imbruglia? Svar med de to siste sifrene.|97|1997.|lat|1|2||YTorn
 Musikk|Når kom låta «My Heart Will Go On» med Céline Dion? Svar med de to siste sifrene.|97|1997.|lat|1|2||YMy Heart Will Go On
@@ -12852,8 +12868,8 @@ Musikk|Når kom låta «Umbrella» med Rihanna? Svar med de to siste sifrene.|7|
 Musikk|Når kom låta «I Kissed a Girl» med Katy Perry? Svar med de to siste sifrene.|8|2008.|lat|1|1||YI Kissed a Girl
 Musikk|Når kom låta «Poker Face» med Lady Gaga? Svar med de to siste sifrene.|8|2008.|lat|1|1||YPoker Face
 Musikk|Når kom låta «Rolling in the Deep» med Adele? Svar med de to siste sifrene.|10|2010.|lat|1|1||YRolling in the Deep
-Musikk|Når kom låta «Gangnam Style» med PSY? Svar med de to siste sifrene.|12|2012.|lat|1|1||YGangnam Style
-Musikk|Når kom låta «The Fox» med Ylvis? Svar med de to siste sifrene.|13|2013.|lat|1|1||YThe Fox
+Musikk|Når kom låta «Gangnam Style» med PSY? Svar med de to siste sifrene.|12|2012.|lat|1|1|Den var den første videoen som passerte en milliard visninger på YouTube.|YGangnam Style
+Musikk|Når kom låta «The Fox» med Ylvis? Svar med de to siste sifrene.|13|2013.|lat|1|1|Den var laget som en spøk for et TV-program, og er sett over en milliard ganger på YouTube.|YThe Fox
 Musikk|Når kom låta «Happy» med Pharrell Williams? Svar med de to siste sifrene.|13|2013.|lat|1|1||YHappy
 Musikk|Når kom låta «Take Me to Church» med Hozier? Svar med de to siste sifrene.|13|2013.|lat|1|1||YTake Me to Church
 Musikk|Når kom låta «Uptown Funk» med Mark Ronson og Bruno Mars? Svar med de to siste sifrene.|14|2014.|lat|1|1||YUptown Funk
@@ -13157,7 +13173,7 @@ Norge|Når fikk norske kvinner rett til selvbestemt abort? Svar med de to siste 
 Norge|Når var Bravo-utblåsningen i Nordsjøen? Svar med de to siste sifrene.|77|1977.|norge|1|2||Y
 Norge|Når veltet plattformen Alexander L. Kielland? Svar med de to siste sifrene.|80|1980.|norge|1|2|123 mennesker døde. Det er den verste ulykken i norsk oljehistorie.|Y
 Norge|Når var Alta-aksjonen på sitt største, med over 600 politifolk i Stilla? Svar med de to siste sifrene.|81|1981.|norge|1|2||Y
-Norge|Når startet TV 2? Svar med de to siste sifrene.|92|1992.|norge|1|1||Y
+Norge|Når startet TV 2? Svar med de to siste sifrene.|92|1992.|norge|1|1|Kanalen holder til i Bergen og åpnet 5. september.|Y
 Norge|Når startet TVNorge? Svar med de to siste sifrene.|88|1988.|norge|1|2||Y
 Norge|Når startet radiokanalen P3? Svar med de to siste sifrene.|93|1993.|norge|1|1||Y
 Norge|Når døde kong Olav? Svar med de to siste sifrene.|91|1991.|norge|1|1||Y
@@ -14137,29 +14153,29 @@ Verden|Når ble Estland med i NATO? Svar med de to siste sifrene.|4|2004.|eunato
 Verden|Når ble Finland med i NATO? Svar med de to siste sifrene.|23|2023.|eunato|1|2||Y
 Verden|Når ble Sverige med i NATO? Svar med de to siste sifrene.|24|2024.|eunato|1|2||Y
 Verden|Når ble Sveits med i FN? Svar med de to siste sifrene.|2|2002.|eunato|1|2||Y
-Årstall|Når sank Titanic? Svar med de to siste sifrene i årstallet.|12|1912.|aarstall|1|3||Y
-Årstall|Når landet de første menneskene på månen? Svar med de to siste sifrene.|69|1969.|aarstall|1|3||Y
-Årstall|Når falt Berlinmuren? Svar med de to siste sifrene.|89|1989.|aarstall|1|2||Y
-Årstall|Når skjedde Tsjernobyl-ulykken? Svar med de to siste sifrene.|86|1986.|aarstall|1|3||Y
-Årstall|Når nådde Roald Amundsen Sørpolen? Svar med de to siste sifrene.|11|1911.|aarstall|1|3||Y
-Årstall|Når ble Mount Everest besteget for første gang? Svar med de to siste sifrene.|53|1953.|aarstall|1|3||Y
-Årstall|Når ble penicillinet oppdaget? Svar med de to siste sifrene.|28|1928.|aarstall|1|3||Y
-Årstall|Når ble unionen med Sverige oppløst? Svar med de to siste sifrene.|5|1905.|aarstall|1|3||Y
-Årstall|Når fikk norske kvinner allmenn stemmerett? Svar med de to siste sifrene.|13|1913.|aarstall|1|3||Y
-Årstall|Når var det vinter-OL i Oslo? Svar med de to siste sifrene.|52|1952.|aarstall|1|3||Y
-Årstall|Når ble Gro Harlem Brundtland statsminister for første gang? Svar med de to siste sifrene.|81|1981.|aarstall|1|3||Y
-Årstall|Når vant Bobbysocks Eurovision? Svar med de to siste sifrene.|85|1985.|aarstall|1|3||Y
-Årstall|Når vant ABBA Eurovision med «Waterloo»? Svar med de to siste sifrene.|74|1974.|aarstall|1|3||Y
-Årstall|Når ble Olav 5. konge? Svar med de to siste sifrene.|57|1957.|aarstall|1|3||Y
+Årstall|Når sank Titanic? Svar med de to siste sifrene i årstallet.|12|1912.|aarstall|1|3|Skipet traff et isfjell på jomfruturen fra Southampton til New York. Rundt 1 500 mennesker døde.|Y
+Årstall|Når landet de første menneskene på månen? Svar med de to siste sifrene.|69|1969.|aarstall|1|3|Armstrong og Aldrin var ute på overflaten i to og en halv time. Collins ventet i bane.|Y
+Årstall|Når falt Berlinmuren? Svar med de to siste sifrene.|89|1989.|aarstall|1|2|En talsmann sa ved en feil at grensen var åpen med en gang, og folk strømmet til.|Y
+Årstall|Når skjedde Tsjernobyl-ulykken? Svar med de to siste sifrene.|86|1986.|aarstall|1|3|Reaktor 4 eksploderte under en sikkerhetstest natt til 26. april.|Y
+Årstall|Når nådde Roald Amundsen Sørpolen? Svar med de to siste sifrene.|11|1911.|aarstall|1|3|Han kom fram 14. desember, fem uker før Robert Scott.|Y
+Årstall|Når ble Mount Everest besteget for første gang? Svar med de to siste sifrene.|53|1953.|aarstall|1|3|Edmund Hillary og Tenzing Norgay sto på toppen 29. mai.|Y
+Årstall|Når ble penicillinet oppdaget? Svar med de to siste sifrene.|28|1928.|aarstall|1|3|Alexander Fleming kom hjem fra ferie og så at mugg hadde drept bakteriene i en skål.|Y
+Årstall|Når ble unionen med Sverige oppløst? Svar med de to siste sifrene.|5|1905.|aarstall|1|3|I folkeavstemningen stemte 368 208 ja og bare 184 nei.|Y
+Årstall|Når fikk norske kvinner allmenn stemmerett? Svar med de to siste sifrene.|13|1913.|aarstall|1|3|Norge var det første selvstendige landet i Europa etter Finland, som da hørte til Russland.|Y
+Årstall|Når var det vinter-OL i Oslo? Svar med de to siste sifrene.|52|1952.|aarstall|1|3|Hjalmar Andersen vant tre gull på skøyter på Bislett.|Y
+Årstall|Når ble Gro Harlem Brundtland statsminister for første gang? Svar med de to siste sifrene.|81|1981.|aarstall|1|3|Hun var den første kvinnen i jobben. I regjeringen fra 1986 var 8 av 18 kvinner.|Y
+Årstall|Når vant Bobbysocks Eurovision? Svar med de to siste sifrene.|85|1985.|aarstall|1|3|«La det swinge» ga Norge den første seieren. Finalen gikk i Göteborg.|Y
+Årstall|Når vant ABBA Eurovision med «Waterloo»? Svar med de to siste sifrene.|74|1974.|aarstall|1|3|Finalen gikk i Brighton i England.|Y
+Årstall|Når ble Olav 5. konge? Svar med de to siste sifrene.|57|1957.|aarstall|1|3|Han var 54 år, og regjerte til han døde i 1991.|Y
 Årstall|Når slo Norge Brasil i Marseille i fotball-VM for menn? Svar med de to siste sifrene.|98|1998.|aarstall|1|2||Y
-Årstall|Når erklærte USA seg uavhengig? Svar med de to siste sifrene.|76|1776.|aarstall|1|3||Y
-Årstall|Når kom Columbus til Amerika? Svar med de to siste sifrene.|92|1492.|aarstall|1|3||Y
-Årstall|Når sto Eiffeltårnet ferdig? Svar med de to siste sifrene.|89|1889.|aarstall|1|3||Y
-Årstall|Når hadde den første Star Wars-filmen premiere? Svar med de to siste sifrene.|77|1977.|aarstall|1|3||Y
-Årstall|Når hadde den første James Bond-kinofilmen premiere? Svar med de to siste sifrene.|62|«Dr. No», 1962.|aarstall|1|3||Y
-Årstall|Når hadde den første «Jurassic Park»-filmen premiere? Svar med de to siste sifrene.|93|1993.|aarstall|1|2||Y
-Årstall|Når kom Michael Jacksons album «Thriller»? Svar med de to siste sifrene.|82|1982.|aarstall|1|3||Y
-Årstall|Når kom arkadespillet Pac-Man? Svar med de to siste sifrene.|80|1980.|aarstall|1|3||Y
+Årstall|Når erklærte USA seg uavhengig? Svar med de to siste sifrene.|76|1776.|aarstall|1|3|Erklæringen ble vedtatt 4. juli. De 13 koloniene hørte til Storbritannia.|Y
+Årstall|Når kom Columbus til Amerika? Svar med de to siste sifrene.|92|1492.|aarstall|1|3|Han trodde han var kommet til Asia. Leiv Eiriksson var der rundt 500 år før.|Y
+Årstall|Når sto Eiffeltårnet ferdig? Svar med de to siste sifrene.|89|1889.|aarstall|1|3|Det ble bygd til verdensutstillingen og skulle egentlig rives etter 20 år.|Y
+Årstall|Når hadde den første Star Wars-filmen premiere? Svar med de to siste sifrene.|77|1977.|aarstall|1|3|Den kom først på rundt 30 kinoer i USA, for få trodde på den.|Y
+Årstall|Når hadde den første James Bond-kinofilmen premiere? Svar med de to siste sifrene.|62|«Dr. No», 1962.|aarstall|1|3|Sean Connery spilte Bond i «Dr. No».|Y
+Årstall|Når hadde den første «Jurassic Park»-filmen premiere? Svar med de to siste sifrene.|93|1993.|aarstall|1|2|Dinosaurene er på skjermen i bare rundt et kvarter av filmen.|Y
+Årstall|Når kom Michael Jacksons album «Thriller»? Svar med de to siste sifrene.|82|1982.|aarstall|1|3|Det er det mest solgte albumet i verden.|Y
+Årstall|Når kom arkadespillet Pac-Man? Svar med de to siste sifrene.|80|1980.|aarstall|1|3|Navnet kommer av det japanske «paku paku», lyden av å gape og tygge.|Y
 Årstall|Når fikk Alfred Nobel patent på dynamitten? Svar med de to siste sifrene.|67|1867.|oppfinn|1|3|Han ble rik på den, og formuen betaler fortsatt nobelprisene.|Y
 Årstall|Når ble røntgenstrålene oppdaget? Svar med de to siste sifrene.|95|1895.|oppfinn|1|3|Wilhelm Röntgen tok et av de første bildene av hånden til kona si. Giftering og knokler syntes.|Y
 Årstall|Når hadde brødrene Lumière sin første filmvisning for betalende publikum? Svar med de to siste sifrene.|95|1895.|oppfinn|1|3||Y
@@ -14774,7 +14790,7 @@ function flip(change,skip){
   for(const t of allTiles()){if(t==skip||!before.has(t))continue;
     const dy=before.get(t)-t.getBoundingClientRect().top;if(Math.abs(dy)<1)continue;
     t.style.transition='none';t.style.transform=`translateY(${dy}px)`;t.getBoundingClientRect();
-    t.style.transition='transform .24s cubic-bezier(.2,.8,.3,1)';t.style.transform=''}
+    t.style.transition='transform .2s cubic-bezier(.2,0,0,1)';t.style.transform=''}
 }
 
 // heart: toggles favourite; the tile glides to its new list (favourites: last in the list, others: back to the top of Alle spill)
@@ -14821,7 +14837,7 @@ function up(e){
   const t=d.t,box=d.box,live=d.live;cancel();
   if(!live)return;
   // settle: glide from where it was dropped into its slot
-  t.style.transition=motion?'transform .2s cubic-bezier(.2,.8,.3,1)':'none';t.style.transform='';
+  t.style.transition=motion?'transform .2s cubic-bezier(.2,0,0,1)':'none';t.style.transform='';
   setTimeout(()=>{t.classList.remove('lift');t.style.transition='';box.classList.remove('sorting')},motion?200:0);
   save();buzz(8);
 }
