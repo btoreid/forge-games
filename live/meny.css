@@ -35,3 +35,4 @@ summary.mrad{list-style:none;cursor:pointer}summary.mrad::-webkit-details-marker
 .angre{align-self:center;margin-top:18px;min-height:48px;padding:0 28px;font-weight:700}
 /* Bytt spill på TV-en: et trykk på raden bytter med en gang, så ingen ring */
 #bytt{width:44rem;font-size:1.4rem}#bytt div.sty{display:block;margin-top:1rem}#bytt .sty button:not([aria-pressed])::after{width:.5em;height:.5em;margin-right:.4em;border:solid var(--mute);border-width:2px 2px 0 0;border-radius:0;transform:rotate(45deg)}#bytt .sty button:hover{color:var(--ember)}
+#kn:has([data-k=lobby]){gap:.35rem}#kn:has([data-k=lobby]) button{font-size:1.15rem;padding-inline:.65rem} /* sluttskjermen har flest knapper øverst */

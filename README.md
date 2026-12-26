@@ -45,6 +45,8 @@ Skal bare ordlyden på et spørsmål endres, legges linja `gammel tekst|ny tekst
 
 Kategorien Verden ble 26.12.2026 delt i Geografi og Allmennkunnskap (Bjørns ønske). Allmennkunnskap er samfunn, organisasjoner, tro, skikker og uttrykk. Kategoriene i menyene kommer fra spørsmålene og trenger ingen egen liste.
 
+Årstall regnes i ring, så 97 mot 1 er 4 feil. Innstillingen «Årstall teller hele veien» (`hel`, av fra start) gir 96. Den finnes på TV-en, mobilen og på én telefon.
+
 Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og `niva.txt` overstyrer enkeltspørsmål. Trekningen i `index.html` (`draw1`) gir hvert spørsmål en vekt = nivå × tommel opp/ned × variasjon.
 
 ### Begrunnelsen bak «i»-knappen
@@ -122,6 +124,10 @@ Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder 
 ## Tester
 
 `bash tools/test/kjor.sh` kjører alle nettlesertestene samtidig (under ett minutt), `bash tools/test/kjor.sh tv-spill tv-pc` bare noen. Databaseemulatoren hentes første gang. Logger og skjermbilder legges i `tools/test/ut/`: les loggene og se på bildene, for skriptene stopper på det som henger, men vurderer ikke utseendet.
+
+## Bytte TV-spill i samme rom
+
+`live/bytt.js`: den som styrer, velger «Bytt spill» på mobilen (lobbyen, menyen, sluttskjermen) eller på PC-en. Rommet, koden, spillerne, fargene og hvem som styrer, blir med. TV-en går til siden for det nye spillet og overtar rommet (`Bytt.arv` i `nyttRom`), og mobilene går etter når `s.spill` skifter (`Bytt.folg` i `inn`). Åpnes et annet TV-spill fra forsiden på samme skjerm mens mobilene er med, overtar det rommet også. En runde som ikke er ferdig, avsluttes uten resultat. Et nytt TV-spill legges i `SPILL` og kaller de fem funksjonene som står øverst i filen. Test: `bytt`.
 
 ## Brukte spørsmål i live-spillene
 
