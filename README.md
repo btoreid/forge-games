@@ -33,7 +33,7 @@ Tester: `enspiller`, `dag`, `kopi` og `forside`.
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
 
-`live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
+`live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeIQ, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
 **Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
 
@@ -79,13 +79,15 @@ Innhentingsbonusen (`innhenting` i `quizfelles.js`, bryteren `opt.hent`, på fra
 
 Flaggene ligger i `tools/quiz/flagg.py`, som `bygg.py` gjør om til `live/flagg.js`. Koden etter `#` i spørsmålet skiller dem fra hverandre i listen over brukte spørsmål og vises aldri. Spørsmål om rekorder, konger og mestere blir gale med tida: søk opp det nyeste før du legger til flere, og gå over dem en gang i året. `tools/quiz/kontrollert.txt` viser hvilke spørsmål som er slått opp, og hvor.
 
-Omtrent 30 prosent av spørsmålene i en runde har et bilde eller et flagg (`BILDEANDEL` og `vilBilde` i `quizfelles.js`), så lenge kategoriene som er valgt, har bilder. Spørsmålene står i `tools/quiz/bilder.txt`, og fotograf, kilde, lisens og utsnitt i `tools/quiz/bildekilder.tsv`. Nytt bilde: legg en linje i begge filene, kjør `python3 tools/quiz/hentbilder.py` (lager `live/bilder/<kode>.webp`) og så `bygg.py`. Et bilde som endres, må få ny kode, for mobilene lagrer dem. Bruk bare bilder som kan selges videre (CC BY, CC0), uten ansikter som kan kjennes igjen og uten vannmerker. Fotografen vises sammen med svaret, og alle står i `live/bilder.html`, som `bygg.py` lager. Runden trekkes på nytt uten bildene som ikke lot seg hente (`medBilder`), så solospillet virker uten nett. Test: `quiz-bilder`.
+Svarboksene ligger likt på TV-en og mobilen i alle TV-spillene (Bjørn 26.12.2026): tekstsvar i en liste med A øverst, og bilder eller figurer som svar i to ganger to med A og B øverst. Det gjelder også når svaret vises, og når spørsmålet har bilde. Tester for ForgeQuiz og ForgeJunior: `quiz-likt`.
+
+Omtrent 30 prosent av spørsmålene i en runde har et bilde eller et flagg (`BILDEANDEL` og `vilBilde` i `quizfelles.js`), så lenge kategoriene som er valgt, har bilder. Spørsmålene står i `tools/quiz/bilder.txt`, og fotograf, kilde, lisens og utsnitt i `tools/quiz/bildekilder.tsv`. Nytt bilde: legg en linje i begge filene, kjør `python3 tools/quiz/hentbilder.py` (lager `live/bilder/<kode>.webp`) og så `bygg.py`. Et bilde som endres, må få ny kode, for mobilene lagrer dem. Bruk bare bilder som kan selges videre (CC BY, CC0), uten ansikter som kan kjennes igjen og uten vannmerker. På TV-en ligger bildet ved siden av svarene, så klokka og navnene står på samme sted som ellers (test: `quiz-sprett`). Fotografen vises sammen med svaret, og alle står i `live/bilder.html`, som `bygg.py` lager. Runden trekkes på nytt uten bildene som ikke lot seg hente (`medBilder`), så solospillet virker uten nett. Test: `quiz-bilder`.
 
 Kategoriene har «Velg alle» og «Velg bort alle» også her og i solospillet. Uten kategorier kan ingen starte (`tomt`), og en runde som er i gang, går videre som den er. Test: `quiz-kat`.
 
 Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsmål teller dobbelt, og spillet kan gå videre av seg selv (`dobbel` og `auto` i valgene). Klokka står når TV-en er uten nett, og mobilen sender et svar på nytt til det kommer fram.
 
-`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`.
+`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det. `tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
 
 ## ForgeJunior (barnequiz)
 
@@ -94,6 +96,20 @@ Quiz for barn på tre nivåer: 5–6, 7–8 og 9–10 år. `live/junior.html` er
 Spørsmålene ligger i `tools/junior/sporsmal.txt` og bildene i `tools/junior/bilder.txt`. `python3 tools/junior/bygg.py` kontrollerer dem og skriver `live/juniorbank.js`; med mappen til Fluent-bildene som argument lages også `live/junior.webp`. Den må lages på nytt når `bilder.txt` endres. Omtrent fire av ti spørsmål lages underveis i `LAG` i `live/juniorvalg.js` (tell, finn, regn, klokka, flagg). Bildene er Fluent Emoji fra Microsoft (MIT, `tools/junior/LISENS.txt`).
 
 Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og mangler der det ikke finnes en norsk stemme. Knappen skjules da. Tester: `junior` og `junior-tv`.
+
+## ForgeIQ på TV
+
+`live/iqtest-tv.html` er skjermen og `live/iqtest.html` er mobilen (`s.spill = 'iqtest'`). Alle starter på IQ 100, og det skal også være et vanlig resultat. `KLARER` i `iqlag.js` sier hvor ofte en vanlig spiller klarer en oppgave på hvert nivå, og `IQ.steg` setter verdiene slik at snittet blir 100 og spredningen rundt 15. Derfor gir lette oppgaver lite og koster mye å bomme på. Raskt og riktig gir opptil 20 prosent mer (`IQ.endring`). Blir resultatene for høye eller lave, er det tallene i `KLARER` som skal endres, og `iq-poeng` viser utslaget. Det er en lek og ingen ekte IQ-test, og det står på sluttskjermen.
+
+- `live/iqlag.js` lager oppgavene mens spillet går (`TYPER`, én funksjon per slag og nivå) og tegner figurene. Figurene sendes som små data, ikke som SVG, og mobilen tegner bare de slagene `svarfigur` kjenner.
+- `live/iqbank.js` har logikkoppgavene og lurespørsmålene: `d` del, `l` nivå 1–3, `q`, `r` rett, `w` tre gale, `e` forklaring. Brukte spørsmål føres i den felles lista (`live/brukt.js`).
+- `live/iqfelles.js` har valgene. Svarene går i tallet `a.v` også for rutenett og tall (`IQ.pakk` og `IQ.pakkUt`), så databasereglene er de samme som i de andre spillene.
+- Kortet før hver del viser bare et merke og en strek som tømmes, aldri noe som kan ligne en oppgave. Folk begynner å løse det.
+- Den som styrer, kan rette svar underveis og fra resultatlista (`rett` i `iqtest-tv.html`). Da regnes IQ, rekkefølge, kurve og logg ut på nytt.
+- Svarboksene ligger likt på TV-en og mobilen: samme regel som i ForgeQuiz, med ett unntak: Ligger tekstsvarene under en bred figur på TV-en, er de to og to begge steder (`to2`). `iq-spill` sjekker det for hvert slag.
+- Bildene på hukommelsesbrettet er de samme som i ForgeJunior.
+
+Tester: `iq-oppgaver` (lager tusenvis og sjekker at nøyaktig ett svar er riktig), `iq-poeng` (vanlige, gode og svake spillere simulert), `iq-spill` (en hel runde, og retting fra resultatlista) og `iq-plass` (alt får plass, også med 24 spillere).
 
 ## ForgeRumble på TV
 

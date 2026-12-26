@@ -11,7 +11,7 @@ button{font:700 1.3rem Inter,system-ui,sans-serif;color:var(--ink);background:#2
 .ur{flex:none;min-width:11.5rem;text-align:right;font-size:4.2rem;line-height:1;font-variant-numeric:tabular-nums}.ur.s{color:#ff7a5c}.ur small{display:block;font:700 1.25rem Inter,system-ui,sans-serif;color:var(--mute);text-align:right}
 .opp{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:2rem;min-height:5.8rem;background:#121212e6;border-radius:1.2rem;padding:.6rem 1.5rem;animation:inn var(--motion-base) var(--ease)}.opp>div:first-child{flex:none}.opp h2{font-size:2.2rem;line-height:1.1;margin:0;color:var(--ember);white-space:nowrap}.opp p{margin:0;font-size:1.55rem;text-wrap:balance}.opp #oo{flex:1}.opp .kort{font-size:1.4rem;color:var(--mute);font-weight:700;font-variant-numeric:tabular-nums}
 .hint{flex:1;background:var(--ember);color:#111;border-radius:.9rem;padding:.5rem 1.1rem;font-size:1.5rem;line-height:1.2;font-weight:700;animation:inn var(--motion-base) var(--ease)}
-.lapp{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-weight:700;font-size:1.25rem;line-height:1.15;will-change:transform}.lapp>div{transform:translate(-50%,-50%)}.lapp b{display:inline-grid;place-items:center;min-width:2.6rem;height:2.6rem;padding:0 .5rem;border-radius:.8rem;background:#121212e6;color:var(--ember);font:900 1.8rem/1 Outfit,system-ui,sans-serif}.lapp.lite b{min-width:2rem;height:2rem;font-size:1.25rem;opacity:.85}.lapp.navn b{height:auto;padding:.2rem .7rem;font:700 1.25rem Inter,system-ui,sans-serif;color:var(--ink)}.lapp i{display:block;width:max-content;margin:.25rem auto 0;font-style:normal;background:var(--f);color:#fff;border-radius:.5rem;padding:.05rem .55rem;font-size:1.1rem}
+.lapp{position:absolute;left:0;top:0;white-space:nowrap;text-align:center;font-weight:700;font-size:1.25rem;line-height:1.15;will-change:transform}.lapp>div{transform:translate(-50%,-50%)}.lapp b{display:inline-grid;place-items:center;min-width:2.6rem;height:2.6rem;padding:0 .5rem;border-radius:.8rem;background:#121212e6;color:var(--ember);font:900 1.8rem/1 Outfit,system-ui,sans-serif}.lapp.lite b{min-width:2rem;height:2rem;font-size:1.25rem;opacity:.85}.lapp.navn b{height:auto;padding:.2rem .7rem;font:700 1.25rem Inter,system-ui,sans-serif;color:var(--ink)}.lapp i{display:block;width:max-content;margin:.25rem auto 0;font-style:normal;background:var(--f);color:#fff;border-radius:.5rem;padding:.05rem .55rem;font-size:1.1rem}.lapp i small{font-size:.95rem;font-weight:500;margin-left:.35rem}
 .bo{position:relative;flex:none;width:2.1rem;height:2.1rem;border-radius:50%;display:grid;place-items:center;font:700 1.15rem Outfit,system-ui,sans-serif;color:#fff;font-style:normal}.bo img{position:absolute;inset:.12em;width:calc(100% - .24em);height:calc(100% - .24em);border-radius:50%;object-fit:cover}
 .lobby #a{background:linear-gradient(90deg,#0f0f0ff5 0,#0f0f0fee 50rem,#0f0f0f00 66rem)}.lob .qr{position:absolute;left:0;top:50%;translate:0 -50%;background:#fff;overflow:hidden;border-radius:1.2rem;width:23rem;height:23rem}.qr svg{display:block;width:100%;height:100%}.lob .tx{position:absolute;left:26rem;width:27rem;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}.lob h2{font-size:3rem;line-height:1.05;margin:0 0 .8rem}.lob p{margin:.35rem 0}.kode{font:900 6rem/1 Outfit,system-ui,sans-serif;letter-spacing:.1em;color:var(--ember);margin:.6rem 0}.fl{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}.fl span{display:flex;align-items:center;gap:.5rem;background:#242424;border-radius:2rem;padding:.35rem 1rem .35rem .4rem;font-size:1.35rem;animation:inn var(--motion-base) var(--ease)}
 .romk{position:absolute;right:0;bottom:0;width:21rem;background:#121212e6;border-radius:1.2rem;padding:1.1rem 1.4rem}.romk h2{color:var(--ember);font-size:2.6rem;margin:0 0 .2rem}.romk p{font-size:1.45rem}
@@ -28,30 +28,31 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 const $ = s => document.querySelector(s), M = $('#m'), GK = 'forge.live.escape', N = Nett('tv'), LYD = Lyd('forge.live.lyd'), { GATER, ROM, NIVA, TID, PLATE } = ESC;
 const STD = { rom: 'smia', niva: 1, tid: true, lyd: true }, MAKS = 24, HINT = 30;
 let me, P = {}, G, borte = new Set(), dirty = false, sistSendt = '', E3 = null, av;
-const rot = () => 'rooms/' + G.code, gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, dl: 0, igjen: igjen(), lagra: Date.now() }); Bytt.husk() }; Bytt.tv('escape', GK);
+const rot = () => 'rooms/' + G.code, gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, dl: 0, igjen: igjen(), lagra: Date.now() }); Bytt.husk() }; LYD.tv(); Bytt.tv('escape', GK);
 const LG = Logg('forge.escape.logg', { en: 'gåte', flere: 'gåter', tittel: 'Stjerner', tall: s => ({ vis: s.r, sort: s.r }) }), LV = LoggTv(LG);
 const lydPaa = v => { LYD.sett(v); ELYD.paa(v) };
 const nk = () => G.r + '-' + G.i, folk = () => Object.entries(G.pl).filter(([, p]) => !p.vk).map(([u, p]) => ({ u, ...p })).sort((a, b) => a.nr - b.nr), farge = p => COL[p.c % COL.length];
 const her = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000, tilstede = () => folk().filter(p => her(p.u) && N.tid() - P[p.u].t < 27000);
-/* De som får kort. En mobil som er lagt bort, beholder kortene sine et minutt. Er ingen til stede, blir alt liggende */
-const medspillere = () => { const l = folk().filter(p => P[p.u] && N.tid() - P[p.u].t < 60000).map(p => p.u); return l.length ? l : folk().map(p => p.u) };
+/* De som har mobilen framme. Er den lagt bort, låner en annen kortene etter et kvarter av et minutt. Er ingen til stede, blir alt liggende */
+const medspillere = () => folk().filter(p => P[p.u] && N.tid() - P[p.u].t < (P[p.u].b ? 15e3 : 45e3)).map(p => p.u), antall = () => folk().filter(p => P[p.u] && N.tid() - P[p.u].t < 6e4).length || folk().length || 1;
 const gaater = () => ROM[G.opt.rom].gater, GA = () => GATER[G.t];
 /* Klokka: G.dl mens den går, ellers G.igjen */
 const gaar = () => G.ph === 'spill' && !G.pause && !G.venter, igjen = () => G.dl ? Math.max(0, G.dl - N.tid()) : G.igjen || 0, stans = () => { G.igjen = igjen(); G.dl = 0 }, gaa = () => { if (!G.dl) G.dl = N.tid() + (G.igjen || 0) };
 const tidtekst = ms => { const s = Math.ceil(ms / 1000); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0') };
 
 /* ---- Utdeling og sending ---- */
-function del() {
-  const f = medspillere(); if (G.q) { G.hd = ESC.fordel(GA().hender(G.q), G.hd, f, G.i); G.sd = ESC.fordel(GA().spor(G.q), G.sd, f, G.i + 1) } else G.hd = G.sd = [];
-  G.pd = ESC.fordel(G.plater?.length || 0, G.pd, f, 2, true);
+function del() { // G.kort = { h: håndtak, s: spor, p: plater }, og G.hd, G.sd og G.pd er de som har dem akkurat nå
+  const her = medspillere(), alle = Object.keys(G.pl), K = G.kort ||= {}; if (G.q) { K.h = ESC.hold(GA().hender(G.q), K.h, alle, her, G.i); K.s = ESC.hold(GA().spor(G.q), K.s, alle, her, G.i + 1) } else K.h = K.s = null;
+  const n = G.plater?.length || 0, f = K.p?.eier || []; K.p = ESC.hold(n, n > f.length && f.length ? { eier: [...f, []], naa: [...K.p.naa, []], laan: [...K.p.laan, 0] } : K.p, alle, her, 2, true); G.hd = K.h?.naa || []; G.sd = K.s?.naa || []; G.pd = K.p.naa;
 }
+const laant = u => [...new Set(Object.values(G.kort || {}).filter(Boolean).flatMap(k => k.naa.flatMap((e, i) => k.laan[i] && e.includes(u) ? k.eier[i] : [])))].map(w => G.pl[w]?.n).filter(Boolean);
 const mine = (l, u) => (l || []).flatMap((e, i) => e.includes(u) ? [i] : []);
 function send() { dirty = true; setTimeout(utsending, 20) }
 async function utsending() {
   if (!dirty || send.i || !G) return; dirty = false; send.i = true;
   const o = { spill: 'escape', ph: G.ph, k: nk(), rom: G.opt.rom, i: G.i, n: gaater().length, master: G.master || '', opt: G.opt, pause: !!G.pause, ...(LV.apen() ? { lg: true } : {}), ver: VERSJON, ...Vekk.liste(), pl: {} };
-  if (G.ph === 'spill') Object.assign(o, { t: G.t, q: GA().tlf(G.q), ferdig: G.venter ? 1 : 0, oppdrag: GA().oppdrag(G.q), hint: G.hintT || '' }); if (G.ph === 'spill' && G.opt.tid) o[G.dl ? 'dl' : 'igjen'] = Math.round(G.dl || G.igjen); if (G.plater?.length) o.plater = G.plater; if (G.ph === 'end') o.res = G.res;
-  for (const p of folk()) o.pl[p.u] = { n: p.n, c: p.c, ...(G.q && G.ph === 'spill' ? { h: mine(G.hd, p.u), s: mine(G.sd, p.u) } : {}), ...(G.plater?.length ? { p: mine(G.pd, p.u) } : {}), ...(p.klar === nk() + G.ph ? { d: 1 } : {}), ...(G.ph === 'end' ? { st: p.st } : {}) };
+  if (G.ph === 'spill') Object.assign(o, { ...(G.not?.length ? { not: G.not.map(x => ({ id: x.id, u: x.u, n: G.pl[x.u]?.n || x.n, t: x.t })) } : {}), t: G.t, q: GA().tlf(G.q), ferdig: G.venter ? 1 : 0, oppdrag: GA().oppdrag(G.q), hint: G.hintT || '', tips: tips() ? 1 : 0, tt: G.hintT && G.hintT === G.tipsT ? 1 : 0 }); if (G.ph === 'spill' && G.opt.tid) o[G.dl ? 'dl' : 'igjen'] = Math.round(G.dl || G.igjen); if (G.plater?.length) o.plater = G.plater; if (G.ph === 'end') o.res = G.res;
+  for (const p of folk()) o.pl[p.u] = { n: p.n, c: p.c, ...(G.q && G.ph === 'spill' ? { h: mine(G.hd, p.u), s: mine(G.sd, p.u) } : {}), ...(G.plater?.length ? { p: mine(G.pd, p.u) } : {}), ...(p.klar === nk() + G.ph ? { d: 1 } : {}), ...(G.ph === 'spill' && laant(p.u).length ? { l: laant(p.u).join(' og ') } : {}), ...(G.ph === 'end' ? { st: p.st } : {}) };
   const j = JSON.stringify(o); if (j === sistSendt) { send.i = false; return }
   try { await N.put(rot() + '/s', o); sistSendt = j } catch (e) { dirty = true; if (e.nei) nyttRom() } finally { send.i = false; if (dirty) setTimeout(utsending, 60) }
 }
@@ -59,10 +60,10 @@ async function utsending() {
 /* ---- Spillet ---- */
 const nullst = () => ({ funn: 0, grep: 0, hint: 0 });
 function start() {
-  Vekk.glem(); if (!folk().length) return; LV.vis(false); ELYD.vekk(); const min = TID[G.opt.niva]; Object.assign(G, { ph: 'intro', i: 0, r: Date.now().toString(36), q: null, t: '', plater: [], pd: [], hint: 0, hintT: '', mer: 0, pause: false, venter: 0, dl: 0, tid: min * 60000, igjen: min * 60000, brukt: 0, res: null, lost: 0 }); for (const p of Object.values(G.pl)) { p.st = nullst(); p.klar = '' } E3?.rom(G.opt.rom); E3?.gate(''); vis(); send(); gem();
+  Vekk.glem(); if (!folk().length) return; LV.vis(false); ELYD.vekk(); const min = TID[G.opt.niva]; Object.assign(G, { ph: 'intro', i: 0, r: Date.now().toString(36), q: null, t: '', plater: [], kort: null, not: [], hint: 0, hintT: '', mer: 0, pause: false, venter: 0, dl: 0, tid: min * 60000, igjen: min * 60000, brukt: 0, res: null, lost: 0 }); for (const p of Object.values(G.pl)) { p.st = nullst(); p.klar = '' } E3?.rom(G.opt.rom); E3?.gate(''); vis(); send(); gem();
 }
 function gaate() {
-  const t = gaater()[G.i], n = medspillere().length || 1; G.t = t; G.q = GATER[t].lag({ n, niva: G.opt.niva, plater: G.plater, rom: G.opt.rom }); G.hd = G.sd = null; G.hintT = ''; G.venter = 0; G.ph = 'spill'; for (const p of Object.values(G.pl)) p.lx = undefined; del(); const f = () => { E3?.gate(t, G.q); $('#slor').classList.remove('p') }; if (G.opt.rom === 'smia' && G.i) f(); else { $('#slor').classList.add('p'); setTimeout(f, 380) } gaa(); vis(); send(); gem();
+  const t = gaater()[G.i], n = antall(); G.t = t; G.q = GATER[t].lag({ n, niva: G.opt.niva, plater: G.plater, rom: G.opt.rom }); G.kort = { p: G.kort?.p }; G.hintT = G.tipsT = ''; G.venter = 0; G.ph = 'spill'; for (const p of Object.values(G.pl)) p.lx = undefined; del(); const f = () => { if (G.t !== t || !G.q) return; E3?.gate(t, G.q); $('#slor').classList.remove('p') }; if (G.opt.rom === 'smia' && G.i) f(); else { $('#slor').classList.add('p'); setTimeout(f, 380) } gaa(); vis(); send(); gem();
 }
 let tikkSist = 0, fase = 0;
 function tikk() {
@@ -80,7 +81,7 @@ function hendelser(L, u) {
     if (h.e === 'funn') for (const w of h.u) if (G.pl[w]) G.pl[w].st.funn++; if (h.e === 'straff') straff(h.s); if (h.e === 'nytt') struktur = true;
     if (h.e === 'ferdig') { stans(); G.venter = G.t === 'dor' ? 4 : 2.2; G.hintT = ''; ELYD.spill(G.t === 'dor' ? 'dor' : G.t === 'lykter' ? 'lys' : 'ferdig'); struktur = true }
   }
-  if (struktur) { if (L.some(h => h.e === 'nytt')) { G.hintT = ''; G.sd = null; if (G.t === 'vekt') G.hd = null } del(); vis(); gem() } else tekster(); send();
+  if (struktur) { if (L.some(h => h.e === 'nytt')) { G.hintT = ''; G.kort.s = null; if (G.t === 'vekt') G.kort.h = null } del(); vis(); gem() } else tekster(); send();
 }
 let strT; function straff(s) { if (!G.opt.tid) return; if (G.dl) G.dl -= s * 1000; else G.igjen -= s * 1000; const e = $('#straff'); if (e) { e.textContent = `−${s} sek`; e.classList.add('p'); clearTimeout(strT); strT = setTimeout(() => $('#straff')?.classList.remove('p'), 1600) } }
 function ferdig() { G.lost++; if (G.i + 1 >= gaater().length) return slutt(true); G.plater.push(ESC.tal(1, 9)); G.ph = 'lost'; G.vent = 9; del(); vis(); send(); gem() }
@@ -89,13 +90,17 @@ function slutt(ute) {
   stans(); const st = ESC.stjerner({ ute, igjen: G.opt.tid ? G.igjen : G.tid, tid: G.tid, hint: G.hint, mer: G.mer }); G.res = { ute: ute ? 1 : 0, st, hint: G.hint, brukt: Math.round(G.brukt), lost: G.lost, p: ESC.poeng({ lost: G.lost, igjen: G.opt.tid ? G.igjen : 0, hint: G.hint, ute }) };
   const K = 'forge.escape.rekord', R = les(K, {}), k = G.opt.rom + G.opt.niva; if (ute) { const f = R[k]; G.res.rek = !f || st > f.s || st === f.s && G.res.brukt < f.t ? 1 : 0; if (G.res.rek) R[k] = { s: st, t: G.res.brukt }; lagre(K, R) } G.ph = 'end'; G.pause = false; G.venter = 0; G.q = null; G.dl = 0; if (!ute) E3?.gate(''); if (ute) LYD.fx('seier'); vis(); send(); gem();
 }
-function hint() { if (!gaar() || Date.now() - (hint.t || 0) < 2500) return; hint.t = Date.now(); G.hint++; G.hintT = GA().hint(G.q); straff(HINT); ELYD.spill('hint'); vis(); send(); gem() }
+/* Første hint forklarer hvordan de skal tenke, og er gratis. De neste gir ett svar om gangen, og koster tid. Endrer gåten seg underveis, er det et nytt tips å få */
+const tips = () => { const t = GA().tips(G.q); return t === G.tipsT ? '' : t };
+function hint() { if (!gaar() || Date.now() - (hint.t || 0) < 2500) return; hint.t = Date.now(); const t = tips(); if (t) { G.tipsT = G.hintT = t; G.q.vis = 1 } else { G.hint++; G.hintT = GA().hint(G.q); straff(HINT) } ELYD.spill('hint'); vis(); send(); gem() }
 function lobby() { Object.assign(G, { ph: 'lobby', i: 0, q: null, t: '', plater: [], dl: 0, igjen: 0, pause: false, venter: 0, hintT: '' }); for (const [u, p] of Object.entries(G.pl)) { p.st = nullst(); if (!P[u]) delete G.pl[u] } E3?.rom(G.opt.rom); E3?.gate(''); vis(); send(); gem() }
 function pause(v) { if (G.ph !== 'spill' || G.venter || v === !!G.pause) return; G.pause = v; v ? stans() : gaa(); vis(); send(); gem() }
 /* Det alle kan gjøre */
 function grep(u, k, v) {
   if (k === 'klar') { G.pl[u].klar = v; send(); klokke(); return true } if (k === 'hint') { if (v === nk()) { G.pl[u].st.hint++; hint() } return true }
   if (k === 'igjen') { if (G.t === 'takt' && gaar() && v === nk() && G.q.fase === 'svar') { GATER.takt.igjen(G.q); tekster(); send() } return true }
+  if (k === 'n') { const t = String(v).replace(/\s+/g, ' ').trim().slice(0, 80); if (t && G.ph !== 'lobby' && G.ph !== 'end') { (G.not ||= []).unshift({ id: G.nid = (G.nid || 0) + 1, u, n: G.pl[u].n, t }); G.not.length = Math.min(24, G.not.length); send(); gem() } return true }
+  if (k === 'nx') { const l = (G.not || []).filter(x => x.id !== v || x.u !== u && u !== G.master); if (l.length !== G.not?.length) { G.not = l; send(); gem() } return true }
   if (k !== 'g') return false; if (!Array.isArray(v) || v[0] !== nk() || !gaar() || !GA().gjor || !(G.hd[v[1]] || []).includes(u)) return true; const hen = []; if (GA().gjor(G.q, v[1], v[2], hen, u, N.tid())) { G.pl[u].st.grep++; hendelser(hen, u); if (G.t !== 'lykter') gemSnart() } else { hendelser(hen, u); send() } return true;
 }
 let gs; const gemSnart = () => { clearTimeout(gs); gs = setTimeout(gem, 800) };
@@ -115,7 +120,7 @@ function innkomst(d) {
   P = { ...d }; let ny = false; for (const u of borte) if (P[u]) delete P[u]; else borte.delete(u);
   for (const [u, x] of Object.entries(P).sort((a, b) => a[1].t - b[1].t)) {
     if (!x.n) continue; let p = G.pl[u];
-    if (!p) { const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !her(w)); if (g) { const w = g[0]; p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[w]; husk()[u] = p.nr; for (const l of [G.hd, G.sd, G.pd]) for (const e of l || []) { const i = e.indexOf(w); if (i >= 0) e[i] = u } if (P[w]) { delete P[w]; borte.add(w); N.del(rot() + '/p/' + w).catch(() => {}) } ny = true } }
+    if (!p) { const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !her(w)); if (g) { const w = g[0]; p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[w]; husk()[u] = p.nr; for (const l of [G.hd, G.sd, G.pd, ...Object.values(G.kort || {}).flatMap(k => k ? [k.eier, k.naa] : [])]) for (const e of l || []) { const i = e.indexOf(w); if (i >= 0) e[i] = u } if (P[w]) { delete P[w]; borte.add(w); N.del(rot() + '/p/' + w).catch(() => {}) } ny = true } }
     if (!p) { if (!Vekk.fersk(x) || folk().length >= MAKS) continue; const b = Object.values({ ...G.arv, ...G.pl }).map(z => z.c); let c = 0; while (b.includes(c)) c++; p = G.pl[u] = { n: '', c, st: nullst(), nr: husk()[u] ??= G.nr++, cid: 0, ...G.arv?.[u] }; ny = true }
     const n = String(x.n).trim().slice(0, 14) || 'Spiller'; if (p.n0 !== n) { let m = n, k = 2; while (Object.entries(G.pl).some(([w, z]) => w !== u && z.n.toLowerCase() === m.toLowerCase())) m = n + ' ' + k++; p.n0 = n; p.n = m; ny = true } innlogga(p, x); if ((p.f || '') !== bildeOk(x.f)) { p.f = bildeOk(x.f); ny = true }
   }
@@ -157,12 +162,12 @@ function vis() {
   else if (G.ph === 'tom') M.innerHTML = `<div class="midt"><div><h2>Tiden er ute</h2><p>Dere løste ${G.lost} av ${gaater().length} gåter.</p><p class="kl">${G.pl[G.master] ? `${esc(G.pl[G.master].n)} kan gi dere fem minutter til.` : 'Dere kan ta fem minutter til.'} Da blir det høyst én stjerne.</p></div></div>`;
   else { const r = G.res, F = folk(), mest = Math.max(0, ...F.map(p => p.st.funn)); M.innerHTML = `<div class="midt"><div><h2>${r.ute ? 'Dere kom dere ut!' : 'Ikke ute denne gangen'}</h2><div class="stj" role="img" aria-label="${r.st} av 3 stjerner">${[1, 2, 3].map(i => STJ(i <= r.st)).join('')}</div><p>${r.ute ? R.klar : `Dere løste ${r.lost} av ${gaater().length} gåter.`}</p><div class="res"><div>Tid brukt<b>${tidtekst(r.brukt * 1000)}</b></div><div>Gåter<b>${r.lost} av ${gaater().length}</b></div><div>Hint<b>${r.hint}</b></div><div>Poeng<b>${fmt(r.p)}</b></div></div>${r.rek ? '<p><b>Ny rekord for rommet!</b></p>' : ''}<div class="bid">${F.map(p => `<span>${boks(p)}${esc(p.n)} <small>${[p.st.funn ? `${p.st.funn} funn` : '', `${p.st.grep} grep`].filter(Boolean).join(', ')}</small></span>`).join('')}</div></div></div>`; LV.for(F.map(p => ({ ...p, tot: r.p, r: r.ute ? 1 : 2 })), { n: r.lost, of: gaater().length, niv: `${R.navn}, ${NIVA[o.niva].toLowerCase()}` }, () => ({ r: r.st })) }
 }
-function tekster() { if (G.ph !== 'spill' || !$('#on')) return; const s = (i, t) => { const e = $(i); if (e.textContent !== t) e.textContent = t }; s('#on', GA().navn); s('#oo', G.venter ? 'Løst!' : G.hintT ? 'Hint: ' + G.hintT : GA().oppdrag(G.q)); s('#ok', G.t === 'dor' && G.q.fase === 'hold' ? `${G.q.hn || 0} av ${tilstede().length} holder` : GA().kort(G.q)) }
-let ktikk = ''; function klokke() { const e = $('#ur'); if (e) { const t = igjen(), s = tidtekst(t); if (s !== ktikk) { ktikk = s; e.innerHTML = s; e.classList.toggle('s', t < 60000); if (gaar() && t < 10500) ELYD.spill('tikk') } } const k = $('#kl'); if (k) { const t = klare(); if (k.textContent !== t) k.textContent = t } }
-function musikk() { const s = G.ph === 'spill'; LYD.musikk(G.pause || G.t === 'takt' && s ? null : s && G.opt.tid && igjen() < 120000 ? 'spill' : 'lobby', () => s && G.opt.tid ? 1 - igjen() / 120000 : 0) }
+function tekster() { if (G.ph !== 'spill' || !$('#on')) return; const s = (i, t) => { const e = $(i); if (e.textContent !== t) e.textContent = t }; s('#on', GA().navn); s('#oo', G.venter ? 'Løst!' : G.hintT ? (G.hintT === G.tipsT ? 'Tips: ' : 'Hint: ') + G.hintT : GA().oppdrag(G.q)); s('#ok', G.t === 'dor' && G.q.fase === 'hold' ? `${G.q.hn || 0} av ${tilstede().length} holder` : GA().kort(G.q)) }
+let ktikk = ''; function klokke() { const e = $('#ur'); if (e) { const t = igjen(), s = tidtekst(t); if (s !== ktikk) { ktikk = s; e.innerHTML = s; e.classList.toggle('s', t < 60000) } if (gaar()) { LYD.nedtell(t / 1000, 10, (n, om) => ELYD.spill('tikk', om)); clearTimeout(klokke.n); if (t) klokke.n = setTimeout(klokke, t % 1000 + 2) } } const k = $('#kl'); if (k) { const t = klare(); if (k.textContent !== t) k.textContent = t } }
+function musikk() { const s = G.ph === 'spill'; LYD.musikk(G.pause || G.t === 'takt' && s ? null : s && G.opt.tid && igjen() < 120000 ? 'spill' : 'lobby', () => s && G.opt.tid ? 1 - igjen() / 120000 : 0, () => s && G.opt.tid && gaar() ? igjen() / 1000 : null) }
 /* Navnelapper ved det hver enkelt styrer */
 let lappN = ''; function lapper(L) { const n = L.map(a => a.k + a.t + (a.e || '')).join('|'), D = $('#lab'); if (n !== lappN) { lappN = n; D.innerHTML = L.map(a => `<div class="lapp ${a.k}"><div>${a.t ? `<b>${esc(a.t)}</b>` : ''}${a.e || ''}</div></div>`).join('') } L.forEach((a, i) => { D.children[i].style.transform = `translate(${(a.x * innerWidth).toFixed(1)}px,${(a.y * innerHeight).toFixed(1)}px)` }) }
-const eiere = i => folk().length > 1 && G.hd?.[i] ? G.hd[i].filter(u => G.pl[u]).slice(0, 2).map(u => `<i style="--f:${farge(G.pl[u])}">${esc(G.pl[u].n)}</i>`).join('') : '';
+const eiere = i => folk().length > 1 && G.hd?.[i] ? G.hd[i].filter(u => G.pl[u]).slice(0, 2).map(u => `<i style="--f:${farge(G.pl[u])}">${esc(G.pl[u].n)}${G.kort?.h?.laan[i] ? '<small>låner</small>' : ''}</i>`).join('') : '';
 
 /* ---- Tegningen ---- */
 const C = $('#c'), X = C.getContext('2d'); let W, H, kval = 1, treg = 0, trapp = 0, t0 = performance.now(), sist = t0;
@@ -184,7 +189,7 @@ function bilde() {
 }
 (function lokke() { bilde(); requestAnimationFrame(lokke) })(); setInterval(() => { if (performance.now() - sist > 500) bilde() }, 250);
 setInterval(tikk, 50); setInterval(() => { if (!G) return; klokke(); tekster(); if (G.ph === 'spill') { send(); if (igjen() < 120000 !== !!musikk.t) { musikk.t = igjen() < 120000; musikk() } } }, 250);
-setInterval(() => { if (!G) return; const f = JSON.stringify([G.hd, G.sd, G.pd]), b = Vekk.rydd(); if (styrer() || b) { send(); gem(); vis() } if (G.ph === 'spill' || G.ph === 'lost') { del(); if (JSON.stringify([G.hd, G.sd, G.pd]) !== f) { send(); gem() } } }, 2000);
+setInterval(() => { if (!G) return; const f = JSON.stringify([G.kort]), b = Vekk.rydd(); if (styrer() || b) { send(); gem(); vis() } if (G.ph === 'spill' || G.ph === 'lost') { del(); if (JSON.stringify([G.kort]) !== f) { send(); gem() } } }, 2000);
 addEventListener('resize', storrelse);
 
 const nyG = g => ({ uid: me, ph: 'lobby', i: 0, r: '0', opt: { ...STD, ...g?.opt }, pl: {}, plater: [], nr: 0, master: '', hint: 0, tid: 0, igjen: 0 });

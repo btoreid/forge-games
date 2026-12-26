@@ -1,0 +1,203 @@
+<!doctype html><html lang="nb"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>ForgeIQ: bli med</title><meta name="robots" content="noindex"><meta name="theme-color" content="#0F0F0F">
+<link rel="icon" href="../icons/favicon-64.png"><link rel="apple-touch-icon" href="../icons/apple-touch-icon.png"><link rel="preload" href="../fonts/Outfit-latin-c8e7a7.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="../fonts/Inter-latin-85f3b6.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="../fonts.css"><style>
+:root{color-scheme:dark;--fast:120ms;--base:200ms;--slow:300ms;--ease:cubic-bezier(.2,0,0,1);--bg:#0F0F0F;--panel:#1A1A1A;--ink:#F5F5F2;--mute:#A3A39C;--ember:#F9A800}
+*{box-sizing:border-box}html,body{height:100%}body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.35 Inter,system-ui,sans-serif}
+#a{position:fixed;inset:0;height:var(--h,100dvh);max-width:520px;margin:auto;padding:max(10px,env(safe-area-inset-top)) 16px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;min-height:44px;flex:none}header b{font:900 24px/1 Outfit,system-ui,sans-serif;color:var(--ember);text-decoration:none}header b{white-space:nowrap}header:has(#hb:not([hidden])){gap:8px}header:has(#hb:not([hidden])) b{font-size:20px}header:has(#hb:not([hidden])) span{font-size:15px}header span{margin-left:auto;color:var(--mute);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}header button{flex:none;min-height:44px;font-weight:700;border:2px solid var(--ember)}
+main{flex:1;min-height:0;overflow:hidden auto;padding:0 5px;margin:0 -5px;display:flex;flex-direction:column;scrollbar-width:thin}main>*{flex:none}
+button,input{font:inherit;color:inherit}button{border:0;border-radius:14px;background:var(--panel);min-height:48px;padding:0 16px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}button:disabled{opacity:.45}
+.go{background:var(--ember);color:#111;font-weight:700;font-size:20px;min-height:58px;width:100%}.link{background:none;text-decoration:underline;text-underline-offset:3px;padding:0 8px;min-height:44px}
+h1{font:900 34px/1.08 Outfit,system-ui,sans-serif;margin:18px 0 8px}h2{font-size:18px;margin:22px 0 8px}p{margin:6px 0}a{color:var(--ember)}
+label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54px;border:2px solid #444;border-radius:14px;background:var(--panel);padding:0 14px;font-size:20px}#kode{text-transform:uppercase;letter-spacing:.25em;font-weight:900}
+.feil{color:#ff8a8a;min-height:1.4em}.nede{margin-top:auto;padding-top:14px;position:sticky;bottom:0;background:var(--bg);display:flex;flex-direction:column;gap:8px}.midt{margin:auto 0;text-align:center}.mute{color:var(--mute)}
+.trinn{display:flex;gap:14px;align-items:center;text-align:left;margin-top:14px}.trinn b{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--ember);color:#111;font:900 24px/1 Outfit,system-ui,sans-serif}.kat{color:var(--mute);text-align:center;margin-top:6px}.q{overflow-wrap:break-word;font-weight:700;font-size:clamp(18px,5.4vw,23px);line-height:1.25;text-align:center;margin:6px 0;text-wrap:balance}.q.l{font-size:17px}.ur{height:8px;border-radius:8px;background:#2a2a2a;overflow:hidden;margin:8px 0}.ur i{display:block;height:100%;background:var(--ember);transform-origin:left}
+.vlg{flex:1 1 auto!important;display:flex;flex-direction:column;gap:10px;min-height:0;margin-top:6px}.v{flex:1 1 0;min-height:60px;max-height:132px;width:100%;display:flex;align-items:center;gap:14px;text-align:left;background:var(--f);color:var(--t);font-size:clamp(18px,5.4vw,22px);font-weight:700;line-height:1.15;padding:8px 16px;transition:scale var(--fast) var(--ease),opacity var(--base) var(--ease)}.v:active:not(:disabled){scale:.97}.v:disabled{opacity:1}.v.gal{opacity:.35}
+.v0{--f:#0B7A7A;--t:#fff}.v1{--f:#7447C6;--t:#fff}.v2{--f:#B84E14;--t:#fff}.v3{--f:#D9DDE2;--t:#111}.v .smi{flex:none;font-size:40px}.v b{flex:none;width:26px;text-align:center;font:900 30px/1 Outfit,system-ui,sans-serif}.v span{min-width:0;overflow-wrap:break-word}.v.rik{outline:4px solid var(--ember);outline-offset:-1px}.v.fast{border-radius:14px;flex:none;max-height:none;min-height:64px;margin-top:8px;cursor:default}
+.inn{animation:inn var(--base) var(--ease)}@keyframes inn{from{opacity:0}}#lyd{background:none;border:0;padding:0;width:44px;display:grid;place-items:center;color:var(--ink)}.sla{font-size:20px}.res{font:900 40px/1.05 Outfit,system-ui,sans-serif;margin:0}.res.ja{color:var(--ember)}.poe{font:900 64px/1 Outfit,system-ui,sans-serif;margin:10px 0 4px}.pf{margin:10px auto 6px;max-width:300px}.pf div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid #2b2b2a;text-align:left}.pf b{font-variant-numeric:tabular-nums}.stj{width:1.1em;height:1.1em;vertical-align:-.18em;fill:var(--ember)}.bv{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.bv .rad{width:100%}.bv [data-c]{min-height:44px;min-width:44px;padding:0 8px;font-weight:700;background:#2c2c2c}.bv [aria-pressed=true]{background:var(--ember);color:#111}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.stor{font:900 96px/1 Outfit,system-ui,sans-serif;color:var(--ember)}.stor i{font-style:normal;opacity:.55}.kort{display:flex;justify-content:space-between;align-items:center;background:var(--panel);border-radius:14px;padding:12px 16px;margin-top:8px;text-align:left}.kort b{font-size:24px;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{min-height:44px}.chips [aria-pressed=true]{background:var(--ember);color:#111;font-weight:700}.rad{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:4px 6px 4px 12px;margin-bottom:6px;min-height:48px}.rad span{flex:1;overflow-wrap:break-word}.dot{width:16px;height:16px;border-radius:50%;flex:none}.to{display:flex;gap:8px}.to>*{flex:1 1 auto;padding:0 8px;white-space:nowrap}
+.ditt{margin-top:14px}.ditt b{font:900 44px/1 Outfit,system-ui,sans-serif}.reg{font-weight:700;font-size:20px;color:#7ddc8a}.reg.v{color:var(--mute)}form h1{font-size:28px;margin:4px 0 0}form label{margin-top:10px}.rad>b{padding-right:8px;font-variant-numeric:tabular-nums}.rad input{width:84px;height:44px;text-align:center;font-weight:700}label.rad{margin:0 0 6px;font-weight:500}.kol{display:flex;flex-direction:column;gap:8px;margin-top:18px}.to [aria-pressed=true]{background:var(--ember)}.to [data-tom]{flex:0 0 60px;font-size:22px}.bla{align-items:center;text-align:center}.bla button{flex:0 0 56px}
+.rgl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.rgl span{border:2px solid #444;border-radius:12px;padding:6px 12px}#besk{position:fixed;left:16px;right:16px;top:32%;pointer-events:none;background:#2f7d3b;border-radius:14px;padding:12px 14px;text-align:center;font-weight:700;z-index:5}#nett{position:fixed;left:16px;right:16px;top:max(8px,env(safe-area-inset-top));z-index:6;pointer-events:none;background:#7a1f1f;border-radius:14px;padding:10px 14px;text-align:center}[hidden]{display:none!important}google-cast-launcher{--connected-color:#F9A800;--disconnected-color:#111;width:28px;height:28px;display:inline-block;vertical-align:middle}
+.kol{gap:0}.rad{background:none;border-radius:0;border-bottom:1px solid #2b2b2a;padding-left:0;padding-right:0;margin-bottom:0}label.rad{margin-bottom:0}.innst{margin-top:10px;border-top:1px solid #2b2b2a}.iqf{display:block;width:100%;height:100%}.kat b{color:var(--ink)}
+.vlg.to2{display:grid;grid-template:repeat(2,minmax(96px,1fr))/repeat(2,minmax(0,1fr));max-height:340px}.to2 .v{max-height:none;padding:8px 10px;gap:8px}.to2 .v .smi{font-size:32px}
+.vfg{flex:1 1 auto!important;display:grid;grid-template:repeat(2,minmax(120px,1fr))/repeat(2,minmax(0,1fr));gap:10px;margin-top:6px;max-height:440px}.vf{position:relative;display:grid;place-items:center;min-height:0;background:#161616;border:4px solid var(--f);border-radius:16px;padding:8px;transition:scale var(--fast) var(--ease)}.vf:active:not(:disabled){scale:.97}.vf>b{position:absolute;left:0;top:0;min-width:32px;padding:4px 6px 6px;border-radius:10px 0 12px 0;background:var(--f);color:var(--t);font:900 24px/1 Outfit,system-ui,sans-serif;text-align:center}.vf .iqf{position:absolute;inset:8px 24px;width:calc(100% - 48px);height:calc(100% - 16px)}.vf.fast .iqf{inset:8px 34px;width:calc(100% - 68px)}.vf.fast{width:170px;height:140px;margin:8px auto 0;cursor:default}
+.rut{align-self:center;width:min(100%,46vh,400px);aspect-ratio:1;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px auto}.rut button{min-height:0;padding:0;border-radius:12px;background:linear-gradient(160deg,#43484e,#25282c);border:2px solid #17191b;transition:scale var(--fast) var(--ease)}.rut button:active{scale:.97}.rut [aria-pressed=true]{background:radial-gradient(#FFF3C4,#FFB52E 55%,#E65F00);border-color:#F9A800}
+.sif{display:flex;justify-content:center;gap:8px;margin:12px 0}.sif i{font:900 32px/52px Outfit,system-ui,sans-serif;width:44px;height:52px;text-align:center;border-bottom:4px solid #555;color:var(--ember)}.sif i.her{border-color:var(--ember)}.tst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:360px;width:100%;margin:auto}.tst button{min-height:clamp(52px,8.5vh,68px);font:700 26px Outfit,system-ui,sans-serif}.tst .s2{font:700 17px Inter,system-ui,sans-serif}
+.end{font:900 54px/1 Outfit,system-ui,sans-serif;margin:10px 0 2px}.end.opp{color:var(--ember)}.end.ned{color:#ff9c8f}.lysm{width:150px;height:150px;margin:10px auto}.mini{display:flex;justify-content:center;gap:18px}.mini .lysm{width:130px;height:130px;margin:4px 0}.mini p{margin:0}.prf{width:100%;max-width:340px;margin:18px auto 0;text-align:left}.prf div{display:flex;align-items:center;gap:10px;min-height:30px}.prf span{flex:0 0 148px;white-space:nowrap}.prf i{flex:1;height:10px;border-radius:10px;background:linear-gradient(90deg,var(--ember) var(--v),#2a2a2a 0)}.prf b{flex:0 0 54px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}.stort{font-size:22px;font-weight:700;margin-top:10px}.sep{height:220px;max-width:300px;margin:0 auto 10px}@media(max-height:640px){.vfg{grid-template-rows:repeat(2,minmax(96px,1fr))}.stor{font-size:72px}}</style><link rel="stylesheet" href="meny.css"></head><body><div id="a"><header><b>ForgeIQ</b><span id="hv"></span><button id="lyd" type="button"></button><button id="hb" hidden></button></header><main id="m"></main></div><div id="besk" role="status" hidden></div><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
+<script src="config.js"></script><script src="versjon.js"></script><script src="oppdater.js"></script><script src="felles.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="smie.js"></script><script src="skann.js"></script><script src="inngang.js"></script><script src="lyd.js"></script><script src="iqbank.js"></script><script src="iqlag.js"></script><script src="iqfelles.js"></script><script>
+'use strict';
+/* ForgeIQ på mobilen: fire svar, et rutenett eller et talltastatur, alt etter oppgaven (S.inn). Oppgaven selv står på TV-en */
+const $ = s => document.querySelector(s), M = $('#m'), N = Nett('mobil'), RK = 'forge.iqtest.rom', NK = 'forge.live.navn', L = Lyd('forge.live.lyd');
+let me, R = null, S = null, av = null, sendt = null, rs = {}, utk = 0, hort = '', sk = '', side = '', pane = '', rq = 0, ny0 = '', by0 = '', angret = '', forr = null, vm = null, medlem = false, puls;
+const minKode = () => (location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/) || [''])[0];
+const sjef = () => S?.master === me, jeg = () => S?.pl?.[me];
+const kmd = (k, v) => N.patch(`rooms/${R}/p/${me}`, { c: { id: N.tid(), k, ...(v === undefined ? {} : { v }) }, t: SV, b: false }).catch(() => nett(false));
+const naa = x => `${S.k}|${S.kort || S.ph}${x === undefined ? '' : '|' + x}`; // hvilket spørsmål kommandoen gjelder, så et dobbelttrykk ikke treffer det neste
+let bt; const beskjed = t => { const e = $('#besk'); e.textContent = t; e.hidden = false; clearTimeout(bt); bt = setTimeout(() => e.hidden = true, 4500) };
+const nett = ok => $('#nett').hidden = ok;
+
+function hjem(feil = '') {
+  if (feil && Inngang.feil(feil)) return; // skjemaet står der alt: bare vis meldingen, og behold det som er skrevet
+  side = 'hjem'; const k = minKode() || ''; $('#hv').textContent = ''; $('#hb').hidden = true;
+  const kf = `<label for="kode">Kode${k ? '' : ' fra TV-en'}</label><input id="kode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${k}">`; // med QR-kode er bare navnet igjen å fylle ut, og det står øverst
+  M.innerHTML = `<form id="f"><h1>Bli med i spillet</h1>${k ? '' : kf}<label for="navn">Navnet ditt</label><input id="navn" maxlength="14" autocomplete="off" enterkeyhint="go" value="${esc(les(NK, '') || fornavn())}"><p class="feil" role="alert" id="feil">${esc(feil)}</p><button class="go">Bli med</button>${k ? kf : ''}</form>
+<h2>Vis spillet på TV</h2><div id="cast"></div><p>Åpne <a href="iqtest-tv.html">TV-visningen</a> på en PC. Spillet kan styres derfra, og fra Chrome kan fanen castes til en Chromecast.</p>`;
+  if (k) $('#navn').focus({ preventScroll: true }); Inngang.skjema(); castKnapp();
+  $('#f').onsubmit = e => { e.preventDefault(); const kode = $('#kode').value.trim().toUpperCase(), n = $('#navn').value.trim(); if (!/^[A-Z]{4}$/.test(kode)) return $('#feil').textContent = 'Koden er fire bokstaver.'; if (!n) { $('#feil').textContent = 'Skriv navnet ditt.'; return $('#navn').focus() } lagre(NK, n); blimed(kode, n) };
+}
+async function blimed(kode, navn) {
+  const b = $('#f .go'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
+  try {
+    me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.'); if (s.spill !== 'iqtest') { lagre('forge.live.rom', { R: kode, t: Date.now() }); return location.replace('./#' + kode) } // koden hører til et annet spill
+    const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t); Inngang.bilde(N, `rooms/${kode}/p/${me}`);
+    meldInn(N, `rooms/${kode}/p/${me}`);
+  } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
+  R = kode; medlem = false; pane = ''; vm = null; S = null; sk = ''; side = ''; lagre(RK, { R, t: Date.now() }); history.replaceState(history.state, '', '#' + kode); vakt(); vaaken();
+  av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`;
+}
+const slag = async () => { if (!R || document.hidden || !medlem) return; try { N.stillKlokka((await N.patch(`rooms/${R}/p/${me}`, { t: SV, b: false }))?.t) } catch (e) {} };
+document.addEventListener('visibilitychange', () => { if (!R || !medlem) return; if (document.hidden) N.patch(`rooms/${R}/p/${me}`, { b: true, t: SV }).catch(() => {}); else slag() });
+function ut(feil) { av?.(); av = null; clearInterval(puls); R = S = null; medlem = false; lagre(RK, null); hjem(feil) }
+function inn(s) {
+  if (Bytt.folg(s, 'iqtest', RK, R)) return;
+  if (!s) return ut('Spillet er avsluttet på TV-en.'); if (medlem && S && !s.pl?.[me] && s.vk?.[me]) return slag(); S = s; if (jeg()) medlem = true; else if (medlem) return ut('Du er tatt ut av spillet.'); else return;
+  if (S.k !== sk) { sk = S.k; sendt = null; utk = 0; pane = '' }
+  if (vm === false && sjef()) { beskjed('Nå er det du som styrer spillet.'); navigator.vibrate?.([60, 80, 60]) } if (vm && !sjef() && S.pl[S.master]) beskjed(`Nå er det ${S.pl[S.master].n} som styrer spillet.`); vm = sjef(); if (!vm) pane = '';
+  if (S.ph === 'ask' && vm) { if (S.pause) pane ||= 'meny'; else pane = '' } else if (S.ph === 'lobby' && pane !== 'innst' && pane !== 'styr' && pane !== 'bytt') pane = ''; lydknapp(); tegn();
+  if (S.ph === 'reveal' && hort !== S.k) { hort = S.k; const p = jeg(); if (!S.x && p) { const ok = andel(p.v) === 1; L.fx(ok ? 'rett' : 'feil'); navigator.vibrate?.(ok ? 40 : [30, 60, 30]) } }
+}
+const lydknapp = () => { const b = $('#lyd'); b.innerHTML = HOYT(!L.paa); b.setAttribute('aria-label', L.paa ? 'Slå av lyden på mobilen' : 'Slå på lyden på mobilen'); b.setAttribute('aria-pressed', L.paa) };
+$('#lyd').onclick = () => { L.sett(!L.paa); if (L.paa) L.fx('trykk'); lydknapp() }; lydknapp();
+/* Knappen øverst til høyre er alltid synlig for den som styrer */
+const topp = () => { const b = $('#hb'), t = !sjef() ? '' : pane === 'rett' || pane === 'styr' || pane === 'bytt' ? 'Avbryt' : pane === 'innst' ? 'Ferdig' : S.ph === 'ask' ? S.pause ? 'Fortsett' : 'Pause' : S.ph === 'reveal' ? pane ? 'Tilbake' : 'Meny' : ''; b.hidden = !t; if (b.textContent !== t) b.textContent = t };
+const lukk = () => { if (pane === 'rett' || pane === 'innst' || pane === 'styr' || pane === 'bytt') tilbake(); else if (S.ph === 'ask') kmd('pause', '0'); else { pane = ''; side = ''; tegn() } };
+$('#hb').onclick = () => { if (pane) lukk(); else if (S.ph === 'ask') kmd('pause', '1'); else { pane = 'meny'; if (S.au) kmd('vent'); tegn() } };
+/* Tilbakeknappen på mobilen lukker menyen, og kaster ingen ut av spillet ved et uhell */
+const vakt = () => { if (R && !history.state?.v) history.pushState({ v: 1 }, '') };
+addEventListener('popstate', () => { if (!R || !S) return; if (pane) { lukk(); vakt() } else { beskjed('Trykk tilbake en gang til for å gå ut.'); setTimeout(vakt, 3000) } });
+const plass = () => { const p = jeg(), l = Object.values(S.pl); return `${p.r}. av ${l.length}` };
+const styr = (t, k = 'next') => `<div class="nede">${sjef() ? `<button class="go" data-k="${k}">${t}</button>` : `<p class="mute" style="text-align:center">${esc(S.pl[S.master]?.n || 'Den som styrer')} går videre.</p>`}</div>`;
+/* Oppgaven slik iqlag.js vil ha den. S.a er kjent når fasiten vises */
+const opg = () => ({ inn: S.inn, n: S.m, r: S.a }), andel = v => v == null || v < 0 ? 0 : IQ.rett(opg(), v);
+const fig = (f, i, kl = '') => `<div class="vf fast v${i}${kl}"><b>${BOK[i]}</b>${IQ.svarfigur(f)}</div>`, tekstsvar = i => `${SMIE.ikon(i)}<b>${BOK[i]}</b><span>${esc(S.valg[i])}</span>`;
+/* Et svar som står fast: valget, rutene eller tallene */
+const mitt = (v, kl = '') => S.inn === 'rute' ? `<div class="lysm">${IQ.lysrute(v)}</div>` : S.inn === 'tast' ? `<p class="end">${esc(IQ.tekst(opg(), v))}</p>` : S.vf ? fig(S.valg[v], v, kl) : `<div class="v fast v${v}${kl}">${tekstsvar(v)}</div>`;
+/* Hvorfor IQ-en gikk opp eller ned */
+const NIVN = ['', 'Lett', 'Middels', 'Vanskelig'], hvorfor = (p, a) => { const [opp, ned] = S.vd, f = a === 1 ? p.p - opp : 0; return !p.p && p.v < 0 ? 'IQ-en står når oppgaven blir vist før tiden er ute, eller når du var borte.' : `${NIVN[S.l]} oppgave: rett gir ${opp}, og feil trekker ${ned}.${a > 0 && a < 1 ? ' Nesten riktig havner imellom.' : f > 0 ? ` Farten ga ${f} ekstra.` : ''}` };
+function tegn() {
+  if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + (S.kort || '') + pane; if (pane === 'rett' && side === 'rett' + rq) return; const rull = side === ny ? M.scrollTop : 0;
+  $('#hv').textContent = (S.ph === 'reveal' || (S.ph === 'ask' && S.i) ? `IQ ${p.tot} · ` : '') + p.n;
+  topp();
+  if (pane === 'innst') return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0); if (pane === 'bytt') return spillvalg(); if (pane === 'styr') return overlat(); M.dataset.p = pane;
+  if (pane === 'rett') return retting(); if (pane === 'meny') { side = ny; return meny(rull) }
+  if (S.ph === 'ask') { if (side !== ny || M.dataset.d !== dkey()) sporsmal(); side = ny; return }
+  side = ny;
+  if (S.ph === 'lobby') M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1><p>${sjef() ? 'Du styrer spillet. Start når alle er med.' : `Vent til ${esc(S.pl[S.master]?.n || 'den som styrer')} starter.`}</p><p class="mute">${Object.keys(S.pl).length} med så langt. Kode ${R}.</p>${sjef() ? '' : `<h2>Slik spiller dere</h2><div class="rgl">${iqregler(valgene()).map(t => `<span>${esc(t)}</span>`).join('')}</div><h2>Slik regnes IQ-en</h2><p class="mute">${iqpoeng(valgene())}</p>`}</div>${sjef() ? `<div class="innst">${Bytt.rad()}${iqvalg(valgene())}${styrRad()}${MENY.lenke('Spillere og lyd', '', 'data-x="innst"')}</div><h2>Slik regnes IQ-en</h2><p class="mute">${iqpoeng(valgene())}</p>${loggTv(S.lg)}` : ''}<div class="nede">${sjef() ? `<button class="go" data-k="start">Start spillet</button>` : ''}<button class="link" data-x="ut">Forlat spillet</button></div>`;
+  else if (S.ph === 'reveal') { const a = andel(p.v), del = a > 0 && a < 1;
+    M.innerHTML = `<div class="midt"><p class="res${a === 1 && !S.x ? ' ja' : ''}">${S.x ? 'Oppgaven er strøket' : a === 1 ? 'Riktig!' : p.v < 0 ? 'Ikke noe svar' : del ? 'Nesten' : 'Feil'}</p>${del && !S.x && S.inn === 'rute' ? `<p>${esc(IQ.tekst(opg(), p.v))} plater riktige</p>` : ''}${S.x ? '' : `<p class="end ${p.p < 0 ? 'ned' : p.p ? 'opp' : ''}">${pluss(p.p)}</p>`}<p class="mute">IQ ${p.tot}, ${plass()}${p.nr && a === 1 ? `. Du brukte ${sekunder(p.ms)}` : ''}</p>${S.x ? '' : `<p class="mute">${hvorfor(p, a)}</p>`}
+<p class="q" style="font-size:17px;margin-top:20px">${esc(S.q)}</p>${S.inn === 'rute' && p.v >= 0 && a < 1 ? `<div class="mini"><div><p class="mute">Riktig</p>${mitt(S.a)}</div><div><p class="mute">Ditt svar</p>${mitt(p.v)}</div></div>` : `${mitt(S.a, ' rik')}${a < 1 && p.v >= 0 ? `<p class="mute" style="margin-top:14px">Du svarte</p>${mitt(p.v)}` : ''}`}${S.e ? `<p class="mute" style="margin-top:14px">${esc(S.e)}</p>` : ''}</div>${styr(S.i + 1 < S.n ? 'Neste oppgave' : 'Se resultatet')}` }
+  else { const l = Object.values(S.pl), u = Math.min(99, Math.max(1, IQ.bedreEnn(p.tot))), pr = String(p.pr || '').split('|');
+    M.innerHTML = `<div class="midt"><p class="mute">IQ-en din ble</p><div class="stor">${p.tot}</div><h1 style="margin-top:4px">${IQ.tittel(p.tot)}</h1><p>${l.length > 1 ? `${p.r}. plass av ${l.length}, og ` : ''}${p.rt} av ${S.n} riktige.</p><p class="mute">På IQ-skalaen ligger ${u} av 100 lavere.</p><div class="prf">${IDELER.map((d, i) => pr[i] && pr[i] !== '-' ? `<div><span>${IQ.DELER[d]}</span><i style="--v:${+pr[i]}%"></i><b>${+pr[i]} %</b></div>` : '').join('')}</div><p class="mute" style="margin-top:16px">Bare for moro. Dette er ikke en ekte IQ-test.</p></div>${sjef() ? loggTv(S.lg) : ''}<div class="nede">${sjef() ? '<button class="go" data-k="start">Spill igjen</button><div class="to"><button data-k="lobby">Tilbake til start</button><button data-x="rett">Rett et svar</button></div><button data-x="bytt">Bytt spill</button>' + (andre().length ? '<button class="link" data-x="styr">La en annen styre</button>' : '') : ''}<button class="link" data-x="ut">Forlat spillet</button></div>` }
+  M.scrollTop = rull;
+}
+const fra = () => S.dl - S.t * 1000, apent = () => !S.pause && !S.kort && S.dl && N.tid() >= fra();
+/* Har jeg et svar som gjelder? angret = spørsmålet der jeg har tatt svaret mitt tilbake, også før TV-en har fått det med seg */
+const har = () => sendt != null || (jeg()?.d && angret !== S.k);
+/* Svaret kan angres så lenge klokka går. S.an = TV-en kan ta imot det */
+const kanAngre = () => S.an && S.ph === 'ask' && !S.pause && har() && S.dl - N.tid() > 1000;
+/* Svar og angring sendes etter hverandre, så et gammelt forsøk aldri kommer etter et nytt */
+let ko = Promise.resolve(); const skriv = b => { const r = ko.then(() => N.patch(`rooms/${R}/p/${me}`, { ...b, t: SV, b: false })); ko = r.catch(() => {}); return r };
+const dkey = () => { const p = jeg(), f = !!har(); return [f, S.pause, sjef(), f && p.d, f && S.svart, apent(), S.kort || ''].join() };
+function sporsmal() {
+  const p = jeg(), ferdig = har(), v = sendt ?? rs[S.k], del = IQ.DELER[S.d]; M.dataset.d = dkey(); const st = sjef() ? `<div class="nede" style="padding-top:8px"><button data-k="next" style="font-size:16px">${S.kort ? 'Gå videre' : 'Vis svaret'}</button></div>` : '';
+  if (S.kort === 'regler' && !S.pause) return M.innerHTML = `<div class="midt" style="width:100%"><h1>Slik spiller dere</h1>${['Oppgaven står på TV-en.', 'Svar her på mobilen.', 'Alle starter på IQ 100. Vanskelige oppgaver gir mest, og bom på de lette koster mest.'].map((t, i) => `<div class="trinn"><b>${i + 1}</b><span>${t}</span></div>`).join('')}</div>${st}`;
+  if (S.kort && !S.pause) return M.innerHTML = `<div class="midt" style="width:100%"><div class="sep">${IQ.ikon(S.d)}</div><h1>${del}</h1><p>${IQ.OM[S.d]}</p></div>${st}`;
+  if (S.pause) return M.innerHTML = `<div class="midt"><h1>Pause</h1></div>`;
+  const apen = apent(), topp = `<div class="kat">${del}</div><div class="q${S.q.length > 150 ? ' l' : ''}">${esc(!apen && S.q0 || S.q)}</div>`, bar = `<div class="ur"><i id="ub"></i></div>`;
+  M.innerHTML = ferdig ? `${topp}${bar}<div class="midt" style="width:100%">${v != null ? `<p class="mute">Du svarte</p>${mitt(v)}` : ''}${p.d ? `<p class="reg" style="margin-top:14px">✓ Svaret er registrert</p><p class="mute">${S.svart} av ${Object.keys(S.pl).length} har svart.</p>` : '<p class="reg v" style="background:none;min-height:0;display:block;text-align:center;margin-top:14px">Sender svaret …</p>'}<button type="button" class="angre" data-x="angre" hidden>Angre</button></div>${st}`
+    : !apen ? `${topp}<div class="midt">${SMIE.laster(S.q0 ? 'Se på TV-en nå' : 'Se på TV-en. Svarene kommer straks.')}</div>${st}`
+    : `${topp}${bar}${S.inn === 'rute' ? rutenett() : S.inn === 'tast' ? tastatur() : S.vf ? `<div class="vfg inn">${S.valg.map((f, i) => `<button type="button" class="vf v${i}" data-n="${i}" aria-label="Svar ${BOK[i]}"><b>${BOK[i]}</b>${IQ.svarfigur(f)}</button>`).join('')}</div>` : `<div class="vlg inn${S.to2 ? ' to2' : ''}">${S.valg.map((t, i) => `<button type="button" class="v v${i}" data-n="${i}">${tekstsvar(i)}</button>`).join('')}</div>`}${st}`;
+  klokke();
+}
+/* utk = det som er trykket inn, men ikke sendt: en maske med ruter, eller tallene med 1 foran */
+const klart = () => S.inn === 'rute' ? IQ.bits(utk) === S.m : String(utk || 1).length === S.m + 1;
+const rutenett = () => `<div class="midt inn" style="width:100%"><div class="rut">${Array.from({ length: 16 }, (_, i) => `<button type="button" data-rute="${i}" aria-pressed="${!!(utk >> i & 1)}" aria-label="Rad ${(i >> 2) + 1}, plass ${i % 4 + 1}"></button>`).join('')}</div><p class="mute" id="igj"></p><button type="button" class="go" data-x="svar">Svar</button></div>`;
+const tastatur = () => `<div class="midt inn" style="width:100%"><div class="sif" id="sif" role="status"></div><div class="tst">${[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => `<button type="button" data-tall="${n}">${n}</button>`).join('')}<button type="button" class="s2" data-x="slett" style="grid-column:span 3">Slett siste</button></div><button type="button" class="go" data-x="svar" style="margin-top:12px;max-width:360px">Svar</button></div>`;
+function utkast() { // bare det som endrer seg, så knappene blir stående mens man trykker
+  const b = $('[data-x=svar]'); if (!b) return; b.disabled = !klart();
+  if (S.inn === 'rute') { M.querySelectorAll('[data-rute]').forEach(e => e.setAttribute('aria-pressed', !!(utk >> e.dataset.rute & 1))); $('#igj').textContent = `${IQ.bits(utk)} av ${S.m} valgt` }
+  else { const t = String(utk || 1).slice(1), e = $('#sif'), h = Array.from({ length: S.m }, (_, i) => `<i class="${i === t.length ? 'her' : ''}">${t[i] || ''}</i>`).join(''); if (e.innerHTML !== h) e.innerHTML = h }
+}
+/* Tar svaret tilbake og viser valgene igjen. Rekker man ikke å velge på nytt, gjelder det gamle svaret */
+function angre() { if (!kanAngre()) return; forr = sendt ?? rs[S.k] ?? null; sendt = null; if (S.inn !== 'valg') utk = forr || 0; angret = S.k; navigator.vibrate?.(20); sporsmal(); skriv({ a: null, c: { id: N.tid(), k: 'angre', v: S.k } }).catch(() => nett(false)) }
+function svar(v) { if (har() || !apent()) return; const k = S.k; sendt = v; angret = ''; rs = { [k]: v }; lagre('forge.iqtest.svar', rs); navigator.vibrate?.(20); L.fx('trykk'); sporsmal(); sendSvar(k, v, IQ.pakk(S.inn, v)) }
+/* Prøver igjen til svaret er kommet fram eller oppgaven er over, så ingen må trykke på nytt når nettet hikker */
+const sendSvar = (k, v, p) => skriv({ a: { k, v: p } }).then(() => nett(true), () => { if (S?.k === k && S.ph === 'ask' && sendt === v) { nett(false); setTimeout(() => S?.k === k && S.ph === 'ask' && sendt === v && !jeg()?.d && sendSvar(k, v, p), 1200) } });
+function klokke() {
+  const an = $('.angre'); if (an) an.hidden = !kanAngre(); if (S?.ph !== 'ask' || S.pause || S.kort || !S.dl || pane) return; if (M.dataset.d !== dkey() && jeg()) return sporsmal(); utkast(); const v = S.dl - N.tid(), u = $('#ub');
+  if (v < 250 && v > -900 && !har()) { if (S.inn !== 'valg' && (S.inn === 'rute' ? utk : utk > 1)) return svar(utk); if (angret === S.k && forr != null) return svar(forr) } // tida er ute: det som er trykket inn, gjelder
+  if (u) u.style.transform = `scaleX(${Math.max(0, Math.min(1, v / 1000 / S.t))})`;
+}
+setInterval(klokke, 100); Oppdater.mobil(() => R && medlem ? S : null, s => (s.ph === 'lobby' || s.ph === 'end') && !pane); rs = les('forge.iqtest.svar', {}) || {};
+const avslaatt = () => S.opt.off ? S.opt.off.split('|') : [], valgene = () => ({ ...S.opt, off: avslaatt() });
+/* Menyen for den som styrer. Under en oppgave åpnes den av pausen, ellers når som helst. */
+function meny(rull = 0) {
+  const ask = S.ph === 'ask', T = Object.entries(S.pl).sort((a, b) => a[1].r - b[1].r);
+  M.innerHTML = `<h1>${ask ? 'Pause' : 'Meny'}</h1><p class="mute">Oppgave ${S.i + 1} av ${S.n}: ${esc(IQ.DELER[S.d])}</p>${ask && !S.kort ? '<div class="to"><button data-k="hopp">Hopp over oppgaven</button></div>' : ''}
+${MENY.lyd('Musikk på TV-en', S.lyd)}
+<h2>IQ akkurat nå</h2>${T.map(([u, p]) => `<div class="rad"><span>${p.r}. ${esc(p.n)}</span><b>${p.tot}</b></div>`).join('')}
+<div class="kol">${S.h ? MENY.lenke('Rett et svar', '', 'data-x="rett"') : ''}${Bytt.rad()}${styrRad()}${MENY.lenke('Innstillinger og spillere', '', 'data-x="innst"')}</div><div class="slutt-rad"><button class="avsl" data-k="slutt">Avslutt og vis resultatet</button></div><div class="nede">${ask ? '<button class="go" data-k="pause" data-v="0">Fortsett</button>' : '<button class="go" data-x="lukk">Tilbake til spillet</button>'}</div>`; M.scrollTop = rull;
+}
+/* Stryker en oppgave som er vist. Tegnes ikke på nytt mens noen velger. */
+function retting() {
+  const H = S.h || []; if (!H.length) { pane = ''; return tegn() } rq = Math.max(0, Math.min(rq, H.length - 1)); side = 'rett' + rq; const h = H[rq], valg = h.inn === 'valg';
+  /* Hukommelsesoppgaver har ikke A til D: der kan svaret gjøres helt riktig, stå som det var, eller tas bort */
+  const knapper = v => (valg ? [0, 1, 2, 3, -1] : ['r', ...(v === 'r' || v === -1 ? [] : [v]), -1]).map(i => `<button type="button" data-c="${esc(i)}" aria-pressed="${i === v}" aria-label="${i === -1 ? 'Ikke noe svar' : i === 'r' ? 'Riktig' : valg ? BOK[i] : esc(i)}">${i === -1 ? '–' : i === 'r' ? 'Riktig' : valg ? BOK[i] : esc(i)}</button>`).join('');
+  M.innerHTML = `<h1>Rett et svar</h1><div class="to bla"><button data-bla="-1" aria-label="Forrige oppgave" ${rq ? '' : 'disabled'}>◀</button><span>Oppgave ${rq + 1} av ${S.n}</span><button data-bla="1" aria-label="Neste oppgave" ${rq < H.length - 1 ? '' : 'disabled'}>▶</button></div><p class="mute" style="margin-top:14px">${IQ.DELER[h.d]}</p><p>${esc(h.q)}</p><p class="mute">Riktig svar: ${esc(h.a)}</p>
+${Object.values(S.pl).filter(p => h.v?.['s' + p.c] !== undefined).map(p => { const v = h.v['s' + p.c]; return `<div class="rad" data-sp="${p.c}" data-v="${esc(v)}" data-ny="${esc(v)}" style="flex-wrap:wrap;padding-block:8px"><i class="dot" style="background:${COL[p.c % COL.length]}"></i><span style="flex:1 1 90px">${esc(p.n)}</span><div class="bv">${knapper(v)}</div></div>` }).join('')}<div class="innst" style="margin-top:14px">${MENY.bryter('Stryk oppgaven', 'Den teller ikke for noen', h.x, 'data-stryk')}</div><div class="nede"><button class="go" data-x="lagre">Lagre</button><button class="link" data-x="tilbake">Avbryt</button></div>`; M.scrollTop = 0;
+}
+function lagreRett() {
+  const s = [...M.querySelectorAll('[data-sp]')].filter(e => e.dataset.ny !== e.dataset.v).map(e => { const n = e.dataset.ny; return [+e.dataset.sp, n === '-1' ? null : n === 'r' ? 'r' : +n] }), x = $('[data-stryk]').getAttribute('aria-pressed') === 'true';
+  if (s.length || x !== !!S.h[rq].x) { kmd('rett', JSON.stringify({ i: rq, s, x })); beskjed('Rettet. IQ-en er regnet ut på nytt.') } tilbake();
+}
+const andre = () => Object.entries(S.pl).filter(([u]) => u !== me).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => [u, p.n, COL[p.c % COL.length]]);
+const styrRad = () => andre().length ? MENY.lenke('La en annen styre', '', 'data-x="styr"') : '';
+function overlat() { const r = M.dataset.p === 'styr' ? M.scrollTop : 0; if (!S.pl[ny0]) ny0 = ''; side = M.dataset.p = 'styr'; M.innerHTML = MENY.styr(andre(), ny0); M.scrollTop = r }
+function spillvalg() { const r = M.dataset.p === 'bytt' ? M.scrollTop : 0; if (M.dataset.p === 'bytt' && M.querySelector('.go')?.dataset.venter) return; side = M.dataset.p = 'bytt'; M.innerHTML = Bytt.side(S, by0); M.scrollTop = r }
+const tilbake = () => { pane = S.ph === 'ask' || S.ph === 'reveal' ? 'meny' : ''; side = ''; tegn() };
+function innstillinger(rull = 0) {
+  side = M.dataset.p = 'innst';
+  M.innerHTML = `${S.ph === 'lobby' ? '<h1>Spillere og lyd</h1>' : `<h1>Innstillinger</h1><p class="mute">Gjelder fra neste oppgave.</p>${iqvalg(valgene())}`}
+<h2>Spillere</h2>${Object.entries(S.pl).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => `<div class="rad"><i class="dot" style="background:${COL[p.c % COL.length]}"></i><span>${esc(p.n)}</span>${u === me ? '' : `<button class="link" data-kast="${esc(u)}" aria-label="Ta ut ${esc(p.n)}">Ta ut</button>`}</div>`).join('')}
+<h2>Lyd</h2>${MENY.lyd('Musikk på TV-en', S.lyd)}<div class="nede"><button class="go" data-x="tilbake">Ferdig</button></div>`; M.scrollTop = rull;
+}
+M.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return; const d = b.dataset; if (d.hv) { ny0 = d.hv; return overlat() } if (d.til) { by0 = d.til; M.querySelectorAll('.go').forEach(x => delete x.dataset.venter); return spillvalg() }
+  if (d.bytt) { b.disabled = true; d.venter = 1; b.textContent = 'Bytter spill …'; setTimeout(() => { if (!b.isConnected) return; delete d.venter; spillvalg(); beskjed('Fikk ikke byttet spill. Sjekk at TV-en har nett, og prøv igjen.') }, 12000); return kmd('bytt', d.bytt) } if (d.n) return svar(+d.n); if (d.c) { const p = b.closest('[data-sp]'); p.dataset.ny = d.c; p.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); return }
+  if (d.rute) { const m = 1 << d.rute; if (utk & m) utk ^= m; else if (IQ.bits(utk) < S.m) utk |= m; else return navigator.vibrate?.([20, 40, 20]); navigator.vibrate?.(12); return utkast() } if (d.tall) { if (String(utk || 1).length <= S.m) utk = +(String(utk || 1) + d.tall); navigator.vibrate?.(12); return utkast() }
+  if ('stryk' in d) return b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+  if (d.k === 'lyd') { S.lyd = d.v === '1'; b.setAttribute('aria-pressed', S.lyd); kmd('lyd', d.v); d.v = S.lyd ? 0 : 1; return }
+  if (S?.ph === 'ask' && !S.kort && (d.k === 'next' || d.k === 'hopp')) { // under et spørsmål må det bekreftes, for «Neste oppgave» sto nettopp på samme sted
+    const v = naa(), P = () => Object.values(S.pl), svart = () => [P().filter(p => p.d).length, P().length], gjelder = () => S && sjef() && naa() === v, send = () => kmd(d.k, v), [a, n] = svart();
+    if (d.k === 'hopp') return MENY.sikkerHopp(gjelder, send); if (a < n) return MENY.sikkerSvar(svart, 'De som ikke har svart, beholder IQ-en sin.', gjelder, send);
+  }
+  if (d.k) { if (d.k === 'slutt' && !d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å avslutte'; return } b.disabled = true; setTimeout(() => b.disabled = false, 1500); if (d.k === 'slutt') pane = ''; kmd(d.k, d.k === 'next' || d.k === 'hopp' ? naa() : d.v) }
+  else if (d.x === 'svar') { if (klart()) svar(utk) } else if (d.x === 'slett') { if (utk > 1) utk = Math.floor(utk / 10); if (utk < 2) utk = 0; utkast() } else if (d.x === 'tilbake') tilbake(); else if (d.x === 'lagre') lagreRett();
+  else if (d.x === 'innst' || d.x === 'meny' || d.x === 'rett' || d.x === 'styr' || d.x === 'bytt' || d.x === 'lukk') { ny0 = by0 = ''; pane = d.x === 'lukk' ? '' : d.x; if (d.x === 'rett') rq = 99; side = ''; tegn() }
+  else if (d.bla) { rq += +d.bla; retting() }
+  else if (d.gi) { b.disabled = true; setTimeout(() => b.disabled = false, 1500); kmd('gi', d.gi) }
+  else if (d.x === 'angre') angre()
+  else if (d.x === 'ut') { if (!d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å forlate'; return } N.del(`rooms/${R}/p/${me}`).catch(() => {}); ut('') }
+  else if (d.kast) { if (!d.sikker) { d.sikker = 1; b.textContent = 'Sikker?'; return } kmd('kast', d.kast) }
+  else if (d.o) { const o = iqendre(valgene(), d.o); if (!o) return; S.opt = { ...o, off: o.off.join('|') }; pane ? innstillinger(M.scrollTop) : tegn(); kmd('opt', JSON.stringify(o)) }
+});
+addEventListener('keydown', e => { if (S?.ph !== 'ask' || pane || e.ctrlKey || e.metaKey || e.key.length > 1 && e.key !== 'Backspace' && e.key !== 'Enter' || !apent() || har()) return; if (S.inn === 'tast') { if (/[1-9]/.test(e.key)) $(`[data-tall="${e.key}"]`)?.click(); else if (e.key === 'Backspace') $('[data-x=slett]')?.click() } else if (S.inn === 'valg' && e.key.length === 1) { const i = 'abcd1234'.indexOf(e.key.toLowerCase()); if (i >= 0) svar(i % 4) } });
+/* Tastaturet dekker nederste del: feltet man skriver i, skal alltid synes */
+const vis = Inngang.vis; M.addEventListener('focusin', vis);
+const hoyde = () => { const v = visualViewport; if (v && v.scale < 1.05) { $('#a').style.setProperty('--h', Math.round(v.height) + 'px'); $('#a').style.top = Math.round(v.offsetTop) + 'px' } }; // det som faktisk synes, også i fullskjerm
+visualViewport?.addEventListener('resize', () => { hoyde(); vis() }); visualViewport?.addEventListener('scroll', hoyde); hoyde();
+addEventListener('hashchange', () => { if (!R) hjem() });
+const castKnapp = () => {}; // kommer når Google har åpnet Cast-kontoen
+if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillet er ikke satt opp.</p></div>';
+else Inngang.start(N, RK, les(NK, ''), hjem, blimed);
+</script></body></html>
