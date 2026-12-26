@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = 'b01c7f3cdd';
+const VERSION = 'db73d40f3e';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -60,14 +60,14 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET' || new URL(req.url).origin !== location.origin) return;
-  // live/ (TV og mobiler) trenger nett uansett, og må aldri lagres over index.html. Solospillene der har en kopi til når nettet er borte.
+  // live/ (TV og mobiler) trenger nett uansett, og må aldri lagres over index.html. Solospillene der har en kopi til når nettet er borte, men sjekken i oppdater.js (no-store) skal aldri få kopien.
   const sti = new URL(req.url).pathname;
   if (/\/live\/bilder\/\w+\.webp$/.test(sti)) { // lagres når de vises, så solospillet har dem uten nett
     e.respondWith(caches.open(BILDER).then(c => c.match(req).then(hit => hit || fetch(req).then(r => { if (r.ok) c.put(req, r.clone()); return r }))));
     return;
   }
   if (sti.includes('/live/')) {
-    if (SOLO.some(f => sti.endsWith('/' + f))) e.respondWith(fetch(req).catch(() => caches.match(req, { ignoreSearch: true })));
+    if (req.cache !== 'no-store' && SOLO.some(f => sti.endsWith('/' + f))) e.respondWith(fetch(req).catch(() => caches.match(req, { ignoreSearch: true })));
     return;
   }
   if (req.mode === 'navigate') {

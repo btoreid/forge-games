@@ -370,7 +370,6 @@ let av; async function nyttRom() {
   nyttRom.n = 1; RLYD.paa(LYD.paa); G.opt.lyd = LYD.paa; if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, ok => { $('#nett').hidden = ok; Vekk.nett(ok) }); vis(); send(); utsending(); gem(); Oppdater.fortsett(G.code, () => kommando('start'));
 }
 setInterval(utsending, 3000);
-if (!ALENE) Oppdater.tv(() => G && ['lobby', 'end'].includes(G.ph) && !document.querySelector('dialog[open]') && !LV.apen() && !RP);
 addEventListener('keydown', e => { RLYD.vekk(); if (!G || e.repeat || ALENE) return; if (e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() }); addEventListener('pointerdown', () => RLYD.vekk());
 if (ALENE) AL.begynn(); else if (!KLAR) { M.innerHTML = '<p class="mld">TV-spillet er ikke satt opp ennå. Firebase-verdiene mangler i live/config.js.</p>' } else { vaaken(); M.innerHTML = `<div class="mld">${SMIE.laster('Lager et rom …')}</div>`; const go = () => nyttRom().catch(e => { M.innerHTML = `<div class="mld">${SMIE.laster('Får ikke kontakt med spilltjeneren. Prøver igjen …')}</div>`; setTimeout(go, 4000) }); go() }
 </script></body></html>

@@ -258,7 +258,6 @@ let av; async function nyttRom() {
   nyttRom.n = 1; if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, nettet); vis(); send(); utsending(); gem(); Oppdater.fortsett(G.code, () => kommando('start')); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
 }
 setInterval(utsending, 3000);
-Oppdater.tv(() => G && ['lobby', 'end'].includes(G.ph) && !document.querySelector('dialog[open]') && !LV.apen());
 addEventListener('keydown', e => { if (!G || e.repeat) return; if (e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : spor('next') } else if (e.key === 'p') pause() });
 /* På Chromecast: si fra til mobilen som castet hvilken kode den skal bruke */
 if (CFG.castAppId && /CrKey/.test(navigator.userAgent)) { const s = document.createElement('script'); s.src = 'https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js'; s.onload = () => { const c = cast.framework.CastReceiverContext.getInstance(), ns = 'urn:x-cast:no.forge.live'; c.addCustomMessageListener(ns, async e => { while (!G) await new Promise(f => setTimeout(f, 200)); c.sendCustomMessage(ns, e.senderId, { kode: G.code }) }); c.start({ disableIdleTimeout: true, customNamespaces: { [ns]: 'JSON' } }) }; document.head.append(s) }
