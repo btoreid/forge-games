@@ -1232,7 +1232,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wipic" id="picWilly"></span>
       <span><h2>Forge<b>Smith</b></h2><p>Finn den lille smeden i et yrende myldrebilde. Finn tingene han har mistet også.</p><span class="st" id="stWilly"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hammer" data-v="1.81" data-kat="action">
+    <button type="button" class="tile" data-go="hammer" data-v="1.83">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd, sjakkbrikker og lysestaker. Hold, sikt og slipp hammeren før stålet blir kaldt.</p><span class="st" id="stHammer"></span></span>
     </button>
@@ -1257,7 +1257,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.83 · 26.12.2026 03:04</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.85 · 26.12.2026 03:05</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -8894,7 +8894,7 @@ const loud=()=>ls.get('forgegames.sound','1')!=='0';
 function audio(){
   if(!loud())return null;
   try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();
-    if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;const g=ac.createGain();g.gain.value=2.6;out.connect(g).connect(ac.destination)}
+    if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-14;out.ratio.value=6;const g=ac.createGain();g.gain.value=2.2;out.connect(g).connect(ac.destination)}
     if(!noise){noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
     return ac}catch(e){return null}
 }
@@ -9182,7 +9182,8 @@ $('hmDone').onclick=()=>{
   if(!S||S.done||quench)return;
   const q=C.quality(S.h,S.T);
   if(S.tut&&S.tut!=5){teach();return}
-  if(q<50&&!twice){twice=1;say(S.n?'Formen er langt unna. Trykk Herd en gang til for å avslutte.':'Du har ikke slått ennå. Hold på emnet og slipp.',0,1);if(!S.n)twice=0;return}
+  if(!S.n){say('Du har ikke slått ennå. Hold på stålet og slipp.',0,1);return}
+  if(q<50&&!twice){twice=1;say('Formen er langt unna. Trykk Herd en gang til for å avslutte.',0,1);return}
   finish(q);
 };
 function finish(q){

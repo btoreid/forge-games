@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = '6b10d91022';
+const VERSION = '84dba1c1b6';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
