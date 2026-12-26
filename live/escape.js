@@ -66,7 +66,7 @@ const ESC = (() => {
   /* Vekta: lodd med tall på mobilene, en klump på TV-en. Senere er ett metall merket feil, og det står på en annens mobil */
   const veier = (s, l) => l.kg + (s.feil[l.met] || 0);
   function vektrunde(s) {
-    const r = s.r, k = mel(6, 8, s.n + 2), met = Object.keys(LODD); s.feil = {}; if (r) for (const m of stokk(met).slice(0, r > 1 ? 2 : 1)) s.feil[m] = en([-2, 2, 3]);
+    const r = s.r, k = mel(7, 9, s.n + 2), met = Object.keys(LODD); s.feil = {}; if (r) for (const m of stokk(met).slice(0, r > 1 ? 2 : 1)) s.feil[m] = en([-2, 2, 3]);
     prov(400, () => {
       s.l = stokk(Array.from({ length: 11 }, (_, i) => i + 2)).slice(0, k).map((kg, i) => ({ kg, met: met[i % 3], paa: 0 })); if (s.l.some(l => veier(s, l) < 1)) return false;
       const m = tal(3, k - 2); s.fasit = stokk(s.l.map((_, i) => i)).slice(0, m); s.W = s.fasit.reduce((a, i) => a + veier(s, s.l[i]), 0);
@@ -80,7 +80,7 @@ const ESC = (() => {
     hender: s => s.l.length + 1, spor: s => s.r ? 1 + Object.keys(s.feil).length : 0,
     tlf: s => ({ l: Math.ceil(s.sperr || 0), hd: [...s.l.map(l => ({ kg: l.kg, met: l.met, paa: l.paa })), { spak: 1, klar: s.l.some(l => l.paa) ? 1 : 0 }], sp: s.r ? [{ t: `Klumpen veier nøyaktig ${s.W} kilo.` }, ...Object.entries(s.feil).map(([m, d]) => ({ t: `Loddene av ${LODD[m][0]} er merket feil. Hvert av dem veier ${Math.abs(d)} kilo ${d > 0 ? 'mer' : 'mindre'} enn det som står.` }))] : [] }),
     gjor(s, i, v, hen) {
-      if (s.vent || s.ferdig || s.sperr > 0) return false; if (i === s.l.length) { if (this.diff(s)) { s.sperr = 4; for (const l of s.l) l.paa = 0; hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } else if (s.r + 1 < s.R) { s.vent = 2; hen.push({ e: 'delvis' }) } else { s.ferdig = 1; hen.push({ e: 'ferdig' }) } return true }
+      if (s.vent || s.ferdig || s.sperr > 0) return false; if (i === s.l.length) { if (this.diff(s)) { s.sperr = 6; for (const l of s.l) l.paa = 0; hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } else if (s.r + 1 < s.R) { s.vent = 2; hen.push({ e: 'delvis' }) } else { s.ferdig = 1; hen.push({ e: 'ferdig' }) } return true }
       const l = s.l[i]; if (!l) return false; l.paa = v ? 1 : 0; hen.push({ e: 'lodd', i, paa: l.paa }); return true;
     },
     tikk(s, c, hen) {

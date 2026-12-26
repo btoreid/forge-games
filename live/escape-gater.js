@@ -167,7 +167,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
       }
     },
     vei(s) { const { B, H } = this, fra = (s.x | 0) + (s.y | 0) * B, til = s.maal[s.tatt], F = { [fra]: -1 }, ko = [fra]; for (const c of ko) { if (c === til) break; const x = c % B, y = c / B | 0; for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const d = c + a + b * B; if (x + a < 0 || x + a >= B || y + b < 0 || y + b >= H || d in F || s.hull.includes(d)) continue; F[d] = c; ko.push(d) } } const v = []; for (let c = til; c !== -1 && c !== undefined; c = F[c]) v.unshift(c); return v },
-    tips: () => 'Alle styrer samme brett, så avtal retning. Den som ser hull på mobilen, sier fra i god tid. Vipp litt, og slipp for å bremse. Et fall slukker den siste lykta.',
+    tips: () => 'Alle styrer samme brett, så avtal retning. Den som ser hull, sier fra. Vipp litt om gangen. Et fall slukker den siste lykta.',
     hint(s) { const v = this.vei(s), L = []; for (let i = 1; i < v.length; i++) { const d = v[i] - v[i - 1], t = d === 1 ? 'høyre' : d === -1 ? 'venstre' : d > 0 ? 'ned' : 'opp'; if (L.length && L[L.length - 1][0] === t) L[L.length - 1][1]++; else L.push([t, 1]) } return `Herfra: ${L.slice(0, 4).map(([t, n]) => `${n} ${t}`).join(', ')}. Tallene er ruter.` },
   };
 
