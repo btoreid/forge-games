@@ -65,6 +65,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-o
 .cell.a{background:var(--c)}
 .cell.a svg{width:80%}
 .cell.bad{background:color-mix(in srgb,var(--c) 26%,#0F0F0F);box-shadow:inset 0 0 0 3px var(--bad)}
+.kant .cell::before{content:"";position:absolute;inset:-2px;pointer-events:none;border:0 solid #fff;border-width:var(--k,0)}
 .cell.hl{box-shadow:inset 0 0 0 3px #F9A800,inset 0 0 0 5px #000;z-index:2}
 .cell.hc{box-shadow:inset 0 0 0 2px #fff}
 .cell.dn{transform:scale(.97)}
@@ -1357,7 +1358,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
   <div class="tiles">
-    <button type="button" class="tile" data-go="duko" data-v="1.92" data-kat="hjerne">
+    <button type="button" class="tile" data-go="duko" data-v="1.102" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
       <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene. Én i hver rad, kolonne og farge, og de rører aldri hverandre.</p><span class="st" id="stDuko"></span></span>
     </button>
@@ -1446,7 +1447,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.101 · 26.12.2026 03:19</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.102 · 26.12.2026 03:20</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -2539,6 +2540,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <h2>Innstillinger</h2>
     <label class="set" for="vibIn">Vibrasjon<input type="checkbox" class="sw" id="vibIn" checked></label>
     <label class="set" for="autoIn">Kryss ut automatisk<input type="checkbox" class="sw" id="autoIn" checked></label>
+    <label class="set" for="kantIn">Strek rundt hvert felt<input type="checkbox" class="sw" id="kantIn"></label>
     <div class="row"><button type="button" class="pri" id="closeSet">Ferdig</button></div>
   </div>
 </div>
@@ -2989,7 +2991,7 @@ function build(){
   const N=S.N,rg=S.reg,same=(i,dr,dc)=>{const r=(i/N|0)+dr,c=i%N+dc;return r>=0&&r<N&&c>=0&&c<N&&rg[r*N+c]==rg[i]};
   board.style.gridTemplate=`repeat(${N},minmax(0,1fr))/repeat(${N},minmax(0,1fr))`;board.style.setProperty('--n',N);
   board.classList.add('still');
-  board.innerHTML=rg.map((r,i)=>`<div class="cell" role="gridcell" data-i="${i}" style="--c:${COLORS[S.cm[r]]}"></div>`).join('');
+  board.innerHTML=rg.map((r,i)=>`<div class="cell" role="gridcell" data-i="${i}" style="--c:${COLORS[S.cm[r]]};--k:${[[-1,0],[0,1],[1,0],[0,-1]].map(([a,b])=>same(i,a,b)?0:'2px').join(' ')}"></div>`).join('');
   render();
   requestAnimationFrame(()=>requestAnimationFrame(()=>board.classList.remove('still')));
 }
@@ -3131,6 +3133,9 @@ $('vibIn').checked=vib;
 $('vibIn').onchange=()=>{vib=$('vibIn').checked;try{localStorage.setItem('forgeduko.vib',vib?'1':'0')}catch(e){}buzz(30)};
 $('autoIn').checked=auto;
 $('autoIn').onchange=()=>{auto=$('autoIn').checked;try{localStorage.setItem('forgeduko.auto',auto?'1':'0')}catch(e){}};
+// a line around every field, for players who mix the colours up (off by default)
+{let k=false;try{k=localStorage.getItem('forgeduko.kant')==='1'}catch(e){}$('kantIn').checked=k;board.classList.toggle('kant',k)}
+$('kantIn').onchange=()=>{const k=$('kantIn').checked;board.classList.toggle('kant',k);try{localStorage.setItem('forgeduko.kant',k?'1':'0')}catch(e){}};
 $('setBtn').onclick=()=>{$('setOv').hidden=false};
 $('closeSet').onclick=closeOv;
 $('lvlIn').oninput=syncLvl;

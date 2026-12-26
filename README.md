@@ -19,6 +19,17 @@ Skriptet bytter Google Fonts mot fontene i `fonts/`, legger til manifest og serv
 
 Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. `pwa.py` setter det selv (`tools/spillversjon.py`), så «Versjon» nederst på forsiden må økes før `pwa.py` kjøres. Et nytt spill må legges inn i `SPILL`.
 
+## Nytt enspillerspill: det som er felles
+
+- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle.
+- **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
+- **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
+- **Dagens oppgave:** `forgeDag.reg('id', d => …)`. `d` er datoen, eller `null` for spillerens egen runde. De to lagres hver for seg. Lag brettet med `forgeDag.seed('id', d, lagBrett)`, så blir det likt for alle, og meld fra med `forgeDag.done('id', d, '3:12')`. Navnet på flisa står i `NAVN` i skriptet for dagens oppgaver.
+- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med i sikkerhetskopien. Lagre aldri HTML.
+- **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
+
+Tester: `enspiller`, `dag`, `kopi` og `forside`.
+
 ## Spørsmålene i Forge0-100
 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.
