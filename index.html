@@ -1313,6 +1313,49 @@ body:not([data-view=pairs])>#pr{display:none}
 .prup b{display:block;font-size:14px}
 /* ---- /ForgePairs ---- */
 
+/* ---- ForgeCargo (drive the carts out and fill them) ---- */
+body:not([data-view=cargo])>#cg{display:none}
+#cg{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+#cg>*{width:var(--pw)}
+#cg header{gap:8px}
+#cg h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+#cg h1.home b{letter-spacing:.04em}
+#cg h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
+.cgbar{align-items:baseline}
+#cgWallBtn{margin:0 -8px 0 auto}
+#cgLvl{color:var(--ember);font-weight:600}
+.cgq{margin-left:auto;font-size:13px;color:var(--mute)}
+.cgq b{font:800 24px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin:0 3px 0 5px}
+.cgstage{flex:1;min-height:0;position:relative;touch-action:none;-webkit-user-select:none;user-select:none;cursor:pointer}
+.cgstage canvas{position:absolute;inset:0 -8px;width:calc(100% + 16px);height:100%;pointer-events:none}
+.cgmsg{margin:0;height:41px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:15px;line-height:1.35;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
+.cgmsg.off{opacity:0}
+#cg .bottom{flex:none;min-height:0;display:grid;gap:8px}
+.cgtools{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cgtools button:disabled{opacity:.35}
+#cgHint{background:transparent;border-color:var(--ember);color:var(--ember)}
+#cgUndo.now{border-color:var(--ember);background:#33260a}
+.cgstars{display:flex;gap:4px;margin:0 0 12px}
+.cgstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
+.cgstars svg.on{fill:var(--ember)}
+#cgEndOv .row button:not([data-home]){flex-basis:70px}
+.card.cgwall{width:min(100%,520px);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;padding:20px}
+.cgwall p b{color:var(--ember)}
+.cgwall p{margin-bottom:8px}
+.cgscroll{overflow:auto;overscroll-behavior:contain;min-height:0;margin:0 0 14px}
+.cgwall h3{margin:0 0 8px;font-size:13px;font-weight:600;color:var(--mute)}
+.cggrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 16px}
+.cggrid button{padding:8px 4px;border:2px solid transparent;border-radius:12px;background:#101010;color:var(--ink);font-size:12px;line-height:1.25}
+.cggrid button[aria-checked=true]{border-color:var(--ember)}
+.cggrid button:disabled{color:var(--mute)}
+.cggrid button:disabled canvas{opacity:.25}
+.cggrid canvas{display:block;width:84px;max-width:100%;height:auto;margin:0 auto 5px}
+.cgup{margin:0 0 14px;padding:10px 12px;border-radius:12px;background:#33260a;color:var(--ink);font-size:14px}
+.cgup b{color:var(--ember)}
+.cgup[hidden]{display:none}
+.tile .pic.cgpic{background:#0c0c0c}
+/* ---- /ForgeCargo ---- */
+
 /* ---- ForgeWater (pour the colours until every tube holds one) ---- */
 body:not([data-view=water])>#wt{display:none}
 #wt{--pw:min(calc(100vw - 16px),640px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1573,6 +1616,10 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic fzpic" id="picFrost"></span>
       <span><h2>Forge<b>Frost</b></h2><p>Tårnforsvar. Sett smidde våpen langs veien og smelt isen før den slukker essa.</p><span class="st" id="stFrost"></span></span>
     </button>
+    <button type="button" class="tile" data-go="cargo" data-v="1.128" data-kat="hjerne">
+      <span class="pic cgpic" id="picCargo"></span>
+      <span><h2>Forge<b>Cargo</b></h2><p>Kjør vognene ut av tomta i riktig rekkefølge.</p><span class="st" id="stCargo"></span></span>
+    </button>
     <button type="button" class="tile" data-go="hammer" data-v="1.125" data-kat="action">
       <span class="pic hmpic" id="picHammer"></span>
       <span><h2>Forge<b>Hammer</b></h2><p>Smi glødende stål til sverd og sjakkbrikker.</p><span class="st" id="stHammer"></span></span>
@@ -1598,7 +1645,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.127 · 26.12.2026 04:28</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.128 · 26.12.2026 04:33</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
@@ -2701,6 +2748,72 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 <!-- /ForgePairs -->
+
+<!-- ForgeCargo -->
+<section id="cg" aria-label="ForgeCargo">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Cargo</b></span></h1>
+    <button type="button" class="gear" id="cgWallBtn" aria-label="Vogner og tomter"><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg></button>
+    <button type="button" class="gear" id="cgSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar cgbar"><span id="cgLvl"></span><span class="cgq">Vogner igjen<b id="cgN">0</b></span></div>
+  <div class="cgstage" id="cgStage" aria-label="Tomta med vogner"><canvas id="cgCv"></canvas></div>
+  <div class="bottom">
+    <p class="cgmsg off" id="cgMsg" aria-live="polite"></p>
+    <div class="tools cgtools">
+      <button type="button" id="cgUndo"><svg viewBox="0 0 24 24"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg>Angre</button>
+      <button type="button" id="cgRe"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.700L3 8"/><path d="M3 3v5h5"/></svg>Forfra</button>
+      <button type="button" id="cgHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+    </div>
+  </div>
+</section>
+
+<div class="ov" id="cgSetOv" data-hjelp="cargo" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="cgVib">Vibrasjon<input type="checkbox" class="sw" id="cgVib" checked></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="cgLvlIn" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="cgTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <div class="row">
+      <button type="button" id="cgNewBtn">Ny tomt</button>
+      <button type="button" class="pri" id="cgSetDone">Ferdig</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="cgEndOv" hidden>
+  <div class="card">
+    <h2 class="won" id="cgEndTitle"></h2>
+    <p id="cgEndText"></p>
+    <div class="cgstars" id="cgStars" role="img"></div>
+    <div class="big" id="cgEndStats"></div>
+    <p class="cgup" id="cgUp" hidden></p>
+    <div class="endlvl" id="cgLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="cgEndLvl" min="0" max="3" step="1" value="1" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="cgEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" id="cgAgain">Igjen</button>
+      <button type="button" class="pri" id="cgNext">Neste</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="cgWallSetOv" hidden>
+  <div class="card cgwall">
+    <h2>Stallen</h2>
+    <p id="cgWallText"></p>
+    <div class="cgscroll">
+      <h3>Vogner</h3><div class="cggrid" id="cgSkins" role="radiogroup" aria-label="Vogner"></div>
+      <h3>Tomter</h3><div class="cggrid" id="cgYards" role="radiogroup" aria-label="Tomter"></div>
+    </div>
+    <div class="row"><button type="button" class="pri" id="cgWallDone">Ferdig</button></div>
+  </div>
+</div>
+<!-- /ForgeCargo -->
 
 <section id="wt" aria-label="ForgeWater">
   <header>
@@ -12280,6 +12393,320 @@ window.forgePairs={
 }
 </script>
 <script>
+// ---- ForgeCargo: the yard, making one that can be emptied (no drawing here, runs in node too) ----
+// Carts stand close together in a yard. A cart drives straight ahead, out of the yard, when nothing is in its way, and takes a place at the ramp.
+// Ingots come one by one on a belt and go into the cart of their own colour. A full cart leaves.
+// Carts of one colour are coupled together and share one place, so the places are counted in colours.
+const FGC=(()=>{
+const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]],CAP={2:3,3:5};
+const LEVELS=[
+  {n:'Lett',w:6,h:6,cols:4,bays:3,posts:0,tarps:0,run:4,win:.95},
+  {n:'Middels',w:7,h:7,cols:5,bays:3,posts:1,tarps:0,run:3,win:.65},
+  {n:'Vanskelig',w:8,h:8,cols:6,bays:3,posts:2,tarps:3,run:3,win:.35},
+  {n:'Ekspert',w:9,h:9,cols:8,bays:3,posts:3,tarps:5,run:2,win:.12},
+];
+// cells of a cart, the front first
+const cells=c=>Array.from({length:c.len},(_,i)=>[c.x-DIR[c.d][0]*i,c.y-DIR[c.d][1]*i]);
+// steps ahead before something is in the way; hit is the cart (or -1 for a post), 0 when it gets out
+function way(S,c){const g=new Map(S.posts.map(p=>[p[0]+','+p[1],-1]));for(const o of S.carts)if(o!=c)for(const q of cells(o))g.set(q+'',o.id);
+  let[x,y]=[c.x,c.y];for(let n=0;;n++){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)return{n,hit:0};const k=g.get(x+','+y);if(k!==undefined)return{n,hit:k}}}
+// c.by: the carts that stand in its way from the start; posts never do
+const block=S=>{const g=new Map();for(const o of S.carts)for(const q of cells(o))g.set(q+'',o.id);for(const c of S.carts){const s=new Set();let x=c.x,y=c.y;for(;;){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)break;const k=g.get(x+','+y);if(k)s.add(k)}c.by=[...s]}return S};
+const free=(S,c)=>!S.carts.some(o=>c.by.includes(o.id));
+// S={w,h,posts,carts,q colours on the belt,i how far,bays:[null|{k,cap,n,w:[len]}]}
+const left=S=>S.q.length-S.i;
+const room=(S,k)=>S.bays.some(b=>!b||b.k==k);
+// everything on the belt that fits goes; ev gets what happened
+function flow(S,ev){for(;;){const k=S.q[S.i],b=S.bays.findIndex(b=>b&&b.k==k);if(k===undefined||b<0)return S;const o={...S.bays[b]};o.n++;S.i++;ev&&ev.push({t:'pour',b,k});S.bays=S.bays.slice();S.bays[b]=o;if(o.n==o.cap){S.bays[b]=null;ev&&ev.push({t:'off',b,k})}}}
+// drive one cart out; null when it can not
+function send(S,id,ev){
+  const c=S.carts.find(c=>c.id==id);if(!c||!free(S,c)||!room(S,c.k))return null;
+  const T={...S,carts:S.carts.filter(o=>o!=c),bays:S.bays.slice()};let b=T.bays.findIndex(b=>b&&b.k==c.k);
+  if(b<0){b=T.bays.indexOf(null);T.bays[b]={k:c.k,cap:0,n:0,w:[]}}
+  const o=T.bays[b];T.bays[b]={...o,cap:o.cap+CAP[c.len],w:[...o.w,c.len]};ev&&ev.push({t:'dock',b,c});return flow(T,ev);
+}
+// no place left, and the next ingot has nowhere to go
+const stuck=S=>left(S)>0&&S.bays.every(Boolean);
+// the order of carts that empties the yard; null when there is none, undefined when it gives up
+function solve(S,limit=2500){
+  const seen=new Set();let n=0,gave=false;
+  const go=S=>{if(!S.carts.length)return[];if(stuck(S))return null;if(++n>limit){gave=true;return null}
+    const key=S.carts.map(c=>c.id).join();if(seen.has(key))return null;seen.add(key);
+    // how soon each colour is needed
+    const soon=k=>{const i=S.q.indexOf(k,S.i);return i<0?999:i-S.i};
+    const o=S.carts.filter(c=>room(S,c.k)&&free(S,c)).sort((a,b)=>soon(a.k)-soon(b.k));
+    for(const c of o){const T=send(S,c.id);const r=go(T);if(r)return[c.id,...r];if(gave)return null}return null};
+  const r=go(S);return r||(gave?undefined:null);
+}
+function yard(L,R){
+  const S={w:L.w,h:L.h,posts:[],carts:[]},occ=new Set(),K=(x,y)=>x+','+y;
+  for(let t=0;t<60&&S.posts.length<L.posts;t++){const x=1+R()*(L.w-2)|0,y=1+R()*(L.h-2)|0;if(S.posts.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<3))continue;S.posts.push([x,y]);occ.add(K(x,y))}
+  // laid in the opposite order of driving out: each new cart has a clear way past those already there
+  for(let id=1,miss=0;miss<2;){
+    const o=[];for(let y=0;y<L.h;y++)for(let x=0;x<L.w;x++)for(let d=0;d<4;d++)for(const len of[2,3]){
+      const c={x,y,d,len};if(cells(c).some(([a,b])=>a<0||b<0||a>=L.w||b>=L.h||occ.has(K(a,b))))continue;let n=0,X=x,Y=y;for(;;n++){X+=DIR[d][0];Y+=DIR[d][1];if(X<0||Y<0||X>=L.w||Y>=L.h)break;if(occ.has(K(X,Y))){n=-1;break}}if(n<0)continue;
+      // rather long ways out, and snug against the others
+      let near=0;for(const[a,b]of cells(c))for(const[u,v]of DIR)if(occ.has(K(a+u,b+v))||a+u<0||b+v<0||a+u>=L.w||b+v>=L.h)near++;
+      o.push([c,n*.55+near*.5+(len==3?.6:0)+R()*2.6])}
+    if(!o.length){miss++;continue}
+    o.sort((a,b)=>b[1]-a[1]);const c={...o[0][0],id:id++,k:0};S.carts.push(c);for(const q of cells(c))occ.add(K(...q));
+  }
+  return block(S);
+}
+// colours and belt come from playing the yard once, so there is always a way
+function make(lv,seed,own){
+  const L=own||LEVELS[lv],R=rng(seed);let best=null;
+  for(let t=0;t<(L.tries||10);t++){
+    const Y=yard(L,R),col=new Map(),q=[],bays=[];let C={...Y},use=Array(L.cols).fill(0);
+    const pour=k=>{const b=bays.find(b=>b.k==k);b.n++;q.push(k);if(b.n==b.cap)bays.splice(bays.indexOf(b),1)};
+    while(C.carts.length||bays.length){
+      const f=C.carts.filter(c=>free(C,c)),full=bays.length>=L.bays,keep=bays.length<L.bays-1;
+      if(f.length&&(keep||(!full&&R()<.55))){
+        const c=f[R()*f.length|0],docked=bays.map(b=>b.k);let k;
+        if(docked.length&&R()<.2)k=docked[R()*docked.length|0];else{const o=use.map((n,k)=>[k,n+R()*2]).filter(([k])=>!docked.includes(k)).sort((a,b)=>a[1]-b[1]);k=o[0][0]}
+        use[k]++;col.set(c.id,k);C={...C,carts:C.carts.filter(o=>o!=c)};const b=bays.find(b=>b.k==k);if(b)b.cap+=CAP[c.len];else bays.push({k,cap:CAP[c.len],n:0});
+      }else if(bays.length){const k=bays[R()*bays.length|0].k;for(let n=1+R()*L.run|0;n--&&bays.some(b=>b.k==k);)pour(k)}
+    }
+    const S={...Y,carts:Y.carts.map(c=>({...c,k:col.get(c.id)})),q,i:0,bays:Array(L.bays).fill(null)};
+    // covered carts show their colour when their way is clear
+    const o=S.carts.filter(c=>!free(S,c));for(let n=L.tarps;n-->0&&o.length;)o.splice(R()*o.length|0,1)[0].tarp=1;
+    // how often a player who only looks at the next ingot gets through decides how hard it is
+    let won=0;for(let r=0;r<16;r++)won+=play(S,rng(seed+r*77),.95)/16;
+    const v=Math.abs(won-(L.win??.5));if(!best||v<best.v)best={S,v};if(v<.08)break;
+  }
+  return best.S;
+}
+// a player who looks at the next ingot with chance p, else takes any cart
+function play(S,R,p){
+  let L=S.carts.slice(),i=S.i;const gone=new Set(),B=new Map();for(const b of S.bays)if(b)B.set(b.k,b.cap-b.n);
+  while(L.length){
+    const o=L.filter(c=>(B.size<S.bays.length||B.has(c.k))&&c.by.every(b=>gone.has(b)));if(!o.length)return false;
+    const w=o.filter(c=>c.k==S.q[i]),A=w.length&&R()<p?w:o,c=A[R()*A.length|0];L=L.filter(q=>q!=c);gone.add(c.id);B.set(c.k,(B.get(c.k)||0)+CAP[c.len]);
+    for(let n;(n=B.get(S.q[i]));i++)if(n==1)B.delete(S.q[i]);else B.set(S.q[i],n-1);
+    if(i<S.q.length&&B.size==S.bays.length)return false;
+  }
+  return true;
+}
+return{block,DIR,CAP,LEVELS,cells,way,free,room,left,flow,send,stuck,solve,make,play,rng};
+})();
+// ---- ForgeCargo: the view ----
+// Glue: window.forgeCargo {show,hide,stat}; keys forgecargo.v1 (round), .lvl, .done {level:{n,s stars}}, .skin, .yard; shared forgeduko.vib and forgegames.sound
+if(document.getElementById('cg')){
+const $=id=>document.getElementById(id),X=FGC,TAU=Math.PI*2;
+const M=window.MOTION||{fast:120,base:200,slow:300};
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+window.forgeHelp?.add('cargo',['forgecargo.v1'],'Tøm tomta. Kjør ut vognene som barrene på båndet trenger.',['Trykk på en vogn, så kjører den dit pila peker. Veien må være fri.','Barrene går rett i vogna med samme farge. En full vogn kjører av gårde.','Det er tre plasser ved rampen. Vogner i samme farge deler plass.','Er alle plassene opptatt og neste barre ikke passer, må du angre.','En presenning går av når vogna får fri vei.']);
+const LVN=X.LEVELS.map(l=>l.n);
+// [metal, dark, light]
+const COL=[['#F0A818','#7d5300','#FFD069'],['#C9583C','#642717','#F08A6C'],['#5C93CC','#284a6c','#9CC8F2'],['#4FA986','#1f5340','#8CDDBD'],['#9B7CD0','#483473','#C9B1F5'],['#D9D5CA','#6d6a62','#FFFFFF'],['#D97BAE','#6e3456','#FFB4DA'],['#8A6A4E','#40301f','#C4A07E']];
+const CN=['gule','røde','blå','grønne','lilla','hvite','rosa','brune'];
+const SKIN=[{n:'Kassevogn',s:0},{n:'Gruvevogn',s:6},{n:'Plankevogn',s:15},{n:'Tankvogn',s:27},{n:'Pansret',s:42},{n:'Varselvogn',s:60}];
+const YARD=[{n:'Grus',s:0,c:['#2a2826','#36332f','#45403a']},{n:'Brostein',s:3,c:['#26282b','#34373b','#454a50']},{n:'Lager',s:10,c:['#2d251d','#3a3026','#4d3f31']},{n:'Eng',s:20,c:['#212a20','#2d392b','#3c4c39']},{n:'Snø',s:34,c:['#39434d','#46525e','#5c6b79']},{n:'Kveld',s:50,c:['#1d1f33','#2a2d48','#3b3f63']}];
+let ac=null,out=null;
+function audio(){if(ls.get('forgegames.sound','1')==='0')return null;try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume();if(!out){out=ac.createDynamicsCompressor();out.threshold.value=-18;out.ratio.value=6;out.connect(ac.destination)}return ac}catch(e){return null}}
+function tone(f,v,len,at=0,type='triangle'){const a=audio();if(!a)return;const t=a.currentTime+at,s=a.createOscillator(),g=a.createGain();s.type=type;s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.003);g.gain.exponentialRampToValueAtTime(.0001,t+len);s.connect(g).connect(out);s.start(t);s.stop(t+len+.02)}
+const NOTE=[0,2,4,7,9,12,14,16,19,21];
+const snd={go(){for(let i=0;i<4;i++)tone(520+i%2*70,.11,.06,i*.06)},dock(){tone(440,.2,.12);tone(1250,.1,.1)},drop(n){const f=523*2**(NOTE[Math.min(9,n)]/12);tone(f,.13,.14);tone(f*2.7,.05,.06,0,'sine')},off(){tone(784,.17,.22);tone(1175,.17,.4,.09)},no(){tone(330,.2,.1)},full(){tone(392,.2,.2);tone(330,.2,.35,.14)},win(){[0,4,7,12,16].forEach((n,i)=>tone(440*2**(n/12),.17,.7,i*.08))}};
+
+const stage=$('cgStage'),cv=$('cgCv'),cx=cv.getContext('2d');
+// S: the round as in the core, and lv,h (places tried back),help,done,tut. V: what is on the screen; it catches up with S one event at a time
+let S=null,V=null,ev=[],drive=[],fly=[],W=0,H=0,P=1,u=30,ox=0,oy=0,pitch=26,raf=0,tip=0,bump=null,msgT=0,shown=new Map(),last=0,redT=0;
+const obj=(k,d)=>{try{const v=JSON.parse(ls.get(k,'null'));return v&&typeof v=='object'?v:d}catch(e){return d}};
+let done=obj('forgecargo.done',{});
+const solved=()=>Object.values(done).reduce((a,b)=>a+b.n,0),total=()=>Object.values(done).reduce((a,b)=>a+b.s,0);
+const pickOf=(L,k)=>{const i=+ls.get(k,0)||0;return L[i]&&L[i].s<=total()?i:0};
+const skin=()=>pickOf(SKIN,'forgecargo.skin'),yardN=()=>pickOf(YARD,'forgecargo.yard');
+const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgecargo.lvl',0)||0));
+const save=()=>{if(S)ls.set('forgecargo.v1',JSON.stringify(S))};
+function load(){const s=obj('forgecargo.v1',null);return s&&Array.isArray(s.carts)&&Array.isArray(s.q)&&Array.isArray(s.hist)&&Array.isArray(s.bays)&&s.start&&LVN[s.lv]?s:null}
+const FIRST={w:4,h:4,cols:3,bays:3,posts:0,tarps:0,run:5,win:1,tries:6};
+function fresh(lv){
+  if(lv==null)lv=getLv();const first=!solved()&&!ls.get('forgecargo.v1');if(first)lv=0;
+  const g=first?X.make(0,4,FIRST):X.make(lv,Math.random()*1e9|0);
+  S={...g,lv,hist:[],help:0,done:false,tut:first?1:0,n0:g.carts.length};S.start={carts:g.carts,bays:g.bays};
+  begin();save();if(first)teach();else say(g.carts.some(c=>c.tarp)&&!ls.get('forgecargo.tarp')?(ls.set('forgecargo.tarp',1),'Presenningen går av når vogna får fri vei.'):'');
+}
+// the first yard points out three carts, then the player goes on alone
+function teach(){
+  if(!S||!S.tut||S.done)return;const r=X.solve(S);if(S.tut>3||!r||!r.length){S.tut=0;tip=0;save();return}
+  tip=r[0];const k=S.carts.find(c=>c.id==tip).k;
+  say([,`Trykk på den ${CN[k]} vogna. Barrene på båndet venter på den.`,'Fulle vogner kjører av gårde. Kjør ut denne også.','Bare tre plasser, men samme farge deler plass. Nå klarer du resten selv.'][S.tut],1);wake();
+}
+const snap=()=>{V={i:S.i,x:S.i,bays:S.bays.map(b=>b&&{...b,w:b.w.slice()})};ev=[];drive=[];fly=[]};
+function begin(){snap();tip=0;bump=null;redT=0;shown=new Map(S.carts.map(c=>[c.id,!c.tarp||X.free(S,c)?-1e9:0]));$('cgEndOv').hidden=$('cgSetOv').hidden=$('cgWallSetOv').hidden=true;resize();hud();wake()}
+const BELT=58,RAMP=66,GAP=10;
+function resize(){
+  const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;
+  const top=BELT+RAMP+GAP*2+4;u=Math.min((W-28)/S.w,(H-top-12)/S.h,54);ox=(W-u*S.w)/2;oy=top+(H-top-12-u*S.h)/2+4;pitch=Math.max(25,Math.min(34,W/14));
+}
+function say(t,stay){const m=$('cgMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),4200)}
+function hud(){$('cgLvl').textContent=S.tut?'Første tomt':LVN[S.lv];$('cgN').textContent=S.carts.length;$('cgUndo').disabled=$('cgRe').disabled=!S.hist.length||S.done;$('cgHint').disabled=S.done;$('cgUndo').classList.toggle('now',!S.done&&X.stuck(S))}
+const ov=()=>window.forgeHelp?.isOpen()||!$('cgSetOv').hidden||!$('cgEndOv').hidden||!$('cgWallSetOv').hidden;
+
+function tap(id){
+  const c=S&&!S.done&&S.carts.find(c=>c.id==id);if(!c)return;const now=performance.now();
+  if(!X.free(S,c)){bump={id,t:now,n:Math.min(1,X.way(S,c).n)};snd.no();buzz(14);wake();return}
+  if(X.stuck(S)||!X.room(S,c.k)){bump={id,t:now,n:0};redT=now;snd.no();buzz(14);say(X.stuck(S)?STOP:'Ingen ledig plass. Vent til en vogn er full.',X.stuck(S));wake();return}
+  S.hist.push({carts:S.carts,bays:S.bays,i:S.i});const e=[],T=X.send(S,id,e);Object.assign(S,{carts:T.carts,bays:T.bays,i:T.i});
+  tip=0;drive.push({c,b:e[0].b,e:0,t:now});ev.push(...e);snd.go();buzz(8);if(!S.tut)say('');
+  for(const o of S.carts)if(!shown.get(o.id)&&X.free(S,o))shown.set(o.id,now+M.base);
+  if(!S.carts.length)win();else if(S.tut)S.tut++;
+  hud();$('cgUndo').classList.remove('now');save();wake();
+}
+const STOP='Alle plassene er opptatt, og neste barre passer ikke. Angre.';
+// the screen has caught up: now it is time to talk
+function calmDown(){if(!S)return;if(S.done){if($('cgEndOv').hidden&&document.body.dataset.view=='cargo'&&!S.told){S.told=1;save();snd.win();buzz([12,30,12,30,30]);const me=S;setTimeout(()=>{if(S==me&&document.body.dataset.view=='cargo')endCard(true)},M.slow)}return}
+  if(S.tut)teach();else if(X.stuck(S)){redT=performance.now();snd.full();buzz([20,40,20]);say(STOP,1);hud()}}
+function undo(){if(!S||S.done||!S.hist.length)return;Object.assign(S,S.hist.pop());S.help++;S.tut=0;buzz(4);window.forgeSound?.play('tick');say('');begin();save()}
+$('cgUndo').onclick=undo;
+$('cgRe').onclick=()=>{if(!S||S.done||!S.hist.length)return;Object.assign(S,{carts:S.start.carts,bays:S.start.bays,i:0,hist:[],help:S.help+1});buzz(8);say('');begin();save()};
+$('cgHint').onclick=()=>{if(!S||S.done)return;buzz(4);const r=X.solve(S);S.help++;if(r===null){say(X.stuck(S)?STOP:'Herfra går det ikke opp. Angre den siste vogna.',1);$('cgUndo').classList.add('now');save();return}
+  tip=r?r[0]:(S.carts.find(c=>X.free(S,c)&&X.room(S,c.k)&&c.k==S.q[S.i])||S.carts.find(c=>X.free(S,c)&&X.room(S,c.k))).id;say('Kjør ut denne.');save();wake()};
+const stars=()=>S.help==0?3:S.help<4?2:1;
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.7.8-4.9 4.6 1.3 6.6-6-3.3-6 3.3 1.3-6.6L2.4 9.4l6.7-.8z"/></svg>';
+function win(){S.done=true;S.tut=0;const a=total(),d=done[S.lv]=done[S.lv]||{n:0,s:0};d.n++;d.s+=stars();const b=total();ls.set('forgecargo.done',JSON.stringify(done));
+  S.open=[...SKIN.map(q=>[q,'vogna']),...YARD.map(q=>[q,'tomta'])].filter(([q])=>q.s>a&&q.s<=b).map(([q,t])=>`${t} ${q.n}`)}
+function endCard(anim){
+  const s=stars(),n=total(),nx=[...SKIN,...YARD].map(q=>q.s).filter(v=>v>n).sort((a,b)=>a-b)[0];$('cgEndTitle').textContent=s==3?'Tomta er tom, uten å angre!':'Tomta er tom!';$('cgEndText').textContent=`${S.n0} vogner og ${S.q.length} barrer · ${LVN[S.lv]}`;
+  $('cgStars').innerHTML=STAR.repeat(3);$('cgStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('cgStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
+  $('cgEndStats').innerHTML=`<div>Stjerner<b>${n}</b></div>${nx?`<div>Neste nyhet ved<b>${nx}</b></div>`:''}<div>Tømte tomter<b>${solved()}</b></div>`;
+  const p=$('cgUp'),o=S.open||[];p.hidden=!o.length;p.innerHTML=o.length?`<b>Ny i stallen:</b> ${o.join(' og ')}`:'';
+  $('cgEndLvl').value=S.lv;$('cgLvlBox').classList.add('rnd');ticks('cgEndLvl','cgEndTicks');$('cgEndOv').hidden=false;
+}
+
+// ---------- drawing ----------
+const MARK=[g=>{g.arc(0,0,.13,0,TAU)},g=>{g.rect(-.13,-.13,.26,.26)},g=>{g.moveTo(0,-.17);g.lineTo(.17,.13);g.lineTo(-.17,.13);g.closePath()},g=>{g.moveTo(0,-.19);g.lineTo(.16,0);g.lineTo(0,.19);g.lineTo(-.16,0);g.closePath()},g=>{g.rect(-.18,-.055,.36,.11);g.rect(-.055,-.18,.11,.36)},g=>{g.rect(-.17,-.13,.34,.09);g.rect(-.17,.04,.34,.09)},g=>{g.arc(0,0,.17,0,TAU);g.arc(0,0,.08,0,TAU,true)},g=>{g.moveTo(-.17,-.14);g.lineTo(.17,-.14);g.lineTo(0,.16);g.closePath()}];
+// an ingot, centre 0,0, height 1
+function ingot(g,k){const c=COL[k];g.fillStyle=c[1];g.beginPath();g.roundRect(-.72,-.38,1.44,.9,.16);g.fill();g.fillStyle=c[0];g.beginPath();g.roundRect(-.72,-.46,1.44,.84,.16);g.fill();g.fillStyle=c[2];g.beginPath();g.roundRect(-.52,-.34,1.04,.5,.1);g.fill();g.save();g.translate(0,-.09);g.scale(1.25,1.25);g.fillStyle=c[1];g.beginPath();MARK[k](g);g.fill();g.restore()}
+// a cart seen from above, driving to the right, the middle of its front cell in 0,0; one cell is 1. a: which way it is turned, for the shadow
+function cart(g,len,k,sk,a,opt={}){
+  const x0=-len+.58,L=len-.16,c=COL[k],r=sk==3?.36:.13;
+  g.save();g.translate(Math.sin(a)*.1,Math.cos(a)*.1);g.fillStyle='#00000066';g.beginPath();g.roundRect(x0-.03,-.4,L+.06,.82,r);g.fill();g.restore();
+  g.fillStyle='#0c0c0c';for(const x of len==3?[x0+.22,x0+L/2,x0+L-.3]:[x0+.24,x0+L-.32])for(const y of[-.45,.33]){g.beginPath();g.roundRect(x-.13,y,.26,.12,.04);g.fill()}
+  g.fillStyle=c[1];g.beginPath();g.roundRect(x0,-.38,L,.76,r);g.fill();g.fillStyle=c[0];g.beginPath();g.roundRect(x0+.03,-.35,L-.06,.7,r*.85);g.fill();
+  // the bed
+  const bx=x0+.13,bw=L-.62;
+  if(sk==3){g.fillStyle=c[2];g.beginPath();g.roundRect(bx+.05,-.2,bw-.02,.15,.07);g.fill();g.strokeStyle=c[1];g.lineWidth=.06;for(let i=1;i<len;i++){const x=bx+bw*i/len;g.beginPath();g.moveTo(x,-.34);g.lineTo(x,.34);g.stroke()}}
+  else{g.fillStyle=c[1];g.beginPath();g.roundRect(bx,-.25,bw,.5,.07);g.fill();
+    if(sk==1){g.fillStyle=c[2];for(let x=x0+.12;x<x0+L-.1;x+=.24)for(const y of[-.3,.3]){g.beginPath();g.arc(x,y,.028,0,TAU);g.fill()}}
+    if(sk==2){g.strokeStyle=c[0];g.lineWidth=.035;for(let y=-.15;y<.2;y+=.1){g.beginPath();g.moveTo(bx+.04,y);g.lineTo(bx+bw-.04,y);g.stroke()}}
+    if(sk==4){g.strokeStyle=c[2];g.lineWidth=.05;g.beginPath();g.moveTo(bx,-.25);g.lineTo(bx+bw,.25);g.moveTo(bx,.25);g.lineTo(bx+bw,-.25);g.stroke()}
+    if(sk==5){g.save();g.beginPath();g.roundRect(bx,-.25,bw,.5,.07);g.clip();g.strokeStyle='#F9A800';g.lineWidth=.09;for(let x=bx-.5;x<bx+bw+.3;x+=.26){g.beginPath();g.moveTo(x,.3);g.lineTo(x+.5,-.3);g.stroke()}g.restore();g.fillStyle=c[1];g.beginPath();g.roundRect(bx+.09,-.17,bw-.18,.34,.05);g.fill()}}
+  if(!opt.bare){g.save();g.translate(bx+bw/2,0);g.rotate(-a);g.scale(1.1,1.1);g.fillStyle=c[2];g.beginPath();MARK[k](g);g.fill();g.restore()}
+  if(opt.fill!=null){const n=opt.cap,w=(bw-.08)/n;for(let i=0;i<opt.fill;i++){g.fillStyle=c[2];g.beginPath();g.roundRect(bx+.04+i*w+.015,-.19,w-.03,.38,.04);g.fill()}}
+  // the arrow in front
+  g.strokeStyle=c[1];g.lineWidth=.1;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(.1,-.17);g.lineTo(.27,0);g.lineTo(.1,.17);g.stroke();
+  if(opt.hi){g.strokeStyle='#fff';g.lineWidth=.09;g.beginPath();g.roundRect(x0-.04,-.42,L+.08,.84,r+.04);g.stroke()}
+}
+function tarp(g,len,al){g.globalAlpha=al;const x0=-len+.58,L=len-.16;g.fillStyle='#0c0c0c';g.beginPath();g.roundRect(x0-.02,-.41,L+.04,.86,.12);g.fill();g.fillStyle='#7c776b';g.beginPath();g.roundRect(x0,-.4,L,.8,.12);g.fill();g.strokeStyle='#5d594f';g.lineWidth=.05;for(let i=1;i<len*2;i++){const x=x0+L*i/len/2;g.beginPath();g.moveTo(x,-.4);g.quadraticCurveTo(x+.1,0,x,.4);g.stroke()}g.strokeStyle='#26241f';g.lineWidth=.1;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(.1,-.17);g.lineTo(.27,0);g.lineTo(.1,.17);g.stroke();g.globalAlpha=1}
+function ground(g,i,x,y,w,h,s){const c=YARD[i].c;g.save();g.beginPath();g.roundRect(x,y,w,h,s*.28);g.fillStyle=c[0];g.fill();g.clip();g.strokeStyle=c[1];g.fillStyle=c[1];g.lineWidth=Math.max(1,s*.05);
+  const R=X.rng(7+i),n=w*h/s/s;
+  if(i==1)for(let r=0,q=0;r<h;r+=s*.5,q++){g.beginPath();g.moveTo(x,y+r);g.lineTo(x+w,y+r);for(let a=q%2*s*.4;a<w;a+=s*.8){g.moveTo(x+a,y+r);g.lineTo(x+a,y+r+s*.5)}g.stroke()}
+  else if(i==2)for(let r=0,q=0;r<h;r+=s*.4,q++){g.beginPath();g.moveTo(x,y+r);g.lineTo(x+w,y+r);const a=x+(q*s*2.3)%w;g.moveTo(a,y+r);g.lineTo(a,y+r+s*.4);g.stroke()}
+  else for(let k=0;k<n*3;k++){const a=x+R()*w,b=y+R()*h;g.beginPath();if(i==3){g.moveTo(a-s*.08,b-s*.14);g.lineTo(a,b);g.lineTo(a+s*.08,b-s*.14);g.stroke()}else{g.arc(a,b,s*(i==5?.03:.04+R()*.05),0,TAU);g.fill()}}
+  g.restore();g.strokeStyle=c[2];g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,s*.28);g.stroke()}
+const ease=f=>1-(1-Math.max(0,Math.min(1,f)))**3,mix=(a,b,t)=>a+(b-a)*t;
+const bayX=b=>{const n=S.bays.length,w=(W-20)/n;return[10+b*w+4,w-8]};
+// how the wagons at a place share the room: [x of front cell, scale] for each
+function train(b,B){const[x,w]=bayX(b),n=B.w.reduce((a,l)=>a+l,0),s=Math.min(40,(w-14)/n);let X0=x+(w+n*s)/2;return B.w.map(l=>{const q=[X0-s/2,s,l];X0-=l*s;return q})}
+let bg=null,bgK='';
+function back(){const k=[W,H,P,yardN(),S.w,S.h,S.posts].join();if(k==bgK)return;bgK=k;bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');g.scale(P,P);
+  // the belt: the row in front runs to the left, and the next one feeds it
+  for(const y of[2,BELT/2+3]){g.fillStyle='#1b1b1b';g.beginPath();g.roundRect(6,y,W-12,BELT/2-3,8);g.fill()}
+  ground(g,yardN(),ox-7,oy-7,u*S.w+14,u*S.h+14,u);
+  for(const[x,y]of S.posts){g.save();g.translate(ox+(x+.5)*u,oy+(y+.5)*u);g.scale(u,u);g.fillStyle='#00000066';g.beginPath();g.arc(0,.1,.4,0,TAU);g.fill();g.fillStyle='#55585c';g.beginPath();g.arc(0,0,.38,0,TAU);g.fill();g.fillStyle='#74787d';g.beginPath();g.arc(0,-.04,.3,0,TAU);g.fill();g.fillStyle='#2b2d30';g.beginPath();g.arc(0,-.04,.12,0,TAU);g.fill();g.restore()}}
+// where ingot number j from the front lies; the front row fills up towards the left, the second one runs back
+function onBelt(j){const n=Math.floor((W-24)/pitch),y1=BELT/2+2+BELT/4,y0=BELT/4+1,x=12+pitch/2;if(j<=n-1)return[x+j*pitch,y1];if(j<n){const f=j-n+1;return[x+(n-1)*pitch,mix(y1,y0,f)]}return[x+(2*n-1-j)*pitch,y0]}
+function step(now){
+  // events in order, each when the one before has got far enough
+  for(let guard=0;ev.length&&guard<9;guard++){const e=ev[0],busy=ev.length>26?22:46;
+    if(e.t=='dock'){const d=drive.find(d=>d.c.id==e.c.id);if(d&&d.e<1)return;const B=V.bays[e.b];if(B&&B.k!=e.c.k)return;drive=drive.filter(q=>q!=d);
+      V.bays[e.b]=B?{...B,cap:B.cap+X.CAP[e.c.len],w:[...B.w,e.c.len]}:{k:e.c.k,cap:X.CAP[e.c.len],n:0,w:[e.c.len]};V.bays[e.b].on=now;snd.dock();buzz(10);last=now}
+    else if(e.t=='pour'){if(now-last<busy)return;last=now;const[x,y]=onBelt(V.i-V.x);fly.push({k:e.k,b:e.b,x,y,t:now,o:V.bays[e.b]});V.i++}
+    else{const B=V.bays[e.b];if(fly.some(f=>f.b==e.b))return;if(!B.off){B.off=now;snd.off();buzz(12)}if(now-B.off<M.slow)return;V.bays[e.b]=null}
+    ev.shift();if(!ev.length)setTimeout(()=>{if(!ev.length&&!drive.length)calmDown()},fly.length?M.base:0)}
+}
+const DR=520;
+// a cart on its way: straight out of the yard, round the corner and up to its place
+function route(d){const c=d.c,[dx,dy]=X.DIR[c.d],x=ox+(c.x+.5)*u,y=oy+(c.y+.5)*u,B=V.bays[d.b]&&V.bays[d.b].k==c.k?{w:[...V.bays[d.b].w,c.len]}:{w:[c.len]},T=train(d.b,B).pop(),ty=BELT+GAP+RAMP/2,m=u*.75;
+  const L=ox-m,R=ox+u*S.w+m,Q=oy-m,D=oy+u*S.h+m,p=[[x,y]];
+  if(c.d==0)p.push([Math.min(W-u*.42,R),y],[Math.min(W-u*.42,R),Q]);if(c.d==2)p.push([Math.max(u*.42,L),y],[Math.max(u*.42,L),Q]);if(c.d==3)p.push([x,Q]);
+  if(c.d==1){const e=x>W/2?Math.min(W-u*.42,R):Math.max(u*.42,L);p.push([x,Math.min(H-u*.45,D)],[e,Math.min(H-u*.45,D)],[e,Q])}
+  p.push([T[0],ty]);return{p,s:T[1]}}
+function along(p,f){let n=0;const l=p.slice(1).map((q,i)=>{const v=Math.hypot(q[0]-p[i][0],q[1]-p[i][1]);n+=v;return v});let s=f*n;for(let i=0;i<l.length;i++){if(s<=l[i]||i==l.length-1){const t=l[i]?s/l[i]:1;return[mix(p[i][0],p[i+1][0],t),mix(p[i][1],p[i+1][1],t),Math.atan2(p[i+1][1]-p[i][1],p[i+1][0]-p[i][0])]}s-=l[i]}}
+function draw(now){
+  raf=0;if(document.body.dataset.view!='cargo'||!S||!V||!W)return;if(calm.matches&&ev.length){const q=ev.length;snap();q&&calmDown()}
+  let more=false;const g=cx;step(now);back();
+  g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height);g.drawImage(bg,0,0);g.setTransform(P,0,0,P,0,0);
+  const sk=skin(),ry=BELT+GAP;
+  // the belt
+  V.x+=Math.min(V.i-V.x,Math.max(.04,(V.i-V.x)*.3));if(V.i-V.x<.01)V.x=V.i;else more=true;
+  const n=Math.floor((W-24)/pitch),ih=Math.min(BELT/2-12,pitch*.62);
+  for(let j=Math.min(S.q.length-1,V.i+2*n-1);j>=V.i;j--){const[x,y]=onBelt(j-V.x);if(j-V.x>2*n-1)continue;g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,S.q[j]);g.restore()}
+  if(V.i<S.q.length&&!S.done){const[x,y]=onBelt(0);g.strokeStyle='#F5F5F2';g.lineWidth=1.5;g.beginPath();g.roundRect(x-pitch/2+1,y-BELT/4+2.5,pitch-2,BELT/2-5,6);g.stroke()}
+  // the places
+  const red=redT?1-(now-redT)/900:0;if(red>0)more=true;
+  for(let b=0;b<S.bays.length;b++){const[x,w]=bayX(b),B=V.bays[b];g.fillStyle='#161616';g.beginPath();g.roundRect(x,ry,w,RAMP,12);g.fill();g.strokeStyle=red>0?`rgba(224,90,60,${red})`:B?'#3a3a3a':'#2c2c2c';g.lineWidth=red>0?2.5:1.5;g.stroke();
+    g.strokeStyle='#2c2c2c';g.lineWidth=2;g.beginPath();g.moveTo(x+8,ry+RAMP/2-9);g.lineTo(x+w-8,ry+RAMP/2-9);g.moveTo(x+8,ry+RAMP/2+9);g.lineTo(x+w-8,ry+RAMP/2+9);g.stroke();if(!B)continue;
+    const f=B.off?ease((now-B.off)/M.slow):0;if(f<1&&B.off)more=true;g.globalAlpha=1-f;let nn=B.n;const T=train(b,B);
+    T.forEach(([X0,s,l],i)=>{const cap=X.CAP[l],q=Math.min(cap,nn);nn-=q;g.save();g.translate(X0+f*36,ry+RAMP/2-5);g.scale(s,s);if(i){g.fillStyle='#777';g.fillRect(.4,-.05,.26,.1)}cart(g,l,B.k,sk,0,{bare:1,fill:q,cap});g.restore()});
+    g.fillStyle='#F5F5F2';g.font='800 15px "Big Shoulders Display",sans-serif';g.textAlign='center';g.fillText(`${B.n} / ${B.cap}`,x+w/2+f*36,ry+RAMP-6);g.globalAlpha=1}
+  // the carts in the yard
+  for(const c of S.carts){let dx=0;if(bump&&bump.id==c.id){const f=(now-bump.t)/M.base;if(f<1){dx=Math.sin(f*Math.PI)*(bump.n?.28:.07);more=true}else bump=null}
+    const t0=shown.get(c.id),f=t0?Math.max(0,Math.min(1,(now-t0)/M.slow)):0;if(t0&&f<1)more=true;
+    g.save();g.translate(ox+(c.x+.5+X.DIR[c.d][0]*dx)*u,oy+(c.y+.5+X.DIR[c.d][1]*dx)*u);g.rotate(c.d*TAU/4);g.scale(u,u);if(f>0)cart(g,c.len,c.k,sk,c.d*TAU/4,{hi:tip==c.id});if(f<1)tarp(g,c.len,1-f);g.restore()}
+  for(const d of drive){
+    // it waits beside the yard while its place is still being emptied
+    const B=V.bays[d.b],wait=B&&B.k!=d.c.k||drive.slice(0,drive.indexOf(d)).some(o=>o.b==d.b&&o.c.k!=d.c.k);
+    d.e=Math.min(Math.max(d.e,wait?.55:1),d.e+Math.min(50,now-d.t)/DR);d.t=now;const e=d.e,f=e<.5?2*e*e:1-(2-2*e)**2/2,r=route(d),[x,y,a]=along(r.p,f);more=true;g.save();g.translate(x,mix(y,y-5,f));const k=Math.max(0,(f-.8)/.2);let q=a;if(k>0){q=Math.atan2(Math.sin(a),Math.cos(a))*(1-k)}g.rotate(f==0?d.c.d*TAU/4:q);const s=mix(u,r.s,f);g.scale(s,s);cart(g,d.c.len,d.c.k,sk,q);g.restore()}
+  // ingots in the air
+  fly=fly.filter(q=>{const f=(now-q.t)/M.base;if(f>=1){const B=V.bays[q.b];if(B){B.n++;snd.drop(B.n)}return false}return true});
+  for(const q of fly){const f=(now-q.t)/M.base,B=V.bays[q.b];if(!B)continue;const[X0,s,l]=train(q.b,B)[0],e=ease(f),x=mix(q.x,X0-s*(l-1)/2,e),y=mix(q.y,ry+RAMP/2-5,e)-Math.sin(f*Math.PI)*10;g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,q.k);g.restore()}
+  if(more||ev.length||drive.length||fly.length)wake();
+}
+function wake(){if(!raf)raf=requestAnimationFrame(draw)}
+function pick(e){const r=cv.getBoundingClientRect(),x=(e.clientX-r.left-ox)/u-.5,y=(e.clientY-r.top-oy)/u-.5;let b=0,bd=.85;for(const c of S.carts)for(const q of X.cells(c)){const d=Math.max(Math.abs(q[0]-x),Math.abs(q[1]-y));if(d<bd){bd=d;b=c.id}}return b}
+stage.addEventListener('pointerdown',e=>{if(!S||S.done||ov()||!e.isPrimary)return;audio();e.preventDefault();const id=pick(e);if(id)tap(id)});
+
+// ---------- cards ----------
+function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
+$('cgEndLvl').oninput=()=>{$('cgLvlBox').classList.remove('rnd');ticks('cgEndLvl','cgEndTicks');buzz(4)};
+$('cgLvlBox').querySelector('[data-rnd]').onclick=()=>{$('cgLvlBox').classList.add('rnd');buzz(4)};
+$('cgNext').onclick=()=>{const l=$('cgLvlBox').classList.contains('rnd')?(solved()<2?0:Math.random()*4|0):+$('cgEndLvl').value;ls.set('forgecargo.lvl',l);fresh(l)};
+$('cgAgain').onclick=()=>{Object.assign(S,{carts:S.start.carts,bays:S.start.bays,i:0,hist:[],help:0,done:false,told:0,open:[]});say('');begin();save()};
+$('cgSetBtn').onclick=()=>{$('cgVib').checked=ls.get('forgeduko.vib','1')!=='0';$('cgLvlIn').value=S?S.lv:getLv();ticks('cgLvlIn','cgTicks');$('cgSetOv').hidden=false};
+$('cgLvlIn').oninput=()=>{ticks('cgLvlIn','cgTicks');buzz(4)};
+$('cgVib').onchange=()=>{const v=$('cgVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('cgSetDone').onclick=()=>{const l=+$('cgLvlIn').value;ls.set('forgecargo.lvl',l);$('cgSetOv').hidden=true;if(S&&l!=S.lv)fresh(l)};
+$('cgNewBtn').onclick=()=>{const l=+$('cgLvlIn').value;ls.set('forgecargo.lvl',l);fresh(l)};
+addEventListener('keydown',e=>{if(document.body.dataset.view!='cargo')return;if(e.key=='Escape'){$('cgSetOv').hidden=$('cgWallSetOv').hidden=true;return}if(ov())return;if(e.key=='z'||e.key=='Backspace')undo();if(e.key=='h')$('cgHint').click()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='cargo'&&S){resize();wake()}});
+// the stable: carts and yards that stars have opened
+function wall(){
+  const n=total();$('cgWallText').innerHTML=`Du har <b>${n}</b> stjerner. De gir nye vogner og tomter.`;
+  const fill=(id,L,cur,key,pic)=>{$(id).innerHTML=L.map((q,i)=>`<button type="button" role="radio" aria-checked="${i==cur}" data-i="${i}" ${q.s>n?'disabled':''}><canvas width="168" height="96"></canvas><span>${q.s>n?q.s+' stjerner':q.n}</span></button>`).join('');[...$(id).querySelectorAll('canvas')].forEach((c,i)=>pic(c.getContext('2d'),i));
+    $(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;ls.set(key,b.dataset.i);for(const x of $(id).children)x.setAttribute('aria-checked',x==b);buzz(6);snd.dock();wake()}};
+  fill('cgSkins',SKIN,skin(),'forgecargo.skin',(g,i)=>{g.translate(129,46);g.scale(58,58);cart(g,3,0,i,0)});
+  fill('cgYards',YARD,yardN(),'forgecargo.yard',(g,i)=>ground(g,i,4,4,160,88,40));
+  $('cgWallSetOv').hidden=false;$('cgWallSetOv').querySelector('.cgscroll').scrollTop=0;
+}
+$('cgWallBtn').onclick=()=>{if(S&&S.done&&$('cgEndOv').hidden)return;buzz(4);wall()};$('cgWallDone').onclick=()=>{$('cgWallSetOv').hidden=true;wake()};
+
+// ---------- menu picture ----------
+{const pic=$('picCargo');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;c.style.cssText='display:block;width:100%;height:100%';pic.appendChild(c);const g=c.getContext('2d');g.scale(Z/4.2,Z/4.2);ground(g,0,.05,.05,4.1,4.1,1);g.translate(.6,.6);
+  for(const[x,y,d,len,k]of[[2,0,0,3,0],[3,2,1,3,2],[0,1,3,2,1],[2,3,0,3,3],[1,1,2,2,4]]){g.save();g.translate(x,y);g.rotate(d*TAU/4);cart(g,len,k,0,d*TAU/4);g.restore()}}}
+window.forgeCargo={
+  show(){requestAnimationFrame(()=>{if(!S)S=load();if(!S){fresh();return}begin();if(S.done)endCard();else if(S.tut)teach();else if(X.stuck(S)){redT=0;say(STOP,1)}})},
+  hide(){tip=0;if(S&&S.done)S.told=1;save();$('cgSetOv').hidden=$('cgEndOv').hidden=$('cgWallSetOv').hidden=true},
+  stat(){const n=total();return n?`${n} stjerner`:''},
+  _s:()=>({V,fly,S,u,ox,oy,busy:ev.length+drive.length+fly.length}),
+};
+}
+</script>
+<script>
 // ---- ForgeWater: pour coloured water between tubes until each tube holds one colour (thread "Lag ForgeWater", 2026-12-18) ----
 // Rules: tap a tube, then tap where it should go. The top colour pours onto the same colour or into an empty tube,
 // as much as fits. Every round is generated and checked solvable by the solver below, which also gives the hint.
@@ -15602,6 +16029,7 @@ VIEWS['#forge-chain']='chain';HASH.chain='#forge-chain';
 VIEWS['#forge-pairs']='pairs';HASH.pairs='#forge-pairs';
 VIEWS['#forge-march']='march';HASH.march='#forge-march';
 VIEWS['#forge-frost']='frost';HASH.frost='#forge-frost';
+VIEWS['#forge-cargo']='cargo';HASH.cargo='#forge-cargo';
 VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
 let inApp=false;
@@ -15633,6 +16061,7 @@ function show(v){
   if(was=='pairs'&&v!='pairs')window.forgePairs?.hide();
   if(was=='march'&&v!='march')window.forgeMarch?.hide();
   if(was=='frost'&&v!='frost')window.forgeFrost?.hide();
+  if(was=='cargo'&&v!='cargo')window.forgeCargo?.hide();
   if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
   if(was=='blast'&&v!='blast')window.forgeBlast?.hide();
@@ -15662,6 +16091,7 @@ function show(v){
   if(v=='pairs')window.forgePairs?.show();
   if(v=='march')window.forgeMarch?.show();
   if(v=='frost')window.forgeFrost?.show();
+  if(v=='cargo')window.forgeCargo?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
   window.forgeHelp?.first(v);
@@ -15712,6 +16142,7 @@ function stats(){
   if($('stPairs'))$('stPairs').textContent=window.forgePairs?.stat()||'';
   if($('stMarch'))$('stMarch').textContent=window.forgeMarch?.stat()||'';
   if($('stFrost'))$('stFrost').textContent=window.forgeFrost?.stat()||'';
+  if($('stCargo'))$('stCargo').textContent=window.forgeCargo?.stat()||'';
   if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
   if($('stAssembly'))$('stAssembly').textContent=window.forgeAssembly?.stat()||'';
@@ -15722,7 +16153,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
