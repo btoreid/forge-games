@@ -1,0 +1,17 @@
+// ForgeQuiz og den felles listen over brukte spørsmål: viste spørsmål huskes på neste TV, tallspørsmål overtar når ordene er brukt opp, og varselet vises når det er lite igjen
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const sjekk=(ok,t)=>console.log(ok?'ok ':'ERR ',t);
+const side=async(w,h,mob,u,gammel)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,serviceWorkers:'block'});c.setDefaultTimeout(12000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));if(gammel)await p.addInitScript(g=>{if(!localStorage['forge.live.sett'])localStorage['forge.quiz.brukt']=JSON.stringify([g])},gammel);await p.goto('http://localhost:8123/live/'+u);return p};
+const G='Gammelt spørsmål fra før listen ble felles?',tv=await side(1280,720,false,'quiz-tv.html',G);await tv.waitForSelector('.kode');
+const m=await side(412,850,true,'quiz.html#'+await tv.locator('.kode').innerText());await m.fill('#navn','Anna');await m.click('.go');await m.waitForSelector('text=som ingen har fått ennå');await m.screenshot({path:D+'qb-m1.png',fullPage:true});
+await m.click('text=Start spillet');const sp=[];for(let i=0;i<3;i++){await m.waitForSelector('[data-n]');sp.push(await tv.evaluate(()=>q().id));await m.locator('[data-n="0"]').tap();await m.waitForSelector('.poe');await m.click('.nede .go')}
+await tv.waitForTimeout(400);const t2=await side(1280,720,false,'quiz-tv.html');await t2.waitForSelector('.kode');await t2.evaluate(()=>B.hent(9000));
+sjekk(await t2.evaluate(([s,g])=>s.every(B.har)&&B.har(g),[sp,G]),'neste TV kjenner spørsmålene og den gamle listen');
+sjekk(await t2.evaluate(()=>{for(let i=0;i<40;i++)if(trekk([],20).some(b=>B.har(b.id)))return false;return true}),'trekker bare ubrukte');
+sjekk(await t2.evaluate(()=>{G.opt.off=KATS.slice(1);const o=QBANK.filter(b=>b.c===KATS[0]).length+BANK.filter(b=>b.c===KATS[0]).length,n=nye();G.opt.off=[];return n<=o&&nye()>n}),'antallet følger kategoriene');
+// resten prøves bare lokalt, så andre tester ikke påvirkes: fra her sender TV 2 ikke noe til databasen
+const r=await t2.evaluate(()=>{N.patch=async()=>{throw Error('av')};const har0=B.har,alle=new Set;B.har=q=>alle.has(q)||har0(q);QBANK.forEach(b=>alle.add(b.q));const a=trekk([],10);QBANK.forEach(b=>B.merk(b.q));const w=nye();BANK.slice(4).forEach(b=>B.merk(b.q));vis();return{tall:a.length===10&&a.every(b=>!QBANK.some(x=>x.q===b.id)),w,igjen:nye(),t:document.querySelector('.lite')?.innerText}});
+sjekk(r.tall,'tallspørsmål overtar når ordspørsmålene er brukt opp');sjekk(/^Bare \d nye? spørsmål/.test(r.t),r.t);await t2.screenshot({path:D+'qb-tv.png'});
+const m2=await side(412,850,true,'quiz.html#'+await t2.locator('.kode').innerText());await m2.fill('#navn','Per');await m2.click('.go');await m2.waitForSelector('text=/^Bare \\d/');
+const u=await t2.evaluate(()=>{BANK.forEach(b=>B.merk(b.q));vis();send();const l=trekk([],10);return{n:l.length,ulike:new Set(l.map(b=>b.id)).size,ord:l.filter(b=>QBANK.some(x=>x.q===b.id)).length}});sjekk(u.n===10&&u.ulike===10&&u.ord>=6,'alt brukt: '+JSON.stringify(u));
+await m2.waitForSelector('text=Alle spørsmål med disse valgene er brukt');await m2.screenshot({path:D+'qb-m2.png',fullPage:true});await t2.screenshot({path:D+'qb-tv2.png'});await m2.click('text=Start spillet');await m2.waitForSelector('[data-n]');sjekk(true,'spillet går videre når alt er brukt');
+sjekk(!err.length,'feil '+err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,600));process.exit(1)})

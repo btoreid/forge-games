@@ -57,4 +57,4 @@ Ordspørsmålene ligger i `tools/quiz/sporsmal.txt` og `tabell.txt`. `python3 to
 
 ## Brukte spørsmål i live-spillene
 
-`live/brukt.js` holder en felles liste i databasen (`brukt/<id>`), så et spørsmål som er vist på én TV, ikke kommer igjen på en annen. Id-en er en hash av spørsmålsteksten. `.github/workflows/sporsmal.yml` teller hver dag og oppretter en sak på GitHub når mindre enn 15 prosent av en spørsmålsbank er ubrukt. Da er det på tide å lage nye spørsmål.
+`live/brukt.js` holder en felles liste i databasen (`brukt/<id>`), så et spørsmål som er vist på én TV, ikke kommer igjen på en annen. Id-en er en hash av spørsmålsteksten. `.github/workflows/sporsmal.yml` teller hver dag og oppretter en sak på GitHub når mindre enn 15 prosent av en spørsmålsbank er ubrukt. Da er det på tide å lage nye spørsmål. ForgeQuiz tar ubrukte tallspørsmål fra Forge0-100 når ordspørsmålene er brukt opp, og først når alt er brukt, kommer de eldste igjen.
