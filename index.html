@@ -1792,7 +1792,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
-    <button type="button" class="tile" data-go="cargo" data-v="1.152" data-kat="hjerne">
+    <button type="button" class="tile" data-go="cargo" data-v="1.164" data-kat="hjerne">
       <span class="pic cgpic" id="picCargo"></span>
       <span><h2>Forge<b>Cargo</b></h2><p>Kjør vognene ut av tomta i riktig rekkefølge.</p><span class="st" id="stCargo"></span></span>
     </button>
@@ -1833,7 +1833,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.163 · 26.12.2026 17:34</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.164 · 26.12.2026 17:44</p>
 
   <button type="button" class="omknapp" id="omBtn">Om Forge Games</button>
 </section>
@@ -13753,37 +13753,39 @@ window.forgeScratch={
 <script>
 // ---- ForgeCargo: the yard, making one that can be emptied (no drawing here, runs in node too) ----
 // Carts stand close together in a yard. A cart drives straight ahead, out of the yard, when nothing is in its way, and takes a place at the ramp.
-// The belt carries stacks, read from left to right. One stack is one full cart of that colour, so the belt is the list of which carts are needed, in order.
-// The stack in front goes into the cart of its colour as soon as one stands at the ramp, and that cart leaves.
+// The belt carries stacks, all alike but for the colour, read from left to right. A small cart takes one stack, a large one two.
+// The stack in front goes into the cart of its colour as soon as one stands at the ramp, the first to come first. A full cart leaves.
 // Carts of one colour are coupled together and share one place, so the places are counted in colours.
 const FGC=(()=>{
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const DIR=[[1,0],[0,1],[-1,0],[0,-1]],CAP=3; // ingots in a stack
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]];
 const LEVELS=[
-  {n:'Lett',w:6,h:7,cols:4,bays:3,posts:0,tarps:2,win:.8,work:150,wedge:200},
-  {n:'Middels',w:7,h:8,cols:6,bays:3,posts:1,tarps:3,win:.35,work:200,wedge:400},
-  {n:'Vanskelig',w:9,h:9,cols:7,bays:3,posts:2,tarps:5,win:.08,work:250,wedge:600,long:0},
-  {n:'Ekspert',w:10,h:10,cols:8,bays:3,posts:2,tarps:7,win:0,work:300,wedge:700,long:0},
+  {n:'Lett',w:6,h:7,cols:4,bays:3,tarps:2,win:.8,work:150,wedge:200},
+  {n:'Middels',w:7,h:8,cols:6,bays:3,tarps:3,win:.35,work:200,wedge:400},
+  {n:'Vanskelig',w:9,h:9,cols:7,bays:3,tarps:5,win:.08,work:250,wedge:600,long:0},
+  {n:'Ekspert',w:10,h:10,cols:8,bays:3,tarps:7,win:-.02,work:300,runs:24,wedge:700,long:0},
 ];
 // cells of a cart, the front first
 const cells=c=>Array.from({length:c.len},(_,i)=>[c.x-DIR[c.d][0]*i,c.y-DIR[c.d][1]*i]);
-// steps ahead before something is in the way; hit is the cart (or -1 for a post), 0 when it gets out
-function way(S,c){const g=new Map(S.posts.map(p=>[p[0]+','+p[1],-1]));for(const o of S.carts)if(o!=c)for(const q of cells(o))g.set(q+'',o.id);
+// steps ahead before something is in the way; hit is the cart, 0 when it gets out
+function way(S,c){const g=new Map();for(const o of S.carts)if(o!=c)for(const q of cells(o))g.set(q+'',o.id);
   let[x,y]=[c.x,c.y];for(let n=0;;n++){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)return{n,hit:0};const k=g.get(x+','+y);if(k!==undefined)return{n,hit:k}}}
-// c.by: the carts that stand in its way from the start; posts never do
+// c.by: the carts that stand in its way from the start
 const block=S=>{const g=new Map();for(const o of S.carts)for(const q of cells(o))g.set(q+'',o.id);for(const c of S.carts){const s=new Set();let x=c.x,y=c.y;for(;;){x+=DIR[c.d][0];y+=DIR[c.d][1];if(x<0||y<0||x>=S.w||y>=S.h)break;const k=g.get(x+','+y);if(k)s.add(k)}c.by=[...s]}return S};
 const free=(S,c)=>!S.carts.some(o=>c.by.includes(o.id));
-// S={w,h,posts,carts,q colours of the stacks on the belt,i how far,bays:[null|{k,w:[len of each cart]}]}
+// S={w,h,carts,q colours of the stacks on the belt,i how far,bays:[null|{k,w:[len of each cart],n stacks in the first of them}]}
 const left=S=>S.q.length-S.i;
 const room=(S,k)=>S.bays.some(b=>!b||b.k==k);
+// how many stacks a cart takes; in rounds saved before sizes counted (S.one) they all take one
+const cap=(S,len)=>S.one?1:len-1;
 // every stack in front that has a cart goes; ev gets what happened
-function flow(S,ev){for(;;){const k=S.q[S.i],b=S.bays.findIndex(b=>b&&b.k==k);if(k===undefined||b<0)return S;const w=S.bays[b].w.slice(1);S.i++;S.bays=S.bays.slice();S.bays[b]=w.length?{k,w}:null;if(ev){for(let n=0;n<CAP;n++)ev.push({t:'pour',b,k});ev.push({t:'off',b,k})}}}
+function flow(S,ev){for(;;){const k=S.q[S.i],b=S.bays.findIndex(b=>b&&b.k==k);if(k===undefined||b<0)return S;const{w,n=0}=S.bays[b],full=n+1==cap(S,w[0]);S.i++;S.bays=S.bays.slice();S.bays[b]=!full?{k,w,n:n+1}:w.length>1?{k,w:w.slice(1),n:0}:null;if(ev){ev.push({t:'pour',b,k});if(full)ev.push({t:'off',b,k})}}}
 // drive one cart out; null when it can not
 function send(S,id,ev){
   const c=S.carts.find(c=>c.id==id);if(!c||!free(S,c)||!room(S,c.k))return null;
   const T={...S,carts:S.carts.filter(o=>o!=c),bays:S.bays.slice()};let b=T.bays.findIndex(b=>b&&b.k==c.k);
-  if(b<0){b=T.bays.indexOf(null);T.bays[b]={k:c.k,w:[]}}
-  const o=T.bays[b];T.bays[b]={k:o.k,w:[...o.w,c.len]};ev&&ev.push({t:'dock',b,c});return flow(T,ev);
+  if(b<0){b=T.bays.indexOf(null);T.bays[b]={k:c.k,w:[],n:0}}
+  const o=T.bays[b];T.bays[b]={...o,w:[...o.w,c.len]};ev&&ev.push({t:'dock',b,c});return flow(T,ev);
 }
 // no place left, and the next stack has nowhere to go
 const stuck=S=>left(S)>0&&S.bays.every(Boolean);
@@ -13799,8 +13801,7 @@ function solve(S,limit=2500){
   const r=go(S);return r||(gave?undefined:null);
 }
 function yard(L,R){
-  const S={w:L.w,h:L.h,posts:[],carts:[]},occ=new Set(),K=(x,y)=>x+','+y;
-  for(let t=0;t<60&&S.posts.length<L.posts;t++){const x=1+R()*(L.w-2)|0,y=1+R()*(L.h-2)|0;if(S.posts.some(p=>Math.abs(p[0]-x)+Math.abs(p[1]-y)<3))continue;S.posts.push([x,y]);occ.add(K(x,y))}
+  const S={w:L.w,h:L.h,carts:[]},occ=new Set(),K=(x,y)=>x+','+y;
   // laid in the opposite order of driving out: each new cart has a clear way past those already there
   for(let id=1,miss=0;miss<2;){
     const o=[];for(let y=0;y<L.h;y++)for(let x=0;x<L.w;x++)for(let d=0;d<4;d++)for(const len of[2,3]){
@@ -13841,7 +13842,7 @@ function make(lv,seed,own){
       if(f.length&&(keep||(!full&&R()<(L.park??.9)))){
         const c=f[R()*f.length|0],docked=bays.map(b=>b.k);let k;
         if(docked.length&&R()<.2)k=docked[R()*docked.length|0];else{const o=use.map((n,k)=>[k,n+R()*2]).filter(([k])=>!docked.includes(k)).sort((a,b)=>a[1]-b[1]);k=o[0][0]}
-        use[k]++;col.set(c.id,k);C={...C,carts:C.carts.filter(o=>o!=c)};const b=bays.find(b=>b.k==k);if(b)b.n++;else bays.push({k,n:1});
+        use[k]++;col.set(c.id,k);C={...C,carts:C.carts.filter(o=>o!=c)};const b=bays.find(b=>b.k==k);if(b)b.n+=c.len-1;else bays.push({k,n:c.len-1});
       }else if(bays.length)pour(bays[R()*bays.length|0].k)
     }
     const S={...Y,carts:Y.carts.map(c=>({...c,k:col.get(c.id)})),q,i:0,bays:Array(L.bays).fill(null)};
@@ -13853,20 +13854,20 @@ function make(lv,seed,own){
 }
 // how often the thinking player gets through decides how hard a yard is
 const odds=(S,n,s)=>{let w=0;for(let r=0;r<n;r++)w+=play(S,rng(s+r*77),1)/n;return w};
-// trade colours between carts, or places on the belt, as long as there is still a way through, until the yard is as hard as the level asks for
+// trade colours between carts of one size, or places on the belt, as long as there is still a way through, until the yard is as hard as the level asks for
 function harden(S,R,L){
-  const goal=L.win??.5;let w=odds(S,12,1);
+  const goal=L.win??.5;let w=odds(S,L.runs||12,1);
   for(let t=0;t<(L.work||0)&&w>goal+.05;t++){
-    let T;if(R()<.6){const a=S.carts[R()*S.carts.length|0],b=S.carts[R()*S.carts.length|0];if(a.k==b.k)continue;T={...S,carts:S.carts.map(c=>c==a?{...c,k:b.k}:c==b?{...c,k:a.k}:c)}}
+    let T;if(R()<.6){const a=S.carts[R()*S.carts.length|0],b=S.carts[R()*S.carts.length|0];if(a.k==b.k||a.len!=b.len)continue;T={...S,carts:S.carts.map(c=>c==a?{...c,k:b.k}:c==b?{...c,k:a.k}:c)}}
     else{const a=R()*S.q.length|0,b=R()*S.q.length|0;if(S.q[a]==S.q[b])continue;const q=S.q.slice();[q[a],q[b]]=[q[b],q[a]];T={...S,q}}
-    const v=odds(T,12,1);if(v>w||v<goal-.15||!solve(T,400))continue;S=T;w=v;
+    const v=odds(T,L.runs||12,1);if(v>w||v<goal-.15||!solve(T,400))continue;S=T;w=v;
   }
   return{S,v:Math.abs(w-goal)};
 }
 // a player who thinks: finds the cart the front stack needs, counts what stands in its way, and takes the way that uses the fewest places, soon free again.
 // sees one stack ahead, not two; with chance 1-p it takes any cart
 function play(S,R,p){
-  let L=S.carts.slice(),i=S.i;const M=new Map(L.map(c=>[c.id,c])),gone=new Set(),B=new Map();for(const b of S.bays)if(b)B.set(b.k,b.w.length);
+  let L=S.carts.slice(),i=S.i;const M=new Map(L.map(c=>[c.id,c])),gone=new Set(),B=new Map();for(const b of S.bays)if(b)B.set(b.k,b.w.reduce((a,l)=>a+cap(S,l),-(b.n||0)));
   const out=c=>c.by.every(b=>gone.has(b)),sees=c=>!c.tarp||out(c);
   const need=(c,N)=>{for(const b of c.by)if(!gone.has(b)&&!N.has(b)){N.add(b);need(M.get(b),N)}return N};
   while(L.length){
@@ -13874,13 +13875,13 @@ function play(S,R,p){
     let c=null;
     if(R()<p){let bs=1e9;for(const t of L){if(t.k!=S.q[i]||!sees(t))continue;const N=need(t,new Set()),K=new Set();for(const b of N){const q=M.get(b);if(sees(q)&&q.k!=t.k&&!B.has(q.k))K.add(q.k)}
       let v=K.size*10+N.size*.3+R()*.2;for(const k of K){const n=S.q.indexOf(k,i);v+=n<0?5:Math.min(10,n-i)*.5}if(v<bs){bs=v;c=N.size?o.filter(q=>N.has(q.id)).sort((a,b)=>B.has(b.k)-B.has(a.k))[0]:t}}}
-    c=c||o[R()*o.length|0];L=L.filter(q=>q!=c);gone.add(c.id);B.set(c.k,(B.get(c.k)||0)+1);
+    c=c||o[R()*o.length|0];L=L.filter(q=>q!=c);gone.add(c.id);B.set(c.k,(B.get(c.k)||0)+cap(S,c.len));
     for(let n;(n=B.get(S.q[i]));i++)if(n==1)B.delete(S.q[i]);else B.set(S.q[i],n-1);
     if(i<S.q.length&&B.size==S.bays.length)return false;
   }
   return true;
 }
-return{chain,block,DIR,CAP,LEVELS,cells,way,free,room,left,flow,send,stuck,solve,make,play,rng};
+return{cap,chain,block,DIR,LEVELS,cells,way,free,room,left,flow,send,stuck,solve,make,play,rng};
 })();
 // ---- ForgeCargo: the view ----
 // Glue: window.forgeCargo {show,hide,stat}; keys forgecargo.v1 (round), .lvl, .done {level:{n,s stars}}, .skin, .yard; shared forgeduko.vib and forgegames.sound
@@ -13890,7 +13891,7 @@ const M=window.MOTION||{fast:120,base:200,slow:300};
 const calm=matchMedia('(prefers-reduced-motion: reduce)');
 const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
-window.forgeHelp?.add('cargo',['forgecargo.v1'],'Tøm tomta. Båndet viser hvilke vogner som trengs, fra venstre mot høyre.',['Trykk på en vogn, så kjører den dit pila peker. Veien må være fri.','Én stabel fyller én vogn i samme farge. Kommer vogna for tidlig, venter den på en av de tre plassene.']);
+window.forgeHelp?.add('cargo',['forgecargo.v1'],'Tøm tomta. Båndet viser hvilke vogner som trengs, fra venstre mot høyre.',['Trykk på en vogn, så kjører den dit pila peker. Veien må være fri.','En liten vogn tar én stabel, en stor tar to. Full vogn kjører av gårde.','Kommer vogna for tidlig, venter den på en av de tre plassene.']);
 const LVN=X.LEVELS.map(l=>l.n);
 // [metal, dark, light]
 const COL=[['#F0A818','#7d5300','#FFD069'],['#C9583C','#642717','#F08A6C'],['#5C93CC','#284a6c','#9CC8F2'],['#4FA986','#1f5340','#8CDDBD'],['#9B7CD0','#483473','#C9B1F5'],['#D9D5CA','#6d6a62','#FFFFFF'],['#D97BAE','#6e3456','#FFB4DA'],['#8A6A4E','#40301f','#C4A07E']];
@@ -13913,21 +13914,23 @@ const pickOf=(L,k)=>{const i=+ls.get(k,0)||0;return L[i]&&L[i].s<=total()?i:0};
 const skin=()=>pickOf(SKIN,'forgecargo.skin'),yardN=()=>pickOf(YARD,'forgecargo.yard');
 const getLv=()=>Math.max(0,Math.min(3,+ls.get('forgecargo.lvl',1)||0));
 const save=()=>{if(S)ls.set('forgecargo.v1',JSON.stringify(S))};
-function load(){const s=obj('forgecargo.v1',null);return s&&Array.isArray(s.carts)&&Array.isArray(s.q)&&Array.isArray(s.hist)&&Array.isArray(s.bays)&&s.v==2&&s.start&&LVN[s.lv]?s:null}
-const FIRST={w:4,h:4,cols:3,bays:3,posts:0,tarps:0,win:1,tries:6};
+function load(){const s=obj('forgecargo.v1',null);return s&&Array.isArray(s.carts)&&Array.isArray(s.q)&&Array.isArray(s.hist)&&Array.isArray(s.bays)&&s.v>1&&s.start&&LVN[s.lv]?newer(s):null}
+// a round from before large carts took two stacks is played to its end by the rule it was made for
+function newer(s){if(s.v==2){s.one=1;s.v=3}delete s.posts;return s}
+const FIRST={w:4,h:4,cols:3,bays:3,tarps:0,win:1,tries:6};
 function fresh(lv){
   if(lv==null)lv=getLv();const first=!solved()&&!ls.get('forgecargo.v1');if(first)lv=0;
-  const g=first?X.make(0,4,FIRST):X.make(lv,Math.random()*1e9|0);
-  S={...g,v:2,lv,hist:[],help:0,done:false,tut:first?1:0,n0:g.carts.length};S.start={carts:g.carts,bays:g.bays};
+  const g=first?X.make(0,60,FIRST):X.make(lv,Math.random()*1e9|0);
+  S={...g,v:3,lv,hist:[],help:0,done:false,tut:first?1:0,n0:g.carts.length};S.start={carts:g.carts,bays:g.bays};
   begin();save();if(first)teach();else say(hide()&&!ls.get('forgecargo.tarp')?(ls.set('forgecargo.tarp',1),'Presenningen går av når vogna får fri vei.'):'');
 }
 // the first yard points out three carts, then the player goes on alone
 function teach(){
   if(!S||!S.tut||S.done)return;const r=X.solve(S);if(S.tut>3||!r||!r.length){S.tut=0;tip=0;save();return}
-  tip=r[0];const k=S.carts.find(c=>c.id==tip).k;
-  say([,`Den ${CN[S.q[S.i]]} stabelen er først i køen. Trykk på den ${CN[k]} vogna.`,k==S.q[S.i]?`Én stabel fyller én vogn. Neste i køen er ${CN[k]}.`:`Den ${CN[S.q[S.i]]} stabelen er neste, men denne vogna står i veien. La den vente her.`,'Tre plasser å vente på, og samme farge deler plass. Resten klarer du selv.'][S.tut],1);wake();
+  tip=r[0];const c=S.carts.find(c=>c.id==tip),k=c.k,big=c.len==3;
+  say([,`Den ${CN[S.q[S.i]]} stabelen er først i køen. Trykk på den ${big?'store':'lille'} ${CN[k]} vogna.`,k==S.q[S.i]?big?`En stor vogn tar to stabler. Kjør ut denne også.`:'En liten vogn tar bare én stabel. Kjør ut denne.':`Den ${CN[S.q[S.i]]} stabelen er neste, men denne vogna står i veien. La den vente her.`,'Tre plasser å vente på, og samme farge deler plass. Resten klarer du selv.'][S.tut],1);wake();
 }
-const snap=()=>{V={i:S.i,x:S.i,p:0,bays:S.bays.map(b=>b&&{k:b.k,n:0,w:b.w.slice()})};ev=[];drive=[];fly=[]};
+const snap=()=>{V={i:S.i,x:S.i,bays:S.bays.map(b=>b&&{k:b.k,n:b.n||0,w:b.w.slice()})};ev=[];drive=[];fly=[]};
 // how many of the blocked carts hide their colour: 0 none, 1 some, 2 all. A colour once seen stays seen
 const hide=()=>Math.max(0,Math.min(2,+ls.get('forgecargo.hide',1)||0));
 function cover(){const m=hide(),seen=S.seen=S.seen||[];for(const c of S.carts)if(X.free(S,c)&&!seen.includes(c.id))seen.push(c.id);shown=new Map(S.carts.map(c=>[c.id,m&&(m==2||c.tarp)&&!seen.includes(c.id)?0:-1e9]))}
@@ -13935,7 +13938,7 @@ function begin(){snap();tip=0;bump=null;redT=0;cover();$('cgEndOv').hidden=$('cg
 const BELT=54,RAMP=60,GAP=7;
 function resize(){
   const r=cv.getBoundingClientRect();if(!r.width||!S)return;W=r.width;H=r.height;P=Math.min(devicePixelRatio||1,3);cv.width=W*P|0;cv.height=H*P|0;
-  const top=BELT+RAMP+GAP*2+4;u=Math.min((W-28)/S.w,(H-top-14)/S.h,54);ox=(W-u*S.w)/2;oy=top+(H-top-14-u*S.h)/2+4;pitch=Math.max(36,Math.min(46,W/9.5));
+  const top=BELT+RAMP+GAP*2+4;u=Math.min((W-28)/S.w,(H-top-14)/S.h,54);ox=(W-u*S.w)/2;oy=top+(H-top-14-u*S.h)/2+4;pitch=Math.max(28,Math.min(38,W/12.5));
 }
 function say(t,stay){const m=$('cgMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),4200)}
 function hud(){$('cgLvl').textContent=S.tut?'Første tomt':LVN[S.lv];$('cgN').textContent=S.carts.length;$('cgUndo').disabled=$('cgRe').disabled=!S.hist.length||S.done;$('cgHint').disabled=S.done;$('cgUndo').classList.toggle('now',!S.done&&X.stuck(S))}
@@ -13977,6 +13980,7 @@ const MARK=[g=>{g.arc(0,0,.13,0,TAU)},g=>{g.rect(-.13,-.13,.26,.26)},g=>{g.moveT
 // an ingot, centre 0,0, height 1
 function ingot(g,k,mark=1){const c=COL[k];g.fillStyle=c[1];g.beginPath();g.roundRect(-.72,-.38,1.44,.9,.16);g.fill();g.fillStyle=c[0];g.beginPath();g.roundRect(-.72,-.46,1.44,.84,.16);g.fill();g.fillStyle=c[2];g.beginPath();g.roundRect(-.52,-.34,1.04,.5,.1);g.fill();if(!mark)return;g.save();g.translate(0,-.09);g.scale(1.25,1.25);g.fillStyle=c[1];g.beginPath();MARK[k](g);g.fill();g.restore()}
 // a cart seen from above, driving to the right, the middle of its front cell in 0,0; one cell is 1. a: which way it is turned, for the shadow
+const slot=(len,n,i)=>-len+.71+(len-.78)*(i+.5)/n;
 function cart(g,len,k,sk,a,opt={}){
   const x0=-len+.58,L=len-.16,c=COL[k],r=sk==3?.36:.13;
   g.save();g.translate(Math.sin(a)*.1,Math.cos(a)*.1);g.fillStyle='#00000066';g.beginPath();g.roundRect(x0-.03,-.4,L+.06,.82,r);g.fill();g.restore();
@@ -13990,8 +13994,10 @@ function cart(g,len,k,sk,a,opt={}){
     if(sk==2){g.strokeStyle=c[0];g.lineWidth=.035;for(let y=-.15;y<.2;y+=.1){g.beginPath();g.moveTo(bx+.04,y);g.lineTo(bx+bw-.04,y);g.stroke()}}
     if(sk==4){g.strokeStyle=c[2];g.lineWidth=.05;g.beginPath();g.moveTo(bx,-.25);g.lineTo(bx+bw,.25);g.moveTo(bx,.25);g.lineTo(bx+bw,-.25);g.stroke()}
     if(sk==5){g.save();g.beginPath();g.roundRect(bx,-.25,bw,.5,.07);g.clip();g.strokeStyle='#F9A800';g.lineWidth=.09;for(let x=bx-.5;x<bx+bw+.3;x+=.26){g.beginPath();g.moveTo(x,.3);g.lineTo(x+.5,-.3);g.stroke()}g.restore();g.fillStyle=c[1];g.beginPath();g.roundRect(bx+.09,-.17,bw-.18,.34,.05);g.fill()}}
-  if(!opt.bare){g.save();g.translate(bx+bw/2,0);g.rotate(-a);g.scale(1.1,1.1);g.fillStyle=c[2];g.beginPath();MARK[k](g);g.fill();g.restore()}
-  if(opt.fill!=null){const n=opt.cap,w=(bw-.08)/n;for(let i=0;i<opt.fill;i++){g.fillStyle=c[2];g.beginPath();g.roundRect(bx+.04+i*w+.015,-.19,w-.03,.38,.04);g.fill()}}
+  // one room for each stack it takes, with the mark in it; the first one in lies at the back
+  const n=opt.rooms||len-1,w=bw/n;for(let i=0;i<n;i++){const x=slot(len,n,i),on=i<(opt.fill||0);if(i){g.fillStyle=c[0];g.fillRect(x-w/2-.05,-.27,.1,.54)}
+    if(on){g.fillStyle=c[2];for(let j=0;j<3;j++){g.beginPath();g.roundRect(x-w/2+.09+j*(w-.18)/3,-.19,(w-.18)/3-.03,.38,.04);g.fill()}}
+    else{g.save();g.translate(x,0);g.rotate(-a);g.scale(1.1,1.1);g.fillStyle=c[2];g.beginPath();MARK[k](g);g.fill();g.restore()}}
   // the arrow in front
   g.strokeStyle=c[1];g.lineWidth=.1;g.lineCap=g.lineJoin='round';g.beginPath();g.moveTo(.1,-.17);g.lineTo(.27,0);g.lineTo(.1,.17);g.stroke();
   if(opt.hi){g.strokeStyle='#fff';g.lineWidth=.09;g.beginPath();g.roundRect(x0-.04,-.42,L+.08,.84,r+.04);g.stroke()}
@@ -14005,30 +14011,31 @@ function ground(g,i,x,y,w,h,s){const c=YARD[i].c;g.save();g.beginPath();g.roundR
   g.restore();g.strokeStyle=c[2];g.lineWidth=2;g.beginPath();g.roundRect(x,y,w,h,s*.28);g.stroke()}
 const ease=f=>1-(1-Math.max(0,Math.min(1,f)))**3,mix=(a,b,t)=>a+(b-a)*t;
 const bayX=b=>{const n=S.bays.length,w=(W-20)/n;return[10+b*w+4,w-8]};
-// how the wagons at a place share the room: [x of front cell, scale] for each
-function train(b,B){const[x,w]=bayX(b),n=B.w.reduce((a,l)=>a+l,0),s=Math.min(40,(w-14)/n);let X0=x+(w+n*s)/2;return B.w.map(l=>{const q=[X0-s/2,s,l];X0-=l*s;return q})}
+// how the wagons at a place share the room: [x of front cell, scale, length, y] for each. More than one stand in two rows, so they stay big enough to read
+function train(b,B){const[x,w]=bayX(b),R=[0,0],row=B.w.map(l=>{const r=B.w.length>1&&R[1]<R[0]?1:0;R[r]+=l;return r}),two=R[1]>0,s=Math.min(two?27:40,(w-14)/Math.max(...R)),X0=R.map(n=>x+(w+n*s)/2);
+  return B.w.map((l,i)=>{const r=row[i],q=[X0[r]-s/2,s,l,BELT+GAP+RAMP/2+(two?(r-.5)*RAMP*.46:0)];X0[r]-=l*s;return q})}
 // everything that stands still is one picture; only what moves is drawn again
 let still=null,stillK='';
 let bg=null,bgK='';
-function back(){const k=[W,H,P,yardN(),S.w,S.h,S.posts].join();if(k==bgK)return;bgK=k;bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');g.scale(P,P);
+function back(){const k=[W,H,P,yardN(),S.w,S.h].join();if(k==bgK)return;bgK=k;bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const g=bg.getContext('2d');g.scale(P,P);
   g.fillStyle='#1b1b1b';g.beginPath();g.roundRect(6,2,W-12,BELT-3,10);g.fill();
-  ground(g,yardN(),ox-7,oy-7,u*S.w+14,u*S.h+14,u);
-  for(const[x,y]of S.posts){g.save();g.translate(ox+(x+.5)*u,oy+(y+.5)*u);g.scale(u,u);g.fillStyle='#00000066';g.beginPath();g.arc(0,.1,.4,0,TAU);g.fill();g.fillStyle='#55585c';g.beginPath();g.arc(0,0,.38,0,TAU);g.fill();g.fillStyle='#74787d';g.beginPath();g.arc(0,-.04,.3,0,TAU);g.fill();g.fillStyle='#2b2d30';g.beginPath();g.arc(0,-.04,.12,0,TAU);g.fill();g.restore()}}
+  ground(g,yardN(),ox-7,oy-7,u*S.w+14,u*S.h+14,u);}
 // the belt is one line, read like a text: stack j from the front, and ingot i in it, the bottom one first
 const onBelt=(j,i=1)=>[14+pitch/2+j*pitch,BELT/2+1+(1-i)*(BELT-14)/3];
 function step(now){
   // events in order, each when the one before has got far enough
-  for(let guard=0;ev.length&&guard<9;guard++){const e=ev[0],busy=ev.length>26?22:46;
+  for(let guard=0;ev.length&&guard<9;guard++){const e=ev[0],busy=46/rush();
     if(e.t=='dock'){const d=drive.find(d=>d.c.id==e.c.id);if(d&&d.e<1)return;const B=V.bays[e.b];if(B&&B.k!=e.c.k)return;drive=drive.filter(q=>q!=d);
       V.bays[e.b]=B?{...B,w:[...B.w,e.c.len]}:{k:e.c.k,n:0,w:[e.c.len]};snd.dock();buzz(10);last=now}
-    else if(e.t=='pour'){if(now-last<busy||V.i-V.x>.5)return;last=now;const[x,y]=onBelt(V.i-V.x,2-V.p);fly.push({k:e.k,b:e.b,x,y,t:now});if(++V.p==X.CAP){V.p=0;V.i++}}
-    else{const B=V.bays[e.b];if(fly.some(f=>f.b==e.b))return;if(!B.off){B.off=now;snd.off();buzz(12)}if(now-B.off<M.slow)return;V.bays[e.b]=B.w.length>1?{k:B.k,n:0,w:B.w.slice(1)}:null}
+    else if(e.t=='pour'){if(now-last<busy||V.i-V.x>.5)return;last=now;const[x,y]=onBelt(V.i-V.x);fly.push({k:e.k,b:e.b,x,y,t:now});V.i++}
+    else{const B=V.bays[e.b];if(fly.some(f=>f.b==e.b))return;if(!B.off){B.off=now;snd.off();buzz(12)}if(now-B.off<M.slow/rush())return;V.bays[e.b]=B.w.length>1?{k:B.k,n:0,w:B.w.slice(1)}:null}
     ev.shift();if(!ev.length)setTimeout(()=>{if(!ev.length&&!drive.length)calmDown()},fly.length?M.base:0)}
 }
-function one(g,c,now,dx){const t=shown.get(c.id),f=t?Math.max(0,Math.min(1,(now-t)/M.slow)):0,a=c.d*TAU/4;g.save();g.translate(ox+(c.x+.5+X.DIR[c.d][0]*dx)*u,oy+(c.y+.5+X.DIR[c.d][1]*dx)*u);g.rotate(a);g.scale(u,u);if(f>0)cart(g,c.len,c.k,skin(),a,{hi:tip==c.id});if(f<1)tarp(g,c.len,1-f);g.restore()}
-const DR=520;
+function one(g,c,now,dx){const t=shown.get(c.id),f=t?Math.max(0,Math.min(1,(now-t)/M.slow)):0,a=c.d*TAU/4;g.save();g.translate(ox+(c.x+.5+X.DIR[c.d][0]*dx)*u,oy+(c.y+.5+X.DIR[c.d][1]*dx)*u);g.rotate(a);g.scale(u,u);if(f>0)cart(g,c.len,c.k,skin(),a,{hi:tip==c.id,rooms:X.cap(S,c.len)});if(f<1)tarp(g,c.len,1-f);g.restore()}
+// a player who taps faster than the carts drive is not made to wait: with several on the way everything goes quicker
+const rush=()=>drive.length>2?Math.min(6,drive.length/1.5):1,DR=520;
 // a cart on its way: straight out of the yard, round the corner and up to its place
-function route(d){const c=d.c,[dx,dy]=X.DIR[c.d],x=ox+(c.x+.5)*u,y=oy+(c.y+.5)*u,B=V.bays[d.b]&&V.bays[d.b].k==c.k?{w:[...V.bays[d.b].w,c.len]}:{w:[c.len]},T=train(d.b,B).pop(),ty=BELT+GAP+RAMP/2,m=u*.75;
+function route(d){const c=d.c,[dx,dy]=X.DIR[c.d],x=ox+(c.x+.5)*u,y=oy+(c.y+.5)*u,B=V.bays[d.b]&&V.bays[d.b].k==c.k?{w:[...V.bays[d.b].w,c.len]}:{w:[c.len]},T=train(d.b,B).pop(),ty=T[3],m=u*.75;
   const L=ox-m,R=ox+u*S.w+m,Q=oy-m,D=oy+u*S.h+m,p=[[x,y]];
   if(c.d==0)p.push([Math.min(W-u*.42,R),y],[Math.min(W-u*.42,R),Q]);if(c.d==2)p.push([Math.max(u*.42,L),y],[Math.max(u*.42,L),Q]);if(c.d==3)p.push([x,Q]);
   if(c.d==1){const e=x>W/2?Math.min(W-u*.42,R):Math.max(u*.42,L);p.push([x,Math.min(H-u*.45,D)],[e,Math.min(H-u*.45,D)],[e,Q])}
@@ -14046,24 +14053,24 @@ function draw(now){
   V.x+=Math.min(V.i-V.x,Math.max(.04,(V.i-V.x)*.3));if(V.i-V.x<.01)V.x=V.i;else more=true;
   const ih=Math.min((BELT-14)/3,(pitch-8)/1.44);
   g.save();g.beginPath();g.roundRect(6,2,W-12,BELT-3,10);g.clip();
-  for(let j=V.i;j<S.q.length&&onBelt(j-V.x)[0]<W+pitch;j++)for(let i=0;i<X.CAP-(j==V.i?V.p:0);i++){const[x,y]=onBelt(j-V.x,i);g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,S.q[j],i==1);g.restore()}
+  for(let j=V.i;j<S.q.length&&onBelt(j-V.x)[0]<W+pitch;j++)for(let i=0;i<3;i++){const[x,y]=onBelt(j-V.x,i);g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,S.q[j],i==1);g.restore()}
   g.restore();
   if(V.i<S.q.length&&!S.done){g.strokeStyle='#F5F5F2';g.lineWidth=1.5;g.beginPath();g.roundRect(14.5,5,pitch-1,BELT-9,7);g.stroke()}
   // the places
   const red=redT?1-(now-redT)/900:0;if(red>0)more=true;
   for(let b=0;b<S.bays.length;b++){const[x,w]=bayX(b),B=V.bays[b];g.fillStyle='#161616';g.beginPath();g.roundRect(x,ry,w,RAMP,12);g.fill();g.strokeStyle=red>0?`rgba(224,90,60,${red})`:B?'#3a3a3a':'#2c2c2c';g.lineWidth=red>0?2.5:1.5;g.stroke();
     g.strokeStyle='#2c2c2c';g.lineWidth=2;g.beginPath();g.moveTo(x+8,ry+RAMP/2-9);g.lineTo(x+w-8,ry+RAMP/2-9);g.moveTo(x+8,ry+RAMP/2+9);g.lineTo(x+w-8,ry+RAMP/2+9);g.stroke();if(!B)continue;
-    const f=B.off?ease((now-B.off)/M.slow):0;if(f<1&&B.off)more=true;const T=train(b,B),T2=B.off?train(b,{w:B.w.slice(1)}):0;
-    T.forEach(([X0,s,l],i)=>{if(T2&&i){X0=mix(X0,T2[i-1][0],f);s=mix(s,T2[i-1][1],f)}g.save();g.globalAlpha=i?1:1-f;g.translate(X0+(i?0:f*36),ry+RAMP/2);g.scale(s,s);if(i&&!(T2&&i==1)){g.fillStyle='#777';g.fillRect(.4,-.05,.26,.1)}cart(g,l,B.k,sk,0,i||!B.n?{}:{bare:1,fill:B.n,cap:X.CAP});g.restore()})}
+    const f=B.off?ease((now-B.off)*rush()/M.slow):0;if(f<1&&B.off)more=true;const T=train(b,B),T2=B.off?train(b,{w:B.w.slice(1)}):0;
+    T.forEach(([X0,s,l,y],i)=>{if(T2&&i){const q=T2[i-1];X0=mix(X0,q[0],f);s=mix(s,q[1],f);y=mix(y,q[3],f)}g.save();g.globalAlpha=i?1:1-f;g.translate(X0+(i?0:f*36),y);g.scale(s,s);cart(g,l,B.k,sk,0,{rooms:X.cap(S,l),fill:i?0:B.n});g.restore()})}
   // the carts in the yard
   for(const c of mv){const f=bump&&bump.id==c.id?(now-bump.t)/M.base:1;more=true;if(f>=1&&bump&&bump.id==c.id)bump=null;one(g,c,now,f<1?Math.sin(f*Math.PI)*(bump.n?.28:.07):0)}
   for(const d of drive){
     // it waits beside the yard while its place is still being emptied
     const B=V.bays[d.b],wait=B&&B.k!=d.c.k||drive.slice(0,drive.indexOf(d)).some(o=>o.b==d.b&&o.c.k!=d.c.k);
-    d.e=Math.min(Math.max(d.e,wait?.55:1),d.e+Math.min(50,now-d.t)/DR);d.t=now;const e=d.e,f=e<.5?2*e*e:1-(2-2*e)**2/2,r=route(d),[x,y,a]=along(r.p,f);more=true;g.save();g.translate(x,mix(y,y-5,f));const k=Math.max(0,(f-.8)/.2);let q=a;if(k>0){q=Math.atan2(Math.sin(a),Math.cos(a))*(1-k)}g.rotate(f==0?d.c.d*TAU/4:q);const s=mix(u,r.s,f);g.scale(s,s);cart(g,d.c.len,d.c.k,sk,q);g.restore()}
+    d.e=Math.min(Math.max(d.e,wait?.72:1),d.e+Math.min(50,now-d.t)/DR*rush());d.t=now;const e=d.e,f=e<.5?2*e*e:1-(2-2*e)**2/2,r=route(d),[x,y,a]=along(r.p,f);more=true;g.save();g.translate(x,mix(y,y-5,f));const k=Math.max(0,(f-.8)/.2);let q=a;if(k>0){q=Math.atan2(Math.sin(a),Math.cos(a))*(1-k)}g.rotate(f==0?d.c.d*TAU/4:q);const s=mix(u,r.s,f);g.scale(s,s);cart(g,d.c.len,d.c.k,sk,q,{rooms:X.cap(S,d.c.len)});g.restore()}
   // ingots in the air
-  fly=fly.filter(q=>{const f=(now-q.t)/M.base;if(f>=1){const B=V.bays[q.b];if(B){B.n++;snd.drop(B.n*2)}return false}return true});
-  for(const q of fly){const f=(now-q.t)/M.base,B=V.bays[q.b];if(!B)continue;const[X0,s,l]=train(q.b,B)[0],e=ease(f),x=mix(q.x,X0-s*(l-1)/2,e),y=mix(q.y,ry+RAMP/2,e)-Math.sin(f*Math.PI)*10;g.save();g.translate(x,y);g.scale(ih,ih);ingot(g,q.k);g.restore()}
+  fly=fly.filter(q=>{const f=(now-q.t)/M.base*rush();if(f>=1){const B=V.bays[q.b];if(B){B.n++;snd.drop(B.n*3)}return false}return true});
+  for(const q of fly){const f=(now-q.t)/M.base*rush(),B=V.bays[q.b];if(!B)continue;const[X0,s,l,Y]=train(q.b,B)[0],e=ease(f),r=X.cap(S,l),x=mix(q.x,X0+s*slot(l,r,Math.min(r-1,B.n+fly.filter(o=>o.b==q.b).indexOf(q))),e),y=mix(q.y,Y,e)-Math.sin(f*Math.PI)*10;const z=mix(1,.62,e);for(const i of[0,1,2]){g.save();g.translate(x,y+(1-i)*(BELT-14)/3*z);g.scale(ih*z,ih*z);ingot(g,q.k,i==1);g.restore()}}
   if(more||ev.length||drive.length||fly.length)wake();
 }
 function wake(){if(!raf)raf=requestAnimationFrame(draw)}
