@@ -1,0 +1,22 @@
+// Forge0-100 på TV: velg bort alle kategorier med ett trykk, og spill uten tid
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
+const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,serviceWorkers:'block'});c.setDefaultTimeout(8000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('http://localhost:8123/live/'+u);return p};
+const tv=await side(1280,720,false,'tv.html');await tv.waitForSelector('.kode');const kode=await tv.locator('.kode').innerText();const M=[];
+for(const[n,w]of[['Bjørn',360],['Ida',412]]){const p=await side(w,w===360?640:850,true,'#'+kode);await p.fill('#navn',n);await p.click('.go');await p.waitForSelector('text=Du er med');M.push(p)}const[m,i]=M;
+// ett trykk velger bort alt: ikke mulig å starte, og alle ser hvorfor
+await m.waitForSelector('[data-k=start]');await m.click('summary');await m.click('text=Velg bort alle');await m.waitForSelector('text=Velg minst én kategori');krev('start er sperret på mobilen',await m.locator('[data-k=start]').isDisabled());
+await tv.waitForSelector('text=Velg minst én kategori for å starte');krev('start er sperret på TV-en',await tv.locator('#kn .pri').isDisabled());await i.waitForSelector('text=Ingen kategorier valgt');krev('ingen kryss igjen',await m.locator('.ks [aria-pressed=true]').count()===0);await m.locator('text=Velg bort alle').scrollIntoViewIfNeeded();await m.screenshot({path:D+'fr-ingen.png'});await tv.screenshot({path:D+'fr-tv-ingen.png'});
+await m.click('.ks >> text="Dyr"');await tv.waitForFunction(()=>G.opt.off.length===KATS.length-1);
+// uten tid: får plass på én linje, og TV-en viser verken klokke eller strek
+await m.click('.seg >> text="Av"');await tv.waitForFunction(()=>G.opt.t===0);const br=await m.evaluate(()=>[document.querySelector('#m').scrollWidth<=document.querySelector('#m').clientWidth,Math.max(...[...document.querySelectorAll('.mrad')].map(e=>e.offsetHeight))]);krev('valgene får plass '+br,br[0]&&br[1]<80);await m.evaluate(()=>document.querySelector('#m').scrollTop=250);await m.screenshot({path:D+'fr-valg.png'});
+await tv.click('#kn [data-k=inn]');await tv.screenshot({path:D+'fr-tv-valg.png'});await tv.click('[data-lukk]');
+await m.click('[data-k=start]');await i.waitForSelector('.keys');krev('ingen klokke',await tv.locator('#ur,.bar').count()===0&&await i.locator('.ur').count()===0);krev('bare Dyr',await tv.evaluate(()=>G.qs.length===10&&G.qs.every(q=>q.c==='Dyr')));await tv.screenshot({path:D+'fr-tv.png'});await i.screenshot({path:D+'fr-spm.png'});
+await tv.evaluate(()=>{const t=N.tid;N.skyv=0;N.tid=()=>t()+N.skyv;for(const u in P)P[u].t+=1e5;N.skyv=9e4});await tv.waitForTimeout(1500);krev('venter fortsatt etter 90 sekunder',await tv.evaluate(()=>G.ph==='ask'));await tv.evaluate(()=>{N.skyv=0;for(const u in P)P[u].t-=1e5});
+// pause, omstart av TV-en og fortsett
+await m.click('#hb');await m.waitForSelector('h1:has-text("Pause")');await tv.waitForTimeout(300);await tv.reload();await tv.waitForFunction(()=>G?.ph==='ask'&&!!G.pause);await m.waitForTimeout(400);await m.click('.go:has-text("Fortsett")');await m.waitForSelector('.keys');
+for(const p of M){await p.tap('[data-n="7"]');await p.tap('[data-n=ok]')}await tv.waitForSelector('.fas');krev('alle svarte, så svaret kom',true);
+// velger bort alt midt i runden: spørsmålene som alt er trukket, spilles ferdig
+const for0=await tv.evaluate(()=>G.qs.map(q=>q.q).join());await tv.evaluate(()=>kommando('opt',JSON.stringify({...G.opt,t:30,off:KATS})));krev('runden fortsetter',await tv.evaluate(()=>G.qs.map(q=>q.q).join())===for0);
+await tv.evaluate(()=>neste());await i.waitForSelector('.keys');krev('klokka er tilbake',await tv.locator('#ur').count()===1&&await i.locator('.ur').count()===1);
+await tv.evaluate(()=>kommando('slutt'));await m.waitForSelector('text=Velg kategorier');await m.click('text=Velg kategorier');await m.waitForSelector('summary');if(!await m.locator('text=Velg alle').isVisible())await m.click('summary');await m.click('text=Velg alle');await tv.waitForFunction(()=>G.opt.off.length===0);krev('kan starte igjen',await m.locator('[data-k=start]').isEnabled());
+if(err.length)throw Error(err.join());await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
