@@ -1,11 +1,11 @@
-// Tester ForgeMarch: hjelpekort, styring med finger, smia, at veien overlever omlasting, sluttkort, kjøp og forsiden
+// Tester ForgeMarch: start, hint, dagens vei, styring med finger, smia, at veien overlever omlasting, sluttkort, kjøp og forsiden
 const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
 const U=process.env.URL||'http://localhost:8123/',c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});c.setDefaultTimeout(9000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));p.on('console',m=>{if(m.type()=='error'&&!/ERR_|404/.test(m.text()))err.push(m.text())});
 const S=f=>p.evaluate(`(()=>{const D=forgeMarch._dev,S=D.S;return ${f}})()`);
-await p.goto(U+'#forge-march');await p.waitForSelector('#hjelpSetOv:not([hidden])');krev('hjelpekortet vises første gang',true);await p.click('#hjelpOk');
+await p.goto(U+'#forge-march');await p.waitForTimeout(400);krev('rett på veien uten kort først',await p.locator('#hjelpSetOv').isHidden());
 krev('står stille til man drar',await S('D.state')==='klar');await p.waitForTimeout(300);await p.screenshot({path:D+'march-1.png'});
 await p.mouse.move(180,500);await p.mouse.down();await p.mouse.move(260,500,{steps:4});await p.waitForTimeout(900);
-krev('følget går og følger fingeren',await S('D.state==="gaar"&&S.z>1&&S.x>1'));await p.mouse.up();
+krev('følget går og følger fingeren',await S('D.state==="gaar"&&S.z>1&&S.x>1'));await p.mouse.up();krev('første hint kommer',await p.waitForSelector('#mrTip.on').then(()=>true));
 await p.click('#mrSetBtn');const z=await S('S.z');await p.waitForTimeout(400);krev('innstillinger stopper marsjen',await S('S.z')===z);krev('lyd og hjelp finnes i innstillingene',await p.locator('#mrSetOv [data-lyd]').count()==1);await p.click('#mrSetDone');
 // fram til smia
 await S('(S.n=30,S.foes=[],S.q=[],S.items=[],S.z=S.end-1,1)');await p.waitForSelector('#mrForge:not([hidden])');await p.waitForTimeout(500);await p.screenshot({path:D+'march-2.png'});
@@ -22,5 +22,14 @@ const m=+await p.innerText('#mrBank');await p.click('#mrUps [data-u=kraft]');kre
 await p.click('#mrGo');krev('neste vei',await S('S.road')===2);await S('(S.n=1,S.x)');
 await p.mouse.move(180,500);await p.mouse.down();await p.mouse.move(182,500);await p.mouse.up();await S('(MRC.step(S,.01),S.foes.push({t:"klump",x:S.x,z:S.z+.5,hp:99,max:99,sh:0,r:1,v:1,off:0,ph:0,fl:0,arm:0}),1)');
 await p.waitForSelector('#mrEndOv:not([hidden])');krev('tap gir nytt forsøk på samme vei',/Prøv igjen/.test(await p.innerText('#mrGo'))&&/Vei 2/.test(await p.innerText('#mrEndText')));
-await p.click('#mrEndOv [data-home]');await p.waitForSelector('#hub',{state:'visible'});krev('forsiden viser vardene',/1 varde tent/.test(await p.innerText('#stMarch')));
-if(err.length)throw Error(err.join('|'));await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)});
+await p.evaluate(()=>{const P=forgeMarch._dev.P;P.lit=2;P.road=3});await p.click('#mrGo');await p.click('#mrDay');krev('dagens vei starter',await S('S.sd>0&&S.road===10')&&/Dagens vei/.test(await p.innerText('#mrMsg')));
+await p.mouse.move(180,500);await p.mouse.down();await p.mouse.move(182,500);await p.mouse.up();await S('(S.leg=3,S.q=[],S.foes=[],S.items=[],S.phase="smie",MRC.forge(S,"folk"),S.z=S.end-.1,MRC.step(S,.05),S.boss.hp=0,1)');
+await p.waitForSelector('#mrEndOv:not([hidden])');krev('rekka teller',/1 dag på rad/.test(await p.innerText('#mrEndText')));await p.click('#mrGo');krev('tilbake på egen vei',await S('!S.sd&&S.road===3'));
+await p.click('#mr [data-home]');await p.waitForSelector('#hub',{state:'visible'});krev('forsiden viser vardene',/2 varder tent/.test(await p.innerText('#stMarch')));
+if(err.length)throw Error(err.join('|'));// a new player: Lett, the hint never lies on the labels, the first trip always pays for one upgrade
+{const ny=async f=>{const c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});if(f)await c.addInitScript(f);const p=await c.newPage();await p.goto(U+'#forge-march');await p.waitForTimeout(400);return p};
+let p=await ny();krev('ny spiller starter på Lett',await p.evaluate(()=>forgeMarch._dev.S.lvl)===0);await p.evaluate(()=>forgeMarch._dev.go());await p.waitForSelector('#mrTip.on');
+let luft=99;for(let i=0;i<8;i++){luft=Math.min(luft,await p.evaluate(()=>{const t=document.getElementById('mrTip'),b=t.getBoundingClientRect().bottom;return t.classList.contains('on')?Math.min(99,...[...document.querySelectorAll('#mrTags .e')].filter(e=>+e.style.opacity>.1).map(e=>e.getBoundingClientRect().top-b)):99}));await p.waitForTimeout(120)}krev('hintet dekker ikke skiltene',luft>=0);
+await p.evaluate(()=>{const S=forgeMarch._dev.S;S.foes=[];S.n=0;S.phase='tapt';S.ev.push({t:'slutt'})});await p.waitForSelector('#mrEndOv:not([hidden])');krev('første tur gir råd til én oppgradering',await p.locator('#mrUps button:not(:disabled)').count()>0);
+p=await ny(()=>{const o=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(k,...a){return/webgl/.test(k)?null:o.call(this,k,...a)}});await p.mouse.click(180,400);krev('uten 3D står det en beskjed',await p.evaluate(()=>document.getElementById('mrMsg').classList.contains('on')))}
+await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)});
