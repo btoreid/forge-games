@@ -95,7 +95,7 @@ Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og
 
 ## ForgeFrost
 
-Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøres i node), tegning og knapper i samme skript under «the view». Et nytt brett er en linje i `MAPS`: veien som punkter, siste punkt er smia. Plassene til våpnene regnes ut fra veien. `KM` sier hvor seig isen er på hvert brett.
+Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøres i node), 3D-tegningen er `FZG` (egen WebGL2-tegner, figurene i `MK`), knapper og hendelser ligger under «the view». Isbossen stopper `SIEGE` foran smia og slår til den smelter eller ilden er ute, og et tap går tilbake til starten på strekket på tre bølger (`from`). Et nytt brett er en linje i `MAPS`: veien som punkter, siste punkt er smia. Plassene til våpnene regnes ut fra veien. `KM` sier hvor seig isen er på hvert brett.
 
 ## Google-konto
 
