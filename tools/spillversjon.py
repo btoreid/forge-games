@@ -7,7 +7,7 @@ SPILL = {'duko': ('', ['const Engine=', '// Muted forge metals of similar lightn
          'place': ('fp', ['---- Forge Placement:']), 'shapes': ('fs', ['---- Forge Shapes:']), 'yatzy': ('fy', ['---- Forge Yatzy:']),
          'sol': ('so', ['---- Forge Solitaire:']), 'rummy': ('fr', ['---- Forge Rummy:']), 'assembly': ('fa', ['---- Forge Assembly: the things', '---- Forge Assembly: build']),
          'puzzle': ('pz', ['---- Forge Puzzle pictures']), 'art': ('ar', ['---- ForgeArt pictures']), 'search': ('sr', ['---- ForgeSearch things']),
-         'willy': ('fw', ['---- ForgeWilly art']), 'slide': ('fsl', ['// ForgeSlide:']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
+         'willy': ('fw', ['---- ForgeSmith art']), 'slide': ('fsl', ['// ForgeSlide:']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
 
 def deler(html):
     ut, skript = {}, re.findall(r'<script>(.*?)</script>', html, re.S)

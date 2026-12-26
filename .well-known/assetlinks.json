@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "no.forge.games",
+      "sha256_cert_fingerprints": [
+        "0D:16:EC:F2:83:08:7A:90:CE:EC:FA:06:F7:81:F4:B2:A4:DE:5D:48:A5:20:84:99:D4:CF:E4:E0:BD:59:FE:2D"
+      ]
+    }
+  }
+]
