@@ -17,3 +17,4 @@ function plukk(f, qs, lvl, tommel = {}) {
   const w = f.map(b => LVW[lvl][b.l - 1] * .08 ** (g[b.g] || 0) * .4 ** (k[b.c] || 0) * (tommel[b.q] ? 2 : 1) * (b.g === 'flagg' ? 10 : 1) / Math.sqrt(st[b.c])); let x = Math.random() * w.reduce((a, b) => a + b, 0);
   for (let j = 0; j < f.length; j++) if ((x -= w[j]) < 0) return f[j]; return f[f.length - 1];
 }
+const nivaNavn = l => l === 'jalle' ? '5–10 år' : l[0] === 'j' ? JUNIOR.NIVAA.find(x => x[0] === l)[1] + ' år' : NIVAA.find(x => x[0] === l)[1];
