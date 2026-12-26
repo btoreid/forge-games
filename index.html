@@ -870,6 +870,8 @@ body:not([data-view=willy])>#fw{display:none}
 .tile .pic.wipic{display:block;background:#C9C1B3}
 
 /* ---- Felles: hjelpekort og kategorier på forsiden ---- */
+/* the games are made for an upright phone; the installed app is locked to it, a browser is not */
+@media (orientation:landscape) and (max-height:430px) and (min-width:560px) and (pointer:coarse){body:not([data-view=hub]):not([data-view=hundre])::after{content:"Snu telefonen på høykant for å spille";position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;background:#0F0F0F;color:var(--ink);font:600 20px/1.3 Inter,system-ui,sans-serif;text-align:center}}
 body>section,body>main{isolation:isolate} /* cards and pieces with their own z-index stay below the dialogs */
 .hjknapp{display:block;width:100%;min-height:48px;margin:0 0 14px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font-size:15px;font-weight:600}
 .ov .card{max-height:100%;overflow:auto}
@@ -1519,7 +1521,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.105 · 26.12.2026 03:23</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.106 · 26.12.2026 03:26</p>
 
   <button type="button" class="omknapp" id="omBtn">Om og sikkerhetskopi</button>
 </section>
