@@ -956,6 +956,8 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .filter .velg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #katListe small{display:block;margin-top:3px;color:var(--mute);font-size:13px}#katListe .sw:disabled{opacity:.5}
 #hub .skjul{display:none}
+#hub .ver{align-self:auto;flex:none;min-height:44px;margin:-22px 0 -20px;padding:0;border:0;background:transparent;color:var(--ember);font:500 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;opacity:1}
+#nyttListe section{display:flex;flex-wrap:wrap;padding:10px 0 10px 56px;border-bottom:1px solid #2b2b2a;text-align:left}#nyttListe h3{width:56px;margin:0 0 0 -56px;color:var(--ember);font:700 15px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}#nyttListe p{flex:1 0 100%;margin:0;font-size:15px;line-height:1.4}#nyttListe h3+p{flex:1 1 0}#nyttListe p+p{margin-top:4px}
 #hub .omknapp{flex:none;width:auto;min-height:44px;margin-top:-14px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 #hub .kontolinje{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:none;min-height:44px;margin:-16px 0 -14px;padding:0;border:0;background:transparent;color:var(--ink);font:500 14px/1.2 Inter,system-ui,sans-serif}
 #hub .kontolinje[hidden]{display:none}
@@ -1726,7 +1728,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 #nhWhy .tid li{position:relative;display:flex;gap:12px;padding:5px 0}#nhWhy .tid b{flex:none;white-space:nowrap}#nhWhy .tid li::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#8a8a86}#nhWhy .tid .on{color:#F9A800;font-weight:700}#nhWhy .tid .on::before{background:#F9A800;box-shadow:0 0 0 3px #1c1c1c}
 #nh .nhapp button:focus-visible,#nh .nhapp input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
-<script src="live/config.js" defer></script>
+<script src="live/config.js" defer></script><script src="live/versjon.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1738,6 +1740,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.174 · 26.12.2026 21:00</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1832,21 +1835,19 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.173" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.174" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="junior" data-v="1.155" data-barn data-live="live/quiz.html?junior" data-solo="live/junior.html">
+    <button type="button" class="tile" data-go="junior" data-v="1.174" data-barn data-live="live/quiz.html?junior" data-solo="live/junior.html">
       <span class="pic nhpic jrpic"><img src="icons/junior.webp" alt="" width="200" height="156"></span>
       <span><h2>Forge<b>Junior</b></h2><p>Quiz for barn fra 5 til 10 år, med bilder og opplesing.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.172" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
+    <button type="button" class="tile" data-go="rumble" data-v="1.174" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.173 · 26.12.2026 20:37</p>
-
   <button type="button" class="omknapp" id="omBtn">Om Forge Games</button>
 </section>
 
@@ -3261,6 +3262,14 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <p>Velg hva forsiden skal vise. Favorittene dine vises alltid.</p>
     <div id="katListe"></div>
     <div class="row"><button type="button" class="pri" id="katFerdig">Ferdig</button></div>
+  </div>
+</div>
+
+<div class="ov" id="nyttSetOv" hidden>
+  <div class="card om" role="dialog" aria-modal="true" aria-labelledby="nyttTittel">
+    <h2 id="nyttTittel">Nytt</h2>
+    <div id="nyttListe"></div>
+    <div class="row"><button type="button" class="pri" id="nyttLukk">Lukk</button></div>
   </div>
 </div>
 
@@ -17777,7 +17786,7 @@ const KAT=[['','Alle',()=>true],['favs','Favoritter',t=>favSet.has(t.dataset.go)
 nav.innerHTML=KAT.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('')+'<button type="button" class="velg" aria-label="Velg kategorier"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>';
 // what can be switched off: every category except Alle and Favoritter. A game shows as long as one of its categories is on, or it has a heart
 const VALG=KAT.filter(([k])=>k&&k!='favs'),paa=t=>{const m=VALG.filter(([,,f])=>f(t));return favSet.has(t.dataset.go)||!m.length||m.some(([k])=>!av.has(k))};
-document.querySelector('#hub h1').after(nav);
+document.getElementById('verBtn').after(nav);
 let fil='';try{fil=localStorage.getItem(FIL)||''}catch(e){}
 function filt(){
   const ts=[...lives,...allTiles()];
@@ -18068,7 +18077,7 @@ function vis(){
 const feil=e=>{const m=e?.message||'';return m=='venter'?'Forespørselen om tilgang er sendt. Framgangen blir på telefonen, og lagres av seg selv når du er godkjent.':m=='avslag'?'Forespørselen om tilgang ble ikke godkjent. Framgangen er på telefonen som før.':m=='stengt ute'?'Denne kontoen har ikke lenger tilgang til å lagre. Framgangen er på telefonen som før.':m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
 const prov=async(t,f)=>{svar(t);try{const s=await f();if(s!=null)svar(s)}catch(e){vis();svar(feil(e))}};
 const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';ov.hidden=false;vis();eierSjekk();if(!A)fetch(`${DB_()}/stengt.json${EMU?'?ns=forge':''}`).then(r=>r.json()).then(x=>{$('kontoStengt').hidden=x!==true}).catch(()=>{})},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
-document.querySelector('#hub h1').after($('kontoBtn'));$('kontoLagres2').replaceWith(Object.assign($('kontoLagres').cloneNode(true),{id:'kontoLagres2',hidden:!A||!!valg})); // the same list before and after signing in
+document.getElementById('verBtn').after($('kontoBtn'));$('kontoLagres2').replaceWith(Object.assign($('kontoLagres').cloneNode(true),{id:'kontoLagres2',hidden:!A||!!valg})); // the same list before and after signing in
 $('kontoBtn').hidden=$('brukerBtn').hidden=false;$('kontoBtn').onclick=$('brukerBtn').onclick=aapne;$('omKopi').hidden=true;$('omSky').hidden=false;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!tilOv.hidden){e.stopImmediatePropagation();tilOv.hidden=true}else if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
 $('kontoInn').onclick=()=>prov('Åpner Google …',()=>tilGoogle('inn'));
