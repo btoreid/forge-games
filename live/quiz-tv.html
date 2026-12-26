@@ -43,7 +43,7 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 const JR = new URLSearchParams(location.search).has('junior');
 const $ = s => document.querySelector(s), M = $('#m'), KATS = JR ? [] : [...new Set([...QBANK, ...BANK].map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = JR ? 'forge.junior.spill' : 'forge.quiz.spill', TK = 'forge.quiz.tommel'; if (JR) { document.title = 'ForgeJunior på TV'; $('header h1').textContent = 'ForgeJunior' }
 const N = Nett('tv'), JSETT = JR ? les('forge.junior.sett', {}) : null, B = JR ? { hent: async () => {}, merk: i => { JSETT[i] = Date.now(); lagre('forge.junior.sett', JSETT) } } : Brukt(N, 'forge.quiz.brukt'); let me, P = {}, G, tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
-const STD = { n: 10, t: 20, lvl: 'mix', off: [], fart: true, rekke: true, dobbel: true, auto: false, ...(JR ? { t: 30, lvl: 'j2', fart: false, rekke: false, dobbel: false, auto: true, les: true } : {}) }, L = Lyd('forge.live.lyd');
+const STD = { n: 10, t: 20, lvl: 'mix', off: [], fart: true, rekke: true, hent: true, dobbel: true, auto: false, ...(JR ? { t: 30, lvl: 'j2', fart: false, rekke: false, dobbel: false, auto: true, les: true } : {}) }, L = Lyd('forge.live.lyd');
 const rot = () => 'rooms/' + G.code;
 const gem = () => lagre(GK, { ...G, lagra: Date.now() });
 /* Loggen skrives når resultatet vises, og på nytt når et svar rettes der. Er spillet slettet fra loggen, kommer det ikke tilbake. */
@@ -75,7 +75,7 @@ function send() { dirty = true; setTimeout(utsending, 20) }
 async function utsending() {
   if (!dirty || send.i) return; dirty = false; send.i = true;
   const T = tavle(), vis = G.ph === 'reveal' || G.ph === 'end', s = { spill: 'quiz', ...(JR ? { jr: true } : {}), ph: G.ph, i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', ...(G.ph === 'ask' ? {} : { ny: nye() }), opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), an: true, pause: !!G.pause, lyd: L.paa, ...(LV.apen() ? { lg: true } : {}), pl: {} };
-  for (const p of T) s.pl[p.u] = { n: p.n, c: p.c, d: p.v != null, tot: p.tot, r: p.r, ...(vis ? { v: p.v ?? -1, rt: rette(p), p: p.pt[G.i] ?? 0, b: p.bn?.[G.i] || 0, rk: p.rk || 0 } : {}) };
+  for (const p of T) s.pl[p.u] = { n: p.n, c: p.c, d: p.v != null, tot: p.tot, r: p.r, ...(vis ? { v: p.v ?? -1, rt: rette(p), p: p.pt[G.i] ?? 0, b: p.bn?.[G.i] || 0, ib: p.ib?.[G.i] || 0, rk: p.rk || 0 } : {}) };
   if (G.ph === 'ask' || G.ph === 'reveal') Object.assign(s, { q: q().q, c: q().c, valg: q().valg, t: G.t, ...(q().b ? { b: q().b } : {}), ...(q().vb ? { vb: q().vb } : {}), ...(JR ? { l: q().l || 2 } : {}), ...(JR && q().t ? { tt: q().t } : {}), ...(q().fl ? { fl: q().fl } : {}), ...(dobler() ? { dob: true } : {}), ...(G.intro ? { intro: true } : {}), ...(G.ph === 'reveal' && G.auto ? { au: true } : {}) });
   if (G.ph === 'ask' && !G.pause) s.dl = Math.round(dl);
   if (G.ph !== 'lobby') { const L = spillere(), m = G.ph === 'ask' ? G.i : G.i + 1; s.tm = tommel[q().id] || 0; s.svart = L.filter(p => p.v != null).length; // historikken brukes når den som styrer, retter et svar
@@ -95,15 +95,16 @@ const lesOpp = t => { if (JR && G.opt.les && L.paa) JUNIOR.si(t || JUNIOR.tale({
 function introSlutt() { G.intro = false; dl = Math.min(dl, N.tid() + G.t * 1000 + G.les); vis(); send(); gem(); lesOpp() }
 function avslor() {
   if (G.ph !== 'ask') return; forrige = !G.i ? {} : Object.fromEntries(tavle().map(p => [p.u, p.r]));
-  Object.assign(q(), { f: G.opt.fart, rk: G.opt.rekke, t: G.t, dob: dobler() }); for (const p of Object.values(G.pl)) { (p.sv ||= [])[G.i] = p.v ?? null; (p.od ||= [])[G.i] = p.ms ?? null }
+  Object.assign(q(), { f: G.opt.fart, rk: G.opt.rekke, ib: G.opt.hent !== false, t: G.t, dob: dobler() }); for (const p of Object.values(G.pl)) { (p.sv ||= [])[G.i] = p.v ?? null; (p.od ||= [])[G.i] = p.ms ?? null }
   G.pause = 0; G.intro = false; G.ph = 'reveal'; G.auto = G.opt.auto ? N.tid() + 7000 + Math.min(6000, (q().e || '').length * 50) : 0; regn(); vis(); send(); gem(); L.fx('slag'); if (JR) { JUNIOR.ti(); const k = qk(); setTimeout(() => { if (G.ph === 'reveal' && qk() === k) lesOpp(`Riktig svar er ${q().valg[q().r]}. ${q().e || ''}`) }, 900) }
 }
-/* Regner alle poeng på nytt, så en retting også flytter bonusen: 100 for riktig, opptil 100 for fart, og 10 mer for hver rette på rad (høyst 50). Alt dobles på siste spørsmål når den regelen er på */
+/* Regner alle poeng på nytt, så en retting også flytter bonusen: 100 for riktig, opptil 100 for fart, og 10 mer for hver rette på rad (høyst 50). Alt dobles på siste spørsmål når den regelen er på. Innhentingsbonusen kommer i tillegg og dobles ikke */
 function regn() {
   const m = G.ph === 'ask' || G.ph === 'lobby' ? G.i : G.i + 1;
-  for (const p of Object.values(G.pl)) { p.pt = []; p.bn = []; p.rk = 0;
-    for (let i = 0; i < m; i++) { const x = G.qs[i], v = p.sv?.[i]; if (v === undefined) continue; p.pt[i] = p.bn[i] = 0; if (x.strok) continue; if (v !== x.r) { p.rk = 0; continue }
-      [p.pt[i], p.bn[i]] = poengFor(x, ++p.rk, p.od[i]) } }
+  const L = Object.values(G.pl); for (const p of L) { p.pt = []; p.bn = []; p.ib = []; p.rk = 0 }
+  for (let i = 0; i < m; i++) { const x = G.qs[i], med = L.filter(p => p.sv?.[i] !== undefined), for_ = med.map(total);
+    med.forEach((p, j) => { p.pt[i] = p.bn[i] = p.ib[i] = 0; if (x.strok) return; if (p.sv[i] !== x.r) { p.rk = 0; return }
+      [p.pt[i], p.bn[i]] = poengFor(x, ++p.rk, p.od[i]); if (x.ib) p.pt[i] += p.ib[i] = innhenting(for_, for_[j], p.rk) }) }
 }
 /* Hopper over spørsmålet: et nytt kommer i stedet, og ingen får poeng */
 function hopp() { if (G.ph !== 'ask') return; const r = G.qs.filter((_, i) => i !== G.i), n = trekk(r, r.length + 1, q().id)[r.length]; G.h = (G.h || 0) + 1; G.pause = 0; if (n) G.qs[G.i] = n; else G.qs.splice(G.i, 1); if (G.i < G.qs.length) sporr(); else kommando('slutt') }
@@ -114,9 +115,9 @@ function rett(v) {
   for (const [c, n] of Array.isArray(o.s) ? o.s : []) { const p = Object.values(G.pl).find(p => p.c === c); if (p?.sv?.[o.i] === undefined || !(n === null || [0, 1, 2, 3].includes(n))) continue; p.sv[o.i] = n; if (o.i === G.i && G.ph !== 'ask') p.v = n }
   regn(); send(); gem(); if (G.ph !== 'ask') vis();
 }
-async function start() { if (start.i) return; start.i = true; await B.hent(1500); start.i = false; if (G.ph !== 'lobby' && G.ph !== 'end') return; LV.vis(false); const qs = trekk(); if (!qs.length || !Object.keys(G.pl).length) return; Object.assign(G, { qs, av: 0, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.start = p.rk = 0 } forrige = {}; sporr() }
+async function start() { if (start.i) return; start.i = true; await B.hent(1500); start.i = false; if (G.ph !== 'lobby' && G.ph !== 'end') return; LV.vis(false); const qs = trekk(); if (!qs.length || !Object.keys(G.pl).length) return; Object.assign(G, { qs, av: 0, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.ib = []; p.start = p.rk = 0 } forrige = {}; sporr() }
 function neste() { if (G.ph === 'ask') { if (!G.intro) avslor(); else if (!G.pause) introSlutt(); else { pause(); introSlutt() } } else if (G.ph === 'reveal') { if (G.i + 1 < G.qs.length) { G.i++; sporr() } else { G.ph = 'end'; vis(); send(); gem(); L.fx('seier') } } }
-function lobby() { JUNIOR.ti(); G.ph = 'lobby'; G.qs = []; G.i = 0; G.pause = 0; for (const [u, p] of Object.entries(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.start = p.rk = 0; p.v = null; if (!P[u]) delete G.pl[u] } vis(); send(); gem() }
+function lobby() { JUNIOR.ti(); G.ph = 'lobby'; G.qs = []; G.i = 0; G.pause = 0; for (const [u, p] of Object.entries(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.bn = []; p.ib = []; p.start = p.rk = 0; p.v = null; if (!P[u]) delete G.pl[u] } vis(); send(); gem() }
 function pause() { if (G.ph !== 'ask') return; JUNIOR.ti(); if (G.pause) { dl = N.tid() + G.pause; G.pause = 0 } else G.pause = Math.max(1000, dl - N.tid()); $('#pau').hidden = !G.pause; knapper(); musikk(); send(); gem() }
 function kommando(k, v) {
   if (['next', 'hopp', 'tom'].includes(k) && typeof v === 'string') { const [a, b, c] = v.split('|'); if (a !== qk() || b !== (G.intro ? 'intro' : G.ph)) return; v = c } // gjaldt et spørsmål som er forbi
@@ -128,7 +129,7 @@ function kommando(k, v) {
   else if (k === 'logg' && (G.ph === 'lobby' || G.ph === 'end')) LV.vis(v === undefined ? !LV.apen() : v === '1'), send();
   else if (k === 'slutt' && G.ph !== 'lobby') { G.av = G.qs.length; if (G.ph === 'ask') { G.qs.length = G.i; for (const p of Object.values(G.pl)) { for (const l of [p.sv, p.od]) if (l) l.length = Math.min(l.length, G.i); p.v = null } G.i = Math.max(0, G.i - 1) } else G.qs.length = G.i + 1; $('#pau').hidden = true; G.pause = 0; if (!G.qs.length) lobby(); else { G.ph = 'end'; regn(); vis(); send(); gem(); L.fx('seier') } }
   else if (k === 'kast' && G.pl[v]) { G.ut[v] = 1; delete G.pl[v]; N.del(rot() + '/p/' + v).catch(() => {}); vis(); send(); gem() }
-  else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: QN.includes(o.n) ? o.n : 10, t: QT.includes(o.t) ? o.t : 20, lvl: JR ? JUNIOR.NIVAA.some(x => x[0] === o.lvl) ? o.lvl : 'j2' : LVW[o.lvl] ? o.lvl : 'mix', ...(JR ? { les: !!o.les } : {}), fart: !!o.fart, rekke: !!o.rekke, dobbel: !!o.dobbel, auto: !!o.auto, off: (o.off || []).filter(c => KATS.includes(c)) }; if (JR || n.off.length < KATS.length) {
+  else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: QN.includes(o.n) ? o.n : 10, t: QT.includes(o.t) ? o.t : 20, lvl: JR ? JUNIOR.NIVAA.some(x => x[0] === o.lvl) ? o.lvl : 'j2' : LVW[o.lvl] ? o.lvl : 'mix', ...(JR ? { les: !!o.les } : {}), fart: !!o.fart, rekke: !!o.rekke, hent: o.hent !== false, dobbel: !!o.dobbel, auto: !!o.auto, off: (o.off || []).filter(c => KATS.includes(c)) }; if (JR || n.off.length < KATS.length) {
     const f = G.opt, i = G.i + 1; G.opt = n;
     if ((G.ph === 'ask' || G.ph === 'reveal') && (f.n !== n.n || f.lvl !== n.lvl || f.off.join() !== n.off.join())) G.qs = trekk(G.qs.slice(0, i), Math.max(i, f.n !== n.n ? n.n : G.qs.length)); // resten av spørsmålene trekkes på nytt
     send(); gem(); if (G.ph === 'lobby') vis(); else { hode(); knapper() } } }
@@ -163,7 +164,7 @@ const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${e
 const STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="Bonus"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
 /* Plasseringen siden forrige spørsmål: fylt trekant opp, omriss ned, prikk uendret */
 const flyttet = f => `<svg class="fl0${f < 0 ? ' ned' : ''}" viewBox="0 0 24 24" role="img" aria-label="${f > 0 ? 'Opp' : f < 0 ? 'Ned' : 'Samme plass'}"><path d="${f > 0 ? 'M12 4l9 16H3z' : f < 0 ? 'M12 20L3 4h18z' : 'M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z'}"/></svg>`;
-function liste(T, runde) { return `<div class="tab${T.length > 9 ? ' tett' : ''}${runde ? ' rund' : ''}">${runde ? '<div class="hode"><span class="nm"></span><span class="rp">Poeng</span><b>Totalt</b></div>' : ''}${T.slice(0, 18).map(p => { const f = runde && forrige[p.u] ? forrige[p.u] - p.r : null, x = p.pt[G.i] ?? 0, b = p.bn?.[G.i]; return `<div data-u="${p.u}" class="n${p.r}"><span class="nr">${p.r}</span>${boks(p)}<span class="nm">${esc(p.n)}</span>${runde ? `<span class="rp${x ? '' : ' null'}">${b ? STJ : ''}${x ? '+' + fmt(x) : '0'}</span>` : ''}<b>${fmt(p.tot)}</b>${f == null ? '' : flyttet(f)}</div>` }).join('')}${runde && T.some(p => p.bn?.[G.i]) ? `<p class="fork">${STJ}Bonus for flere rette på rad er med</p>` : ''}</div>` }
+function liste(T, runde) { return `<div class="tab${T.length > 9 ? ' tett' : ''}${runde ? ' rund' : ''}">${runde ? '<div class="hode"><span class="nm"></span><span class="rp">Poeng</span><b>Totalt</b></div>' : ''}${T.slice(0, 18).map(p => { const f = runde && forrige[p.u] ? forrige[p.u] - p.r : null, x = p.pt[G.i] ?? 0, b = p.bn?.[G.i], ib = p.ib?.[G.i]; return `<div data-u="${p.u}" class="n${p.r}"><span class="nr">${p.r}</span>${boks(p)}<span class="nm">${esc(p.n)}</span>${runde ? `<span class="rp${x ? '' : ' null'}">${ib ? GLOD : b ? STJ : ''}${x ? '+' + fmt(x) : '0'}</span>` : ''}<b>${fmt(p.tot)}</b>${f == null ? '' : flyttet(f)}</div>` }).join('')}${runde && T.some(p => p.bn?.[G.i] && !p.ib?.[G.i]) && !(T.length > 9 && T.some(p => p.ib?.[G.i])) ? `<p class="fork">${STJ}Bonus for flere rette på rad er med</p>` : ''}${runde && T.some(p => p.ib?.[G.i]) ? `<p class="fork">${GLOD}Ekstra for rette på rad nede på lista</p>` : ''}</div>` }
 /* De fire svarene. Når fasiten vises, står navnene på det svaret de valgte. */
 function rader(fasit) { const P = spillere(); return q().valg.map((t, i) => { const L = P.filter(p => p.v === i), sma = L.length > 2 || t.length > 16 && L.length > 1; return `<div class="v v${i}${t.length > (fasit ? 13 : 24) ? ' lang' : ''}${fasit ? i === q().r ? ' rik' : ' gal' : ''}">${q().vb ? '' : SMIE.ikon(i)}<b>${BOK[i]}</b>${q().vb ? `<div class="pl">${JUNIOR.bilde(q().vb[i])}</div>` : ''}<span>${esc(JUNIOR.tekst(q(), i))}</span>${fasit ? `<div class="hv${sma ? ' sma' : ''}">${L.map(p => `<i>${boks(p)}${sma ? '' : esc(p.n)}</i>`).join('')}</div>${i === q().r ? '<div class="hk"><svg viewBox="0 0 24 24" aria-label="Riktig"><path d="M5 12.5l5 5L19 7"/></svg></div>' : ''}` : ''}</div>` }).join('') }
 /* Svarene kommer når lesetiden er over */
