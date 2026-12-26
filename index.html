@@ -362,6 +362,9 @@ main .lives svg{width:clamp(17px,5vw,22px)}
 .tiles .tile.lift{z-index:5;padding-inline:10px;margin-inline:-10px;background:#1b1b1b;box-shadow:0 12px 30px #000c,0 0 0 1px var(--ember)}
 .tilehd{margin:0 0 -14px;font:600 13px/1 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
 .tilehd[hidden],.tiles[hidden]{display:none}
+.tilehd.hs:not([hidden]){display:flex;align-items:center;justify-content:space-between}.tilehd.hs:has(.skn){margin-block:-10px -20px}
+.skn{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid var(--edge);border-radius:22px;background:transparent;color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;letter-spacing:0;text-transform:none}.skn svg{width:20px;height:20px}
+.sknfeil{margin:0;color:#ff8a8a;font:500 15px/1.35 Inter,system-ui,sans-serif}.sknfeil:empty{display:none}
 .livevalg{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 10px}.livevalg button{flex:1 1 auto;min-height:46px;padding:0 14px;border:2px solid #444;border-radius:12px;background:none;color:inherit;font:600 15px/1.2 Inter,system-ui,sans-serif;cursor:pointer}.livevalg [data-tv]{background:var(--ember);border-color:var(--ember);color:#111}
 .tctl{display:flex;flex-direction:column;align-items:center;align-self:stretch;justify-content:space-between;padding:2px 0}
 .tfav,.tgrip{width:40px;height:40px;display:grid;place-items:center;border-radius:20px;color:#5a5a5a}
@@ -17492,6 +17495,14 @@ const hjem=t=>'barn'in t.dataset&&!av.has('barn')?barn:all;
 const lives=[...all.querySelectorAll(':scope>.tile[data-live]')];
 if(lives.length){
   const h=document.createElement('h3'),box=document.createElement('div');h.className='tilehd hs';h.textContent='Spill sammen';box.className='tiles felles';hFav.before(h,box);
+  // Skann TV-en: rett inn i spillet som QR-koden på TV-en hører til. Vises bare der TV-spillene finnes (live/config.js er lastet) og det er et kamera å bruke
+  addEventListener('DOMContentLoaded',()=>{if(!window.FORGE_LIVE?.apiKey||!navigator.mediaDevices?.getUserMedia||!matchMedia('(any-pointer:coarse)').matches)return;
+    const b=document.createElement('button'),f=document.createElement('p');b.type='button';b.className='skn';f.className='sknfeil';f.setAttribute('role','status');h.append(b);box.prepend(f);
+    b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="var(--ember)" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7 12h10"/></svg>Skann TV-en';
+    b.onclick=async()=>{f.textContent='';b.disabled=true;let k;
+      try{if(typeof SKANN=='undefined')await new Promise((ok,nei)=>{const s=document.createElement('script');s.src='live/skann.js';s.onload=ok;s.onerror=()=>{s.remove();nei()};document.head.append(s)});k=await SKANN()}catch(e){k={feil:'Får ikke kontakt. Sjekk nettet og prøv igjen.'}}
+      b.disabled=false;if(k?.feil)f.textContent=k.feil.replace(' Skriv koden.','');
+      if(k?.kode){try{sessionStorage.setItem('forge.skannet',k.kode)}catch(e){}location.href='live/'+k.side+'#'+k.kode}}});
   for(const t of lives){box.appendChild(t);const r=document.createElement('div');r.className='livevalg';
     const kunTv=t.dataset.live,solo=t.dataset.solo;r.innerHTML=solo?'<button type="button" data-solo>Alene på mobilen</button>':kunTv?'':'<button type="button">På én mobil</button>'; // data-live="adresse": spillet ligger på en egen side for TV. data-solo="adresse": det kan også spilles alene
     if(kunTv&&!solo){t.hidden=true;addEventListener('DOMContentLoaded',()=>{t.hidden=!window.FORGE_LIVE?.apiKey})}
