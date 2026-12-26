@@ -31,5 +31,7 @@ summary.mrad{list-style:none;cursor:pointer}summary.mrad::-webkit-details-marker
 @media(max-width:700px){#logg .lgl{grid-template-columns:1fr}}
 /* La en annen styre: ett navn per rad, med ring som fylles når navnet er valgt */
 .sty{margin-top:1em;border-top:1px solid #2b2b2a}.sty button{display:flex;align-items:center;gap:.8em;width:100%;min-height:3.6em;padding:0 .25em;border:0;border-bottom:1px solid #2b2b2a;border-radius:0;background:none;color:var(--ink);font:500 1.06em/1.25 Inter,system-ui,sans-serif;text-align:left}
-.sty button:hover{background:none}.sty span{flex:1;min-width:0;overflow-wrap:anywhere}.sty button::after{content:"";flex:none;box-sizing:border-box;width:1.5em;height:1.5em;border:2px solid #777;border-radius:50%}.sty button[aria-pressed=true]{font-weight:700}.sty button[aria-pressed=true]::after{border:.45em solid var(--ember)}
+.sty button:hover{background:none}.sty span{flex:1;min-width:0;overflow-wrap:anywhere}.sty small{display:block;color:var(--mute);font-size:.84em;font-weight:500}.sty button::after{content:"";flex:none;box-sizing:border-box;width:1.5em;height:1.5em;border:2px solid #777;border-radius:50%}.sty button[aria-pressed=true]{font-weight:700}.sty button[aria-pressed=true]::after{border:.45em solid var(--ember)}
 .angre{align-self:center;margin-top:18px;min-height:48px;padding:0 28px;font-weight:700}
+/* Bytt spill på TV-en: et trykk på raden bytter med en gang, så ingen ring */
+#bytt{width:44rem;font-size:1.4rem}#bytt div.sty{display:block;margin-top:1rem}#bytt .sty button:not([aria-pressed])::after{width:.5em;height:.5em;margin-right:.4em;border:solid var(--mute);border-width:2px 2px 0 0;border-radius:0;transform:rotate(45deg)}#bytt .sty button:hover{color:var(--ember)}
