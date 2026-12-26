@@ -21,10 +21,9 @@ Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. 
 
 ## Nytt enspillerspill: det som er felles
 
-- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle.
+- **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Dagens oppgave:** `forgeDag.reg('id', d => …)`. `d` er datoen, eller `null` for spillerens egen runde. De to lagres hver for seg. Lag brettet med `forgeDag.seed('id', d, lagBrett)`, så blir det likt for alle, og meld fra med `forgeDag.done('id', d, '3:12')`. Navnet på flisa står i `NAVN` i skriptet for dagens oppgaver.
 - **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med i sikkerhetskopien. Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
 
