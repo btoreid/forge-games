@@ -15,6 +15,9 @@ const kamp=async(w,h,mot,n)=>{const c=await b.newContext({viewport:{width:w,heig
 const [p]=await Promise.all([kamp(390,780,3,3),kamp(360,640,7,3),kamp(740,360,5,3),kamp(320,568,2,3)]);
 // spill igjen, meny, og fortsett der du slapp
 await p.click('#al .go');await p.waitForFunction(()=>G.ph==='aim'&&G.i===0);await p.click('[data-a=meny]');await p.waitForSelector('[data-a=videre]');await p.screenshot({path:D+'al-meny.png'});await p.click('[data-a=videre]');await p.waitForSelector('#ago');const foer=await p.evaluate(()=>JSON.stringify(G.pk.map(q=>[q.id,q.x])));await p.reload();await p.waitForSelector('#ago');krev('kampen fortsetter etter omlasting',await p.evaluate(()=>JSON.stringify(G.pk.map(q=>[q.id,q.x])))===foer);
+// støtet går med en gang, selv om datasmedene ikke har tenkt ferdig, og lyden er et ikon
+krev('ingen ventetid på datasmedene',await p.evaluate(()=>{G.opt.bot=8;start();ropStopp();const n=tenker.length;document.querySelector('[data-a=fast]').click();document.querySelector('#ago').click();return n===7&&G.ph==='run'&&A.pk.filter(q=>G.bot[q.id]&&q.sikt).length>0}));await p.waitForFunction(()=>G.ph!=='run');
+{const f=await p.evaluate(()=>G.opt.lyd);await p.click('#al .ly');krev('lydikonet slår av og på',await p.evaluate(()=>G.opt.lyd)!==f&&await p.locator('#al .ly svg').count()===1&&!(await p.locator('#al .ly').innerText()).trim())}
 // lynrunden har klokke, de andre ikke
 await p.evaluate(()=>{G.i=1;G.vrier=['lyn'];nyRunde()});await p.waitForSelector('#aub');krev('lynrunden har klokke',true);
 console.log('feil',err);await b.close();process.exit(err.length?1:0)})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
