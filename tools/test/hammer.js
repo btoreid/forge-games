@@ -1,6 +1,7 @@
 // Tester ForgeHammer: slag med hint, slag med finger, herding, sluttkort, samlingen og at runden overlever omlasting
 const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
 const c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});c.setDefaultTimeout(7000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));
+await p.addInitScript(()=>{localStorage['forgehammer.taught']??='1';localStorage['forgehammer.lvl']??='1'});
 await p.goto((process.env.URL||'http://localhost:8123/')+'#forge-hammer');await p.waitForSelector('#hmMsg:not(.off)');await p.waitForTimeout(400);
 const navn=()=>p.innerText('#hmName'),form=async()=>{await p.waitForTimeout(500);return+await p.innerText('#hmQ')},r=await p.locator('#hmStage').boundingBox();
 const hold=async(x,ms)=>{await p.mouse.move(x,r.y+r.height*.8);await p.mouse.down();await p.waitForTimeout(110+ms);await p.mouse.up();await p.waitForTimeout(260)};
@@ -17,5 +18,5 @@ await p.evaluate(()=>{const s=Storage.prototype.setItem;Storage.prototype.setIte
 await p.goto((process.env.URL||'http://localhost:8123/')+'?2#forge-hammer');await p.waitForSelector('#hmName span');krev('sverdet er nesten ferdig: '+await form(),await form()>85);
 await p.screenshot({path:D+'hammer-2.png'});await p.click('#hmDone');await p.waitForSelector('#hmEndOv:not([hidden])');await p.waitForTimeout(350);await p.screenshot({path:D+'hammer-3.png'});
 krev('sluttkortet får plass',await p.evaluate(()=>{const k=document.querySelector('#hmEndOv .card').getBoundingClientRect();return k.top>=0&&k.bottom<=innerHeight}));
-await p.click('#hmNext');krev('ny ting',!/Sverd/.test(await navn()));await p.click('#hmWallBtn');krev('1 av 21 i samlingen',/^1 av 21/.test(await p.innerText('#hmWallText')));await p.keyboard.press('Escape');
-await p.click('#hm [data-home]');await p.waitForSelector('#hub',{state:'visible'});krev('forsiden viser antallet',/1 av 21/.test(await p.innerText('#stHammer')));if(err.length)throw Error(err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
+await p.click('#hmNext');krev('ny ting',!/Sverd/.test(await navn()));await p.click('#hmWallBtn');krev('1 av 33 i samlingen',/1 av 33/.test(await p.innerText('#hmCount')));await p.keyboard.press('Escape');
+await p.click('#hm [data-home]');await p.waitForSelector('#hub',{state:'visible'});krev('forsiden viser antallet',/1 av 33/.test(await p.innerText('#stHammer')));if(err.length)throw Error(err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})
