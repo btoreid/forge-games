@@ -155,15 +155,17 @@ function kommando(k, v) {
   else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...folk().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); if (G.ph !== 'run') vis() }
   else if (k === 'logg' && (G.ph === 'lobby' || G.ph === 'end')) LV.vis(v === undefined ? !LV.apen() : v === '1'), send();
   else if (k === 'lobby') lobby(); else if (k === 'slutt' && G.ph !== 'lobby' && G.ph !== 'end') { $('#pau').hidden = true; slutt() }
-  else if (k === 'kast' && G.pl[v]) { G.ut[v] = 1; delete G.pl[v]; G.pk = (G.pk || []).filter(q => q.id !== v); N.del(rot() + '/p/' + v).catch(() => {}); if (G.ph === 'run') status(); else vis(); send(); gem() }
+  else if (k === 'kast' && G.pl[v]) { delete G.pl[v]; G.pk = (G.pk || []).filter(q => q.id !== v); taUt(v); if (G.ph === 'run') status(); else vis(); send(); gem() }
   else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const g = f => VALG[f].includes(o[f]) ? o[f] : STD[f], f = G.opt; G.opt = { n: g('n'), t: g('t'), bot: g('bot'), skarp: [0, 1, 2].includes(+o.skarp) ? +o.skarp : 1, vri: o.vri !== false, lyd: o.lyd !== false }; if (G.ph !== 'lobby' && G.ph !== 'end' && f.n !== G.opt.n) G.n = Math.max(G.i + 1, G.opt.n); lydPaa(G.opt.lyd); send(); gem(); if (G.ph === 'lobby') vis(); else { hode(); knapper() } }
 }
 const husk = () => G.husk ||= {}; // plassen i køen for å styre, så den som startet får styringen tilbake
+/* Den som tas ut, er bare ute til de blir med på nytt. Det mobilen skrev før den ble tatt ut, står i `borte` til det er slettet, så de ikke kommer inn igjen av seg selv */
+const taUt = u => { const sti = rot() + '/p/' + u; delete P[u]; borte.add(u); const slett = () => N.del(sti).then(() => setTimeout(() => borte.delete(u), 4000), e => e.nei || setTimeout(slett, 3000)); slett() };
 /* Alt mobilene skriver kommer inn her */
 function innkomst(d) {
-  P = d || {}; let ny = false, st = false; for (const u of borte) if (P[u]) delete P[u]; else borte.delete(u);
+  P = { ...d }; let ny = false, st = false; for (const u of borte) if (P[u]) delete P[u]; else borte.delete(u);
   for (const [u, x] of Object.entries(P).sort((a, b) => a[1].t - b[1].t)) {
-    if (G.ut[u] || !x.n || !P[u]) continue; let p = G.pl[u];
+    if (!x.n || !P[u]) continue; let p = G.pl[u];
     if (!p) { // samme navn fra en annen nettleser mens den gamle er borte: samme spiller, som beholder poeng og styring
       const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !her(w));
       if (g) { const w = g[0]; p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[w]; husk()[u] = p.nr; const q = pk(w); if (q) q.id = u; if (A) for (const l of [A.pk, A.S?.K || [], A.slag]) for (const z of l) { if (z.id === w) z.id = u; if (z.src === w) z.src = u } if (G.rp?.[w]) { G.rp[u] = G.rp[w]; delete G.rp[w] } if (P[w]) { delete P[w]; borte.add(w); N.del(rot() + '/p/' + w).catch(() => {}) } ny = true }
@@ -347,7 +349,7 @@ let av; async function nyttRom() {
     if (!k) await tilgang(N, M);
     if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {});
     const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
-    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, sh: 0, r: '0', opt: { ...STD, ...g?.opt, skarp: Number.isInteger(g?.opt?.skarp) ? g.opt.skarp : 1 }, pl: {}, bot: {}, pk: [], malm: [], rp: {}, ut: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
+    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, sh: 0, r: '0', opt: { ...STD, ...g?.opt, skarp: Number.isInteger(g?.opt?.skarp) ? g.opt.skarp : 1 }, pl: {}, bot: {}, pk: [], malm: [], rp: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
   }
   nyttRom.n = 1; RLYD.paa(LYD.paa); G.opt.lyd = LYD.paa; av = N.lytt(rot() + '/p', innkomst, ok => $('#nett').hidden = ok); vis(); send(); utsending(); gem();
 }

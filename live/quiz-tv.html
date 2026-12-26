@@ -128,18 +128,20 @@ function kommando(k, v) {
   else if (k === 'lobby') lobby(); else if (k === 'lyd') { L.sett(v === '1'); if (!L.paa) JUNIOR.ti(); knapper(); send() }
   else if (k === 'logg' && (G.ph === 'lobby' || G.ph === 'end')) LV.vis(v === undefined ? !LV.apen() : v === '1'), send();
   else if (k === 'slutt' && G.ph !== 'lobby') { G.av = G.qs.length; if (G.ph === 'ask') { G.qs.length = G.i; for (const p of Object.values(G.pl)) { for (const l of [p.sv, p.od]) if (l) l.length = Math.min(l.length, G.i); p.v = null } G.i = Math.max(0, G.i - 1) } else G.qs.length = G.i + 1; $('#pau').hidden = true; G.pause = 0; if (!G.qs.length) lobby(); else { G.ph = 'end'; regn(); vis(); send(); gem(); L.fx('seier') } }
-  else if (k === 'kast' && G.pl[v]) { G.ut[v] = 1; delete G.pl[v]; N.del(rot() + '/p/' + v).catch(() => {}); vis(); send(); gem() }
+  else if (k === 'kast' && G.pl[v]) { delete G.pl[v]; taUt(v); vis(); send(); gem() }
   else if (k === 'opt') { let o; try { o = JSON.parse(v) } catch (e) { return } const n = { n: QN.includes(o.n) ? o.n : 10, t: QT.includes(o.t) ? o.t : 20, lvl: JR ? JUNIOR.NIVAA.some(x => x[0] === o.lvl) ? o.lvl : 'j2' : LVW[o.lvl] ? o.lvl : 'mix', ...(JR ? { les: !!o.les } : {}), fart: !!o.fart, rekke: !!o.rekke, hent: o.hent !== false, dobbel: !!o.dobbel, auto: !!o.auto, off: (o.off || []).filter(c => KATS.includes(c)) }; if (JR || n.off.length < KATS.length) {
     const f = G.opt, i = G.i + 1; G.opt = n;
     if ((G.ph === 'ask' || G.ph === 'reveal') && (f.n !== n.n || f.lvl !== n.lvl || f.off.join() !== n.off.join())) G.qs = trekk(G.qs.slice(0, i), Math.max(i, f.n !== n.n ? n.n : G.qs.length)); // resten av spørsmålene trekkes på nytt
     send(); gem(); if (G.ph === 'lobby') vis(); else { hode(); knapper() } } }
 }
 const husk = () => G.husk ||= {}; // plassen i køen for å styre, så den som startet får styringen tilbake
+/* Den som tas ut, er bare ute til de blir med på nytt. Det mobilen skrev før den ble tatt ut, står i `borte` til det er slettet, så de ikke kommer inn igjen av seg selv */
+const taUt = u => { const sti = rot() + '/p/' + u; delete P[u]; borte.add(u); const slett = () => N.del(sti).then(() => setTimeout(() => borte.delete(u), 4000), e => e.nei || setTimeout(slett, 3000)); slett() };
 /* Alt mobilene skriver kommer inn her */
 function innkomst(d) {
-  P = d || {}; let ny = false; for (const u of borte) if (P[u]) delete P[u]; else borte.delete(u);
+  P = { ...d }; let ny = false; for (const u of borte) if (P[u]) delete P[u]; else borte.delete(u);
   for (const [u, x] of Object.entries(P).sort((a, b) => a[1].t - b[1].t)) {
-    if (G.ut[u] || !x.n || !P[u]) continue; let p = G.pl[u];
+    if (!x.n || !P[u]) continue; let p = G.pl[u];
     if (!p) { // samme navn fra en annen nettleser mens den gamle er borte: samme spiller, som beholder poeng og styring
       const g = Object.entries(G.pl).find(([w, z]) => z.n0?.toLowerCase() === String(x.n).trim().slice(0, 14).toLowerCase() && !paa(w));
       if (g) { p = G.pl[u] = g[1]; p.cid = p.g = 0; delete G.pl[g[0]]; husk()[u] = p.nr; if (P[g[0]]) { delete P[g[0]]; borte.add(g[0]); N.del(rot() + '/p/' + g[0]).catch(() => {}) } ny = true }
@@ -244,7 +246,7 @@ let av; async function nyttRom() {
     if (!k) await tilgang(N, M);
     if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {});
     const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
-    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, r: '0', qs: [], opt: { ...STD, ...g?.opt }, pl: {}, ut: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
+    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { uid: me, code, ph: 'lobby', i: 0, r: '0', qs: [], opt: { ...STD, ...g?.opt }, pl: {}, nr: 0, master: '' }; break } catch (e) { if (k > 6) throw e }
   }
   nyttRom.n = 1; av = N.lytt(rot() + '/p', innkomst, nettet); vis(); send(); utsending(); gem(); B.hent(20000).then(() => { send(); if (G.ph === 'lobby') vis() });
 }
