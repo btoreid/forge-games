@@ -7,7 +7,7 @@ SPILL = {'duko': ('', ['const Engine=', '// Muted forge metals of similar lightn
          'place': ('fp', ['---- Forge Placement:']), 'shapes': ('fs', ['---- Forge Shapes:']), 'yatzy': ('fy', ['---- Forge Yatzy:']),
          'sol': ('so', ['---- Forge Solitaire:']), 'rummy': ('fr', ['---- Forge Rummy:']), 'assembly': ('fa', ['---- Forge Assembly: the things', '---- Forge Assembly: build']),
          'puzzle': ('pz', ['---- Forge Puzzle pictures']), 'art': ('ar', ['---- ForgeArt pictures']), 'search': ('sr', ['---- ForgeSearch things']),
-         'willy': ('fw', ['---- ForgeSmith art']), 'slide': ('fsl', ['// ForgeSlide:']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
+         'willy': ('fw', ['---- ForgeSmith art']), 'slide': ('fsl', ['// ForgeSlide:']), 'hammer': ('hm', ['---- ForgeHammer:']), 'water': ('wt', ['---- ForgeWater:']), 'hundre': ('nh', ['---- Forge100:'])}
 # Spill som ligger i egne filer og ikke i index.html
 FILER = {'quiz': ['quiz.html', 'quiz-tv.html', 'quizbank.js', 'quizvalg.js', 'quizfelles.js'], 'rumble': ['rumble.html', 'rumble-tv.html', 'rumble.js', 'rumble-lyd.js']}
 
