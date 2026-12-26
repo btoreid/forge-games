@@ -97,7 +97,7 @@ const ESC = (() => {
   G.hjul = {
     navn: 'Tannhjulene', oppdrag: () => 'Sett hjulene på riktig aksel, så kraften når helt fram til låsen. Dra så i spaken.', kort: s => `${s.h.filter(h => h.a >= 0).length} av ${s.h.length} hjul henger oppe`,
     lag({ n, niva }) {
-      const k = mel(niva ? 6 : 5, 7, n + 1 + (niva ? 1 : 0));
+      const k = mel(6, 7, n + 1 + (niva ? 1 : 0));
       return prov(6000, () => {
         const T = Array.from({ length: k }, () => tal(0, 3)); if (new Set(T).size < 3) return null; const P = [{ x: 0, y: 0, r: 1 }], alleR = [...T.map(t => RAD[t]), 1]; let v = R() * 1.4 - .7;
         for (const r of alleR) { const q = P[P.length - 1]; v = mel(-1.35, 1.35, -Math.sign(v || 1) * (.2 + R() * 1.1)); const d = q.r + r; P.push({ x: q.x + Math.cos(v) * d, y: q.y + Math.sin(v) * d, r }) }
