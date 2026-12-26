@@ -879,6 +879,17 @@ body:not([data-view=willy])>#fw{display:none}
 .filter button{flex:1 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--edge);background:transparent;color:#CFCFC8;font:600 14px/1 Inter,system-ui,sans-serif;white-space:nowrap}
 .filter button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#111}
 #hub .skjul{display:none}
+#dag h3{display:flex;justify-content:space-between;gap:12px;margin:0 0 12px}
+#dag h3 b{font-weight:600;letter-spacing:0;text-transform:none;color:var(--ember)}
+#dag .dagrad{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+#dag .dagrad button{position:relative;display:grid;justify-items:center;gap:6px;min-width:0;padding:10px 4px;border:1px solid var(--edge);border-radius:14px;background:transparent;color:var(--ink);font:600 14px/1.2 Inter,system-ui,sans-serif}
+#dag .dagrad button.ok{border-color:var(--ember)}
+#dag .dagrad small{color:var(--mute);font-size:12px;font-weight:500;font-variant-numeric:tabular-nums}
+#dag .ok small{color:var(--ember)}
+#dag .lite{width:56px;height:56px;overflow:hidden;border-radius:8px}
+#dag .lite .tile{display:block;padding:0;transform:scale(.6364);transform-origin:0 0}
+#dag .hake{position:absolute;right:6px;top:6px;width:20px;height:20px;border-radius:50%;background:var(--ember);padding:3px}
+#dag .del{width:100%;min-height:44px;margin-top:8px;border:0;border-radius:12px;background:transparent;color:var(--ember);font:600 14px/1 Inter,system-ui,sans-serif}
 
 /* ---- ForgeSlide (slide bars sideways, full rows melt, a new row pushes up) ---- */
 body:not([data-view=slide])>#fsl{display:none}
@@ -1241,7 +1252,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
   <div class="tiles">
-    <button type="button" class="tile" data-go="duko" data-v="1.82" data-kat="hjerne">
+    <button type="button" class="tile" data-go="duko" data-v="1.92" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
       <span><h2>Forge<b>Duko</b></h2><p>Finn de skjulte amboltene. Én i hver rad, kolonne og farge, og de rører aldri hverandre.</p><span class="st" id="stDuko"></span></span>
     </button>
@@ -1249,7 +1260,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic" id="picBlast" style="grid-template-columns:repeat(5,1fr)"></span>
       <span><h2>Forge<b>Blast</b></h2><p>Dra brikker inn på brettet. Fulle rader og kolonner smelter bort. Lad hammeren og slå deg fri.</p><span class="st" id="stBlast"></span></span>
     </button>
-        <button type="button" class="tile" data-go="place" data-v="1.82" data-kat="hjerne">
+        <button type="button" class="tile" data-go="place" data-v="1.92" data-kat="hjerne">
       <span class="pic fpic" id="picPlace" style="grid-template-columns:repeat(5,1fr)"></span>
       <span><h2>Forge<b>Placement</b></h2><p>Snu og speil brikkene til de fyller rammen helt. Hver oppgave har en løsning.</p><span class="st" id="stPlace"></span></span>
     </button>
@@ -1305,7 +1316,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic slpic" id="picSlide"></span>
       <span><h2>Forge<b>Slide</b></h2><p>Skyv barrene sideveis og la dem falle. Fulle rader smelter bort, og en ny rad presser seg opp nedenfra.</p><span class="st" id="stSlide"></span></span>
     </button>
-    <button type="button" class="tile" data-go="water" data-v="1.82" data-kat="hjerne">
+    <button type="button" class="tile" data-go="water" data-v="1.92" data-kat="hjerne">
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell vannet mellom rørene til hvert rør har bare én farge. Nye brett hver gang.</p><span class="st" id="stWater"></span></span>
     </button>
@@ -1322,7 +1333,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og støt samtidig. Dytt de andre ut i smelta, og stå igjen til slutt.</p><span class="st"></span></span>
     </button>
   </div>
-  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.91 · 26.12.2026 03:12</p>
+  <p class="ver" style="margin:auto 0 0;padding-top:18px;text-align:center;color:#F9A800;font-size:13px;font-variant-numeric:tabular-nums">Versjon 1.92 · 26.12.2026 03:12</p>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -1423,7 +1434,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <div class="ov" id="fpWinOv" hidden>
   <div class="card">
     <h2>Formen er fylt</h2>
-    <p>Alle brikkene passet.</p>
+    <p id="fpWinText">Alle brikkene passet.</p>
     <div class="big" id="fpWinStats"></div>
     <div class="endlvl" id="fpLvlBox">
       <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
@@ -2465,6 +2476,34 @@ for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){
   if(v){const b=document.createElement('button');b.type='button';b.className='hjknapp';b.textContent='Slik spiller du';b.onclick=()=>{ov.hidden=true;aapne(v)};ov.querySelector('.card>.row:last-child').before(b)}
 }
 
+// ---------- today's puzzles ----------
+// The same board for everyone, new at midnight: the generator runs with Math.random seeded by date and game.
+// A game joins with forgeDag.reg(go, fn): fn(d) is called when the game opens, d = '2026-12-26' for today's board or null for the
+// player's own round. The two live in separate saves, so neither is lost. forgeDag.done(go,d,text) when it is solved.
+// localStorage forgegames.dag = {'2026-12-26':{duko:'3:12'}}: what was solved, day by day. Kept on the phone only.
+{
+const DAG='forgegames.dag',G={};let vil=null;
+const iso=t=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const naa=()=>iso(new Date()),les=()=>{try{const v=JSON.parse(get(DAG));return v&&typeof v=='object'?v:{}}catch(e){return{}}};
+const for1=d=>{const t=new Date(d+'T12:00');t.setDate(t.getDate()-1);return iso(t)};
+window.forgeDag={naa,les,
+  reg(go,fn){G[go]=fn},spill:()=>Object.keys(G),
+  // easy at the start of the week, hard in the weekend
+  lv:d=>[2,0,0,1,1,1,2][new Date(d+'T12:00').getDay()],
+  seed(go,d,fn){let s=2166136261;for(const c of go+d)s=Math.imul(s^c.charCodeAt(0),16777619);const ekte=Math.random;
+    Math.random=()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+    try{return fn()}finally{Math.random=ekte}},
+  done(go,d,txt){const v=les(),k=Object.keys(v).sort();v[d]={[go]:txt,...v[d]};while(k.length>400)delete v[k.shift()];set(DAG,JSON.stringify(v))},
+  // days in a row with at least one solved; today counts once it is done, and does not break the row before that
+  rekke(){const v=les();let d=naa(),n=0;if(!v[d])d=for1(d);while(v[d]){n++;d=for1(d)}return n},
+  tekst(){const n=this.rekke();return n+(n==1?' dag':' dager')+' på rad'},
+  igjen(){const v=les()[naa()]||{};return this.spill().filter(g=>!v[g]&&!this.skjult?.(g))},
+  vil(go){vil=go},enter(v){const d=vil==v?naa():null;vil=null;G[v]?.(d)},
+  // finish card: no level to choose, and the button leads to the next puzzle of the day, or shares the result
+  kort(boks,knapp,dag){boks.hidden=!!dag;if(dag)knapp.textContent=this.igjen().length?'Neste oppgave':'Del resultatet'},
+  videre(knapp){const g=this.igjen()[0];if(g)this.aapne(g,true);else this.del(knapp)},
+};
+}
 // ---------- next level ----------
 // Random level for Neste. In the children's games it stays on Lett and Middels, unless the round just played was harder.
 window.forgeRandom=(go,lv)=>document.querySelector(`#hub [data-go="${go}"][data-barn]`)?Math.random()*(Math.max(1,+lv||0)+1)|0:Math.random()*4|0;
@@ -2704,9 +2743,11 @@ const buzz=(p,s)=>{window.forgeSound?.play(s||(p===4||p===6?'tick':''));if(!vib)
 let S=null,P=null,undo=[],hint=null,bad=-1,busy=false,drag=null;
 const board=$('board');
 const fmt=s=>{const h=s/3600|0,m=(s/60|0)%60,x=s%60;return(h?h+':'+String(m).padStart(2,'0'):m)+':'+String(x).padStart(2,'0')};
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let dag=null; // today's puzzle: its date, saved beside the player's own round
+const key=()=>dag?KEY+'.dag':KEY;
+function save(){if(S)try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}}
 function valid(s){return s&&s.N>=5&&Array.isArray(s.reg)&&s.reg.length==s.N*s.N&&Array.isArray(s.sol)&&Array.isArray(s.m)}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));return valid(s)?s:null}catch(e){return null}}
+function load(){try{const s=JSON.parse(localStorage.getItem(key()));return valid(s)?s:null}catch(e){return null}}
 
 function showHint(t){$('hintText').textContent=t;$('hint').hidden=false}
 function clearHint(){if(hint){hint=null;$('hint').hidden=true;render()}}
@@ -2745,12 +2786,13 @@ function forgeFx(i){
   buzz(22,'ambolt');
   setTimeout(()=>fx.remove(),MOTION.base);
 }
-function newGame(lvl){
+function newGame(lvl,d){
   if(busy)return;busy=true;closeOv();clearHint();
   setTimeout(()=>{
-    const o=Engine.generate(lvl);
+    if(!d&&dag)save();dag=d||null;
+    const o=d?forgeDag.seed('duko',d,()=>{const o=Engine.generate(lvl);o.cm=colorMap(o.N,o.reg);return o}):Engine.generate(lvl);
     S={lvl,N:o.N,reg:o.reg,sol:o.sol,m:Array(o.N*o.N).fill(0),lives:3,miss:0,hints:0,time:0,over:0};
-    try{localStorage.setItem(KEY+'.lvl',lvl)}catch(e){}
+    if(d){S.dag=d;S.cm=o.cm}else try{localStorage.setItem(KEY+'.lvl',lvl)}catch(e){}
     undo=[];hint=null;bad=-1;busy=false;save();build();
   },30);
 }
@@ -2767,7 +2809,7 @@ function placeAnvil(i){
       const N=S.N,r=i/N|0,c=i%N,list=[];
       for(let j=0;j<N*N;j++){const rj=j/N|0,cj=j%N;if(S.m[j]==0&&(rj==r||cj==c||S.reg[j]==S.reg[i]||(Math.abs(rj-r)<2&&Math.abs(cj-c)<2))){S.m[j]=1;list.push([j,Math.max(Math.abs(rj-r),Math.abs(cj-c))])}}
     }
-    if(S.m.filter(v=>v==2).length==S.N){S.over=2;setTimeout(showEnd,600)}
+    if(S.m.filter(v=>v==2).length==S.N){S.over=2;if(dag)forgeDag.done('duko',dag,fmt(S.time));setTimeout(showEnd,600)}
   }else{
     S.lives--;S.miss++;bad=i;S.m[i]=1;buzz([40,50,40],'feil');
     setTimeout(()=>{bad=-1;render()},700);
@@ -2823,7 +2865,7 @@ function applyHint(){
 }
 
 function showEnd(){
-  const won=S.over==2;
+  const won=S.over==2;if(!S.over)return;
   $('endTitle').textContent=won?'Smidd!':'Ilden slukket';$('endTitle').classList.toggle('won',won);
   $('endText').textContent=won?`Alle ${S.N} amboltene funnet på ${LV[S.lvl].n.toLowerCase()}.`:'Tre feil på dette brettet. Prøv det igjen, eller ta et nytt.';
   $('endStats').innerHTML=[['Tid',fmt(S.time)],['Feil',S.miss],['Hint',S.hints]].map(([a,b])=>`<div><b>${b}</b>${a}</div>`).join('');
@@ -2831,10 +2873,17 @@ function showEnd(){
   // Bjørn 2026-12-16: pick the next level right on the finish card, then Neste
   $('dukoLvlBox').hidden=!won;$('endAlt').hidden=won;$('endMain').textContent=won?'Neste':'Nytt brett';
   $('dukoEndLvl').value=S.lvl;$('dukoLvlBox').classList.add('rnd');syncEndLvl();
+  if(dag){$('endText').textContent=won?`Dagens ForgeDuko er løst. ${forgeDag.tekst()}.`:'Tre feil. Dagens brett er det samme hele dagen, så prøv igjen.';$('endMain').hidden=!won;if(won)forgeDag.kort($('dukoLvlBox'),$('endMain'),dag)}else $('endMain').hidden=false;
   if($('endOv').hidden&&document.body.dataset.view=='duko')window.forgeSound?.play(won?'vinn':'tap');
   $('endOv').hidden=false;
 }
 // Forge Games: coming back to a finished board shows its finish card again (it has the home button)
+forgeDag.reg('duko',d=>{
+  if(d==dag&&(!d||S))return;
+  save();dag=d;undo=[];bad=-1;hint=null;drag=null;$('hint').hidden=true;closeOv();
+  const s=load();if(s&&(!d||s.dag==d)){S=s;build()}
+  else if(d)newGame(forgeDag.lv(d),d);else newGame(+(localStorage.getItem(KEY+'.lvl')??2));
+});
 window.dukoShow=()=>{if(S&&S.over&&$('endOv').hidden)showEnd()};
 function syncEndLvl(){const l=+$('dukoEndLvl').value;[...$('dukoEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
 function openNew(){$('lvlIn').value=S?S.lvl:2;syncLvl();$('endOv').hidden=true;$('newOv').hidden=false;$('lvlIn').focus()}
@@ -2857,7 +2906,7 @@ $('lvlIn').oninput=syncLvl;
 $('cancelNew').onclick=closeOv;
 $('startNew').onclick=()=>newGame(+$('lvlIn').value);
 // Bjørn 2026-12-16: Neste picks a random level unless one is chosen on the card (Tilfeldig turns random back on)
-$('endMain').onclick=()=>newGame(S.over!=2?S.lvl:$('dukoLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('dukoEndLvl').value);
+$('endMain').onclick=()=>dag?forgeDag.videre($('endMain')):newGame(S.over!=2?S.lvl:$('dukoLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('dukoEndLvl').value);
 $('dukoEndLvl').oninput=()=>{$('dukoLvlBox').classList.remove('rnd');syncEndLvl();buzz(4)};
 $('dukoLvlBox').querySelector('[data-rnd]').onclick=()=>{$('dukoLvlBox').classList.add('rnd');buzz(4)};
 $('endAlt').onclick=()=>S.over==2?openNew():restart();
@@ -3722,12 +3771,15 @@ const stage=$('fpStage'),board=$('fpBoard'),tray=$('fpTray');
 let S=null,cs=40,m=20,sel=-1,drag=null,ghost=null,hint=null,timer=0,solvedN={};
 function winCard(w){$('fpWinStats').innerHTML=`<div>Tid<b>${fmt(w.ms)}</b></div><div>Brikker<b>${w.n}</b></div><div>Løst (${w.lvl.toLowerCase()})<b>${w.solved}</b></div>`;$('fpWinOv').hidden=false}
 
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
-function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.t)&&Array.isArray(s.pcs)&&s.pcs.length){if(s.mirror===undefined)s.mirror=s.lv>=2;return s}}catch(e){}return null}
+let dag=null; // today's puzzle: its date, saved beside the player's own round
+const key=()=>dag?KEY+'.dag':KEY;
+function save(){try{localStorage.setItem(key(),JSON.stringify(S))}catch(e){}}
+function load(){try{const s=JSON.parse(localStorage.getItem(key()));if(s&&Array.isArray(s.t)&&Array.isArray(s.pcs)&&s.pcs.length){if(s.mirror===undefined)s.mirror=s.lv>=2;return s}}catch(e){}return null}
 const getLv=()=>{try{const x=localStorage.getItem(LVKEY);if(x!==null&&x>=0&&x<=3)return +x}catch(e){}return 1};
-function fresh(lv=getLv()){
-  const mirror=mirrorOn(),P=FPE.generate(lv,mirror);if(!P)return;
-  S={lv,H:P.H,W:P.W,t:P.t,pcs:P.pcs.map((p,i)=>({o:p.o,sol:p.sol,at:null,c:i%COLORS.length})),ms:0,done:false,hints:0,mirror};
+function fresh(lv=getLv(),d=null){
+  const mirror=!d&&mirrorOn(),P=d?forgeDag.seed('place',d,()=>FPE.generate(lv,false)):FPE.generate(lv,mirror);if(!P)return;
+  if(!d&&dag&&S)save();dag=d;
+  S={lv,H:P.H,W:P.W,t:P.t,pcs:P.pcs.map((p,i)=>({o:p.o,sol:p.sol,at:null,c:i%COLORS.length})),ms:0,done:false,hints:0,mirror};if(d)S.dag=d;
   sel=-1;hint=null;closeHint();save();layout();draw();
 }
 // occupancy: index of piece on each cell, -1 empty
@@ -3798,6 +3850,7 @@ function turn(i,fn,pivot){ // rotate or flip; on the board it turns around the t
 function check(){
   const g=occ();if(S.t.some((v,k)=>v&&g[k]<0))return;
   S.done=true;sel=-1;solvedN[S.lv]=(solvedN[S.lv]||0)+1;try{localStorage.setItem(STKEY,JSON.stringify(solvedN))}catch(e){}
+  if(dag)forgeDag.done('place',dag,fmt(S.ms));
   save();buzz([20,50,30,50,60],'vinn');
   requestAnimationFrame(()=>{board.classList.add('won');setTimeout(()=>board.classList.remove('won'),MOTION.slow)});
   setTimeout(showWin,motion?MOTION.slow:0);
@@ -3805,7 +3858,8 @@ function check(){
 function showWin(){
   if(document.body.dataset.view!='place')return;
   $('fpWinStats').innerHTML=`<div>Tid<b>${fmt(S.ms)}</b></div><div>Brikker<b>${S.pcs.length}</b></div><div>Hint<b>${S.hints||0}</b></div><div>Løst (${FPE.LV[S.lv].name.toLowerCase()})<b>${solvedN[S.lv]||0}</b></div>`;
-  $('fpEndLvl').value=S.lv;$('fpLvlBox').classList.add('rnd');syncEnd();
+  $('fpEndLvl').value=S.lv;$('fpLvlBox').classList.add('rnd');syncEnd();$('fpNext').textContent='Neste';forgeDag.kort($('fpLvlBox'),$('fpNext'),dag);
+  $('fpWinText').textContent=dag?`Dagens ForgePlacement er løst. ${forgeDag.tekst()}.`:'Alle brikkene passet.';
   $('fpWinOv').hidden=false;
 }
 function syncEnd(){const l=+$('fpEndLvl').value;[...$('fpEndTicks').children].forEach((s,k)=>s.classList.toggle('on',k==l))}
@@ -3897,14 +3951,15 @@ $('fpVib').onchange=()=>{const on=$('fpVib').checked;try{localStorage.setItem('f
   const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
 const newLvl=()=>{const l=+$('fpLvlIn').value;try{localStorage.setItem(LVKEY,l)}catch(e){}return l};
 const newMir=()=>{const on=$('fpMir').checked;try{localStorage.setItem(MKEY,on?'1':'0')}catch(e){}return on};
-$('fpSetDone').onclick=()=>{const l=newLvl(),mi=newMir();$('fpSetOv').hidden=true;if(l!=S.lv||mi!=!!S.mirror)fresh(l)};
+$('fpSetDone').onclick=()=>{if(dag&&+$('fpLvlIn').value==S.lv){newMir();$('fpSetOv').hidden=true;return}
+  const l=newLvl(),mi=newMir();$('fpSetOv').hidden=true;if(l!=S.lv||mi!=!!S.mirror)fresh(l)};
 $('fpNewBtn').onclick=()=>{newLvl();newMir();$('fpSetOv').hidden=true;fresh()};
 $('fpCancel').onclick=closeOv;
 $('fpStart').onclick=()=>{closeOv();fresh()};
 $('fpEndLvl').oninput=()=>{$('fpLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
 $('fpLvlBox').querySelector('[data-rnd]').onclick=()=>{$('fpLvlBox').classList.add('rnd');buzz(4)};
 // Neste: a random level unless the player picked one on the card (Bjørn 2026-12-16)
-$('fpNext').onclick=()=>{const l=$('fpLvlBox').classList.contains('rnd')?forgeRandom('place',S.lv):+$('fpEndLvl').value;try{localStorage.setItem(LVKEY,l)}catch(e){}closeOv();fresh(l)};
+$('fpNext').onclick=()=>{if(dag){forgeDag.videre($('fpNext'));return}const l=$('fpLvlBox').classList.contains('rnd')?forgeRandom('place',S.lv):+$('fpEndLvl').value;try{localStorage.setItem(LVKEY,l)}catch(e){}closeOv();fresh(l)};
 addEventListener('keydown',e=>{if(document.body.dataset.view!='place')return;
   if(e.key=='Escape'){if(!$('fpHint').hidden){clearHint();draw()}else closeOv()}
   else if((e.key=='r'||e.key=='R')&&sel>=0&&!ovOpen()&&!S.done)turn(sel,rot);
@@ -3922,6 +3977,10 @@ try{solvedN=JSON.parse(localStorage.getItem(STKEY))||{}}catch(e){}
 function show(){
   if(!S)fresh();requestAnimationFrame(()=>{layout();draw();$('fpTime').textContent=fmt(S.ms);if(S.done)showWin()})}
 S=load();
+forgeDag.reg('place',d=>{
+  if(d==dag&&(!d||S))return;
+  if(S)save();dag=d;sel=-1;hint=null;closeHint();S=load();if(d&&S?.dag!=d){S=null;fresh(forgeDag.lv(d),d)}
+});
 Object.defineProperty(window,'forgePlacement',{value:{
   show,
   hide(){if(drag){drag.el?.remove();drag=null;ghost=null}closeOv()},
@@ -10225,12 +10284,15 @@ let sym=ls.get(SYMKEY,'0')=='1';
 // T={lv,start:[tube strings],t:[...],hist:[[...]],extra,moves,ms,hints,done}
 let T=null,sel=-1,busy=false,tipT=0,els=[];
 
-function save(){if(T)ls.set(KEY,JSON.stringify(T))}
-function load(){try{const t=JSON.parse(ls.get(KEY,'null'));if(t&&Array.isArray(t.t)&&Array.isArray(t.start)&&t.lv>=0&&t.lv<4){t.hist=t.hist||[];t.cap=t.cap||4;return t}}catch(e){}return null}
-function fresh(lv){
+let dag=null; // today's puzzle: its date, saved beside the player's own round
+const key=()=>dag?KEY+'.dag':KEY;
+function save(){if(T)ls.set(key(),JSON.stringify(T))}
+function load(){try{const t=JSON.parse(ls.get(key(),'null'));if(t&&Array.isArray(t.t)&&Array.isArray(t.start)&&t.lv>=0&&t.lv<4){t.hist=t.hist||[];t.cap=t.cap||4;return t}}catch(e){}return null}
+function fresh(lv,d=null){
   if(lv==null)lv=getLv();
-  const L=LV[lv],s=X.hard(L.n,L.cap,EMPTY,L.pick);
-  T={lv,cap:L.cap,start:s.slice(),t:s.slice(),hist:[],extra:false,moves:0,ms:0,hints:0,done:false};
+  if(!d&&dag)save();dag=d;
+  const L=LV[lv],lag=()=>X.hard(L.n,L.cap,EMPTY,L.pick),s=d?forgeDag.seed('water',d,lag):lag();
+  T={lv,cap:L.cap,start:s.slice(),t:s.slice(),hist:[],extra:false,moves:0,ms:0,hints:0,done:false};if(d)T.dag=d;
   sel=-1;closeOv();save();build();msg('Trykk et rør, så der det skal.');
 }
 const msg=t=>{$('wtMsg').textContent=t||''};
@@ -10267,7 +10329,7 @@ function render(){
   hud();
 }
 function hud(){
-  $('wtLvl').textContent=LV[T.lv].name+' · '+LV[T.lv].n+' farger'+(T.cap!=4?' · '+T.cap+' lag':'');
+  $('wtLvl').textContent=(dag?'Dagens · ':'')+LV[T.lv].name+' · '+LV[T.lv].n+' farger'+(T.cap!=4?' · '+T.cap+' lag':'');
   $('wtTime').textContent=fmt(T.ms);
   $('wtUndo').disabled=!T.hist.length||T.done;
   $('wtAdd').disabled=T.extra||T.done;
@@ -10393,7 +10455,7 @@ async function pour(i,j){
   a.classList.remove('sel');
   render();a.style.visibility='';if(cv){cv.style.display='none'}buzz(10);
   if(T.t[j].length==T.cap&&X.uni(T.t[j])){buzz([12,40,18],'ferdig');msg('Et rør er ferdig.')}
-  if(X.won(T.t,T.cap)){T.done=true;solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(()=>window.forgeSound?.play('vinn'),M.slow);setTimeout(winCard,M.slow);return}
+  if(X.won(T.t,T.cap)){T.done=true;if(dag)forgeDag.done('water',dag,T.moves+' trekk');solved[T.lv]=(solved[T.lv]||0)+1;ls.set(SOLKEY,JSON.stringify(solved));save();hud();busy=false;setTimeout(()=>window.forgeSound?.play('vinn'),M.slow);setTimeout(winCard,M.slow);return}
   if(!X.moves(T.t,T.cap,false).length)msg('Ingen trekk igjen. Angre, ta et ekstra rør eller start igjen.');
   save();busy=false;
 }
@@ -10420,14 +10482,16 @@ $('wtHint').onclick=()=>{
 function winCard(){
   $('wtWinText').textContent=LV[T.lv].name+' · '+LV[T.lv].n+' farger';
   $('wtWinStats').innerHTML=`<div>Trekk<b>${T.moves}</b></div><div>Tid<b>${fmt(T.ms)}</b></div><div>Løst (${LV[T.lv].name.toLowerCase()})<b>${solved[T.lv]||0}</b></div>`;
-  $('wtEndLvl').value=T.lv;$('wtLvlBox').classList.add('rnd');syncEnd();$('wtWinOv').hidden=false;
+  $('wtEndLvl').value=T.lv;$('wtLvlBox').classList.add('rnd');syncEnd();
+  $('wtNext').textContent='Neste';forgeDag.kort($('wtLvlBox'),$('wtNext'),dag);if(dag)$('wtWinText').textContent=`Dagens ForgeWater er løst. ${forgeDag.tekst()}.`;
+  $('wtWinOv').hidden=false;
 }
 const ticks=(inp,box)=>{const l=+$(inp).value;[...$(box).children].forEach((s,k)=>s.classList.toggle('on',k==l))};
 const syncEnd=()=>ticks('wtEndLvl','wtEndTicks');
 $('wtEndLvl').oninput=()=>{$('wtLvlBox').classList.remove('rnd');syncEnd();buzz(4)};
 $('wtLvlBox').querySelector('[data-rnd]').onclick=()=>{$('wtLvlBox').classList.add('rnd');buzz(4)};
 // Neste: a random level unless the player picked one on the card (same rule as the other games)
-$('wtNext').onclick=()=>{const l=$('wtLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('wtEndLvl').value;ls.set(LVKEY,l);closeOv();fresh(l)};
+$('wtNext').onclick=()=>{if(dag){forgeDag.videre($('wtNext'));return}const l=$('wtLvlBox').classList.contains('rnd')?Math.random()*4|0:+$('wtEndLvl').value;ls.set(LVKEY,l);closeOv();fresh(l)};
 
 // ---- settings ----
 const ovOpen=()=>!$('wtSetOv').hidden||!$('wtWinOv').hidden;
@@ -10437,7 +10501,7 @@ $('wtLvlIn').oninput=()=>{ticks('wtLvlIn','wtTicks');buzz(4)};
 $('wtVib').onchange=()=>{const on=$('wtVib').checked;ls.set('forgeduko.vib',on?'1':'0');
   const d=$('vibIn');if(d&&d.checked!=on){d.checked=on;d.dispatchEvent(new Event('change'))}else buzz(30)};
 $('wtSym').onchange=()=>{sym=$('wtSym').checked;ls.set(SYMKEY,sym?'1':'0');if(T)render()};
-$('wtSetDone').onclick=()=>{const l=+$('wtLvlIn').value;ls.set(LVKEY,l);$('wtSetOv').hidden=true;if(T&&l!=T.lv)fresh(l)};
+$('wtSetDone').onclick=()=>{const l=+$('wtLvlIn').value;if(dag&&l==T.lv){$('wtSetOv').hidden=true;return}ls.set(LVKEY,l);$('wtSetOv').hidden=true;if(T&&l!=T.lv)fresh(l)};
 $('wtNewBtn').onclick=()=>{const l=+$('wtLvlIn').value;ls.set(LVKEY,l);$('wtSetOv').hidden=true;fresh(l)};
 
 addEventListener('keydown',e=>{if(document.body.dataset.view!='water')return;if(e.key=='Escape')closeOv()});
@@ -10448,6 +10512,10 @@ setInterval(()=>{if(document.body.dataset.view!='water'||document.hidden||window
 {const pic=$('picWater');if(pic){const t=['adbc','cbda','bcad','dddd'],C=[COL.a,COL.f,COL.c,COL.h];
   pic.innerHTML=t.map(s=>`<b class="${X.uni(s)?'d':''}">${s.split('').map(ch=>`<i style="--c:${C['abcd'.indexOf(ch)]}"></i>`).join('')}</b>`).join('')}}
 
+forgeDag.reg('water',d=>{
+  if(d==dag&&(!d||T))return;
+  save();dag=d;sel=-1;clearTip();T=load();if(d&&T?.dag!=d){T=null;fresh(forgeDag.lv(d),d)}
+});
 window.forgeWater={
   show(){
     if(!T){T=load();if(!T){requestAnimationFrame(()=>fresh());return}}
@@ -13484,6 +13552,7 @@ function show(v){
   if(was=='yatzy'&&v!='yatzy')window.forgeYatzy?.hide();
   document.body.dataset.view=v;
   try{localStorage.setItem('forgegames.view',v)}catch(e){}
+  window.forgeDag?.enter(v);
   if(v=='duko')window.dukoShow?.();
   if(v=='blast')window.forgeBlast?.show();
   if(v=='place')window.forgePlacement?.show();
@@ -13511,9 +13580,12 @@ function go(v){
   if(v=='hub'){if(inApp){history.back();return}history.replaceState(null,'',location.pathname+location.search);fade('hub');return}
   inApp=true;location.hash=HASH[v];
 }
+// today's puzzle; from one finish card straight to the next game it takes the place of the first, so back still leads to the menu
+if(window.forgeDag)forgeDag.aapne=(v,bytt)=>{forgeDag.vil(v);document.querySelectorAll('.ov').forEach(o=>o.hidden=true);if(bytt&&inApp)location.replace(HASH[v]);else go(v)};
 addEventListener('hashchange',()=>{const v=VIEWS[location.hash]||'hub';if(v=='hub')inApp=false;fade(v)});
 document.addEventListener('click',e=>{
   const h=e.target.closest('[data-home]');if(h){e.preventDefault();document.querySelectorAll('.ov').forEach(o=>o.hidden=true);go('hub');return}
+  const g=e.target.closest('[data-dag]');if(g){window.forgeDag.aapne(g.dataset.dag);return}
   const t=e.target.closest('[data-go]');if(t?.dataset.live){location.href=t.dataset.live;return}if(t)go(t.dataset.go);
 });
 document.addEventListener('keydown',e=>{if((e.key=='Enter'||e.key==' ')&&e.target.matches('h1[data-home]')){e.preventDefault();go('hub')}});
@@ -13531,6 +13603,7 @@ const bl=[-1,-1,-1,4,4, 2,-1,-1,-1,4, 2,2,-1,6,6, 'y','y','y','y','y', 5,-1,0,0,
   $('picBlast').style.display='block';$('picBlast').appendChild(cv);window.forgeStyles.picture(cv,bl.map(v=>v=='y'?0:v),5)}
 const LV=['Lett','Middels','Vanskelig','Ekspert'];
 function stats(){
+  window.forgeDag?.vis?.();
   let l=null;try{const x=localStorage.getItem('forgeduko.v1.lvl');if(x!==null)l=LV[+x]}catch(e){}
   $('stDuko').textContent=l?'Nivå: '+l:'';
   const b=window.forgeBlast?.best()||0;$('stBlast').textContent=b?'Rekord: '+b:'';
@@ -13618,6 +13691,7 @@ function filt(){
   const vis=KAT.find(([k])=>k==fil)[2];
   KAT.forEach(([k,,f],i)=>{nav.children[i].hidden=!ts.some(f);nav.children[i].setAttribute('aria-pressed',k==fil)});
   for(const t of ts){const ja=vis(t);t.classList.toggle('skjul',!ja);if('live'in t.dataset)t.nextElementSibling?.classList.toggle('skjul',!ja)}
+  document.getElementById('dag')?.classList.toggle('skjul',fil!='');
   // a heading goes with its list
   for(const b of document.querySelectorAll('#hub .tiles')){const tom=![...b.children].some(t=>t.matches('.tile:not(.skjul)'));b.classList.toggle('skjul',tom);b.previousElementSibling?.classList.toggle('skjul',tom||fil!='')}
 }
@@ -13705,6 +13779,43 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{const f=e.target.closest&&e.target.closest('#hub .tfav');if(f&&(e.key=='Enter'||e.key==' ')){e.preventDefault();e.stopPropagation();toggleFav(f.closest('.tile'))}},true);
 hub.addEventListener('contextmenu',e=>{if(e.target.closest('.tile'))e.preventDefault()});
 }
+}
+
+</script>
+<script>
+// ---- hub: today's puzzles (forgeDag) ----
+{
+const hub=document.getElementById('hub'),NAVN={duko:'Duko',place:'Placement',water:'Water',hammer:'Hammer'},LV=['Lett','Middels','Vanskelig'];
+const ls=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+// ForgeHammer has had its own piece of the day all along; it joins once the player has been through the tutorial
+if(window.forgeHammer&&document.getElementById('hmDay')){
+  forgeDag.reg('hammer',d=>{if(d&&ls('forgehammer.v1')?.day!=+d.replaceAll('-',''))document.getElementById('hmDay').click()});
+  forgeDag.skjult=g=>g=='hammer'&&!localStorage.getItem('forgehammer.taught');
+}
+const boks=document.createElement('section');boks.id='dag';boks.setAttribute('aria-label','Dagens oppgaver');
+hub.querySelector('.filter')?.after(boks);
+boks.classList.toggle('skjul',!!hub.querySelector('.filter [aria-pressed=true]')?.dataset.k); // the chosen category is already in place
+const bilde=go=>{const s=hub.querySelector(`[data-go="${go}"] .pic`),k=s.cloneNode(true),c=s.querySelectorAll('canvas');k.removeAttribute('id');k.querySelectorAll('[id]').forEach(e=>e.removeAttribute('id'));
+  k.querySelectorAll('canvas').forEach((e,i)=>e.getContext('2d').drawImage(c[i],0,0));const w=document.createElement('span');w.className='tile';w.append(k);return w};
+let vist='';
+forgeDag.vis=()=>{
+  const d=forgeDag.naa(),h=ls('forgehammer.day');
+  if(h?.d==+d.replaceAll('-','')&&!forgeDag.les()[d]?.hammer)forgeDag.done('hammer',d,h.q+' %');
+  const f=forgeDag.les()[d]||{},n=forgeDag.rekke(),ny=JSON.stringify([d,f,n,forgeDag.igjen()]);if(ny==vist)return;vist=ny;
+  boks.innerHTML=`<h3 class="tilehd">Dagens oppgaver${n?`<b>${forgeDag.tekst()}</b>`:''}</h3><div class="dagrad"></div>`;
+  for(const g of forgeDag.spill()){if(forgeDag.skjult?.(g))continue;
+    const b=document.createElement('button');b.type='button';b.dataset.dag=g;b.className=f[g]?'ok':'';
+    b.innerHTML=`<span class="lite"></span><span>${NAVN[g]}</span><small></small>`+(f[g]?'<svg class="hake" viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-label="Løst"><path d="M5 13l4.500 4.500L19 7"/></svg>':'');
+    b.firstChild.append(bilde(g));b.querySelector('small').textContent=f[g]||(g=='hammer'?'Smistykke':LV[forgeDag.lv(d)]);boks.lastChild.append(b)}
+  if(!forgeDag.igjen().length){const b=document.createElement('button');b.type='button';b.className='del';b.textContent='Del resultatet';b.onclick=()=>forgeDag.del(b);boks.append(b)}
+};
+forgeDag.del=async b=>{
+  const d=forgeDag.naa(),f=forgeDag.les()[d]||{};
+  const text=`Forge Games ${new Date(d+'T12:00').toLocaleDateString('nb-NO',{day:'numeric',month:'long'})}\n`+Object.entries(f).map(([g,t])=>`Forge${NAVN[g]||g}: ${t}`).join('\n')+`\n${forgeDag.tekst()}`;
+  try{if(navigator.share){await navigator.share({text});return}await navigator.clipboard.writeText(text);b.textContent='Kopiert'}catch(e){if(e.name!='AbortError')b.textContent='Kunne ikke dele'}
+};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.dataset.view=='hub')forgeDag.vis()});
+forgeDag.vis();
 }
 
 </script>
