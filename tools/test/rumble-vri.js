@@ -1,5 +1,5 @@
 // Tester vriene, dusøren, barnehjelp, øveplata, brudd på nettet og den som falt sist i ForgeRumble
-const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch({args:['--disable-3d-apis']});const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
 const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,serviceWorkers:'block'});c.setDefaultTimeout(9000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('http://localhost:8123/live/'+u);return p};
 const tv=await side(1280,720,false,'rumble-tv.html');await tv.waitForSelector('.kode');const kode=await tv.locator('.kode').innerText();const M=[];for(const n of['Anna',"Per & O'Neil"]){const p=await side(360,640,true,'rumble.html#'+kode);await p.fill('#navn',n);await p.click('.go');await p.waitForSelector('#ov');M.push(p)}const[m,m2]=M;
 // øveplata: et støt flytter smeden på mobilen, men sender ingenting
