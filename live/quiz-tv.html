@@ -45,7 +45,7 @@ const $ = s => document.querySelector(s), M = $('#m'), KATS = JR ? [] : [...new 
 const N = Nett('tv'), JSETT = JR ? les('forge.junior.sett', {}) : null, B = JR ? { hent: async () => {}, merk: i => { JSETT[i] = Date.now(); lagre('forge.junior.sett', JSETT) } } : Brukt(N, 'forge.quiz.brukt'); let me, P = {}, G, tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
 const STD = { n: 10, t: 20, lvl: 'mix', off: [], fart: true, rekke: true, hent: true, dobbel: true, auto: false, ...(JR ? { t: 30, lvl: 'j2', fart: false, rekke: false, dobbel: false, auto: true, les: true } : {}) }, L = Lyd('forge.live.lyd');
 const rot = () => 'rooms/' + G.code;
-Bytt.tv(JR ? 'junior' : 'quiz', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
+L.tv(); Bytt.tv(JR ? 'junior' : 'quiz', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
 /* Loggen skrives når resultatet vises, og på nytt når et svar rettes der. Er spillet slettet fra loggen, kommer det ikke tilbake. */
 const LG = Logg(JR ? 'forge.junior.logg' : 'forge.quiz.logg'), LV = LoggTv(LG);
 const loggfor = () => { const n = G.qs.filter(x => !x.strok).length; LV.for(tavle().map(p => p.sv?.some(v => v != null) ? p : { ...p, g: 0 }), { n, of: n + Math.max(0, (G.av || 0) - G.qs.length), niv: nivaNavn(G.opt.lvl) }, p => ({ r: rette(p), q: G.qs.filter((x, i) => !x.strok && p.sv?.[i] !== undefined).length })) };

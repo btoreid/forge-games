@@ -83,7 +83,7 @@ Kategoriene har «Velg alle» og «Velg bort alle» også her og i solospillet. 
 
 Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsmål teller dobbelt, og spillet kan gå videre av seg selv (`dobbel` og `auto` i valgene). Klokka står når TV-en er uten nett, og mobilen sender et svar på nytt til det kommer fram.
 
-`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`.
+`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. `tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
 
 ## ForgeJunior (barnequiz)
 

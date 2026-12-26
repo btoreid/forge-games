@@ -28,7 +28,7 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 const $ = s => document.querySelector(s), M = $('#m'), GK = 'forge.live.escape', N = Nett('tv'), LYD = Lyd('forge.live.lyd'), { GATER, ROM, NIVA, TID, PLATE } = ESC;
 const STD = { rom: 'smia', niva: 1, tid: true, lyd: true }, MAKS = 24, HINT = 30;
 let me, P = {}, G, borte = new Set(), dirty = false, sistSendt = '', E3 = null, av;
-const rot = () => 'rooms/' + G.code, gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, dl: 0, igjen: igjen(), lagra: Date.now() }); Bytt.husk() }; Bytt.tv('escape', GK);
+const rot = () => 'rooms/' + G.code, gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, dl: 0, igjen: igjen(), lagra: Date.now() }); Bytt.husk() }; LYD.tv(); Bytt.tv('escape', GK);
 const LG = Logg('forge.escape.logg', { en: 'gåte', flere: 'gåter', tittel: 'Stjerner', tall: s => ({ vis: s.r, sort: s.r }) }), LV = LoggTv(LG);
 const lydPaa = v => { LYD.sett(v); ELYD.paa(v) };
 const nk = () => G.r + '-' + G.i, folk = () => Object.entries(G.pl).map(([u, p]) => ({ u, ...p })).sort((a, b) => a.nr - b.nr), farge = p => COL[p.c % COL.length];
