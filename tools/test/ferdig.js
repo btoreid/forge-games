@@ -1,0 +1,18 @@
+// «Ferdig» i innstillingene: gul, i egen bunnlinje som alltid er synlig, og aldri på rad med andre knapper. TV, mobil og enspillerspillene.
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];let feil=0;
+const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,serviceWorkers:'block'});c.setDefaultTimeout(20000);const p=await c.newPage();p.on('pageerror',e=>err.push(u+' '+e.message));await p.goto('http://localhost:8123/'+u);return p};
+// Synlig i bunnen både øverst og nederst i rullingen, gul, og ingen annen knapp innenfor 12 px
+const maal=(p,rot,knapp)=>p.evaluate(async([rot,knapp])=>{const r=[...document.querySelectorAll(rot)].find(x=>x.offsetParent||x.open),k=r.querySelector(knapp);for(const a of r.getAnimations({subtree:true}))a.finish();const ut=[];
+for(const topp of[0,1e5]){r.scrollTop=topp;await new Promise(f=>requestAnimationFrame(f));const q=k.getBoundingClientRect(),R=r.getBoundingClientRect(),t=document.elementFromPoint(q.x+q.width/2,q.y+q.height/2);
+if(q.bottom>Math.min(R.bottom,innerHeight)+1||t!==k)ut.push('skjult ved '+topp);if(q.width<R.width*.75)ut.push('smal');if(R.bottom-q.bottom>60)ut.push('ikke nederst '+Math.round(R.bottom-q.bottom));
+if(topp)for(const x of r.querySelectorAll('button,input,summary')){const y=x.getBoundingClientRect();if(x!==k&&x.checkVisibility()&&y.bottom>q.top-12)ut.push('for nær: '+(x.textContent||x.id).trim())}}
+if(getComputedStyle(k).backgroundColor!=='rgb(249, 168, 0)')ut.push('ikke gul '+getComputedStyle(k).backgroundColor);const rull=r.scrollHeight>r.clientHeight+1;r.scrollTop=0;return{ut,rull}},[rot,knapp]);
+const sjekk=async(n,p,rot,knapp)=>{const m=await maal(p,rot,knapp);if(m.ut.length)feil++;console.log(m.ut.length?'ERR ':'ok',n,m.rull?'(ruller)':'',m.ut.join(', '));await p.screenshot({path:D+'ferdig-'+n+'.png'})};
+await Promise.all([['tv','tv.html'],['quiz','quiz-tv.html'],['iq','iqtest-tv.html'],['rumble','rumble-tv.html'],['escape','escape-tv.html']].map(async([n,u])=>{
+const tv=await side(1366,768,false,'live/'+u);await tv.waitForSelector('.kode');const kode=(await tv.locator('.kode').first().innerText()).replace(/\s/g,'');
+const m=await side(360,640,true,'live/#'+kode);await m.fill('#navn','Mor');await m.click('.go');await tv.waitForSelector('#kn .pri:not(:disabled)');
+await tv.locator('#kn [data-k=inn]').dispatchEvent('click');await tv.waitForSelector('#inn[open]');await sjekk(n+'-tv',tv,'#inn','[data-lukk]');await tv.setViewportSize({width:900,height:500});await sjekk(n+'-tv-lav',tv,'#inn','[data-lukk]');await tv.click('#inn [data-lukk]');if(await tv.locator('#inn[open]').count()){feil++;console.log('ERR ',n,'lukker ikke')}
+await m.locator('[data-x=innst]').first().click();await m.waitForSelector('.nede.ferdig');await sjekk(n+'-mobil',m,'main','.ferdig .go');await m.click('.ferdig .go');await m.waitForSelector('.nede.ferdig',{state:'detached'})}));
+const h=await side(360,640,true,'');await h.waitForTimeout(500);const ids=await h.evaluate(()=>[...document.querySelectorAll('.ov')].filter(o=>o.querySelector('.card>.ferdig')).map(o=>o.id));console.log(ids.length,'kort på mobil');if(ids.length<26)feil++;
+for(const id of ids){await h.evaluate(i=>{document.querySelectorAll('.ov').forEach(o=>o.hidden=o.id!==i)},id);if(['kontoSetOv','omSetOv'].includes(id))continue;await h.waitForTimeout(350);await sjekk(id,h,'#'+id+' .card','.ferdig button')}
+console.log('feil',feil,err);await b.close();if(feil||err.length)process.exit(1)})().catch(e=>{console.log('STOPP',e.message.slice(0,500));process.exit(1)})

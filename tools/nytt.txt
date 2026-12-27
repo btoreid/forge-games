@@ -1,0 +1,26 @@
+# «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
+# En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.181|Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt.
+1.181|ForgeIQ: 3-2-1 før alt som skal huskes, og lurespørsmål røpes ikke før svaret vises.
+1.181|ForgeEscape: ti nye rom, fra ubåt til spøkelseshotell, og ingen gåter kan løses med flaks.
+1.181|«Ferdig» i innstillingene er nå en egen gul knapp nederst.
+1.181|Færre omlastinger: TV-en og mobilene henter ny versjon bare når noen starter et spill.
+1.181|50 nye låter i TV-spillene, og egen stemning i hvert rom i ForgeEscape.
+1.180|ForgeIQ: IQ-en regnes strengere, dere kan velge 10 og 15 sekunder, og svar kan rettes fra resultatlista.
+1.180|TV-spillene: lyden følger nå nedtellingen.
+1.179|ForgeQuiz og ForgeJunior: svarene står likt på TV-en og mobilen, og TV-en sier fra når lyden trenger et klikk.
+1.178|ForgeEscape: kortene blir liggende hos samme spiller, og dere kan få tips og skrive notater.
+1.177|ForgeIQ er nytt: IQ-oppgaver og lurespørsmål på TV-en, der alle svarer på mobilen.
+1.176|Går du ut av et TV-spill, kommer du inn igjen med samme navn og poeng.
+1.176|TV-en og mobilene henter ny versjon selv mellom spillene.
+1.176|Koden på TV-en er lettere å skanne.
+1.175|ForgeEscape er nytt: et rømningsrom der dere løser gåtene sammen på TV-en og mobilene.
+1.174|ForgeRumble: lettere å sikte.
+1.173|ForgeQuiz har spørsmål med bilder, og alle kategorier kan velges bort med ett trykk.
+1.172|ForgeRumble: hammeren slår så hardt som plassen på lista tilsier.
+1.171|TV-spillene spør før svaret vises eller et spørsmål hoppes over.
+1.170|ForgeRumble: bare én hammer per støt.
+1.169|Bytt TV-spill uten at mobilene må koble til på nytt.
+1.168|Den som er tatt ut av et TV-spill, kan bli med igjen.
+1.167|Forge0-100: årstall kan telle hele veien fra 0 til 100.
+1.166|ForgeMarch: kjempen går til angrep, og tap koster malm.

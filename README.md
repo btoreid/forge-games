@@ -17,7 +17,11 @@ Er `index.html` endret direkte her i repoet, holder det med `python3 tools/pwa.p
 
 Skriptet bytter Google Fonts mot fontene i `fonts/`, legger til manifest og service worker, og setter ny cache-versjon i `sw.js` så installerte telefoner henter oppdateringen.
 
-Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. `pwa.py` setter det selv (`tools/spillversjon.py`), så «Versjon» nederst på forsiden må økes før `pwa.py` kjøres. Et nytt spill må legges inn i `SPILL`.
+Tallet under hvert spill på forsiden er versjonen der spillet sist ble endret. `pwa.py` setter det selv (`tools/spillversjon.py`), så «Versjon» øverst på forsiden (`#verBtn` i `index.html`) må økes før `pwa.py` kjøres. Et nytt spill må legges inn i `SPILL`.
+
+**Hver versjon trenger en linje øverst i `tools/nytt.txt`**: `1.177|Det spilleren merker, i én kort setning.` `pwa.py` stopper hvis den mangler. Den lager `live/nytt.js` (`UTGAVE` og `NYTT`), som viser versjonen under spillnavnet på alle sidene i `live/`, og «Nytt»-lista når noen trykker på den. Tallet er versjonen siden kjører, ikke den nyeste som ligger ute. En ny side i `live/` laster `nytt.js` rett etter `felles.js` og har navnet sitt i `header` som `h1` eller `b`. Test: `versjon`.
+
+Ved konflikt når `main` flettes inn: behold begge linjene i `tools/nytt.txt`, øk til neste ledige versjon, og kjør `python3 tools/pwa.py --sw`. Den lager `live/nytt.js`, `sw.js` og `spillversjon.json` på nytt.
 
 ## Nytt enspillerspill: det som er felles
 
@@ -32,6 +36,8 @@ Tester: `enspiller`, `dag`, `kopi` og `forside`.
 ## Menyer
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
+
+**Ferdig** lukker innstillingene og er ikke et menyvalg. Knappen er gul, i full bredde, i en egen bunnlinje som blir stående mens resten ruller, og ingen andre knapper står i den linja. TV: `${MENY.ferdig}` sist i `#inn`. Mobil: `<div class="nede ferdig">`. Enspillerspill: `<div class="row ferdig">` sist i `.card`. Test: `ferdig`.
 
 `live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeIQ, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
@@ -87,7 +93,11 @@ Kategoriene har «Velg alle» og «Velg bort alle» også her og i solospillet. 
 
 Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsmål teller dobbelt, og spillet kan gå videre av seg selv (`dobbel` og `auto` i valgene). Klokka står når TV-en er uten nett, og mobilen sender et svar på nytt til det kommer fram.
 
-`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det. `tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
+`live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det.
+
+Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
+
+`tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
 
 ## ForgeJunior (barnequiz)
 
@@ -107,6 +117,9 @@ Opplesingen bruker stemmen i telefonen eller nettleseren (`speechSynthesis`), og
 - Kortet før hver del viser bare et merke og en strek som tømmes, aldri noe som kan ligne en oppgave. Folk begynner å løse det.
 - Den som styrer, kan rette svar underveis og fra resultatlista (`rett` i `iqtest-tv.html`). Da regnes IQ, rekkefølge, kurve og logg ut på nytt.
 - Svarboksene ligger likt på TV-en og mobilen: samme regel som i ForgeQuiz, med ett unntak: Ligger tekstsvarene under en bred figur på TV-en, er de to og to begge steder (`to2`). `iq-spill` sjekker det for hvert slag.
+- Et lurespørsmål skal ikke røpes på forhånd (Bjørn 26.12.2026). Det heter Logikk og ligger blandet med logikkoppgavene til svaret vises (`IQ.vist`).
+- Alt som skal huskes, får kortet `klar` først: «Gjør dere klare» og 3-2-1. Pauser noen mens det vises, begynner det på nytt. Oppgaver der svaret trykkes inn (`rute`, `tast`), får minst 15 sekunder.
+- Når svaret vises, er alle deltakernes svar grønne der de er rett og røde der de er feil, med hake og kryss (`IQ.farget`). Tall teller ett og ett, på sin plass.
 - Bildene på hukommelsesbrettet er de samme som i ForgeJunior.
 
 Tester: `iq-oppgaver` (lager tusenvis og sjekker at nøyaktig ett svar er riktig), `iq-poeng` (vanlige, gode og svake spillere simulert), `iq-spill` (en hel runde, og retting fra resultatlista) og `iq-plass` (alt får plass, også med 24 spillere).
@@ -123,11 +136,13 @@ Tester: `iq-oppgaver` (lager tusenvis og sjekker at nøyaktig ett svar er riktig
 
 Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en, og `live/escape.html` er mobilen med sporene og håndtakene som bare den spilleren har. Rommet har `s.spill = 'escape'`.
 
-`live/escape.js` har alle reglene uten skjerm: `ROM` (tre rom med tre gåter og en dør) og `GATER`. En gåte har `lag`, `hender` (det spillerne kan gjøre), `spor` (det bare én får lese), `tlf` (det mobilen får se), `gjor`, `tikk` og `hint`. `fordel` deler ut håndtak og spor, og deler på nytt når noen kommer, går eller legger bort mobilen. Alle gåter lages tilfeldig, og `node tools/test/escape-regler.js` løser 3600 av dem. TV-en eier tilstanden; svaret sendes aldri til mobilene.
+`live/escape.js` har alle reglene uten skjerm: `ROM` (tretten rom med tre gåter og en dør) og `GATER`. En gåte har `lag`, `hender` (det spillerne kan gjøre), `spor` (det bare én får lese), `tlf` (det mobilen får se), `gjor`, `tikk` og `hint`. `fordel` deler ut håndtak og spor, og deler på nytt når noen kommer, går eller legger bort mobilen. Alle gåter lages tilfeldig, og `node tools/test/escape-regler.js` løser alle typene. Kortene blir hos eieren (`ESC.hold`) og lånes bare bort mens eieren er borte. Det første hintet er gratis og forklarer hvordan man skal tenke. Notatene deles av alle mobilene.
 
-`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+`live/escape-gater.js` har gåtene som kan brukes i alle rom. **Ingen gåte skal kunne løses på måfå:** `node tools/test/escape-flaks.js` lar en robot trykke tilfeldig og krever at den nesten aldri klarer det. Vanlig grep: flere valg som må stemme samtidig, en spak som sjekker alt på en gang, og seks sekunders sperre etter feil svar. `T=navn GANG=300` prøver bare én gåte. TV-en eier tilstanden; svaret sendes aldri til mobilene.
 
-Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (lykt, stjerner) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
+`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+
+Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-ubaten`, `escape-nattoget`, `escape-museet`, `escape-romstasjon`, `escape-pyramiden`, `escape-urmaker`, `escape-hotellet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
 
 ## ForgeFrost
 
@@ -173,14 +188,14 @@ Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i t
 
 ## Ny versjon midt i kvelden
 
-Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/oppdater.js` gjør det, og bare i lobbyen og på sluttskjermen, aldri midt i et spill.
+Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/oppdater.js` gjør det, og bare når noen starter et spill, aldri midt i det. Flere versjoner på rad gir da én omlasting. TV-en sjekket først også i ro mellom to spill, men det ga «mye refreshs» da flere versjoner kom tett (Bjørn samme kveld).
 
 - `tools/pwa.py --sw` lager `live/versjon.js` av innholdet i `live/`. Kjør den etter hver endring der. Får fila konflikt i en fletting, kjører man bare skriptet på nytt.
-- Når noen starter et spill, ser TV-en etter en ny versjon. Finnes den, lastes siden på nytt, rommet og spillerne er de samme, og spillet starter av seg selv fem sekunder etter. TV-en ser også etter mens den står i ro mellom to spill.
+- Når noen starter et spill, ser TV-en etter en ny versjon. Finnes den, lastes siden på nytt, rommet og spillerne er de samme, og spillet starter av seg selv fem sekunder etter. Samme versjon forsøkes aldri to ganger.
 - TV-en sender versjonen sin i `s.ver`. En mobil med en annen versjon laster seg på nytt én gang og går rett inn igjen.
 - Kan ikke versjonen hentes, starter spillet som vanlig.
 
-Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom`, `Oppdater.tv` på TV-siden og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
+Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom` og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
 
 ## Bytte TV-spill i samme rom
 
