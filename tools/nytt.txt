@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.182|ForgeMarch: ny brubane med porter, skilt og en hær som kommer mot deg, og 16 ulike kart.
 1.181|Versjonen står øverst på alle skjermer. Trykk på den for å se hva som er nytt.
 1.181|ForgeIQ: 3-2-1 før alt som skal huskes, og lurespørsmål røpes ikke før svaret vises.
 1.181|ForgeEscape: ti nye rom, fra ubåt til spøkelseshotell, og ingen gåter kan løses med flaks.
