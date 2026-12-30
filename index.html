@@ -1827,7 +1827,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.186 · 30.12.2026 20:21</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.187 · 30.12.2026 21:28</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1902,7 +1902,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic cgpic" id="picCargo"></span>
       <span><h2>Forge<b>Cargo</b></h2><p>Kjør vognene ut av tomta i riktig rekkefølge.</p><span class="st" id="stCargo"></span></span>
     </button>
-    <button type="button" class="tile" data-go="frost" data-v="1.165" data-kat="action">
+    <button type="button" class="tile" data-go="frost" data-v="1.187" data-kat="action">
       <span class="pic fzpic" id="picFrost"></span>
       <span><h2>Forge<b>Frost</b></h2><p>Tårnforsvar. Sett smidde våpen langs veien og smelt isen før den slukker essa.</p><span class="st" id="stFrost"></span></span>
     </button>
@@ -11920,11 +11920,17 @@ const FOES={
  fnugg:{n:'Snøfnugg',hp:26,sp:29,air:1,r:8,fe:3.2},
  fonn:{n:'Snøfonn',hp:120,sp:16,ar:1,r:13,fe:7,split:3,lf:3,soft:.4,melt:1.3},
  taake:{n:'Rimtåke',hp:58,sp:23,r:11,fe:6,frost:2.7},
- bre:{n:'Isbreen',hp:600,sp:11,melt:1.7,ar:3,r:22,fe:45,lf:4,every:2.2,frost:4.500,boss:1}};
-const LEVELS=[{n:'Lett',hp:.68,fe:85},{n:'Middels',hp:1.06,fe:70},{n:'Vanskelig',hp:1.34,fe:66},{n:'Ekspert',hp:1.57,fe:62}];
+ bre:{n:'Isbreen',hp:600,sp:13,melt:1.7,ar:3,r:22,fe:45,lf:2,every:1.15,boss:1}};
+const LEVELS=[{n:'Lett',hp:.72,fe:85},{n:'Middels',hp:1.12,fe:70},{n:'Vanskelig',hp:1.58,fe:66},{n:'Ekspert',hp:1.82,fe:62}];
 const LIVES=20;
 // the glacier does not slip past: it stops this far from the forge and strikes until it melts or the fire is out
 const SIEGE=46,STRETCH=3;
+// what the glacier does on its way. Every attack is shown before it lands and can be answered:
+// kast = ice thrown at weapons (tap the weapon in time and the ice flies back), tramp = freezes all weapons near it and
+// kall = small ice breaks loose and runs ahead (the smith's hammer stops both while it winds up), spurt = it runs
+const ACTS={kast:{wind:.45,t:.9},tramp:{wind:1.15,t:1.45},kall:{wind:.7,t:1.05},spurt:{wind:.35,t:1.7}},STAMP=92,
+ PLAN=[['kast','kall','tramp','spurt'],['kast','spurt','kall','tramp'],['kall','kast','tramp','kast','spurt'],['tramp','kast','spurt','kall']],
+ GAP=[2.4,1.7,1.25,.9],FLY=[1.9,1.6,1.4,1.25];
 // ---------- the valleys: roads as points; the last point is the forge ----------
 const MAPS=[
  {n:'Slyngen',t:'Rett fram',roads:[[[180,-70],[182,0],[150,60],[64,96],[72,168],[180,186],[292,212],[286,292],[180,316],[78,342],[84,412],[180,440],[180,474]]]},
@@ -11936,7 +11942,7 @@ const MAPS=[
  {n:'Sneglehuset',like:['fonn'],spots:['aare','kilde','hoyde'],t:'Tunge snøfonner',goal:[180,250],roads:[[[330,-70],[326,60],[200,46],[56,90],[42,250],[70,400],[190,452],[304,400],[318,260],[270,150],[170,130],[112,200],[120,300],[190,340],[238,290],[180,250]]]},
  {n:'Korset',like:['tapp','taake'],spots:['kilde','aare','hoyde'],t:'Fra alle fire kanter',goal:[180,250],roads:[[[180,-70],[180,20],[250,90],[180,160],[180,250]],[[-50,250],[20,250],[70,320],[120,250],[180,250]],[[410,250],[340,250],[290,180],[240,250],[180,250]],[[180,570],[180,480],[110,410],[180,340],[180,250]]]}];
 // how tough the ice is on each map, set with the automatic players so the maps get harder one by one
-const KM=typeof process!='undefined'&&process.env.KM?JSON.parse(process.env.KM):[.88,.66,1.18,.73,.5,1.25,1.25,.46];
+const KM=typeof process!='undefined'&&process.env.KM?JSON.parse(process.env.KM):[.82,.62,1.45,.68,.42,1.15,1.52,.42];
 function smooth(pts){const o=[],g=i=>pts[Math.max(0,Math.min(pts.length-1,i))];
  for(let i=0;i<pts.length-1;i++){const[a,b,c,d]=[g(i-1),g(i),g(i+1),g(i+2)];for(let k=0;k<14;k++){const t=k/14,f=j=>.5*(2*b[j]+(c[j]-a[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t*t+(3*b[j]-a[j]-3*c[j]+d[j])*t*t*t);o.push([f(0),f(1)])}}
  o.push(pts[pts.length-1]);const l=[0];for(let i=1;i<o.length;i++)l.push(l[i-1]+Math.hypot(o[i][0]-o[i-1][0],o[i][1]-o[i-1][1]));return{p:o,l,len:l[l.length-1]}}
@@ -11977,7 +11983,7 @@ const upCost=w=>w.l>=TOP?Infinity:Math.round(FORMS[w.f].c*[0,.9,1.5,2,2.4][w.l])
 const spent=w=>{let s=FORMS[w.f].c;for(let l=1;l<w.l;l++)s+=upCost({f:w.f,l});return s},sellFor=w=>Math.round(spent(w)*.75);
 function stats(w,spot){const F=FORMS[w.f],M=METALS[w.m]||{},X=w.l>4&&MASTER[w.f][w.s]||{},hi=spot=='hoyde'?1.25:1;return{...F,two:X.two,stun:X.stun,hold:X.hold,multi:(F.multi||0)+(X.multi||0),cd:F.cd*(M.cd||1)*(spot=='kilde'?.83:1),d:F.d*(M.d||1)*(X.d||1)*F.g**(w.l-1),r:F.r*(1+.05*(w.l-1))*(X.r||1)*hi,sp:(F.sp||0)*(1+.05*(w.l-1))*(X.sp||1),st:(F.st||0)*(1+.1*(w.l-1)),jump:M.jump?M.jump+(w.l>4?1:0):0,pierce:M.pierce}}
 // a running game: S is what gets saved (as it was when the wave began), N the moving parts
-function start(S){return{S,t:0,wt:0,q:[],en:[],pr:[],id:1,live:S.w.map((w,i)=>w&&arm(w,spotOf(S,i))),ev:[],rest:0,on:false,R:rnd(S.seed*7+S.wave*131)}}
+function start(S){return{S,t:0,wt:0,q:[],en:[],pr:[],id:1,live:S.w.map((w,i)=>w&&arm(w,spotOf(S,i))),ev:[],rest:0,on:false,th:[],R:rnd(S.seed*7+S.wave*131)}}
 const spotOf=(S,i)=>MAPS[S.map].pads[i][2];
 const arm=(w,spot)=>({...stats(w,spot),t:.2,aim:-Math.PI/2,kick:9,ice:0,iced:0});
 function build(N,i,f){const S=N.S;if(S.w[i]||S.fe<FORMS[f].c)return false;S.fe-=FORMS[f].c;S.w[i]={f,l:1,m:null};N.live[i]=arm(S.w[i],spotOf(S,i));S.made++;return true}
@@ -11986,7 +11992,7 @@ function sell(N,i){const w=N.S.w[i];if(!w)return false;N.S.fe+=sellFor(w);N.S.w[
 const canCall=N=>!N.S.over&&!N.q.length&&(N.S.wave<WAVES||!!N.S.end);
 function call(N){if(!canCall(N))return false;const S=N.S;N.snap=JSON.stringify({...S,fe:+S.fe.toFixed(2),ch:Math.round(S.ch)});const bonus=N.on&&(N.en.length||N.rest>0)?Math.round(3+S.wave*.6):0;S.fe+=bonus;S.wave++;N.on=true;N.rest=0;
  const t0=N.t;for(const g of wave(S,S.wave))for(let i=0;i<g.c;i++)N.q.push({k:g.k,road:g.road,t:t0+g.t+i*g.gap,n:S.wave});N.q.sort((a,b)=>a.t-b.t);N.ev.push({k:'wave',n:S.wave,bonus});return true}
-function spawn(N,k,road,d,n,near){const F=FOES[k],K=hpK(N.S,n),hp=F.hp*K*(F.boss?n<9?.78:1.03:1);
+function spawn(N,k,road,d,n,near){const F=FOES[k],K=hpK(N.S,n),hp=F.hp*K*(F.boss?n<9?.85:1.5:1);
  const e={id:N.id++,k,n,K,road,d,off:(N.R()-.5)*(F.boss?2:14),hp,max:hp,sp:F.sp*(.94+N.R()*.12)*(1+.008*n),slow:0,inc:0,stun:0,hit:9,x:0,y:0,age:N.R()*9,sm:0,hot:0,shell:F.shell||0};place(N,e);N.en.push(e);return e}
 const pathOf=(N,e)=>MAPS[N.S.map][FOES[e.k].air?'air':'path'][e.road];
 function place(N,e){const p=at(pathOf(N,e),e.d,FOES[e.k].air?e.off+Math.sin(e.age*2)*7:e.off);e.x=p[0];e.y=p[1];e.dx=p[2]}
@@ -12004,11 +12010,12 @@ function step(N,dt){
  const M=MAPS[S.map];
  for(const e of N.en){if(e.hp<=0)continue;const F=FOES[e.k],P=pathOf(N,e);e.age+=dt;e.hit+=dt;e.slow=Math.max(0,e.slow-dt);
   if(e.stun>0){e.stun-=dt;continue}
-  if(F.boss&&!e.met&&seen(e)){e.met=1;N.ev.push({k:'boss',e})}
+  if(F.boss&&!e.met&&seen(e)){e.met=1;e.cool=.7;e.turn=0;N.ev.push({k:'boss',e})}
+  if(F.boss&&e.met&&e.d<P.len-SIEGE)rage(N,e,dt);
   if(F.boss&&e.d>=P.len-SIEGE){if(e.at==null){e.at=F.every*.45;N.ev.push({k:'siege',e})}
-   e.at+=dt*(e.slow>0?.72:1);if(e.at>=F.every){e.at=0;const n=Math.min(S.lives,F.lf);S.lives-=n;N.ev.push({k:'slam',e,n});if(S.lives<=0){S.over=-1;return}}}
+   e.at+=dt*(e.slow>0?.72:1);if(e.at>=F.every){e.at=0;e.act=null;e.hits=(e.hits||0)+1;const n=Math.min(S.lives,e.hits%3?F.lf:F.lf*2);S.lives-=n;N.ev.push({k:'slam',e,n});if(S.lives<=0){S.over=-1;return}}}
   else
-  e.d+=e.sp*(e.slow>0?(F.boss?.72:.5):1)*(seen(e)?1:1.8)*dt;
+  e.d+=e.sp*(e.slow>0?(F.boss?.72:.5):1)*(seen(e)?1:1.8)*(e.act?(e.act=='spurt'&&e.wt>ACTS.spurt.wind?4:0):1)*dt;
   if(e.d>=P.len-16){const n=F.lf||1;S.lives=Math.max(0,S.lives-n);e.hp=0;e.gone=1;N.ev.push({k:'leak',x:e.x,y:e.y,n});if(S.lives<=0){S.over=-1;return}continue}
   // rime and the glacier freeze the nearest weapon; hammer the ice off, or wait it out
   if(F.frost&&seen(e)){e.sm+=dt;if(e.sm>=F.frost){let b=-1,bd=F.boss?84:66;for(let i=0;i<S.w.length;i++){const w=S.w[i],l=N.live[i];if(!w||w.f=='ild'||M.pads[i][2]=='kilde'||l.ice>0||l.iced>0)continue;const q=Math.hypot(M.pads[i][0]-e.x,M.pads[i][1]-e.y);if(q<bd){bd=q;b=i}}if(b>=0){e.sm=0;N.live[b].ice=3;N.live[b].cold=9;N.ev.push({k:'frost',x:e.x,y:e.y,i:b})}}}
@@ -12027,6 +12034,7 @@ function step(N,dt){
    // warmth keeps the neighbours free of ice
    for(let j=0;j<S.w.length;j++)if(N.live[j]&&N.live[j].ice>0&&Math.hypot(M.pads[j][0]-p[0],M.pads[j][1]-p[1])<=w.r+14)thaw(N,j)}
  }
+ throws(N,dt);
  for(const p of N.pr){p.t+=dt;if(p.t>=p.T&&!p.done){p.done=1;land(N,p)}}
  N.pr=N.pr.filter(p=>!p.done);N.en=N.en.filter(e=>e.hp>0);
  if(N.on&&!N.q.length&&!N.en.length){
@@ -12035,15 +12043,33 @@ function step(N,dt){
 }
 const digs=S=>6+Math.floor(S.wave/2);
 function thaw(N,i){const l=N.live[i];l.ice=0;l.iced=5;l.t=0;N.ev.push({k:'thaw',i})}
-function knock(N,i){const l=N.live[i];if(!l||!(l.ice>0))return false;l.ice--;if(l.ice<=0)thaw(N,i);else N.ev.push({k:'knock',i});return true}
+function knock(N,i){if(parry(N,i))return true;const l=N.live[i];if(!l||!(l.ice>0))return false;l.ice--;if(l.ice<=0)thaw(N,i);else N.ev.push({k:'knock',i});return true}
 // the smith's own hammer: falls where you point
 const BLOW=54;
-function blow(N,x,y){const S=N.S;if(S.ch<100||S.over)return false;S.ch=0;const d=46*1.155**Math.max(0,S.wave-1);const c=smash(N,x,y,BLOW,d,22,1);for(const e of c)e.stun=FOES[e.k].boss?.6:1.4;N.ev.push({k:'blow',x,y,n:c.length});return true}
+const canIce=(N,i)=>{const w=N.S.w[i],l=N.live[i];return w&&w.f!='ild'&&spotOf(N.S,i)!='kilde'&&!(l.ice>0)&&!(l.iced>0)};
+function rage(N,e,dt){const S=N.S,pads=MAPS[S.map].pads,far=(i,r)=>Math.hypot(pads[i][0]-e.x,pads[i][1]-e.y)<r;
+ // at half strength it cracks open: shorter pauses, more ice in every attack
+ if(!e.wild&&e.hp<e.max*.5){e.wild=1;e.act=null;e.cool=.5;N.ev.push({k:'wild',e});call4(N,e)}
+ if(!e.act){if((e.cool-=dt)>0)return;const p=PLAN[S.map%PLAN.length];let a=p[e.turn++%p.length];
+  e.aims=S.w.map((_,i)=>i).filter(i=>canIce(N,i)&&far(i,190)&&!N.th.some(t=>t.i==i)).sort((a,b)=>S.w[b].l-S.w[a].l);
+  if(a=='kast'&&!e.aims.length||a=='tramp'&&!e.aims.some(i=>far(i,STAMP)))a=e.aims.length?'kast':'kall';
+  e.act=a;e.wt=0;e.done=0;N.ev.push({k:'act',a,e});return}
+ e.wt+=dt;const A=ACTS[e.act];
+ if(!e.done&&e.wt>=A.wind){e.done=1;
+  if(e.act=='kast')e.aims.slice(0,(e.n>6?2:1)+(e.wild?1:0)+(S.lv>2?1:0)).forEach((i,j)=>N.th.push({i,e,x:e.x,y:e.y,t:-j*.28,T:FLY[S.lv]}));
+  else if(e.act=='tramp'){for(let i=0;i<S.w.length;i++)if(canIce(N,i)&&far(i,STAMP)){N.live[i].ice=2;N.live[i].cold=7}N.ev.push({k:'tramp',x:e.x,y:e.y,r:STAMP})}
+  else if(e.act=='kall')call4(N,e)}
+ if(e.wt>=A.t){e.act=null;e.cool=GAP[S.lv]*(e.wild?.6:1)}}
+function call4(N,e){const c=3+(e.n>6?1:0)+(N.S.lv>1?1:0),P=pathOf(N,e);for(let i=0;i<c;i++)spawn(N,e.n>6&&i%2?'tapp':'ball',e.road,Math.min(P.len-60,e.d+16+i*9),e.n);N.ev.push({k:'kall',x:e.x,y:e.y})}
+// thrown ice on its way to a weapon
+function throws(N,dt){for(const h of N.th){h.t+=dt;if(h.t>=h.T){h.done=1;if(canIce(N,h.i)){N.live[h.i].ice=3;N.live[h.i].cold=9}N.ev.push({k:'treff',i:h.i})}}N.th=N.th.filter(h=>!h.done)}
+function parry(N,i){const h=N.th.find(h=>h.i==i&&h.t>0);if(!h)return false;h.done=1;N.th=N.th.filter(q=>q!=h);const e=h.e;N.ev.push({k:'parry',i,x:e.x,y:e.y,hit:e.hp>0});if(e.hp>0)hurt(N,e,e.max*.035,1);return true}
+function blow(N,x,y){const S=N.S;if(S.ch<100||S.over)return false;S.ch=0;const d=46*1.155**Math.max(0,S.wave-1);const c=smash(N,x,y,BLOW,d,22,1);for(const e of c){e.stun=FOES[e.k].boss?.6:1.4;if(e.act&&!e.done){e.act=null;e.cool=GAP[S.lv];N.ev.push({k:'brutt',x:e.x,y:e.y})}}N.ev.push({k:'blow',x,y,n:c.length});return true}
 // every fall costs a star, down to one
 const stars=S=>S.over<1?0:Math.max(1,Math.min(S.lives>=LIVES-1?3:S.lives>=LIVES/2?2:1,3-(S.re||0)));
 // a fall takes the waves back to the start of the stretch: 1, 4, 7, 10
 const from=w=>Math.floor(w/STRETCH)*STRETCH;
-return{rnd,W,H,WAVES,TOP,LIVES,SIEGE,from,FORMS,METALS,MASTER,SPOTS,pathOf,FOES,LEVELS,MAPS,BLOW,at,wave,hpK,fresh,formCost,upCost,sellFor,stats,start,build,up,sell,canCall,call,step,knock,blow,stars,left,seen}
+return{rnd,W,H,WAVES,TOP,LIVES,SIEGE,STAMP,ACTS,from,FORMS,METALS,MASTER,SPOTS,pathOf,FOES,LEVELS,MAPS,BLOW,at,wave,hpK,fresh,formCost,upCost,sellFor,stats,start,build,up,sell,canCall,call,step,knock,blow,stars,left,seen}
 })();
 if(typeof module!='undefined')module.exports=FFC;
 // ---- ForgeFrost drawing: a small WebGL2 renderer. Every figure is built here from boxes, turned profiles and rocks.
@@ -12633,9 +12659,14 @@ function draw3(now){
   if(ig>.02)D3.put('isklump',Mt(X,ty-.1,Z,0,i,0,ig))});
  // ice
  for(const e of N.en){if(!C.seen(e)&&e.y<-60)continue;const F=C.FOES[e.k],ox=e.px3??e.x,oy=e.py3??e.y-1;let vx=e.x-ox,vy=e.y-oy;const L=Math.hypot(vx,vy);if(L>.02){const a=Math.atan2(vx/L,vy/L*.75+.62);e.yw=e.yw==null?a:e.yw+Math.atan2(Math.sin(a-e.yw),Math.cos(a-e.yw))*.14}e.px3=e.x;e.py3=e.y;
-  const X=wx(e.x),Z=wz(e.y),z=BIG[e.k],a=e.age*(e.stun>0?0:e.slow>0?.55:1),o={w:a*(F.boss?3.2:F.r>10?5:8),h:e.hot>0?Math.min(1,e.hot*2.5):0,f:e.hp<(e.hp3??e.hp)?.5:0};if(e.hp<(e.hp3??e.hp))e.fl3=now;o.f=Math.max(0,1-(now-(e.fl3||0))/M.fast)*.45;e.hp3=e.hp;if(e.hot>0)e.hot-=.016;let y=0,rx=0,rz=0,sy=1,yw=e.yw||0;
+  const X=wx(e.x),Z=wz(e.y),z=BIG[e.k],a=e.age*(e.stun>0?0:e.slow>0?.55:1),o={w:a*(F.boss?3.2:F.r>10?5:8),h:e.hot>0?Math.min(F.boss?.22:1,e.hot*2.5):0,f:e.hp<(e.hp3??e.hp)?.5:0};if(e.hp<(e.hp3??e.hp))e.fl3=now;o.f=Math.max(0,1-(now-(e.fl3||0))/M.fast)*(F.boss?.1:.45);e.hp3=e.hp;if(e.hot>0)e.hot-=.016;let y=0,rx=0,rz=0,sy=1,yw=e.yw||0;
   if(e.k=='ball'){const j=Math.abs(Math.sin(a*7));y=j*.34;sy=.93+.1*j}else if(e.k=='tapp'){const j=Math.abs(Math.sin(a*9));y=j*.62;rx=.12;rz=Math.sin(a*4.5)*.1}else if(e.k=='blokk')rz=Math.sin(a*5)*.055;else if(e.k=='fonn'){rz=Math.sin(a*2.5)*.05;sy=1+.03*Math.sin(a*5)}else if(e.k=='bre'){rz=Math.sin(a*1.6)*.04;y=Math.abs(Math.sin(a*1.6))*.12}else if(e.k=='taake')y=.25+Math.sin(a*2)*.14;else if(e.k=='fnugg')y=2.3+Math.sin(a*3)*.22;
-  let up=0,fwd=0;if(F.boss){const h=now-(e.hitT??-1e9),u=part(now-roar,350,1300);if(h<420){const w=1-part(h,90,330);rx=.42*w;fwd=1.5*w}else if(e.at!=null&&!dead)rx=-.3*soft(part(e.at/F.every,.35,.6));if(u>0&&u<1){rx=-.26*Math.sin(u*Math.PI);if(!calmly)for(let i=0;i<3;i++){const w=(u*2.2+i/3)%1;D3.spot(3,X,3.4,Z+1,1+w*6,[.8,.95,1],.5*(1-w)*Math.sin(u*Math.PI))}}}else if(dead)up=Math.abs(Math.sin((now-dead)/170+e.id))*.5;
+  let up=0,fwd=0;if(F.boss){const h=now-(e.hitT??-1e9),u=part(now-roar,350,1300);if(h<420){const w=1-part(h,90,330);rx=.42*w;fwd=1.5*w}else if(e.at!=null&&!dead){rx=-.3*soft(part(e.at/F.every,.35,.6));rz=(e.hits%2?1:-1)*.2*soft(part(e.at/F.every,.2,.5))}
+   else if(e.act&&!dead){const A=C.ACTS[e.act],w=soft(Math.min(1,e.wt/A.wind)),r=soft(part(e.wt,A.wind,.16)),b=1-soft(part(e.wt,A.wind+.16,.3));
+    if(e.act=='kast'){rx=(-.34*w+.8*r)*b;rz=.14*w*b}else if(e.act=='tramp'){y+=1.5*w*(1-r);rx=-.16*w*(1-r);}
+    else if(e.act=='kall'){rx=-.3*w*b;rz=Math.sin(e.wt*34)*.05*b}else{rx=.36*w;if(e.done&&!calmly)for(let i=0;i<5;i++)D3.spot(2,X+Math.sin(i*2.1+t*9)*1.5,.4+.2*i,Z+Math.cos(i*1.7+t*7)*1.5,.9,[.93,.97,1],.5,1,i)}}if(u>0&&u<1){rx=-.26*Math.sin(u*Math.PI);if(!calmly)for(let i=0;i<3;i++){const w=(u*2.2+i/3)%1;D3.spot(3,X,3.4,Z+1,1+w*6,[.8,.95,1],.5*(1-w)*Math.sin(u*Math.PI))}}}else if(dead)up=Math.abs(Math.sin((now-dead)/170+e.id))*.5;
+  // cracked open: loose ice circles it and it glows from inside
+  if(e.wild&&!dead){D3.spot(0,X,2.6,Z+.6,4+.5*Math.sin(t*6),[1,.25,.12],-.42);for(let i=0;i<7;i++){const a=t*2.2+i*.898,q=2.7+.3*Math.sin(t*3+i);D3.put('isbit',Mt(X+Math.sin(a)*q,1.6+.9*Math.sin(t*2+i*1.7),Z+Math.cos(a)*q,a,t*3+i,i,2.6))}}
   const T=Mt(X+Math.sin(yw)*fwd,y+up,Z+Math.cos(yw)*fwd,rx,yw,rz,z,z*sy,z);
   if(e.k=='fnugg'){D3.put('fnugg',Mx(T,Mt(0,0,0,0,0,a*.9)),o);D3.put('hjerte',Mx(T,Mt(0,0,.18)),o);if(!calmly)D3.spot(0,X,y,Z,1.5,[.5,.85,1],-.35)}
   else{D3.put(e.k,T,o);if(e.k=='skall')for(let i=0;i<(e.shell??6);i++){const r=(i/6)*TAU+.52;D3.put('plate',Mx(T,Mt(Math.sin(r)*.42,1.02,-.12+Math.cos(r)*.42,0,r,0,.82)),o)}
@@ -12647,12 +12678,13 @@ function draw3(now){
  for(const p of N.pr){const q=Math.min(1,p.t/p.T);let i=m.pads.findIndex(a=>a[0]==p.x0&&a[1]==p.y0);const y0=(i<0?1:topY(i))+(p.f=='bolt'?.85:2),o={t:tint[p.m]||null},X=wx(p.x0),Z=wz(p.y0);
   if(p.f=='bolt'){const tx=wx(p.e.x),tz=wz(p.e.y),ty=C.FOES[p.e.k].air?2.3:.8*BIG[p.e.k],dx=tx-X,dy=ty-y0,dz=tz-Z,h=Math.hypot(dx,dz),x=X+dx*q,y=y0+dy*q,z=Z+dz*q,l=Math.hypot(h,dy)||1;D3.put('pil',Mt(x,y,z,Math.atan2(-dy,h),Math.atan2(dx,dz),0,1.15),o);D3.spot(5,x-dx/l*2.2,y-dy/l*2.2,z-dz/l*2.2,.09,p.m=='kobber'?[1,.6,.3]:[1,.95,.8],-.6,1,0,[x,y,z])}
   else{const x=X+(wx(p.x)-X)*q,z=Z+(wz(p.y)-Z)*q,y=y0*(1-q)+Math.sin(q*Math.PI)*4.6;D3.put('hammer',Mt(x,y+.3,z,q*13,Math.atan2(wx(p.x)-X,wz(p.y)-Z),0,1.3),o)}}
+ for(const h of N.th){if(h.t<0)continue;const q=Math.min(1,h.t/h.T),p=m.pads[h.i],X=wx(h.x)+(wx(p[0])-wx(h.x))*q,Z=wz(h.y)+(wz(p[1])-wz(h.y))*q,y=4*(1-q)+(topY(h.i)+.8)*q+Math.sin(q*Math.PI)*4.5;D3.put('isklump',Mt(X,y,Z,h.t*5,h.t*3,0,.95));{const q2=Math.max(0,q-.1);D3.spot(5,wx(h.x)+(wx(p[0])-wx(h.x))*q2,4*(1-q2)+(topY(h.i)+.8)*q2+Math.sin(q2*Math.PI)*4.5,wz(h.y)+(wz(p[1])-wz(h.y))*q2,.45,[.25,.6,.95],.6,1,0,[X,y,Z])}D3.spot(0,X,y,Z,2,[.45,.85,1],-.5);D3.spot(4,X,.12,Z,.9+.5*q,[.1,.16,.3],.35)}
  fx3(now);
  D3.draw({t,sx:ax,sy:az,fire:[G[0],1.9,G[1]+3.2],fireC:[2.6*fl,1.15*fl,.3*fl,11]});
  over3(c,now,m,t)}
 function fx3(now){const m=C.MAPS[S.map];
  for(const f of fx){const q=(now-f.t)/f.l;if(q<0||q>1)continue;const X=wx(f.x),Z=wz(f.y);
-  if(f.k=='boom'||f.k=='blow'){const e=ease(q),r=f.r/10*e,b=f.k=='blow';D3.spot(3,X,.16,Z,r*1.05,b?[1,.6,.2]:[1,.86,.5],1-q);D3.spot(0,X,.5,Z,r*1.3,b?[1,.45,.1]:[1,.7,.3],-(1-q)*.8);for(let i=0;i<(b?12:6);i++){const a=i*TAU/(b?12:6)+f.x;D3.spot(2,X+Math.cos(a)*r*.85,.3+q*.9,Z+Math.sin(a)*r*.85,(b?1:.5)*(.5+q*.6),[.93,.95,1],.75*(1-q),1,i)}
+  if(f.k=='boom'||f.k=='blow'){const e=ease(q),r=f.r/10*e,b=f.k=='blow';D3.spot(3,X,.16,Z,r*1.05,b?[1,.6,.2]:f.ice?[.35,.8,1]:[1,.86,.5],1-q);D3.spot(0,X,.5,Z,r*1.3,b?[1,.45,.1]:f.ice?[.3,.7,1]:[1,.7,.3],-(1-q)*.8);for(let i=0;i<(b?12:6);i++){const a=i*TAU/(b?12:6)+f.x;D3.spot(2,X+Math.cos(a)*r*.85,.3+q*.9,Z+Math.sin(a)*r*.85,(b?1:.5)*(.5+q*.6),[.93,.95,1],.75*(1-q),1,i)}
    if(b){const u=Math.min(1,q*5),v=Math.max(0,(q-.45)/.55);D3.put('hammer',Mt(X,1.2+(1-u)*6+v*v*12,Z,0,.35,Math.PI-.18,4.6))}}
   else if(f.k=='frost'){const A=[X,1.7,Z],z=Math.min(1,q*2.4),T=[X+(wx(f.X)-X)*z,1.7+z*.6,Z+(wz(f.Y)-Z)*z];D3.spot(5,...A,.3*(1-q)+.05,[.5,.85,1],-(1-q),1,0,T);D3.spot(5,...A,.1,[1,1,1],-(1-q),1,0,T);D3.spot(0,...T,1.6,[.5,.85,1],-(1-q))}
   else if(f.k=='leak'){D3.spot(4,X,1,Z+1.5,3+5*q,[.8,.93,1],.7*(1-q));for(let i=0;i<8;i++)D3.spot(2,X+Math.sin(i*2.3)*2*q*1.5,.6+q*2.4,Z+2+Math.cos(i*2.3)*q*2,.8+q,[.95,.98,1],.8*(1-q),1,i)}
@@ -12673,6 +12705,8 @@ function over3(c,now,m,t){
  if(sel>=0){const p=m.pads[sel],w=N.live[sel];if(w?.r)loopAt(c,p[0],p[1],w.r,'#ffb4002e','#ffc83c',2.4);loopAt(c,p[0],p[1],21,w?.r?null:'#ffb40040','#ffd24a',3)}
  else{const q=.5+.5*Math.sin(t*4),g=lead();guide=g;m.pads.forEach((p,i)=>{if(g>=0?i==g:!S.made)loopAt(c,p[0],p[1],20,`rgba(255,180,0,${.12+.2*q})`,`rgba(255,196,30,${.5+.5*q})`,3)})}
  for(const e of N.en)if(e.hp<e.max&&!C.FOES[e.k].boss&&(C.seen(e)||e.y>-40)){const F=C.FOES[e.k],a=px(e.x,e.y,HIGH[e.k]*(F.air?1:BIG[e.k])+.35),w=(F.boss?54:18+F.r*.7)*u,h=(F.boss?7:4.5)*u,x=a[0]-w/2,y=a[1]-h;c.fillStyle='#10182acc';rr(c,x-1.5,y-1.5,w+3,h+3,(h+3)/2);c.fill();const k=Math.max(0,e.hp/e.max);if(k*w>h){c.fillStyle='#5fd4ff';rr(c,x,y,w*k,h,h/2);c.fill();c.fillStyle='#ffffff80';rr(c,x+1,y+.6,Math.max(1,w*k-2),h*.35,h*.17);c.fill()}else{c.fillStyle='#5fd4ff';dot(c,x+h/2,y+h/2,h*Math.max(.25,k*w/h)/2)}}
+  for(const e of N.en)if(e.act=='tramp'&&!e.done){const q=e.wt/C.ACTS.tramp.wind;loopAt(c,e.x,e.y,C.STAMP,'#2f8fe03c','#1f7fd8',3);loopAt(c,e.x,e.y,C.STAMP*q,'#2f8fe050','#e8fbff',2.5)}
+  for(const h of N.th){if(h.t<0)continue;const p=m.pads[h.i],a=px(p[0],p[1],topY(h.i)+.6),q=Math.min(1,h.t/h.T),r=(17+30*(1-q))*u;c.lineWidth=4*u;c.strokeStyle='#0d1626b0';c.beginPath();c.arc(a[0],a[1],17*u,0,TAU);c.stroke();c.lineWidth=2.6*u;c.strokeStyle='#ffc83c';c.beginPath();c.arc(a[0],a[1],17*u,0,TAU);c.stroke();c.lineWidth=3.4*u;c.strokeStyle='#7fe0ff';c.beginPath();c.arc(a[0],a[1],r,0,TAU);c.stroke()}
  S.w.forEach((w,i)=>{if(!w)return;const l=N.live[i],p=m.pads[i];
   if(l.ice>0){const a=px(p[0],p[1],topY(i)+.9),q=(t*1.4)%1;c.strokeStyle=`rgba(255,190,20,${1-q})`;c.lineWidth=3;c.beginPath();c.arc(a[0],a[1],(20+q*12)*u,0,TAU);c.stroke()}
   else if(w.l<C.TOP&&S.fe>=C.upCost(w)&&!S.over){const a=px(p[0]+13,p[1]+6,padY(p)+.3);const rich=S.fe>=2*C.upCost(w)?1+.1*Math.sin(t*5):1;c.save();c.translate(a[0],a[1]);c.scale(u*.9*rich,u*.9*rich);c.fillStyle='#0F0F0F';dot(c,0,0,10);c.fillStyle='#ffb400';dot(c,0,0,8.4);c.fillStyle='#0F0F0F';poly(c,[[0,-5.6],[5.2,.4],[2,.4],[2,4.8],[-2,4.800],[-2,.4],[-5.2,.4]]);c.fill();c.restore()}});
@@ -12760,6 +12794,13 @@ function events(){
   else if(e.k=='dead'){const F=C.FOES[e.f];burst(e.x,e.y-F.r,F.boss?46:4+F.r*.6,['#EAF5FA','#9FD8EE','#CFEFFA'],F.boss?190:80,190,F.boss?4:2.2);if(F.boss){snd('big');buzz([20,30,40]);shake=7;fx.push({k:'txt',x:e.x,y:e.y-30,s:'+'+Math.round(e.fe),c:'#EEF2F5',t:now,l:900})}else snd('dead')}
   else if(e.k=='leak'){fx.push({k:'leak',x:m.goal[0],y:m.goal[1],t:now,l:M.slow});burst(m.goal[0],m.goal[1],14,['#d5e6ee','#aab4ba'],80,-120,4);snd('leak');buzz(40);shake=5;struck(e.n)}
   else if(e.k=='boss'){roar=now;snd('roar');buzz([60,40,120]);say('');const b=e.e;if(D3&&!calm.matches)ride={t:now,a:520,l:2300,hold:1,f:()=>({tx:wx(b.x)*.85,tz:wz(b.y)+.5,d:cam0.d*.52,tilt:cam0.tilt-.14})}}
+  else if(e.k=='act'){if(e.a=='kast'){snd('knock');tell('kast','<b>Isbreen kaster.</b> Trykk på våpenet med ring, så slår du isen tilbake')}else if(e.a=='tramp'){snd('frost');tell('tramp','<b>Isbreen tramper.</b> Slipp hammeren på den for å stanse den')}else if(e.a=='spurt')snd('roar')}
+  else if(e.k=='tramp'){fx.push({k:'boom',ice:1,x:e.x,y:e.y,r:e.r,t:now,l:M.slow});burst(e.x,e.y,22,['#dff6ff','#9fdcf3','#ffffff'],170,200,3);snd('slam');buzz([40,20,40]);shake=6}
+  else if(e.k=='kall'){fx.push({k:'puff',x:e.x,y:e.y,r:3,t:now,l:M.slow});burst(e.x,e.y-20,16,['#dff6ff','#9fdcf3'],140);snd('thaw')}
+  else if(e.k=='treff'){burst(p[0],p[1]-6,18,['#dff6ff','#9fdcf3'],130);snd('frost');buzz(25);tell('ice','<b>Frosset!</b> Trykk på våpenet til isen sprekker')}
+  else if(e.k=='parry'){fx.push({k:'arc',x:p[0],y:p[1],X:e.x,Y:e.y,t:now,l:M.slow,z:Array.from({length:8},()=>(Math.random()-.5)*12)});burst(p[0],p[1]-6,18,['#ffd27a','#dff6ff','#fff3c4'],170);fx.push({k:'txt',x:p[0],y:p[1]-10,s:'Slått tilbake!',c:'#ffd98a',t:now,l:800});snd('blow');buzz([12,20,18])}
+  else if(e.k=='brutt'){fx.push({k:'txt',x:e.x,y:e.y,h:5,s:'Stanset!',c:'#ffd98a',t:now,l:900})}
+  else if(e.k=='wild'){roar=now;snd('roar');buzz([60,40,90]);shake=6;burst(e.e.x,e.e.y-20,30,['#dff6ff','#9fdcf3','#ff9a5a'],190,220,3.4);tell('wild','<b>Isbreen sprekker opp</b> og angriper raskere')}
   else if(e.k=='siege')say('<b>Isbreen slår på smia.</b> Smelt den før ilden slukner',5000);
   else if(e.k=='slam'){e.e.hitT=now;fx.push({k:'leak',x:m.goal[0],y:m.goal[1],t:now,l:M.slow});burst(m.goal[0],m.goal[1]-10,24,['#4a6896','#8b93a0','#a7afbb','#dff6ff','#ffb400'],150,220,3.4,600);snd('slam');buzz([50,30,70]);shake=9;struck(e.n)}
   else if(e.k=='frost'){fx.push({k:'frost',x:e.x,y:e.y,X:p[0],Y:p[1],t:now,l:M.slow});snd('frost');tell('ice','<b>Frosset!</b> Trykk på våpenet til isen sprekker')}
@@ -12822,7 +12863,7 @@ const spotAt=e=>{if(!D3)return nearest(pt(e));const r=stage.getBoundingClientRec
 const nearest=p=>{let b=-1,d=Math.max(27,30/s);C.MAPS[S.map].pads.forEach((q,i)=>{const z=Math.hypot(q[0]-p[0],q[1]-p[1]);if(z<d){d=z;b=i}});return b};
 stage.addEventListener('pointerdown',e=>{if(S?.over<0&&dead&&performance.now()-dead>700&&$('fzEndOv').hidden){endCard();return}if(ride?.hold){ride=null;return}if(!S||S.over||e.button>0)return;e.preventDefault();const p=pt(e);
  if(armed){ptr=p;try{stage.setPointerCapture(e.pointerId)}catch(_){}return}
- const i=spotAt(e);if(i>=0&&N.live[i]&&N.live[i].ice>0){C.knock(N,i);buzz(14);events();return}
+ const i=spotAt(e);if(i>=0&&N.live[i]&&(N.live[i].ice>0||N.th.some(h=>h.i==i&&h.t>0))){C.knock(N,i);buzz(14);events();return}
  if(i!=sel){sel=i;buzz(4);const k=C.MAPS[S.map].pads[i]?.[2];if(k&&!S.w[i])say(`<b>${C.SPOTS[k].n}:</b> ${C.SPOTS[k].t}`,2600)}else sel=-1;hud();wake()});
 stage.addEventListener('pointermove',e=>{if(armed&&(ptr||e.pointerType=='mouse'))ptr=pt(e)});
 stage.addEventListener('pointerup',e=>{if(!armed||!ptr)return;const p=pt(e);armed=false;ptr=null;const q=stage.getBoundingClientRect();if(e.clientX<q.left||e.clientX>q.right||e.clientY<q.top||e.clientY>q.bottom){hud();return}C.blow(N,p[0],p[1]);if(!met.slag){met.slag=1;ls.set(FKEY,JSON.stringify(met));say('')}events();hud()});
@@ -12835,7 +12876,7 @@ addEventListener('keydown',e=>{if(document.body.dataset.view!='frost'||!S)return
  if(/^Arrow/.test(k)){e.preventDefault();const d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[k];
   if(armed){ptr=ptr||[180,250];ptr=[ptr[0]+d[0]*14,ptr[1]+d[1]*14];return}
   if(sel<0)sel=0;else{let b=sel,q=1e9;pads.forEach((p,i)=>{const x=p[0]-pads[sel][0],y=p[1]-pads[sel][1],f=x*d[0]+y*d[1];if(f>6){const z=f+2.5*Math.abs(x*d[1]+y*d[0]);if(z<q){q=z;b=i}}});sel=b}hud()}
- else if(k=='Enter'||k==' '){e.preventDefault();if(armed&&ptr){armed=false;C.blow(N,ptr[0],ptr[1]);ptr=null;events()}else if(sel>=0&&N.live[sel]?.ice>0){C.knock(N,sel);events()}hud()}
+ else if(k=='Enter'||k==' '){e.preventDefault();if(armed&&ptr){armed=false;C.blow(N,ptr[0],ptr[1]);ptr=null;events()}else if(sel>=0&&(N.live[sel]?.ice>0||N.th.some(h=>h.i==sel&&h.t>0))){C.knock(N,sel);events()}hud()}
  else if(k>='1'&&k<='4'){const b=(sel>=0&&S.w[sel]?$('fzUp'):$('fzBuild')).children[k-1];if(sel>=0)b?.click()}
  else if(k=='h'||k=='H')$('fzHam').click();else if(k=='n'||k=='N')$('fzNext').click()});
 
