@@ -1561,6 +1561,8 @@ body:not([data-view=march])>#mr{display:none}
 #mr header{gap:8px;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
 #mr header>*{pointer-events:auto}
 #mr h1.home{font-size:clamp(18px,5.6vw,27px);gap:7px}
+/* on the bridge the name steps aside while playing, so the giant and the numbers far out are seen */
+#mr.spilles::before{height:92px}#mr.spilles h1.home>span{opacity:0}#mr h1.home>span{transition:opacity var(--motion-base) var(--ease)}#mr.spilles .mrhud{padding-top:0;margin-top:-30px;pointer-events:none}#mr.spilles .mrway{margin:0 76px 0 44px}#mr.spilles .mrrow,#mr.spilles .mrboss{margin:0 76px 0 44px}
 #mr h1.home b{letter-spacing:.04em;color:#12141a}
 #mr h1.home .mk{width:clamp(30px,9vw,38px);height:clamp(30px,9vw,38px)}
 .mrhud{display:grid;gap:8px;padding:10px 16px 0}
@@ -1825,7 +1827,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.184 · 30.12.2026 20:07</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.185 · 30.12.2026 20:15</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1888,7 +1890,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic prpic" id="picPairs"></span>
       <span><h2>Forge<b>Pairs</b></h2><p>Finn to halvdeler i haugen, og sett dem sammen.</p><span class="st" id="stPairs"></span></span>
     </button>
-    <button type="button" class="tile" data-go="march" data-v="1.182" data-kat="action">
+    <button type="button" class="tile" data-go="march" data-v="1.185" data-kat="action">
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
@@ -14016,7 +14018,7 @@ return{WPN,per,ADJ,GROUP,HALF,RANGE,SPEED,LEG,LV,UP,MODS,KIND,cost,theme,start,s
 // a gate with a number and a train of signs behind it, or a packed army that marches at you with a giant at the back.
 const MRB=(()=>{
 const GZ=13,HALF=5.2,FAR=56,REACH=33,PIT=.56,{clamp,rng,LV,WPN,red,bossKind}=MRC;
-const ADJB=[[0.9,0.9,1.06,1.2,1.2,1.2,0.89,1.2,1.2,1.2,1.2,1.2,1.2,0.73,1.2,1.2],[1.2,1.4,1.21,2.04,1.78,3,1.01,1.85,3,3,1.49,3,2.51,0.83,3,1.49],[1.5,2,0.9,1.26,1.66,1.29,1.2,1.55,1.41,3,1.61,3,2.7,1.37,3,1.29],[1.4,2.4,1.07,0.97,1.41,0.95,1.31,1.49,1.36,1.99,1.01,2.85,1.15,1.18,1.23,0.97]];
+const ADJB=[[0.9,1,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24],[1.4,1.8,8,8,4.38,1.19,8,2.4,8,8,2.87,6.54,8,8,4.6,3.84],[2,2.6,1.02,7.56,3.87,1.08,7.59,1.97,8,8,3,4.08,1.3,6.29,4.27,1.42],[2.4,1.27,0.83,4.52,3.45,0.86,5.82,1.46,7.67,1.29,2.43,1.22,0.91,4.53,4.04,4.11]];
 // the maps: where the gates and the armies are. p = gate lane (l easy, t heavy, m both), h = army; x, w = middle and width
 const KART={
  bro:{n:'Broen',a:[['p',-4,2.4,'l'],['h',0,5.2],['p',4,2.4,'t']]},
@@ -14026,22 +14028,22 @@ const KART={
  kantb:{n:'Hæren til høyre',a:[['p',-4,2.4,'t'],['p',-1.45,2.3,'l'],['h',2.6,5.1]]},
  tre:{n:'Tre porter',f:.8,d:3,a:[['p',-4.1,2.2,'l'],['h',-2.05,1.7],['p',0,2.2,'m'],['h',2.05,1.7],['p',4.1,2.2,'t']]}};
 // what is special on this map
-const VRI={ren:{},rod:{n:'Røde skilt tar folk'},blink:{n:'Skiltene skifter'},hjul:{n:'Pass deg for hjulene'},kast:{n:'Glødende klumper'},panser:{n:'Hæren har skjold'},storm:{n:'Hæren løper'}};
+const VRI={ren:{},rod:{n:'Røde skilt må slås opp'},blink:{n:'Skiltene skifter'},hjul:{n:'Pass deg for hjulene'},kast:{n:'Glødende klumper'},panser:{n:'Hæren har skjold'},storm:{n:'Hæren løper'}};
 const ORDEN=[['bro','ren'],['tvilling','ren'],['kant','rod'],['tre','kast'],['speil','panser'],['tvilling','hjul'],['kantb','blink'],['bro','storm'],['tre','rod'],['kant','kast'],['speil','hjul'],['tvilling','blink'],['kantb','panser'],['bro','kast'],['tre','storm'],['kant','hjul']];
 const kart=r=>{const i=r<=ORDEN.length?r-1:Math.floor(rng(r*733)()*ORDEN.length),[k,v]=ORDEN[i];return{i,k,v,n:KART[k].n,vn:VRI[v].n||''}};
 // strength of the foes in each part of the army: rows, how full, blows each one takes
-const DELER=[[4,.45,1],[28,1,1],[26,1,3],[30,1,9],[30,1,22]];
+const DELER=[[4,.45,1],[28,1,1],[26,1,12],[30,1,160],[30,1,800]];
 const adj=(r,l)=>{const T=ADJB[l];return (T[kart(r).i]??1)*(r>ORDEN.length?.85:1)};
 // signs behind the gates. v = people, k: 'v' weapon, 'x' times two
 function tog(role,r,R,vri){
   const f=1+.06*Math.min(r-1,40),out=[];let p=0;
-  const port=h=>{out.push({t:'port',p,h:Math.max(1,Math.round(h)),h0:h});p+=2.4},
-    skilt=(n,v)=>{for(let i=0;i<n;i++){const o={t:'skilt',p,v};if(vri=='rod'&&i>1&&R()<.24)o.v=-Math.max(1,Math.round(v*1.5));if(vri=='blink'&&i>1&&i%2)o.b=1;out.push(o);p+=1.55}},
-    ting=k=>{p+=.6;out.push({t:'skilt',p,k});p+=2.4};
+  const port=h=>{h=Math.max(1,h>99?+(h*f).toPrecision(2):Math.round(h));out.push({t:'port',p,h,h0:h});p+=1.5},
+    skilt=(n,v,g)=>{for(let i=0;i<n;i++){const o={t:'skilt',p,v};if(vri=='rod'&&i>1&&R()<.22)o.m=Math.max(2,+(g*.3).toPrecision(2));if(vri=='blink'&&i>1&&i%3==2)o.b=1;out.push(o);p+=1.55}},
+    ting=k=>{p+=.5;out.push({t:'skilt',p,k});p+=2.2};
   const e=Math.floor(R()*3),lite=[1,1,2][e],stor=[99,75,50][e];
-  if(role=='l'){port(r==1?1:4+2*Math.min(r,10));skilt(r==1?24:22,lite);port(240*f);skilt(16,8);port(2400*f);skilt(14,60);port(16000*f);skilt(12,500)}
-  if(role=='t'){port(300*f);skilt(r==1?6:7,stor);ting('v');port(3600*f);if(r>1&&R()<.6)ting('x');skilt(6,stor*4+4);ting('v');port(26000*f);skilt(8,2000)}
-  if(role=='m'){port(5+r);skilt(20,lite);port(90*f);skilt(9,8);port(330*f);skilt(8,25);ting('v');port(1700*f);skilt(9,60);if(r>2)ting('x');port(9000*f);ting('v');skilt(8,400)}
+  if(role=='l'){port(r==1?1:4+2*Math.min(r,10));skilt(r==1?24:20,lite,6);port(60);skilt(14,3,60);ting('v');port(400);skilt(12,40,400);if(r>1)ting('x');port(3000);skilt(12,150,3000);ting('v');port(15000);skilt(12,400,15000);ting('v');skilt(40,800,15000)}
+  if(role=='t'){port(300);skilt(9,stor,300);port(5000);skilt(9,[250,190,125][e],5000);if(r>1&&R()<.5)ting('x');port(20000);skilt(9,[500,375,250][e],20000);port(60000);skilt(40,1000,60000)}
+  if(role=='m'){port(5+r);skilt(16,lite,8);port(60);skilt(10,5,60);ting('v');port(400);skilt(10,25,400);port(3000);skilt(10,75,3000);if(r>2)ting('x');port(12000);ting('v');skilt(12,250,12000);port(40000);ting('v');skilt(40,800,40000)}
   return out}
 function start(road,lvl,up){
   const K=kart(road),R=rng(road*2311+5),Z=KART[K.k];
@@ -14051,7 +14053,7 @@ function start(road,lvl,up){
   S.n=Math.max(1,S.n);S.max=S.n;const L=LV[lvl],hp=(.6+.4*L.hp)*(1+.055*Math.min(road-1,40)+.03*Math.max(0,road-41))*adj(road,lvl);
   let hz=0;const armies=Z.a.filter(a=>a[0]=='h').length;
   for(const[t,x,w,role]of Z.a){
-    if(t=='p')S.ban.push({t,x,w,o:0,tog:tog(role,road,R,K.v),role,open:0,ap:null});
+    if(t=='p')S.ban.push({t,x,w,o:0,j:0,tog:tog(role,road,R,K.v),role,open:0,ap:null});
     else{const rows=[];DELER.forEach(([m,full,h],d)=>{for(let i=0;i<m;i++){const stor=d>1&&i%13==8;rows.push(stor?{stor,h:h*(d==4?26:20)*hp,d}:{full,h:Math.max(1,h*(d?1+(i/m)*.5:1)*(d<2?Math.max(1,Math.pow(A,.7)):hp)),d,sk:K.v=='panser'&&d>0&&i%5==0})}if(d<4)rows.push(null,null)});
       S.ban.push({t,x,w,rows,i:0,z0:(road==1?31:29)+(Z.d||0)+(armies>1?x>0?5:0:0),c:Math.max(2,Math.floor(w/PIT))})}}
   S.total=S.ban.reduce((a,b)=>a+(b.rows?b.rows.length:0),0);S.hp=hp;S.tett=tett;
@@ -14069,26 +14071,27 @@ const mult=S=>S.pow*(1+.9*S.heat)/1.315*WPN[S.w].m*WPN[S.w].q*(1+.15*S.wx);
 const dps=S=>S.n*mult(S)*S.rate;
 function lose(S,v){S.acc+=v*(1-red(S))*LV[S.lvl].bite;const k=Math.min(S.n,Math.floor(S.acc));if(k>0){S.acc-=k;S.n-=k;S.lost+=k;S.hurt=.25;S.ev.push({t:'tap',n:k,x:S.x,z:0});if(S.n<=0){S.n=0;S.phase='tapt';S.ev.push({t:'slutt'})}}}
 function add(S,v){S.n+=v;S.max=Math.max(S.max,S.n)}
-const vis=(S,i)=>i.b&&Math.floor(S.t/1.1)%2?-i.v:i.v; // a sign that changes between plus and minus
+const vis=(S,i)=>i.m>0?-i.m:i.b&&Math.floor(S.t/1.4)%2?-i.v:i.v; // a sign that changes between plus and minus
 function kill(S,f){f.dead=true;S.kills++;S.orek=(S.orek||0)+(f.stor?12:1);if(S.orek>=45){S.orek-=45;S.ore++}S.ev.push({t:'knust',k:f.stor?'klump':'flak',x:f.x,z:f.z,ore:0})}
 function slaa(S,f,s){ // a throw hits: what is left of it goes on to the next one
   if(f.sk>0){f.sk--;f.fl=.1;s.d*=.4;S.ev.push({t:'klang',x:f.x,z:f.z});if(s.d<.3)s.dead=true;return}
   const h=f.hp;f.hp-=s.d;f.fl=.1;s.d-=h;S.ev.push({t:'treff',x:s.x,z:f.z-f.r});if(f.hp<=0)kill(S,f);if(s.d<=.01)s.dead=true}
+// a throw hits the sign in front: one throw is enough, but a red one has to be worked up to plus first
+function treff(S,b,i,s){const x=b.x,z=GZ;b.fl=.1;if(i.m>0){i.m-=s.d;S.ev.push({t:'smi',x:s.x,z:z-.3,up:true});return}
+  i.got=1;b.nx=null;
+  if(i.k=='v'){if(S.w<WPN.length-1)S.w++;else S.wx++;i.nw=S.w;S.ev.push({t:'opp',k:'vaapen',x,z,w:S.w,wx:S.wx})}
+  else if(i.k=='x'){add(S,S.n);S.ev.push({t:'ganger',x,z})}
+  else{const v=i.tv=vis(S,i);if(v>0){add(S,v);S.ev.push({t:'pluss',v,x,z})}else{S.ev.push({t:'minus',v,x,z});lose(S,Math.min(-v,Math.ceil(S.n*.3)))}}}
 function step(S,dt){
   if(S.phase!='march'&&S.phase!='boss')return;
   S.t+=dt;S.hurt=Math.max(0,S.hurt-dt);const R=radius(S.n),lim=HALF-R*.6;
   S.tx=clamp(S.tx,-lim,lim);const dx=S.tx-S.x;S.x+=clamp(dx,-17*dt,17*dt)*Math.min(1,.35+Math.abs(dx));
   // throw
-  S.cd-=dt;if(S.cd<=0){S.cd+=1/S.rate;const k=Math.min(18,S.n),d=S.n*mult(S)/k;for(let i=0;i<k;i++)S.shots.push({x:S.x+(k>1?((i+.5)/k*2-1)*R*.95:0),z:R*.4-Math.random()*.7,d,z0:0,dead:false,s:Math.random()*6});S.ev.push({t:'kast'})}
-  // gates and trains
-  for(const b of S.ban)if(b.t=='p'){b.fl=Math.max(0,(b.fl||0)-dt);const g=b.tog.find(i=>i.t=='port'&&!i.o);
-    const go=!g||g.p-b.o>0;if(go){b.o+=(b.o<.01||!b.start?3:6.2)*dt*(S.lvl>1?1.05:1);b.start=1;if(g&&g.p-b.o<0)b.o=g.p}
-    b.port=g&&g.p-b.o<=.02?g:null;if(b.port&&b.ap)b.ap=null;
-    for(const i of b.tog)if(!i.got&&i.t=='skilt'){const z=GZ+i.p-b.o;if(z<.35+R*.6&&z>-1.2&&Math.abs(S.x-b.x)<b.w*.42+R*.45){i.got=1;
-        if(i.k=='v'){if(S.w<WPN.length-1)S.w++;else S.wx++;S.ev.push({t:'opp',k:'vaapen',x:b.x,z,w:S.w,wx:S.wx})}
-        else if(i.k=='x'){add(S,S.n);S.ev.push({t:'ganger',x:b.x,z})}
-        else{const v=vis(S,i);if(v>0){add(S,v);S.ev.push({t:'pluss',v,x:b.x,z})}else{S.ev.push({t:'minus',v,x:b.x,z});lose(S,Math.min(-v,Math.ceil(S.n*.3)));if(S.phase=='tapt')return}}}
-      else if(z<-3)i.got=2}}
+  {const k=Math.min(18,S.n),d=S.n*mult(S)/k;S.cd=Math.min(S.cd,1/(S.rate*k))-dt;for(let c=0;S.cd<=0&&c<30;c++){S.cd+=1/(S.rate*k);const i=S.kn=((S.kn||0)+7)%k;S.shots.push({x:S.x+(k>1?((i+.5)/k*2-1)*R*.95:0),z:R*.4,d,dead:false,s:Math.random()*6})}
+    if((S.kl=(S.kl||0)-dt)<=0){S.kl=1/S.rate;S.ev.push({t:'kast'})}}
+  // gates and signs: the queue moves up only when the one in front is gone, so nothing is ever lost
+  for(const b of S.ban)if(b.t=='p'){b.fl=Math.max(0,(b.fl||0)-dt);let g;while((g=b.tog[b.j])&&(g.o||g.got))b.j++;
+    if(g&&g.p>b.o)b.o=Math.min(g.p,b.o+7*dt);b.port=g&&g.t=='port'&&g.p-b.o<.02?g:null;b.nx=g&&g.t=='skilt'&&g.p-b.o<.35?g:null;if(b.port&&b.ap)b.ap=null}
   // the army: whole rows march in step; nearer rows break loose and run at you
   let near=99;for(const f of S.foes)if(!f.dead&&f.z<near)near=f.z;S.front=near;
   const fart=S.fart*(near>25?3.4:near>19?1.5:1)*(.82+.18*Math.min(1,S.t/25));
@@ -14098,13 +14101,13 @@ function step(S,dt){
   const G=S.G||(S.G=[...Array(26)].map(()=>[]));for(const g of G)g.length=0;
   for(const f of S.foes){if(f.dead)continue;f.fl=Math.max(0,f.fl-dt);f.ph+=dt;const fri=f.z<GZ-.6;f.z-=(fri?Math.max(fart,S.fart*(f.stor?1.05:1.9)):fart)*dt;
     if(fri&&f.z<GZ-1.2){const w=S.x+f.off*R*.8-f.x,a=f.z<6?3.4:1.9;f.x+=clamp(w*1.4,-1,1)*a*(f.stor?.6:1)*dt}
-    if(f.z<R*.55+f.r+.1&&f.z>-1.4&&Math.abs(f.x-S.x)<R*.92+f.r){f.dead=true;S.ev.push({t:'bitt',k:f.stor?'klump':'flak',x:f.x,z:f.z});lose(S,f.stor?Math.max(3,Math.min(S.n*.5,f.hp*.3)):Math.max(1,f.hp*.45));if(S.phase=='tapt')return;continue}
+    if(f.z<R*.55+f.r+.1&&f.z>-1.4&&Math.abs(f.x-S.x)<R*.92+f.r){f.dead=true;S.ev.push({t:'bitt',k:f.stor?'klump':'flak',x:f.x,z:f.z});lose(S,f.stor?Math.max(3,Math.min(S.n*.5,f.hp*.3)):Math.max(1,Math.min(f.hp*.45,S.n*.05)));if(S.phase=='tapt')return;continue}
     if(f.z<-3){f.dead=true;continue}
     const a=Math.max(0,Math.floor((f.x-f.r-.1+6.5)*2)),z=Math.min(25,Math.floor((f.x+f.r+.1+6.5)*2));for(let c=a;c<=z;c++)G[c].push(f)}
   // throws in the air
   const bo=S.boss;
   for(const s of S.shots){if(s.dead)continue;const a=s.z;s.z+=36*dt;if(s.z>REACH){s.dead=true;continue}
-    if(a<GZ+.2&&s.z>=GZ-.5)for(const b of S.ban)if(b.port&&Math.abs(s.x-b.x)<b.w/2+.05){const g=b.port;g.h-=s.d;b.fl=.12;s.dead=true;S.ev.push({t:'smi',x:s.x,z:GZ-.5,up:false});if(g.h<=0){g.o=1;b.ap=g;g.ot=S.t;b.port=null;S.ev.push({t:'port',x:b.x,z:GZ,w:b.w})}break}
+    if(a<GZ+.2&&s.z>=GZ-.5)for(const b of S.ban)if(b.t=='p'&&Math.abs(s.x-b.x)<b.w/2+.05){if(!b.port){s.dead=true;if(b.nx){treff(S,b,b.nx,s);if(S.phase=='tapt')return}break}const g=b.port;g.h-=s.d;b.fl=.12;s.dead=true;S.ev.push({t:'smi',x:s.x,z:GZ-.5,up:false});if(g.h<=0){g.o=1;b.ap=g;g.ot=S.t;b.port=null;S.ev.push({t:'port',x:b.x,z:GZ,w:b.w})}break}
     if(s.dead)continue;
     for(let n=0;n<14&&!s.dead;n++){let h=null,hz=1e9;for(const f of G[clamp(Math.floor((s.x+6.5)*2),0,25)])if(!f.dead&&f.z>a-.6&&f.z-f.r<s.z&&Math.abs(f.x-s.x)<f.r+.1&&f.z<hz&&f!=s.last){h=f;hz=f.z}if(!h)break;s.last=h;slaa(S,h,s)}
     if(!s.dead&&bo.on&&s.z>bo.z-1.2&&Math.abs(s.x-bo.x)<2.2){s.dead=true;if(bo.k==4&&(s.x-bo.x)*bo.side>0){bo.sf=.12;S.ev.push({t:'klang',x:s.x,z:bo.z-1.7})}else{bo.hp-=s.d;bo.flash=.1;S.ev.push({t:'treff',x:s.x,z:bo.z-1.4})}}}
@@ -14577,16 +14580,16 @@ function events(){for(const e of S.ev){switch(e.t){
   case'tap':snd('tap');buzz(e.n>3?30:12);hurtN+=e.n;hurtT=.25;if(e.n>3)shake(.12);break;
   case'malm':snd('malm');spark(e.x,.6,e.z,3,ORE,2.5,.3,.08);break;
   case'tatt':{const bad=e.v<0;for(const f of folk)f.b=.25;pop(`${e.v>0?'+':''}${e.v}${e.k=='kraft'||e.k=='tempo'?' %':''} ${EM[e.k].toLowerCase()}`,e.x,2,e.z+.5,bad?'bad':'up');snd(bad?'darlig':'tatt');buzz(bad?30:16);if(!bad)spark(e.x,1,e.z,16,ORE,5,.6,.12);break}
-  case'opp':{const t=e.k=='vaapen'?(e.wx?'Kvassere!':C.WPN[e.w].n+'!'):e.k=='skjold'?'Skjoldsmeder!':'Nye smeder!';pop(t,e.x,2.6,e.z,'up');for(const f of folk)f.b=.3;spark(e.x,1.2,e.z,26,ORE,7,.7,.14);smoke(e.x,.4,e.z,6,[.95,.85,.6],1);snd('tatt');snd('stor');buzz([14,30,22]);break}
+  case'opp':{const t=e.k=='vaapen'?(e.wx?'Kvassere!':bro()?'Nytt våpen!':C.WPN[e.w].n+'!'):e.k=='skjold'?'Skjoldsmeder!':'Nye smeder!';pop(t,bro()?S.x:e.x,2.6,bro()?1.2:e.z,'up');for(const f of folk)f.b=.3;spark(e.x,1.2,e.z,26,ORE,7,.7,.14);smoke(e.x,.4,e.z,6,[.95,.85,.6],1);snd('tatt');snd('stor');buzz([14,30,22]);break}
   case'varme':pop('Varm!',e.x,2,e.z);spark(e.x,.8,e.z,20,EMB,6,.8,.13);snd('varme');buzz(16);break;
   case'herdet':pop(e.v?S.v?'Herdet!':`+${e.v} herding`:'For kald',e.x,2,e.z,e.v?'up':'bad');smoke(e.x,.5,e.z,e.v?16:4,[.5,.62,.72],1);snd(e.v?'herdet':'darlig');buzz(16);break;
   case'boss':snd('brol');shake(.3);buzz([30,60,30]);closer=0;msg(['Rustkjempen','Storslåtten','Tvillingneven','Valsemora','Skjoldbæreren'][S.boss.k],S.boss.k==3&&!bro()?'Finn veien mellom hjulene':S.boss.k==4?'Kast på siden uten skjold':'Gå unna de røde feltene',1700);break;
   case'steg':snd('steg');shake(.09);smoke(S.boss.x,.2,S.boss.z-1,3,[.4,.33,.26],1);break;
   case'naadd':msg('Kjempen er framme','Få ham ned nå, ellers tråkker han over følget',1500);snd('brol');shake(.4);buzz([40,40,40]);break;
   case'krasj':crumble(e.x,e.z,18,1.8,5);spark(e.x,1,e.z,12,[1,.3,.1],6,.6,.14);smoke(e.x,.4,e.z,6,[.45,.3,.2],1.2);snd('slag');snd('darlig');shake(.35);buzz([50,30,30]);hurtT=.4;pop(e.k=='vaapen'?'Kisten var lukket':'Buret var lukket',e.x,3,e.z+1,'bad');break;
-  case'pluss':pop('+'+kort(e.v),e.x,1.9,1.4);for(const f of folk)if(Math.random()<.4)f.b=.2;spark(e.x,.9,.6,6,e.v>20?ORE:[.4,.8,1],5,.4,.11);snd('pluss',e.v);buzz(8);break;
-  case'minus':pop('−'+kort(-e.v),e.x,1.9,1.4,'bad');crumble(e.x,.8,6,1.2);snd('darlig');buzz(30);break;
-  case'ganger':pop('Dobbelt så mange',e.x,2.6,1.2);for(const f of folk)f.b=.35;spark(e.x,1.2,.6,28,ORE,7,.7,.14);snd('tatt');snd('stor');buzz([14,30,22]);break;
+  case'pluss':{const o=pops.find(p=>p.sum&&p.t<.3);if(o){o.sum+=e.v;o.html='+'+kort(o.sum);o.x=S.x}else{pop('+'+kort(e.v),S.x,1.9,1.4);pops[pops.length-1].sum=e.v}}if(lop.length<(lite>1?8:20))for(let i=e.v>20?3:1;i--;)lop.push({x:e.x+rnd(-.7,.7),dx:rnd(-.7,.7),z:rnd(-.2,.9),t:-i*.12,ph:rnd(0,6)});crumble(e.x,B.GZ-.2,2,.9,3);for(const f of folk)if(Math.random()<(S.n<12?.4:.06))f.b=.2;spark(e.x,.9,B.GZ-.4,6,e.v>20?ORE:[.4,.8,1],5,.4,.11);snd('pluss',e.v);buzz(8);break;
+  case'minus':pop('−'+kort(-e.v),S.x,1.9,1.4,'bad');crumble(e.x,B.GZ-.3,6,1.2);snd('darlig');buzz(30);break;
+  case'ganger':pop('Dobbelt så mange',S.x,2.6,1.2);for(const f of folk)f.b=.35;spark(e.x,1.2,.6,28,ORE,7,.7,.14);snd('tatt');snd('stor');buzz([14,30,22]);break;
   case'port':for(let i=0;i<5;i++)crumble(e.x+rnd(-1,1),e.z-.3,2,1.2,4);spark(e.x,.9,e.z-.4,18,ORE,6,.6,.13);snd('port');shake(.12);buzz([18,24,18]);break;
   case'sikter':snd('sikter');break;
   case'slag':for(const[c,w]of e.zones){for(let i=0;i<7;i++)crumble(c+rnd(-w,w),S.z+rnd(-1.5,2.5),1,1.2,3);smoke(c,.2,S.z,5,[.35,.22,.15],1.3)}armS=1;snd('slag');shake(.38);hurtT=.3;buzz([40,20,24]);break;
@@ -14698,6 +14701,7 @@ function draw(dt){
 // ---------- the bridge ----------
 const b0=b=>b.on||b.sett||S.phase=='vunnet';
 const TINT=[null,null,[.62,.12,.2,.5],[.3,.1,.26,.62],[.12,.13,.2,.72]];
+let lop=[];
 function broTegn(dt,Z,L,flick){const GZ=B.GZ,hop=Math.sin;
   // walls, torches, piers under it all
   for(let z=-10;z<62;z+=4)for(const d of[-1,1])R.put('mur',d*5.95,0,z,1,d>0?0:3.1416);
@@ -14710,14 +14714,16 @@ function broTegn(dt,Z,L,flick){const GZ=B.GZ,hop=Math.sin;
     const g=b.port||b.ap,op=b.ap?Math.min(1,(S.t-b.ap.ot)*4):0,e=1-(1-op)*(1-op),sh=b.fl>0&&b.port?Math.sin(T*70)*.04:0;
     if(g){R.put('portblad',b.x-w+.12,0,GZ+sh,b.w/2-.1,e*1.9,0,1.1,0,null,1,(b.fl||0)*1.4);R.put('portblad',b.x+w-.12,0,GZ+sh,b.w/2-.1,3.1416-e*1.9,0,1.1,0,null,1,(b.fl||0)*1.4)}
     if(b.port)R.text(kort(Math.max(1,Math.ceil(b.port.h))),b.x,.92,GZ-.24+sh,1.08,'#ffffff','#20242c',0,(b.fl||0)*3,'port'+b.x);
-    for(const i of b.tog){const z=GZ+i.p-b.o;if(z>52||z<-2.4||i==g)continue;
+    for(const i of b.tog){const z=i.got?GZ:GZ+i.p-b.o+.15;if(z>52||i.o||i==b.port)continue;
       if(i.t=='port'){R.put('portblad',b.x-w+.12,0,z,b.w/2-.1,0,0,1.1);R.put('portblad',b.x+w-.12,0,z,b.w/2-.1,3.1416,0,1.1);R.text(kort(i.h),b.x,.92,z-.24,1.08,'#ffffff','#20242c');continue}
-      if(i.got==1){i.gt=(i.gt||0)+dt*6;if(i.gt>1)continue}
+      if(i.got==1){i.gt=(i.gt||0)+dt*5;if(i.gt>1)continue}
       const u=i.got==1?1-i.gt:1,y=i.got==1?i.gt*1.2:0,k=b.w/2.25*u;
-      if(i.k=='v'){const nx=Math.min(6,S.w+1);R.put('skilt',b.x,y,z,k,0,0,1,0,[.16,.18,.24,1]);R.put('k'+nx,b.x,1.7+y+Math.sin(T*2.5)*.08,z-.3,2.5*u,T*1.5,.2,1,0,null,1.1);R.text(C.WPN[nx].n,b.x,.72+y,z-.12,.9*k,'#ffcf4a','#14161a');R.spot(0,b.x,1.7,z,1.7,1,0,1,.75,.25,.4,1);continue}
+      if(i.k=='v'){const nx=i.nw??Math.min(6,S.w+1);R.put('skilt',b.x,y,z,k,0,0,1,0,[.16,.18,.24,1]);R.put('k'+nx,b.x,1.25+y+Math.sin(T*2.5)*.06,z-.45,3.4*u,T*1.5,.2,1,0,null,1.15);R.spot(0,b.x,1.7,z,1.7,1,0,1,.75,.25,.4,1);continue}
       if(i.k=='x'){R.put('skilt',b.x,y,z,k*1.06,0,0,1.1,0,[.5,.2,.75,1]);R.text('×2',b.x,.8+y,z-.12,.98*k,'#ffffff','#2c1248');R.spot(0,b.x,.9,z,1.6,1,0,.8,.4,1,.35,1);continue}
-      const v=B.vis(S,i),c=v<0?[.72,.13,.09,1]:tung||Math.abs(i.v)>20?[1,.72,.05,1]:[.12,.42,.72,1];
-      R.put('skilt',b.x,y,z,k,0,0,1,0,c,1);R.text((v>0?'+':'−')+kort(Math.abs(v)),b.x,.73+y,z-.12,.94*k,v>0&&c[0]==1?'#1a1408':'#ffffff',v>0&&c[0]==1?null:'#10151c')}}
+      const v=i.tv??Math.ceil(B.vis(S,i)),sh=!i.got&&b.nx==i&&b.fl>0?Math.sin(T*70)*.05:0,c=v<0?[.72,.13,.09,1]:tung||Math.abs(i.v)>20?[1,.72,.05,1]:[.12,.42,.72,1];
+      R.put('skilt',b.x+sh,y,z,k,0,0,1,0,c,1);R.text((v>0?'+':'−')+kort(Math.abs(v)),b.x+sh,.73+y,z-.12,.94*k,v>0&&c[0]==1?'#1a1408':'#ffffff',v>0&&c[0]==1?null:'#10151c')}}
+  // those who were behind a sign run over to the band
+  for(const l of lop){l.t+=dt/.5;const t=l.t,z=lerp(GZ-.3,l.z,t);R.put('folk',lerp(l.x,S.x+l.dx,t*t),Math.abs(hop(l.ph+t*12))*.12,z,1.24,3.1416+C.clamp((l.x-S.x)*.12,-.6,.6),.12,1,l.ph+t*14,null,1.1,.3,1);R.spot(2,lerp(l.x,S.x+l.dx,t*t),.015,z,.5,1,0,0,0,0,.28)}lop=lop.filter(l=>l.t<1);
   // the army
   const skip=lite>1;let i=0;for(const f of S.foes){const z=f.z;if(z>57||f.dead)continue;i++;if(skip&&z>30&&i&1&&!f.stor)continue;const fl=f.fl*7,run=z<GZ-.6?11:7,bob=Math.abs(hop(f.ph*run*.5))*.09;
     if(f.stor){R.put('klump',f.x,bob*.8,z,1.02,hop(f.ph*3)*.12,0,1,f.ph*5,TINT[f.d]&&[...TINT[f.d].slice(0,3),.4],1.4,fl*.14,1);R.spot(2,f.x,.012,z,1.5,.8,0,0,0,0,.33)}
@@ -14740,6 +14746,7 @@ function label(dt){used=0;const z0=S.z,br=bro();
   for(let i=used;i<pool.length;i++)if(pool[i].o!==0){pool[i].el.style.opacity=0;pool[i].o=0}
   // bars
   const way=br?B.way(S):C.clamp(S.leg<3?(S.leg+(S.z-S.base)/(S.end-S.base))*.3:.9+(S.boss?1-Math.max(0,S.boss.hp)/S.boss.max:0)*.1,0,1);bar('mrWay',way);bar('mrHeat',S.heat);if(S.boss)bar2(S.boss.hp/S.boss.max);
+  {const sp=br&&state=='gaar';if(seen.sp!==sp){seen.sp=sp;$('mr').classList.toggle('spilles',sp)}}
   if(seen.br!==br){seen.br=br;$('mrHeatBox').hidden=br;$('mr').querySelector('.mrway').classList.toggle('jevn',br)}
   $('mrBoss').hidden=!(S.boss?.on&&S.phase=='boss');txt('mrOre',S.ore);const p=Math.round(C.red(S)*100);if((p>0)==$('mrHard').hidden)$('mrHard').hidden=p<=0;txt('mrHard',p+' %')}
 const seen={};
@@ -14757,9 +14764,9 @@ function tips(dt){if(bro()){broTips(dt);return}if(tipT>0){tipT-=dt;if(tipT<=0)$(
   const see=(id,z)=>{if(!P.seen[id]&&z>4&&z<bz&&z<(id=='hjul'||id=='kaster'?26:18)){bz=z;k=id}};
   for(const i of S.items)if(TIPS[i.t]&&!i.got)see(i.t=='emne'&&P.seen.emne&&(i.a.rust||i.b.rust)?'rust':i.t,i.z-S.z);for(const f of S.foes)if(TIPS[f.t]&&!f.dead)see(f.t,f.z-S.z);
   if(k){P.seen[k]=1;keep();tipT=3.4;$('mrTip').textContent=TIPS[k];$('mrTip').classList.add('on');tipB=$('mrTip').getBoundingClientRect().bottom-stage.getBoundingClientRect().top+30}}
-const BT={b1:'Stå foran porten til tallet er null. Så ruller skiltene mot deg, og du får folk for hvert du står foran.',b2:'Pass på hæren i mellomtiden. Hver som når fram, tar folk fra deg.',b3:'Den tunge porten gir mest. Slå den ned når du er mange nok.',rod:'Røde skilt tar folk. Gå til siden når de kommer.',blink:'Noen skilt skifter mellom pluss og minus. Ta dem når de er i pluss.',hjul:'Gå ut av det røde sporet før hjulet kommer.',kast:'Gå unna ringen før klumpen lander.',panser:'De med skjold tåler to kast ekstra.',x:'Skiltet med ×2 dobler følget.'};
+const BT={b1:'Stå foran porten til tallet er null. Slå så ned skiltene bak, så får du folkene.',b2:'Pass på hæren i midten. Hver som når fram, tar folk fra deg.',b3:'Den tunge porten gir mye mer, men tar tid. Rekker du den før hæren er framme?',rod:'Røde skilt må slås opp til pluss før de gir folk.',blink:'Noen skilt skifter. Gå til siden når det fremste viser minus.',hjul:'Gå ut av det røde sporet før hjulet kommer.',kast:'Gå unna ringen før klumpen lander.',panser:'De med skjold tåler to kast ekstra.',x:'Skiltet med ×2 dobler følget.'};
 function broTips(dt){if(tipT>0){tipT-=dt;if(tipT<=0)$('mrTip').classList.remove('on')}tipS-=dt;if(tipS>0||tipT>0||S.phase!='march')return;tipS=.25;
-  const s=P.seen,ap=S.ban.some(b=>b.ap),k=!s.b1&&S.t>.5?'b1':!s.b2&&S.front<17&&ap?'b2':!s.b3&&S.n>14?'b3':S.kart.v!='ren'&&!s[S.kart.v]&&BT[S.kart.v]&&S.t>(S.kart.v=='hjul'?8:3)?S.kart.v:!s.x&&S.ban.some(b=>b.tog&&b.tog.some(i=>i.k=='x'&&!i.got&&i.p-b.o<14))?'x':null;
+  const s=P.seen,ap=S.ban.some(b=>b.ap),k=!s.b1&&S.t>.5?'b1':!s.b2&&S.front<17&&ap?'b2':!s.b3&&S.n>14?'b3':S.kart.v!='ren'&&!s[S.kart.v]&&BT[S.kart.v]&&S.t>(S.kart.v=='hjul'?8:3)?S.kart.v:!s.x&&S.ban.some(b=>b.tog&&b.tog.some(i=>i.k=='x'&&!i.got&&i.p-b.o<9))?'x':null;
   if(k){s[k]=1;keep();tipT=k=='b1'?4.6:3.6;$('mrTip').textContent=BT[k];$('mrTip').classList.add('on')}}
 const noTip=()=>{tipT=0;$('mrTip').classList.remove('on')};
 
@@ -14838,7 +14845,7 @@ cv.addEventListener('webglcontextrestored',()=>{if(gone==-1)quiet();clearTimeout
 stage.addEventListener('click',()=>{if(gone==-1)location.reload()});
 new ResizeObserver(()=>{size();dirty=true}).observe(stage);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){last=performance.now();dirty=true}else for(const k in keys)delete keys[k]});
-const help=()=>window.forgeHelp?.add('march',['forgegames.view'],'Vokse, holde hæren unna og felle kjempen bakerst.',['På <b>Brua</b> står du stille og drar sidelengs. Slå porten ned til null, så ruller skiltene mot deg. Du får folk for hvert skilt du står foran.','Den lette porten gir litt og går fort. Den <b>tunge</b> gir mye, men tar tid mens hæren kommer.','Kartene er ulike: porter og hærer bytter plass, og noen har røde skilt, hjul eller glødende klumper.','På <b>Emner</b> og <b>Våpen</b> går følget langs en vei. Kast på et <b>emne</b> på en ambolt, så blir det mer verdt når du når fram. Du får emnet på den siden du går.','Bålfatet gir <b>varme</b> og hardere kast. Vann gjør varmen om til <b>herding</b>, så følget tåler mer.','Slå opp <b>burene</b>, så blir de som sitter der, med.','<b>Malmen</b> du samler, gjør neste tur sterkere. Følget får ny fane for hver femte varde.']);help(); // again in show(): by then the view key exists, so the card does not open by itself; the hints on the road teach instead
+const help=()=>window.forgeHelp?.add('march',['forgegames.view'],'Vokse, holde hæren unna og felle kjempen bakerst.',['På <b>Brua</b> står du stille og drar sidelengs. Slå porten ned til null, og slå så skiltene bak den. Du får folkene for hvert skilt, og ingen skilt går tapt.','Den lette porten gir litt og går fort. Den <b>tunge</b> gir mye, men tar tid mens hæren kommer.','Kartene er ulike: porter og hærer bytter plass, og noen har røde skilt, hjul eller glødende klumper.','På <b>Emner</b> og <b>Våpen</b> går følget langs en vei. Kast på et <b>emne</b> på en ambolt, så blir det mer verdt når du når fram. Du får emnet på den siden du går.','Bålfatet gir <b>varme</b> og hardere kast. Vann gjør varmen om til <b>herding</b>, så følget tåler mer.','Slå opp <b>burene</b>, så blir de som sitter der, med.','<b>Malmen</b> du samler, gjør neste tur sterkere. Følget får ny fane for hver femte varde.']);help(); // again in show(): by then the view key exists, so the card does not open by itself; the hints on the road teach instead
 window.forgeMarch={
   show(){help();paused=false;if(!init())return;if(!q0)q=q0=Math.min(2,devicePixelRatio||1);size();document.fonts?.load("800 58px 'Big Shoulders Display'").then(()=>{R?.text0();dirty=true}).catch(()=>{});if(!S||state=='slutt'||state=='klar')road();run()},
   hide(){paused=true;cancelAnimationFrame(raf);raf=0;down=null;if(state=='slutt'||S?.phase=='smie')S=null;$('mrSetOv').hidden=true;if(ac)ac.suspend().catch(()=>{})},
