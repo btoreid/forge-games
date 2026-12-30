@@ -40,7 +40,7 @@ const REGEL=[
 [/^forge(shapes\.fig|frost\.seen)$/,hver(maks)],[/^forgeassembly\.done$/,hver(hver(maks))],[/^forgechain\.fig$/,hver(felt({}))],
 [/^forgefrost\.best$/,hver(felt({st:hver(maks)}))],[/^forgefloor\.goals$/,hver(eller)],
 [/^forgefloor\.best$/,hver(felt({n:sum,w:sum}))],[/^forgecargo\.done$/,hver(felt({n:sum,s:sum}))],[/^forge(pairs|chain)\.done$/,hver((a,b,o,k)=>er(a)?felt({n:sum,b:minst})(a,b,o):sum(a,b,o))],
-[/^forgescratch\.ord$/,hver(sum)],[/^forge(quiz|rumble)\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
+[/^forgecode\.done$/,hver(felt({n:sum,w:sum,b:minst}))],[/^forgescratch\.ord$/,hver(sum)],[/^forge(quiz|rumble)\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
 [/^forgehammer\.day$/,best([x=>x.d,x=>x.q])],[/^forgemarch\.v1$/,best([x=>x.road,x=>x.lit,x=>x.best])]];
 const flettTekst=(k,a,b,o)=>{
   if(k=='forgegames.hjelp')return alle(a.split(','),b.split(',')).filter(Boolean).join(',');
@@ -1368,6 +1368,83 @@ body:not([data-view=frost])>#fz{display:none}
 .fzmore[hidden]{display:none}
 #fzBuild.lead [data-f=bolt]{border-color:var(--ember);background:#33260a}
 .tile .pic.fzpic{background:#1c2228}
+/* ---- ForgeCodeBreaker (crack the hidden row of marbles) ---- */
+body:not([data-view=code])>#cb{display:none}
+#cb{--pw:min(calc(100vw - 16px),500px);--b:24px;--ba:36px;height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));-webkit-user-select:none;user-select:none}
+#cb>*{width:var(--pw)}
+#cb header{gap:2px}
+#cb h1.home{font-size:clamp(15px,4.8vw,26px);gap:7px;margin-right:auto}
+#cb h1.home b{letter-spacing:.03em}
+#cb h1.home .mk{width:clamp(28px,8.4vw,38px);height:clamp(28px,8.4vw,38px)}
+.cbbar{align-items:baseline}
+#cbLvl{color:var(--ember);font-weight:600}
+.cbq b{font:800 20px/1 "Big Shoulders Display",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums;margin-left:5px}
+.cbboard{flex:1;min-height:0;display:flex;flex-direction:column;gap:2px;padding:9px 9px 8px;border-radius:16px;touch-action:none;background:var(--cbplate,#2a2d30);background-size:256px 256px;box-shadow:inset 0 1px 0 #ffffff3d,inset 1px 0 0 #ffffff14,inset 0 -3px 0 #0009,inset 0 0 40px #0007,0 6px 18px #000a}
+.cbr{flex:1 1 0;min-height:0;display:grid;grid-template-columns:20px 78px minmax(0,1fr);align-items:center;gap:6px;transition:flex-grow var(--motion-base) var(--ease)}
+.cbr.now{flex-grow:1.42}
+.cbr.n4{grid-template-columns:20px 64px minmax(0,1fr)}
+.cbr em{font:800 15px/1 "Big Shoulders Display",sans-serif;text-align:center;color:#0c0d0e;text-shadow:0 1px 0 #ffffff2e}
+.cbr.now em{color:var(--ember);text-shadow:none;font-size:18px}
+.cbans,.cbh{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;justify-items:center;height:calc(100% - 3px);border-radius:999px;background:#0000002b;box-shadow:inset 0 1px 2px #0009,0 1px 0 #ffffff1c;transition:background-color var(--motion-base) var(--ease),box-shadow var(--motion-base) var(--ease)}
+.cbans{height:min(20px,72%);padding:0 3px}
+.cbr.now .cbh{background:#3a260080;box-shadow:inset 0 0 0 1.5px var(--ember),inset 0 0 16px #f9a80052}
+.cbr.wait .cbh,.cbr.wait .cbans{opacity:.62}
+.cbh>span{position:relative;display:grid;place-items:center;width:100%;height:100%}
+.cbh>span::before{content:"";width:calc(var(--b)*.62);height:calc(var(--b)*.62);border-radius:50%;background:radial-gradient(circle at 50% 70%,#1d1f21,#050505 62%);box-shadow:0 0 0 calc(var(--b)*.09) #4a4e52,0 calc(var(--b)*-.03) 0 calc(var(--b)*.1) #17181a,0 calc(var(--b)*.04) 0 calc(var(--b)*.1) #85898c}
+.cbr.now .cbh,.cbcode.now .cbh{--b:var(--ba)}
+.cbh>span.sel::after{content:"";position:absolute;width:calc(var(--b)*.98);height:calc(var(--b)*.98);border-radius:50%;box-shadow:0 0 0 2px var(--ember)}
+.cbk{display:block;width:var(--b);height:var(--b);background:center/100% 100% no-repeat;flex:none}
+.cbh .cbk{position:absolute;filter:drop-shadow(0 calc(var(--b)*.09) calc(var(--b)*.06) #0009)}
+.cbk.inn{animation:cbinn var(--motion-fast) var(--ease)}
+@keyframes cbinn{from{opacity:0;transform:translateY(-22%)}}
+.cbh>span.lock::after{content:"";position:absolute;bottom:0;width:calc(var(--b)*.5);height:3px;border-radius:2px;background:var(--ember)}
+.cbans i{width:9px;height:9px;border-radius:50%;background:#0b0c0d;box-shadow:0 1px 0 #ffffff2e,inset 0 1px 1px #000}
+.cbans i.e{width:12px;height:12px;margin:-2px;background:radial-gradient(circle at 36% 30%,#fff3c9 0 10%,#ffc53a 32%,#F9A800 60%,#9a6200);box-shadow:0 1px 2px #000c;animation:m-fade var(--motion-fast) var(--ease)}
+.cbans i.w{width:12px;height:12px;margin:-2px;background:radial-gradient(circle,#17181a 0 27%,#8d9194 31%,#fff 50%,#e9ebec 62%,#8f9396);box-shadow:0 1px 2px #000c;animation:m-fade var(--motion-fast) var(--ease)}
+.cbcode{flex:1.55 1 0;min-height:0;position:relative;display:grid;grid-template-columns:20px 78px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:3px;perspective:420px}
+.cbcode.n4{grid-template-columns:20px 64px minmax(0,1fr)}
+.cbcode .cbh{grid-column:3;--b:var(--ba);background:#0006}
+.cbcode.now .cbh{box-shadow:inset 0 0 0 1.5px var(--ember),inset 0 0 16px #f9a80052}
+.cbcode p{grid-column:1/3;grid-row:1;margin:0;font-size:12.5px;line-height:1.25;color:#d9d9d4;padding-left:4px}
+.cblid{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;transform-origin:50% 0;backface-visibility:hidden;background:linear-gradient(180deg,#ffd268,#F9A800 16%,#e69a00 82%,#9c6600);box-shadow:inset 0 1px 0 #fff3cf,inset 0 -2px 0 #6d4700,inset 0 0 0 5px #f9a800,inset 0 0 0 6px #b67900,inset 0 7px 0 -0px #ffd97e,0 3px 6px #000a;transition:transform var(--motion-slow) var(--ease),opacity var(--motion-slow) var(--ease)}
+.cblid svg{height:58%;fill:#3a2500;filter:drop-shadow(0 1px 0 #ffd982)}
+.cblid::before,.cblid::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f5f5f2,#8b8e90 50%,#3c3e40);box-shadow:0 1px 2px #0009}
+.cblid::before{left:14px}.cblid::after{right:14px}
+.open .cblid{transform:rotateX(100deg);opacity:0;pointer-events:none}
+.cbpal{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:clamp(50px,8.2vh,64px);touch-action:none}
+.cbpal button{position:relative;display:grid;place-items:center;padding:0;border:0;background:none;touch-action:none;--b:min(calc((var(--pw))/var(--c) - 4px),52px,100%)}
+.cbpal .cbk{width:min(calc(var(--pw)/var(--c) - 4px),50px);height:min(calc(var(--pw)/var(--c) - 4px),50px);transition:opacity var(--motion-fast) var(--ease)}
+.cbpal .out .cbk{opacity:.24}
+.cbpal svg{position:absolute;inset:0;margin:auto;width:26px;height:26px;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;opacity:0;transition:opacity var(--motion-fast) var(--ease);pointer-events:none}
+.cbpal .out svg{opacity:1}
+.cbmsg{margin:0;min-height:38px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:14.5px;line-height:19px;color:var(--ink);transition:opacity var(--motion-base) var(--ease)}
+.cbmsg.off{opacity:0}
+#cb .tools{flex:none;grid-template-columns:1fr 1fr 1.5fr}
+#cb .tools button{height:52px;white-space:nowrap}
+#cb .tools button:disabled{opacity:.35}
+#cb .tools [hidden]{display:none}
+#cb.duo .tools{grid-template-columns:1fr 1.5fr}
+#cb.duo.make .tools{grid-template-columns:1fr}
+#cbHint{background:transparent;border-color:var(--ember);color:var(--ember)}
+#cbGo:not(:disabled){background:var(--ember);border-color:var(--ember);color:#1a0d04;font-weight:700;font-size:17px}
+.cbghost{position:fixed!important;left:0;top:0;z-index:4;pointer-events:none;width:var(--g)!important;height:var(--g)!important;filter:drop-shadow(0 10px 10px #000a)}
+.cbshow{display:flex;gap:6px;--b:42px;margin:0 0 14px}
+.cbstars{display:flex;gap:4px;margin:0 0 12px}
+.cbstars[hidden]{display:none}
+.cbstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
+.cbstars svg.on{fill:var(--ember)}
+.cbtr{display:grid;gap:12px;margin:0 0 20px}
+.cbtr[hidden]{display:none}
+.cbtr div{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:15px}
+.cbtr b{font:800 26px/.8 "Big Shoulders Display",sans-serif;font-variant-numeric:tabular-nums}
+.cbtr s{grid-column:1/3;height:8px;border-radius:4px;background:#333;overflow:hidden;text-decoration:none}
+.cbtr s::after{content:"";display:block;height:100%;width:var(--p);border-radius:4px;background:var(--ember)}
+#cbPassOv{background:#0F0F0F}
+#hub [data-go=code] h2{font-size:clamp(15px,4.7vw,20px);white-space:nowrap}
+body[data-view=code] #hjelpTittel{font-size:clamp(22px,7vw,30px)}
+.tile .pic.cbpic{background:#0c0c0c}
+/* ---- /ForgeCodeBreaker ---- */
+
 /* ---- ForgeScratch (scrape letters free, fill the crossword) ---- */
 body:not([data-view=scratch])>#sk{display:none}
 #sk{--pw:min(calc(100vw - 16px),720px);height:100%;display:flex;flex-direction:column;align-items:center;gap:6px;padding:max(10px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
@@ -1745,7 +1822,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.182 · 30.12.2026 19:33</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.183 · 30.12.2026 19:56</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1811,6 +1888,10 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <button type="button" class="tile" data-go="march" data-v="1.182" data-kat="action">
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
+    </button>
+    <button type="button" class="tile" data-go="code" data-v="1.183" data-kat="hjerne">
+      <span class="pic cbpic" id="picCode"></span>
+      <span><h2>Forge<b>CodeBreaker</b></h2><p>Knekk den skjulte fargekoden, alene eller mot en annen.</p><span class="st" id="stCode"></span></span>
     </button>
     <button type="button" class="tile" data-go="cargo" data-v="1.164" data-kat="hjerne">
       <span class="pic cgpic" id="picCargo"></span>
@@ -2928,6 +3009,83 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   </div>
 </div>
 <!-- /ForgeFrost -->
+
+<!-- ForgeCodeBreaker -->
+<section id="cb" aria-label="ForgeCodeBreaker">
+  <header>
+    <h1 class="home" data-home role="button" tabindex="0" aria-label="Til Forge Games-menyen"><svg class="chev" viewBox="0 0 14 22"><path d="M10 4 3 11l7 7"/></svg><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>CodeBreaker</b></span></h1>
+    <button type="button" class="gear" id="cbDuoBtn" aria-label="To spillere"><svg viewBox="0 0 24 24"><circle cx="8.500" cy="8" r="3.500"/><path d="M2 20c0-3.600 2.900-6 6.500-6s6.500 2.400 6.500 6M15.500 4.800a3.500 3.500 0 0 1 0 6.400M18 14.600c2.400.8 4 2.800 4 5.400"/></svg></button>
+    <button type="button" class="gear" id="cbSetBtn" aria-label="Innstillinger"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg></button>
+  </header>
+  <div class="fpbar cbbar"><span id="cbLvl"></span><span class="cbq"><span id="cbQt">Rad</span><b id="cbN"></b></span></div>
+  <div class="cbboard" id="cbBoard"></div>
+  <div class="cbpal" id="cbPal"></div>
+  <p class="cbmsg off" id="cbMsg" aria-live="polite"></p>
+  <div class="tools">
+    <button type="button" id="cbCopy"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M4 15V7a3 3 0 0 1 3-3h8"/></svg>Forrige</button>
+    <button type="button" id="cbHint"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.500 10.900c.6.5 1 1.200 1 2.100h5c0-.9.4-1.600 1-2.100A6 6 0 0 0 12 3Z"/></svg>Hint</button>
+    <button type="button" id="cbGo">Sjekk raden</button>
+  </div>
+</section>
+
+<div class="ov" id="cbSetOv" data-hjelp="code" hidden>
+  <div class="card">
+    <h2>Innstillinger</h2>
+    <label class="set" for="cbVib">Vibrasjon<input type="checkbox" class="sw" id="cbVib" checked></label>
+    <label class="set" for="cbTegn">Tegn på fargene<input type="checkbox" class="sw" id="cbTegn"></label>
+    <div class="set stl">Vanskelighetsgrad</div>
+    <input type="range" id="cbLvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
+    <div class="ticks" id="cbTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    <p id="cbLvlText"></p>
+    <div class="row">
+      <button type="button" id="cbNewBtn">Ny kode</button>
+    </div>
+    <div class="row ferdig"><button type="button" class="pri" id="cbSetDone">Ferdig</button></div>
+  </div>
+</div>
+
+<div class="ov" id="cbDuoSetOv" hidden>
+  <div class="card">
+    <h2>To spillere</h2>
+    <p>Én lager koden, og den andre knekker den på samme mobil. Den som laget koden, får ett poeng for hver rad den andre bruker. Først til 30 vinner.</p>
+    <div class="cbtr" id="cbDuoTr"></div>
+    <div class="row">
+      <button type="button" id="cbDuoNo">Avbryt</button>
+      <button type="button" id="cbDuoNew">Nytt spill</button>
+      <button type="button" class="pri" id="cbDuoGo">Start</button>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="cbPassOv" hidden>
+  <div class="card">
+    <h2 id="cbPassT"></h2>
+    <p id="cbPassP"></p>
+    <div class="row"><button type="button" class="pri" id="cbPassGo">Jeg er klar</button></div>
+  </div>
+</div>
+
+<div class="ov" id="cbEndOv" hidden>
+  <div class="card">
+    <h2 id="cbEndTitle"></h2>
+    <p id="cbEndText"></p>
+    <div class="cbshow" id="cbEndCode"></div>
+    <div class="cbstars" id="cbStars" role="img"></div>
+    <div class="cbtr" id="cbEndTr"></div>
+    <div class="big" id="cbEndStats"></div>
+    <p id="cbEndBest"></p>
+    <div class="endlvl" id="cbLvlBox">
+      <div class="set stl">Neste nivå<button type="button" class="rndb" data-rnd>Tilfeldig</button></div>
+      <input type="range" id="cbEndLvl" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad for neste">
+      <div class="ticks" id="cbEndTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
+    </div>
+    <div class="row">
+      <button type="button" data-home>Meny</button>
+      <button type="button" class="pri" id="cbNext">Neste</button>
+    </div>
+  </div>
+</div>
+<!-- /ForgeCodeBreaker -->
 
 <!-- ForgeScratch -->
 <section id="sk" aria-label="ForgeScratch">
@@ -12742,6 +12900,247 @@ window.forgeFrost={
 }
 </script>
 <script>
+// ---- ForgeCodeBreaker: the rules (no drawing here, runs in node too) ----
+// A code is n marbles out of c colours. An answer is [e,w]: e right colour in the right place, w right colour in the wrong place.
+const FCB=(()=>{
+const LEVELS=[{n:4,c:6,rep:0,rows:10,par:5},{n:4,c:6,rep:1,rows:10,par:6},{n:5,c:8,rep:0,rows:12,par:7},{n:5,c:8,rep:1,rows:12,par:8}];
+const NAMES=['gul','rød','blå','grønn','hvit','lilla','oransje','turkis'];
+const A=new Int8Array(8),B=new Int8Array(8);
+function answer(code,g){let e=0,s=0;A.fill(0);B.fill(0);for(let i=0;i<code.length;i++)if(code[i]===g[i])e++;else{A[code[i]]++;B[g[i]]++}for(let k=0;k<8;k++)s+=Math.min(A[k],B[k]);return[e,s]}
+function make(L,rnd=Math.random){const k=[];while(k.length<L.n){const x=rnd()*L.c|0;if(L.rep||!k.includes(x))k.push(x)}return k}
+function all(L){const out=[],k=[];const go=()=>{if(k.length==L.n){out.push(k.slice());return}for(let x=0;x<L.c;x++)if(L.rep||!k.includes(x)){k.push(x);go();k.pop()}};go();return out}
+const same=(a,b)=>a[0]==b[0]&&a[1]==b[1];
+const left=(set,g,a)=>set.filter(k=>same(answer(k,g),a));
+// the first earlier row that says g can't be the code, or -1
+const clash=(G,Ans,g)=>G.findIndex((o,i)=>!same(answer(g,o),Ans[i]));
+// how many codes were possible before the first row and after each one
+function path(L,G,Ans){let s=all(L);const r=[s.length];G.forEach((g,i)=>{s=left(s,g,Ans[i]);r.push(s.length)});return r}
+return{LEVELS,NAMES,answer,make,all,left,clash,path};
+})();
+// ---- ForgeCodeBreaker: the view ----
+// Glue: window.forgeCode {show,hide,stat}; keys forgecode.v1 (round), .duo (match on one phone, with its own round), .mode (2 = two players), .lvl, .done {level:{n,w,b}}, .tegn; shared forgeduko.vib
+if(document.getElementById('cb')){
+const $=id=>document.getElementById(id),X=FCB,LVN=['Lett','Middels','Vanskelig','Ekspert'],GOAL=30;
+const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const obj=(k,d)=>{try{const v=JSON.parse(ls.get(k,'null'));return v&&typeof v=='object'?v:d}catch(e){return d}};
+const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
+const play=(k,n)=>window.forgeSound?.play(k,n);
+window.forgeHelp?.add('code',['forgecode.v1','forgecode.duo'],'Finn den skjulte raden med kuler under lokket.',['<b>Trykk</b> på en farge for å legge den i raden, eller dra den dit du vil. Sjekk raden når den er full.','<b>Gul</b>: en kule har rett farge på rett plass.','<b>Hvit ring</b>: en farge er med i koden, men på en annen plass.','Svarene står ikke i samme rekkefølge som kulene.','<b>Hold</b> på en farge for å krysse den ut. Trykk på en kule i en gammel rad for å bruke den igjen.']);
+
+// S={lv,code,G:[rows],A:[answers],d:[draft],out:[colours crossed out],rev:[places given by a hint],help,done,won,rec,ph:'make'|'pass'|'play'}
+let S=null,D=null,duo=false,sel=-1,cells=[],busy=0,msgT=0,endT=0,drawn=false,drag=null;
+const L=()=>X.LEVELS[S.lv],getLv=()=>Math.max(0,Math.min(3,+ls.get('forgecode.lvl',2)||0));
+const who=i=>'Spiller '+(i+1);
+const save=()=>{if(!S)return;if(duo){D.S=S;ls.set('forgecode.duo',JSON.stringify(D))}else ls.set('forgecode.v1',JSON.stringify(S))};
+const okS=s=>s&&X.LEVELS[s.lv]&&['G','A','d','out','rev'].every(k=>Array.isArray(s[k]))&&s.d.length==X.LEVELS[s.lv].n&&(s.ph=='make'||Array.isArray(s.code)&&s.code.length==s.d.length)?s:null;
+
+// ---------- marbles, drawn point by point: enamel glass with a window's reflection and a warm rim ----------
+const RGB=[[250,176,0],[214,30,38],[34,98,232],[44,150,52],[236,234,226],[134,58,196],[242,104,16],[24,178,184]];
+const SIGN=[g=>{g.arc(0,0,.3,0,7)},g=>{g.moveTo(-.28,-.28);g.lineTo(.28,.28);g.moveTo(.28,-.28);g.lineTo(-.28,.28)},g=>{g.rect(-.27,-.27,.54,.54)},g=>{g.moveTo(0,-.33);g.lineTo(.32,.24);g.lineTo(-.32,.24);g.closePath()},g=>{g.moveTo(0,-.34);g.lineTo(0,.34)},g=>{g.moveTo(-.34,0);g.lineTo(.34,0);g.moveTo(0,-.34);g.lineTo(0,.34)},g=>{g.moveTo(0,-.36);g.lineTo(.3,0);g.lineTo(0,.36);g.lineTo(-.3,0);g.closePath()},g=>{g.moveTo(-.3,-.16);g.lineTo(.3,-.16);g.moveTo(-.3,.16);g.lineTo(.3,.16)}];
+function ball(k,N,sign){
+  const c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),p=im.data,[R,G,B]=RGB[k],r=N/2-1;
+  for(let y=0,i=0;y<N;y++)for(let x=0;x<N;x++,i+=4){
+    const u=(x+.5-N/2)/r,v=(y+.5-N/2)/r,q=u*u+v*v;if(q>1.05)continue;const z=Math.sqrt(Math.max(0,1-q)),a=Math.max(0,Math.min(1,(1-Math.sqrt(q))*r+.5));
+    const dif=Math.max(0,-u*.42-v*.66+z*.62),glow=Math.max(0,u*.4+v*.62+z*.1)**2,rim=(1-z)**3;
+    let l=.2+.86*dif+.5*glow;
+    // soft window up to the left, and a small sharp point in it
+    const wx=(u+.3)/.3,wy=(v+.46)/.17,wn=Math.max(0,1-(wx**4+wy**4)),hx=u+.38,hy=v+.5,h=Math.exp(-(hx*hx+hy*hy)*190);
+    const s=Math.min(1,wn*1.6)*.62+h*.5,w=rim*Math.max(0,v+.25)*.75,sky=rim*Math.max(0,-v)*.3;
+    p[i]=R*l+255*(s+sky)+255*w;p[i+1]=G*l+255*(s+sky)+165*w;p[i+2]=B*l+255*(s+sky)+50*w;p[i+3]=255*a;
+  }
+  g.putImageData(im,0,0);
+  if(sign){g.translate(N/2,N*.55);g.scale(N/2,N/2);g.lineWidth=.15;g.lineCap=g.lineJoin='round';const dark=[0,4,6,7].includes(k);g.beginPath();SIGN[k](g);g.strokeStyle=dark?'#000c':'#fffd';g.stroke()}
+  return c;
+}
+// the plate: dark steel, brushed sideways, tiles without a seam
+function plate(){
+  const N=256,c=document.createElement('canvas');c.width=c.height=N;const g=c.getContext('2d'),im=g.createImageData(N,N),p=im.data;
+  for(let y=0,i=0;y<N;y++){const row=(Math.random()-.5)*7;let n=0;const ph=Math.random()*6.28;for(let x=0;x<N;x++,i+=4){n=n*.9+(Math.random()-.5)*2.4;const t=x/N*6.283,l=row+n+Math.sin(t+ph)*1.5;p[i]=50+l;p[i+1]=54+l;p[i+2]=58+l;p[i+3]=255}}
+  g.putImageData(im,0,0);return c;
+}
+const signs=()=>ls.get('forgecode.tegn','0')==='1';
+function paintAll(){const st=document.documentElement.style;for(let k=0;k<8;k++)st.setProperty('--cb'+k,`url(${ball(k,132,signs()).toDataURL()})`);if(!drawn)st.setProperty('--cbplate',`url(${plate().toDataURL()})`);drawn=true}
+const mark=k=>{const i=document.createElement('i');i.className='cbk';i.style.backgroundImage=`var(--cb${k})`;return i};
+
+// ---------- the board ----------
+const ANV=document.querySelector('#cb .mk svg').innerHTML;
+function build(){
+  const{n,rows,c}=L(),b=$('cbBoard');cells=[];b.replaceChildren();
+  const holes=(r)=>{const h=document.createElement('div');h.className='cbh';cells[r]=[];for(let i=0;i<n;i++){const s=document.createElement('span');s.dataset.r=r;s.dataset.i=i;h.append(s);cells[r][i]=s}return h};
+  const k=document.createElement('div');k.className='cbcode n'+n;k.id='cbCode';k.innerHTML='<p></p>';k.append(holes(-1));const lid=document.createElement('div');lid.className='cblid';lid.innerHTML=`<svg viewBox="6 22 84 56" aria-hidden="true">${ANV.replace(/fill="[^"]*"/g,'')}</svg>`;k.append(lid);b.append(k);
+  for(let r=rows-1;r>=0;r--){const d=document.createElement('div');d.className='cbr n'+n;d.innerHTML=`<em>${r+1}</em><div class="cbans" role="img">${'<i></i>'.repeat(n)}</div>`;d.append(holes(r));d.dataset.row=r;b.append(d)}
+  const P=$('cbPal');P.style.setProperty('--c',c);P.innerHTML='';
+  for(let i=0;i<c;i++){const t=document.createElement('button');t.type='button';t.dataset.c=i;t.append(mark(i));t.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>');P.append(t)}
+  size();
+}
+function size(){
+  if(!S||!cells.length)return;const b=$('cbBoard'),H=b.clientHeight-17,W=b.clientWidth-18,{n,rows}=L();if(!b.clientHeight)return;
+  const u=(H-2*rows-3)/(rows-1+1.42+1.55),col=(W-(n==4?64:78)-32)/n,st=$('cb').style;
+  st.setProperty('--b',Math.floor(Math.min(u-4,col-4,44))+'px');st.setProperty('--ba',Math.floor(Math.min(u*1.42-6,col-3,54))+'px');
+}
+const cur=()=>S.ph=='make'?-1:S.done?-2:S.G.length;
+function set(r,i,k,anim){
+  const h=cells[r][i],v=k==null?'':String(k);if((h.dataset.k||'')===v)return;h.dataset.k=v;h.querySelector('.cbk')?.remove();
+  if(v!==''){const m=mark(k);if(anim)m.classList.add('inn');h.append(m)}
+}
+function paint(anim){
+  const{n,rows,c}=L(),now=cur(),open=S.done||S.ph=='make',code=$('cbCode');
+  code.classList.toggle('open',open);code.classList.toggle('now',now==-1);code.querySelector('p').textContent=S.ph=='make'?'Lag koden':open?'Koden':'';
+  // behind the lid there is nothing to find for the one who looks in the page
+  for(let i=0;i<n;i++){set(-1,i,S.ph=='make'?S.d[i]:S.done?S.code[i]:null,anim);cells[-1][i].classList.toggle('sel',now==-1&&sel==i)}
+  for(let r=0;r<rows;r++){
+    const row=cells[r][0].closest('.cbr'),g=r==now?S.d:S.G[r];row.classList.toggle('now',r==now);row.classList.toggle('wait',r>now&&!S.G[r]);
+    for(let i=0;i<n;i++){set(r,i,g?g[i]:null,anim);const h=cells[r][i];h.classList.toggle('sel',r==now&&sel==i);h.classList.toggle('lock',r==now&&S.rev.includes(i)&&S.d[i]===S.code[i]);if(r==now||S.G[r]){h.setAttribute('role','img');h.setAttribute('aria-label',`Plass ${i+1}: ${g[i]==null?'tom':X.NAMES[g[i]]}`)}}
+    if(r<S.A.length&&!(busy&&r==S.A.length-1))pegs(r);else if(r>=S.A.length)[...row.querySelectorAll('.cbans i')].forEach(i=>i.className='');
+  }
+  [...$('cbPal').children].forEach((b,k)=>{const o=S.out.includes(k);b.classList.toggle('out',o);b.setAttribute('aria-label',X.NAMES[k]+(o?', krysset ut':''))});
+  hud();
+}
+function pegs(r,upto=99){const[e,w]=S.A[r],a=cells[r][0].closest('.cbr').querySelector('.cbans');[...a.children].forEach((x,i)=>{x.className=i>=upto?'':i<e?'e':i<e+w?'w':''});if(upto>=e+w)a.setAttribute('aria-label',`${e} på rett plass, ${w} rett farge på feil plass`)}
+const full=()=>S.d.every(x=>x!=null);
+function hud(){
+  const make=S.ph=='make';$('cb').classList.toggle('duo',duo);$('cb').classList.toggle('make',make);
+  $('cbLvl').textContent=duo?make?`${who(D.m)} lager koden`:`${who(1-D.m)} knekker koden`:LVN[S.lv];
+  $('cbQt').textContent=duo?'Poeng':'Rad';$('cbN').textContent=duo?D.s.join(' – '):`${Math.min(L().rows,S.G.length+(S.done?0:1))} av ${L().rows}`;
+  $('cbCopy').hidden=make;$('cbHint').hidden=duo;$('cbGo').textContent=S.done?'Se resultatet':make?'Legg på lokket':'Sjekk raden';
+  $('cbCopy').disabled=!S.G.length||S.done;$('cbHint').disabled=S.done;$('cbGo').disabled=!!busy||!S.done&&!full();
+}
+function say(t,stay){const m=$('cbMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),5000)}
+const ov=()=>window.forgeHelp?.isOpen()||['cbSetOv','cbDuoSetOv','cbPassOv','cbEndOv'].some(i=>!$(i).hidden);
+
+// ---------- rounds ----------
+const blank=(lv,ph)=>({lv,code:ph=='make'?null:X.make(X.LEVELS[lv]),G:[],A:[],d:Array(X.LEVELS[lv].n).fill(null),out:[],rev:[],help:0,done:false,won:false,ph});
+function fresh(lv){duo=false;ls.set('forgecode.mode','1');S=blank(lv,'play');save();begin();say(L().rep?'En farge kan være med flere ganger.':'Alle kulene i koden har ulik farge.')}
+function newMatch(){duo=true;ls.set('forgecode.mode','2');D={s:[0,0],m:0,k:0};nextCode()}
+function nextCode(){S=blank(getLv(),'make');save();begin();say(`${who(1-D.m)} ser bort. ${L().rep?'Samme farge kan brukes flere ganger.':'Bruk ulike farger.'}`,1)}
+function begin(){clearTimeout(endT);busy=0;sel=-1;for(const i of['cbSetOv','cbDuoSetOv','cbPassOv','cbEndOv'])$(i).hidden=true;if(!drawn)paintAll();say('');build();paint();if(S.ph=='pass')pass();else if(S.done)endCard()}
+function pass(){$('cbPassT').textContent=`Gi mobilen til ${who(1-D.m)}`;$('cbPassP').textContent=`Koden ligger under lokket. ${who(1-D.m)} har ${L().rows} rader på å knekke den.`;$('cbPassOv').hidden=false}
+$('cbPassGo').onclick=()=>{$('cbPassOv').hidden=true;S.ph='play';save();paint();buzz(5);play('tick')};
+
+const live=()=>S&&!S.done&&!busy&&!ov();
+function put(k,i){
+  if(!live())return;const d=S.d;
+  if(i==null)i=sel>=0?sel:d.indexOf(null);if(i<0){say('Raden er full. Trykk på en kule for å ta den bort.');play('nei');return}
+  if(!L().rep){const o=d.indexOf(k);if(o>=0&&o!=i)d[o]=null}
+  d[i]=k;sel=-1;buzz(6);play('legg');save();paint(true);
+}
+function take(i){if(!live()||S.d[i]==null)return;S.d[i]=null;sel=S.d.some(x=>x!=null)?i:-1;play('loft');buzz(4);save();paint()}
+function cross(k){const o=S.out.indexOf(k);o<0?S.out.push(k):S.out.splice(o,1);play('kryss');buzz(14);save();paint()}
+$('cbCopy').onclick=()=>{if(!live()||!S.G.length)return;S.d=S.G[S.G.length-1].slice();sel=-1;play('legg');buzz(5);save();paint(true)};
+$('cbHint').onclick=()=>{
+  if(!live())return;buzz(4);
+  // a full row: is it possible at all, judged by the answers so far?
+  if(full()){const r=X.clash(S.G,S.A,S.d);S.help++;save();if(r<0){play('fant');say('Raden passer med alle svarene så langt. Sjekk den!',1)}else{const[e,w]=X.answer(S.d,S.G[r]);play('nei');say(`Dette kan ikke være koden. Da hadde rad ${r+1} fått ${e} ${e==1?'gul':'gule'} og ${w} ${w==1?'hvit':'hvite'}.`,1)}return}
+  const free=[...S.code.keys()].filter(i=>!S.rev.includes(i));if(S.rev.length>=L().n-2){say('Ikke flere plasser å røpe. Fyll raden, så sier hintet om den kan være koden.',1);play('nei');return}
+  const i=free.filter(i=>S.d[i]!==S.code[i])[0]??free[0];S.rev.push(i);S.help++;const k=S.code[i];if(!L().rep){const o=S.d.indexOf(k);if(o>=0)S.d[o]=null}S.d[i]=k;sel=-1;play('fant');save();paint(true);say(`Plass ${i+1} er ${X.NAMES[k]}.`,1);
+};
+$('cbGo').onclick=()=>{
+  if(S?.done){endCard();return}if(!live()||!full())return;
+  if(S.ph=='make'){S.code=S.d.slice();S.d=S.d.map(()=>null);S.ph='pass';sel=-1;save();play('smell');buzz(20);say('');paint();pass();return}
+  const r=S.G.length,a=X.answer(S.code,S.d);S.G.push(S.d.slice());S.A.push(a);S.d=S.d.map(()=>null);sel=-1;S.won=a[0]==L().n;S.done=S.won||S.G.length>=L().rows;
+  if(S.done)score();save();const me=S,done=S.done;S.done=false;busy=1;say('');
+  // the row stays lit while its answer is hammered in, one peg at a time
+  const d0=S.d;S.d=S.G[r];const g=S.G.pop();paint();S.G.push(g);S.d=d0;
+  const fin=()=>{if(S!=me)return;busy=0;S.done=done;paint();if(document.body.dataset.view!='code')return;
+    if(!done){if(!a[0]&&!a[1])say('Ingen av fargene er med i koden.');return}
+    play(S.won?'vinn':'tap');buzz(S.won?[12,30,12,30,30]:40);endT=setTimeout(()=>{if(S==me&&document.body.dataset.view=='code'&&!$('cb').hidden)endCard(true)},1500)};
+  const t=a[0]+a[1];let i=0;const step=()=>{if(S!=me)return;if(i>=t){setTimeout(fin,t?220:120);return}i++;pegs(r,i);play(i<=a[0]?'ambolt':'tick');buzz(i<=a[0]?12:5);setTimeout(step,130)};if(!t)play('nei');setTimeout(step,140);
+};
+function score(){
+  if(duo){const p=S.G.length+(S.won?0:1);S.p=p;D.s[D.m]+=p;D.k++;return}
+  const d=obj('forgecode.done',{}),e=d[S.lv]=d[S.lv]||{n:0,w:0,b:0};e.n++;if(S.won){S.rec=e.b&&S.G.length<e.b?1:0;e.w++;e.b=e.b?Math.min(e.b,S.G.length):S.G.length}ls.set('forgecode.done',JSON.stringify(d));
+}
+
+// ---------- fingers: tap or drag a colour, tap or drag a marble in the row, hold a colour to cross it out ----------
+const near=(x,y)=>{const r=cur();if(r==-2)return-1;let b=-1,m=1e9;cells[r].forEach((h,i)=>{const q=h.getBoundingClientRect(),dx=Math.abs(x-q.x-q.width/2),dy=Math.abs(y-q.y-q.height/2);if(dx<q.width*.75&&dy<Math.max(44,q.height)&&dx+dy*.3<m){m=dx+dy*.3;b=i}});return b};
+function down(e){
+  if(!e.isPrimary||e.button||!live())return;const b=e.target.closest('#cbPal button'),h=e.target.closest('.cbh>span');if(!b&&!h)return;
+  if(b){e.preventDefault();drag={id:e.pointerId,k:+b.dataset.c,from:-1,x:e.clientX,y:e.clientY};const me=drag;me.t=setTimeout(()=>{if(drag==me&&!me.g){cross(me.k);drag=null}},450)}
+  else{const r=+h.dataset.r,i=+h.dataset.i;if(r==cur())drag={id:e.pointerId,k:S.d[i],from:i,x:e.clientX,y:e.clientY};else if(S.G[r]){e.preventDefault();put(S.G[r][i],i)}}
+}
+function move(e){
+  if(!drag||e.pointerId!=drag.id)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.g){if(Math.hypot(dx,dy)<9||drag.k==null)return;clearTimeout(drag.t);drag.g=mark(drag.k);drag.g.classList.add('cbghost');drag.w=Math.max(48,parseFloat($('cb').style.getPropertyValue('--ba'))*1.15);drag.g.style.setProperty('--g',drag.w+'px');document.body.append(drag.g);play('loft');if(drag.from>=0)cells[cur()][drag.from].querySelector('.cbk').style.opacity=.25}
+  const y=e.clientY-(e.pointerType=='mouse'?0:34);drag.g.style.transform=`translate(${e.clientX-drag.w/2}px,${y-drag.w/2}px)`;
+  const i=near(e.clientX,y);if(i!=drag.i){drag.i=i;cells[cur()].forEach((h,j)=>h.classList.toggle('sel',j==i))}
+}
+function up(e){
+  if(!drag||e.pointerId!=drag.id)return;const q=drag;drag=null;clearTimeout(q.t);
+  if(!q.g){if(e.type=='pointercancel')return;if(q.from<0)put(q.k);else if(q.k==null){sel=sel==q.from?-1:q.from;buzz(4);paint()}else take(q.from);return}
+  q.g.remove();if(q.from>=0){const m=cells[cur()]?.[q.from]?.querySelector('.cbk');if(m)m.style.opacity=''}
+  if(e.type=='pointercancel'||!live()){paint();return}
+  const i=q.i??-1;if(q.from<0){if(i>=0)put(q.k,i);else paint();return}
+  if(i<0){take(q.from);sel=-1;paint()}else if(i!=q.from){const o=S.d[i];S.d[i]=q.k;S.d[q.from]=o;sel=-1;play('legg');buzz(6);save();paint()}else paint();
+}
+for(const el of[$('cbBoard'),$('cbPal')])el.addEventListener('pointerdown',down);
+addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up);
+$('cbPal').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!e.detail)put(+b.dataset.c)}); // keyboard and screen reader
+$('cbPal').addEventListener('contextmenu',e=>e.preventDefault());
+
+// ---------- cards ----------
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2.500l2.900 6.100 6.700.8-4.900 4.600 1.300 6.600-6-3.300-6 3.300 1.300-6.600L2.400 9.400l6.700-.8z"/></svg>';
+const track=el=>{el.innerHTML=D.s.map((p,i)=>`<div><span>${who(i)}</span><b>${p}</b><s style="--p:${Math.min(100,p/GOAL*100)}%"></s></div>`).join('')};
+const tall=n=>String(n).replace(/\B(?=(\d{3})+$)/g,'\u00a0');
+const winner=()=>D.k%2||Math.max(...D.s)<GOAL||D.s[0]==D.s[1]?-1:D.s[0]>D.s[1]?0:1;
+function endCard(anim){
+  const n=S.G.length;$('cbEndTitle').className=S.won?'won':'';$('cbEndCode').replaceChildren(...S.code.map(mark));$('cbEndTr').hidden=!duo;$('cbStars').hidden=duo||!S.won;$('cbEndStats').hidden=$('cbLvlBox').hidden=duo;
+  if(duo){
+    const w=winner();$('cbEndTitle').className=w>=0?'won':'';$('cbEndTitle').textContent=w>=0?`${who(w)} vinner!`:S.won?'Koden er knekt!':'Koden holdt!';track($('cbEndTr'));
+    $('cbEndText').textContent=`${who(D.m)} får ${S.p} poeng ${S.won?`for ${n} ${n==1?'rad':'rader'}`:`for ${n} rader og en kode som holdt`}.`;$('cbNext').textContent=w>=0?'Nytt spill':`${who(1-D.m)} lager kode`;
+  }else{
+    const e=obj('forgecode.done',{})[S.lv]||{n:1,w:+S.won,b:n};$('cbEndTitle').textContent=S.won?'Koden er knekt!':'Koden holdt';$('cbEndText').textContent=(S.won?`Du brukte ${n} ${n==1?'rad':'rader'}`:`Du brukte alle ${n} radene`)+` · ${LVN[S.lv]}`;
+    const s=S.won?Math.max(1,3-(n>L().par)-(S.help>0)):0;$('cbStars').innerHTML=STAR.repeat(3);$('cbStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('cbStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
+    $('cbEndStats').innerHTML=`<div>${S.rec?'Ny rekord':'Færrest rader'}<b>${e.b||'–'}</b></div><div>Knekt<b>${e.w} av ${e.n}</b></div><div>Hint<b>${S.help}</b></div>`;
+    $('cbEndLvl').value=S.lv;$('cbLvlBox').classList.add('rnd');ticks('cbEndLvl','cbEndTicks');$('cbNext').textContent='Neste';
+  }
+  // which row told the most
+  const p=X.path(L(),S.G,S.A);let b=0;for(let i=1;i<n;i++)if(p[i]/p[i+1]>p[b]/p[b+1])b=i;
+  $('cbEndBest').textContent=n>1?`Rad ${b+1} var den beste. Den tok bort ${tall(p[b]-p[b+1])} av ${tall(p[b])} mulige koder.`:'';
+  $('cbEndOv').hidden=false;
+}
+$('cbNext').onclick=()=>{
+  if(duo){if(winner()>=0)newMatch();else{D.m=1-D.m;nextCode()}return}
+  const l=$('cbLvlBox').classList.contains('rnd')?forgeRandom('code',S.lv):+$('cbEndLvl').value;ls.set('forgecode.lvl',l);fresh(l)};
+function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
+const lvText=()=>{const l=X.LEVELS[+$('cbLvlIn').value];$('cbLvlText').textContent=`${l.n} kuler, ${l.c} farger og ${l.rows} rader. ${l.rep?'En farge kan være med flere ganger.':'Alle kulene har ulik farge.'}`;ticks('cbLvlIn','cbTicks')};
+$('cbEndLvl').oninput=()=>{$('cbLvlBox').classList.remove('rnd');ticks('cbEndLvl','cbEndTicks');buzz(4)};
+$('cbLvlBox').querySelector('[data-rnd]').onclick=()=>{$('cbLvlBox').classList.add('rnd');buzz(4)};
+$('cbSetBtn').onclick=()=>{$('cbVib').checked=ls.get('forgeduko.vib','1')!=='0';$('cbTegn').checked=signs();$('cbLvlIn').value=duo?getLv():S?S.lv:getLv();lvText();$('cbNewBtn').textContent=duo?'Spill alene':'Ny kode';$('cbSetOv').hidden=false};
+$('cbLvlIn').oninput=()=>{lvText();buzz(4)};
+$('cbVib').onchange=()=>{const v=$('cbVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
+$('cbTegn').onchange=()=>{ls.set('forgecode.tegn',$('cbTegn').checked?'1':'0');buzz(4);paintAll()};
+// in a match the level counts from the next code; a code that is being made can still change
+function setDone(){const l=+$('cbLvlIn').value;ls.set('forgecode.lvl',l);$('cbSetOv').hidden=true;if(!S||l==S.lv)return;if(!duo)fresh(l);else if(S.ph=='make')nextCode()}
+$('cbSetDone').onclick=setDone;
+$('cbNewBtn').onclick=()=>{const l=+$('cbLvlIn').value;ls.set('forgecode.lvl',l);if(duo)solo(l);else fresh(l)};
+function solo(l){save();duo=false;ls.set('forgecode.mode','1');S=okS(obj('forgecode.v1',null));if(!S||S.done||l!=S.lv)fresh(l);else begin()}
+const oldD=()=>{const d=duo?D:obj('forgecode.duo',null);return d&&Array.isArray(d.s)&&d.s.length==2&&okS(d.S)?d:null};
+$('cbDuoBtn').onclick=()=>{const d=oldD(),on=d&&(d.k||d.S.ph!='make');if(on){const k=D;D=d;track($('cbDuoTr'));D=k}$('cbDuoTr').hidden=!on;$('cbDuoNew').hidden=!on;$('cbDuoGo').textContent=on?'Fortsett':'Start';$('cbDuoNo').hidden=!!on;buzz(4);$('cbDuoSetOv').hidden=false};
+$('cbDuoNo').onclick=()=>{$('cbDuoSetOv').hidden=true};
+$('cbDuoNew').onclick=()=>{save();newMatch()};
+$('cbDuoGo').onclick=()=>{if(duo){$('cbDuoSetOv').hidden=true;return}save();const d=oldD();if(!d||!d.k&&d.S.ph=='make'){newMatch();return}duo=true;ls.set('forgecode.mode','2');D=d;S=d.S;begin()};
+addEventListener('keydown',e=>{
+  if(document.body.dataset.view!='code')return;if(e.key=='Escape'){if(!$('cbSetOv').hidden)setDone();$('cbDuoSetOv').hidden=true;return}
+  if(ov()||!S||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key>='1'&&e.key<=String(L().c))put(+e.key-1);else if(e.key=='Backspace'){for(let i=L().n-1;i>=0;i--)if(S.d[i]!=null){take(i);break}}else if(e.key=='Enter'&&!e.target.closest('button,h1'))$('cbGo').click();else if(e.key=='h'&&!duo)$('cbHint').click()});
+addEventListener('resize',()=>{if(document.body.dataset.view=='code')size()});
+
+// ---------- menu picture: three rows of the board ----------
+{const pic=$('picCode');if(pic){const c=document.createElement('canvas'),Z=Math.round(88*Math.min(devicePixelRatio||1,3));c.width=c.height=Z;pic.appendChild(c);const g=c.getContext('2d'),u=Z/88;
+  const pnt=()=>{g.drawImage(plate(),0,0,Z,Z);[[0,1,2,5],[6,0,3,1],[1,0,6,2]].forEach((r,y)=>r.forEach((k,x)=>{const X0=(4+x*20.3)*u,Y0=(8+y*25.500)*u,d=19*u;g.fillStyle='#0008';g.beginPath();g.arc(X0+d/2,Y0+d/2+1.500*u,d/2+.6*u,0,7);g.fill();g.drawImage(ball(k,Math.round(d)),X0,Y0)}));
+    [[0,0],[1,1,0],[1,1,1,1]].forEach((r,y)=>r.forEach((e,i)=>{g.beginPath();g.arc(86*u-2.500*u,(12+y*25.500+i*4.300)*u,1.700*u,0,7);g.fillStyle=e?'#F9A800':'#f2f2ee';g.fill()}))};
+  (window.requestIdleCallback||setTimeout)(pnt)}}
+
+window.forgeCode={
+  show(){requestAnimationFrame(()=>{if(S){begin();return}
+    const d=ls.get('forgecode.mode','1')==='2'?oldD():null;if(d){duo=true;D=d;S=d.S;begin();if(S.ph=='make')say(`${who(1-D.m)} ser bort.`,1);return}
+    S=okS(obj('forgecode.v1',null));if(S)begin();else fresh(getLv())})},
+  hide(){if(drag){clearTimeout(drag.t);drag.g?.remove();drag=null}clearTimeout(endT);for(const i of['cbSetOv','cbDuoSetOv','cbPassOv','cbEndOv'])$(i).hidden=true},
+  stat(){const w=Object.values(obj('forgecode.done',{})).reduce((a,b)=>a+(b.w||0),0);return w?w+(w==1?' kode knekt':' koder knekt'):''},
+  _s:()=>({S,D,duo,busy,cells}),
+};
+}
+</script>
+<script>
 // ---- ForgeScratch: the plate of words (no drawing here, runs in node too) ----
 // WORDS: [category, words]. A plate is a crossword of N x N; the player gets 18 letters and scrapes away every one of them.
 // mode 0: all 18 are hidden and drawn by chance. mode 1: 13 are hidden, and the player picks the last 5 from the crossword.
@@ -17818,6 +18217,7 @@ VIEWS['#forge-pairs']='pairs';HASH.pairs='#forge-pairs';
 VIEWS['#forge-march']='march';HASH.march='#forge-march';
 VIEWS['#forge-cargo']='cargo';HASH.cargo='#forge-cargo';
 VIEWS['#forge-frost']='frost';HASH.frost='#forge-frost';
+VIEWS['#forge-code-breaker']='code';HASH.code='#forge-code-breaker';
 VIEWS['#forge-scratch']='scratch';HASH.scratch='#forge-scratch';
 VIEWS['#forge-water']='water';HASH.water='#forge-water';
 const ANV=document.querySelector('#hub .mk').innerHTML;
@@ -17851,6 +18251,7 @@ function show(v){
   if(was=='march'&&v!='march')window.forgeMarch?.hide();
   if(was=='cargo'&&v!='cargo')window.forgeCargo?.hide();
   if(was=='frost'&&v!='frost')window.forgeFrost?.hide();
+  if(was=='code'&&v!='code')window.forgeCode?.hide();
   if(was=='scratch'&&v!='scratch')window.forgeScratch?.hide();
   if(was=='water'&&v!='water')window.forgeWater?.hide();
   if(was=='sol'&&v!='sol')window.forgeSolitaire?.hide();
@@ -17882,6 +18283,7 @@ function show(v){
   if(v=='march')window.forgeMarch?.show();
   if(v=='cargo')window.forgeCargo?.show();
   if(v=='frost')window.forgeFrost?.show();
+  if(v=='code')window.forgeCode?.show();
   if(v=='scratch')window.forgeScratch?.show();
   if(v=='water')window.forgeWater?.show();
   if(v=='hub')stats();
@@ -17932,6 +18334,7 @@ function stats(){
   if($('stMarch'))$('stMarch').textContent=window.forgeMarch?.stat()||'';
   if($('stCargo'))$('stCargo').textContent=window.forgeCargo?.stat()||'';
   if($('stFrost'))$('stFrost').textContent=window.forgeFrost?.stat()||'';
+  if($('stCode'))$('stCode').textContent=window.forgeCode?.stat()||'';
   if($('stScratch'))$('stScratch').textContent=window.forgeScratch?.stat()||'';
   if($('stWater'))$('stWater').textContent=window.forgeWater?.stat()||'';
   if($('stPuzzle'))$('stPuzzle').textContent=window.forgePuzzle?.stat()||'';
@@ -17943,7 +18346,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='scratch'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='code'||s=='scratch'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
