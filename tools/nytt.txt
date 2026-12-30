@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.186|Hjemknappen er bare et hus, like stor i alle spill, og kortet i ForgeCodeBreaker står midt på.
 1.185|ForgeMarch: Brua er bygd om. Du slår skiltene ned ett og ett, ingen går tapt, og kjempen synes
 1.184|ForgeCodeBreaker: lettere valg der pinnene viser hvilke kuler, og hint som husker plassene du har fått.
 1.183|Nytt spill: ForgeCodeBreaker. Knekk den skjulte fargekoden, alene eller to på samme mobil.
