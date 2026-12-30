@@ -40,7 +40,7 @@ const REGEL=[
 [/^forge(shapes\.fig|frost\.seen)$/,hver(maks)],[/^forgeassembly\.done$/,hver(hver(maks))],[/^forgechain\.fig$/,hver(felt({}))],
 [/^forgefrost\.best$/,hver(felt({st:hver(maks)}))],[/^forgefloor\.goals$/,hver(eller)],
 [/^forgefloor\.best$/,hver(felt({n:sum,w:sum}))],[/^forgecargo\.done$/,hver(felt({n:sum,s:sum}))],[/^forge(pairs|chain)\.done$/,hver((a,b,o,k)=>er(a)?felt({n:sum,b:minst})(a,b,o):sum(a,b,o))],
-[/^forgecode\.done$/,hver(felt({n:sum,w:sum,b:minst}))],[/^forgescratch\.ord$/,hver(sum)],[/^forge(quiz|rumble)\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
+[/^forgecode\.(done|rek)$/,hver(felt({n:sum,w:sum,b:minst}))],[/^forgescratch\.ord$/,hver(sum)],[/^forge(quiz|rumble)\.logg$/,hver(forst)],[/^forgejunior\.stj$/,hver(sum)],[/^forgejunior\.klistre$/,hver(maks)],[/^forgescratch\.done$/,hver(felt({n:sum}))],[/^forgeart\.done$/,hver(alle)],[/^forgegames\.dag$/,hver(hver(forst))],[/^forgehammer\.best$/,hver((a,b)=>best([x=>x.q])(a,b)||a)],
 [/^forgehammer\.day$/,best([x=>x.d,x=>x.q])],[/^forgemarch\.v1$/,best([x=>x.road,x=>x.lit,x=>x.best])]];
 const flettTekst=(k,a,b,o)=>{
   if(k=='forgegames.hjelp')return alle(a.split(','),b.split(',')).filter(Boolean).join(',');
@@ -1410,6 +1410,7 @@ body:not([data-view=code])>#cb{display:none}
 .cbcode.now .cbh{box-shadow:inset 0 0 0 1.5px var(--ember),inset 0 0 16px #f9a80052}
 .cbcode p{grid-column:1/3;grid-row:1;margin:0;font-size:12.5px;line-height:1.25;color:#d9d9d4;padding-left:4px}
 .cblid{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;transform-origin:50% 0;backface-visibility:hidden;background:linear-gradient(180deg,#ffd268,#F9A800 16%,#e69a00 82%,#9c6600);box-shadow:inset 0 1px 0 #fff3cf,inset 0 -2px 0 #6d4700,inset 0 0 0 5px #f9a800,inset 0 0 0 6px #b67900,inset 0 7px 0 -0px #ffd97e,0 3px 6px #000a;transition:transform var(--motion-slow) var(--ease),opacity var(--motion-slow) var(--ease)}
+.cblid b{font:800 clamp(15px,calc(var(--b)*.72),22px)/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;color:#3a2500;text-shadow:0 1px 0 #ffd982}
 .cblid svg{height:58%;fill:#3a2500;filter:drop-shadow(0 1px 0 #ffd982)}
 .cblid::before,.cblid::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f5f5f2,#8b8e90 50%,#3c3e40);box-shadow:0 1px 2px #0009}
 .cblid::before{left:14px}.cblid::after{right:14px}
@@ -1436,6 +1437,16 @@ body:not([data-view=code])>#cb{display:none}
 .cbstars[hidden]{display:none}
 .cbstars svg{width:34px;height:34px;fill:#3a3a3a;transition:fill var(--motion-base) var(--ease)}
 .cbstars svg.on{fill:var(--ember)}
+.cbans{cursor:pointer}
+.cbex{display:grid;grid-template-columns:auto repeat(var(--n),32px);gap:6px 6px;align-items:center;justify-items:center;justify-content:start;margin:0 0 12px;--b:32px}
+.cbex>span{justify-self:start;font-size:14px;color:var(--mute);margin-right:8px}
+.cbpin{display:block;width:16px;height:16px;border-radius:50%;flex:none;background:#0b0c0d;box-shadow:inset 0 0 0 1.5px #55585a}
+.cbpin.e{background:radial-gradient(circle at 36% 30%,#fff3c9 0 10%,#ffc53a 32%,#F9A800 60%,#9a6200);box-shadow:none}
+.cbpin.w{background:radial-gradient(circle,#17181a 0 27%,#8d9194 31%,#fff 50%,#e9ebec 62%,#8f9396);box-shadow:none}
+.cbwhy{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;font-size:15px;line-height:1.35}
+.cbwhy li{display:flex;gap:9px;align-items:flex-start}
+.cbwhy .cbpin{margin-top:2px}
+#cbExSetOv .cbsum{color:var(--ink)}
 .cbtr{display:grid;gap:12px;margin:0 0 20px}
 .cbtr[hidden]{display:none}
 .cbtr div{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:15px}
@@ -1444,6 +1455,7 @@ body:not([data-view=code])>#cb{display:none}
 .cbtr s::after{content:"";display:block;height:100%;width:var(--p);border-radius:4px;background:var(--ember)}
 #cbPassOv{background:#0F0F0F}
 #hub [data-go=code] h2{font-size:clamp(15px,4.7vw,20px);white-space:nowrap}
+#cbEndOv .row button:not([data-home]){flex-basis:60px;padding:0 6px;white-space:nowrap}
 body[data-view=code] #hjelpTittel{font-size:clamp(22px,7vw,30px)}
 .tile .pic.cbpic{background:#0c0c0c}
 /* ---- /ForgeCodeBreaker ---- */
@@ -1827,7 +1839,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.187 · 30.12.2026 21:28</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.188 · 30.12.2026 21:31</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1894,7 +1906,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
-    <button type="button" class="tile" data-go="code" data-v="1.184" data-kat="hjerne">
+    <button type="button" class="tile" data-go="code" data-v="1.188" data-kat="hjerne">
       <span class="pic cbpic" id="picCode"></span>
       <span><h2>Forge<b>CodeBreaker</b></h2><p>Knekk den skjulte fargekoden, alene eller mot en annen.</p><span class="st" id="stCode"></span></span>
     </button>
@@ -3038,15 +3050,27 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <h2>Innstillinger</h2>
     <label class="set" for="cbVib">Vibrasjon<input type="checkbox" class="sw" id="cbVib" checked></label>
     <label class="set" for="cbTegn">Tegn på fargene<input type="checkbox" class="sw" id="cbTegn"></label>
+    <label class="set" for="cbLike">Koden kan ha like farger<input type="checkbox" class="sw" id="cbLike"></label>
     <label class="set" for="cbPlass">Vis hvilke kuler (lettere)<input type="checkbox" class="sw" id="cbPlass"></label>
     <div class="set stl">Vanskelighetsgrad</div>
     <input type="range" id="cbLvlIn" min="0" max="3" step="1" value="2" aria-label="Vanskelighetsgrad">
     <div class="ticks" id="cbTicks"><span>Lett</span><span>Middels</span><span>Vanskelig</span><span>Ekspert</span></div>
     <p id="cbLvlText"></p>
+    <button type="button" class="hjknapp" id="cbExBtn">Slik leser du svaret</button>
     <div class="row">
       <button type="button" id="cbNewBtn">Ny kode</button>
     </div>
     <div class="row ferdig"><button type="button" class="pri" id="cbSetDone">Ferdig</button></div>
+  </div>
+</div>
+
+<div class="ov" id="cbExSetOv" hidden>
+  <div class="card">
+    <h2 id="cbExT"></h2>
+    <div class="cbex" id="cbExG"></div>
+    <ul class="cbwhy" id="cbExL"></ul>
+    <p class="cbsum" id="cbExS"></p>
+    <div class="row"><button type="button" class="pri" id="cbExOk">Skjønner</button></div>
   </div>
 </div>
 
@@ -3087,6 +3111,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     </div>
     <div class="row">
       <button type="button" data-home aria-label="Meny"></button>
+      <button type="button" id="cbLook">Se radene</button>
       <button type="button" class="pri" id="cbNext">Neste</button>
     </div>
   </div>
@@ -12950,12 +12975,16 @@ window.forgeFrost={
 // ---- ForgeCodeBreaker: the rules (no drawing here, runs in node too) ----
 // A code is n marbles out of c colours. An answer is [e,w]: e right colour in the right place, w right colour in the wrong place.
 const FCB=(()=>{
-const LEVELS=[{n:4,c:6,rep:0,rows:10,par:5},{n:4,c:6,rep:1,rows:10,par:6},{n:5,c:8,rep:0,rows:12,par:7},{n:5,c:8,rep:1,rows:12,par:8}];
+const LEVELS=[{n:4,c:6,rows:10,par:5},{n:4,c:8,rows:10,par:6},{n:5,c:8,rows:12,par:7},{n:5,c:8,rows:8,par:6}];
+// rep 1: the player has chosen that a colour can be there more than once
+const level=(lv,rep)=>({...LEVELS[lv],rep:rep?1:0,par:LEVELS[lv].par+(rep?1:0)});
 const NAMES=['gul','rød','blå','grønn','hvit','lilla','oransje','turkis'];
 const A=new Int8Array(8),B=new Int8Array(8);
 function answer(code,g){let e=0,s=0;A.fill(0);B.fill(0);for(let i=0;i<code.length;i++)if(code[i]===g[i])e++;else{A[code[i]]++;B[g[i]]++}for(let k=0;k<8;k++)s+=Math.min(A[k],B[k]);return[e,s]}
 // the easier answer: for each marble 'e' right place, 'w' in the code but elsewhere, '' not in the code (or no more of it)
 function marks(code,g){const n=Array(8).fill(0),r=g.map((k,i)=>k===code[i]?'e':(n[code[i]]++,''));return r.map((m,i)=>m||(n[g[i]]>0?(n[g[i]]--,'w'):''))}
+// the same, told marble by marble: ['e'], ['w',where it belongs], ['x'] colour not in the code, ['n'] every one of that colour is already counted
+function why(code,g){const m=marks(code,g),used=code.map((k,i)=>k===g[i]);return m.map((v,i)=>{if(v=='e')return['e'];if(v=='w'){const j=code.findIndex((k,j)=>k===g[i]&&!used[j]);used[j]=true;return['w',j]}return[code.includes(g[i])?'n':'x']})}
 function make(L,rnd=Math.random){const k=[];while(k.length<L.n){const x=rnd()*L.c|0;if(L.rep||!k.includes(x))k.push(x)}return k}
 function all(L){const out=[],k=[];const go=()=>{if(k.length==L.n){out.push(k.slice());return}for(let x=0;x<L.c;x++)if(L.rep||!k.includes(x)){k.push(x);go();k.pop()}};go();return out}
 const same=(a,b)=>a[0]==b[0]&&a[1]==b[1];
@@ -12964,25 +12993,27 @@ const left=(set,g,a)=>set.filter(k=>same(answer(k,g),a));
 const clash=(G,Ans,g)=>G.findIndex((o,i)=>!same(answer(g,o),Ans[i]));
 // how many codes were possible before the first row and after each one
 function path(L,G,Ans){let s=all(L);const r=[s.length];G.forEach((g,i)=>{s=left(s,g,Ans[i]);r.push(s.length)});return r}
-return{LEVELS,NAMES,answer,marks,make,all,left,clash,path};
+return{LEVELS,level,NAMES,answer,marks,why,make,all,left,clash,path};
 })();
 // ---- ForgeCodeBreaker: the view ----
-// Glue: window.forgeCode {show,hide,stat}; keys forgecode.v1 (round), .duo (match on one phone, with its own round), .mode (2 = two players), .lvl, .done {level, +4 with the easier answers:{n,w,b}}, .tegn, .plass (1 = each peg belongs to the marble in the same place); shared forgeduko.vib
+// Glue: window.forgeCode {show,hide,stat}; keys forgecode.v1 (round), .duo (match on one phone, with its own round), .mode (2 = two players), .lvl, .rek {level, +4 with the easier answers, +8 when colours can repeat:{n,w,b}}, .done (the same before 1.187, only counted), .like (1 = colours can repeat), .eks (the worked example is seen), .tegn, .plass (1 = each peg belongs to the marble in the same place); shared forgeduko.vib
 if(document.getElementById('cb')){
 const $=id=>document.getElementById(id),X=FCB,LVN=['Lett','Middels','Vanskelig','Ekspert'],GOAL=30;
 const ls={get(k,d){try{return localStorage.getItem(k)??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 const obj=(k,d)=>{try{const v=JSON.parse(ls.get(k,'null'));return v&&typeof v=='object'?v:d}catch(e){return d}};
 const buzz=p=>{if(ls.get('forgeduko.vib','1')==='0')return;try{navigator.vibrate&&navigator.vibrate(p)}catch(e){}};
 const play=(k,n)=>window.forgeSound?.play(k,n);
-window.forgeHelp?.add('code',['forgecode.v1','forgecode.duo'],'Finn den skjulte raden med kuler under lokket.',['<b>Trykk</b> på en farge for å legge den i raden, eller dra den dit du vil. Sjekk raden når den er full.','<b>Gul</b>: en kule har rett farge på rett plass.','<b>Hvit ring</b>: en farge er med i koden, men på en annen plass.','Svarene er bare en opptelling. De viser <b>ikke</b> hvilke kuler de gjelder. De gule kommer alltid først.','Lettere for barn: Slå på <b>Vis hvilke kuler</b> i innstillingene. Da hører hver pinne til kula på samme plass.','<b>Hold</b> på en farge for å krysse den ut. Trykk på en kule i en gammel rad for å bruke den igjen.']);
+window.forgeHelp?.add('code',['forgecode.v1','forgecode.duo'],'Finn den skjulte raden med kuler under lokket.',['<b>Trykk</b> på en farge for å legge den i raden, eller dra den dit du vil. Sjekk raden når den er full.','<b>Gul</b> pinne: én kule står helt rett.','<b>Hvit ring</b>: én kule har en farge som er med, men må til en annen plass.','Svarene er bare en opptelling. De viser <b>ikke</b> hvilke kuler de gjelder. De gule kommer alltid først.','I innstillingene velger du om koden kan ha <b>like farger</b>, og om pinnene skal vise hvilke kuler de gjelder.','<b>Hold</b> på en farge for å krysse den ut. Trykk på en kule i en gammel rad for å bruke den igjen.']);
 
-// S={lv,code,G:[rows],A:[answers],d:[draft],out:[colours crossed out],rev:[places given by a hint],help,done,won,rec,ph:'make'|'pass'|'play'}
+// S={lv,v:{n,c,rows,rep,par} the board it began with,code,G:[rows],A:[answers],d:[draft],out:[colours crossed out],rev:[places given by a hint],help,done,won,rec,ph:'make'|'pass'|'play'}
 let S=null,D=null,duo=false,sel=-1,cells=[],busy=0,msgT=0,endT=0,drawn=false,drag=null;
-const L=()=>X.LEVELS[S.lv],getLv=()=>Math.max(0,Math.min(3,+ls.get('forgecode.lvl',2)||0));
+// rounds from before 1.187 have no v: the levels then
+const OLD=[{n:4,c:6,rep:0,rows:10,par:5},{n:4,c:6,rep:1,rows:10,par:6},{n:5,c:8,rep:0,rows:12,par:7},{n:5,c:8,rep:1,rows:12,par:8}],like=()=>ls.get('forgecode.like','0')==='1';
+const L=()=>S.v,getLv=()=>Math.max(0,Math.min(3,+ls.get('forgecode.lvl',2)||0));
 const who=i=>'Spiller '+(i+1);
 const given=()=>Array.from({length:L().n},(_,i)=>S.rev.includes(i)?S.code[i]:null);
 const save=()=>{if(!S)return;if(duo){D.S=S;ls.set('forgecode.duo',JSON.stringify(D))}else ls.set('forgecode.v1',JSON.stringify(S))};
-const okS=s=>s&&X.LEVELS[s.lv]&&['G','A','d','out','rev'].every(k=>Array.isArray(s[k]))&&s.d.length==X.LEVELS[s.lv].n&&(s.ph=='make'||Array.isArray(s.code)&&s.code.length==s.d.length)?s:null;
+const okS=s=>s&&OLD[s.lv]&&(s.v||(s.v=OLD[s.lv]))&&['G','A','d','out','rev'].every(k=>Array.isArray(s[k]))&&s.d.length==s.v.n&&(s.ph=='make'||Array.isArray(s.code)&&s.code.length==s.d.length)?s:null;
 
 // ---------- marbles, drawn point by point: enamel glass with a window's reflection and a warm rim ----------
 const RGB=[[250,176,0],[214,30,38],[34,98,232],[44,150,52],[236,234,226],[134,58,196],[242,104,16],[24,178,184]];
@@ -13008,7 +13039,7 @@ function plate(){
   for(let y=0,i=0;y<N;y++){const row=(Math.random()-.5)*7;let n=0;const ph=Math.random()*6.28;for(let x=0;x<N;x++,i+=4){n=n*.9+(Math.random()-.5)*2.4;const t=x/N*6.283,l=row+n+Math.sin(t+ph)*1.5;p[i]=50+l;p[i+1]=54+l;p[i+2]=58+l;p[i+3]=255}}
   g.putImageData(im,0,0);return c;
 }
-const plass=()=>ls.get('forgecode.plass','0')==='1',key=()=>S.lv+(S.pl?4:0);
+const plass=()=>ls.get('forgecode.plass','0')==='1',key=()=>S.lv+(S.pl?4:0)+(L().rep?8:0);
 const signs=()=>ls.get('forgecode.tegn','0')==='1';
 function paintAll(){const st=document.documentElement.style;for(let k=0;k<8;k++)st.setProperty('--cb'+k,`url(${ball(k,132,signs()).toDataURL()})`);if(!drawn)st.setProperty('--cbplate',`url(${plate().toDataURL()})`);drawn=true}
 const mark=k=>{const i=document.createElement('i');i.className='cbk';i.style.backgroundImage=`var(--cb${k})`;return i};
@@ -13018,7 +13049,7 @@ const ANV=document.querySelector('#cb .mk svg').innerHTML;
 function build(){
   const{n,rows,c}=L(),b=$('cbBoard');cells=[];b.replaceChildren();
   const holes=(r)=>{const h=document.createElement('div');h.className='cbh';cells[r]=[];for(let i=0;i<n;i++){const s=document.createElement('span');s.dataset.r=r;s.dataset.i=i;h.append(s);cells[r][i]=s}return h};
-  const k=document.createElement('div');k.className='cbcode n'+n;k.id='cbCode';k.innerHTML='<p></p>';k.append(holes(-1));const lid=document.createElement('div');lid.className='cblid';lid.innerHTML=`<svg viewBox="6 22 84 56" aria-hidden="true">${ANV.replace(/fill="[^"]*"/g,'')}</svg>`;k.append(lid);b.append(k);
+  const k=document.createElement('div');k.className='cbcode n'+n;k.id='cbCode';k.innerHTML='<p></p>';k.append(holes(-1));const lid=document.createElement('div');lid.className='cblid';lid.innerHTML=`<svg viewBox="6 22 84 56" aria-hidden="true">${ANV.replace(/fill="[^"]*"/g,'')}</svg><b>${L().rep?'Kan ha like farger':'Bare ulike farger'}</b>`;k.append(lid);b.append(k);
   for(let r=rows-1;r>=0;r--){const d=document.createElement('div');d.className='cbr n'+n;d.innerHTML=`<em>${r+1}</em><div class="cbans" role="img">${'<i></i>'.repeat(n)}</div>`;d.append(holes(r));d.dataset.row=r;b.append(d)}
   const P=$('cbPal');P.style.setProperty('--c',c);P.innerHTML='';
   for(let i=0;i<c;i++){const t=document.createElement('button');t.type='button';t.dataset.c=i;t.append(mark(i));t.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>');P.append(t)}
@@ -13047,7 +13078,7 @@ function paint(anim){
   [...$('cbPal').children].forEach((b,k)=>{const o=S.out.includes(k);b.classList.toggle('out',o);b.setAttribute('aria-label',X.NAMES[k]+(o?', krysset ut':''))});
   hud();
 }
-function pegs(r,upto=99){const[e,w]=S.A[r],a=cells[r][0].closest('.cbr').querySelector('.cbans'),P=plass(),m=P?X.marks(S.code,S.G[r]):[...'e'.repeat(e)+'w'.repeat(w)];let c=0;[...a.children].forEach((x,i)=>{const v=m[i]&&c++<upto?m[i]:'';if(x.className!=v)x.className=v});a.classList.toggle('sum',!P&&upto>=e+w&&e+w>0);if(upto>=e+w)a.setAttribute('aria-label',`${e} på rett plass, ${w} rett farge på feil plass`)}
+function pegs(r,upto=99){const[e,w]=S.A[r],a=cells[r][0].closest('.cbr').querySelector('.cbans'),P=plass()||S.done&&!busy,m=P?X.marks(S.code,S.G[r]):[...'e'.repeat(e)+'w'.repeat(w)];let c=0;[...a.children].forEach((x,i)=>{const v=m[i]&&c++<upto?m[i]:'';if(x.className!=v)x.className=v});a.classList.toggle('sum',!P&&upto>=e+w&&e+w>0);if(upto>=e+w)a.setAttribute('aria-label',`${e} på rett plass, ${w} rett farge på feil plass`)}
 const full=()=>S.d.every(x=>x!=null);
 function hud(){
   const make=S.ph=='make';$('cb').classList.toggle('duo',duo);$('cb').classList.toggle('make',make);
@@ -13057,14 +13088,14 @@ function hud(){
   $('cbCopy').disabled=!S.G.length||S.done;$('cbHint').disabled=S.done;$('cbGo').disabled=!!busy||!S.done&&!full();
 }
 function say(t,stay){const m=$('cbMsg');clearTimeout(msgT);if(!t){m.classList.add('off');return}m.textContent=t;m.classList.remove('off');if(!stay)msgT=setTimeout(()=>m.classList.add('off'),5000)}
-const ov=()=>window.forgeHelp?.isOpen()||['cbSetOv','cbDuoSetOv','cbPassOv','cbEndOv'].some(i=>!$(i).hidden);
+const ov=()=>window.forgeHelp?.isOpen()||['cbSetOv','cbExSetOv','cbDuoSetOv','cbPassOv','cbEndOv'].some(i=>!$(i).hidden);
 
 // ---------- rounds ----------
-const blank=(lv,ph)=>({lv,code:ph=='make'?null:X.make(X.LEVELS[lv]),G:[],A:[],d:Array(X.LEVELS[lv].n).fill(null),out:[],rev:[],help:0,done:false,won:false,ph});
-function fresh(lv){duo=false;ls.set('forgecode.mode','1');S=blank(lv,'play');save();begin();say(L().rep?'En farge kan være med flere ganger.':'Alle kulene i koden har ulik farge.')}
+const blank=(lv,ph,v=X.level(lv,like()))=>({lv,v,code:ph=='make'?null:X.make(v),G:[],A:[],d:Array(v.n).fill(null),out:[],rev:[],help:0,done:false,won:false,ph});
+function fresh(lv){duo=false;ls.set('forgecode.mode','1');S=blank(lv,'play');save();begin();say(L().rep?'Koden kan ha flere kuler med samme farge.':'Alle kulene i koden har ulik farge.')}
 function newMatch(){duo=true;ls.set('forgecode.mode','2');D={s:[0,0],m:0,k:0};nextCode()}
 function nextCode(){S=blank(getLv(),'make');save();begin();say(`${who(1-D.m)} ser bort. ${L().rep?'Samme farge kan brukes flere ganger.':'Bruk ulike farger.'}`,1)}
-function begin(){clearTimeout(endT);busy=0;sel=-1;for(const i of['cbSetOv','cbDuoSetOv','cbPassOv','cbEndOv'])$(i).hidden=true;if(!drawn)paintAll();say('');build();paint();if(S.ph=='pass')pass();else if(S.done)endCard()}
+function begin(){clearTimeout(endT);busy=0;sel=-1;for(const i of['cbSetOv','cbExSetOv','cbDuoSetOv','cbPassOv','cbEndOv'])$(i).hidden=true;if(!drawn)paintAll();say('');build();paint();if(S.ph=='pass')pass();else if(S.done)endCard()}
 function pass(){$('cbPassT').textContent=`Gi mobilen til ${who(1-D.m)}`;$('cbPassP').textContent=`Koden ligger under lokket. ${who(1-D.m)} har ${L().rows} rader på å knekke den.`;$('cbPassOv').hidden=false}
 $('cbPassGo').onclick=()=>{$('cbPassOv').hidden=true;S.ph='play';save();paint();buzz(5);play('tick')};
 
@@ -13096,22 +13127,35 @@ $('cbGo').onclick=()=>{
   // the row stays lit while its answer is hammered in, one peg at a time
   const d0=S.d;S.d=S.G[r];const g=S.G.pop();paint();S.G.push(g);S.d=d0;
   const fin=()=>{if(S!=me)return;busy=0;S.done=done;paint();if(document.body.dataset.view!='code')return;
-    if(!done){say(tell(a),1);return}
+    if(!done){say(tell(a),1);if(ls.get('forgecode.eks',null)===null)example();return}
     play(S.won?'vinn':'tap');buzz(S.won?[12,30,12,30,30]:40);endT=setTimeout(()=>{if(S==me&&document.body.dataset.view=='code'&&!$('cb').hidden)endCard(true)},1500)};
   const t=a[0]+a[1],kind=plass()?X.marks(S.code,S.G[r]).filter(Boolean):null,hit=i=>kind?kind[i-1]=='e':i<=a[0];let i=0;const step=()=>{if(S!=me)return;if(i>=t){setTimeout(fin,t?220:120);return}i++;pegs(r,i);play(hit(i)?'ambolt':'tick');buzz(hit(i)?12:5);setTimeout(step,130)};if(!t)play('nei');setTimeout(step,140);
 };
 function score(){
   if(duo){const p=S.G.length+(S.won?0:1);S.p=p;D.s[D.m]+=p;D.k++;return}
-  const d=obj('forgecode.done',{}),e=d[key()]=d[key()]||{n:0,w:0,b:0};e.n++;if(S.won){S.rec=e.b&&S.G.length<e.b?1:0;e.w++;e.b=e.b?Math.min(e.b,S.G.length):S.G.length}ls.set('forgecode.done',JSON.stringify(d));
+  const d=obj('forgecode.rek',{}),e=d[key()]=d[key()]||{n:0,w:0,b:0};e.n++;if(S.won){S.rec=e.b&&S.G.length<e.b?1:0;e.w++;e.b=e.b?Math.min(e.b,S.G.length):S.G.length}ls.set('forgecode.rek',JSON.stringify(d));
 }
 
-// the answer in words, so nobody reads the pegs as places
-const tell=([e,w])=>!e&&!w?'Ingen av fargene er med i koden.':plass()?`Gul: rett plass. Hvit ring: feil plass. Tomt hull: ${L().rep?'ikke flere av den fargen':'ikke med'}.`:`${[e&&`${e} på rett plass`,w&&`${w} med rett farge på feil plass`].filter(Boolean).join(' og ')}. Svaret viser ikke hvilke kuler.`;
+// the answer in words: every marble in the row is one of three, so the numbers add up to the row
+const tell=([e,w])=>{const x=L().n-e-w;return!e&&!w?'Ingen av fargene er med i koden.':[e&&`${e} står rett`,w&&`${w} må til en annen plass`,x&&`${x} skal bort`].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' og $1')+'.'};
+// one row beside the code, marble by marble: the worked example, and any row once the code is shown
+const big=k=>X.NAMES[k][0].toUpperCase()+X.NAMES[k].slice(1);
+function explain(t,code,g,sum){
+  const W=X.why(code,g),G=$('cbExG'),pin=v=>`<i class="cbpin ${v=='e'||v=='w'?v:''}"></i>`;$('cbExT').textContent=t;G.style.setProperty('--n',code.length);
+  const lab=t=>{const x=document.createElement('span');x.textContent=t;return x};G.replaceChildren(lab('Koden'),...code.map(mark),lab('Raden'),...g.map(mark),lab('Pinne'));G.insertAdjacentHTML('beforeend',W.map(v=>pin(v[0])).join(''));
+  $('cbExL').innerHTML=W.map(([v,j],i)=>`<li>${pin(v)}<span>${big(g[i])} ${v=='e'?'står rett.':v=='w'?`er med, men skal stå på plass&nbsp;${j+1}.`:v=='x'?'er ikke med i koden.':'er alt talt. Hver kule i koden teller bare én gang.'}</span></li>`).join('');
+  $('cbExS').textContent=sum;$('cbExSetOv').hidden=false;
+}
+const example=()=>{ls.set('forgecode.eks','1');explain('Slik leser du svaret',...(S&&L().rep?[[1,2,3,0],[1,0,2,2]]:[[1,2,3,0],[1,0,4,2]]),plass()?'Hver pinne hører til kula på samme plass.':'Når du spiller, får du bare vite antallet: 1 gul og 2 hvite. Gule står først, så pinnene viser ikke hvilke kuler det er.')};
+$('cbExOk').onclick=()=>{$('cbExSetOv').hidden=true};$('cbExBtn').onclick=()=>{setDone();clearTimeout(msgT);example()};
 
 // ---------- fingers: tap or drag a colour, tap or drag a marble in the row, hold a colour to cross it out ----------
 const near=(x,y)=>{const r=cur();if(r==-2)return-1;let b=-1,m=1e9;cells[r].forEach((h,i)=>{const q=h.getBoundingClientRect(),dx=Math.abs(x-q.x-q.width/2),dy=Math.abs(y-q.y-q.height/2);if(dx<q.width*.75&&dy<Math.max(44,q.height)&&dx+dy*.3<m){m=dx+dy*.3;b=i}});return b};
 function down(e){
-  if(!e.isPrimary||e.button||!live())return;const b=e.target.closest('#cbPal button'),h=e.target.closest('.cbh>span');if(!b&&!h)return;
+  if(!e.isPrimary||e.button||!S||busy||ov())return;const q=e.target.closest('.cbr'),n=q?+q.dataset.row:-1;
+  if(S.done){if(S.G[n]){buzz(4);explain(`Rad ${n+1}`,S.code,S.G[n],tell(S.A[n]))}return}
+  if(S.A[n]&&e.target.closest('.cbans')){buzz(4);say(`Rad ${n+1}: ${tell(S.A[n])}`,1);return}
+  if(!live())return;const b=e.target.closest('#cbPal button'),h=e.target.closest('.cbh>span');if(!b&&!h)return;
   if(b){e.preventDefault();drag={id:e.pointerId,k:+b.dataset.c,from:-1,x:e.clientX,y:e.clientY};const me=drag;me.t=setTimeout(()=>{if(drag==me&&!me.g){cross(me.k);drag=null}},450)}
   else{const r=+h.dataset.r,i=+h.dataset.i;if(r==cur())drag={id:e.pointerId,k:S.d[i],from:i,x:e.clientX,y:e.clientY};else if(S.G[r]){e.preventDefault();put(S.G[r][i],i)}}
 }
@@ -13143,9 +13187,9 @@ function endCard(anim){
   const n=S.G.length;$('cbEndTitle').className=S.won?'won':'';$('cbEndCode').replaceChildren(...S.code.map(mark));$('cbEndTr').hidden=!duo;$('cbStars').hidden=duo||!S.won;$('cbEndStats').hidden=$('cbLvlBox').hidden=duo;
   if(duo){
     const w=winner();$('cbEndTitle').className=w>=0?'won':'';$('cbEndTitle').textContent=w>=0?`${who(w)} vinner!`:S.won?'Koden er knekt!':'Koden holdt!';track($('cbEndTr'));
-    $('cbEndText').textContent=`${who(D.m)} får ${S.p} poeng ${S.won?`for ${n} ${n==1?'rad':'rader'}`:`for ${n} rader og en kode som holdt`}.`;$('cbNext').textContent=w>=0?'Nytt spill':`${who(1-D.m)} lager kode`;
+    $('cbEndText').textContent=`${who(D.m)} får ${S.p} poeng ${S.won?`for ${n} ${n==1?'rad':'rader'}`:`for ${n} rader og en kode som holdt`}.${w<0?` Nå skal ${who(1-D.m)} lage koden.`:''}`;$('cbNext').textContent=w>=0?'Nytt spill':'Neste kode';
   }else{
-    const e=obj('forgecode.done',{})[key()]||{n:1,w:+S.won,b:n};$('cbEndTitle').textContent=S.won?'Koden er knekt!':'Koden holdt';$('cbEndText').textContent=(S.won?`Du brukte ${n} ${n==1?'rad':'rader'}`:`Du brukte alle ${n} radene`)+` · ${LVN[S.lv]}${S.pl?', viser hvilke kuler':''}`;
+    const e=obj('forgecode.rek',{})[key()]||{n:1,w:+S.won,b:n};$('cbEndTitle').textContent=S.won?'Koden er knekt!':'Koden holdt';$('cbEndText').textContent=(S.won?`Du brukte ${n} ${n==1?'rad':'rader'}`:`Du brukte alle ${n} radene`)+` · ${LVN[S.lv]}${S.pl?', viser hvilke kuler':''}`;
     const s=S.won?Math.max(1,3-(n>L().par)-(S.help>0)):0;$('cbStars').innerHTML=STAR.repeat(3);$('cbStars').setAttribute('aria-label',s+' av 3 stjerner');for(let i=0;i<s;i++){const f=()=>$('cbStars').children[i].classList.add('on');anim?setTimeout(f,200+i*160):f()}
     $('cbEndStats').innerHTML=`<div>${S.rec?'Ny rekord':'Færrest rader'}<b>${e.b||'–'}</b></div><div>Knekt<b>${e.w} av ${e.n}</b></div><div>Hint<b>${S.help}</b></div>`;
     $('cbEndLvl').value=S.lv;$('cbLvlBox').classList.add('rnd');ticks('cbEndLvl','cbEndTicks');$('cbNext').textContent='Neste';
@@ -13155,30 +13199,33 @@ function endCard(anim){
   $('cbEndBest').textContent=n>1&&!S.pl?`Rad ${b+1} var den beste. Den tok bort ${tall(p[b]-p[b+1])} av ${tall(p[b])} mulige koder.`:'';
   $('cbEndOv').hidden=false;
 }
+$('cbLook').onclick=()=>{$('cbEndOv').hidden=true;say('Pinnene står nå ved kulene de gjelder. Trykk på en rad for å se hvorfor.',1)};
 $('cbNext').onclick=()=>{
   if(duo){if(winner()>=0)newMatch();else{D.m=1-D.m;nextCode()}return}
   const l=$('cbLvlBox').classList.contains('rnd')?forgeRandom('code',S.lv):+$('cbEndLvl').value;ls.set('forgecode.lvl',l);fresh(l)};
 function ticks(i,t){const v=+$(i).value;[...$(t).children].forEach((s,k)=>s.classList.toggle('on',k==v))}
-const lvText=()=>{const l=X.LEVELS[+$('cbLvlIn').value];$('cbLvlText').textContent=`${l.n} kuler, ${l.c} farger og ${l.rows} rader. ${l.rep?'En farge kan være med flere ganger.':'Alle kulene har ulik farge.'}`;ticks('cbLvlIn','cbTicks')};
+const lvText=()=>{const l=X.LEVELS[+$('cbLvlIn').value];$('cbLvlText').textContent=`${l.n} kuler, ${l.c} farger og ${l.rows} rader.`;ticks('cbLvlIn','cbTicks')};
 $('cbEndLvl').oninput=()=>{$('cbLvlBox').classList.remove('rnd');ticks('cbEndLvl','cbEndTicks');buzz(4)};
 $('cbLvlBox').querySelector('[data-rnd]').onclick=()=>{$('cbLvlBox').classList.add('rnd');buzz(4)};
-$('cbSetBtn').onclick=()=>{$('cbVib').checked=ls.get('forgeduko.vib','1')!=='0';$('cbTegn').checked=signs();$('cbPlass').checked=plass();$('cbLvlIn').value=duo?getLv():S?S.lv:getLv();lvText();$('cbNewBtn').textContent=duo?'Spill alene':'Ny kode';$('cbSetOv').hidden=false};
+$('cbSetBtn').onclick=()=>{$('cbVib').checked=ls.get('forgeduko.vib','1')!=='0';$('cbTegn').checked=signs();$('cbPlass').checked=plass();$('cbLike').checked=like();$('cbLvlIn').value=duo?getLv():S?S.lv:getLv();lvText();$('cbNewBtn').textContent=duo?'Spill alene':'Ny kode';$('cbSetOv').hidden=false};
 $('cbLvlIn').oninput=()=>{lvText();buzz(4)};
 $('cbVib').onchange=()=>{const v=$('cbVib').checked;ls.set('forgeduko.vib',v?'1':'0');const d=$('vibIn');if(d&&d.checked!=v){d.checked=v;d.dispatchEvent(new Event('change'))}else buzz(30)};
 $('cbTegn').onchange=()=>{ls.set('forgecode.tegn',$('cbTegn').checked?'1':'0');buzz(4);paintAll()};
+$('cbLike').onchange=()=>buzz(4);
 $('cbPlass').onchange=()=>{ls.set('forgecode.plass',$('cbPlass').checked?'1':'0');buzz(4);say('');if(S&&!busy)paint()};
 // in a match the level counts from the next code; a code that is being made can still change
-function setDone(){const l=+$('cbLvlIn').value;ls.set('forgecode.lvl',l);$('cbSetOv').hidden=true;if(!S||l==S.lv)return;if(!duo)fresh(l);else if(S.ph=='make')nextCode()}
+const keep=()=>{const l=+$('cbLvlIn').value;ls.set('forgecode.lvl',l);ls.set('forgecode.like',$('cbLike').checked?'1':'0');return l};
+function setDone(){const l0=getLv(),k0=like(),l=keep();$('cbSetOv').hidden=true;if(!S||(l==(duo?l0:S.lv)&&like()==k0))return;if(!duo)fresh(l);else if(S.ph=='make')nextCode()}
 $('cbSetDone').onclick=setDone;
-$('cbNewBtn').onclick=()=>{const l=+$('cbLvlIn').value;ls.set('forgecode.lvl',l);if(duo)solo(l);else fresh(l)};
-function solo(l){save();duo=false;ls.set('forgecode.mode','1');S=okS(obj('forgecode.v1',null));if(!S||S.done||l!=S.lv)fresh(l);else begin()}
+$('cbNewBtn').onclick=()=>{const l=keep();if(duo)solo(l);else fresh(l)};
+function solo(l){save();duo=false;ls.set('forgecode.mode','1');S=okS(obj('forgecode.v1',null));if(!S||S.done||l!=S.lv||!!L().rep!=like())fresh(l);else begin()}
 const oldD=()=>{const d=duo?D:obj('forgecode.duo',null);return d&&Array.isArray(d.s)&&d.s.length==2&&okS(d.S)?d:null};
 $('cbDuoBtn').onclick=()=>{const d=oldD(),on=d&&(d.k||d.S.ph!='make');if(on){const k=D;D=d;track($('cbDuoTr'));D=k}$('cbDuoTr').hidden=!on;$('cbDuoNew').hidden=!on;$('cbDuoGo').textContent=on?'Fortsett':'Start';$('cbDuoNo').hidden=!!on;buzz(4);$('cbDuoSetOv').hidden=false};
 $('cbDuoNo').onclick=()=>{$('cbDuoSetOv').hidden=true};
 $('cbDuoNew').onclick=()=>{save();newMatch()};
 $('cbDuoGo').onclick=()=>{if(duo){$('cbDuoSetOv').hidden=true;return}save();const d=oldD();if(!d||!d.k&&d.S.ph=='make'){newMatch();return}duo=true;ls.set('forgecode.mode','2');D=d;S=d.S;begin()};
 addEventListener('keydown',e=>{
-  if(document.body.dataset.view!='code')return;if(e.key=='Escape'){if(!$('cbSetOv').hidden)setDone();$('cbDuoSetOv').hidden=true;return}
+  if(document.body.dataset.view!='code')return;if(e.key=='Escape'){if(!$('cbSetOv').hidden)setDone();$('cbDuoSetOv').hidden=$('cbExSetOv').hidden=true;return}
   if(ov()||!S||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key>='1'&&e.key<=String(L().c))put(+e.key-1);else if(e.key=='Backspace'){for(let i=L().n-1;i>=0;i--)if(S.d[i]!=null){take(i);break}}else if(e.key=='Enter'&&!e.target.closest('button,h1'))$('cbGo').click();else if(e.key=='h'&&!duo)$('cbHint').click()});
 addEventListener('resize',()=>{if(document.body.dataset.view=='code')size()});
 
@@ -13192,8 +13239,8 @@ window.forgeCode={
   show(){requestAnimationFrame(()=>{if(S){begin();return}
     const d=ls.get('forgecode.mode','1')==='2'?oldD():null;if(d){duo=true;D=d;S=d.S;begin();if(S.ph=='make')say(`${who(1-D.m)} ser bort.`,1);return}
     S=okS(obj('forgecode.v1',null));if(S)begin();else fresh(getLv())})},
-  hide(){if(drag){clearTimeout(drag.t);drag.g?.remove();drag=null}clearTimeout(endT);for(const i of['cbSetOv','cbDuoSetOv','cbPassOv','cbEndOv'])$(i).hidden=true},
-  stat(){const w=Object.values(obj('forgecode.done',{})).reduce((a,b)=>a+(b.w||0),0);return w?w+(w==1?' kode knekt':' koder knekt'):''},
+  hide(){if(drag){clearTimeout(drag.t);drag.g?.remove();drag=null}clearTimeout(endT);for(const i of['cbSetOv','cbExSetOv','cbDuoSetOv','cbPassOv','cbEndOv'])$(i).hidden=true},
+  stat(){const w=[...Object.values(obj('forgecode.done',{})),...Object.values(obj('forgecode.rek',{}))].reduce((a,b)=>a+(b.w||0),0);return w?w+(w==1?' kode knekt':' koder knekt'):''},
   _s:()=>({S,D,duo,busy,cells}),
 };
 }
