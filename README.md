@@ -29,9 +29,9 @@ Ved konflikt når `main` flettes inn: behold begge linjene i `tools/nytt.txt`, �
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
 - **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen, og i sikkerhetskopien der innlogging ikke er mulig (`#omKopi`, i den installerte appen). Lagre aldri HTML.
-- **Sluttkort:** `class="ov"`, en knapp med `data-home`, og `forgeRandom('id', nivå)` for neste nivå.
+- **Sluttkort:** `class="ov"`, knappen `<button type="button" data-home aria-label="Meny"></button>` først i raden (bare et hus, aldri tekst), og `forgeRandom('id', nivå)` for neste nivå.
 
-Tester: `enspiller`, `dag`, `kopi` og `forside`.
+Tester: `hjem`, `enspiller`, `dag`, `kopi` og `forside`.
 
 ## Menyer
 
