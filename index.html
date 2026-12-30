@@ -1839,7 +1839,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.188 · 30.12.2026 21:31</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.189 · 30.12.2026 21:57</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1902,7 +1902,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic prpic" id="picPairs"></span>
       <span><h2>Forge<b>Pairs</b></h2><p>Finn to halvdeler i haugen, og sett dem sammen.</p><span class="st" id="stPairs"></span></span>
     </button>
-    <button type="button" class="tile" data-go="march" data-v="1.185" data-kat="action">
+    <button type="button" class="tile" data-go="march" data-v="1.189" data-kat="action">
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
@@ -13931,12 +13931,12 @@ const THEMES=['flak','skall','klump','blandet'];
 const yard=(r,l)=>(r<4?[.62,.86,.86][r-1]:1)*[21,46,76,92][l]*(1+.045*Math.min(r-1,40)+.03*Math.max(0,r-41)+.0016*Math.max(0,Math.min(r,40)-14)**1.5);
 // measured with the automatic player (tune.js) so that no single road sticks out
 const ADJ=[
-[1.1,1.25,1.3,1.27,1.36,1.13,0.96,1,1.24,1.15,0.81,1.51,1.4,1.23,1.21,1.49,0.94,1.55,1.33,1.06,1.14,1.04,1.09,0.95,0.65,1.05,0.98,1.21,1.38,1.26,1.08,0.9,1.2,0.95,1.02,1.16,0.81,1.14,1.45,0.94],
-[1.1,1.1,1.29,1.13,1.08,0.98,0.84,0.89,1.08,1.02,0.63,1.32,1.26,1,0.98,1.37,0.98,1.5,1.24,1.09,1.07,1.04,1.21,1.08,0.72,1.02,1.04,1.17,1.37,1.29,1.01,0.85,1.17,0.98,1.05,1.22,0.94,1.16,1.54,0.96],
-[1,0.98,1.08,0.9,0.92,0.84,0.75,0.84,0.88,0.95,0.66,1.2,1.2,1,1,1.22,0.91,1.52,1.2,0.96,0.94,0.96,1.03,1.02,0.77,1.04,1.06,1.01,1.25,1.15,0.98,0.84,1.13,0.92,1.03,1.07,0.93,1.07,1.54,0.98],
-[1,1.15,1.25,0.99,1.21,1.15,1.04,1.26,0.96,0.51,1.01,0.54,0.87,1.17,0.81,1.2,0.99,1.14,1.29,0.85],
-[1.1,1.03,0.99,1.02,0.64,0.72,0.65,0.86,0.62,0.39,0.72,0.41,0.54,1.04,0.67,0.78,0.71,0.88,0.97,0.79],
-[1,0.76,0.89,0.72,0.66,0.72,0.61,0.62,0.51,0.24,0.53,0.27,0.37,0.98,0.59,0.55,0.57,0.66,0.83,0.64]];
+[1.1,1.25,1.3,0.71,1.37,1.13,0.99,1.06,0.75,1.25,0.77,1.5,1.42,0.82,1.13,1.52,0.98,1.56,0.85,1,1.16,1.07,1.28,0.71,0.71,1.07,1.03,1.19,1,1.41,1.15,0.97,1.3,0.72,1.11,1.24,0.99,1.3,0.95,1.02],
+[1.23,1.23,1.37,0.83,1.22,1.1,0.97,1.05,0.71,1.19,0.74,1.57,1.47,0.81,1.13,1.58,1.06,1.69,0.97,1.2,1.21,1.34,1.34,0.87,0.8,1.28,1.29,1.39,1.1,1.49,1.19,1.05,1.4,0.87,1.24,1.38,1.18,1.4,1.23,1.23],
+[1,0.97,0.99,0.69,0.93,0.83,0.79,0.85,0.63,1.01,0.56,1.17,1.28,0.71,1.05,1.3,0.93,1.51,0.84,0.96,1.03,0.98,1.22,0.76,0.75,1.17,1.08,1.18,0.97,1.33,1.02,0.93,1.22,0.76,1.01,1.12,1.01,1.18,1.02,1.02],
+[1,1.15,1.25,0.54,1.14,1.06,0.87,1.16,0.46,0.59,1.17,0.36,0.87,0.64,0.78,1.23,0.96,1,0.77,1.06],
+[1.23,1.02,0.83,0.57,0.78,0.88,0.94,0.95,0.37,0.41,0.84,0.53,0.8,0.56,0.85,0.9,0.86,0.83,0.77,0.73],
+[1,0.9,0.62,0.41,0.7,0.68,0.62,0.62,0.28,0.21,0.48,0.29,0.33,0.4,0.55,0.58,0.57,0.64,0.54,0.6]];
 // one row for Lett and Middels, one for Vanskelig, one for Ekspert, then the same three for the weapon road; past the table: the road twenty earlier
 const adj=(r,sd,l,v)=>{const T=ADJ[Math.max(0,l-1)+(v?3:0)];while(r>T.length)r-=20;return sd?1.3:T[r-1]};
 const mean=(r,l)=>(r==1?.06:r==3?.24:.3)+.16*l+.02*Math.min(r,8)+.006*Math.min(Math.max(0,r-8),40);           // how crowded the road is
@@ -14082,31 +14082,55 @@ function step(S,dt){
       b.max=b.hp=Math.max(b.hp,power(S)*rate(S)*[7.5,9,8,7][S.lvl]*(S.road==1?.75:1)*(1+1.2*(S.mods.kile||0))*(b.k==4?.7:1)*clamp(adj(S.road,S.sd,S.lvl,S.v),.3,1))}
     if(b.on){
       if(b.hp<=0){S.phase='vunnet';const o=Math.round((16+3*Math.min(S.road,40))*1);S.ore+=o;S.shots=[];for(const f of S.foes)if(!f.dead)kill(S,f);S.ev.push({t:'fall',x:b.x,z:b.z,ore:o},{t:'slutt'});return}
-      b.cd-=dt;
       // he walks at you between the blows. If he gets here, he tramples the band
-      const near=4.6;if(b.z-S.z>near){if(!b.hit&&b.cd<b.wait+3){const q=b.z;b.z-=(13-near)/[27,23,21.5,20][S.lvl]*(b.k==3?.75:1.35)*dt;b.st2=(b.st2||0)+dt;if(b.st2>.9){b.st2=0;S.ev.push({t:'steg'})}if(b.z-S.z<=near&&q-S.z>near){b.gr=.9;S.ev.push({t:'naadd'})}}}
-      else if((b.gr-=dt)<=0){b.gr=.75;b.hit=null;S.ev.push({t:'slag',zones:[[0,4]],n:1});lose(S,4+S.n*.34,S.x,S.z,true);if(S.phase=='tapt')return}
-      // glowing slag thrown where you stand
-      b.lob-=dt;if(b.lob<=0&&S.road>1&&b.k!=3&&b.z-S.z>7){b.lob=Math.max(2,3.6-.05*S.road);const m=S.road>4?2:1;for(let i=0;i<m;i++){const x=clamp(S.x+(i?(S.x>0?-2.4:2.4):0),-3.2,3.2);S.lobs.push({x,z:S.z+.2,t:1.3+i*.35,T:1.3+i*.35,x0:b.x,z0:b.z-1})}S.ev.push({t:'kaster',x:b.x,z:b.z})}
-      if(b.hit){b.hit.t-=dt;if(b.hit.t<=0){let f=0;for(const[c,w]of b.hit.z)f+=clamp(Math.min(S.x+R,c+w)-Math.max(S.x-R,c-w),0,2*R)/(2*R);
-          S.ev.push({t:'slag',zones:b.hit.z});b.hit=null;b.cd=b.wait;b.wait=Math.max(1.2,b.wait*.9);if(f>.06)lose(S,Math.min(1,f)*(4+S.n*.38),S.x,S.z)}}
-      else if(b.cd<=0&&b.k==3){b.n++;b.cd=b.wait+.5;b.wait=Math.max(1.4,b.wait*.94);for(const x of[[-3,-.9],[.9,3],[-3,3]][Math.floor(Math.random()*3)])foe(S,{t:'hjul',x,z:b.z-S.base-1});for(const f of S.foes)if(f.t=='hjul')f.go=true;S.ev.push({t:'ruller'});
-        const m=Math.round(5+mean(S.road,2)*8);for(let i=0;i<m;i++)foe(S,{t:'flak',x:(Math.random()-.5)*7,z:b.z-S.base-2-Math.random()*2})}
-      else if(b.cd<=0){b.n++;const z=b.k==0||b.k==4?[[clamp(S.x,-2.6,2.6),1.5]]:b.k==1?[[b.n%2?-2:2,2]]:[[-3,1.05],[clamp(S.x,-.4,.4),1.05]].concat(b.n%2?[]:[]);
-        b.hit={t:Math.max(.85,1.35-.03*b.n),z,T:Math.max(.85,1.35-.03*b.n)};S.ev.push({t:'sikter'});
-        if(b.k==2&&S.road>3&&b.n%2==0)foe(S,{t:'hjul',x:clamp(S.x,-2.6,2.6),z:b.z-S.base-1});
-        const m=Math.round(7+mean(S.road,2)*11);for(let i=0;i<m;i++)foe(S,{t:S.road>5&&i%4==3?'skall':'flak',x:(Math.random()-.5)*7,z:b.z-S.base-2-Math.random()*2})}}}
+      const near=4.6;if(b.z-S.z>near){{const q=b.z;b.z-=(13-near)/[27,23,21.5,20][S.lvl]*.8*dt;b.st2=(b.st2||0)+dt;if(b.st2>.9){b.st2=0;S.ev.push({t:'steg'})}if(b.z-S.z<=near&&q-S.z>near){b.gr=.9;S.ev.push({t:'naadd'})}}}
+      else if((b.gr-=dt)<=0){b.gr=.75;S.ev.push({t:'slag',zones:[[0,4]],n:1});lose(S,4+S.n*.34,S.x,S.z,true);if(S.phase=='tapt')return}
+      kjempe(S,dt,{H:HALF,R,far:b.z-S.z,lose:v=>lose(S,v,S.x,S.z),
+        lobb:(x,t)=>S.lobs.push({x,z:S.z+.2,t,T:t,x0:b.x,z0:b.z-1}),hjul:x=>{foe(S,{t:'hjul',x,z:b.z-S.base-1});S.foes[S.foes.length-1].go=true},
+        mobb:()=>{const m=Math.round(6+mean(S.road,2)*9);for(let i=0;i<m;i++)foe(S,{t:S.road>5&&i%4==3?'skall':'flak',x:(Math.random()-.5)*7,z:b.z-S.base-2-Math.random()*2})}});if(S.phase=='tapt')return;
+      if((b.mo=(b.mo??3)-dt)<=0&&b.k!=4){b.mo=5;const m=Math.round(5+mean(S.road,2)*8);for(let i=0;i<m;i++)foe(S,{t:S.road>5&&i%4==3?'skall':'flak',x:(Math.random()-.5)*7,z:b.z-S.base-2-Math.random()*2})}}}
   else if(S.z>=S.end&&(S.v&&S.leg<2||!S.foes.some(f=>!f.dead&&f.z>S.z))){S.leg++;S.phase=S.leg<=2&&!S.v?'smie':'march';if(S.leg==3||S.v)enter(S);S.ev.push({t:'strekning'})}
   const live=a=>{let j=0;for(const o of a)if(!o.dead&&!o.gone)a[j++]=o;a.length=j};live(S.lobs);live(S.shots);live(S.foes);live(S.items)}
+// ---- the giant's fight, the same for all three games. He attacks in strings, two or more marks can be on the ground at once,
+// he walks from side to side, and gets angrier at two thirds and one third of his strength.
+const NIV={T:[1.2,.95,.8,.68],gap:[1.05,.6,.4,.24],bit:[.13,.2,.27,.34]};
+const KIT=[['jag','feie','vegg','jag','knip'],['halv','jag','halv','vegg'],['knip','regn','feie','knip','jag'],['hjul','jag','hjul','vegg','regn'],['feie','jag','mobb','vegg','halv']];
+const fase=b=>b.hp>b.max*.67?0:b.hp>b.max*.34?1:2;
+function streng(k,H,p,x){const d=Math.random()<.5?-1:1,o=[],w=H/2; // [wait, zones or a function that aims when its mark is drawn]
+  if(k=='jag')for(let i=0;i<3+p;i++)o.push([i?.5:0,x=>[[clamp(x,-H+1.3,H-1.3),1.6]]]);
+  if(k=='feie'){for(let i=0;i<4;i++)o.push([i?.34:0,[[d*(-H+w/2+i*w),w/2]]]);if(p)for(let i=2;i>=0;i--)o.push([.34,[[d*(-H+w/2+i*w),w/2]]])}
+  if(k=='vegg')for(let i=0;i<1+p;i++){const f=x=>{const g=x>0?-H+2.1+Math.random()*1.2:H-2.1-Math.random()*1.2,a=g-2.1,b=g+2.1;return[[(a-H)/2,(a+H)/2],[(b+H)/2,(H-b)/2]].filter(z=>z[1]>.15)};o.push([i?1.05:0,f,1.2])}
+  if(k=='halv')for(let i=0;i<3+p;i++)o.push([i?.62:0,x=>[[x>0?H/2:-H/2,H/2]]]);
+  if(k=='knip')for(let i=0;i<2+p;i++)o.push([i?.7:0,i&1?[[0,H*.44]]:[[-H*.71,H*.29],[H*.71,H*.29]]]);
+  if(k=='regn')for(let i=0;i<4+p*2;i++)o.push([i?.3:0,'lobb']);
+  if(k=='hjul')for(let i=0;i<2+p;i++)o.push([i?.85:0,'hjul']);
+  if(k=='mobb')o.push([0,'mobb'],[.2,x=>[[clamp(x,-H+1.3,H-1.3),1.6]]]);
+  return o}
+// o: H half width, R the band's radius, far distance to him, lose(v), lobb(x,t), hjul(x), mobb()
+function kjempe(S,dt,o){const b=S.boss,l=S.lvl,p=fase(b),H=o.H;b.hits=b.hits||[];b.ko=b.ko||[];
+  if(p>(b.p||0)){b.p=p;S.ev.push({t:'rasende',p})}
+  // he moves, so the band has to follow to hit him
+  b.mt=(b.mt||0)-dt;if(b.mt<=0){b.mt=1.6+Math.random()*1.4-.3*p;b.mx=(Math.random()*2-1)*(H-2)}
+  b.x+=clamp(b.mx-b.x,-1,1)*(1.3+.5*p+.2*l)*dt;
+  b.cd-=dt;if(b.cd<=0&&!b.ko.length&&!b.hits.length&&o.far<21){const K=KIT[b.k];let k=K[b.n++%K.length];if(p==2&&Math.random()<.35)k=K[Math.floor(Math.random()*K.length)];b.ko=streng(k,H,p,S.x);b.kt=0}
+  const easy=S.road==1?1.2:1,T=NIV.T[l]*(1-.08*p)*easy;
+  if(b.ko.length&&(b.kt-=dt)<=0){const[,z,m]=b.ko.shift();
+    if(z=='lobb'){o.lobb(clamp(S.x+(Math.random()-.5)*2.4,-H+.8,H-.8),T*1.15);S.ev.push({t:'kaster',x:b.x,z:b.z})}
+    else if(z=='hjul'){const a=[-1,0,1],f=Math.floor(Math.random()*3);a.splice(f==Math.round(S.x/(H*.66))+1?(f+1)%3:f,1);for(const x of a)o.hjul(x*H*.66);S.ev.push({t:'ruller'})}
+    else if(z=='mobb')o.mobb();
+    else{const t=T*(m||1);b.hits.push({z:typeof z=='function'?z(S.x):z,t,T:t});S.ev.push({t:'sikter'})}
+    if(b.ko.length)b.kt=b.ko[0][0]*(.55+.45*T)*(l<1?1.25:1);else b.cd=NIV.gap[l]*(1-.25*p)*easy}
+  for(const h of b.hits){h.t-=dt;if(h.t>0)continue;let f=0;for(const[c,w]of h.z)f+=clamp(Math.min(S.x+o.R,c+w)-Math.max(S.x-o.R,c-w),0,2*o.R)/(2*o.R);S.ev.push({t:'slag',zones:h.z});if(f>.08)o.lose(Math.min(1,f)*(2+S.n*NIV.bit[l]));if(S.phase=='tapt')return}
+  b.hits=b.hits.filter(h=>h.t>0);b.hit=b.hits[0]||null}
 function choices(S){if(S.road>1){const R=rng(S.seed*S.leg*77+3),o=[];for(const g of GROUP){const a=g.filter(m=>!o.includes(m)&&(S.road>2||m!='odd'&&m!='glo'));o.push(a[Math.floor(R()*a.length)])}return o}
   const R=rng(S.seed*S.leg*77+S.road),k=Object.keys(MODS).filter(m=>S.road>2||m!='odd'&&m!='skinn'),o=[];while(o.length<3)o.push(k.splice(Math.floor(R()*k.length),1)[0]);return o}
 function forge(S,m){S.mods[m]=(S.mods[m]||0)+1;if(m=='skinn'){S.hard+=9;S.n+=5}if(m=='vakt'){S.n+=6;S.max=Math.max(S.max,S.n)}if(m=='folk'){S.n+=10+Math.round(S.n*.35);S.max=Math.max(S.max,S.n)}if(m=='odd')S.heat=Math.min(1,S.heat+.3);if(m=='belg')S.heat=Math.min(1,S.heat+.6);enter(S)}
-return{WPN,per,ADJ,GROUP,HALF,RANGE,SPEED,LEG,LV,UP,MODS,KIND,cost,theme,start,step,pack,choices,forge,radius,val,quench,red,power,rate,hot,yard,rng,bossKind,clamp}})();
+return{WPN,per,ADJ,GROUP,HALF,RANGE,SPEED,LEG,LV,UP,MODS,KIND,cost,theme,start,step,pack,choices,forge,radius,val,quench,red,power,rate,hot,yard,rng,bossKind,clamp,kjempe,NIV}})();
 // ---- the bridge: the band stands still at the near end and moves sideways. Lanes run away from it, each either
 // a gate with a number and a train of signs behind it, or a packed army that marches at you with a giant at the back.
 const MRB=(()=>{
-const GZ=13,HALF=5.2,FAR=56,REACH=33,PIT=.56,{clamp,rng,LV,WPN,red,bossKind}=MRC;
-const ADJB=[[0.9,1,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24,1.24],[1.4,1.8,8,8,4.38,1.19,8,2.4,8,8,2.87,6.54,8,8,4.6,3.84],[2,2.6,1.02,7.56,3.87,1.08,7.59,1.97,8,8,3,4.08,1.3,6.29,4.27,1.42],[2.4,1.27,0.83,4.52,3.45,0.86,5.82,1.46,7.67,1.29,2.43,1.22,0.91,4.53,4.04,4.11]];
+const GZ=13,HALF=5.2,FAR=56,REACH=33,PIT=.56,{clamp,rng,LV,WPN,red,bossKind,kjempe,NIV}=MRC;
+const ADJB=[[0.9,1,2.24,2.24,2.24,2.24,2.24,2.24,2.24,2.24,2.24,2.24,2.24,2.24,2.24,2.24],[1.4,1.8,3.39,4.14,4.16,2.75,4.25,2.61,1.67,3.23,4.8,2.93,5.28,1.65,7.01,3.96],[2,1.07,2.77,1.2,1.98,0.49,3.21,1.45,1.17,1.59,3.2,1.02,3.51,0.98,4.02,2.59],[1.36,0.9,1.44,1.42,1.36,0.56,2.47,1.43,0.9,0.68,1.57,1.49,2.28,0.93,2.74,1.55]];
 // the maps: where the gates and the armies are. p = gate lane (l easy, t heavy, m both), h = army; x, w = middle and width
 const KART={
  bro:{n:'Broen',a:[['p',-4,2.4,'l'],['h',0,5.2],['p',4,2.4,'t']]},
@@ -14137,13 +14161,14 @@ function start(road,lvl,up){
   const K=kart(road),R=rng(road*2311+5),Z=KART[K.k];
   const A=adj(road,lvl),tett=(Z.f||1)*clamp(Math.sqrt(A),.5,1.1);
   const S={v:2,kart:K,w:0,wx:0,sd:0,road,lvl,up,leg:0,n:1+up.folk,pow:1+.055*up.kraft,hard:up.herd*.5,heat:Math.min(.9,.35+.045*up.varme),rate:2.4,mods:{},ore:0,t:0,
-    z:0,x:0,tx:0,base:0,end:1,shots:[],foes:[],items:[],q:[],lobs:[],ev:[],cd:0,acc:0,phase:'march',kills:0,max:0,hurt:0,lost:0,ban:[],front:99,fall:0,wt:13,kt:11,boss:null};
+    z:0,x:0,tx:0,base:0,end:1,shots:[],foes:[],items:[],q:[],lobs:[],ev:[],cd:0,acc:0,phase:'march',kills:0,max:0,hurt:0,lost:0,ban:[],front:99,fall:0,wt:9,kt:road==1?9:5,boss:null};
   S.n=Math.max(1,S.n);S.max=S.n;const L=LV[lvl],hp=(.6+.4*L.hp)*(1+.055*Math.min(road-1,40)+.03*Math.max(0,road-41))*adj(road,lvl);
   let hz=0;const armies=Z.a.filter(a=>a[0]=='h').length;
   for(const[t,x,w,role]of Z.a){
     if(t=='p')S.ban.push({t,x,w,o:0,j:0,tog:tog(role,road,R,K.v),role,open:0,ap:null});
     else{const rows=[];DELER.forEach(([m,full,h],d)=>{for(let i=0;i<m;i++){const stor=d>1&&i%13==8;rows.push(stor?{stor,h:h*(d==4?26:20)*hp,d}:{full,h:Math.max(1,h*(d?1+(i/m)*.5:1)*(d<2?Math.max(1,Math.pow(A,.7)):hp)),d,sk:K.v=='panser'&&d>0&&i%5==0})}if(d<4)rows.push(null,null)});
       S.ban.push({t,x,w,rows,i:0,z0:(road==1?31:29)+(Z.d||0)+(armies>1?x>0?5:0:0),c:Math.max(2,Math.floor(w/PIT))})}}
+  {let c=0;for(const b of S.ban)if(b.rows)c+=b.c*(Z.f||1);S.biter=clamp(8/c,.9,1.8)} // fewer foes abreast bite harder
   S.total=S.ban.reduce((a,b)=>a+(b.rows?b.rows.length:0),0);S.hp=hp;S.tett=tett;
   S.boss={k:bossKind(road),side:1,st:3.5,hp:1,max:1,z:FAR+8,x:0,on:false,cd:1.6,wait:2.7,hit:null,n:0,flash:0,gr:0,ut:false};
   S.fart=[.78,.92,1.02,1.12][lvl]*(1+.004*Math.min(road,40))*(K.v=='storm'?1.18:1)*clamp(Math.pow(A,.22),.62,1.35)*(road==1?.92:1);
@@ -14160,6 +14185,7 @@ const dps=S=>S.n*mult(S)*S.rate;
 function lose(S,v){S.acc+=v*(1-red(S))*LV[S.lvl].bite;const k=Math.min(S.n,Math.floor(S.acc));if(k>0){S.acc-=k;S.n-=k;S.lost+=k;S.hurt=.25;S.ev.push({t:'tap',n:k,x:S.x,z:0});if(S.n<=0){S.n=0;S.phase='tapt';S.ev.push({t:'slutt'})}}}
 function add(S,v){S.n+=v;S.max=Math.max(S.max,S.n)}
 const vis=(S,i)=>i.m>0?-i.m:i.b&&Math.floor(S.t/1.4)%2?-i.v:i.v; // a sign that changes between plus and minus
+const hjul=(S,x,z)=>{(S.foesH=S.foesH||[]).push({x,z:z||34,v:0,t:z?.55:NIV.T[S.lvl]});S.ev.push({t:'sikter'})};
 function kill(S,f){f.dead=true;S.kills++;S.orek=(S.orek||0)+(f.stor?12:1);if(S.orek>=45){S.orek-=45;S.ore++}S.ev.push({t:'knust',k:f.stor?'klump':'flak',x:f.x,z:f.z,ore:0})}
 function slaa(S,f,s){ // a throw hits: what is left of it goes on to the next one
   if(f.sk>0){f.sk--;f.fl=.1;s.d*=.4;S.ev.push({t:'klang',x:f.x,z:f.z});if(s.d<.3)s.dead=true;return}
@@ -14175,7 +14201,7 @@ function step(S,dt){
   S.t+=dt;S.hurt=Math.max(0,S.hurt-dt);const R=radius(S.n),lim=HALF-R*.6;
   S.tx=clamp(S.tx,-lim,lim);const dx=S.tx-S.x;S.x+=clamp(dx,-17*dt,17*dt)*Math.min(1,.35+Math.abs(dx));
   // throw
-  {const k=Math.min(18,S.n),d=S.n*mult(S)/k;S.cd=Math.min(S.cd,1/(S.rate*k))-dt;for(let c=0;S.cd<=0&&c<30;c++){S.cd+=1/(S.rate*k);const i=S.kn=((S.kn||0)+7)%k;S.shots.push({x:S.x+(k>1?((i+.5)/k*2-1)*R*.95:0),z:R*.4,d,dead:false,s:Math.random()*6})}
+  {const k=Math.min(18,S.n),d=S.n*mult(S)/k;S.cd=Math.min(S.cd,1/(S.rate*k))-dt;for(let c=0;S.cd<=0&&c<30;c++){S.cd+=1/(S.rate*k);const i=S.kn=((S.kn||0)+7)%k;S.shots.push({x:S.x+(k>1?((i+.5)/k*2-1)*Math.min(R*.95,1.1):0),z:R*.4,d,dead:false,s:Math.random()*6})}
     if((S.kl=(S.kl||0)-dt)<=0){S.kl=1/S.rate;S.ev.push({t:'kast'})}}
   // gates and signs: the queue moves up only when the one in front is gone, so nothing is ever lost
   for(const b of S.ban)if(b.t=='p'){b.fl=Math.max(0,(b.fl||0)-dt);let g;while((g=b.tog[b.j])&&(g.o||g.got))b.j++;
@@ -14188,8 +14214,8 @@ function step(S,dt){
   // which foe is where: columns half a unit wide
   const G=S.G||(S.G=[...Array(26)].map(()=>[]));for(const g of G)g.length=0;
   for(const f of S.foes){if(f.dead)continue;f.fl=Math.max(0,f.fl-dt);f.ph+=dt;const fri=f.z<GZ-.6;f.z-=(fri?Math.max(fart,S.fart*(f.stor?1.05:1.9)):fart)*dt;
-    if(fri&&f.z<GZ-1.2){const w=S.x+f.off*R*.8-f.x,a=f.z<6?3.4:1.9;f.x+=clamp(w*1.4,-1,1)*a*(f.stor?.6:1)*dt}
-    if(f.z<R*.55+f.r+.1&&f.z>-1.4&&Math.abs(f.x-S.x)<R*.92+f.r){f.dead=true;S.ev.push({t:'bitt',k:f.stor?'klump':'flak',x:f.x,z:f.z});lose(S,f.stor?Math.max(3,Math.min(S.n*.5,f.hp*.3)):Math.max(1,Math.min(f.hp*.45,S.n*.05)));if(S.phase=='tapt')return;continue}
+    if(fri&&f.z<5.5){const d=f.x-S.x,q=R*.85+.22,w=Math.abs(d)<=q?0:S.x+Math.sign(d)*q-f.x,a=4;f.x+=clamp(w*1.4,-1,1)*a*(f.stor?.6:1)*dt}
+    if(f.z<R*.55+f.r+.1&&f.z>-1.4&&Math.abs(f.x-S.x)<R*.92+f.r){f.dead=true;S.ev.push({t:'bitt',k:f.stor?'klump':'flak',x:f.x,z:f.z});lose(S,f.stor?Math.max(3,Math.min(S.n*.5,f.hp*.3)):Math.max(1,S.n*[.011,.019,.025,.031][S.lvl]*S.biter,Math.min(f.hp*.45,S.n*.05)));if(S.phase=='tapt')return;continue}
     if(f.z<-3){f.dead=true;continue}
     const a=Math.max(0,Math.floor((f.x-f.r-.1+6.5)*2)),z=Math.min(25,Math.floor((f.x+f.r+.1+6.5)*2));for(let c=a;c<=z;c++)G[c].push(f)}
   // throws in the air
@@ -14201,24 +14227,25 @@ function step(S,dt){
     if(!s.dead&&bo.on&&s.z>bo.z-1.2&&Math.abs(s.x-bo.x)<2.2){s.dead=true;if(bo.k==4&&(s.x-bo.x)*bo.side>0){bo.sf=.12;S.ev.push({t:'klang',x:s.x,z:bo.z-1.7})}else{bo.hp-=s.d;bo.flash=.1;S.ev.push({t:'treff',x:s.x,z:bo.z-1.4})}}}
   // dangers of the map
   const mid=S.ban.filter(b=>b.t=='h');
-  if(S.kart.v=='hjul'&&(S.wt-=dt)<=0){S.wt=6.5;S.foesH=(S.foesH||[]);const x=clamp(S.x+(Math.random()-.5)*1.5,-4.4,4.4);S.foesH.push({x,z:34,v:0,t:1.1});S.ev.push({t:'sikter'})}
-  if(S.foesH){for(const h of S.foesH){if(h.t>0){h.t-=dt;if(h.t<=0)S.ev.push({t:'ruller'});continue}h.z-=17*dt;if(!h.b&&h.z<1&&h.z>-1.5&&Math.abs(h.x-S.x)<.8+R*.85){h.b=1;const f=clamp(1-(Math.abs(h.x-S.x)-.2)/(R+.8),.25,1);S.ev.push({t:'slag',zones:[[h.x,.6]]});lose(S,1+S.n*.2*f);if(S.phase=='tapt')return}}S.foesH=S.foesH.filter(h=>h.z>-6)}
-  if(S.kart.v=='kast'&&(S.kt-=dt)<=0&&!bo.on){S.kt=5.2-.04*Math.min(S.road,40);const b=mid[Math.floor(Math.random()*mid.length)];S.lobs.push({x:S.x,z:0,t:1.6,T:1.6,x0:b.x,z0:Math.min(34,Math.max(16,S.front+6))});S.ev.push({t:'kaster',x:b.x,z:26})}
-  for(const l of S.lobs){l.t-=dt;if(l.t<=0){l.dead=true;S.ev.push({t:'plump',x:l.x,z:l.z});const d=Math.abs(l.x-S.x);if(d<1.05+R*.75){lose(S,1+S.n*.17*(1-.5*d/(1.05+R)));if(S.phase=='tapt')return}}}
+  // every map has something aimed at the band, thicker with the level, so no place is safe for long
+  const tett=S.road==1?1.5:1/(1+.008*Math.min(S.road,40)),hj=S.kart.v=='hjul',ka=S.kart.v=='kast';
+  if((hj||S.lvl>1)&&!bo.on&&(S.wt-=dt)<=0){S.wt=(hj?[6,4.4,3.4,2.6]:[0,0,8.5,6])[S.lvl]*tett;hjul(S,clamp(S.x+(Math.random()-.5)*1.2,-4.4,4.4));if(hj&&S.lvl>1&&Math.random()<.5)hjul(S,clamp(S.x+(S.x>0?-3.4:3.4),-4.4,4.4))}
+  if(S.foesH){for(const h of S.foesH){if(h.t>0){h.t-=dt;if(h.t<=0)S.ev.push({t:'ruller'});continue}h.z-=17*dt;if(!h.b&&h.z<1&&h.z>-1.5&&Math.abs(h.x-S.x)<.8+R*.85){h.b=1;const f=clamp(1-(Math.abs(h.x-S.x)-.2)/(R+.8),.25,1);S.ev.push({t:'slag',zones:[[h.x,.6]]});lose(S,1+S.n*NIV.bit[S.lvl]*.9*f);if(S.phase=='tapt')return}}S.foesH=S.foesH.filter(h=>h.z>-6)}
+  if((S.lvl||ka||S.road>2)&&(S.kt-=dt)<=0&&!bo.on){S.kt=[5.6,4,2.9,2.1][S.lvl]*tett*(S.kart.v=='hjul'?1.5:1);const b=mid[Math.floor(Math.random()*mid.length)],T=NIV.T[S.lvl]*1.35,m=ka?2:1;
+    for(let i=0;i<m;i++)S.lobs.push({x:clamp(S.x+(i?(S.x>0?-3:3):0),-4.6,4.6),z:0,t:T+i*.35,T:T+i*.35,x0:b.x,z0:Math.min(34,Math.max(16,S.front+6))});S.ev.push({t:'kaster',x:b.x,z:26})}
+  for(const l of S.lobs){l.t-=dt;if(l.t<=0){l.dead=true;S.ev.push({t:'plump',x:l.x,z:l.z});const d=Math.abs(l.x-S.x);if(d<1.05+R*.75){lose(S,1+S.n*NIV.bit[S.lvl]*.9*(1-.5*d/(1.05+R)));if(S.phase=='tapt')return}}}
   // the giant follows the last rows
   const b=bo;b.flash=Math.max(0,b.flash-dt);b.sf=Math.max(0,(b.sf||0)-dt);
   if(!b.on){let last=0;for(const q of mid)last=Math.max(last,q.z0+q.rows.length*PIT);b.z=Math.max(b.z>FAR?0:0,last+3.5);b.sett=b.z<FAR+4;
-    if(!left&&(b.z<27||!S.foes.some(f=>!f.dead))){b.on=true;b.z=Math.min(b.z,30);S.phase='boss';S.lobs.length=0;b.max=b.hp=Math.max(400*S.hp,dps(S)*[9,11,12,13][S.lvl]*(b.k==4?.62:1)*Math.sqrt(clamp(adj(S.road,S.lvl),.4,1.6)));S.ev.push({t:'boss'})}}
+    if(!left&&(b.z<27||!S.foes.some(f=>!f.dead))){b.on=true;b.z=Math.min(b.z,30);S.phase='boss';S.lobs.length=0;b.max=b.hp=Math.max(400*S.hp,dps(S)*[8,11,13,14][S.lvl]*(b.k==4?.62:1)*Math.sqrt(clamp(adj(S.road,S.lvl),.4,1.6)));S.ev.push({t:'boss'})}}
   else{
     if(b.hp<=0){S.phase='vunnet';const o=18+3*Math.min(S.road,40);S.ore+=o;S.shots=[];for(const f of S.foes)if(!f.dead)kill(S,f);S.ev.push({t:'fall',x:b.x,z:b.z,ore:o},{t:'slutt'});return}
     if(b.k==4){b.st-=dt;if(b.st<=0){b.st=3.2;b.side*=-1;S.ev.push({t:'vender'})}}
-    b.cd-=dt;const naer=4.8;
-    if(b.z>naer){if(!b.hit){const q=b.z;b.z-=(b.z>15?8:[.62,.76,.85,.95][S.lvl])*dt;b.st2=(b.st2||0)+dt;if(b.st2>.8){b.st2=0;S.ev.push({t:'steg'})}if(b.z<=naer&&q>naer){b.gr=.9;S.ev.push({t:'naadd'})}}}
-    else if((b.gr-=dt)<=0){b.gr=.75;b.hit=null;S.ev.push({t:'slag',zones:[[0,5]]});S.acc+=4+S.n*.3;lose(S,0);if(S.phase=='tapt')return}
-    b.x+=clamp(S.x*.25-b.x,-1,1)*dt*.6;
-    if(b.hit){b.hit.t-=dt;if(b.hit.t<=0){let f=0;for(const[c,w]of b.hit.z)f+=clamp(Math.min(S.x+R,c+w)-Math.max(S.x-R,c-w),0,2*R)/(2*R);S.ev.push({t:'slag',zones:b.hit.z});b.hit=null;b.cd=b.wait;b.wait=Math.max(1.1,b.wait*.9);if(f>.06){lose(S,Math.min(1,f)*(3+S.n*.34));if(S.phase=='tapt')return}}}
-    else if(b.cd<=0&&b.z<17){b.n++;const T=Math.max(.95,1.45-.03*b.n),c=clamp(S.x,-3.6,3.6);
-      b.hit={t:T,T,z:b.k==1?[[b.n%2?-2.7:2.7,2.6]]:b.k==2?[[-4,1.2],[clamp(S.x,-.6,.6),1.3],[4,1.2]]:b.k==3?[[-2.7,1.2],[c>0?4.2:-4.2,1.1]].concat([[1.2*Math.sign(c||1),1]]):[[c,1.7]]};S.ev.push({t:'sikter'})}}
+    const naer=4.8;
+    if(b.z>naer){const q=b.z;b.z-=(b.z>17?8:[.36,.4,.44,.48][S.lvl])*dt;b.st2=(b.st2||0)+dt;if(b.st2>.8){b.st2=0;S.ev.push({t:'steg'})}if(b.z<=naer&&q>naer){b.gr=.9;S.ev.push({t:'naadd'})}}
+    else if((b.gr-=dt)<=0){b.gr=.75;S.ev.push({t:'slag',zones:[[0,5]]});S.acc+=4+S.n*.3;lose(S,0);if(S.phase=='tapt')return}
+    kjempe(S,dt,{H:HALF,R,far:b.z,lose:v=>lose(S,v),lobb:(x,t)=>S.lobs.push({x,z:0,t,T:t,x0:b.x,z0:b.z-1}),hjul:x=>hjul(S,x,b.z-1),
+      mobb:()=>{for(let i=0;i<14;i++)S.foes.push({t:'flak',x:(i%2?1:-1)*(2.4+Math.random()*2.4),z:b.z-2+Math.random()*3,hp:dps(S)*.05,max:dps(S)*.05,r:.3,d:3,off:Math.random()*2-1,ph:i,fl:0,sk:0})}});if(S.phase=='tapt')return}
   const live=a=>{let j=0;for(const o of a)if(!o.dead)a[j++]=o;a.length=j};live(S.shots);live(S.foes);live(S.lobs)}
 const rest=S=>{let l=0;for(const b of S.ban)if(b.t=='h')l=Math.max(l,b.z0+b.rows.length*PIT);return S.boss.on?0:Math.max(0,l-Math.min(S.front,30,l))/(S.lang||(S.lang=l-Math.min(S.front,30)||1))};
 const way=S=>S.phase=='vunnet'?1:.9*clamp(1-rest(S),0,1)+(S.boss.on?.1*(1-Math.max(0,S.boss.hp)/S.boss.max):0);
@@ -14671,11 +14698,11 @@ function events(){for(const e of S.ev){switch(e.t){
   case'opp':{const t=e.k=='vaapen'?(e.wx?'Kvassere!':bro()?'Nytt våpen!':C.WPN[e.w].n+'!'):e.k=='skjold'?'Skjoldsmeder!':'Nye smeder!';pop(t,bro()?S.x:e.x,2.6,bro()?1.2:e.z,'up');for(const f of folk)f.b=.3;spark(e.x,1.2,e.z,26,ORE,7,.7,.14);smoke(e.x,.4,e.z,6,[.95,.85,.6],1);snd('tatt');snd('stor');buzz([14,30,22]);break}
   case'varme':pop('Varm!',e.x,2,e.z);spark(e.x,.8,e.z,20,EMB,6,.8,.13);snd('varme');buzz(16);break;
   case'herdet':pop(e.v?S.v?'Herdet!':`+${e.v} herding`:'For kald',e.x,2,e.z,e.v?'up':'bad');smoke(e.x,.5,e.z,e.v?16:4,[.5,.62,.72],1);snd(e.v?'herdet':'darlig');buzz(16);break;
-  case'boss':snd('brol');shake(.3);buzz([30,60,30]);closer=0;msg(['Rustkjempen','Storslåtten','Tvillingneven','Valsemora','Skjoldbæreren'][S.boss.k],S.boss.k==3&&!bro()?'Finn veien mellom hjulene':S.boss.k==4?'Kast på siden uten skjold':'Gå unna de røde feltene',1700);break;
+  case'boss':snd('brol');shake(.3);buzz([30,60,30]);closer=0;msg(['Rustkjempen','Storslåtten','Tvillingneven','Valsemora','Skjoldbæreren'][S.boss.k],S.boss.k==3&&!bro()?'Finn veien mellom hjulene':S.boss.k==4?'Kast på siden uten skjold, og gå unna de røde feltene':'Følg ham, og gå unna de røde feltene',1700);break;
   case'steg':snd('steg');shake(.09);smoke(S.boss.x,.2,S.boss.z-1,3,[.4,.33,.26],1);break;
   case'naadd':msg('Kjempen er framme','Få ham ned nå, ellers tråkker han over følget',1500);snd('brol');shake(.4);buzz([40,40,40]);break;
   case'krasj':crumble(e.x,e.z,18,1.8,5);spark(e.x,1,e.z,12,[1,.3,.1],6,.6,.14);smoke(e.x,.4,e.z,6,[.45,.3,.2],1.2);snd('slag');snd('darlig');shake(.35);buzz([50,30,30]);hurtT=.4;pop(e.k=='vaapen'?'Kisten var lukket':'Buret var lukket',e.x,3,e.z+1,'bad');break;
-  case'pluss':{const o=pops.find(p=>p.sum&&p.t<.3);if(o){o.sum+=e.v;o.html='+'+kort(o.sum);o.x=S.x}else{pop('+'+kort(e.v),S.x,1.9,1.4);pops[pops.length-1].sum=e.v}}if(lop.length<(lite>1?8:20))for(let i=e.v>20?3:1;i--;)lop.push({x:e.x+rnd(-.7,.7),dx:rnd(-.7,.7),z:rnd(-.2,.9),t:-i*.12,ph:rnd(0,6)});crumble(e.x,B.GZ-.2,2,.9,3);for(const f of folk)if(Math.random()<(S.n<12?.4:.06))f.b=.2;spark(e.x,.9,B.GZ-.4,6,e.v>20?ORE:[.4,.8,1],5,.4,.11);snd('pluss',e.v);buzz(8);break;
+  case'pluss':{const o=pops.find(p=>p.sum&&p.t<.85);if(o){o.sum=o.t<.4?o.sum+e.v:e.v;o.t=Math.min(o.t,.12);o.html='+'+kort(o.sum);o.x=S.x}else{pop('+'+kort(e.v),S.x,1.9,1.4);pops[pops.length-1].sum=e.v}}if(lop.length<(lite>1?8:20))for(let i=e.v>20?3:1;i--;)lop.push({x:e.x+rnd(-.7,.7),dx:rnd(-.7,.7),z:rnd(-.2,.9),t:-i*.12,ph:rnd(0,6)});crumble(e.x,B.GZ-.2,2,.9,3);for(const f of folk)if(Math.random()<(S.n<12?.4:.06))f.b=.2;spark(e.x,.9,B.GZ-.4,6,e.v>20?ORE:[.4,.8,1],5,.4,.11);snd('pluss',e.v);buzz(8);break;
   case'minus':pop('−'+kort(-e.v),S.x,1.9,1.4,'bad');crumble(e.x,B.GZ-.3,6,1.2);snd('darlig');buzz(30);break;
   case'ganger':pop('Dobbelt så mange',S.x,2.6,1.2);for(const f of folk)f.b=.35;spark(e.x,1.2,.6,28,ORE,7,.7,.14);snd('tatt');snd('stor');buzz([14,30,22]);break;
   case'port':for(let i=0;i<5;i++)crumble(e.x+rnd(-1,1),e.z-.3,2,1.2,4);spark(e.x,.9,e.z-.4,18,ORE,6,.6,.13);snd('port');shake(.12);buzz([18,24,18]);break;
@@ -14690,6 +14717,7 @@ function events(){for(const e of S.ev){switch(e.t){
   case'smell':ringT=.0001;ringZ=e.z;for(let i=0;i<26;i++){const a=i/26*3.14;parts.push({x:e.x+Math.cos(a)*1.5,y:.4,z:e.z+Math.sin(a)*1.5,vx:Math.cos(a)*16,vy:.6,vz:Math.sin(a)*24,l:.5,m:.5,c:ORE,s:.2,g:0})}snd('stor');buzz(20);break;
   case'kaster':snd('sikter');break;
   case'plump':crumble(e.x,e.z,7,1.5,3.5);smoke(e.x,.2,e.z,4,[.4,.2,.1],1);spark(e.x,.3,e.z,8,EMB,5,.5,.12);snd('knust');buzz(12);break;
+  case'rasende':msg(e.p>1?'Kjempen går berserk':'Kjempen blir rasende','',1200);snd('brol');shake(.35);buzz([40,30,70]);smoke(S.boss.x,2,S.boss.z-1.5,8,[.6,.16,.08],1.4);spark(S.boss.x,3,S.boss.z-1.6,16,[1,.3,.1],7,.7,.15);break;
   case'vender':snd('sikter');break;
   case'strekning':if(S.phase=='smie')openForge();else if(!day)ls.set(RKEY,JSON.stringify(C.pack(S)));break;
   case'slutt':waitEnd=2.6;if(bro()&&S.phase=='tapt'&&!S.boss.on)for(const f of S.foes)f.off=0;if(S.phase=='tapt'){dead=.001;snd('brol');snd('tapt');shake(.5);buzz([80,60,120]);noTip();msg(S.boss?.on?'Kjempen knuste følget':'Rusten tok følget','',2400)}if(!bro())ls.del(RKEY);bank();break;
@@ -14770,14 +14798,14 @@ function draw(dt){
       if(lit>0){const g=Math.min(1,lit/.9);for(let j=0;j<6;j++)R.spot(1,(j-2.5)*.42,8.2+1.5*g+(j%3)*.3,tz-.3,(1.1+(j%3)*.35)*g,2.1,j*2.3,1,.42,.06,.95);R.spot(0,0,8.6,tz-.6,7*g,1,0,1,.5,.1,.3,1);L[1]=[[0,7.5,tz-3,34*g+.1],[1.6*g*flick,.8*g*flick,.25*g]];if(Math.random()<.5)parts.push({x:rnd(-1,1),y:9,z:z0+tz,vx:rnd(-1,1),vy:rnd(2,5),vz:-1,l:1.4,m:1.4,c:EMB,s:.13,g:-1})}
       const f=bossFall?C.clamp(bossFall/1.1,0,1):0;
       if(f<1){const aim=b.hit?1-b.hit.t/b.hit.T:0;arms=lerp(arms,b.hit||dead||b.z-S.z<4.7&&b.gr<.45&&S.phase=='boss'?1:0,Math.min(1,dt*(b.hit?3.2:12)));armS=Math.max(0,armS-dt*2.2);
-        const wk=S.phase=='boss'&&!b.hit&&b.z-S.z>4.7||dead?1:0,y=-f*4.4+Math.sin(T*2)*.05+wk*Math.abs(Math.sin(T*3.5))*.28,ya=C.clamp((S.x-b.x)*-.05,-.25,.25),wr=armS>0?-.3:0,fl=b.flash*1.2;
+        const wk=S.phase=='boss'&&!b.hit&&b.z-S.z>4.7||dead?1:0,y=-f*4.4+Math.sin(T*2)*.05+wk*Math.abs(Math.sin(T*3.5))*.28,ya=C.clamp((S.x-b.x)*-.05,-.25,.25),wr=armS>0?-.3:0,fl=b.flash*1.2+(b.p||0)*(.1+.06*Math.sin(T*11));
         R.put('kropp',b.x,y,z,bs,ya+wk*Math.sin(T*3.5)*.13,wr*.3+f*.3,1,0,c,1.3,fl);
         if(b.k==3)for(const d of[-1,1])R.put('hjul',b.x+d*1.5,y+4.6*bs,z+1,1.9,0,-T*(b.on?2.5:.6),1,0,c,1);
         if(b.k==4){shx=lerp(shx,b.side*1.25,Math.min(1,dt*7));R.put('plate',b.x+shx,y,z-2.3,1.02,shx*-.12,0,1,0,null,1,(b.sf||0)*3)}
         for(const d of[-1,1]){const side=b.k==1&&b.hit?(Math.sign(b.hit.z[0][0])==d?1:.12):1,up=arms*side*2.5+Math.sin(T*2+d)*.06-(armS>.45?(armS-.45)*2.2*side:0);
           R.put('arm',b.x+d*2.2*bs,y+3.7*bs,z-.15,bs*(b.k==1?d==1?1.38:.8:b.k==2?.92:1),ya,up,1,0,c,1.2,fl+aim*.18*side)}
         R.spot(2,b.x,.012,z,3.4*(1-f),.8,0,0,0,0,.35);if(L.length<5)L.push([[b.x,3.4,z-3,7],[.12,.55,.46]])}
-      if(b.hit){const t=1-b.hit.t/b.hit.T;for(const[cx,w]of b.hit.z)R.spot(4,cx,.03,1.2,w,6.4/w*.62,t,1,.2,.08,.62+.2*Math.sin(T*14))}}}
+      for(const h of b.hits||[]){const t=1-h.t/h.T;for(const[cx,w]of h.z)R.spot(4,cx,.03,1.2,w,6.4/w*.62,t,1,.2,.08,.62+.2*Math.sin(T*14))}}}
   // sparks and pieces
   for(const p of parts){p.l-=dt;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;if(p.y<.05&&p.g>0){p.y=.05;p.vy*=-.3}const a=Math.max(0,p.l/p.m);R.spot(0,p.x,p.y,p.z-z0,p.f?p.s*(1.7-a):p.s*(1+a),1,0,...p.c,p.f?a*.32:Math.min(1,a*1.6),1)}
   parts=parts.filter(p=>p.l>0);
@@ -14875,6 +14903,7 @@ function frame(now){raf=requestAnimationFrame(frame);const ms=now-last;last=now;
   let dt=Math.min(.05,ms/1000);const h=held();if(h){if(!dirty)return;dt=0}dirty=false;if(bossFall&&bossFall<.45&&!calm.matches)dt*=.4;T+=dt; // the giant falls slowly for a moment
   // a slow phone gets fewer pixels, not fewer frames
   if(!h&&ms<200){slow.push(ms);if(slow.length>=50){const s=slow.slice().sort((a,b)=>a-b)[30];slow=[];pace(s)}}
+  if(state=='gaar'&&!h&&bro()&&S.lvl!=lvl&&!day){road(true);draw(dt);return}
   if(state=='gaar'){keysMove(dt);for(let a=dt;a>1e-4;a-=1/60)stepS(Math.min(a,1/60));lay();events();if(S.phase=='march'||S.phase=='boss')drum(dt)}
   if(state=='gaar')tips(dt);
   hurtT=Math.max(0,hurtT-dt);if(hurtT==0&&hurtN){pop('−'+kort(hurtN),S.x+1.1,1.6,S.z+.6,'bad');hurtN=0}
@@ -14905,10 +14934,11 @@ $('mrUps').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)retu
 function openEnd(){state='slutt';const w=S.phase=='vunnet',ta=tookOre?` Halvparten av malmen er tapt: ${tookOre}. Du kom hjem med ${got}.`:` Du kom hjem med ${got} malm.`;$('mrEndTitle').textContent=w?'Varden brenner':S.boss?.on?'Kjempen knuste følget':'Rusten tok følget';$('mrEndTitle').className=w?'won':'';
   const nv=bro()?'Bru':'Vei',nr=bro()?S.boss.on?`kjempen hadde ${Math.max(1,Math.ceil(S.boss.hp/S.boss.max*100))} % igjen`:`${Math.max(1,Math.round(B.rest(S)*100))} % av hæren sto igjen`:S.leg<3?`strekning ${S.leg+1} av 3`:S.boss&&!w?`kjempen hadde ${Math.max(1,Math.ceil(S.boss.hp/S.boss.max*100))} % igjen`:'kjempen';$('mrLvlBox').hidden=!!day;$('mrEndText').textContent=day?(w?`Dagens vei er klar, ${dager(P.day.n)}. Du fikk ${got} malm.`:`Dagens vei, ${nr}.${ta} Du kan prøve hele dagen.`):(w?`${nv} ${S.road} er klar med ${kort(S.n)} folk igjen.`:`${nv} ${S.road}, ${nr}.${ta}`)+(w?` Du fikk ${got} malm.`:'')+news;$('mrGo').textContent=w?day?'Videre på veien':bro()?'Neste bru':'Neste vei':'Prøv igjen';ticks();ups();$('mrEndOv').hidden=false}
 $('mrGo').onclick=()=>{if(day&&S.phase=='vunnet')day=0;road(true);audio();run()};
-function setLvl(v,fromEnd){lvl=+v;ls.set(LVKEY,lvl);ticks();if(!fromEnd&&!day&&S&&state!='slutt'){if(state=='klar'&&!S.leg)road(true);else S.lvl=lvl}}
+function setLvl(v,fromEnd){lvl=+v;ls.set(LVKEY,lvl);ticks();if(!fromEnd&&!day&&S&&state!='slutt'){if(state=='klar'&&!S.leg)road(true);else if(!bro())S.lvl=lvl}}
 function ticks(){for(const[i,t]of[['mrLvlIn','mrTicks'],['mrEndLvl','mrEndTicks']]){$(i).value=lvl;[...$(t).children].forEach((s,j)=>s.classList.toggle('on',j==lvl))}}
 $('mrLvlIn').oninput=e=>setLvl(e.target.value);$('mrEndLvl').oninput=e=>setLvl(e.target.value,true);
 $('mrSetBtn').onclick=()=>{$('mrVib').checked=ls.get('forgeduko.vib','1')!=='0';$('mrSetOv').hidden=false;down=null};
+// a map is built for its level, so a new level starts the map again when the settings close
 const shut=()=>{$('mrSetOv').hidden=true;last=performance.now()};
 $('mrSetDone').onclick=shut;$('mrSetOv').onclick=e=>{if(e.target==$('mrSetOv'))shut()};
 $('mrVib').onchange=e=>{ls.set('forgeduko.vib',e.target.checked?'1':'0');buzz(15)};
