@@ -10,9 +10,9 @@ const ingenUt=async p=>await p.locator('text=Du er tatt ut').count()===0&&await 
 // lobbyen: et raskt blikk på en annen app gjør ingenting, et lengre fravær tar dem av lista
 await skjul(K,true);await tv.waitForTimeout(4000);krev(navn+': kort fravær endrer ikke lista',await liste()==='Anna,Kari,Ola');await er('Anna,Ola');await O.waitForFunction(()=>Object.values(S.pl).filter(p=>!p.bot).length===2);krev(navn+': borte fra lista, også på mobilene',true);
 await skjul(K,false);await er('Anna,Kari,Ola');await inne(K);krev(navn+': tilbake i lobbyen',await ingenUt(K));
-// midt i spillet, med poeng
+// midt i spillet, med poeng (oppgavene i ForgeIQ kan selv handle om Kari, så der leses bare lista)
 await spill();await tv.waitForFunction(()=>['ask','aim','intro'].includes(G.ph));const for0=await tv.evaluate(()=>{const p=Object.values(G.pl).find(p=>p.n==='Kari');if('tot'in p)p.tot=7;else{p.v=0;avslor()}return[p.c,JSON.stringify(p.tot??p.sv.slice(0,1))]});
-await skjul(K,true);await tv.waitForTimeout(500);if(!rumble)await tv.evaluate(()=>neste());await er('Anna,Ola');krev(navn+': borte fra lista midt i spillet',!(await tv.locator('main').innerText()).includes('Kari'));await tv.screenshot({path:D+`vekk-${navn}.png`});
+await skjul(K,true);await tv.waitForTimeout(500);if(!rumble)await tv.evaluate(()=>neste());await er('Anna,Ola');krev(navn+': borte fra lista midt i spillet',!(await tv.locator(navn==='iq'?'#sv':'main').innerText()).includes('Kari'));await tv.screenshot({path:D+`vekk-${navn}.png`});
 if(!rumble){await tv.evaluate(()=>{if(G.ph==='ask')avslor()});krev(navn+': ubesvart teller som uten svar',await tv.evaluate(()=>Object.values(G.pl).find(p=>p.n==='Kari').sv[1]===null))}
 await skjul(K,false);await er('Anna,Kari,Ola');await inne(K);const etter=await tv.evaluate(()=>{const p=Object.values(G.pl).find(p=>p.n==='Kari');return[p.c,JSON.stringify(p.tot??p.sv.slice(0,1))]});krev(navn+': tilbake med farge og poeng '+etter,etter.join()===for0.join()&&await ingenUt(K));
 // «Forlat spillet» virker med en gang, og samme mobil kan bli med igjen
