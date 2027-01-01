@@ -3,7 +3,7 @@
 const BOK = ['A', 'B', 'C', 'D'], IQN = [6, 12, 18, 24], IQT = [10, 15, 20, 30, 45, 60], IDELER = Object.keys(IQ.DELER), DNAVN = Object.values(IQ.DELER);
 const IQREGEL = [['fart', 'Raskt og riktig gir litt mer'], ['auto', 'Går videre av seg selv'], ['slov', 'Kår den sløveste kniven også']];
 const nivaNavn = l => NIVAA.find(x => x[0] === l)[1];
-const iqregler = o => [`${o.n} oppgaver`, `${o.t} sekunder`, 'Nivå: ' + nivaNavn(o.lvl).toLowerCase(), o.off.length ? `${IDELER.length - o.off.length} av ${IDELER.length} deler` : 'Alle seks deler', 'Alle starter på IQ 100', ...(o.fart ? ['Raskt og riktig gir litt mer'] : [])];
+const iqregler = o => [['Oppgaver', o.n], ['Tid', `${o.t} sekunder`], ['Nivå', nivaNavn(o.lvl)], ['Deler', o.off.length ? `${IDELER.length - o.off.length} av ${IDELER.length}` : 'Alle seks'], ['Alle starter på', 'IQ 100'], ...(o.fart ? [['Raskt og riktig', 'Gir litt mer']] : [])];
 /* Radene i menyen. off er en liste med id-er, og knappene viser navnene */
 const iqvalg = o => `${MENY.seg('Oppgaver', 'n', IQN, o.n)}${MENY.seg('Sekunder', 't', IQT, o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${IQREGEL.map(([k, l]) => MENY.bryter(l, '', o[k], `data-o="${k}:"`)).join('')}${MENY.kategorier(DNAVN, o.off.map(d => IQ.DELER[d]))}`;
 /* Et trykk på en rad gir nye valg, eller null når det ikke går (én del må være på) */

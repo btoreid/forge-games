@@ -59,7 +59,7 @@ const vakt = () => { if (R && !history.state?.v) history.pushState({ v: 1 }, '')
 addEventListener('popstate', () => { if (!R || !S) return; if (pane) { pane = ''; tegn(); vakt() } else { beskjed('Trykk tilbake en gang til for å koble fra.'); setTimeout(vakt, 3000) } });
 $('#hb').onclick = () => { pane = ''; tegn() };
 const andre = () => Object.entries(S.pl).filter(([u]) => u !== me).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => [u, p.n, COL[p.c % COL.length]]);
-const FRA = '<button class="link" data-x="ut">Koble fra TV-en</button>';
+const FRA = MENY.knapp('Koble fra TV-en', 'ut', 'data-x="ut"', 'av bred');
 function tegn() {
   const p = jeg(), rull = M.scrollTop; if (!p || M.querySelector('.go')?.dataset.venter) return; Inngang.navnet(p.n); $('#hb').hidden = !pane; $('#hb').textContent = 'Avbryt';
   if (pane === 'styr') { if (!S.pl[ny0]) ny0 = ''; M.innerHTML = MENY.styr(andre(), ny0) }
@@ -71,7 +71,7 @@ M.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b || !S) return; const d = b.dataset;
   if (d.til) { by0 = d.til; tegn() } else if (d.hv) { ny0 = d.hv; tegn() } else if (d.gi) { kmd('gi', d.gi); pane = ''; tegn() } else if (d.x === 'styr') { pane = 'styr'; M.scrollTop = 0; tegn() }
   else if (d.bytt) { kmd('bytt', d.bytt); d.venter = 1; b.disabled = true; b.textContent = 'Åpner spillet …'; setTimeout(() => { if (b.isConnected) { delete d.venter; tegn() } }, 9000) }
-  else if (d.x === 'ut') { if (!d.sikker) { d.sikker = 1; b.textContent = 'Trykk igjen for å koble fra'; return } N.del(`rooms/${R}/p/${me}`).catch(() => {}); history.replaceState(null, '', location.pathname); ut('') }
+  else if (d.x === 'ut') { MENY.sikker({ t: 'Koble fra TV-en?', p: () => 'De andre blir med videre. Du kan koble til igjen med samme kode.', ja: 'Koble fra', nei: 'Bli tilkoblet', gjelder: () => !!S, gjor: () => { N.del(`rooms/${R}/p/${me}`).catch(() => {}); history.replaceState(null, '', location.pathname); ut('') } }) }
 });
 Oppdater.mobil(() => R && medlem ? S : null, () => !pane);
 /* Er mobilen alt koblet til et rom, går den rett inn igjen, også når noen skanner koden på nytt */

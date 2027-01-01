@@ -942,6 +942,28 @@ body:not([data-view=willy])>#fw{display:none}
 @media (orientation:landscape) and (max-height:430px) and (min-width:560px) and (pointer:coarse){body:not([data-view=hub]):not([data-view=hundre])::after{content:"Snu telefonen på høykant for å spille";position:fixed;inset:0;z-index:3000;display:grid;place-items:center;padding:24px;background:#0F0F0F;color:var(--ink);font:600 20px/1.3 Inter,system-ui,sans-serif;text-align:center}}
 body>section,body>main{isolation:isolate} /* cards and pieces with their own z-index stay below the dialogs */
 /* Hjelp er ikke et valg og ikke en handling i runden: stille lenke med ikon */
+/* FELLES START: kopi fra live/meny.css, laget av tools/pwa.py. Endre den der. */
+.hdl,dialog .hdl{display:grid;grid-template-columns:repeat(auto-fit,minmax(5.7em,1fr));gap:.5em;margin:.9em 0 1em}
+button.hkn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35em;box-sizing:border-box;min-width:0;height:auto;min-height:max(4.6em,44px);padding:.5em .25em;border:0;border-radius:1em;background:#2e2e2c;color:var(--ink);font:600 .88em/1.15 Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
+button.hkn::before{content:"";flex:none;width:1.6em;height:1.6em;background:currentColor;-webkit-mask:var(--ik) center/contain no-repeat;mask:var(--ik) center/contain no-repeat}
+.hdl:has(>:nth-child(4):last-child){grid-template-columns:1fr 1fr}.hdl:has(>:nth-child(4):last-child) .hkn{flex-direction:row;gap:.6em;min-height:max(3.6em,44px)}
+@media(hover:hover){button.hkn:hover{background:#3b3b38}button.hkn.av:hover{background:#622a24}}
+button.hkn.av{background:#4a1f1b;color:#ffc2b8}button.hkn.pri{background:var(--ember);color:#111}button.hkn:disabled{opacity:.45}
+[data-ik=ut]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5v16h5'/%3E%3Cpath d='M14 8l4 4-4 4'/%3E%3Cpath d='M18 12H9'/%3E%3C/svg%3E")}
+[data-ik=bytt]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h14l-4-4'/%3E%3Cpath d='M20 16H6l4 4'/%3E%3C/svg%3E")}
+[data-ik=hopp]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 5l8 7-8 7z'/%3E%3Cpath d='M18 5v14'/%3E%3C/svg%3E")}
+[data-ik=rett]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20l1-4L16 5l3 3L8 19z'/%3E%3Cpath d='M13 8l3 3'/%3E%3C/svg%3E")}
+[data-ik=styr]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z'/%3E%3Cpath d='M5 20c0-4 3-6 7-6s7 2 7 6'/%3E%3C/svg%3E")}
+[data-ik=innst]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 7h9M19 7h1M4 17h1M11 17h9'/%3E%3Cpath d='M16 4.500v5M8 14.500v5'/%3E%3C/svg%3E")}
+[data-ik=ny]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.500-5.800L4 8.500'/%3E%3Cpath d='M4 4v4.500h4.500'/%3E%3C/svg%3E")}
+[data-ik=spill]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 4.500l12 7.500-12 7.500z'/%3E%3C/svg%3E")}
+[data-ik=svar]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.500l4.500 4.500L19 7.500'/%3E%3C/svg%3E")}
+[data-ik=hjelp]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 9a3 3 0 1 1 4.500 2.600c-1 .6-1.500 1.200-1.500 2.400'/%3E%3Cpath d='M12 18v.1'/%3E%3C/svg%3E")}
+[data-ik=hjem]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8'/%3E%3Cpath d='M5.500 9.500V21h13V9.500'/%3E%3C/svg%3E")}
+[data-ik=regler]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3h12v18H6z'/%3E%3Cpath d='M9.500 8h5M9.500 12h5M9.500 16h3'/%3E%3C/svg%3E")}
+[data-ik=full]{--ik:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5'/%3E%3C/svg%3E")}
+/* FELLES SLUTT */
+.card>.hdl{margin:14px 0 8px}.card>.hdl button{min-height:68px;font-size:14px}
 .hjknapp{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;font-weight:500}
 .hjknapp::before{content:"?";flex:none;box-sizing:border-box;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font:700 13px/19px Inter,system-ui,sans-serif;text-align:center}
 .fbknapp::before{content:"";border:0;border-radius:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-5 4v-4H4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-5 4v-4H4z'/%3E%3C/svg%3E") center/contain no-repeat}
@@ -1721,7 +1743,7 @@ body:not([data-view=hundre])>#nh{display:none}
 #nh .q-text{font-size:clamp(23px,6.6vw,31px);line-height:1.2;font-weight:700;text-align:center;margin:12px 0;text-wrap:balance}
 #nh .note{text-align:center;margin:0 0 10px}
 #nh .top{display:flex;justify-content:space-between;align-items:center;font-weight:500}
-#nh .top button,#nh .link{background:none;padding:0 6px;text-decoration:underline;text-underline-offset:3px}
+#nh .top button,#nh .link{background:none;padding:0 6px;text-decoration:underline;text-underline-offset:3px}#nh .top button[data-a=quit]{background:#4a1f1b;color:#ffc2b8;text-decoration:none;border-radius:12px;padding:0 14px}
 #nh .bar{position:sticky;bottom:0;margin-top:auto;padding:14px 0 max(16px,env(safe-area-inset-bottom));background:var(--bg);display:flex;gap:10px}
 #nh .go{flex:1;background:var(--ember);color:#111;font-weight:700;font-size:20px;min-height:60px}
 #nh .sec{background:var(--panel);padding:0 18px;font-weight:500}
@@ -1877,7 +1899,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.204 · 01.01.2027 14:44</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.205 · 01.01.2027 15:35</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1972,19 +1994,19 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.204" data-kat="quiz" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.205" data-kat="quiz" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
-    <button type="button" class="tile" data-go="tusen" data-v="1.204" data-live="live/tusen.html">
+    <button type="button" class="tile" data-go="tusen" data-v="1.205" data-live="live/tusen.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#F9A800"/><g stroke="#111" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 66L27 32 53 60z" fill="#111"/><circle cx="50" cy="63" r="6" fill="#111"/></svg></span>
       <span><h2>Forge<b>0-1000</b></h2><p>Gjett et tall fra 0 til 1000. Nærmest vinner.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.204" data-kat="quiz" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.205" data-kat="quiz" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="iqtest" data-v="1.204" data-live="live/iqtest.html">
+    <button type="button" class="tile" data-go="iqtest" data-v="1.205" data-live="live/iqtest.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><defs><linearGradient id="iqg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#454a51"/><stop offset="1" stop-color="#24272b"/></linearGradient><linearGradient id="iqo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc64a"/><stop offset="1" stop-color="#ee8f00"/></linearGradient><linearGradient id="iqb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fc0ff"/><stop offset="1" stop-color="#1f6fe0"/></linearGradient></defs><rect x="15" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="52" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M58 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="15" y="41" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 42.2h21" stroke="#6b727b" stroke-width="1"/><circle cx="31.500" cy="21" r="10.500" fill="url(#iqo)"/><path d="M68.500 9.500l12 21h-24z" fill="url(#iqb)"/><rect x="21.500" y="47.500" width="20" height="20" rx="2" fill="url(#iqb)"/><rect x="53" y="42" width="31" height="31" rx="6" fill="none" stroke="#F9A800" stroke-width="2" stroke-dasharray="5 3.500"/><path d="M63.500 53.500c0-7 11-7 11-.500 0 4.500-5.500 4.500-5.500 9" fill="none" stroke="#F9A800" stroke-width="4.200" stroke-linecap="round"/><circle cx="69" cy="68" r="2.700" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>IQ</b></h2><p>Mønster, hukommelse og lurespørsmål. Hvem er skarpest?</p><span class="st"></span></span>
     </button>
@@ -1992,11 +2014,11 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic jrpic"><img src="icons/junior.webp" alt="" width="200" height="156"></span>
       <span><h2>Forge<b>Junior</b></h2><p>Quiz for barn fra 5 til 10 år, med bilder og opplesing.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.204" data-kat="action" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
+    <button type="button" class="tile" data-go="rumble" data-v="1.205" data-kat="action" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="escape" data-v="1.204" data-live="live/escape.html">
+    <button type="button" class="tile" data-go="escape" data-v="1.205" data-live="live/escape.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect width="100" height="78" rx="6" fill="#1b1512"/><path d="M0 12h100M0 26h100M0 40h100M0 54h100M14 0v12M50 0v12M86 0v12M4 12v14M96 12v14M14 26v14M86 26v14M4 40v14M96 40v14" stroke="#33271f" stroke-width="1.6"/><path d="M22 78V9h56v69z" fill="#4a4039"/><path d="M50 14h23v64H50z" fill="#ffdf9a"/><path d="M50 78l8-26 5 0 10 26z" fill="#fff3cf"/><path d="M27 14h23v64H27z" fill="#8a4b22"/><path d="M50 14l13 6v64l-13-6z" fill="#6b3817"/><path d="M34 14v64M42 14v64" stroke="#5e3114" stroke-width="1.2"/><path d="M27 22h23v5H27zM27 65h23v5H27z" fill="#26221f"/><rect x="29" y="35" width="42" height="20" rx="3.5" fill="#F9A800" stroke="#111" stroke-width="1.6"/><g fill="#f5f5f2" stroke="#111" stroke-width="1"><rect x="32.500" y="38.500" width="8" height="13" rx="1.6"/><rect x="41.700" y="38.500" width="8" height="13" rx="1.6"/><rect x="50.900" y="38.500" width="8" height="13" rx="1.6"/><rect x="60.100" y="38.500" width="8" height="13" rx="1.6"/></g><g fill="#111" font-family="Outfit,sans-serif" font-weight="900" font-size="10" text-anchor="middle"><text x="36.500" y="48.600">7</text><text x="45.700" y="48.600">3</text><text x="54.900" y="48.600">9</text><text x="64.100" y="48.600">1</text></g></svg></span>
       <span><h2>Forge<b>Escape</b></h2><p>Løs gåtene sammen, og kom dere ut før tiden går.</p><span class="st"></span></span>
     </button>
@@ -3678,6 +3700,15 @@ window.forgeHelp={open:aapne,add(v,keys,inn,pkt){H[v]=[keys,inn,pkt];if(keys.som
   first(v){if(!H[v]||kjent.has(v))return;kjent.add(v);lagre();aapne(v)}};
 
 // ---------- the same rows in every settings card ----------
+// The actions (new round, quit) sit right under the title, so nobody has to scroll for them. The card writes them as a plain <div class="row">;
+// this moves them up, gives them an icon and adds «Avslutt spillet», which goes to the front page. The look (.hdl, .hkn) comes from live/meny.css.
+document.querySelectorAll('section .gear[aria-label="Innstillinger"],main .gear[aria-label="Innstillinger"]').forEach(g=>{
+  const ov=$(g.id.replace(/SetBtn$|setBtn$/,m=>m=='setBtn'?'setOv':'SetOv'));if(!ov||ov.querySelector('.hdl'))return;
+  const h=document.createElement('div');h.className='hdl';h.setAttribute('role','group');h.setAttribute('aria-label','Handlinger');
+  for(const r of ov.querySelectorAll('.card>.row:not(.ferdig)')){for(const b of [...r.querySelectorAll('button')]){b.classList.add('hkn');b.dataset.ik=b.dataset.ik||(/^(Ny|Start)/.test(b.textContent)?'ny':'hjelp');h.append(b)}r.remove()}
+  h.insertAdjacentHTML('beforeend','<button type="button" class="hkn av" data-ik="ut" data-home>Avslutt spillet</button>');
+  ov.querySelector('.card>h2').after(h);
+});
 document.addEventListener('click',e=>{if(e.target.closest('.gear'))document.querySelectorAll('[data-lyd]').forEach(i=>i.checked=on())},true);
 const KORT={setOv:'duko',fbSetOv:'blast',fpSetOv:'place',fsSetOv:'shapes',soSetOv:'sol',frSetOv:'rummy',slSetOv:'slide',wtSetOv:'water',arSetOv:'art',pzSetOv:'puzzle',srSetOv:'search'};
 for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){
@@ -18321,7 +18352,10 @@ for(const t of['resize','scroll'])vv?.addEventListener(t,fit);addEventListener('
 app.addEventListener('focusin',()=>setTimeout(fit,60));app.addEventListener('focusout',()=>setTimeout(fit,60));
 function start(){S.dirty=0;S.rid=null;S.qs=[];S.g={};S.i=0;S.edit=false;const p=pool();for(let k=0;k<S.n;k++){const q=draw1(p);if(q)S.qs.push(q)}S.phase='ask'}
 const seen=()=>{const q=S.qs[S.i];if(!S.used.includes(q))S.used.push(q)};
-let quitAt=0;
+/* Samme spørsmål som MENY.avslutt i TV-spillene: den gule knappen er det trygge valget */
+function sikkerSlutt(gjor){let o=document.getElementById('nhSluttOv');if(!o){o=document.createElement('div');o.className='ov';o.id='nhSluttOv';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');o.setAttribute('aria-labelledby','nhSluttT');o.innerHTML='<div class="card"><h2 id="nhSluttT">Avslutte spillet?</h2><p>Stillingen så langt blir resultatet.</p><div class="hdl"><button type="button" class="hkn av" data-ik="ut" data-ja><span>Avslutt</span></button><button type="button" class="hkn pri" data-ik="spill" data-nei><span>Spill videre</span></button></div></div>';document.body.append(o);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&!o.hidden){e.stopImmediatePropagation();o.hidden=true}},true)}
+  o.onclick=e=>{const k=e.target.closest('button');if(e.target!==o&&!k)return;o.hidden=true;if(k&&'ja'in k.dataset)gjor()};o.hidden=false;o.querySelector('[data-nei]').focus()}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const[a,...r]=b.dataset.a.split(':'),v=r.join(':');
   if(a==='why'){why(+v);return}
   if((b.closest('.bar')||a==='logdel')&&Date.now()-at<450)return; // dobbelttrykk skal ikke avsløre neste svar
@@ -18338,7 +18372,7 @@ app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)retu
   if(a==='fbshare'){const t='Tilbakemelding på Forge0-100\n\n'+fbList().map(({b,f})=>`${b.q} (svar ${ansTxt(b)}): ${fbTxt(f)}`).join('\n');
     const done=()=>{b.textContent='Listen er kopiert'};if(navigator.share)navigator.share({text:t}).catch(()=>{});else navigator.clipboard?.writeText(t).then(done,()=>{b.textContent='Kunne ikke kopiere'});return}
   if(a==='order'){ordering=!ordering;render(false);return}ordering=false;
-  if(a==='quit'){if(Date.now()-quitAt>3000){quitAt=Date.now();b.textContent='Trykk igjen for å avslutte';return}quitAt=0;const d=shown();log(d.length===S.qs.length,d);S.phase='setup'}
+  if(a==='quit'&&!b.dataset.ja){sikkerSlutt(()=>{b.dataset.ja=1;b.isConnected?b.click():app.querySelector('[data-a=quit]')?.click()});return}if(a==='quit'){const d=shown();log(d.length===S.qs.length,d);S.phase='setup'}
   if(a==='tv'){location.href='live/';return}
   if(a==='menu'){S.mback=S.phase;S.phase='menu'}if(a==='menuback'){S.phase=S.mback||'setup';if(S.dirty&&S.phase!=='setup')retune();S.dirty=0}
   if(a==='log'){S.back=S.phase;S.phase='log'}if(a==='logback')S.phase=S.back==='result'&&S.qs.length?'result':'setup';
@@ -18468,7 +18502,7 @@ function show(v){
   window.forgeHelp?.first(v);
 }
 // views crossfade into each other (Bjørn 2026-12-16): the browser's view transition, timed by --motion-slow in CSS
-function fade(v){if(document.startViewTransition&&document.body.dataset.view!=v)document.startViewTransition(()=>show(v));else show(v)}
+function fade(v){if(document.startViewTransition&&document.body.dataset.view!=v)document.startViewTransition(()=>show(v)).ready.catch(()=>{});else show(v)}
 function go(v){
   if(v=='hub'){if(inApp){history.back();return}history.replaceState(null,'',location.pathname+location.search);fade('hub');return}
   inApp=true;location.hash=HASH[v];
