@@ -62,7 +62,7 @@ const Feedback = (() => {
   document.addEventListener('click', e => { const b = e.target.closest?.('[data-fb]'); if (!b) return; e.stopPropagation(); e.preventDefault(); apne(b.dataset.fb || sideNavn(), b.closest('#m')) }, true);
 
   document.head.insertAdjacentHTML('beforeend', `<style>${paa ? '' : '[data-fb]{display:none!important}'}
-button.gfb-k.gfb-k{min-height:44px;padding:0 8px;border:0;background:none;color:inherit;font:500 16px/1.2 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}.nede .gfb-r{display:flex;justify-content:center;gap:4px 20px}.gfb-r>*{flex:0 1 auto;width:auto;margin:0;font-size:16px;min-height:44px!important}p.gfb-m{margin:10px 0 0;text-align:center}
+button.gfb-k.gfb-k{min-height:44px;padding:0 8px;border:0;background:none;color:inherit;font:500 16px/1.2 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}.nede .gfb-r{display:flex;justify-content:center;gap:4px 20px}.gfb-r>*{flex:0 1 auto;width:auto;margin:0;font-size:16px;min-height:44px!important}.nede .gfb-r>.hkn{flex:1 1 0;min-height:48px!important}.nede .gfb-r:has(.hkn){align-items:center;gap:8px}.gfb-r>.gfb-k{white-space:nowrap}p.gfb-m{margin:10px 0 0;text-align:center}
 #gfb{box-sizing:border-box;width:27em;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:20px;border:0;border-radius:18px;background:var(--panel);color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif;text-align:left}#gfb::backdrop{background:#000b}
 #gfb h2{margin:0 0 14px;font:900 25px/1.15 Outfit,system-ui,sans-serif;letter-spacing:0;color:var(--ink);overflow-wrap:anywhere}#gfb p{margin:12px 0 0;color:var(--mute);font-size:14px;line-height:1.4;text-align:left}#gfb p[role=status]{color:var(--ink);font-size:16px}#gfb p.gfb-f{color:#ff9c8f}#gfb a{color:var(--ember)}
 #gfb label{display:block;margin:14px 0 6px;color:var(--ink);font-size:15px;font-weight:500}#gfb textarea,#gfb input{box-sizing:border-box;display:block;width:100%;height:auto;min-height:48px;margin:0;padding:11px 12px;border:1px solid #666;border-radius:12px;background:#0f0f0f;color:var(--ink);font:500 16px/1.4 Inter,system-ui,sans-serif;text-align:left;resize:none;user-select:text;-webkit-user-select:text}
@@ -76,9 +76,9 @@ button.gfb-k.gfb-k{min-height:44px;padding:0 8px;border:0;background:none;color:
     if (TV) {
       const legg = () => {
         if (!M.querySelector('[data-fb]')) {
-          const ut = M.querySelector('.nede>.link:is([data-x=ut],[data-x=hjem])'), sl = M.querySelector('.slutt-rad');
+          const ut = M.querySelector('.nede>:is(.link,.hkn):is([data-x=ut],[data-x=hjem])'), bunn = M.querySelector('.nede.bunn');
           if (ut) { const r = document.createElement('div'); r.className = 'gfb-r'; ut.replaceWith(r); r.innerHTML = lenke; r.append(ut) }
-          else if (sl) sl.insertAdjacentHTML('afterend', `<p class="gfb-m">${lenke}</p>`);
+          else if (bunn) bunn.insertAdjacentHTML('beforebegin', `<p class="gfb-m">${lenke}</p>`);
         }
         /* Spillet går videre bak skjemaet: lukk det, så ingen går glipp av et spørsmål. Teksten er der neste gang */
         if (D && fraSkjerm === M && !M.querySelector('[data-fb]')) D.close();
