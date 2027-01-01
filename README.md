@@ -192,10 +192,11 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 - Ett minutt uten livstegn tar spilleren av lista. «Forlat spillet» gjør det med en gang. En låst skjerm eller et raskt blikk på en annen app endrer ingenting, og spillet venter uansett bare på mobiler som er i bruk.
 - Spilleren blir liggende i `G.pl` med `vk`, så navn, farge og poeng står. Spørsmål de ikke er med på, regnes som ubesvart. Når mobilen melder seg, er de med igjen av seg selv. Starter et nytt spill imens, blir de med der som andre som kommer sent.
 - Går den som styrer, overtar neste. Den første får styringen tilbake.
+- Den som startet spillet på TV-en, går foran den som kom først (Bjørn 1.1.2027). TV-en kjenner dem igjen når mobilen og nettleseren med TV-siden er logget inn med samme Google-konto: mobilen sender et merke av rom og konto (`kontoMerke`), og `admin()` i `felles.js` flytter dem fremst i køen én gang per rom. Gir de styringen videre, blir det slik. Er en av dem ikke logget inn, styrer den som kom først.
 - Lista på sluttskjermen røres ikke. Har TV-en sovet eller vært uten nett, får mobilene tid til å melde seg først.
 - «Ta ut en spiller» (`taUt`) er noe annet: da er poengene borte, men de kan bli med på nytt.
 
-Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. Testene er `vekk` og `tatt-ut`.
+Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. `styrer()` begynner med `admin()`, `innkomst` kaller `innlogga(p, x)`, og forsiden på TV-en bruker `styrtekst(m, PC)`. Testene er `vekk`, `tatt-ut` og `admin`.
 
 ## Ny versjon midt i kvelden
 
