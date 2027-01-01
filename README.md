@@ -55,6 +55,10 @@ Kategorien Verden ble 26.12.2026 delt i Geografi og Allmennkunnskap (Bjørns øn
 
 Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og `niva.txt` overstyrer enkeltspørsmål. Trekningen i `index.html` (`draw1`) gir hvert spørsmål en vekt = nivå × tommel opp/ned × variasjon.
 
+### Personene: kjent for og bilde
+
+På spørsmål om hvor gammel noen ble eller var, og når noen ble født eller døde, står det sammen med svaret hva personen er kjent for (Bjørns ønske 01.01.2027). Tekstene ligger i `kjentfor.txt`, og byggingen stopper hvis en person i kategorien Kjente personer mangler. TV-en kan også vise et bilde av personen sammen med spørsmålet: legg bildet i `live/personer/<fil>.webp` og linja `navn|fil|fotograf|lisens|adresse` i `personbilder.txt`. Bare bilder som kan brukes i noe som selges, og fotografen vises sammen med svaret. Uten bilde vises spørsmålet som før.
+
 ### Begrunnelsen bak «i»-knappen
 
 Hvert spørsmål har en kort begrunnelse, og mange har en figur. `tools/forge100/forklar.py` lager dem når `bygg.py` kjøres: utregning, naboland, landkoder, breddegrader, atomnumre, alder og prosenter regnes ut. Resten står i `forklaring.txt` (`spørsmål|begrunnelse`), og byggingen stopper hvis et spørsmål mangler begrunnelse eller en begrunnelse ikke har noe spørsmål. Nye byer og steder på kartene legges i `steder.txt`. Kartgrensene (`kart.json`) er laget av `kart.js` fra Natural Earth, som er fritt å bruke.
@@ -70,6 +74,10 @@ Svarene ligger i `rooms/<kode>/p/<uid>` og kan bare leses av TV-en og den som sv
 Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*.jar>`, og åpne `http://localhost:8123/live/tv.html`.
 
 **Skanne TV-koden:** `live/skann.js` åpner kameraet, fra kodesiden og fra forsiden. Leseren i nettleseren brukes der den finnes, og ZXing (`live/qrleser.js` og `.wasm`, hentes når kameraet åpnes) leser ved siden av den. Zoomen slår seg på etter 2,5 sekunder der mobilen har den. QR-koden på TV-en skal ha feilretting `L` og hvit marg (`margin: 5`): færre og større ruter leses på lengre avstand. Gjør den ikke mindre enn 19rem. Test: `skann`.
+
+## Forge0-1000 på TV
+
+Eget spill i menyen, samme motor som Forge0-100 (`s.spill = 'tusen'`). `live/tusen-tv.html` og `live/tusen.html` lages av `live/tv.html` og `live/index.html` med `window.TUSEN`: endre aldri de ferdige filene, men kjør `python3 tools/forge100/bygg.py` når TV- eller mobilsiden til Forge0-100 er endret. `TI` og `MAKSTALL` i `live/felles.js` skalerer skiven, poengene, bonusen og tempoet. Mobilen sender svaret delt på ti, så regelen i databasen (0 til 100) er den samme. Spørsmålene ligger i `tools/forge1000/sporsmal.txt`, og `lag.txt` gir areal, landkoder og avstander som regnes ut. Ingen spørsmål skal trenge «delt på ti» eller lignende for å passe. Test: `tusen`.
 
 ## ForgeQuiz på TV
 
@@ -95,7 +103,7 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 
 `live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det.
 
-Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
+Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Et nytt TV-spill skal ha sin egen lobby og egne spørsmålslåter i `SPILLELISTE`, og navnet på lista som andre felt i `Lyd(…)`, ellers høres det ut som ForgeQuiz. Endringer i miksen gjøres i `live/lyd.js`, så de gjelder alle spillene. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
 
 `tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
 
@@ -142,7 +150,7 @@ Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en
 
 `live/escape-nye.js` har 14 gåter til, og `live/escape3d-nye.js` tegner dem. **En gåtetype brukes i bare ett rom**, så et nytt rom trenger tre nye typer. **Alle skal ha noe eget:** `lag({ n })` får antall spillere, og `fyll` legger til flere sanne spor, så opptil ti spillere får hvert sitt. `ESC.sporhold` deler dem ut, først til dem som ikke har et eget håndtak. `escape-regler` sjekker begge reglene, og `escape-mange` spiller med ti mobiler (`ROM=navn` velger rom).
 
-`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis. `Jevn` og `skala` i `live/felles.js` styrer det, også i ForgeRumble: aldri mer enn full HD, og ett trinn ned når bildet hakker i fem sekunder, også når det er castingen som er treg. Test: `jevn`. Når TV-siden lastes på nytt midt i et rom, settes `G` først når klokka er stilt og alt er klart, for resten av siden går i gang så snart `G` finnes. Test: `omlasting`.
 
 Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-ubaten`, `escape-nattoget`, `escape-museet`, `escape-romstasjon`, `escape-pyramiden`, `escape-urmaker`, `escape-hotellet`, `escape-mange`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
 
@@ -152,7 +160,9 @@ Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøre
 
 ## Google-konto
 
-Innlogging er frivillig og tar vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
+På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen `laast`, og da vises bare innloggingssiden `#port`. `forge.konto.g` er svaret sist (1 eller 0), så den som er inne, kan spille uten nett. Sider der man spiller alene under `live/`, kaller `krevInn()` fra `felles.js`. Låsen ligger i nettleseren: filene på tjeneren er åpne, og det er bare databasen som er beskyttet av regler. Den installerte appen kan ikke bruke Google-innlogging og er åpen. På localhost er låsen av, unntatt når `forge.test.laast` er satt. GitHub Pages og firebaseapp.com sender videre til den riktige adressen.
+
+Innloggingen tar også vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
 
 Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
 
@@ -162,11 +172,12 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 ## Bare for inviterte
 
-`stengt: true` i databasen gjør at bare godkjente kan lagre på Google-konto og lage TV-rom. Reglene håndhever det. Spillfilene er åpne for alle med lenken, og gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
+`stengt: true` i databasen gjør at bare godkjente slipper inn på siden, kan lagre på Google-konto og lage TV-rom. Reglene håndhever lagring og rom. Er den av, holder det å logge inn. Gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
 
 - `eier` = uid-en til den som godkjenner. Settes for hånd i Firebase-konsollen.
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
 - Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
+- `invitasjon/<kode>` = `{t: utløp}`. Eieren lager den fra kontokortet («Inviter med QR-kode»), og den gjelder i et døgn. Den som åpner `/#inviter=<kode>` og logger inn, skriver seg selv inn i `medlem` med koden i `i`, og reglene sjekker at den finnes og ikke er utløpt. «Trekk tilbake» sletter den.
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
 
@@ -183,10 +194,11 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 - Ett minutt uten livstegn tar spilleren av lista. «Forlat spillet» gjør det med en gang. En låst skjerm eller et raskt blikk på en annen app endrer ingenting, og spillet venter uansett bare på mobiler som er i bruk.
 - Spilleren blir liggende i `G.pl` med `vk`, så navn, farge og poeng står. Spørsmål de ikke er med på, regnes som ubesvart. Når mobilen melder seg, er de med igjen av seg selv. Starter et nytt spill imens, blir de med der som andre som kommer sent.
 - Går den som styrer, overtar neste. Den første får styringen tilbake.
+- Den som startet spillet på TV-en, går foran den som kom først (Bjørn 1.1.2027). TV-en kjenner dem igjen når mobilen og nettleseren med TV-siden er logget inn med samme Google-konto: mobilen sender et merke av rom og konto (`kontoMerke`), og `admin()` i `felles.js` flytter dem fremst i køen én gang per rom. Gir de styringen videre, blir det slik. Er en av dem ikke logget inn, styrer den som kom først.
 - Lista på sluttskjermen røres ikke. Har TV-en sovet eller vært uten nett, får mobilene tid til å melde seg først.
 - «Ta ut en spiller» (`taUt`) er noe annet: da er poengene borte, men de kan bli med på nytt.
 
-Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. Testene er `vekk` og `tatt-ut`.
+Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. `styrer()` begynner med `admin()`, `innkomst` kaller `innlogga(p, x)`, og forsiden på TV-en bruker `styrtekst(m, PC)`. Testene er `vekk`, `tatt-ut` og `admin`.
 
 ## Ny versjon midt i kvelden
 

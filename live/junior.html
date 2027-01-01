@@ -26,7 +26,7 @@ button{font:inherit;color:inherit;border:0;border-radius:16px;background:var(--p
 <script src="config.js"></script><script src="felles.js"></script><script src="nytt.js"></script><script src="meny.js"></script><script src="lyd.js"></script><script src="flagg.js"></script><script src="juniorbank.js"></script><script src="juniorvalg.js"></script><script>
 /* ForgeJunior alene på mobilen: tre nivåer etter alder. Ingen klokke og ingen poeng som går ned. Barnet prøver til det blir riktig, og får 3, 2 eller 1 stjerne.
    Hver ferdige runde gir et nytt klistremerke. forgejunior.v1 = valg, viste spørsmål og en påbegynt runde, forgejunior.stj = stjerner per nivå, forgejunior.klistre = klistremerkene. Virker uten nett. */
-'use strict';
+'use strict'; krevInn();
 const $ = s => document.querySelector(s), M = $('#m'), K = 'forgejunior.v1', L = Lyd('forge.live.lyd'), J = JUNIOR, NAVN = { j1: '5–6 år', j2: '7–8 år', j3: '9–10 år' };
 const ST = (k = '') => `<svg class="st ${k}" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.600 7.200.8-5.400 4.800 1.500 7.100L12 17.700l-6.300 3.600 1.500-7.100L1.800 9.400 9 8.600z"/></svg>`;
 const SP = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z"/></svg>';
