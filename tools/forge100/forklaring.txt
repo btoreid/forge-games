@@ -34,9 +34,6 @@ Omtrent hvor mange prosent av tannemaljen er mineraler?|Mineralet er mest hydrok
 Omtrent hvor mange centimeter lang er en nyfødt baby i Norge?|De fleste nyfødte er mellom 47 og 54 centimeter.
 Omtrent hvor mange centimeter er omkretsen på hodet til en nyfødt?|Hodet utgjør rundt en fjerdedel av lengden til en nyfødt, mot en åttendedel hos en voksen.
 Omtrent hvor mange gram proteiner er det i én liter blodplasma?|Normalt er rundt 60 til 80 gram per liter. Mest er det av albumin.
-Omtrent hvor mange ganger slår hjertet i minuttet hos en voksen i hvile?|Normal hvilepuls er 60 til 100. Godt trente kan ligge under 50. 70 slag i minuttet blir rundt 100 000 i døgnet.
-Omtrent hvor mange ganger puster en voksen i minuttet i hvile?|Normalt er 12 til 20 ganger i minuttet. Nyfødte puster mer enn dobbelt så fort.
-Omtrent hvor mange dager er en vanlig menstruasjonssyklus?|28 dager er gjennomsnittet i lærebøkene. Alt mellom 21 og 35 dager regnes som normalt.
 I hvilken svangerskapsuke gjøres den vanlige ultralyden i Norge, omtrent?|Da er fosteret stort nok til at organene kan undersøkes, og termin kan regnes ut.
 Hvor mange uker går det før et foster regnes som fullbårent?|Termin er 40 uker. Fødsel før uke 37 er fullført, regnes som for tidlig.
 Hvor mange aminosyrer er kroppens proteiner bygd av?|Ni av dem er essensielle og må komme fra maten. Resten kan kroppen lage selv.
@@ -98,21 +95,17 @@ Hvor mange kilometer i timen kan en struts løpe, omtrent?|Strutsen er den raske
 Hvor mange kilometer i timen kan en veddeløpshest galoppere, omtrent?|Galopphester holder rundt 70 kilometer i timen over korte distanser. Quarter-hester er målt til over 80.
 Hvor mange kilometer i timen kan en mynde løpe, omtrent?|Mynden når toppfart på noen få steg. Bare geparden er klart raskere av landdyrene.
 Hvor mange kilometer i timen kan en huskatt løpe, omtrent?|Raskere enn Usain Bolt, som hadde en toppfart på rundt 45.
-Hvor mange kilometer i timen kan en flodhest løpe, omtrent?|Anslagene varierer, men flodhesten løper fra de fleste mennesker over korte strekninger.
 Hvor mange kilometer i timen kan en isbjørn løpe, omtrent?|Farten holder den bare en kort stund, for den blir fort overopphetet.
 Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?|Spekkhoggeren er blant de raskeste sjøpattedyrene.
 Omtrent hvor mange centimeter lang er tunga til en sjiraff?|Lengden er 45 til 50 centimeter. Den mørke fargen verner trolig mot solbrenthet.
-Omtrent hvor mange ganger i sekundet slår en kolibri av en vanlig liten art med vingene?|Vanlige arter ligger rundt 50 til 80 slag i sekundet. De største klarer seg med rundt 12.
 Omtrent hvor mange centimeter lang er en lundefugl?|Lundefuglen er litt mindre enn ei due i lengde og veier rundt et halvt kilo.
 Omtrent hvor mange kilo kan en ulvehann i Norge veie?|Hanner veier vanligvis 40 til 55 kilo. Tisper er noe lettere.
-Omtrent hvor mange kilo veier en gaupehann?|Hanner veier vanligvis 17 til 28 kilo. Gaupa er det største kattedyret i Norge.
 Hvor mange tær har en vanlig katt til sammen?|Fem på hver framfot og fire på hver bakfot: 5 + 5 + 4 + 4 = 18.
 Hvor mange tær har en struts på hver fot?|Alle andre fugler har tre eller fire. To tær gir mindre friksjon og høyere fart.
 Hvor mange tær har en hest på hver fot?|Hesten går på én stor tå, og hoven er neglen. Forfedrene hadde flere tær.
 Hvor mange tær har et neshorn på hver fot?|Neshornet hører til de oddetåede hovdyrene, sammen med hest og tapir.
 Hvor mange horn har et hvitt neshorn?|Svart neshorn og sumatraneshorn har også to. Indisk neshorn og javaneshorn har ett.
 Hvor mange pukler har en dromedar?|Dromedaren har én pukkel og kamelen to. Pukkelen er fett, ikke vann.
-Hvor mange arter pingviner regner man vanligvis med at det finnes?|Tallet varierer fra 17 til 20 etter hvordan artene deles. Nesten alle lever sør for ekvator.
 Hvor mange arter bjørn finnes det i verden?|Brunbjørn, isbjørn, amerikansk svartbjørn, kragebjørn, leppebjørn, malaybjørn, brillebjørn og kjempepanda.
 Hvor mange arter flodhest finnes det?|Vanlig flodhest og dvergflodhest.
 Hvor mange arter av neshorn finnes det?|Hvitt og svart neshorn i Afrika, og indisk neshorn, javaneshorn og sumatraneshorn i Asia.
@@ -121,17 +114,12 @@ Hvor mange slangearter lever vilt på det norske fastlandet?|Bare hoggormen er g
 Hvor mange arter hjortedyr lever vilt på det norske fastlandet, når dåhjort ikke regnes med?|Rådyret er minst og elgen størst.
 Hvor mange store rovdyr regner norsk forvaltning med, når kongeørna ikke telles?|De fire kalles ofte «de fire store», og bestandene følges tett av forvaltningen.
 Hvor mange liter melk gir ei norsk ku omtrent per dag?|Ei norsk melkeku gir rundt 8 000 liter i året. Fordelt på rundt 305 melkedager blir det omtrent 26 om dagen.
-Omtrent hvor mange år kan en ara (papegøye) bli i fangenskap?|Store araer kan leve i 50 til 60 år, noen enda lenger.
-Omtrent hvor mange år kan en asiatisk elefant bli?|Den kan bli rundt 60 år. Når de siste jekslene er slitt ned, klarer den ikke å tygge mer.
-Omtrent hvor mange år blir en hest vanligvis?|25 til 30 år er vanlig. Ponnier blir ofte eldre.
-Omtrent hvor mange år blir en innekatt vanligvis?|Innekatter lever lenger enn utekatter fordi de slipper trafikk og slåsskamper.
 Omtrent hvor mange dager lever en arbeiderbie om sommeren?|Sommerbier slites ut på 5 til 6 uker. Bier som klekkes om høsten, kan leve hele vinteren.
 Omtrent hvor mange prosent av dyreartene er virvelløse dyr?|Insektene alene er langt over halvparten av alle kjente dyrearter. Virveldyr er bare rundt 3 prosent.
 Omtrent hvor mange prosent av kostholdet til en panda er bambus?|Pandaen er et rovdyr av slekt, men spiser 12 til 38 kilo bambus om dagen.
 Omtrent hvor mange prosent av en manet er vann?|Resten er mest salter og proteiner. Maneten har verken hjerte, hjerne eller blod.
 Omtrent hvor mange timer i døgnet sover en koala?|Eukalyptus gir lite energi og er tung å fordøye. Derfor hviler koalaen det meste av døgnet.
 Omtrent hvor mange timer i døgnet sover en løve?|Løver sover og hviler 16 til 20 timer i døgnet og jakter mest om natta.
-Omtrent hvor mange timer i døgnet sover en katt?|12 til 16 timer er vanlig, fordelt på mange små økter.
 Omtrent hvor mange timer i døgnet sover en hest?|Den kan døse stående, men må legge seg for å få dyp søvn.
 Omtrent hvor mange meter lang kan en blåhval bli?|Blåhvalen er det største dyret som har levd, så vidt vi vet. Den kan veie over 150 tonn.
 Omtrent hvor mange meter lang kan en spermhval bli?|Hannene blir opptil 18 meter, hunnene rundt 11. Spermhvalen har den største hjernen av alle dyr.
@@ -141,7 +129,7 @@ Omtrent hvor mange prosent fett er det i vanlig Norvegia?|Norvegia har 27 prosen
 Omtrent hvor mange prosent fett er det i vanlig seterrømme?|Seterrømme har 35 prosent fett. Den tåler koking bedre enn lettrømme fordi fettet verner proteinene mot å skille seg.
 Omtrent hvor mange prosent fett er det i matolje?|Ren olje er bare fett, uten vann, protein eller karbohydrater.
 Hvor mange prosent fett får vanlig karbonadedeig høyst ha?|Karbonadedeig er magrere enn kjøttdeig og uten tilsatt vann og salt. Kjøttdeig har opptil 14 prosent.
-Hvor mange prosent fett er det i vanlig kjøttdeig av storfe, omtrent?|Kjøttdeig har mer enn dobbelt så mye fett som karbonadedeig, som har høyst 6 prosent.
+Hvor mange prosent fett er det i vanlig kjøttdeig av storfe, omtrent?|Det er mer enn dobbelt så mye som i karbonadedeig, som har høyst 6 prosent.
 Omtrent hvor mange prosent sukker er det i vanlig Coca-Cola?|10,6 gram per 100 milliliter, avrundet til 11.
 Omtrent hvor mange gram sukker er det i en halvliter Coca-Cola?|10,6 gram per desiliter · 5 desiliter = 53 gram. Det tilsvarer rundt 26 sukkerbiter.
 Omtrent hvor mange gram veier et egg i størrelse M?|Størrelse M er egg fra 53 til 63 gram. 58 er midt i.
@@ -155,19 +143,16 @@ Hva er høyeste alkoholprosent i drikke man lovlig kan selge i Norge?|Alkoholhol
 Hvor mange prosent alkohol har Aperol i Norge?|Oppskriften er på 11 prosent. I noen land selges Aperol med 15.
 Hvor mange prosent alkohol har vanlig portvin, omtrent?|Vinen tilsettes druesprit mens den gjærer. Gjæringen stopper, og både sukker og alkohol blir høyere.
 Hvor mange centiliter er det i en vanlig vinflaske?|75 centiliter er 0,75 liter. Det gir seks glass på 12,5 centiliter.
-Hvor mange centiliter er det i en vanlig brusboks i Norge?|33 centiliter er en tredel av en liter. I USA er standardboksen 35,5 centiliter.
 Hvor mange flasker champagne går det i en Nebukadnesar-flaske?|En Nebukadnesar rommer 15 liter: 20 · 0,75 = 15.
 Hvor mange vanlige vinflasker rommer en Balthazar?|En Balthazar rommer 12 liter: 16 · 0,75 = 12.
 Hvor mange vanlige vinflasker rommer en Jeroboam champagne?|En Jeroboam champagne rommer 3 liter: 4 · 0,75 = 3.
 Hvor mange milliliter er det i en spiseskje?|En spiseskje er 15 milliliter og en teskje er 5. Det går altså tre teskjeer på en spiseskje.
 Hvor mange teskjeer går det i en desiliter?|En desiliter er 100 milliliter og en teskje er 5: 100 / 5 = 20.
 Hvor mange kvikklunsj-striper er det i en vanlig Kvikk Lunsj?|Kvikk Lunsj ble lansert i 1937, og de fire stripene er laget for å brekkes og deles.
-Hvor mange grader celsius anbefales kjernetemperaturen på medium rare biff, omtrent?|Rundt 50 grader er rå, 55 medium rare og 60 medium. Over 70 er kjøttet gjennomstekt.
 Ved hvor mange grader celsius bør væsken til bolledeig med fersk gjær være?|37 grader er fingervarmt. Over rundt 50 grader begynner gjæren å dø.
 Ved hvor mange grader celsius smelter kakaosmør, omtrent?|Smeltepunktet ligger like under kroppstemperaturen, så sjokoladen smelter i munnen og ikke i skapet.
 Ved hvor mange grader pasteuriseres melk vanligvis i 15 sekunder?|72 grader i 15 sekunder dreper sykdomsbakterier uten å koke melka.
 Omtrent hvor mange milligram koffein er det i en liten boks Red Bull på 25 cl?|32 milligram per 100 milliliter: 32 · 2,5 = 80. Det er omtrent som en liten kopp kaffe.
-Omtrent hvor mange milligram koffein er det i en enkel espresso?|En espresso er sterk, men liten. En stor kopp filterkaffe har mer koffein til sammen.
 Omtrent hvor mange milligram koffein er det i en halvliter Coca-Cola?|Rundt 10 milligram per desiliter: 10 · 5 = 50.
 Hvor mange krydder og urter sier KFC at det er i oppskriften?|«11 herbs and spices» har vært slagordet siden 1940-tallet. Oppskriften er hemmelig.
 Hvor mange varianter lover Heinz på etiketten?|Henry Heinz valgte tallet fordi det hørtes bra ut. Selskapet hadde alt over 60 varianter da slagordet kom.
@@ -590,7 +575,7 @@ Hvor mange spillere har et bandylag på isen?|Ti utespillere og keeper: 10 + 1 =
 Hvor mange poeng gir en touchdown i amerikansk fotball, uten ekstrapoeng?|Etterpå kan laget få ett poeng med et spark eller to med et nytt forsøk.
 Hvor mange poeng gir et forsøk (try) i rugby union?|Etterpå kan laget få to poeng til med et spark.
 Hvor mange poeng må man ha for å vinne et vanlig sett i volleyball?|Man må lede med minst to poeng. Et femte og avgjørende sett går til 15.
-Hvor mange poeng må man ha for å vinne et sett i badminton?|Man må lede med to poeng, men ved 29–29 vinner den som tar neste.
+Hvor mange poeng må man ha for å vinne et sett i badminton?|Fra januar 2027 spilles settene til 15 i stedet for 21.
 Hvor mange poeng må man ha for å vinne et sett i bordtennis?|Man må lede med to poeng. Før 2001 gikk settene til 21.
 Hvor mange kjegler er det i bowling?|De står i en trekant med 1, 2, 3 og 4 i radene: 1 + 2 + 3 + 4 = 10.
 Hvor mange kast får man høyst i en bowlingserie?|To kast i ni ruter og tre i den siste: 9 · 2 + 3 = 21.
@@ -737,13 +722,10 @@ Hvor mange centimeter langt er et A2-ark, avrundet?|A2 er 42 · 59,4 centimeter,
 Hvor mange gram per kvadratmeter veier vanlig kopipapir?|Et A4-ark er 1/16 kvadratmeter: 80 / 16 = 5 gram.
 Hvor mange millimeter bredt er et vanlig fotografi i småbildeformat (film)?|Hele filmen er 35 millimeter bred. Selve bildet er 24 · 36 millimeter.
 Hvor mange centimeter bred er en vanlig norsk oppvaskmaskin?|Kjøkkenskap følger samme mål. Smale maskiner er 45.
-Hvor mange centimeter høy er en vanlig norsk kjøkkenbenk, omtrent?|Standarden er 85 til 95 centimeter. Den gamle norske standarden var lavere.
-Hvor mange centimeter bred er en vanlig enkeltseng?|Vanlig mål er 90 · 200 centimeter.
 Hvor mange centimeter bred er en vanlig innerdør i modulmål M9?|M står for desimeter, så M9 er 90 centimeter.
 Hvor mange centimeter er skjermen på en 32-tommers TV målt diagonalt, avrundet?|32 · 2,54 = 81.
 Hvor mange hertz har strømmen i norske stikkontakter?|Strømmen skifter retning 100 ganger i sekundet. I USA er det 60 hertz.
 Hvor mange grader må man vaske på for å drepe støvmidd?|40 grader fjerner det meste av det midden etterlater seg, men dreper den ikke.
-Hvor mange prosent alkohol er det i vanlig hånddesinfeksjon, omtrent?|70 prosent virker bedre enn ren sprit, fordi litt vann hjelper alkoholen inn i bakteriene.
 Hvor mange kilometer i timen er 10 meter i sekundet?|10 · 3,6 = 36.
 Hvor mange kilometer i timen er 20 meter i sekundet?|20 · 3,6 = 72.
 Hvor mange kilometer i timen er 10 knop, avrundet?|En knop er 1,852 kilometer i timen: 10 · 1,852 = 18,5.
@@ -752,7 +734,6 @@ Hvor mange hestekrefter er 50 kilowatt, avrundet?|En hestekraft er 0,7355 kilowa
 Hvor mange kilowatt er 100 hestekrefter, avrundet?|En hestekraft er 0,7355 kilowatt: 100 · 0,7355 = 73,6.
 Hvor mange taster har talltastaturet til høyre på et vanlig PC-tastatur?|Ti tall, komma, fire regnearter, Enter og Num Lock: 10 + 1 + 4 + 1 + 1 = 17.
 Hvor mange F-taster har et vanlig PC-tastatur?|F1 til F12.
-Hvor mange lys er det på den vanligste elektriske adventsstaken?|Den elektriske staken er en svensk oppfinnelse fra 1930-tallet.
 Hvor mange lys er det i en adventskrans?|Ett for hver søndag i advent.
 Hvor mange dager varer juletiden fra første juledag til og med trettende dag jul?|25. desember til 6. januar: 7 + 6 = 13.
 Hvor mange gaver får man til sammen de fem første dagene i sangen «The Twelve Days of Christmas»?|1 + (1 + 2) + (1 + 2 + 3) + (1 + 2 + 3 + 4) + (1 + 2 + 3 + 4 + 5) = 35.
@@ -899,7 +880,7 @@ Hvor mange grader celsius er 100 grader fahrenheit, avrundet?|(100 − 32) / 1,8
 Hvor mange grader fahrenheit er null grader celsius?|0 · 1,8 + 32 = 32. Vann koker ved 212.
 Hvor mange er et snes?|Tre snes er 60, som i det danske «tres».
 Omtrent hvor mange prosent fett er det i vanlig norsk smør?|Norsk smør må ha minst 80 prosent fett. Resten er mest vann.
-Hvor mange prosent alkohol er det i vanlig vodka?|I EU må vodka ha minst 37,5 prosent.
+Hvor mange prosent alkohol er det i vanlig vodka?|Andre vodkaer kan ha mer eller mindre, men i EU må det være minst 37,5 prosent.
 Hvor mange bit er det i en IPv4-adresse?|Adressen er fire tall fra 0 til 255, og hvert tall er 8 bit: 4 · 8 = 32.
 Hvor mange heksadesimale siffer er det i en MAC-adresse?|Adressen er 6 byte, og hver byte skrives med to siffer: 6 · 2 = 12.
 Hvilken nettverksport bruker vanlig HTTP?|HTTP uten kryptering går på port 80. Kryptert HTTPS bruker 443.
