@@ -21,7 +21,7 @@ body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b
     const ny = med && s.ph === 'lobby' && ses(FK) === R, n = SPILL[idAv(s || {})]?.[0], h = !med ? '' : ny && n ? `<i></i><span class="paa"><b>Du er fortsatt tilkoblet</b>Nå spiller dere ${esc(n)}. Ikke skann koden på nytt.</span><span class="av">Kobler til igjen …</span>` : '<i></i><span class="paa">Tilkoblet TV-en</span><span class="av">Kobler til igjen …</span>';
     if (med && !ny) ses(FK, null); if (tk.dataset.h !== h) { tk.dataset.h = h; tk.className = ny && n ? 'ny' : ''; tk.innerHTML = h } tk.hidden = !med; document.body.classList.toggle('tkp', med && !ro);
   }
-  const B = {
+  const B = { SPILL,
     /* Ett sted å koble seg til, uansett hvilket spill TV-en står i */
     lenke: kode => new URL('stue.html#' + kode, location.href).href,
     /* Overskriften ved QR-koden. Er rommet tatt med fra et annet spill, er det bare nye som skal skanne */
@@ -33,6 +33,7 @@ body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b
       const til = s?.spill || ''; if (!s || til === spill || !/^[a-z]{0,12}$/.test(til)) { stripe(s, R); return false } if (borte) return true; borte = true; ses(FK, R);
       lagre(RK, null); lagre(til ? `forge.${til}.rom` : 'forge.live.rom', { R, t: Date.now() }); location.replace(`${til ? til + '.html' : './'}#${R}`); return true;
     },
+    handling: MENY.knapp('Bytt spill', 'bytt', 'data-x="bytt"'),
     navn: id => SPILL[id][0],
     /* Alle spillene, til stua. laast = bare til å se på */
     liste: (laast, valgt = '') => laast ? rader('').replace(/<button /g, '<button disabled ') : rader('', valgt),
@@ -46,6 +47,7 @@ body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b
       d.onclick = e => { const b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b?.dataset.til) return; b.disabled = true; B.til(b.dataset.til).then(ok => { if (!ok) { b.disabled = false; d.querySelector('p').textContent = 'Fikk ikke åpnet spillet. Sjekk nettet og prøv igjen.' } }) };
     },
     get ute() { return borte },
+    tvHandling: MENY.knapp('Bytt spill', 'bytt', 'data-k="spill"'),
     knapp: '<button type="button" data-k="spill">Bytt spill</button>',
     vindu() { d.innerHTML = `<h2>Bytt spill</h2><p>Alle blir med videre.${['lobby', 'end'].includes(G.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(her)}<h3></h3><div><button type="button" data-lukk>Avbryt</button></div>`; if (!d.open) d.showModal() },
     /* Det neste spill trenger: rommet, hvem som styrer, og fargen til hver spiller */

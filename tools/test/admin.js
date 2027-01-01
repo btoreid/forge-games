@@ -18,7 +18,7 @@ await Promise.all([['tv.html',''],['tusen-tv.html','tusen.html'],['quiz-tv.html'
   // følger med når spillet byttes
   await tv.evaluate(()=>{kommando('gi',Object.keys(G.pl).find(u=>G.pl[u].n==='Kari'));kommando('bytt','quiz')});await tv.waitForURL(/quiz-tv/);await B.waitForURL(/quiz\.html/);await tv.waitForFunction(()=>typeof G!=='undefined'&&G&&Object.values(G.pl).some(p=>p.n==='Bjørn'&&p.km));await tv.waitForTimeout(800);krev('valget står når spillet byttes',await sjef(tv)==='Kari')}));
 // kommer midt i et spill, og det som sendes ut, røper ikke merket
-{const tv=await apne('tv.html','gKonto'),K=await med(tv,'','Kari');await K.click('text=Start spillet');await K.waitForSelector('.keys');const B=await med(tv,'','Bjørn','gKonto');await blir(tv,'Bjørn');await B.waitForSelector('#hb:not([hidden])');krev('får styringen midt i et spill',await K.waitForSelector('#hb',{state:'hidden'}).then(()=>true));
+{const tv=await apne('tv.html','gKonto'),K=await med(tv,'','Kari');await K.click('text=Start spillet');await K.waitForSelector('.keys');const B=await med(tv,'','Bjørn','gKonto');await blir(tv,'Bjørn');await B.waitForSelector('#hb:not([hidden])');krev('får styringen midt i et spill',await K.waitForSelector('#hb:has-text("Forlat")').then(()=>true));
 const km=await tv.evaluate(()=>Object.values(G.pl).find(p=>p.km)?.km);krev('merket er ikke kontoen, og går ikke til mobilene',/^[0-9a-f]{32}$/.test(km)&&!(await K.evaluate(()=>JSON.stringify(S))).includes(km))}
 // TV uten innlogging: som før
 {const tv=await apne('tv.html');await med(tv,'','Kari');await med(tv,'','Bjørn','gKonto');await tv.waitForTimeout(800);krev('uten innlogging på TV-en styrer den første',await sjef(tv)==='Kari'&&/Kari styrer spillet fra mobilen/.test(await tv.innerText('#m')))}

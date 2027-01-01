@@ -17,7 +17,7 @@ const SV = { '.sv': 'timestamp' };
 /* Reglene for runden i korte ord, til forsiden på TV-en og mobilene */
 /* Forge0-1000 er de samme sidene med TUSEN satt (tools/forge1000/bygg.py). TI er hvor mye større alt er */
 const TI = window.TUSEN ? 10 : 1, MAKSTALL = 100 * TI;
-const regler = (o, av, k) => [o.n + ' spørsmål', o.t ? o.t + ' sekunder' : 'Uten tid', 'Nivå: ' + NIVAA.find(x => x[0] === o.lvl)[1].toLowerCase(), av.length === k ? 'Ingen kategorier valgt' : av.length ? `${k - av.length} av ${k} kategorier` : 'Alle kategorier', ...(o.bull ? [`Helt riktig gir −${10 * TI} poeng`] : []), ...(o.fart ? ['Tempo teller'] : []), ...(o.hel ? ['Årstall teller hele veien'] : [])];
+const regler = (o, av, k) => [['Spørsmål', o.n], ['Tid', o.t ? o.t + ' sekunder' : 'Ingen grense'], ['Nivå', NIVAA.find(x => x[0] === o.lvl)[1]], ['Kategorier', av.length === k ? 'Ingen valgt' : av.length ? `${k - av.length} av ${k}` : 'Alle'], ...(o.bull ? [['Helt riktig', `${10 * TI} poeng mindre`]] : []), ...(o.fart ? [['Tempo teller', `+${TI} for hver før deg`]] : []), ...(o.hel ? [['Årstall', 'Teller hele veien']] : [])];
 /* Forge0-100 på én linje, for den som aldri har spilt før */
 const IDE = `Alle svar er tall fra 0 til ${MAKSTALL}. Bommer du med ${7 * TI}, får du ${7 * TI} poeng. Lavest sum vinner.`;
 /* Varsel når det er lite igjen av ubrukte spørsmål. ny = antall ubrukte med valgene som er gjort, n = spørsmål i runden */
