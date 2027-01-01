@@ -9,7 +9,7 @@ const ny=async()=>{const c=await b.newContext({viewport:{width:360,height:740},s
 const KONTO=JSON.stringify({u:'u1',e:'a@test.no',b:'',k:'k',r:'r',x:0,g:1});
 
 // hvert navn åpner riktig spill, og alle spillene på forsiden har et navn
-const SPILL=Function('return {'+html.match(/const SPILL=\{([^}]*)\}/)[1]+'}')(),fliser=[...html.matchAll(/class="tile" data-go="(\w+)"[^>]*>/g)].map(m=>[m[1],/data-solo="([^"]+)"/.exec(m[0])?.[1]||/data-live="([^"]+)"/.exec(m[0])?.[1]||m[1]]);
+const SPILL=Function('return {'+html.match(/const ADRNAVN=\{([^}]*)\}/)[1]+'}')(),fliser=[...html.matchAll(/class="tile" data-go="(\w+)"[^>]*>/g)].map(m=>[m[1],/data-solo="([^"]+)"/.exec(m[0])?.[1]||/data-live="([^"]+)"/.exec(m[0])?.[1]||m[1]]);
 krev('alle '+fliser.length+' spillene har en adresse',fliser.every(([,m])=>Object.values(SPILL).includes(m))&&Object.keys(SPILL).length==fliser.length);
 {const p=await ny();for(const n of['blast','smith','codebreaker','0-100']){await p.goto(L+'/?spill='+n+'.forgeas.no');await p.waitForFunction(v=>document.body.dataset.view==v,SPILL[n]);krev(n+' åpner '+SPILL[n],!p.url().includes('spill='))}
 await p.goBack();await p.waitForFunction(()=>document.body.dataset.view=='hub');krev('tilbake går til forsiden',true);

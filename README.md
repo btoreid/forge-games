@@ -192,7 +192,7 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 ## Adresser på forgeas.no
 
-Alt ligger på én adresse, `https://games.forgeas.no/` (Firebase Hosting, samme nettsted som `forge-games-live.web.app`). Framgang og innlogging er knyttet til adressen, så spillene kan ikke ligge på hver sin. `<navn>.forgeas.no` er derfor en omdirigering i Cloudflare til `https://games.forgeas.no/?spill=<navn>.forgeas.no`, og `forgeSpill` i `index.html` åpner spillet, også etter innlogging. Navnet er spillnavnet uten «Forge», med små bokstaver. Et nytt spill trenger en linje i `SPILL`, en DNS-post og navnet sitt i Cloudflare-regelen. Firebase tillater høyst 20 underdomener per domene, så bare `games` er koblet til der.
+Alt ligger på én adresse, `https://games.forgeas.no/` (Firebase Hosting, samme nettsted som `forge-games-live.web.app`). Framgang og innlogging er knyttet til adressen, så spillene kan ikke ligge på hver sin. `<navn>.forgeas.no` er derfor en omdirigering i Cloudflare til `https://games.forgeas.no/?spill=<navn>.forgeas.no`, og `forgeSpill` i `index.html` åpner spillet, også etter innlogging. Navnet er spillnavnet uten «Forge», med små bokstaver. Et nytt spill trenger en linje i `ADRNAVN`, en DNS-post og navnet sitt i Cloudflare-regelen. Firebase tillater høyst 20 underdomener per domene, så bare `games` er koblet til der.
 
 Den gamle adressen virker videre. Flyttingen tas i denne rekkefølgen, for låsen må ligge ute før domenet kobles til:
 
