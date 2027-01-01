@@ -4,6 +4,8 @@ Forge Games: Forgeduko (finn de skjulte amboltene) og Forge Blast (blokkpuslespi
 
 Spill: https://btoreid.github.io/forge-games/ (installerbar web-app, virker offline).
 
+Forge AS, org.nr. 837 386 292, står bak spillene, eier rettighetene til det som er laget her, og er kontakten utad: post@forgeas.no. Bruk aldri en privatperson som ansvarlig, utgiver eller kontakt (Bjørn 01.01.2027). Bilder og kode fra andre har egne lisenser, som står der de er brukt.
+
 ## Oppdatere spillet
 
 Spillene utvikles som én HTML-fil (spill/games/index.html i prosjektet).

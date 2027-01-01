@@ -4,6 +4,7 @@
     python3 tools/flytting/forgeas.py          viser hva som endres
     python3 tools/flytting/forgeas.py --skriv  endrer filene
     … --epost                                  bare kontaktadressen, ikke lenker og personverntekst
+    … --personvern                             bare Forge AS som ansvarlig (personvernteksten og be-om-tilgang), ikke lenker
 
 Den leter i hele repoet, så den tar med nye sider også. Etterpå: ny versjon og linje i tools/nytt.txt, python3 tools/pwa.py --sw, og lim inn varsel.gs på nytt i Apps Script.
 """
@@ -21,6 +22,10 @@ EGNE = {
 }
 # Personvernteksten: (det som byttes, det nye). Settes inn én gang.
 PV = [
+    ('og den som driver siden, får det på e-post', 'og Forge AS får det på e-post'),
+    ('and the person running the site gets them by email', 'and Forge AS gets them by email'),
+    ('Den som driver siden, får den på e-post og er den eneste som kan lese den.', 'Forge AS får den på e-post, og ingen andre kan lese den.'),
+    ('The person running the site gets it by email and is the only one who can read it.', 'Forge AS gets it by email, and no one else can read it.'),
     ('Et privat prosjekt for familie og venner', 'Forge AS, org.nr. 837 386 292'),
     ('A private project for family and friends', 'Forge AS, Norwegian company no. 837 386 292'),
     ('<h2>Kort fortalt</h2>', """<h2>Hvem som er ansvarlig</h2>
@@ -72,7 +77,7 @@ PV = [
 <h2>Children</h2>"""),
 ]
 HER = Path(__file__).resolve().relative_to(R).as_posix()
-skriv, bare_epost, feil = '--skriv' in sys.argv, '--epost' in sys.argv, 0
+skriv, bare_epost, bare_pv, feil = '--skriv' in sys.argv, '--epost' in sys.argv, '--personvern' in sys.argv, 0
 for f in subprocess.check_output(['git', 'ls-files'], cwd=R, text=True).split('\n'):
     if not f or f == HER or Path(f).suffix not in {'.html', '.js', '.md', '.gs', '.py', '.txt'}: continue
     t = gml = (R / f).read_text(encoding='utf8')
@@ -81,7 +86,8 @@ for f in subprocess.check_output(['git', 'ls-files'], cwd=R, text=True).split('\
         for a, b in PV:
             if t.count(a) != 1: print(f'STOPP {f}: fant {t.count(a)} av «{a}»'); feil = 1
             t = t.replace(a, b, 1)
-    for a, *b in [] if bare_epost else EGNE.get(f, []):
+    if not bare_epost and f == 'live/felles.js': t = t.replace('sendes på e-post til den som driver siden.', 'sendes på e-post til Forge AS.')
+    for a, *b in [] if bare_epost or bare_pv else EGNE.get(f, []):
         if b[0] in t: continue  # er byttet fra før
         if t.count(a) != len(b): print(f'STOPP {f}: ventet {len(b)} av «{a}», fant {t.count(a)}'); feil = 1; continue
         for x in b: t = re.sub(r'(?<!tidligere )(?<!formerly )' + re.escape(a), lambda m: x, t, count=1)
