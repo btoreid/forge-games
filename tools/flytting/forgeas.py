@@ -3,6 +3,7 @@
 
     python3 tools/flytting/forgeas.py          viser hva som endres
     python3 tools/flytting/forgeas.py --skriv  endrer filene
+    … --epost                                  bare kontaktadressen, ikke lenker og personverntekst
 
 Den leter i hele repoet, så den tar med nye sider også. Etterpå: ny versjon og linje i tools/nytt.txt, python3 tools/pwa.py --sw, og lim inn varsel.gs på nytt i Apps Script.
 """
@@ -71,16 +72,16 @@ PV = [
 <h2>Children</h2>"""),
 ]
 HER = Path(__file__).resolve().relative_to(R).as_posix()
-skriv, feil = '--skriv' in sys.argv, 0
+skriv, bare_epost, feil = '--skriv' in sys.argv, '--epost' in sys.argv, 0
 for f in subprocess.check_output(['git', 'ls-files'], cwd=R, text=True).split('\n'):
     if not f or f == HER or Path(f).suffix not in {'.html', '.js', '.md', '.gs', '.py', '.txt'}: continue
     t = gml = (R / f).read_text(encoding='utf8')
     for a, b in ALLE: t = t.replace(a, b)
-    if f == 'personvern.html' and 'Hvem som er ansvarlig' not in t:
+    if not bare_epost and f == 'personvern.html' and 'Hvem som er ansvarlig' not in t:
         for a, b in PV:
             if t.count(a) != 1: print(f'STOPP {f}: fant {t.count(a)} av «{a}»'); feil = 1
             t = t.replace(a, b, 1)
-    for a, *b in EGNE.get(f, []):
+    for a, *b in [] if bare_epost else EGNE.get(f, []):
         if b[0] in t: continue  # er byttet fra før
         if t.count(a) != len(b): print(f'STOPP {f}: ventet {len(b)} av «{a}», fant {t.count(a)}'); feil = 1; continue
         for x in b: t = re.sub(r'(?<!tidligere )(?<!formerly )' + re.escape(a), lambda m: x, t, count=1)
