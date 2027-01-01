@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.199|TV-spillene: trykk på navnet ditt øverst på mobilen for å bytte det, også midt i spillet. Poengene følger med.
 1.198|Starter du et TV-spill, får du styringen når du blir med på mobilen, også om andre kom først. Bruk samme Google-konto begge steder.
 1.197|Resten av svarene i Forge0-1000 er gått gjennom, og fem er rettet eller tatt ut.
 1.196|ForgeEscape hakker ikke lenger på TV-en etter at siden har hentet en ny versjon.
