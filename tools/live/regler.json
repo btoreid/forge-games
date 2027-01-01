@@ -79,6 +79,37 @@
         }
       }
     },
+    "feedback": {
+      ".read": "auth != null && root.child('eier').val() === auth.uid",
+      "$id": {
+        ".write": "auth != null && (newData.exists() ? (!data.exists() || data.child('x').val() === newData.child('x').val()) : root.child('eier').val() === auth.uid)",
+        ".validate": "$id.matches(/^[a-z0-9]{20}$/) && newData.hasChildren(['s', 'x', 't'])",
+        "s": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
+        },
+        "x": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 2000"
+        },
+        "n": {
+          ".validate": "newData.isString() && newData.val().length <= 30"
+        },
+        "k": {
+          ".validate": "newData.isString() && newData.val().matches(/^(feil|forslag|ros)$/)"
+        },
+        "v": {
+          ".validate": "newData.isString() && newData.val().length <= 12"
+        },
+        "d": {
+          ".validate": "newData.isString() && newData.val().length <= 80"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
     "lagring": {
       "$u": {
         ".read": "auth != null && auth.uid === $u && auth.token.firebase.sign_in_provider === 'google.com'",

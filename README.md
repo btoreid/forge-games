@@ -37,11 +37,23 @@ Tester: `hjem`, `enspiller`, `dag`, `kopi` og `forside`.
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
 
+**Handlinger** (avslutt, bytt spill, hopp over, gi styringen, ny runde) er store knapper med ikon, og synes uten å rulle. Mobil: `MENY.handlinger` øverst i menyen og `MENY.bunn` nederst, med Avslutt ved siden av den gule. TV: `MENY.pause` midt på skjermen og `MENY.handlinger` øverst i `#inn`. Enspillerspill: skriv knappene i en vanlig `<div class="row">` på innstillingskortet, så flytter `index.html` dem øverst, gir dem ikon og legger til «Avslutt spillet». De som ikke styrer, har «Forlat» øverst til høyre under spillet. **Regler** som bare skal leses, er en liste (`MENY.regler`), aldri bokser. Alt vises på `live/deler.html`. Tester: `handling` og `deler`.
+
 **Ferdig** lukker innstillingene og er ikke et menyvalg. Knappen er gul, i full bredde, i en egen bunnlinje som blir stående mens resten ruller, og ingen andre knapper står i den linja. TV: `${MENY.ferdig}` sist i `#inn`. Mobil: `<div class="nede ferdig">`. Enspillerspill: `<div class="row ferdig">` sist i `.card`. Test: `ferdig`.
 
 `live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeIQ, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
 **Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
+
+## Gi feedback
+
+`live/feedback.js` er knappen, skjemaet og sendingen i alle spillene (Bjørn 1.1.2027). Knappen er en stille lenke, aldri en handlingsknapp, og merker feedbacken med spillet.
+
+- **Enspillerspill i `index.html`:** kommer av seg selv nederst på innstillingskortet når det har `data-hjelp` (eller står i `KORT` eller `SPILL`). Forsiden har den generelle.
+- **Mobilsidene til TV-spillene:** fila setter knappen inn selv i `#m`, ved siden av «Forlat spillet» (`data-x="ut"` eller `"hjem"` rett under `.nede`) og nederst i menyen, over bunnlinja fra `MENY.bunn`. Endres de, må `legg` i fila følge med. Starter et spørsmål mens noen skriver, lukkes skjemaet og teksten blir tatt vare på.
+- **Andre sider i `live/`:** last `feedback.js` etter `nytt.js`, og sett inn `${Feedback.lenke}`.
+
+Den lagres i `feedback/<id>` og kan bare leses av eieren, på `/#feedback` eller fra kontokortet. `tools/live/varsel.gs` sender e-post og sletter det som er eldre enn ett år. Det som ikke går å sende, ligger i `forge.fb.ko` på enheten og prøves igjen neste gang. Knappen vises ikke i den installerte appen, som ikke har nett. Tester: `feedback` og `feedback-tv`. Kjør `feedback-tv` når mobilsidene eller `live/meny.js` endres.
 
 ## Ett riktig svar
 
@@ -189,9 +201,16 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 - Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
 - `invitasjon/<kode>` = `{t: utløp}`. Eieren lager den fra kontokortet («Inviter med QR-kode»), og den gjelder i et døgn. Den som åpner `/#inviter=<kode>` og logger inn, skriver seg selv inn i `medlem` med koden i `i`, og reglene sjekker at den finnes og ikke er utløpt. «Trekk tilbake» sletter den.
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
-- `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
+- `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør, og når noen sender feedback. Oppsettet står øverst i filen.
 
-Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder nettsiden. Test: `tilgang`.
+**Databasereglene** (`tools/live/regler.json`) legges ut av seg selv fra hovedgrenen, rett før nettsiden. Endre dem aldri i Firebase-konsollen.
+
+- Først kjører `regler`-testen (`tools/test/regler.js`), også på PR-er som endrer reglene. Den prøver hvem som får lese og skrive hver gren. En ny gren må inn i testen, ellers stopper utleggingen.
+- Så sammenligner `tools/live/regler.js` med det som er live. Har det som er live aldri stått i historikken, er det endret for hånd. Da stopper alt, og ingenting skrus tilbake: legg endringen inn i `regler.json` først.
+- Stopper noe av dette, legges heller ikke nettsiden ut, så spill og regler alltid passer sammen.
+- Tilgangen er kontoen `github-regler`, satt opp med `tools/live/regler-tilgang.sh`. Den kan lese og endre databasen, og bare hovedgrenen i dette repoet kan bruke den.
+
+Test av sidene rundt: `tilgang`.
 
 ## Tester
 

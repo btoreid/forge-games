@@ -6,7 +6,26 @@ const MENY = (() => {
   const navn = (t, s) => `<span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span>`;
   const valg = (k, v, l, on) => `<button type="button" aria-pressed="${!!on}" data-o="${esc(k + ':' + v)}">${esc(l)}</button>`;
   const fold = (id, t, verdi, html) => `<details data-fold="${id}"${apne.has(id) ? ' open' : ''}><summary class="mrad"><span>${esc(t)}</span><b>${esc(verdi)}</b></summary>${html}</details>`;
+  const knapp = (t, ikon, a, c = '') => `<button type="button" class="hkn${c ? ' ' + c : ''}" data-ik="${ikon}" ${a}><span>${esc(t)}</span></button>`;
   return {
+    /* Handlinger: noe som skjer med en gang. Store knapper med ikon, øverst i menyen eller i bunnlinja, aldri nederst i det som ruller.
+       ikon = et av navnene under data-ik i meny.css, a = attributtet som sier hva knappen gjør. Tomme elementer i lista hoppes over */
+    knapp, handlinger: l => `<div class="hdl" role="group" aria-label="Handlinger">${l.filter(Boolean).join('')}</div>`,
+    /* Bunnlinja i menyen på mobilen: Avslutt og den gule knappen side om side */
+    bunn: (t, a) => `<div class="nede bunn">${knapp('Avslutt', 'ut', 'data-k="slutt" aria-label="Avslutt spillet"', 'av')}<button type="button" class="go" ${a}>${t}</button></div>`,
+    /* Reglene og innstillingene som gjelder, der ingen kan trykke: en liste med navn til venstre og verdi til høyre, aldri bokser. l = [[navn, verdi], …] */
+    regler: l => `<dl class="rgl${l.length > 4 ? ' mange' : ''}">${l.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,
+    /* Spillerne i innstillingene på TV-en: én rad per navn, med det man kan gjøre til høyre. l = [{ u, n, farge, mer }], mer = egne knapper for spillet. Tekstene må stå i html-trygg form i mer */
+    spillere: (l, sjef) => l.length ? `<h3>Spillere</h3>${l.map(p => `<div class="mrad sp1"><i class="dot" style="background:${p.farge}"></i><span>${esc(p.n)}</span>${p.mer || ''}${l.length > 1 ? `<button type="button" data-gi="${esc(p.u)}" aria-pressed="${p.u === sjef}" aria-label="${p.u === sjef ? esc(p.n) + ' styrer fra mobilen' : 'La ' + esc(p.n) + ' styre'}">${p.u === sjef ? 'Styrer' : 'La styre'}</button>` : ''}<button type="button" data-kast="${esc(p.u)}" aria-label="Ta ut ${esc(p.n)}">Ta ut</button></div>`).join('')}` : '',
+    forlatKnapp: knapp('Forlat spillet', 'ut', 'data-x="ut"', 'av bred'),
+    /* TV-en: knappene under «Pause», og de to øverst i innstillingene. Trykkene går til samme sted som knappene øverst */
+    pause(l) { const p = document.getElementById('pau'), h = `<span>Pause</span>${MENY.handlinger(l)}`; if (p.dataset.h !== h) { p.innerHTML = h; p.dataset.h = h } p.onclick = e => { if (e.target.closest('button')) document.getElementById('kn').onclick(e) } },
+    avsluttKnapp: knapp('Avslutt spillet', 'ut', 'data-slutt', 'av'),
+    full: () => `<button type="button" data-k="full" data-ik="full" aria-label="${document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm'}" title="${document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm'}"></button>`,
+    /* Spørsmålet før et spill avsluttes, likt overalt. igang = () => om spillet fortsatt går */
+    avslutt: (igang, gjor) => MENY.sikker({ t: 'Avslutte spillet?', p: () => 'Stillingen så langt blir resultatet.', ja: 'Avslutt', nei: 'Spill videre', gjelder: igang, gjor }),
+    avsluttTv: () => MENY.avslutt(() => !['lobby', 'end'].includes(G.ph), () => { document.getElementById('inn').close(); kommando('slutt') }),
+    forlat: (igang, gjor) => MENY.sikker({ t: 'Forlate spillet?', p: () => 'De andre spiller videre. Du kan bli med igjen med samme kode.', ja: 'Forlat', nei: 'Bli', gjelder: igang, gjor }),
     /* Ett av noen få valg. l = [[verdi, tekst], …] eller bare verdier */
     seg: (t, k, l, naa) => `<div class="mrad">${navn(t)}<div class="seg" role="group" aria-label="${esc(t)}">${l.map(x => Array.isArray(x) ? x : [x, x]).map(([v, n]) => valg(k, v, n, v === naa)).join('')}</div></div>`,
     /* Av eller på. a = attributtet som sier hva knappen gjør */
