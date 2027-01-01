@@ -197,7 +197,7 @@ function innkomst(d) {
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
-function styrer() { const l = folk().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
+function styrer() { admin(); const l = folk().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
 
 /* ---- Skjermen ---- */
 const boks = p => `<i class="bo${p.bot ? ' bot' : ''}" style="background:${farge(p)}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
@@ -242,7 +242,7 @@ function vis() { knapper(); const spill = G.ph === 'aim' || G.ph === 'run'; LYD.
   $('#pau').hidden = !G.pause; $('#hh').innerHTML = `Kode <b>${G.code}</b>`; hode(); tegn.ny = true; const T = tavle(); if (G.ph === 'end') loggfor();
   if (G.ph === 'lobby') {
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], o = G.opt; M.className = 'lob';
-    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div class="tx${folk().length > 4 ? ' mange' : ''}"><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(KORT())}</b> og skriv</p><div class="kode">${G.code}</div><p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl"><span>${o.n} runder</span><span>${o.t} sekunder per støt</span><span>${o.bot ? 'Datasmeder fyller opp til ' + o.bot : 'Ingen datasmeder'}</span></div>${folk().length > 4 ? '<div class="navn" id="lnv"></div>' : `<div class="fl">${folk().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`}</div>
+    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div class="tx${folk().length > 4 ? ' mange' : ''}"><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(KORT())}</b> og skriv</p><div class="kode">${G.code}</div><p>${styrtekst(m, PC)}</p><div class="rgl"><span>${o.n} runder</span><span>${o.t} sekunder per støt</span><span>${o.bot ? 'Datasmeder fyller opp til ' + o.bot : 'Ingen datasmeder'}</span></div>${folk().length > 4 ? '<div class="navn" id="lnv"></div>' : `<div class="fl">${folk().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`}</div>
 <div class="hv">Alle sikter i hemmelighet, og så støter alle <b>samtidig</b>. Dytt de andre ut i smelta.<br><b>+2</b> for hver du dytter ut, <b>+1</b> per gullklump, <b>+5</b> til den som står igjen.</div>`;
     Navn.lobby($('#lnv'), folk().sort((a, b) => a.nr - b.nr).map(p => ({ b: boks(p), n: p.n })));
   } else if (G.ph === 'aim' || G.ph === 'run') {
