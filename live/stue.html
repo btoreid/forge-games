@@ -61,10 +61,10 @@ $('#hb').onclick = () => { pane = ''; tegn() };
 const andre = () => Object.entries(S.pl).filter(([u]) => u !== me).sort((a, b) => a[1].n.localeCompare(b[1].n, 'nb')).map(([u, p]) => [u, p.n, COL[p.c % COL.length]]);
 const FRA = '<button class="link" data-x="ut">Koble fra TV-en</button>';
 function tegn() {
-  const p = jeg(), rull = M.scrollTop; if (!p || M.querySelector('.go')?.dataset.venter) return; $('#hv').textContent = p.n; $('#hb').hidden = !pane; $('#hb').textContent = 'Avbryt';
+  const p = jeg(), rull = M.scrollTop; if (!p || M.querySelector('.go')?.dataset.venter) return; Inngang.navnet(p.n); $('#hb').hidden = !pane; $('#hb').textContent = 'Avbryt';
   if (pane === 'styr') { if (!S.pl[ny0]) ny0 = ''; M.innerHTML = MENY.styr(andre(), ny0) }
   else if (sjef()) M.innerHTML = `<h1>Velg spill</h1><p class="mute">${andre().length ? `${andre().length + 1} er tilkoblet. Alle blir med videre.` : 'Du er den eneste som er tilkoblet så langt.'}</p>${Bytt.liste(false, by0)}${andre().length ? MENY.lenke('La en annen styre', '', 'data-x="styr"') : ''}<div class="nede"><button class="go" ${by0 ? `data-bytt="${by0}"` : 'disabled'}>${by0 ? 'Åpne ' + Bytt.navn(by0) : 'Velg et spill'}</button>${FRA}</div>`;
-  else M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1><p>${esc(S.pl[S.master]?.n || 'Den som styrer')} velger spill. Det kommer opp her av seg selv.</p><p class="mute">${Object.keys(S.pl).length} er tilkoblet så langt.</p></div><div class="nede">${FRA}</div>`;
+  else M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1>${Inngang.byttknapp}<p>${esc(S.pl[S.master]?.n || 'Den som styrer')} velger spill. Det kommer opp her av seg selv.</p><p class="mute">${Object.keys(S.pl).length} er tilkoblet så langt.</p></div><div class="nede">${FRA}</div>`;
   M.scrollTop = rull;
 }
 M.addEventListener('click', e => {
@@ -76,5 +76,6 @@ M.addEventListener('click', e => {
 Oppdater.mobil(() => R && medlem ? S : null, () => !pane);
 /* Er mobilen alt koblet til et rom, går den rett inn igjen, også når noen skanner koden på nytt */
 const rom = ROM.filter(k => { const r = les(k, null); return r && (!minKode() || r.R === minKode()) }).sort((a, b) => les(b).t - les(a).t)[0];
+Inngang.navnebytte({ N, NK, naa: () => R && S && jeg() ? { rom: R, me, pl: S.pl } : null, beskjed });
 if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillene er ikke satt opp.</p></div>'; else Inngang.start(N, location.search === '?ny' ? RK : rom || RK, les(NK, ''), hjem, blimed);
 </script></body></html>
