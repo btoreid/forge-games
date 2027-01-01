@@ -15,7 +15,7 @@ ALLE = [(E_GML, E_NY)]
 EGNE = {
     'index.html': [('const NY_ADRESSE=false', 'const NY_ADRESSE=true')],
     'personvern.html': [(GML, f'{NY} (tidligere {GML})', f'{NY} (formerly {GML})')],
-    'tools/live/varsel.gs': [(f'https://{GML}/#tilgang', f'https://{NY}/#tilgang')],
+    'tools/live/varsel.gs': [(f"ADR = 'https://{GML}/'", f"ADR = 'https://{NY}/'")],
     'README.md': [('Spill: https://btoreid.github.io/forge-games/', f'Spill: https://{NY}/')],
 }
 HER = Path(__file__).resolve().relative_to(R).as_posix()

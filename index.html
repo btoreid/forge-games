@@ -80,7 +80,7 @@ try{leggInn()}catch(e){}
    Den installerte appen kan ikke logge inn med Google og er åpen. Det samme er localhost, unntatt når testen ber om lås. Husk laast() i live/felles.js. */
 const VEV=/\.web\.app$|(^|\.)forgeas\.no$/.test(location.hostname)||location.hostname=='localhost'&&!!localStorage.getItem('forge.test.laast');
 const inne=a=>!!a&&!!(a.g??les(K.base,null)?.u==a.u);
-if(VEV&&!inne(les('forge.konto',null))){document.documentElement.classList.add('laast');if(location.hash&&!/^#(tilgang$|inviter=)/.test(location.hash))history.replaceState(null,'',location.pathname)}
+if(VEV&&!inne(les('forge.konto',null))){document.documentElement.classList.add('laast');if(location.hash&&!/^#(tilgang$|feedback$|inviter=)/.test(location.hash))history.replaceState(null,'',location.pathname)}
 return{VEV,inne,K,les,med,samle,hash,lagBase,lik,flett};
 })();
 </script>
@@ -947,6 +947,7 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 /* Hjelp er ikke et valg og ikke en handling i runden: stille lenke med ikon */
 .hjknapp{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;font-weight:500}
 .hjknapp::before{content:"?";flex:none;box-sizing:border-box;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font:700 13px/19px Inter,system-ui,sans-serif;text-align:center}
+.fbknapp::before{content:"";border:0;border-radius:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-5 4v-4H4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-5 4v-4H4z'/%3E%3C/svg%3E") center/contain no-repeat}
 .ov .card{max-height:100%;overflow:auto}
 .ov .card .set+.hjknapp{margin-top:4px}
 /* Knappen som lukker innstillingene: egen bunnlinje som blir stående når kortet ruller, aldri på rad med valgene */
@@ -977,7 +978,7 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 #hub .skjul{display:none}
 #hub .ver{align-self:auto;flex:none;min-height:44px;margin:-22px 0 -20px;padding:0;border:0;background:transparent;color:var(--ember);font:500 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;opacity:1}
 #nyttListe section{display:flex;flex-wrap:wrap;padding:10px 0 10px 56px;border-bottom:1px solid #2b2b2a;text-align:left}#nyttListe h3{width:56px;margin:0 0 0 -56px;color:var(--ember);font:700 15px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}#nyttListe p{flex:1 0 100%;margin:0;font-size:15px;line-height:1.4}#nyttListe h3+p{flex:1 1 0}#nyttListe p+p{margin-top:4px}
-#hub .omknapp{flex:none;width:auto;min-height:44px;margin-top:-14px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#hub .omrad{flex:none;display:flex;justify-content:center;margin-top:-14px}#hub .omknapp{flex:none;width:auto;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 #hub .kontolinje{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:none;min-height:44px;margin:-16px 0 -14px;padding:0;border:0;background:transparent;color:var(--ink);font:500 14px/1.2 Inter,system-ui,sans-serif}
 #hub .kontolinje[hidden]{display:none}
 .kontolinje svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ember);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1008,7 +1009,8 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .om .slett{min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 #kontoInvitRad{margin-top:10px}#kontoInvitRad:has([hidden]){display:none}#kontoInvit[hidden]{display:none}
 #invitQr{width:min(100%,36vh,280px);aspect-ratio:1;margin:14px auto;border-radius:12px;background:#fff;overflow:hidden}#invitQr:empty{background:#0F0F0F}#invitQr svg{display:block;width:100%;height:100%}
-.om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}.om #tilListe h3{margin:18px 0 4px;font-size:15px;text-align:left}
+.om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}.fbkr{padding:12px 0;border-bottom:1px solid #333;text-align:left}.fbkr div{display:flex;align-items:center;justify-content:space-between;gap:12px}.om .fbkr p{margin:0 0 6px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}.fbkr small{color:var(--mute);font-size:13px}.om .fbkr button{flex:none;width:auto;min-height:44px;padding:0 4px;border:0;background:none;color:#ff9c8f;font-size:14px}
+.om #tilListe h3{margin:18px 0 4px;font-size:15px;text-align:left}
 .om .slett.sikker{color:var(--bad)}
 .om p{line-height:1.45}.om a{color:var(--ember)}
 .om .lagres,#port .lagres{margin:16px 0;text-align:left;font-size:14px;color:#CFCFC8}.om .lagres h3,#port .lagres h3{margin:0 0 6px}.lagres ul{margin:0 0 8px;padding-left:18px;line-height:1.4}.lagres li{margin:4px 0}.lagres li::marker{color:var(--ember)}.om .lagres p{margin:0;font-size:14px}
@@ -1852,7 +1854,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 #nhWhy .tid li{position:relative;display:flex;gap:12px;padding:5px 0}#nhWhy .tid b{flex:none;white-space:nowrap}#nhWhy .tid li::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#8a8a86}#nhWhy .tid .on{color:#F9A800;font-weight:700}#nhWhy .tid .on::before{background:#F9A800;box-shadow:0 0 0 3px #1c1c1c}
 #nh .nhapp button:focus-visible,#nh .nhapp input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
-<script src="live/config.js" defer></script><script src="live/nytt.js" defer></script>
+<script src="live/config.js" defer></script><script src="live/nytt.js" defer></script><script src="live/feedback.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1878,7 +1880,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.203 · 01.01.2027 14:28</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.204 · 01.01.2027 14:44</button>
   <button type="button" class="kontolinje" id="nyAdrBtn" hidden><span>Ny adresse: <u>games.forgeas.no</u>. Trykk for å flytte.</span></button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
@@ -1974,36 +1976,36 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.198" data-kat="quiz" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.204" data-kat="quiz" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
-    <button type="button" class="tile" data-go="tusen" data-v="1.203" data-live="live/tusen.html">
+    <button type="button" class="tile" data-go="tusen" data-v="1.204" data-live="live/tusen.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#F9A800"/><g stroke="#111" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 66L27 32 53 60z" fill="#111"/><circle cx="50" cy="63" r="6" fill="#111"/></svg></span>
       <span><h2>Forge<b>0-1000</b></h2><p>Gjett et tall fra 0 til 1000. Nærmest vinner.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.203" data-kat="quiz" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.204" data-kat="quiz" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="iqtest" data-v="1.203" data-live="live/iqtest.html">
+    <button type="button" class="tile" data-go="iqtest" data-v="1.204" data-live="live/iqtest.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><defs><linearGradient id="iqg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#454a51"/><stop offset="1" stop-color="#24272b"/></linearGradient><linearGradient id="iqo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc64a"/><stop offset="1" stop-color="#ee8f00"/></linearGradient><linearGradient id="iqb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fc0ff"/><stop offset="1" stop-color="#1f6fe0"/></linearGradient></defs><rect x="15" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="52" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M58 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="15" y="41" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 42.2h21" stroke="#6b727b" stroke-width="1"/><circle cx="31.500" cy="21" r="10.500" fill="url(#iqo)"/><path d="M68.500 9.500l12 21h-24z" fill="url(#iqb)"/><rect x="21.500" y="47.500" width="20" height="20" rx="2" fill="url(#iqb)"/><rect x="53" y="42" width="31" height="31" rx="6" fill="none" stroke="#F9A800" stroke-width="2" stroke-dasharray="5 3.500"/><path d="M63.500 53.500c0-7 11-7 11-.500 0 4.500-5.500 4.500-5.500 9" fill="none" stroke="#F9A800" stroke-width="4.200" stroke-linecap="round"/><circle cx="69" cy="68" r="2.700" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>IQ</b></h2><p>Mønster, hukommelse og lurespørsmål. Hvem er skarpest?</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="junior" data-v="1.198" data-barn data-kat="quiz" data-live="live/quiz.html?junior" data-solo="live/junior.html">
+    <button type="button" class="tile" data-go="junior" data-v="1.204" data-barn data-kat="quiz" data-live="live/quiz.html?junior" data-solo="live/junior.html">
       <span class="pic nhpic jrpic"><img src="icons/junior.webp" alt="" width="200" height="156"></span>
       <span><h2>Forge<b>Junior</b></h2><p>Quiz for barn fra 5 til 10 år, med bilder og opplesing.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.203" data-kat="action" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
+    <button type="button" class="tile" data-go="rumble" data-v="1.204" data-kat="action" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="escape" data-v="1.203" data-live="live/escape.html">
+    <button type="button" class="tile" data-go="escape" data-v="1.204" data-live="live/escape.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect width="100" height="78" rx="6" fill="#1b1512"/><path d="M0 12h100M0 26h100M0 40h100M0 54h100M14 0v12M50 0v12M86 0v12M4 12v14M96 12v14M14 26v14M86 26v14M4 40v14M96 40v14" stroke="#33271f" stroke-width="1.6"/><path d="M22 78V9h56v69z" fill="#4a4039"/><path d="M50 14h23v64H50z" fill="#ffdf9a"/><path d="M50 78l8-26 5 0 10 26z" fill="#fff3cf"/><path d="M27 14h23v64H27z" fill="#8a4b22"/><path d="M50 14l13 6v64l-13-6z" fill="#6b3817"/><path d="M34 14v64M42 14v64" stroke="#5e3114" stroke-width="1.2"/><path d="M27 22h23v5H27zM27 65h23v5H27z" fill="#26221f"/><rect x="29" y="35" width="42" height="20" rx="3.5" fill="#F9A800" stroke="#111" stroke-width="1.6"/><g fill="#f5f5f2" stroke="#111" stroke-width="1"><rect x="32.500" y="38.500" width="8" height="13" rx="1.6"/><rect x="41.700" y="38.500" width="8" height="13" rx="1.6"/><rect x="50.900" y="38.500" width="8" height="13" rx="1.6"/><rect x="60.100" y="38.500" width="8" height="13" rx="1.6"/></g><g fill="#111" font-family="Outfit,sans-serif" font-weight="900" font-size="10" text-anchor="middle"><text x="36.500" y="48.600">7</text><text x="45.700" y="48.600">3</text><text x="54.900" y="48.600">9</text><text x="64.100" y="48.600">1</text></g></svg></span>
       <span><h2>Forge<b>Escape</b></h2><p>Løs gåtene sammen, og kom dere ut før tiden går.</p><span class="st"></span></span>
     </button>
   </div>
-  <button type="button" class="omknapp" id="omBtn">Om Forge Games</button>
+  <div class="omrad"><button type="button" class="omknapp" data-fb="Forge Games">Gi feedback</button><button type="button" class="omknapp" id="omBtn">Om Forge Games</button></div>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -3468,6 +3470,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <label class="set" for="kontoTv" id="kontoTvRad"><span>Vis bildet mitt i TV-spill<small>De som er med, ser det på TV-en.</small></span><input type="checkbox" class="sw" id="kontoTv"></label>
       <button type="button" class="slett" id="kontoHentB" hidden>Hent profilbildet fra Google</button>
       <button type="button" class="slett" id="kontoTil" hidden>Tilgang</button>
+      <button type="button" class="slett" id="kontoFb" hidden>Feedback</button>
       <button type="button" class="slett" id="kontoSlett">Slett kontoen og kopien</button>
     </div>
     <p class="omsvar" id="kontoSvar" role="status"></p>
@@ -3479,6 +3482,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
         <li>Runder du spiller alene i ForgeQuiz og ForgeRumble</li>
         <li>En bruker-id, når du ba om tilgang og sist lagret, og invitasjonen du brukte</li>
         <li>Navnet ditt på skjermer der du starter TV-spill</li>
+        <li>Feedback du sender, med navnet hvis du skriver det. Slettes etter høyst ett år</li>
         <li>I TV-spill: navnet du skriver, svar, poeng, bildet ditt og et merke som viser om du startet spillet. Skjermen husker navn og poeng under «Tidligere spill»</li>
       </ul>
       <p>Du kan slette kontoen og kopien når du vil. <a href="personvern.html">Les mer om personvern</a></p>
@@ -3504,6 +3508,16 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <div id="tilListe"></div>
     <p class="omsvar" id="tilSvar" role="status"></p>
     <div class="row ferdig"><button type="button" class="pri" id="tilLukk">Ferdig</button></div>
+  </div>
+</div>
+
+<div class="ov" id="fbkSetOv" hidden>
+  <div class="card om" role="dialog" aria-modal="true" aria-labelledby="fbkTittel">
+    <h2 id="fbkTittel">Feedback</h2>
+    <div id="fbkListe"></div>
+    <p class="omsvar" id="fbkSvar" role="status"></p>
+    <div class="row"><button type="button" id="fbkKopi" hidden>Kopier alt</button></div>
+    <div class="row ferdig"><button type="button" class="pri" id="fbkLukk">Ferdig</button></div>
   </div>
 </div>
 
@@ -3678,6 +3692,12 @@ for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){
   const v=ov.dataset.hjelp||KORT[ov.id];
   if(v){const b=document.createElement('button');b.type='button';b.className='hjknapp';b.textContent='Slik spiller du';b.onclick=()=>{ov.hidden=true;aapne(v)};const f=ov.querySelector('.card>.ferdig'),r=f.previousElementSibling;(r.matches('.row')?r:f).before(b)}
 }
+
+// ---------- «Gi feedback» last in every settings card, tagged with the game (live/feedback.js) ----------
+// A new game with data-hjelp on its settings card is in by itself
+{const SPILL={...KORT,fySetOv:'yatzy',faSetOv:'assembly',wiSetOv:'willy'};
+for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){const t=document.querySelector(`#hub [data-go="${ov.dataset.hjelp||SPILL[ov.id]}"] h2`),f=ov.querySelector('.card>.ferdig');if(!t||!f)continue;
+  const b=document.createElement('button'),r=f.previousElementSibling;b.type='button';b.className='hjknapp fbknapp';b.dataset.fb=t.textContent;b.textContent='Gi feedback';(r?.matches('.row')?r:f).before(b)}}
 
 // ---------- today's puzzles ----------
 // Not in use: Bjørn 2026-12-26 wanted them off the front page, so nothing opens them. The games still know how to run one.
@@ -18148,7 +18168,7 @@ const pls=del=>S.players.map(p=>`<div class="pl" data-pl="${p.id}"><button class
 /* Menyrader: navn til venstre, valg til høyre. Samme utseende som live/meny.css */
 const seg=(t,k,l,now)=>`<div class="mrad"><span>${t}</span><div class="seg" role="group" aria-label="${t}">${l.map(([v,n])=>press(n,v===now,k+':'+v)).join('')}</div></div>`;
 const bryter=(t,s,on,a)=>`<button class="mrad br" data-a="${a}" aria-pressed="${on}"><span>${t}<small>${s}</small></span></button>`;
-const IK={tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',menu:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>'};
+const IK={tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',menu:'<path d="M7 10v11H3V10zM7 10l4.5-8c1.7 0 2.8 1.3 2.4 3L13 9h6.2c1.3 0 2.2 1.2 1.9 2.4l-2 8c-.2.9-1 1.6-2 1.6H7"/>',fb:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>'};
 const ik=n=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IK[n]}</svg>`;
 const MINI=(()=>{let t='';for(let v=10;v<=90;v+=10){const[a,b]=pos(v,168),[c,d]=pos(v,142);t+=`M${a} ${b}L${c} ${d}`}return`<svg class="mini" viewBox="0 0 400 214" aria-hidden="true"><path d="M14 200a186 186 0 0 1 372 0" fill="none" stroke="#3a3a3a" stroke-width="22" stroke-linecap="round"/><path d="${t}" stroke="#F5F5F2" stroke-width="9"/><path d="M191 186L292 74 213 206z" fill="#F9A800"/><circle cx="200" cy="196" r="17" fill="#F9A800"/></svg>`})();
 let katOpen=false;app.addEventListener('toggle',e=>{if(e.target.id==='nhKat')katOpen=e.target.open},true);
@@ -18161,7 +18181,7 @@ ${window.FORGE_LIVE?.apiKey?`<button class="mrad vid tvr" data-a="tv">${ik('tv')
 <p id="nhMsg" role="status" style="min-height:0"></p><div id="nhQuick">${quick()}</div>
 <div id="nhPls">${pls(1)}</div><p class="note tips" id="nhTips">${tips()}</p>
 <h2>Runden</h2><div class="rader">${seg('Spørsmål','n',[5,10,15,20].map(n=>[n,n]),S.n)}${seg('Vis svaret','mode',[['each','Hver gang'],['end','Til slutt']],S.mode)}${tune()}${bryter('Bonus for helt riktig','10 poeng mindre når noen treffer blink',S.bull,'bull')}${bryter('Årstall teller hele veien','97 mot 1 blir 96 feil, ikke 4',S.hel,'hel')}</div>
-<div class="mer"><button data-a="log">${ik('log')}Tidligere spill</button><button data-a="menu">${ik('menu')}Tilbakemeldinger</button></div>
+<div class="mer"><button data-a="log">${ik('log')}Tidligere spill</button><button data-a="menu">${ik('menu')}Tommel opp og ned</button><button data-fb="Forge0-100">${ik('fb')}Gi feedback</button></div>
 <div class="bar"><button class="go" data-a="start"${nOn()?'':' disabled'}>Start spillet</button></div>`}
 const TH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4.5-8c1.7 0 2.8 1.3 2.4 3L13 9h6.2c1.3 0 2.2 1.2 1.9 2.4l-2 8c-.2.9-1 1.6-2 1.6H7"/></svg>';
 const nOn=()=>CATS.length-S.off.length;
@@ -18171,7 +18191,7 @@ function tune(){const p=pool(),n=nOn();return`${seg('Nivå','lvl',[['easy','Lett
 const fbBtn=a=>{const u=a==='up';return`<button class="tb${u?'':' dn'}" data-a="${a}" aria-pressed="${FB[S.qs[S.i]]?.v===(u?1:-1)}" aria-label="${u?'Tommel opp, mer av dette':'Tommel ned, mindre av dette'}">${TH}</button>`};
 const fbList=()=>Object.entries(FB).map(([q,f])=>({b:BANK.find(x=>x.q===q),f})).filter(x=>x.b).sort((a,b)=>b.f.t-a.f.t);
 const fbTxt=f=>[f.v===1?'Tommel opp':f.v===-1?'Tommel ned':'',...(f.k||[]).map(x=>KIND[x])].filter(Boolean).join(', ');
-function menu(){const l=fbList(),live=['ask','reveal'].includes(S.mback);app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${live?'Spørsmålene':'Tilbakemeldinger'}</div>${live?`<p>Endringer gjelder fra neste spørsmål.</p><div class="rader">${tune()}</div><h2>Tilbakemeldinger</h2>`:''}<p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende.</p>
+function menu(){const l=fbList(),live=['ask','reveal'].includes(S.mback);app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${live?'Spørsmålene':'Tommel opp og ned'}</div>${live?`<p>Endringer gjelder fra neste spørsmål.</p><div class="rader">${tune()}</div><h2>Tommel opp og ned</h2>`:''}<p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende.</p>
 ${l.length?`<p><button class="link" data-a="fbshare">Del listen</button><button class="link" data-a="fbreset">Nullstill alt</button></p>${l.map(({b,f})=>`<div class="lg"><div class="hdr"><span>${fbTxt(f)}</span><button class="link" data-a="fbdel:${esc(b.q)}">Angre</button></div>${b.q} <b>${ansTxt(b)}</b></div>`).join('')}`:'<p>Ingen ennå. Tomlene vises sammen med svaret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="menuback"${nOn()?'':' disabled'}>${live?'Tilbake til spillet':'Ferdig'}</button></div>`}
 /* «i»-knappen: kort begrunnelse for svaret. Teksten (e) og figurkoden (v) lages av tools/forge100/forklar.py */
 const WHY=document.getElementById('nhWhy');
@@ -18940,8 +18960,8 @@ $('kontoSlett').onclick=()=>{const b=$('kontoSlett');if(!b.classList.contains('s
 
 // ---------- who may save and start TV games: only for the owner (eier in the database). The e-mail about a new request links to #tilgang ----------
 const tilOv=$('tilgangSetOv');let eier='';
-async function eierSjekk(){$('kontoTil').hidden=$('kontoInvit').hidden=true;if(!A)return false;const u=A.u;
-  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=$('kontoInvit').hidden=false;return true}catch(e){return false}}
+async function eierSjekk(){$('kontoTil').hidden=$('kontoInvit').hidden=$('kontoFb').hidden=true;if(!A)return false;const u=A.u;
+  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=$('kontoInvit').hidden=$('kontoFb').hidden=false;return true}catch(e){return false}}
 async function tilVis(){
   const[so,me,st]=await Promise.all(['soknad','medlem','stengt'].map(x=>db('GET',x))),L=$('tilListe');L.textContent='';
   const el=(t,tx,c)=>{const e=document.createElement(t);if(tx)e.textContent=tx;if(c)e.className=c;return e};
@@ -18957,8 +18977,25 @@ async function tilVis(){
   const b=el('button',st===true?'Bare inviterte: på':'Bare inviterte: av',st===true?'pri':'');b.type='button';const br=el('div','','row');br.append(b);br.style.marginTop='18px';b.onclick=gjor(b,()=>st===true?db('DELETE','stengt'):db('PUT','stengt',true));
   L.append(br,el('p',st===true?'Nye må godkjennes før de kan spille.':'Alle som logger inn med Google, kan spille.','liten'));
 }
-const tilApne=async()=>{if(!await eierSjekk()){if(A&&inne(A)||!VEV)aapne();svar(A?'Denne kontoen kan ikke godkjenne andre.':'Logg inn med kontoen din for å svare på forespørsler.');return}ov.hidden=true;$('tilSvar').textContent='';$('tilListe').textContent='Henter …';tilOv.hidden=false;try{await tilVis()}catch(e){$('tilListe').textContent='';$('tilSvar').textContent='Ingen kontakt med nettet.'}};
+const ikkeEier=(uten,logg)=>{if(A&&inne(A)||!VEV)aapne();svar(A?uten:logg)};
+const tilApne=async()=>{if(!await eierSjekk())return ikkeEier('Denne kontoen kan ikke godkjenne andre.','Logg inn med kontoen din for å svare på forespørsler.');ov.hidden=true;$('tilSvar').textContent='';$('tilListe').textContent='Henter …';tilOv.hidden=false;try{await tilVis()}catch(e){$('tilListe').textContent='';$('tilSvar').textContent='Ingen kontakt med nettet.'}};
 $('kontoTil').onclick=tilApne;
+// ---------- feedback/<id>: what the players have sent with live/feedback.js, {s: game, x: text, n: name, k: kind, v: version, d: device, t}. Deleted by the owner, or here and in varsel.gs after a year ----------
+const fbkOv=$('fbkSetOv');let FBK=[];
+const fbkTid=x=>new Date(x.t).toLocaleString('nb-NO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),fbkSlag={feil:'Feil',forslag:'Forslag',ros:'Ros'};
+const fbkUnder=x=>[fbkSlag[x.k],x.n,fbkTid(x),x.v&&'versjon '+x.v,x.d].filter(Boolean).join(' · ');
+async function fbkVis(){
+  const alle=Object.entries(await db('GET','feedback')||{}),L=$('fbkListe');for(const[id,x]of alle)if(x.t<Date.now()-31536e6)db('DELETE','feedback/'+id).catch(()=>{});
+  FBK=alle.filter(([,x])=>x.t>=Date.now()-31536e6).sort((a,b)=>b[1].t-a[1].t);L.textContent='';$('fbkKopi').hidden=!FBK.length;
+  const el=(t,tx,c)=>{const e=document.createElement(t);if(tx)e.textContent=tx;if(c)e.className=c;return e};if(!FBK.length)L.append(el('p','Ingen feedback ennå.'));
+  for(const[id,x]of FBK){const r=el('div','','fbkr'),b=el('button','Slett');b.type='button';b.setAttribute('aria-label','Slett feedback på '+x.s);
+    b.onclick=async()=>{if(!b.dataset.sikker){b.dataset.sikker=1;b.textContent='Slett for godt?';return}b.disabled=true;$('fbkSvar').textContent='';try{await db('DELETE','feedback/'+id);await fbkVis()}catch(e){b.disabled=false;$('fbkSvar').textContent='Det gikk ikke. Prøv igjen.'}};
+    const h=el('div');h.append(el('b',x.s),b);r.append(h,el('p',x.x),el('small',fbkUnder(x)));L.append(r)}
+}
+const fbkApne=async()=>{if(!await eierSjekk())return ikkeEier('Denne kontoen kan ikke lese feedback.','Logg inn med kontoen din for å lese feedback.');ov.hidden=true;$('fbkSvar').textContent='';$('fbkListe').textContent='Henter …';$('fbkKopi').hidden=true;fbkOv.hidden=false;try{await fbkVis()}catch(e){$('fbkListe').textContent='';$('fbkSvar').textContent=e.nei?'Databasen gir ikke tilgang til feedback ennå.':'Ingen kontakt med nettet.'}};
+$('kontoFb').onclick=fbkApne;
+$('fbkKopi').onclick=async()=>{try{await navigator.clipboard.writeText(FBK.map(([,x])=>`${x.s}: ${x.x}\n(${fbkUnder(x)})`).join('\n\n'));$('fbkSvar').textContent='Kopiert.'}catch(e){$('fbkSvar').textContent='Fikk ikke kopiert.'}};
+{const lukk=()=>{fbkOv.hidden=true};$('fbkLukk').onclick=lukk;fbkOv.onclick=e=>{if(e.target==fbkOv)lukk()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!fbkOv.hidden){e.stopImmediatePropagation();lukk()}},true)}
 // ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. Only the owner can make, see and remove it; the rules check it when it is used ----------
 {const io=$('invitSetOv');let K='',T=0;const si=t=>{$('invitSvar').textContent=t},adr=()=>location.origin+'/#inviter='+K;
 const tegn=async()=>{if(!window.qrcode)await new Promise((ok,nei)=>{const s=document.createElement('script');s.src='live/qr.js';s.onload=ok;s.onerror=nei;document.head.append(s)});
@@ -18976,10 +19013,10 @@ $('invitDel').onclick=async()=>{const d={title:'Forge Games',text:'Du er inviter
 $('invitBort').onclick=async()=>{if(!K){tom('Lager koden …');return hent()}$('invitBort').disabled=true;try{await db('DELETE','invitasjon');tom('Invitasjonen er trukket tilbake. De som alt er inne, beholder tilgangen.');$('invitBort').textContent='Lag en ny'}catch(e){si('Det gikk ikke. Prøv igjen.')}$('invitBort').disabled=false};
 const igjen=()=>{io.hidden=true};$('invitLukk').onclick=igjen;io.onclick=e=>{if(e.target==io)igjen()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!io.hidden){e.stopImmediatePropagation();igjen()}},true)}
 $('tilLukk').onclick=()=>{tilOv.hidden=true};tilOv.onclick=e=>{if(e.target==tilOv)tilOv.hidden=true};
-const tilLenke=()=>{const inv=location.hash.match(/^#inviter=([a-z0-9]{20})$/);if(inv){history.replaceState(null,'',location.pathname);if(!inne(A)){sett('forge.invitasjon',{k:inv[1],t:Date.now()});harLov='';if(!A)port=true;vis();(opptatt||Promise.resolve()).catch(()=>{}).then(stille)}}if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}};addEventListener('hashchange',tilLenke);
+const tilLenke=()=>{const inv=location.hash.match(/^#inviter=([a-z0-9]{20})$/);if(inv){history.replaceState(null,'',location.pathname);if(!inne(A)){sett('forge.invitasjon',{k:inv[1],t:Date.now()});harLov='';if(!A)port=true;vis();(opptatt||Promise.resolve()).catch(()=>{}).then(stille)}}if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}if(location.hash=='#feedback'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','fb');fbkApne()}};addEventListener('hashchange',tilLenke);
 vis();
 const s=sessionStorage.getItem('forge.konto.svar');sessionStorage.removeItem('forge.konto.svar');
-if(s){port=!A;if(A)aapne();prov('Logger inn …',()=>tilbake(s)).then(()=>{if(valg){ov.hidden=false}if(A&&sessionStorage.getItem('forge.tilgang')){sessionStorage.removeItem('forge.tilgang');tilApne()}})}
+if(s){port=!A;if(A)aapne();prov('Logger inn …',()=>tilbake(s)).then(()=>{if(valg){ov.hidden=false}const vil=sessionStorage.getItem('forge.tilgang');if(A&&vil){sessionStorage.removeItem('forge.tilgang');vil=='fb'?fbkApne():tilApne()}})}
 else{if(sessionStorage.getItem('forge.konto.vis')){sessionStorage.removeItem('forge.konto.vis');aapne();svar('Framgangen fra kontoen er hentet inn.')}
   setTimeout(stille,600);tilLenke()}
 if(!A&&VEV)sjekkStengt();
