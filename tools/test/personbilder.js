@@ -1,0 +1,12 @@
+// Bildene av personene i Forge0-100: alle lastes, spørsmålet og svaret får plass på TV-en, og fotografen vises først med svaret
+const {chromium}=require('playwright');const D=process.cwd()+'/';(async()=>{const b=await chromium.launch();const err=[];const krev=(t,v)=>{console.log(v?'ja ':'NEI',t);if(!v)throw Error(t)};
+const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:mob,isMobile:mob,serviceWorkers:'block'});c.setDefaultTimeout(9000);const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));await p.goto('http://localhost:8123/live/'+u);return p};
+const tv=await side(1280,720,false,'tv.html');await tv.waitForSelector('.kode');const kode=await tv.locator('.kode').innerText(),m=await side(412,850,true,'#'+kode);await m.fill('#navn','Bjørn');await m.click('.go');await m.waitForSelector('[data-k=start]');await m.click('[data-k=start]');await m.waitForSelector('.keys');
+const r=await tv.evaluate(async()=>{const sett={},feil=[];const L=BANK.filter(x=>x.p);soker=null;
+for(const x of L){if(!sett[x.p]){const i=new Image;i.src=`personer/${x.p}.webp`;await i.decode().catch(()=>feil.push('lastes ikke '+x.p));PB[x.p]=i;sett[x.p]=1}
+G.qs=[x];G.i=0;for(const f of['ask','reveal']){G.ph=f;vis();await new Promise(f=>requestAnimationFrame(f));const m=document.querySelector('#m'),r=m.getBoundingClientRect();
+for(const e of document.querySelectorAll('.sp>*,.pers'))if(e.getBoundingClientRect().bottom>Math.min(r.bottom,innerHeight)+12)feil.push(f+' får ikke plass: '+x.q);
+if(f==='ask'){if(!m.querySelector('.pers'))feil.push('uten bilde '+x.q);if(m.innerText.includes(PFOTO[x.p]))feil.push('røper fotografen '+x.q)}else if(!m.innerText.includes(PFOTO[x.p]))feil.push('mangler fotograf '+x.q)}}
+return{feil,n:L.length,p:Object.keys(sett).length}});krev(`${r.n} spørsmål med ${r.p} bilder `+r.feil.slice(0,8).join(' / '),!r.feil.length&&r.p>50);
+for(const[i,n]of['Nelson Mandela','Edvard Munch','Lionel Messi','Ole Bull'].entries()){const ok=await tv.evaluate(async n=>{const x=BANK.find(x=>x.p&&x.q.includes(n));if(!x)return 0;G.qs=[x];G.i=0;G.ph='ask';vis();return 1},n);if(!ok)continue;await tv.waitForTimeout(300);await tv.screenshot({path:D+`pb-${i}-spm.png`});await tv.evaluate(()=>{G.ph='reveal';vis()});await tv.waitForTimeout(2500);await tv.screenshot({path:D+`pb-${i}-svar.png`})}
+if(err.length)throw Error(err.join());await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,900));process.exit(1)})
