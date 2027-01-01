@@ -225,6 +225,29 @@ Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/op
 
 Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom` og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
 
+## Forsiden
+
+Bjørn 01.01.2027: kategoriene er ruter man går inn i, med favorittene under. Øverst ligger TV-kortet (`.tvk`), så rutene (`.ruter`, lista `RUTER`), så favorittene tre i bredden.
+
+- Kategorien ligger i adressen (`#kat-quiz`), så tilbakeknappen på mobilen går ut av den, og et spill går tilbake til kategorien det ble åpnet fra. `#kat-alle` er alle spillene.
+- Hjerte, dra-håndtak, beskrivelse og rekord vises inne i en kategori. På forsiden holder man inne en favoritt for å flytte den.
+- Et nytt spill havner i riktig rute med `data-kat="hjerne quiz kort action"` (ett eller flere) og `data-barn`. Bildene i ruta er de tre første spillene i kategorien.
+- Kategorier skrus av med knappen ved «Kategorier» (`forgegames.skjulkat`).
+
+Tester: `forside` og `kategori`.
+
+## Koble til TV-en én gang
+
+Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.
+
+- `live/stue-tv.html` er TV-en før noe spill er valgt, og `live/stue.html` er mobilen (`s.spill = 'stue'`). Den som styrer, velger spill der, og rommet går videre med `Bytt`.
+- QR-koden i alle TV-spillene er `Bytt.lenke(kode)`, altså `stue.html#KODE`. Den er helt lik hele kvelden. Siden sender mobilen til spillet TV-en står i, og en mobil som alt er med, kommer rett inn igjen som samme spiller. `live/` uten kode går også dit.
+- `Bytt.skann(adresse)` er overskriften ved koden. Etter et bytte står det «Dere er fortsatt tilkoblet».
+- `Bytt.folg` viser stripa «Tilkoblet TV-en» på mobilen. Etter et bytte sier den hvilket spill det er, og at ingen skal skanne på nytt. Under spillet er den en grønn prikk ved navnet, og den blir oransje når nettet er borte.
+- Forsiden har ett kort for TV-en (`.tvk`). Et TV-spill som også kan spilles alene, er en vanlig flis med `data-kat`. Et spill som bare finnes på TV, vises bare som bilde i kortet.
+
+Et nytt TV-spill legges i `SPILL` i `bytt.js`, og nøkkelen `forge.<spill>.rom` i `ROM` i `stue.html` og i TV-kortet i `index.html`. Test: `stue`.
+
 ## Bytte TV-spill i samme rom
 
 `live/bytt.js`: den som styrer, velger «Bytt spill» på mobilen (lobbyen, menyen, sluttskjermen) eller på PC-en. Rommet, koden, spillerne, fargene og hvem som styrer, blir med. TV-en går til siden for det nye spillet og overtar rommet (`Bytt.arv` i `nyttRom`), og mobilene går etter når `s.spill` skifter (`Bytt.folg` i `inn`). Åpnes et annet TV-spill fra forsiden på samme skjerm mens mobilene er med, overtar det rommet også. En runde som ikke er ferdig, avsluttes uten resultat. Et nytt TV-spill legges i `SPILL` og kaller de fem funksjonene som står øverst i filen. Test: `bytt`.
