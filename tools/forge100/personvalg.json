@@ -34,7 +34,8 @@
 "bilde": "Thomas Alva Edison, 1847-1931 LCCN2004667705 (cropped).jpg"
 },
 "Niels Bohr": {
-"bilde": "Niels Bohr - LOC - ggbain - 35303.jpg"
+"bilde": "Niels Bohr - LOC - ggbain - 35303.jpg",
+"fotograf": "Bain News Service, bearbeidet av Bammesk"
 },
 "Alexander Fleming": {
 "fotograf": "ukjent fotograf, Ministry of Information"
@@ -124,7 +125,14 @@
 "bilde": "Portrait de Picasso, 1908.jpg"
 },
 "Fidel Castro": {
-"bilde": "Fidel Castro - MATS Terminal Washington 1959.jpg"
+"bilde": "Fidel Castro - MATS Terminal Washington 1959.jpg",
+"utsnitt": [
+0.2,
+0,
+0.85,
+0.8
+],
+"fotograf": "U.S. News & World Report, Library of Congress"
 },
 "Erna Solberg": {
 "fotograf": "European People's Party"
@@ -185,7 +193,14 @@
 "bilde": "AstridLindgrenRightLivelihoodAward.jpg"
 },
 "Ernest Hemingway": {
-"bilde": "Ernest Hemingway Portrait 1918 - NARA - 192668.tif"
+"bilde": "Ernest Hemingway Portrait 1918 - NARA - 192668.tif",
+"utsnitt": [
+0.03,
+0.02,
+0.97,
+0.96
+],
+"fotograf": "ukjent fotograf, National Archives"
 },
 "Michael Jackson": {
 "bilde": "Michael Jackson - High Res version (4518187565).jpg"
@@ -257,7 +272,13 @@
 "bilde": "Winston Churchill in Washington during His 'mission To America', January 1942 A6921.jpg"
 },
 "Marilyn Monroe": {
-"bilde": "Marilyn Monroe, Korea, 1954.jpg"
+"bilde": "Marilyn Monroe, Korea, 1954.jpg",
+"utsnitt": [
+0.18,
+0.2,
+0.78,
+0.66
+]
 },
 "Elvis Presley": {
 "bilde": "Elvis-nixon.jpg",
@@ -373,5 +394,44 @@
 0.95,
 0.7
 ]
+},
+"Ludvig 16.": {
+"utsnitt": [
+0.25,
+0.2,
+0.8,
+0.62
+]
+},
+"Thorbjørn Egner": {
+"utsnitt": [
+0.08,
+0.08,
+0.68,
+0.8
+],
+"fotograf": "ukjent fotograf, Oslo Museum"
+},
+"James Cook": {
+"utsnitt": [
+0.2,
+0.1,
+0.95,
+0.8
+]
+},
+"Adolf Hitler": {
+"fotograf": "ukjent fotograf, Bundesarchiv, Bild 183-S33882"
+},
+"Oscar Wilde": {
+"utsnitt": [
+0,
+0.05,
+1,
+0.75
+]
+},
+"Katarina den store": {
+"fotograf": "etter Alexander Roslin"
 }
 }
