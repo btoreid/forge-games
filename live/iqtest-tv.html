@@ -156,7 +156,7 @@ function innkomst(d) {
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
-function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
+function styrer() { admin(); const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
 
 const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
 /* Plasseringen siden forrige spørsmål: fylt trekant opp, omriss ned, prikk uendret */
@@ -231,7 +231,7 @@ function vis() { knapper(); musikk();
     const fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`;
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], n = spillere().length; M.className = 'lob' + (n > 4 ? ' mange' : '') + (n > 14 ? ' svml' : '');
     M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(ADR().replace(/^https?:\/\//, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
-<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${iqregler(G.opt).map(t => `<span>${esc(t)}</span>`).join('')}</div>${n > 4 ? '' : `<p class="poe">${iqpoeng(G.opt)}</p>`}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
+<p>${styrtekst(m, PC)}</p><div class="rgl">${iqregler(G.opt).map(t => `<span>${esc(t)}</span>`).join('')}</div>${n > 4 ? '' : `<p class="poe">${iqpoeng(G.opt)}</p>`}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
   } else if (G.ph === 'ask' && G.kort === 'regler') { M.className = 'intro'; M.innerHTML = regelkort();
   } else if (G.ph === 'ask' && G.kort === 'klar') { const f = q().fig, n = q().n; M.className = 'delk klar inn'; M.innerHTML = `<h2>${esc(q().q0)}</h2><p>${f.k === 'siffer' ? n + ' tall, ett om gangen' : f.k === 'lys' ? n + ' plater, alle samtidig' : f.k === 'ting' ? f.t.length + ' ting, alle samtidig' : 'Det går fort.'}</p><div class="tre" id="tre"></div>`; klarbar();
   } else if (G.ph === 'ask' && G.kort) { const d = delen(q()), a = G.qs.filter(x => delen(x) === d).length; M.className = 'delk inn'; M.innerHTML = `<div class="kat">Del ${delNr()} av ${delAv()} · ${a} ${a === 1 ? 'oppgave' : 'oppgaver'}</div>${IQ.ikon(d)}<h2>${IQ.DELER[d]}</h2><p>${IQ.OM[d]}</p><div class="kat strk">Oppgaven kommer straks</div><div class="bar"><i id="kb"></i></div>`; kortbar();
