@@ -957,17 +957,20 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .hjelp li{counter-increment:p;display:grid;grid-template-columns:24px minmax(0,1fr);gap:12px;color:#CFCFC8;font-size:15px;line-height:1.4}
 .hjelp li::before{content:counter(p);width:24px;height:24px;border-radius:50%;border:1px solid var(--ember);color:var(--ember);font-size:13px;font-weight:600;display:grid;place-items:center}
 .hjelp li b{color:var(--ink);font-weight:600}
-#hub .filter{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;width:auto;max-width:100vw;flex:none;margin-inline:-16px;padding:3px 16px}
-.filter::-webkit-scrollbar{display:none}
-/* room for all: the row ends where the games end, instead of running off the screen */
-@media(min-width:632px){#hub .filter{width:600px;margin-inline:0;padding-inline:0;gap:6px}#hub .filter button:not(.velg){padding:0 10px}#hub .filter .velg::before{display:none}}
-.filter button{flex:1 0 auto;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid var(--edge);background:transparent;color:#CFCFC8;font:600 14px/1 Inter,system-ui,sans-serif;white-space:nowrap}
-.filter button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#111}
-#hub .filter .velg{position:sticky;right:0;flex:none;display:grid;place-items:center;width:44px;padding:0;z-index:1}
-#hub .filter .velg::before{content:"";position:absolute;z-index:-1;inset:-3px -17px -3px -25px;background:linear-gradient(90deg,transparent,var(--bg) 20px)}
-#hub .filter .velg::after{content:"";position:absolute;inset:-1px;border:1px solid var(--edge);border-radius:22px}
-.filter .velg svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 #katListe small{display:block;margin-top:3px;color:var(--mute);font-size:13px}#katListe .sw:disabled{opacity:.5}
+/* hub: category tiles you go into, and the favourites under them (Bjørn 2027-01-01) */
+.ruter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:-10px}@media(min-width:600px){.ruter{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ruter[hidden],.hkat[hidden],.kattopp[hidden],.tomfav[hidden]{display:none!important}
+.rute{display:grid;gap:3px;align-content:start;min-width:0;padding:14px;border:0;border-radius:18px;background:#1a1a1a;color:var(--ink);text-align:left;cursor:pointer}.rute[hidden]{display:none}.rute:active{background:#242424}
+.rute b{margin-top:9px;font:800 18px/1.15 Outfit,system-ui,sans-serif}.rute small{color:var(--mute);font:500 14px/1.2 Inter,system-ui,sans-serif}
+.rbil{display:flex;gap:6px;pointer-events:none}#hub .rbil .mini .pic{zoom:.44}@media(min-width:380px){#hub .rbil .mini .pic{zoom:.5}}
+.hkat{display:flex;align-items:center;justify-content:space-between;min-height:44px;margin:-8px 0}.hkat .tilehd{margin:0}
+.hkat .velg{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;padding:0;border:0;background:none;color:var(--mute)}.hkat .velg svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#hub .kattopp{display:flex;align-items:center;gap:8px;flex:none;min-height:48px;margin:-6px 0 -8px;padding:0;border:0;background:none;color:var(--ink);font:900 26px/1.1 Outfit,system-ui,sans-serif;text-align:left}.kattopp svg{width:30px;height:30px;margin-left:-8px;fill:none;stroke:var(--ember);stroke-width:2.600;stroke-linecap:round;stroke-linejoin:round}
+#hub.fors .hf{margin-bottom:-8px}.tomfav{margin:0;color:var(--mute);font:500 15px/1.4 Inter,system-ui,sans-serif}
+.fors .favs{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px}@media(min-width:600px){.fors .favs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+#hub.fors .favs .tile{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;min-height:0;padding:0;text-align:center}.fors .favs :is(p,.st,.tctl),#hub.fors .favs .tile::after{display:none}
+#hub.fors .favs .tile h2{margin:0;font-size:15px;line-height:1.1;white-space:normal}.fors .favs h2 b{display:block}#hub.fors .favs .tile.lift{margin:0;padding:0;border-radius:14px}
 #hub .skjul{display:none}
 #hub .ver{align-self:auto;flex:none;min-height:44px;margin:-22px 0 -20px;padding:0;border:0;background:transparent;color:var(--ember);font:500 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;opacity:1}
 #nyttListe section{display:flex;flex-wrap:wrap;padding:10px 0 10px 56px;border-bottom:1px solid #2b2b2a;text-align:left}#nyttListe h3{width:56px;margin:0 0 0 -56px;color:var(--ember);font:700 15px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}#nyttListe p{flex:1 0 100%;margin:0;font-size:15px;line-height:1.4}#nyttListe h3+p{flex:1 1 0}#nyttListe p+p{margin-top:4px}
@@ -1983,7 +1986,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><defs><linearGradient id="iqg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#454a51"/><stop offset="1" stop-color="#24272b"/></linearGradient><linearGradient id="iqo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc64a"/><stop offset="1" stop-color="#ee8f00"/></linearGradient><linearGradient id="iqb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fc0ff"/><stop offset="1" stop-color="#1f6fe0"/></linearGradient></defs><rect x="15" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="52" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M58 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="15" y="41" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 42.2h21" stroke="#6b727b" stroke-width="1"/><circle cx="31.500" cy="21" r="10.500" fill="url(#iqo)"/><path d="M68.500 9.500l12 21h-24z" fill="url(#iqb)"/><rect x="21.500" y="47.500" width="20" height="20" rx="2" fill="url(#iqb)"/><rect x="53" y="42" width="31" height="31" rx="6" fill="none" stroke="#F9A800" stroke-width="2" stroke-dasharray="5 3.500"/><path d="M63.500 53.500c0-7 11-7 11-.500 0 4.500-5.500 4.500-5.500 9" fill="none" stroke="#F9A800" stroke-width="4.200" stroke-linecap="round"/><circle cx="69" cy="68" r="2.700" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>IQ</b></h2><p>Mønster, hukommelse og lurespørsmål. Hvem er skarpest?</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="junior" data-v="1.191" data-barn data-live="live/quiz.html?junior" data-solo="live/junior.html">
+    <button type="button" class="tile" data-go="junior" data-v="1.191" data-barn data-kat="quiz" data-live="live/quiz.html?junior" data-solo="live/junior.html">
       <span class="pic nhpic jrpic"><img src="icons/junior.webp" alt="" width="200" height="156"></span>
       <span><h2>Forge<b>Junior</b></h2><p>Quiz for barn fra 5 til 10 år, med bilder og opplesing.</p><span class="st"></span></span>
     </button>
@@ -18562,9 +18565,13 @@ const SKEY='forgegames.skjulkat',av=new Set(get(SKEY)||[]);
 const hjem=t=>'barn'in t.dataset&&!av.has('barn')?barn:all;
 // Bjørn 2027-01-01: one connection to the TV, not one per game. The card connects (or goes back to the room); the game is chosen afterwards, in live/stue.html.
 // lives = games that only exist on the TV: they are shown as small pictures in the card. A TV game that can also be played alone is an ordinary tile below.
+// a copy of a tile's picture: what is drawn on a canvas comes along, and ids get a new name, so gradients work when the original is hidden
+let nr=0;const klon=q=>{const k=q.cloneNode(true),n='m'+nr++;k.removeAttribute('id');const c=q.querySelectorAll('canvas');k.querySelectorAll('canvas').forEach((m,i)=>m.width&&c[i].width&&m.getContext('2d').drawImage(c[i],0,0));
+  if(k.querySelector('[id]')){for(const e of k.querySelectorAll('[id]'))e.id=n+e.id;k.innerHTML=k.innerHTML.replace(/url\((&quot;|['"])?#/g,(m)=>m+n).replace(/href="#/g,m=>m+n)}return k};
+const mini=t=>{const m=document.createElement('span');m.className='tile mini';m.append(klon(t.querySelector('.pic')));return m},ORD=[...all.children];
 const iTv=[...all.querySelectorAll(':scope>.tile[data-live]')],lives=iTv.filter(t=>t.dataset.live&&!t.dataset.solo),tvk=document.createElement('div');
 tvk.className='tvk';tvk.hidden=true;tvk.innerHTML='<h3></h3><p></p><div class="tvb"></div><p class="sknfeil" role="status"></p><div class="minis" aria-hidden="true"></div>';
-for(const t of iTv){const m=document.createElement('span'),q=t.querySelector('.pic');m.className='tile mini';m.append(lives.includes(t)?q:q.cloneNode(true));tvk.lastChild.append(m);if(lives.includes(t))t.remove()}
+for(const t of iTv){const m=document.createElement('span'),q=t.querySelector('.pic');m.className='tile mini';m.append(lives.includes(t)?q:klon(q));tvk.lastChild.append(m);if(lives.includes(t))t.remove()}
 {
   const [h,p,kn,f]=tvk.children,touch=matchMedia('(any-pointer:coarse)').matches,kam=touch&&!!navigator.mediaDevices?.getUserMedia;
   // the room this phone is in: every TV page keeps its room in forge.<game>.rom and removes it when the player leaves
@@ -18580,7 +18587,7 @@ for(const t of iTv){const m=document.createElement('span'),q=t.querySelector('.p
     if(k?.kode){try{sessionStorage.setItem('forge.skannet',k.kode)}catch(e){}location.href='live/stue.html#'+k.kode}};
   addEventListener('pageshow',tegn);tegn();
 }
-const tvVis=()=>{tvk.hidden=!window.FORGE_LIVE?.apiKey||av.has('sammen')||fil!=''};addEventListener('DOMContentLoaded',()=>tvVis()); // live/config.js is loaded then. Without it (offline app) there are no TV games
+const tvVis=()=>{tvk.hidden=!window.FORGE_LIVE?.apiKey||av.has('sammen')||!!fil};addEventListener('DOMContentLoaded',()=>tvVis()); // live/config.js is loaded then. Without it (offline app) there are no TV games
 const tiles=box=>[...box.querySelectorAll(':scope>.tile[data-go]')];
 const allTiles=()=>[...tiles(favs),...tiles(barn),...tiles(all)];
 
@@ -18592,26 +18599,39 @@ function deck(t){
   t.appendChild(c);
 }
 const favSet=new Set(get(FKEY)||[]);
-// category buttons under the logo: show one category only (kept, so a child who is handed the phone stays among the children's games)
-const FIL='forgegames.filter',nav=document.createElement('div');nav.className='filter';nav.setAttribute('role','group');nav.setAttribute('aria-label','Vis');
-// a tile says where it belongs: data-barn, data-live, or data-kat="hjerne kort action" (one or more). A button only shows when it has games.
-const KAT=[['','Alle',()=>true],['favs','Favoritter',t=>favSet.has(t.dataset.go)],['barn','For barn',t=>'barn'in t.dataset],['sammen','Spill på TV',t=>lives.includes(t)],
-  ...[['hjerne','Hjernetrim'],['quiz','Quiz'],['kort','Kort og terninger'],['action','Action']].map(([k,n])=>[k,n,t=>(t.dataset.kat||'').split(' ').includes(k)])];
-nav.innerHTML=KAT.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('')+'<button type="button" class="velg" aria-label="Velg kategorier"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>';
-// what can be switched off: every category except Alle and Favoritter. A game shows as long as one of its categories is on, or it has a heart
-const VALG=KAT.filter(([k])=>k&&k!='favs'),paa=t=>{const m=VALG.filter(([,,f])=>f(t));return favSet.has(t.dataset.go)||!m.length||m.some(([k])=>!av.has(k))};
-document.getElementById('verBtn').after(tvk,nav);
-let fil='';try{fil=localStorage.getItem(FIL)||''}catch(e){}
+// Bjørn 2027-01-01: the front page is the TV card, the categories as tiles you go into, and the favourites under them.
+// The category lives in the address (#kat-quiz), so the phone's back button leads out of it, and out of a game back into it.
+// a tile says where it belongs: data-barn, data-live, or data-kat="hjerne quiz kort action" (one or more). A category only shows when it has games.
+const KAT=[['barn','For barn',t=>'barn'in t.dataset],['sammen','Spill på TV',t=>lives.includes(t)],
+  ...[['hjerne','Hjernetrim'],['quiz','Quiz'],['kort','Kort og terninger'],['action','Action']].map(([k,n])=>[k,n,t=>(t.dataset.kat||'').split(' ').includes(k)]),['alle','Alle spill',()=>true]];
+// what can be switched off: every category except Alle spill. A game shows as long as one of its categories is on, or it has a heart
+const VALG=KAT.filter(([k])=>k!='alle'),paa=t=>{const m=VALG.filter(([,,f])=>f(t));return favSet.has(t.dataset.go)||!m.length||m.some(([k])=>!av.has(k))};
+const RUTER=['hjerne','quiz','kort','action','barn','alle'].map(k=>KAT.find(q=>q[0]==k)),hub=document.getElementById('hub');
+const lag=(n,c,h)=>{const e=document.createElement(n);e.className=c;e.innerHTML=h;return e};
+const hKat=lag('div','hkat','<h3 class="tilehd">Kategorier</h3><button type="button" class="velg" aria-label="Velg kategorier"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>');
+const nav=lag('div','ruter',RUTER.map(([k,n])=>`<button type="button" class="rute" data-k="${k}"><span class="rbil" aria-hidden="true"></span><b>${n}</b><small></small></button>`).join(''));
+const topp=lag('button','kattopp','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span>'),tomF=lag('p','tomfav','Trykk på hjertet ved et spill, så ligger det her.');topp.type='button';
+document.getElementById('verBtn').after(tvk,hKat,nav,topp);favs.after(tomF);
+// three of the category's games as small pictures. Alle spill shows three that the other tiles do not
+addEventListener('load',()=>{for(const[i,[k,,f]]of RUTER.entries()){const m=allTiles().filter(f).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));nav.children[i].firstChild.append(...(k=='alle'?['slide','scratch','pairs'].map(g=>m.find(t=>t.dataset.go==g)).filter(Boolean):m.slice(0,3)).map(mini))}});
+const fra=()=>{const k=location.hash.slice(5);return location.hash.startsWith('#kat-')&&RUTER.some(q=>q[0]==k)?k:''};
+let fil=fra(),inne=false;
 function filt(){
-  const ts=[...lives,...allTiles()];
-  const med=([k,,f])=>k!='sammen'&&!av.has(k)&&ts.some(f);tvVis();if(!KAT.some(q=>q[0]==fil&&med(q)))fil='';
-  const kat=KAT.find(([k])=>k==fil)[2],vis=t=>kat(t)&&paa(t);
-  KAT.forEach((q,i)=>{const[k]=q;nav.children[i].hidden=!med(q);nav.children[i].setAttribute('aria-pressed',k==fil)});
-  for(const t of ts){const ja=vis(t);t.classList.toggle('skjul',!ja)}
-  // a heading goes with its list
-  for(const b of document.querySelectorAll('#hub .tiles')){const tom=![...b.children].some(t=>t.matches('.tile:not(.skjul)'));b.classList.toggle('skjul',tom);b.previousElementSibling?.classList.toggle('skjul',tom||fil!='')}
+  const ts=allTiles(),antall=([,,f])=>ts.filter(t=>f(t)&&paa(t)).length;if(fil&&(av.has(fil)||!antall(KAT.find(q=>q[0]==fil))))fil='';tvVis();
+  hub.classList.toggle('fors',!fil);topp.hidden=!fil;nav.hidden=hKat.hidden=!!fil;tomF.hidden=!!fil||favSet.size>0;topp.lastChild.textContent=fil?KAT.find(q=>q[0]==fil)[1]:'';
+  RUTER.forEach((q,i)=>{const n=antall(q);nav.children[i].hidden=!n||av.has(q[0]);nav.children[i].lastChild.textContent=n+' spill'});
+  const kat=fil?KAT.find(([k])=>k==fil)[2]:t=>favSet.has(t.dataset.go);
+  for(const t of ts)t.classList.toggle('skjul',!(kat(t)&&paa(t)));
+  // a heading goes with its list. Inside a category there are none: the favourites come first, then the rest
+  for(const[h,b]of[[hFav,favs],[hBarn,barn],[hAll,all]]){const tom=![...b.children].some(t=>t.matches('.tile:not(.skjul)'));b.classList.toggle('skjul',tom);h.classList.toggle('skjul',b==favs&&!fil?false:tom||fil!='alle')}
 }
-nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(!('k'in b.dataset)){velg();return}fil=b.dataset.k;try{localStorage.setItem(FIL,fil)}catch(_){}filt();document.getElementById('hub').scrollTop=0;window.forgeSound?.play('tick')};
+const ned={};
+function bytt(){const k=fra();if(k==fil)return;const gj=()=>{ned[fil]=hub.scrollTop;fil=k;filt();hub.scrollTop=k?0:ned['']||0};
+  if(motion&&document.startViewTransition&&document.body.dataset.view=='hub')document.startViewTransition(gj);else gj()}
+addEventListener('hashchange',()=>{if(location.hash&&!location.hash.startsWith('#kat-'))return;if(!fra())inne=false;bytt()});
+nav.onclick=e=>{const b=e.target.closest('button');if(!b)return;inne=true;location.hash='kat-'+b.dataset.k;window.forgeSound?.play('tick')};
+topp.onclick=()=>{window.forgeSound?.play('tick');if(inne)history.back();else{history.replaceState(null,'',location.pathname+location.search);bytt()}};
+hKat.lastChild.onclick=()=>velg();
 // the card with one switch for each category. The last one that is on can not be switched off
 const kOv=document.getElementById('katSetOv'),kLukk=()=>{kOv.hidden=true},kLaas=()=>{const s=[...kOv.querySelectorAll('.sw')],n=s.filter(i=>i.checked);for(const i of s)i.disabled=n.length==1&&i.checked};
 function velg(){
@@ -18623,7 +18643,7 @@ kOv.onchange=e=>{const k=e.target.dataset.k;if(!k)return;if(e.target.checked)av.
   kLaas();window.forgeSound?.play('tick');for(const t of allTiles())if(!favSet.has(t.dataset.go))hjem(t).appendChild(t);heads()};
 kOv.onclick=e=>{if(e.target==kOv)kLukk()};document.getElementById('katFerdig').onclick=kLukk;
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!kOv.hidden){e.stopImmediatePropagation();kLukk()}},true);
-function heads(){const n=tiles(favs).length;hFav.hidden=favs.hidden=!n;hBarn.hidden=barn.hidden=!tiles(barn).length;hAll.hidden=!tiles(all).length;hAll.textContent=n||!barn.hidden?'Flere spill':'Alle spill';filt()}
+function heads(){const n=tiles(favs).length;favs.hidden=!n;hBarn.hidden=barn.hidden=!tiles(barn).length;hAll.hidden=!tiles(all).length;hAll.textContent='Flere spill';filt()}
 {
   const ts=allTiles();ts.forEach(deck);
   const by=Object.fromEntries(ts.map(t=>[t.dataset.go,t])),o=get(OKEY)||[];
@@ -18635,12 +18655,12 @@ const save=()=>{try{localStorage.setItem(OKEY,JSON.stringify(allTiles().map(t=>t
 
 // FLIP: remember where every tile is, change the DOM, then let them glide from the old place to the new
 function flip(change,skip){
-  const before=new Map(allTiles().map(t=>[t,t.getBoundingClientRect().top]));
+  const before=new Map(allTiles().map(t=>[t,t.getBoundingClientRect()]));
   change();heads();
   if(!motion)return;
   for(const t of allTiles()){if(t==skip||!before.has(t))continue;
-    const dy=before.get(t)-t.getBoundingClientRect().top;if(Math.abs(dy)<1)continue;
-    t.style.transition='none';t.style.transform=`translateY(${dy}px)`;t.getBoundingClientRect();
+    const a=before.get(t),r=t.getBoundingClientRect(),dx=a.left-r.left,dy=a.top-r.top;if(!a.width||!r.width||Math.abs(dx)+Math.abs(dy)<1)continue;
+    t.style.transition='none';t.style.transform=`translate(${dx}px,${dy}px)`;t.getBoundingClientRect();
     t.style.transition='transform .2s cubic-bezier(.2,0,0,1)';t.style.transform=''}
 }
 
@@ -18659,21 +18679,25 @@ function down(e){
   eat=false;
   const t=e.target.closest('#hub .tile[data-go]');if(!t||d||e.button>0)return;
   if(e.target.closest('.tfav'))return;
-  d={t,id:e.pointerId,x0:e.clientX,y0:e.clientY,y:e.clientY,live:false};
+  d={t,id:e.pointerId,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,live:false};
   if(e.target.closest('.tgrip')){e.preventDefault();lift()}
   else d.timer=setTimeout(lift,e.pointerType=='mouse'?300:420);
 }
 function lift(){
   if(!d)return;d.live=true;eat=true;const t=d.t;
-  d.box=t.parentNode;d.dy=d.y-t.getBoundingClientRect().top;
+  d.box=t.parentNode;const r=t.getBoundingClientRect();d.dy=d.y-r.top;d.dx=d.x-r.left;d.grid=t.parentNode==favs&&!fil;
   t.style.transition='none';t.classList.add('lift');d.box.classList.add('sorting');buzz(12);
   try{t.setPointerCapture(d.id)}catch(_){}
 }
 function move(e){
-  if(!d||e.pointerId!==d.id)return;d.y=e.clientY;
+  if(!d||e.pointerId!==d.id)return;d.x=e.clientX;d.y=e.clientY;
   if(!d.live){if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>10)cancel();return}
   e.preventDefault();
   const t=d.t,box=d.box,list=tiles(box).filter(q=>q==t||q.offsetParent),i=list.indexOf(t),top=d.y-d.dy;
+  if(d.grid){ // the favourites on the front page: three in a row, so the tile takes the place of the one under the finger
+    const o=list.findIndex(q=>{const r=q.getBoundingClientRect();return q!=t&&d.x>r.left+r.width*.2&&d.x<r.right-r.width*.2&&d.y>r.top+r.height*.15&&d.y<r.bottom-r.height*.15});
+    if(o>=0&&!list[o].style.transform){flip(()=>box.insertBefore(t,o<i?list[o]:list[o].nextSibling),t);buzz(4)}
+    t.style.transform='';const r=t.getBoundingClientRect();t.style.transform=`translate(${d.x-d.dx-r.left}px,${top-r.top}px) scale(1.04)`;return}
   const prev=list[i-1],next=list[i+1];
   if(prev){const r=prev.getBoundingClientRect();if(top<r.top+r.height/2){flip(()=>box.insertBefore(t,prev),t);buzz(4)}}
   if(next){const r=next.getBoundingClientRect();if(top+t.offsetHeight>r.top+r.height/2){flip(()=>box.insertBefore(next,t),t);buzz(4)}}
@@ -18692,7 +18716,6 @@ function up(e){
   setTimeout(()=>{t.classList.remove('lift');t.style.transition='';box.classList.remove('sorting')},motion?200:0);
   save();buzz(8);
 }
-const hub=document.getElementById('hub');
 hub.addEventListener('pointerdown',down);
 addEventListener('pointermove',move,{passive:false});
 addEventListener('pointerup',up);addEventListener('pointercancel',e=>{if(d&&d.live)up(e);else cancel()});
