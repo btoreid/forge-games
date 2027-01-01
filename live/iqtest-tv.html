@@ -207,7 +207,7 @@ $('#inn').onclick = e => {
   if (x.gi) { kommando('gi', x.gi); panel() } else if (x.kast) { if (sikker(`Ta ut ${b.textContent}?`)) kommando('kast', x.kast) } else if ('slutt' in x) { if (sikker('Trykk igjen for å avslutte')) { d.close(); kommando('slutt') } }
   else if (x.o) { const o = iqendre(G.opt, x.o); if (o) kommando('opt', JSON.stringify(o)); panel() }
 };
-const LENKE = () => new URL('iqtest.html#' + G.code, location.href).href, ADR = () => new URL('./', location.href).href; // koden virker fra forsiden også
+const LENKE = () => Bytt.lenke(G.code), ADR = () => new URL('./', location.href).href; // koden virker fra forsiden også
 function hode() { $('#hv').textContent = (G.ph === 'ask' && G.kort !== 'regler') || G.ph === 'reveal' ? `Oppgave ${G.i + 1} av ${G.qs.length}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
 /* Den beste i hver del, når ikke halve gjengen er like gode */
 function priser(T) {
@@ -230,7 +230,7 @@ function vis() { knapper(); musikk();
   if (G.ph === 'lobby') {
     const fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`;
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], n = spillere().length; M.className = 'lob' + (n > 4 ? ' mange' : '') + (n > 14 ? ' svml' : '');
-    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(ADR().replace(/^https?:\/\//, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
+    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div>${Bytt.skann(ADR().replace(/^https?:\/\//, ''))}<div class="kode">${G.code}</div>
 <p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${iqregler(G.opt).map(t => `<span>${esc(t)}</span>`).join('')}</div>${n > 4 ? '' : `<p class="poe">${iqpoeng(G.opt)}</p>`}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
   } else if (G.ph === 'ask' && G.kort === 'regler') { M.className = 'intro'; M.innerHTML = regelkort();
   } else if (G.ph === 'ask' && G.kort === 'klar') { const f = q().fig, n = q().n; M.className = 'delk klar inn'; M.innerHTML = `<h2>${esc(q().q0)}</h2><p>${f.k === 'siffer' ? n + ' tall, ett om gangen' : f.k === 'lys' ? n + ' plater, alle samtidig' : f.k === 'ting' ? f.t.length + ' ting, alle samtidig' : 'Det går fort.'}</p><div class="tre" id="tre"></div>`; klarbar();
