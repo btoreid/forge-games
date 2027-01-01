@@ -201,7 +201,14 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør, og når noen sender feedback. Oppsettet står øverst i filen.
 
-Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder nettsiden. Test: `tilgang`.
+**Databasereglene** (`tools/live/regler.json`) legges ut av seg selv fra hovedgrenen, rett før nettsiden. Endre dem aldri i Firebase-konsollen.
+
+- Først kjører `regler`-testen (`tools/test/regler.js`), også på PR-er som endrer reglene. Den prøver hvem som får lese og skrive hver gren. En ny gren må inn i testen, ellers stopper utleggingen.
+- Så sammenligner `tools/live/regler.js` med det som er live. Har det som er live aldri stått i historikken, er det endret for hånd. Da stopper alt, og ingenting skrus tilbake: legg endringen inn i `regler.json` først.
+- Stopper noe av dette, legges heller ikke nettsiden ut, så spill og regler alltid passer sammen.
+- Tilgangen er kontoen `github-regler`, satt opp med `tools/live/regler-tilgang.sh`. Den kan lese og endre databasen, og bare hovedgrenen i dette repoet kan bruke den.
+
+Test av sidene rundt: `tilgang`.
 
 ## Tester
 
