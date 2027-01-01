@@ -1904,7 +1904,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.213 · 01.01.2027 20:11</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.214 · 02.01.2027 00:59</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <button type="button" class="kontolinje" id="nyAdrBtn" hidden><span>Ny adresse: <u>games.forgeas.no</u>. Trykk for å flytte.</span></button>
   <div class="tiles">
@@ -18898,11 +18898,13 @@ const lagBasen=b=>{sett(K.base,b);localStorage.removeItem('forge.konto.paavei')}
 // spurt = the player asked, so always look at the account. bare = take the account as it is, nothing from this phone
 // Only for the invited (stengt in the database): a new account asks once and saves when the owner has said yes. The rules enforce it, this only asks.
 // An account that saved before the site was closed puts itself on the list. Old rules answer no to stengt, which counts as open.
-let harLov='';
+let harLov='',brukt=''; // brukt = the account whose invitation no longer worked
 async function lov(B){
   if(harLov==A.u)return;const inv=invitasjon();const u=A.u,m=await db('GET','medlem/'+u).catch(e=>{if(!e.nei)throw e});
   if(m?.av){sett('forge.invitasjon',null);throw Error('stengt ute')}
-  if(!m?.t&&inv&&await db('PUT','medlem/'+u,{h:'google',e:A.e,i:inv,t:{'.sv':'timestamp'}}).then(()=>1,e=>{if(!e.nei)throw e;sett('forge.invitasjon',null)}))await db('DELETE','soknad/'+u).catch(()=>{});
+  const M={h:'google',e:A.e,i:inv,t:{'.sv':'timestamp'}},ja=p=>p.then(()=>1,e=>{if(!e.nei)throw e});
+  // a code for a limited number of people (n, from forgeas.no) is counted down in the same write, the rules ask for it
+  if(!m?.t&&inv&&(await ja(db('PUT','medlem/'+u,M))||await ja(db('PATCH','',{['medlem/'+u]:M,[`invitasjon/${inv}/n`]:{'.sv':{increment:-1}}}))||(brukt=u,sett('forge.invitasjon',null))))await db('DELETE','soknad/'+u).catch(()=>{});
   else if(!m?.t){
     if(await db('GET','lagring/'+u+'/r')){await db('PUT','medlem/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}}).catch(e=>{if(!e.nei)throw e})}
     else if(await db('GET','stengt').catch(e=>{if(!e.nei)throw e})===true){
@@ -18964,7 +18966,7 @@ function portVis(){
   const H=document.documentElement.classList,i=inne(A),L=(VEV||port)&&!i&&(H.contains('laast')||document.body.dataset.view=='hub');H.toggle('laast',L);if(i)port=false;if(!L){window.forgeSpill?.();return}
   if(!valg)ov.hidden=true;
   const inv=!!invitasjon(),e=A?.e||'kontoen din',[t,p]=!A?inv?['Du er invitert','Logg inn med Google, så får du tilgang til Forge Games med en gang.']:['Siden er låst','Forge Games er bare for dem som har fått tilgang. Logg inn med Google for å spille.']
-    :nei=='venter'?['Venter på godkjenning',`Forespørselen om tilgang er sendt fra ${e}. Ta kontakt med administrator for å få den godkjent. Siden åpner seg av seg selv.`]
+    :nei=='venter'?['Venter på godkjenning',`${brukt&&brukt==A?.u?'Invitasjonen gjelder ikke lenger. ':''}Forespørselen om tilgang er sendt fra ${e}. Ta kontakt med administrator for å få den godkjent. Siden åpner seg av seg selv.`]
     :nei=='avslag'?['Ikke godkjent',`Forespørselen fra ${e} ble ikke godkjent. Ta kontakt med administrator hvis det er feil.`]
     :nei?['Ikke lenger tilgang',`${e} har ikke lenger tilgang til Forge Games. Ta kontakt med administrator hvis det er feil.`]
     :['Sjekker tilgangen',`Innlogget som ${e}.`];
@@ -19050,21 +19052,22 @@ const fbkApne=async()=>{if(!await eierSjekk())return ikkeEier('Denne kontoen kan
 $('kontoFb').onclick=fbkApne;
 $('fbkKopi').onclick=async()=>{try{await navigator.clipboard.writeText(fbkValgt().map(([,x])=>`${x.s}: ${x.x}\n(${fbkUnder(x)})`).join('\n\n'));fbkSi('Kopiert.')}catch(e){fbkSi('Fikk ikke kopiert.')}};
 {const lukk=()=>{fbkOv.hidden=true};$('fbkLukk').onclick=lukk;fbkOv.onclick=e=>{if(e.target==fbkOv)lukk()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!fbkOv.hidden){e.stopImmediatePropagation();lukk()}},true)}
-// ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. Only the owner can make, see and remove it; the rules check it when it is used ----------
+// ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. f = made by forgeas.no: never shown or removed here. Only the owner can make, see and remove it; the rules check it when it is used ----------
 {const io=$('invitSetOv');let K='',T=0;const si=t=>{$('invitSvar').textContent=t},adr=()=>location.origin+'/#inviter='+K;
 const tegn=async()=>{if(!window.qrcode)await new Promise((ok,nei)=>{const s=document.createElement('script');s.src='live/qr.js';s.onload=ok;s.onerror=nei;document.head.append(s)});
   const c=qrcode(0,'M');c.addData(adr());c.make();$('invitQr').innerHTML=c.createSvgTag({scalable:true,margin:2});$('invitDel').disabled=$('invitBort').disabled=false;$('invitBort').textContent='Trekk tilbake';
   si('Gjelder til '+new Date(T).toLocaleString('nb-NO',{weekday:'long',hour:'2-digit',minute:'2-digit'})+'. Alle som får lenken før det, slipper inn.')};
 const tom=t=>{K='';$('invitQr').textContent='';$('invitDel').disabled=true;si(t)};
-const hent=async ny=>{$('invitBort').disabled=true;try{const alle=await db('GET','invitasjon')||{},na=Date.now();
+const vaare=async()=>Object.fromEntries(Object.entries(await db('GET','invitasjon')||{}).filter(([,x])=>!x.f));
+const hent=async ny=>{$('invitBort').disabled=true;try{const alle=await vaare(),na=Date.now();
     for(const k in alle)if(alle[k].t<na)await db('DELETE','invitasjon/'+k);
     [K,T]=Object.entries(alle).filter(([,x])=>x.t>na+36e5).map(([k,x])=>[k,x.t])[0]||[];
     if(!K){K=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x&31]).join('');T=na+864e5;await db('PUT','invitasjon/'+K,{t:T})}
     await tegn()}catch(e){tom(e instanceof TypeError?'Ingen kontakt med nettet.':'Det gikk ikke. Prøv igjen.')}};
 $('kontoInvit').onclick=()=>{ov.hidden=true;tom('Lager koden …');io.hidden=false;hent()};
 $('invitDel').onclick=async()=>{const d={title:'Forge Games',text:'Du er invitert til Forge Games.',url:adr()};try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);si('Lenken er kopiert.')}}catch(e){if(e.name!='AbortError')si(d.url)}};
-// takes away every invitation that is out, then the same button makes a new one
-$('invitBort').onclick=async()=>{if(!K){tom('Lager koden …');return hent()}$('invitBort').disabled=true;try{await db('DELETE','invitasjon');tom('Invitasjonen er trukket tilbake. De som alt er inne, beholder tilgangen.');$('invitBort').textContent='Lag en ny'}catch(e){si('Det gikk ikke. Prøv igjen.')}$('invitBort').disabled=false};
+// takes away every invitation made here that is out, then the same button makes a new one
+$('invitBort').onclick=async()=>{if(!K){tom('Lager koden …');return hent()}$('invitBort').disabled=true;try{const k=Object.keys(await vaare());if(k.length)await db('PATCH','invitasjon',Object.fromEntries(k.map(k=>[k,null])));tom('Invitasjonen er trukket tilbake. De som alt er inne, beholder tilgangen.');$('invitBort').textContent='Lag en ny'}catch(e){si('Det gikk ikke. Prøv igjen.')}$('invitBort').disabled=false};
 const igjen=()=>{io.hidden=true};$('invitLukk').onclick=igjen;io.onclick=e=>{if(e.target==io)igjen()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!io.hidden){e.stopImmediatePropagation();igjen()}},true)}
 $('tilLukk').onclick=()=>{tilOv.hidden=true};tilOv.onclick=e=>{if(e.target==tilOv)tilOv.hidden=true};
 const tilLenke=()=>{const inv=location.hash.match(/^#inviter=([a-z0-9]{20})$/);if(inv){history.replaceState(null,'',location.pathname);if(!inne(A)){sett('forge.invitasjon',{k:inv[1],t:Date.now()});harLov='';if(!A)port=true;vis();(opptatt||Promise.resolve()).catch(()=>{}).then(stille)}}if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}if(location.hash=='#feedback'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','fb');fbkApne()}};addEventListener('hashchange',tilLenke);

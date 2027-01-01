@@ -1,7 +1,7 @@
 /* Lages av tools/pwa.py fra tools/nytt.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/nytt.js for hånd.
    Lastes sammen med siden, så UTGAVE er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
 'use strict';
-const UTGAVE = '1.213', NYTT = [["1.213", ["Forge0-100 viser bilde av 25 flere personer i spørsmålene."]], ["1.212", ["Kortet bak bildet ditt er delt i tydelige grupper."]], ["1.211", ["Feedback-lista til den som driver siden: merk meldinger som håndtert."]], ["1.210", ["Ny kontaktadresse: post@forgeas.no."]], ["1.209", ["Klargjort for egen nettadresse. Ingenting endres for deg ennå."]], ["1.208", ["Forge0-100 på TV: når spørsmålet gjelder en person, vises et bilde. Omtrent hundre av 242 er på plass."]]];
+const UTGAVE = '1.214', NYTT = [["1.214", ["Er en invitasjon utløpt eller brukt opp, får du beskjed om det når du logger inn."]], ["1.213", ["Forge0-100 viser bilde av 25 flere personer i spørsmålene."]], ["1.212", ["Kortet bak bildet ditt er delt i tydelige grupper."]], ["1.211", ["Feedback-lista til den som driver siden: merk meldinger som håndtert."]], ["1.210", ["Ny kontaktadresse: post@forgeas.no."]], ["1.209", ["Klargjort for egen nettadresse. Ingenting endres for deg ennå."]]];
 (() => {
   const liste = NYTT.map(([v, l]) => `<section><h3>${v}</h3>${l.map(t => `<p>${t}</p>`).join('')}</section>`).join('');
   const hub = document.getElementById('verBtn');
