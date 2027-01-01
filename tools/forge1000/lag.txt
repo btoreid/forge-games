@@ -3,8 +3,8 @@
 Sverige|450
 Finland|338
 Tyskland|358
-Frankrike|549
-Spania|506
+Frankrike|552
+Spania|505
 Italia|302
 Storbritannia|244
 Polen|313
@@ -19,7 +19,7 @@ Irak|438
 Marokko|447
 Kenya|580
 Madagaskar|587
-New Zealand|268
+New Zealand|269
 Cuba|110
 Chile|756
 Paraguay|407
@@ -27,17 +27,17 @@ Uruguay|176
 Zambia|753
 Zimbabwe|391
 Ghana|239
-Kamerun|475
+Kamerun|476
 Thailand|513
 Vietnam|331
-Malaysia|330
+Malaysia|331
 Filippinene|300
 Hviterussland|208
 Nepal|147
 Nord-Korea|121
 Sør-Korea|100
 Oman|310
-Afghanistan|652
+Afghanistan|653
 Botswana|582
 Tunisia|164
 @kode

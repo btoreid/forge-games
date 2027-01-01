@@ -103,7 +103,7 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 
 `live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det.
 
-Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
+Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Et nytt TV-spill skal ha sin egen lobby og egne spørsmålslåter i `SPILLELISTE`, og navnet på lista som andre felt i `Lyd(…)`, ellers høres det ut som ForgeQuiz. Endringer i miksen gjøres i `live/lyd.js`, så de gjelder alle spillene. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
 
 `tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
 
@@ -207,6 +207,17 @@ Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/op
 - Kan ikke versjonen hentes, starter spillet som vanlig.
 
 Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom` og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
+
+## Forsiden
+
+Bjørn 01.01.2027: kategoriene er ruter man går inn i, med favorittene under. Øverst ligger TV-kortet (`.tvk`), så rutene (`.ruter`, lista `RUTER`), så favorittene tre i bredden.
+
+- Kategorien ligger i adressen (`#kat-quiz`), så tilbakeknappen på mobilen går ut av den, og et spill går tilbake til kategorien det ble åpnet fra. `#kat-alle` er alle spillene.
+- Hjerte, dra-håndtak, beskrivelse og rekord vises inne i en kategori. På forsiden holder man inne en favoritt for å flytte den.
+- Et nytt spill havner i riktig rute med `data-kat="hjerne quiz kort action"` (ett eller flere) og `data-barn`. Bildene i ruta er de tre første spillene i kategorien.
+- Kategorier skrus av med knappen ved «Kategorier» (`forgegames.skjulkat`).
+
+Tester: `forside` og `kategori`.
 
 ## Koble til TV-en én gang
 

@@ -36,7 +36,7 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 'use strict';
 const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set(BANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = TI > 1 ? 'forge.tusen.spill' : 'forge.live.spill', TK = 'forge.live.tommel';
 const N = Nett('tv'); let me, P = {}, G, B = Brukt(N, 'forge.live.brukt'), tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
-const L = Lyd('forge.live.lyd'), RO = matchMedia('(prefers-reduced-motion:reduce)').matches, SPENN = 1500; // SPENN: ms nålen bruker på å finne svaret
+const L = Lyd('forge.live.lyd', TI > 1 ? 'tusen' : 'hundre'), RO = matchMedia('(prefers-reduced-motion:reduce)').matches, SPENN = 1500; // SPENN: ms nålen bruker på å finne svaret
 const STD = { n: 10, t: 30, lvl: 'mix', off: [], bull: false, fart: false, hel: false };
 const rot = () => 'rooms/' + G.code;
 L.tv(); Bytt.tv(TI > 1 ? 'tusen' : 'hundre', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
