@@ -1,2 +1,2 @@
 /* Laget av tools/pwa.py --sw */
-const VERSJON = 'b389f7c0dc';
+const VERSJON = 'c78f7f1908';

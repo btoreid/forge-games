@@ -96,12 +96,22 @@ const LAATER = {
   nattevakt: { v: 0.65, T: 40, S: 'moll', bpm: 92, akk: [0, 3, 6, 0], bass: '0...2...4...2...', mel: '..7.9...b...9... ..a.9...7....... ..8.a...8...6... ..b.9...7.......', sk: '....x.......x...', ha: 'x.x.x.x.x.x.x.x.', i: ['messing', 'klimpre', 'rund'], e: .25 },
   oppvarming: { v: 0.5, T: 40, S: 'dor', bpm: 116, akk: [0, 0, 3, 6], bass: '0..0..7.0..0..4.', komp: '....x.......x...', mel: '7..7..9.b...9... 7..7..4.7....... a..a..c.a...7... 8..8..a.8...6...', tr: 'x...x...x...x...', sk: '....x.......x..x', ha: '..x...x...x...x.', i: ['orgel', 'messing', 'fm', 'klimpre'] },
   ringen: { v: 0.55, T: 38, S: 'moll', bpm: 100, akk: [0, 5, 3, 4], bass: '0.....0.0...4...', mel: '7---4---7-9-b--- c---9---7------- a---c---a---7--- b---8---6-------', tr: 'x..x..x.x..x..x.', i: ['messing', 'fele', 'sag'], e: .1 },
+
+  /* Forge0-1000 */
+  storetall: { v: 0.72, T: 43, S: 'dur', akk: [0, 4, 5, 3], bass: '0..0..4.0..0..4.', komp: '..x...x...x...x.', mel: '9...7.9.b...7... 8...6.8.b...8... 9...7.9.c...9... a...7.a.c...a...', tr: 'x.......x.......', sk: '....x.......x...', i: ['messing', 'klimpre', 'rund', 'orgel'], fra: 0 },
+  tusenbein: { v: 0.68, T: 40, S: 'harm', N: 24, akk: [0, 0, 3, 4], bass: '0.....4.....0.....4.....', mel: 'b.9.7.9.b...9.......7... 7.9.b.9.7...4........... c.a.7.a.c...a.......7... b.8.6.8.b...d.......8...', tr: 'x...........x...........', i: ['klimpre', 'marimba', 'rund'], e: .15, fra: 0 },
+  hoyden: { v: 0.88, T: 36, S: 'lyd', akk: [0, 1, 0, 4], bass: '0.......0...4...', arp: '0.4.2.4.7.4.2.4.', mel: '7---9---b---d--- a---c---f---c--- e---d---b---9--- b---8---6---4---', i: ['fele', 'fløyte', 'rund', '', 'klimpre'], e: .2, fra: 0 },
+  dypet: { v: 0.8, T: 31, S: 'dor', N: 12, akk: [0, 6, 3, 0], bass: '0.....0..4..', arp: '..2.4...2.4.', mel: 'b..9..7..9.. a..8..6..8.. c..a..7..a.. b..9..7.....', tr: 'x.....x.....', i: ['trekkspill', 'bjelle', 'fm', '', 'marimba'], e: .2, fra: 0 },
+  telleverket: { v: 0.63, T: 38, S: 'mix', akk: [0, 0, 6, 3], bass: '0.0.4.4.0.0.4.4.', mel: '7.7.9.9.b.b.9... 7.7.9.9.b.b.d... 8.8.a.a.d.d.a... a.a.c.c.e.e.c...', ti: 'x...x...x...x...', ha: '..x...x...x...x.', i: ['marimba', 'orgel', 'rund'], fra: 0 },
+  milepaelen: { v: 0.81, T: 33, S: 'moll', akk: [0, 5, 2, 6], bass: '0...0.4.0...0.7.', komp: '....x.......x...', mel: 'b---..9.7---..9. c---..9.7---..5. d---..b.9---..b. a---..8.6---..8.', tr: 'x...x...x...x...', sk: '....x.......x...', i: ['messing', 'fløyte', 'sag', 'klimpre'], fra: 0 },
+  marsjen: { v: 0.56, T: 41, S: 'mix', bpm: 104, akk: [0, 3, 0, 6], bass: '0...4...0...4...', mel: '7.7.9...b.9.7... a.a.c...a.7.5... b.b.d...b.9.7... 8.8.a...8.6.4...', tr: 'x.......x.......', sk: '..xx..x...xx..x.', i: ['fløyte', 'messing', 'rund'], e: .1 },
 };
 /* Hvilke låter hvert spill trekker fra. Det som ikke står under spillet, hentes fra «felles» (ForgeQuiz og solospillet).
    Hvert spill skal ha egen lobby og egne låter, så de ikke høres like ut (Bjørn 01.01.2027) */
 const SPILLELISTE = {
   felles: { lobby: ['verkstedet', 'kaffepause', 'messehallen', 'kveldstid'], intro: ['vente1', 'vente2', 'vente3'], spill: ['ambolten', 'kullkjerra', 'belgen', 'rallaren', 'nagler', 'gnisten', 'tanga', 'kullstov', 'slaggvalsen', 'stempelet', 'messingen'], finale: ['finalen', 'hvitglod'], slutt: ['mesterstykket', 'skaal'] },
   hundre: { lobby: ['markedet', 'skumring', 'veienhjem'], spill: ['pendelen', 'maaleren', 'skalaen', 'gjetninga', 'viseren', 'femtiogfem', 'havna', 'nordavind'], finale: ['maalstreken', 'sisteslag'] },
+  tusen: { lobby: ['marsjen', 'kveldstid', 'veienhjem'], spill: ['storetall', 'tusenbein', 'hoyden', 'dypet', 'telleverket', 'milepaelen'], finale: ['sisteslag', 'maalstreken'] },
   iq: { lobby: ['observatoriet', 'nattevakt', 'regn'], spill: ['tannhjul', 'logikk', 'labyrint', 'vekta', 'sikringen', 'kullstov', 'gnisten'] },
   rumble: { lobby: ['oppvarming', 'ringen'], finale: ['sisteslag', 'finalen'], spill: ['stotet', 'smelta', 'jernneven', 'dansegulvet', 'stempelet', 'nagler'] },
   junior: { lobby: ['lillehammer', 'trampoline', 'togtur', 'veienhjem'], intro: ['vente2'] },

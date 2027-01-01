@@ -6,7 +6,7 @@ const galt = []; for (const [n, L] of Object.entries(LAATER)) {
   if (L.mel) { const t = L.mel.split(' '); if (t.some(x => x.length !== N) || L.akk.length % t.length && t.length % L.akk.length) galt.push(n + ' mel') } if (L.mel && !L.i[0] || L.komp && !L.i[3] || L.arp && !L.i[4]) galt.push(n + ' i');
 }
 sjekk(!galt.length, 'notene går opp ' + galt); sjekk(Object.values(SPILLELISTE).flatMap(x => Object.values(x).flat()).every(n => LAATER[n]), 'spillelistene peker på låter som finnes'); sjekk(Object.keys(ESC.ROM).every(r => LAATER[r]?.stem), 'alle rommene i ForgeEscape har egen stemning');
-const liste = (g, r) => SPILLELISTE[g]?.[r] || SPILLELISTE.felles[r], spill = ['felles', 'hundre', 'iq', 'rumble', 'junior', 'escape'], like = []; spill.forEach((g, i) => spill.slice(i + 1).forEach(h => { if (liste(g, 'lobby').every(n => liste(h, 'lobby').includes(n))) like.push(g + '/' + h) }));
+const liste = (g, r) => SPILLELISTE[g]?.[r] || SPILLELISTE.felles[r], spill = ['felles', 'hundre', 'tusen', 'iq', 'rumble', 'junior', 'escape'], like = []; spill.forEach((g, i) => spill.slice(i + 1).forEach(h => { if (liste(g, 'lobby').every(n => liste(h, 'lobby').includes(n))) like.push(g + '/' + h) }));
 sjekk(!like.length, 'hvert spill har sin egen lobby ' + like); sjekk(!liste('hundre', 'spill').some(n => liste('felles', 'spill').includes(n)), 'Forge0-100 og ForgeQuiz deler ingen spørsmålslåter');
 (async () => {
   const b = await chromium.launch(), p = await b.newPage(); p.on('pageerror', e => sjekk(false, e.message)); await p.goto('http://localhost:8123/personvern.html'); for (const f of ['laater.js', 'lyd.js']) await p.addScriptTag({ path: live + f });
