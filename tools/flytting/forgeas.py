@@ -22,6 +22,8 @@ EGNE = {
 }
 # Personvernteksten: (det som byttes, det nye). Settes inn én gang.
 PV = [
+    ('Den slettes fra databasen når den er fulgt opp, og senest etter ett år.', 'Den slettes fra databasen senest etter ett år.'),
+    ('It is deleted from the database once it has been followed up, and after one year at the latest.', 'It is deleted from the database after one year at the latest.'),
     ('og den som driver siden, får det på e-post', 'og Forge AS får det på e-post'),
     ('and the person running the site gets them by email', 'and Forge AS gets them by email'),
     ('Den som driver siden, får den på e-post og er den eneste som kan lese den.', 'Forge AS får den på e-post, og ingen andre kan lese den.'),

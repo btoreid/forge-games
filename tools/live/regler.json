@@ -82,8 +82,12 @@
     "feedback": {
       ".read": "auth != null && root.child('eier').val() === auth.uid",
       "$id": {
-        ".write": "auth != null && (newData.exists() ? (!data.exists() || data.child('x').val() === newData.child('x').val()) : root.child('eier').val() === auth.uid)",
+        ".write": "auth != null && (newData.exists() ? (!data.exists() || (data.child('x').val() === newData.child('x').val() && !data.child('h').exists())) : root.child('eier').val() === auth.uid)",
         ".validate": "$id.matches(/^[a-z0-9]{20}$/) && newData.hasChildren(['s', 'x', 't'])",
+        "h": {
+          ".write": "auth != null && root.child('eier').val() === auth.uid && data.parent().exists()",
+          ".validate": "root.child('eier').val() === auth.uid && newData.val() === now"
+        },
         "s": {
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 40"
         },

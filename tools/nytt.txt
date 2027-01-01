@@ -1,6 +1,7 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
-1.211|Forge AS står nå som ansvarlig for spillene, og personvernteksten er utvidet.
+1.212|Forge AS står nå som ansvarlig for spillene, og personvernteksten er utvidet.
+1.211|Feedback-lista til den som driver siden: merk meldinger som håndtert.
 1.210|Ny kontaktadresse: post@forgeas.no.
 1.209|Klargjort for egen nettadresse. Ingenting endres for deg ennå.
 1.208|Forge0-100 på TV: når spørsmålet gjelder en person, vises et bilde. Omtrent hundre av 242 er på plass.
