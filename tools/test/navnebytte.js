@@ -4,7 +4,7 @@ const side=async(w,h,mob,u)=>{const c=await b.newContext({viewport:{width:w,heig
 const bytt=async(p,n,knapp='#nb')=>{await p.click(knapp);await p.fill('#navnd input',n);await p.click('#navnd .go');await p.waitForSelector('#navnd',{state:'detached'})};
 const topp=(p,t)=>p.evaluate(()=>{const h=document.querySelector('header'),r=[...h.children].filter(e=>e.offsetWidth).map(e=>e.getBoundingClientRect());const v=document.querySelector('#hv');return h.scrollWidth<=h.clientWidth&&v.scrollWidth<=v.clientWidth+1&&r.every((x,i)=>x.right<=innerWidth&&(!i||x.left>=r[i-1].right-1))}).then(v=>krev(t+': topplinja får plass',v));
 const prov=async(navn,t,m)=>{const tv=await side(1280,720,false,t);await tv.waitForSelector('.kode');const kode=await tv.locator('.kode').innerText(),M=[];
-for(const n of['Anna','Kari']){const p=await side(360,740,true,m+'#'+kode);await p.fill('#navn',n);await p.click('.go');await p.waitForSelector('text=Du er med');M.push(p)}const[A,K]=M;
+for(const n of['Anna','Kari']){const p=await side(360,740,true,m+'#'+kode);await p.fill('#navn',n);await p.click('.go');await p.waitForSelector('#nb:visible');M.push(p)}const[A,K]=M;
 const pl=()=>tv.evaluate(()=>Object.entries(G.pl).filter(([,p])=>!p.bot).map(([u,p])=>[u,p.n,p.c,p.nr,p.v??null,JSON.stringify(p.tot??p.sv??0),G.master===u])),finn=async n=>(await pl()).find(x=>x[1]===n),heter=n=>tv.waitForFunction(n=>Object.values(G.pl).some(p=>p.n===n),n),uten=x=>JSON.stringify(x.filter((_,i)=>i!==1));
 await topp(A,navn+' lobby, styrer');await topp(K,navn+' lobby');
 // lobbyen: den synlige knappen, tomt navn og et navn som er i bruk
