@@ -190,5 +190,5 @@ function Escape3DMer(K) {
     },
     hend(h) { const P = K.P; if (h.e === 'delvis' || h.e === 'ferdig') for (const q of [-2.5, 0, 2.5]) gnist(w(q, .5), 18, 0x7dffa8, 3) }, anker: s => s.b.map((j, i) => ({ p: w(K.P.x(i), -1.62, .3), t: s.niva ? 'ABCDE'[i] : ['Høyde', 'Bredde', 'Forskyvning', 'Krusning', 'Tetthet'][j], k: s.niva ? 'lite' : 'navn', i })), ut() { slutt('bolger') },
   };
-  Escape3DFlere(K, { lagRom, tavle, spak, start, slutt, w, mot, plass, farget, glass, egen, ark, stol });
+  const F = { lagRom, tavle, spak, start, slutt, w, mot, plass, farget, glass, egen, ark, stol }; Escape3DFlere(K, F); Escape3DNye(K, F);
 }
