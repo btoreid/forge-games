@@ -38,8 +38,8 @@ function Logg(nokkel, { en = 'spørsmål', flere = 'spørsmål', tittel = 'Rette
 const LOGGIKON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/></svg>', LOGGKNAPP = (a, t = 'Tidligere spill') => `<div class="mer"><button type="button" ${a}>${LOGGIKON}${t}</button></div>`;
 const loggTv = apen => LOGGKNAPP(`data-k="logg" data-v="${apen ? 0 : 1}"`, apen ? 'Lukk loggen på TV-en' : 'Tidligere spill på TV-en'); // loggen ligger på TV-en og vises bare der
 /* Sendt som en kommando, siden databasen bare tar imot felt den kjenner */
-const meldInn = (N, sti) => { if (innlogget()) N.patch(sti, { c: { id: N.tid(), k: 'konto' } }).catch(() => {}) };
-const innlogga = (p, x) => { if (x.f || x.c?.k === 'konto') p.g = 1 };
+const meldInn = async (N, sti) => { if (!innlogget()) return; const v = await kontoMerke(sti.split('/')[1]); N.patch(sti, { c: { id: N.tid(), k: 'konto', ...(v ? { v } : {}) } }).catch(() => {}) };
+const innlogga = (p, x) => { if (x.f || x.c?.k === 'konto') p.g = 1; if (x.c?.k === 'konto' && x.c.v) p.km = x.c.v };
 /* Vinduet på TV-en. På TV uten mus får bare de siste spillene plass, og mobilen som styrer, åpner og lukker det. Bruker G, gem, send og PC fra siden.
    Et slettet spill får G.ul, så det ikke kommer tilbake når resultatet tegnes på nytt. */
 function LoggTv(LG) {
