@@ -1,0 +1,296 @@
+# Spørsmålene i Forge0-1000. @kategori|gruppe, så spørsmål|svar fra 0 til 1000|forklaring|nivå (1 lett, 2 middels, 3 vanskelig). Kjør ../forge100/bygg.py etterpå
+@Kropp|kropp
+Hvor mange knokler har et voksent menneske?|206|En nyfødt har rundt 300. Mange av dem vokser sammen etter hvert.|1
+Omtrent hvor mange knokler har et nyfødt barn?|300|Mange vokser sammen. En voksen har 206.|2
+Omtrent hvor mange muskler har kroppen som vi kan styre med viljen?|650|Tellemåten varierer litt, men vanligvis regner man rundt 650 skjelettmuskler.|2
+Omtrent hvor mange dager går det fra befruktning til fødsel hos mennesker?|266|38 uker er 266 dager. Regnet fra siste menstruasjon blir det 280.|2
+Omtrent hvor mange gram veier hjertet til en voksen mann?|300|Det er omtrent på størrelse med en knyttet neve.|2
+Omtrent hvor mange gram veier en nyre hos en voksen?|150|De fleste har to, og hver er omtrent så stor som en datamus.|3
+Omtrent hvor mange milliliter urin rommer en full blære hos en voksen?|500|De fleste kjenner at de må på do ved rundt det halve.|2
+Hvor mange milliliter blod gir man når man er blodgiver i Norge?|450|Kroppen har rundt fem liter, så det er under en tidel.|2
+Omtrent hvor mange milliliter luft går inn og ut i ett vanlig pust?|500|Tar du så dypt pust du kan, får du inn flere liter.|2
+Omtrent hvor mange centimeter lang er tynntarmen hos en voksen?|600|Rundt seks meter. Den ligger i mange folder i magen.|2
+@Dyr|dyr
+Omtrent hvor mange dager er en hest drektig?|340|Rundt elleve måneder. Føllet kan reise seg etter en times tid.|2
+Omtrent hvor mange dager er en ku drektig?|283|Litt over ni måneder, nesten det samme som mennesker.|2
+Omtrent hvor mange dager er en afrikansk elefant drektig?|660|Rundt 22 måneder. Det er det lengste av alle landdyr.|2
+Omtrent hvor mange dager er et esel drektig?|365|Ett år, en måned mer enn hesten.|3
+Omtrent hvor mange dager er en sau drektig?|147|Litt under fem måneder. Derfor kommer lammene om våren når sauen pares i november og desember.|2
+Omtrent hvor mange dager er en gris drektig?|115|Huskeregelen er tre måneder, tre uker og tre dager.|2
+Omtrent hvor mange dager er en sjiraff drektig?|450|Rundt 15 måneder. Kalven faller nesten to meter når den blir født.|3
+Omtrent hvor mange dager er en isbjørn drektig, fra paring til fødsel?|240|Rundt åtte måneder, men fosteret vokser bare den siste tiden.|3
+Omtrent hvor mange dager er en sjimpanse drektig?|230|Litt under åtte måneder.|3
+Hvor mange kilometer i timen kan en vandrefalk komme opp i når den stuper, omtrent?|390|Det er det raskeste dyret i verden. Målt rekord er 389 km/t.|2
+Omtrent hvor mange kilo kan en voksen hannløve veie?|190|Hunnen er mindre og veier rundt 130 kilo.|2
+Omtrent hvor mange kilo kan en voksen elgokse i Norge veie?|500|De største kan bli tyngre. Kua veier rundt 350.|2
+Omtrent hvor mange kilo veier en voksen isbjørnhann?|450|Hannen kan veie fra 300 til 700 kilo. Hunnen veier omtrent halvparten.|2
+Omtrent hvor mange kilo veier hjertet til en blåhval?|180|Et hjerte som ble veid i Canada, var på 180 kilo.|3
+Hvor mange slag i minuttet slår hjertet til en mus i ro, omtrent?|600|Små dyr har rask puls. En elefant har rundt 30.|2
+Hvor mange centimeter høy er en voksen sjiraffhann, omtrent?|550|Halsen har sju virvler, like mange som hos oss.|1
+Hvor mange centimeter høy er en voksen struts, omtrent?|250|Den er verdens største fugl og veier over 100 kilo.|2
+Omtrent hvor mange år kan en grønlandshai bli?|400|Forskere anslo i 2016 at en hai var 392 år, med stor usikkerhet.|2
+Omtrent hvor mange år ble islandsskjellet Ming, det eldste dyret vi vet alderen på?|507|Alderen ble funnet ved å telle ringene i skallet.|3
+@Naturvitenskap|stoff
+Ved hvor mange grader celsius smelter bly?|327|Lavt for et metall. Derfor kan bly smeltes over et bål.|2
+Ved hvor mange grader celsius smelter tinn?|232|Tinn brukes i lodding fordi det smelter så lett.|3
+Ved hvor mange grader celsius smelter sink?|420|Sink brukes til å hindre rust på stål.|3
+Ved hvor mange grader celsius smelter aluminium?|660|Jern må opp i 1538 grader.|2
+Ved hvor mange grader celsius smelter sølv?|962|Gull smelter ved 1064 grader.|2
+Ved hvor mange grader celsius koker svovel, omtrent?|445|Det smelter ved 115 grader.|3
+Ved hvor mange grader celsius koker kvikksølv, omtrent?|357|Kvikksølv er det eneste metallet som er flytende ved romtemperatur.|3
+Ved hvor mange grader fahrenheit koker vann ved havnivå?|212|100 · 1,8 + 32 = 212. Vann fryser ved 32.|1
+Hvor mange kelvin er 0 grader celsius, avrundet?|273|Det absolutte nullpunktet ligger på −273,15 grader celsius.|1
+Hvor mange kelvin er 100 grader celsius, avrundet?|373|100 + 273 = 373.|2
+Hvor mange kelvin er 20 grader celsius, avrundet?|293|20 + 273 = 293.|2
+Hvor mange meter beveger lyden seg i sekundet i luft ved 20 grader, omtrent?|343|Derfor er tordenen rundt en kilometer unna når det går tre sekunder fra lynet.|1
+Omtrent hvor mange tusen kilometer i sekundet går lyset?|300|Nøyaktig 299 792 kilometer i sekundet.|1
+Omtrent hvor mange sekunder bruker lyset fra sola til jorda?|499|Litt over åtte minutter: 150 millioner kilometer delt på 300 000 kilometer i sekundet.|2
+Omtrent hvor mange tusen kilometer er det fra jorda til månen?|384|Avstanden varierer fra rundt 357 000 til 407 000 kilometer.|1
+Omtrent hvor mange millioner kilometer er det fra sola til jorda?|150|Avstanden kalles en astronomisk enhet.|1
+Omtrent hvor mange millioner kilometer er det fra sola til Mars i snitt?|228|Halvannen gang så langt som til jorda.|2
+Omtrent hvor mange millioner kilometer er det fra sola til Jupiter i snitt?|778|Litt over fem ganger så langt som til jorda.|3
+Omtrent hvor mange millioner kilometer er det fra sola til Venus i snitt?|108|Venus er den nærmeste naboplaneten når den er på vår side av sola.|3
+Hvor mange jorddøgn bruker Mars på en runde rundt sola?|687|Nesten to jordår.|2
+Hvor mange jorddøgn bruker Venus på en runde rundt sola?|225|Venus roterer så sakte at den bruker 243 jorddøgn på en runde rundt seg selv.|2
+Hvor mange jorddøgn bruker Venus på å rotere én gang rundt seg selv?|243|Det er lengre enn et år på Venus, som er 225 jorddøgn.|3
+Hvor mange jorddøgn bruker Merkur på en runde rundt sola?|88|Den er innerst og går raskest.|2
+Omtrent hvor mange grader celsius er det på overflaten av Venus?|465|Den tykke atmosfæren av karbondioksid holder på varmen.|2
+Omtrent hvor mange kilometer over jorda går Den internasjonale romstasjonen?|400|Den går rundt jorda på omtrent 90 minutter.|1
+Hvor mange kilometer i diameter er dvergplaneten Ceres, omtrent?|940|Den er det største legemet i asteroidebeltet.|3
+Omtrent hvor mange jordkloder måler sola fra side til side?|109|Sola er 1,39 millioner kilometer bred, jorda 12 742 kilometer.|2
+Omtrent hvor mange ganger tyngre enn jorda er Jupiter?|318|Den er tyngre enn alle de andre planetene til sammen.|2
+Omtrent hvor mange tusen ganger tyngre enn jorda er sola?|333|Sola har over 99 prosent av massen i solsystemet.|3
+Hvor mye veier en kubikkdesimeter olivenolje i gram, omtrent?|915|Den er lettere enn vann, som veier 1000 gram, og flyter derfor.|2
+Hvor mange gram veier en liter is, omtrent?|917|En liter vann veier 1000 gram. Derfor flyter isen.|2
+Hvor mange gram veier en liter ren alkohol, omtrent?|789|Sprit er lettere enn vann.|3
+Hvor mange gram veier en liter bensin, omtrent?|745|Den flyter på vann, og derfor slukker man ikke bensinbrann med vann.|3
+Hvor mange døgn er det i et vanlig år?|365|Jorda bruker 365 døgn og nesten seks timer. Derfor får vi skuddår.|1
+Hvor mange nanometer er bølgelengden til grønt lys, omtrent?|530|Synlig lys går fra rundt 380 til 750 nanometer.|3
+Hvor mange nanometer er bølgelengden til rødt lys, omtrent?|700|Rødt har den lengste bølgelengden vi ser. Fiolett er rundt 400.|3
+Hvor mange nanometer er bølgelengden til fiolett lys, omtrent?|400|Kortere bølgelengder er ultrafiolette, og dem ser vi ikke.|3
+Omtrent hvor mange millioner år er det siden de første dinosaurene levde?|230|De dukket opp i perioden trias.|2
+Omtrent hvor mange millioner år er det siden dinosaurene døde ut?|66|En asteroide traff Mexico. Fuglene overlevde og er etterkommere av dinosaurer.|1
+Omtrent hvor mange millioner år er det siden perioden jura begynte?|201|Jura varte til for 145 millioner år siden.|3
+Omtrent hvor mange millioner år er det siden perioden kambrium begynte?|539|Da dukket de fleste store dyregruppene opp.|3
+@Geografi|hoyde
+Hvor mange meter over vannet går tårnene på Golden Gate-broen, omtrent?|227|Broen åpnet i 1937 og er malt i fargen «International Orange».|3
+Hvor mange meter høyt er Eiffeltårnet, med antennen?|330|Det ble bygd til verdensutstillingen i 1889.|1
+Hvor mange meter høyt er Burj Khalifa i Dubai?|828|Verdens høyeste bygning siden 2010.|1
+Hvor mange meter høyt er taket på Empire State Building, uten antennen?|381|Det var verdens høyeste bygning fra 1931 og i nesten 40 år.|2
+Hvor mange meter høyt er Taipei 101 i Taiwan?|508|Det var verdens høyeste bygning fra 2004 til 2010.|3
+Hvor mange meter høyt er Shanghai Tower i Kina?|632|Det er den høyeste bygningen i Kina.|3
+Hvor mange meter høyt er Tokyo Skytree?|634|Tårnet sender TV og radio. 634 kan leses «mu-sa-shi», det gamle navnet på området.|3
+Hvor mange meter høyt er CN Tower i Toronto?|553|Det var verdens høyeste frittstående byggverk i over 30 år.|2
+Hvor mange meter høy er skyskraperen The Shard i London?|310|Det er den høyeste bygningen i Storbritannia.|3
+Hvor mange meter høy er One World Trade Center i New York, med spiret?|541|1776 fot, etter året USA ble selvstendig.|2
+Omtrent hvor mange meter høy var Keopspyramiden da den var ny?|147|I dag er den rundt 138 meter.|2
+Hvor mange meter høyt er fossen Angel i Venezuela, fra topp til bunn?|979|Verdens høyeste foss.|1
+Hvor mange meter høy er Petronas-tårnene i Kuala Lumpur?|452|De to tårnene er knyttet sammen med en bro i 41. etasje.|3
+Hvor mange meter under havet ligger bredden av Dødehavet, omtrent?|430|Det laveste stedet på land. Vannet synker rundt en meter i året.|2
+Hvor mange meter høy er Uluru over sletta rundt, omtrent?|348|Den røde klippen i Australia har også blitt kalt Ayers Rock.|3
+Hvor mange meter høy er Gateway Arch i St. Louis?|192|Buen er like bred som den er høy.|3
+Hvor mange trinn er det i det skjeve tårnet i Pisa? Svar omtrent.|294|Tallet varierer litt, for trappa på den ene siden har to trinn mindre.|3
+Omtrent hvor mange meter dyp er Nordsjøen i snitt?|95|Den er grunn. Norskerenna langs kysten vår går ned i over 700 meter.|3
+Omtrent hvor mange meter dypt er Bodensjøen på det dypeste?|251|Sjøen deles av Tyskland, Østerrike og Sveits.|3
+Omtrent hvor mange meter dypt er Loch Ness på det dypeste?|230|Det er mer vann der enn i alle sjøene i England og Wales til sammen.|2
+@Geografi|geo
+Hvor mange kilometer lang er Suezkanalen?|193|Den åpnet i 1869 og knytter Middelhavet til Rødehavet.|2
+Hvor mange kilometer lang er Themsen, omtrent?|346|Den renner gjennom London og ut i Nordsjøen.|3
+Hvor mange kilometer lang er Seinen, omtrent?|777|Den renner gjennom Paris og ut i Den engelske kanal.|3
+Omtrent hvor mange millioner innbyggere har USA?|340|Det er verdens tredje mest folkerike land.|1
+Omtrent hvor mange millioner innbyggere har Brasil?|213|Det er størst i Sør-Amerika.|2
+Omtrent hvor mange millioner innbyggere har Indonesia?|285|Landet ligger på flere enn 17 000 øyer.|2
+Omtrent hvor mange millioner innbyggere har Pakistan?|255|Det er det femte mest folkerike landet.|3
+Omtrent hvor mange millioner innbyggere har Nigeria?|235|Flest i Afrika.|2
+Omtrent hvor mange millioner innbyggere har Russland?|144|De fleste bor i den europeiske delen.|2
+Omtrent hvor mange millioner innbyggere har Japan?|123|Tallet går ned hvert år.|2
+Omtrent hvor mange millioner innbyggere har Mexico?|131|Det er størst av landene der spansk er hovedspråk.|3
+Omtrent hvor mange millioner mennesker bor i EU?|450|Etter at Storbritannia gikk ut, er Tyskland størst.|1
+Omtrent hvor mange tusen innbyggere har Island?|390|Over halvparten bor i og rundt Reykjavik.|2
+Omtrent hvor mange tusen innbyggere har Malta?|570|Et av de tettest befolkede landene i Europa.|3
+Omtrent hvor mange tusen innbyggere har Luxembourg?|680|Nesten halvparten er utenlandske statsborgere.|3
+Hvor mange kvadratkilometer er Singapore, omtrent?|735|Landet vokser fordi de fyller ut i havet.|3
+Hvor mange kvadratkilometer er Malta?|316|Mindre enn Oslo kommune, som er på 454.|3
+Hvor mange kvadratkilometer er Liechtenstein?|160|Landet ligger mellom Sveits og Østerrike.|2
+Hvor mange kvadratkilometer er Andorra?|468|Landet ligger i Pyreneene mellom Frankrike og Spania.|3
+@Norge|norge
+Hvor mange representanter sitter på Stortinget?|169|Tallet har vært 169 siden valget i 2005.|1
+Hvor mange kommuner har Norge etter oppdelingen i 2024?|357|Det var 428 før kommunereformen.|2
+Hvor mange kommuner hadde Norge i 2013, før kommunereformen?|428|I 1960-årene var det over 700.|2
+Omtrent hvor mange kommuner hadde Norge i 1950?|744|Schei-komiteen slo sammen mange av dem i 1960-årene.|3
+Hvor mange meter over havet er platået på Preikestolen?|604|Det stuper rett ned i Lysefjorden.|1
+Hvor mange meter over havet er toppen av Ulriken i Bergen?|643|Det er det høyeste av fjellene rundt byen.|2
+Hvor mange meter over havet ligger utsiktspunktet på Fløyen i Bergen?|320|Fløibanen bruker rundt seks minutter opp.|2
+Hvor mange meter dyp er Mjøsa på det dypeste, omtrent?|453|Norges største innsjø.|2
+Hvor mange meter dypt er Hornindalsvatnet på det dypeste?|514|Europas dypeste innsjø.|2
+Hvor mange kvadratkilometer er Mjøsa, omtrent?|369|Den er nesten dobbelt så stor som Femunden.|2
+Hvor mange kilometer lang er Glomma, omtrent?|621|Norges lengste elv. Den renner ut ved Fredrikstad.|1
+Hvor mange kilometer lang er Sognefjorden, omtrent?|205|Norges lengste fjord og en av de lengste i verden.|1
+Hvor mange kilometer lang er Hardangerfjorden, omtrent?|179|Den nest lengste i Norge.|2
+Omtrent hvor mange tusen innbyggere har Oslo kommune?|725|Byen har vokst med over 200 000 siden år 2000.|1
+Omtrent hvor mange tusen innbyggere har Bergen kommune?|294|Norges nest største kommune.|1
+Omtrent hvor mange tusen innbyggere har Trondheim kommune?|216|Norges tredje største kommune.|2
+Omtrent hvor mange tusen innbyggere har Stavanger kommune?|150|Fjerde størst, og størst i Rogaland.|2
+Hvor mange tusen kvadratkilometer er Norge med Svalbard og Jan Mayen, omtrent?|385|Uten dem er det rundt 324 000 kvadratkilometer.|2
+Omtrent hvor mange kvadratkilometer er Oslo kommune?|454|To tredeler er skog og vann.|2
+Hvor mange kilometer lang er Bergensbanen mellom Hønefoss og Bergen, omtrent?|371|Banen går over Hardangervidda og åpnet i 1909.|2
+Hvor mange kilometer lang er Nordlandsbanen, omtrent?|729|Norges lengste jernbanestrekning, fra Trondheim til Bodø.|3
+Hvor mange meter over havet ligger Myrdal stasjon, der Flåmsbana møter Bergensbanen?|866|Flåmsbana starter nede ved fjorden og klatrer hele veien på 20 kilometer.|2
+Hvor mange figurer er det på Monolitten i Vigelandsparken?|121|Den er hogd i én blokk og er over 14 meter høy.|2
+Hvor mange meter over havet ligger Røros, omtrent?|628|Bergstaden står på UNESCOs verdensarvliste.|3
+@Historie|hist
+I hvilket år begravde Vesuv byen Pompeii?|79|Asken dekket byen, og den ble først gravd fram på 1700-tallet.|2
+I hvilket år falt det vestromerske riket, slik det vanligvis regnes?|476|Den siste keiseren ble avsatt av hærføreren Odovakar.|3
+I hvilket år gikk vikingene til angrep på klosteret i Lindisfarne?|793|Angrepet regnes som starten på vikingtiden.|1
+I hvilket år ble Karl den store kronet til keiser i Roma?|800|Paven kronet ham 1. juledag.|2
+I hvilket år sto slaget ved Hafrsfjord, slik det tradisjonelt regnes?|872|Harald Hårfagre vant og samlet store deler av Norge.|1
+I hvilket år skal Olav Tryggvason ha grunnlagt Trondheim?|997|Byen feiret tusen år i 1997.|2
+I hvilket år falt Olav Tryggvason i slaget ved Svolder, slik det tradisjonelt regnes?|1000|Han hoppet fra skipet Ormen Lange.|3
+I hvilket år samlet keiser Konstantin kirkemøtet i Nikea?|325|Møtet laget grunnlaget for den nikenske trosbekjennelsen.|3
+I hvilket år flyttet profeten Muhammed fra Mekka til Medina?|622|Flyttingen heter hijra og er år 1 i den muslimske kalenderen.|2
+I hvilket år døde profeten Muhammed?|632|Han døde i Medina.|3
+I hvilket år før Kristus ble Roma grunnlagt, ifølge sagnet?|753|Sagnet sier at Romulus grunnla byen etter en krangel med broren Remus.|2
+I hvilket år før Kristus ble de første olympiske leker holdt, slik det vanligvis regnes?|776|De ble holdt i Olympia i Hellas.|2
+I hvilket år før Kristus sto slaget ved Maraton?|490|Historien om løperen som døde etter å ha meldt om seieren, ga oss maratonløpet.|3
+I hvilket år før Kristus sto slaget ved Thermopylene?|480|Spartas kong Leonidas og 300 spartanere falt mot perserne.|3
+I hvilket år før Kristus døde Aleksander den store?|323|Han døde i Babylon, 32 år gammel.|3
+I hvilket år før Kristus ble Sokrates dømt til å drikke gift?|399|Han var rundt 70 år.|3
+I hvilket år før Kristus gikk Hannibal over Alpene med elefanter?|218|Han angrep Roma fra nord.|3
+Omtrent hvor mange spartanere sto med kong Leonidas ved Thermopylene, ifølge historien?|300|De hadde flere tusen andre grekere med seg i starten.|1
+Hvor mange dager varte beleiringen av Leningrad?|872|Fra september 1941 til januar 1944.|3
+Hvor mange meter lang var Titanic?|269|Det var verdens største skip da det sank i 1912.|1
+Omtrent hvor mange overlevde forliset til Titanic?|710|Rundt 1500 døde.|2
+@Sport|sport
+Hvor mange kamper spilles det i en Premier League-sesong til sammen?|380|20 lag spiller mot hverandre to ganger: 20 · 19 = 380.|2
+Hvor mange kamper spilles det i en Eliteserie-sesong til sammen?|240|16 lag spiller mot hverandre to ganger: 16 · 15 = 240.|2
+Hvor mange poeng er det høyeste man kan få i én serie i bowling?|300|Tolv strike på rad.|1
+Hvor mange poeng starter man vanligvis med i dart i VM?|501|Man teller ned til null og må avslutte på en dobbel.|1
+Hvor mange poeng er det høyeste man kan få med tre piler i dart?|180|Tre ganger trippel 20.|1
+Hvor mange poeng er det høyeste man kan stenge med i dart?|170|To ganger trippel 20 og så midten: 60 + 60 + 50.|2
+Hvor mange poeng gir en perfekt serie i snooker?|147|15 ganger rød og svart, så alle de fargede kulene.|2
+Hvor mange centimeter hoppet Mike Powell da han satte verdensrekord i lengdehopp i 1991?|895|8,95 meter. Han slo Bob Beamons hopp fra 1968 med fem centimeter.|2
+Hvor mange centimeter hoppet Javier Sotomayor da han satte verdensrekord i høydehopp i 1993?|245|2,45 meter, høyere enn et fotballmål.|2
+Hvor mange centimeter hoppet Galina Tsjistjakova da hun satte verdensrekord i lengdehopp i 1988?|752|7,52 meter, 20 centimeter lengre enn et fotballmål er bredt.|3
+Hvor mange centimeter hoppet Yaroslava Mahuchikh da hun satte verdensrekord i høydehopp i 2024?|210|Den gamle rekorden på 209 hadde stått siden 1987.|3
+Hvor mange centimeter hoppet Bob Beamon i OL i 1968?|890|Han slo rekorden med 55 centimeter.|3
+Hvor mange centimeter over gulvet henger basketballkurven?|305|Ti fot.|2
+Hvor mange centimeter bredt er et fotballmål innvendig?|732|Og 244 centimeter høyt.|2
+Hvor mange centimeter høyt er et fotballmål?|244|Åtte fot.|2
+Hvor mange centimeter bredt er et håndballmål?|300|Og to meter høyt.|2
+Hvor mange centimeter høyt er nettet i volleyball for menn?|243|For kvinner er det 224.|3
+Hvor mange centimeter høyt er nettet i volleyball for kvinner?|224|For menn er det 243.|3
+Hvor mange centimeter langt er et bordtennisbord?|274|Ni fot. Det er 152,5 centimeter bredt.|2
+Hvor mange meter er det fra start til mål på en bane i friidrett, én runde i innerste bane?|400|En 1500-meter er tre runder og 300 meter.|1
+Hvor mange gram veier en fotball i full størrelse, omtrent?|430|Reglene sier mellom 410 og 450 gram.|2
+Hvor mange gram veier en basketball for menn, omtrent?|600|Den er rundt 24 centimeter i diameter.|3
+Hvor mange gram veier et spyd for menn?|800|Kvinnenes spyd veier 600 gram.|2
+Hvor mange gram veier et spyd for kvinner?|600|Mennenes spyd veier 800 gram.|3
+Hvor mange gram veier en ishockeypuck, omtrent?|165|Mellom 156 og 170 gram. Den fryses før kampen så den spretter mindre.|2
+Hvor mange meter er det lengste hekkeløpet for menn i friidrett?|400|Det korte er 110 meter.|2
+@Hverdag|hverdag
+Hvor mange timer er det i en måned på 30 dager?|720|30 · 24 = 720.|2
+Hvor mange minutter er det i ti timer?|600|10 · 60 = 600.|1
+Hvor mange sekunder er det i ti minutter?|600|10 · 60 = 600.|1
+Hvor mange uker er det i ti år, omtrent?|522|3652 dager delt på 7 er 522.|2
+Hvor mange måneder er det i 50 år?|600|50 · 12 = 600.|1
+Hvor mange måneder har du levd når du fyller 18 år?|216|18 · 12 = 216.|1
+Hvor mange milliliter er det i en vanlig halvliter?|500|En liter er 1000 milliliter.|1
+Hvor mange milliliter er det i en standard vinflaske?|750|Det holder til fem glass.|1
+Hvor mange milliliter er det i en vanlig liten boks brus i Norge?|330|En stor boks er 500.|1
+Hvor mange minutter er det i et halvt døgn?|720|12 · 60 = 720.|1
+Hvor mange dager er det i et skuddår?|366|29. februar kommer i tillegg.|1
+Hvor mange timer er det i en uke?|168|7 · 24 = 168.|1
+Hvor mange sekunder er det i et kvarter?|900|15 · 60 = 900.|1
+Hvor mange gram smør er det i en vanlig pakke Meierismør eller TINE Smør?|500|Det finnes også pakker på 250 gram.|1
+Hvor mange gram hvetemel er det i fem desiliter, omtrent?|300|En desiliter mel veier rundt 60 gram.|1
+Hvor mange kilokalorier er det i hundre gram smør, omtrent?|740|Smør er over 80 prosent fett, og hvert gram fett gir ni kilokalorier.|2
+Hvor mange kilokalorier er det i hundre gram ren olivenolje, omtrent?|900|Ren olje er bare fett: 100 · 9 = 900.|2
+Hvor mange kilokalorier er det i hundre gram sukker, omtrent?|400|Hvert gram karbohydrat gir fire kilokalorier.|2
+Hvor mange kilokalorier er det i hundre gram melkesjokolade, omtrent?|540|En vanlig plate på 200 gram har altså over tusen.|1
+Hvor mange kilokalorier er det i en Big Mac, omtrent?|505|Tallet varierer litt fra land til land.|2
+Hvor mange milligram koffein om dagen regnes som trygt for en frisk voksen?|400|Det er omtrent fire kopper kaffe.|2
+Hvor mange millimeter høyt er et A4-ark?|297|Og 210 millimeter bredt.|1
+Hvor mange millimeter bredt er et A4-ark?|210|Og 297 millimeter høyt.|2
+Hvor mange millimeter høyt er et A3-ark?|420|Det er to A4-ark ved siden av hverandre: 2 · 210.|2
+Hvor mange millimeter høyt er et A2-ark?|594|To A4-ark over hverandre: 2 · 297.|3
+Hvor mange gram pasta går det til fire voksne når hver får 90 gram?|360|4 · 90 = 360.|1
+Hvor mange gram veier sju vanlige egg på 60 gram?|420|7 · 60 = 420.|1
+Hvor mange volt er det i en vanlig stikkontakt i Norge?|230|I USA er det 120.|1
+Hvor mange volt er det i en vanlig stikkontakt i USA?|120|I Norge er det 230.|2
+Hvor mange centimeter lang er en vanlig norsk seng?|200|Det finnes også senger på 210 og 220.|1
+Hvor mange kroner er den største norske seddelen verdt?|1000|Den har et bilde av havet på forsiden.|1
+Hvor mange centimeter høyt er taket i et vanlig nytt hus i Norge?|240|Kravet er minst 2,4 meter i rom for opphold, med noen unntak.|2
+@Kultur og spill|kultur
+Hvilket tall står i tittelen på Ray Bradburys roman om bokbrenning, «Fahrenheit …»?|451|Bradbury mente at papir tar fyr ved 451 grader fahrenheit.|1
+Hvor mange dalmatinere er det i den kjente Disney-filmen?|101|«101 dalmatinere» kom i 1961.|1
+Hvor mange salmer er det i Salmenes bok i Bibelen?|150|Den er den lengste boka i Bibelen.|1
+Hvor gammel ble Metusalem ifølge Bibelen?|969|Han er den eldste i Bibelen. Noah var barnebarnet hans.|1
+Hvor gammel ble Noah ifølge Bibelen?|950|Han var 600 år da storflommen kom.|3
+Hvor gammel ble Adam ifølge Bibelen?|930|Det står i Første Mosebok, kapittel fem.|3
+Hvor gammel var Noah da storflommen kom, ifølge Bibelen?|600|Han levde 350 år til.|2
+Hvor mange alen lang var Noahs ark ifølge Bibelen?|300|Og 50 alen bred og 30 alen høy. 300 alen er rundt 135 meter.|3
+Hvilket tall er «dyrets tall» i Johannes' åpenbaring?|666|Mange forskere mener at det viser til keiser Nero.|1
+Hvor mange kapitler er det i Det nye testamentet?|260|Fordelt på 27 bøker.|3
+Hvor mange kapitler er det i Det gamle testamentet?|929|Med 260 i Det nye blir det 1189 til sammen.|3
+Hvor mange suraer er det i Koranen?|114|De er stort sett ordnet etter lengde, med de lange først.|2
+Hvilket nummer har Gringotts-hvelvet der De vises stein lå i «Harry Potter»?|713|Hagrid hentet den dagen Harry fikk skolesakene.|3
+Hvilket nummer har Harry Potters eget hvelv i Gringotts?|687|Foreldrene hans la igjen en liten formue.|3
+Hvor mange poeng er en gullsnopp verdt i rumpeldunk?|150|Kampen er over når den er fanget.|1
+Hvilket agentnummer har James Bond?|7|007. De to nullene betyr at han har lov til å drepe.|1
+Hvor mange engelske mil vil The Proclaimers gå først i refrenget på «I'm Gonna Be»?|500|Og så 500 til.|1
+Hvor mange episoder er det av «Friends»?|236|Fordelt på ti sesonger.|2
+Hvor mange episoder er det av «Seinfeld»?|180|Fordelt på ni sesonger.|3
+Hvor mange episoder er det av «The Big Bang Theory»?|279|Fordelt på tolv sesonger.|2
+Hvor mange episoder er det av «How I Met Your Mother»?|208|Fordelt på ni sesonger.|3
+Hvor mange episoder er det av den amerikanske «The Office»?|201|Fordelt på ni sesonger.|2
+Hvor mange minutter varer «Titanic» fra 1997, omtrent?|194|Tre timer og et kvarter. Filmen fikk elleve Oscar-priser.|2
+Hvor mange minutter varer «Atter en konge» i kinoversjonen, omtrent?|201|Den siste filmen i «Ringenes herre» vant elleve Oscar-priser.|2
+Hvor mange minutter varer «Avengers: Endgame», omtrent?|181|Litt over tre timer.|2
+Hvor mange minutter varer «Tatt av vinden», omtrent?|238|Nesten fire timer, og med pause midtveis da den gikk på kino.|3
+Hvor mange minutter varer «Oppenheimer», omtrent?|180|Nøyaktig tre timer.|2
+Hvor mange sekunder varer «Bohemian Rhapsody», omtrent?|355|5 minutter og 55 sekunder: 5 · 60 + 55 = 355.|2
+Hvor mange sekunder varer «Stairway to Heaven», omtrent?|482|8 minutter og 2 sekunder: 8 · 60 + 2 = 482.|2
+Hvor mange sekunder varer «Hey Jude», omtrent?|431|7 minutter og 11 sekunder: 7 · 60 + 11 = 431.|3
+Hvor mange sekunder varer «Hotel California», omtrent?|391|6 minutter og 31 sekunder: 6 · 60 + 31 = 391.|2
+Hvor mange sekunder varer komposisjonen «4′33″» av John Cage?|273|4 · 60 + 33 = 273. Musikerne spiller ingenting.|2
+@Teknologi|teknologi
+Hvor mange kilometer i timen flyr et vanlig rutefly, omtrent?|900|Lyden går rundt 1060 kilometer i timen i den høyden.|1
+Hvor mange kilometer i timen kjører det raskeste hurtigtoget i Kina som går i vanlig trafikk, mellom byene?|350|Noen tog går på magneter og er enda raskere, men på korte strekninger.|2
+Hvor mange kilometer i timen kjørte det japanske magnettoget som satte rekord i 2015?|603|Toget svever over skinnene.|3
+Hvor mange kilometer i timen er toppfarten til Flytoget?|210|Det er også farten på Gardermobanen.|2
+Hvor mange passasjerer har Airbus A380 plass til med bare økonomiklasse, høyest tillatte tall?|853|De fleste selskapene har rundt 500 seter.|3
+Hvor mange passasjerer har en Boeing 737-800 vanligvis, slik Norwegian bruker den?|186|Seks seter på hver rad med en midtgang.|2
+Hvilken feilkode får du når en nettside ikke finnes?|404|404 betyr at tjeneren svarer, men ikke finner siden.|1
+Hvilken statuskode betyr at en nettside er i orden?|200|404 betyr at den ikke finnes, og 500 at noe er galt på tjeneren.|2
+Hvor mange byte er det i en halv kibibyte?|512|En kibibyte er 1024 byte.|2
+Hvor mange verdier kan én byte ha?|256|Åtte biter: 2 opphøyd i 8.|1
+Hvor mange megabyte rommer en vanlig CD, omtrent?|700|Det er 80 minutter musikk.|1
+Hvor mange kilobyte var det plass til på en vanlig diskett på 5¼ tomme med dobbel tetthet?|360|Den senere 3½-tommeren hadde 1440.|3
+Hvor mange tegn var det plass til i den første SMS-standarden?|160|Lengre meldinger deles opp og settes sammen igjen på mobilen.|1
+Hvor mange tegn kan et innlegg på X ha uten abonnement?|280|Grensen var 140 fram til 2017.|2
+Hvor mange meter lang er det største cruiseskipet, Icon of the Seas, omtrent?|365|Det er nesten 100 meter lengre enn Titanic.|2
+Hvor mange meter langt er containerskipet Ever Given, som sto fast i Suezkanalen?|400|Det sperret kanalen i seks dager i 2021.|2
+Hvor mange meter langt er et amerikansk hangarskip i Nimitz-klassen, omtrent?|333|Det har plass til rundt 5000 mennesker.|3
+@Allmennkunnskap|allment
+Hvor mye blir alle tallene på rulettbordet fra 1 til 36 til sammen?|666|36 · 37 / 2 = 666. Derfor kalles rulett djevelens spill.|3
+Hvor mange grader er det i en hel sirkel?|360|Tallet kommer fra babylonerne, som regnet med 60.|1
+Hvilket nummer ringer man til politiet i Norge i nødstilfeller?|112|110 er brann og 113 er ambulanse.|1
+Hvilket nummer ringer man til ambulansen i Norge?|113|110 er brann og 112 er politi.|1
+Hvilket nummer ringer man til brannvesenet i Norge?|110|112 er politi og 113 er ambulanse.|1
+Hvilket nødnummer bruker man i USA?|911|I Europa er det 112.|1
+Hvilket nødnummer bruker man i Storbritannia, i tillegg til 112?|999|Det er verdens eldste nødnummer, fra 1937.|2
+Hvor mange medlemsland har FN?|193|Sør-Sudan kom sist med, i 2011.|1
+Hvor mange medlemmer har Representantenes hus i USA?|435|Senatet har 100.|2
+Hvor mange valgmenn er det i presidentvalget i USA?|538|En kandidat må ha 270 for å vinne.|2
+Hvor mange valgmenn må en kandidat ha for å bli president i USA?|270|Det er én mer enn halvparten av 538.|1
+Hvor mange medlemmer har Underhuset i Storbritannia?|650|Ett fra hver valgkrets.|2
+Hvor mange medlemmer har Riksdagen i Sverige?|349|Den hadde 350 til det ble uavgjort i 1970-årene.|2
+Hvor mange medlemmer har Folketinget i Danmark?|179|To er fra Færøyene og to fra Grønland.|2
+Hvor mange medlemmer har Riksdagen i Finland?|200|Finland har én representant fra Åland.|3
+Hvor mange medlemmer har Europaparlamentet?|720|Tyskland har flest, med 96.|3
+Hvor mange medlemmer har Nasjonalforsamlingen i Frankrike?|577|Ett fra hver valgkrets.|3
+Hvor mange medlemmer har Forbundsdagen i Tyskland etter valget i 2025?|630|Den hadde 736 før loven ble endret.|3
+Hvor mange brikker er det i et puslespill på 20 ganger 25 brikker?|500|20 · 25 = 500.|1
+Hvor mange felt er det på et go-brett der linjene krysser hverandre?|361|19 · 19 = 361.|3
+Hvor mange poeng er det høyeste mulige i vanlig norsk Yatzy?|374|Da får man seksere, full bonus og beste resultat i alle felt.|3
+Hvor mange kort er det i ti vanlige kortstokker uten jokere?|520|10 · 52 = 520.|1

@@ -5,7 +5,7 @@ const side=async(u,mob,konto)=>{const c=await(u.startsWith('escape-tv')?b3:b).ne
 const sjef=tv=>tv.evaluate(()=>G.pl[G.master]?.n),blir=(tv,n)=>tv.waitForFunction(n=>G.pl[G.master]?.n===n,n);
 const med=async(tv,m,n,konto)=>{const p=await side(m+'#'+await tv.evaluate(()=>G.code),true,konto);await p.fill('#navn',n);await p.click('#f .go');await tv.waitForFunction(n=>Object.values(G.pl).some(p=>p.n===n),n);return p};
 const apne=async(t,konto)=>{const tv=await side(t,false,konto);await tv.waitForSelector('.kode');return tv};
-await Promise.all([['tv.html',''],['quiz-tv.html','quiz.html'],['quiz-tv.html?junior','quiz.html'],['iqtest-tv.html','iqtest.html'],['rumble-tv.html','rumble.html'],['escape-tv.html','escape.html']].map(async([t,m],i)=>{
+await Promise.all([['tv.html',''],['tusen-tv.html','tusen.html'],['quiz-tv.html','quiz.html'],['quiz-tv.html?junior','quiz.html'],['iqtest-tv.html','iqtest.html'],['rumble-tv.html','rumble.html'],['escape-tv.html','escape.html']].map(async([t,m],i)=>{
   const tv=await apne(t,'gKonto');krev(t+': TV-en sier hvem som får styringen',/til bjorn er med/.test(await tv.innerText('#m')));
   const K=await med(tv,m,'Kari','gAnnen');await blir(tv,'Kari');await tv.waitForTimeout(500);krev(t+': en annen konto styrer bare fordi den kom først',await sjef(tv)==='Kari'&&/Kari styrer til bjorn er med/.test(await tv.innerText('#m')));await tv.screenshot({path:D+`admin-${i}-for.png`});
   const B=await med(tv,m,'Bjørn','gKonto');await blir(tv,'Bjørn');await B.waitForSelector('text=Bytt spill');await K.waitForFunction(()=>!sjef());await tv.waitForFunction(()=>/Bjørn styrer spillet fra mobilen/.test(document.querySelector('#m').innerText));krev(t+': den som startet, får styringen',true);await tv.screenshot({path:D+`admin-${i}.png`});
