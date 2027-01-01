@@ -53,7 +53,7 @@ Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live
 - **Mobilsidene til TV-spillene:** fila setter knappen inn selv i `#m`, ved siden av «Forlat spillet» (`data-x="ut"` eller `"hjem"` rett under `.nede`) og nederst i menyen, over bunnlinja fra `MENY.bunn`. Endres de, må `legg` i fila følge med. Starter et spørsmål mens noen skriver, lukkes skjemaet og teksten blir tatt vare på.
 - **Andre sider i `live/`:** last `feedback.js` etter `nytt.js`, og sett inn `${Feedback.lenke}`.
 
-Den lagres i `feedback/<id>` og kan bare leses av eieren, på `/#feedback` eller fra kontokortet. `tools/live/varsel.gs` sender e-post og sletter det som er eldre enn ett år. Det som ikke går å sende, ligger i `forge.fb.ko` på enheten og prøves igjen neste gang. Knappen vises ikke i den installerte appen, som ikke har nett. Tester: `feedback` og `feedback-tv`. Kjør `feedback-tv` når mobilsidene eller `live/meny.js` endres.
+Den lagres i `feedback/<id>` og kan bare leses av eieren, på `/#feedback` eller fra kontokortet. «Håndtert» setter `h` (tidspunktet) og flytter meldingen til en egen liste uten å slette den. `tools/live/varsel.gs` sender e-post og sletter det som er eldre enn ett år. Det som ikke går å sende, ligger i `forge.fb.ko` på enheten og prøves igjen neste gang. Knappen vises ikke i den installerte appen, som ikke har nett. Tester: `feedback` og `feedback-tv`. Kjør `feedback-tv` når mobilsidene eller `live/meny.js` endres.
 
 ## Ett riktig svar
 
@@ -186,11 +186,25 @@ På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen 
 
 Innloggingen tar også vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
 
-Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
+Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på adressene i `ADRESSER`. Kontaktadressen er en Google-gruppe som Bjørn eier.
 
 Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
 
 Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øverst til høyre på forsiden. På TV-en vises det i `.bo` ved navnet: mobilen skriver adressen i `rooms/<kode>/p/<uid>/f`, som bare TV-en kan lese, og den skal ikke videre til `s`. Et nytt TV-spill bruker `Inngang.bilde` på mobilen, og `bildeOk` og `bildeAv` på TV-en. Spilleren kan skru det av (`forge.live.bilde`). Test: `tv-bilde`.
+
+## Adresser på forgeas.no
+
+Alt ligger på én adresse, `https://games.forgeas.no/` (Firebase Hosting, samme nettsted som `forge-games-live.web.app`). Framgang og innlogging er knyttet til adressen, så spillene kan ikke ligge på hver sin. `<navn>.forgeas.no` er derfor en omdirigering i Cloudflare til `https://games.forgeas.no/?spill=<navn>.forgeas.no`, og `forgeSpill` i `index.html` åpner spillet, også etter innlogging. Navnet er spillnavnet uten «Forge», med små bokstaver. Et nytt spill trenger en linje i `ADRNAVN`, en DNS-post og navnet sitt i Cloudflare-regelen. Firebase tillater høyst 20 underdomener per domene, så bare `games` er koblet til der.
+
+Den gamle adressen virker videre. Flyttingen tas i denne rekkefølgen, for låsen må ligge ute før domenet kobles til:
+
+1. Legg ut denne versjonen.
+2. Google Cloud, nettklienten: legg til `https://games.forgeas.no/` som omdirigeringsadresse. Firebase, Authentication: legg til `games.forgeas.no` under godkjente domener.
+3. Firebase Hosting: legg til `games.forgeas.no`, og legg postene konsollen viser, i Cloudflare med «DNS only».
+4. DNS-postene for spillene og regelen i Cloudflare.
+5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes kontaktadressen, Forge AS settes inn som ansvarlig i `personvern.html`, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
+
+Test: `adresser`.
 
 ## Bare for inviterte
 

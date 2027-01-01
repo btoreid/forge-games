@@ -92,7 +92,7 @@ function Nett(rolle) {
     tid };
 }
 /* Spillene på nettet er låst til Google-kontoen er godkjent (se forgeSky.inne i index.html). Sidene der man spiller alene, sender den som ikke er inne til innloggingen. TV-sidene har tilgang() under, og gjester med kode slipper inn. */
-const laast = () => { const A = les('forge.konto', null); return (/\.(web|firebaseapp)\.(app|com)$|\.github\.io$/.test(location.hostname) || EMU && !!localStorage.getItem('forge.test.laast')) && !(A && (A.g ?? les('forge.konto.base', null)?.u === A.u)) };
+const laast = () => { const A = les('forge.konto', null); return (/\.(web|firebaseapp)\.(app|com)$|\.github\.io$|(^|\.)forgeas\.no$/.test(location.hostname) || EMU && !!localStorage.getItem('forge.test.laast')) && !(A && (A.g ?? les('forge.konto.base', null)?.u === A.u)) };
 const krevInn = () => { if (laast()) { document.documentElement.hidden = true; location.replace('../') } };
 /* Navnet fra Google-kontoen som er logget inn i denne nettleseren (navnet står i Firebase-nøkkelen), ellers tomt */
 const googleNavn = () => { const A = les('forge.konto', null); if (!A?.u) return ''; let n = ''; try { n = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(A.k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).name || '' } catch (e) {} return (n || (A.e || '').split('@')[0]).trim() };
