@@ -38,7 +38,6 @@ Hvor mange kilometer i timen kan en struts løpe, omtrent?|Omtrent hvor mange ki
 Hvor mange kilometer i timen kan en veddeløpshest galoppere, omtrent?|Omtrent hvor mange kilometer i timen kan en veddeløpshest galoppere på det raskeste?
 Hvor mange kilometer i timen kan en mynde løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en mynde løpe på det raskeste?
 Hvor mange kilometer i timen kan en huskatt løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en huskatt løpe på det raskeste?
-Hvor mange kilometer i timen kan en flodhest løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en flodhest løpe på det raskeste?
 Hvor mange kilometer i timen kan en isbjørn løpe, omtrent?|Omtrent hvor mange kilometer i timen kan en isbjørn løpe på det raskeste?
 Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?|Omtrent hvor mange kilometer i timen kan en spekkhogger svømme på det raskeste?
 Hvor mange tær har en vanlig katt til sammen?|Hvor mange tær har en vanlig katt på alle fire potene til sammen?
@@ -167,7 +166,7 @@ Hvor mange gram er det i en unse, avrundet?|Hvor mange gram er en vanlig unse (o
 Hvor mange er to snes og et dusin?|Hvor mye blir to snes og et dusin til sammen?
 Hvor mange ark var det i en bok papir etter gammelt mål?|Hvor mange ark var det i «en bok papir», den gamle måleenheten for skrivepapir?
 Hvor mange millimeter bredt er et vanlig fotografi i småbildeformat (film)?|Hvor mange millimeter bred er vanlig film til gamle fotoapparater (småbildefilm)?
-Hvor mange centimeter bred er en vanlig innerdør i modulmål M9?|Hvor mange centimeter er bredden på en innerdør som selges som modulmål M9?
+Hvor mange centimeter bred er en vanlig innerdør i modulmål M9?|En innerdør selges som modulmål M9. Hvor mange centimeter står M9 for?
 Hvor mange hertz har strømmen i norske stikkontakter?|Hvor mange hertz (svingninger i sekundet) har strømmen i norske stikkontakter?
 Hvor mange grader må man vaske på for å drepe støvmidd?|Hvor mange grader celsius må man minst vaske sengetøyet på for å drepe husstøvmidd?
 Hvor mange dager varer juletiden fra første juledag til og med trettende dag jul?|Hvor mange dager er det fra og med første juledag til og med 6. januar?
@@ -288,7 +287,7 @@ Omtrent hvor mange prosent av nordmenn er Rh-positive?|Omtrent hvor mange prosen
 I hvilken svangerskapsuke gjøres den vanlige ultralyden i Norge, omtrent?|I hvilken svangerskapsuke tas den vanlige ultralyden midt i svangerskapet i Norge, omtrent?
 Hvor mange uker går det før et foster regnes som fullbårent?|Fra hvilken svangerskapsuke regnes et barn som fullbårent, altså ikke for tidlig født?
 Hvor mange aminosyrer er kroppens proteiner bygd av?|Hvor mange ulike aminosyrer er proteinene i kroppen bygd av?
-Omtrent hvor mange liter luft er det plass til i lungene?|Omtrent hvor mange liter luft er det plass til i begge lungene til en voksen til sammen?
+Omtrent hvor mange liter luft er det plass til i lungene?|Omtrent hvor mange liter luft er det plass til i begge lungene til en voksen mann til sammen?
 Omtrent hvor mange desibel er vanlig samtale?|Omtrent hvor mange desibel er lyden av en vanlig samtale?
 Hvor mange brikker står på sjakkbrettet når partiet starter?|Hvor mange sjakkbrikker står på brettet når partiet starter, hvite og svarte til sammen?
 Hvor mange brikker er det i et vanlig dominosett?|Hvor mange brikker er det i et vanlig dominosett, fra dobbel blank til dobbel sekser?
@@ -355,7 +354,7 @@ Omtrent hvor mange prosent av kylling uten skinn er vann?|Omtrent hvor mange pro
 Omtrent hvor mange prosent av laks er vann?|Omtrent hvor mange prosent av rå laks er vann?
 Omtrent hvor mange prosent av torsk er vann?|Omtrent hvor mange prosent av rå torsk er vann?
 Omtrent hvor mange prosent av erter er vann?|Omtrent hvor mange prosent av grønne erter er vann?
-Omtrent hvor mange prosent fett er det i vanlig Norvegia?|Omtrent hvor mange prosent fett er det i gulosten Norvegia?
+Omtrent hvor mange prosent fett er det i vanlig Norvegia?|Omtrent hvor mange prosent fett er det i gulosten Norvegia, den vanlige og ikke den lettere?
 Omtrent hvor mange prosent fett er det i helt egg?|Omtrent hvor mange prosent fett er det i et helt hønseegg uten skall?
 Hvor mange prosent fett får vanlig karbonadedeig høyst ha?|Hvor mange prosent fett kan det høyst være i vanlig karbonadedeig?
 Omtrent hvor mange prosent protein er det i helt egg?|Omtrent hvor mange prosent protein er det i et helt hønseegg uten skall?
@@ -373,8 +372,7 @@ Hvor mange vanlige vinflasker rommer en Balthazar?|Hvor mange vanlige vinflasker
 Hvor mange vanlige vinflasker rommer en Jeroboam champagne?|Hvor mange vanlige vinflasker rommer en champagneflaske i størrelsen Jeroboam?
 Hvor mange milliliter er det i en spiseskje?|Hvor mange milliliter er én spiseskje i en oppskrift?
 Hvor mange teskjeer går det i en desiliter?|Hvor mange teskjeer (målskjeer fra oppskrifter) går det i en desiliter?
-Hvor mange kvikklunsj-striper er det i en vanlig Kvikk Lunsj?|Hvor mange staver kan en vanlig Kvikk Lunsj brytes opp i?
-Hvor mange grader celsius anbefales kjernetemperaturen på medium rare biff, omtrent?|Omtrent hvor mange grader celsius bør en medium rare biff ha i midten?
+Hvor mange kvikklunsj-striper er det i en vanlig Kvikk Lunsj?|Hvor mange staver kan en Kvikk Lunsj i vanlig størrelse, ikke mini eller stor, brytes opp i?
 Ved hvor mange grader pasteuriseres melk vanligvis i 15 sekunder?|Hvor mange grader celsius varmes melk vanligvis opp til når den pasteuriseres i 15 sekunder?
 Hvor mange krydder og urter sier KFC at det er i oppskriften?|Hvor mange urter og krydder sier KFC at det er i den hemmelige kyllingoppskriften?
 Hvor mange varianter lover Heinz på etiketten?|Hvor mange «varieties» (varianter) står det på ketchupflasken fra Heinz?
@@ -438,7 +436,7 @@ Hvor mange OL-gull vant svømmeren Michael Phelps?|Hvor mange OL-gull vant svøm
 Hvor mange minutter varer en rugbykamp?|Hvor mange minutter varer en vanlig rugbykamp med 15 spillere på hvert lag?
 Hvor mange spillere har et cricketlag?|Hvor mange spillere er det på et cricketlag?
 Hvor mange poeng må man ha for å vinne et vanlig sett i volleyball?|Hvor mange poeng må et lag minst ha for å vinne et vanlig sett i volleyball?
-Hvor mange poeng må man ha for å vinne et sett i badminton?|Hvor mange poeng må man minst ha for å vinne et sett i badminton?
+Hvor mange poeng må man ha for å vinne et sett i badminton?|Hvor mange poeng måtte man minst ha for å vinne et sett i badminton før reglene ble endret i 2027?
 Hvor mange poeng må man ha for å vinne et sett i bordtennis?|Hvor mange poeng må man minst ha for å vinne et sett i bordtennis?
 Hvor mange kjegler er det i bowling?|Hvor mange kjegler skal veltes i bowling når alle står oppe?
 Hvor mange kast får man høyst i en bowlingserie?|Hvor mange kast kan én spiller høyst få i én bowlingserie, altså ti runder?
@@ -517,7 +515,7 @@ Hvor mange bit er det i en IPv4-adresse?|Hvor mange bit (enere og nuller) er det
 Hvilken nettverksport bruker vanlig HTTP?|Hvilket portnummer bruker nettsider uten kryptering (HTTP)?
 Hvilken nettverksport bruker SSH?|Hvilket portnummer bruker SSH, som brukes til å logge inn på andre datamaskiner?
 Hvilken nettverksport bruker DNS, tjenesten som oversetter nettadresser?|Hvilket portnummer bruker DNS, tjenesten som oversetter nettadresser til IP-adresser?
-Hvor mange trykkfarger bruker en vanlig fargeskriver?|Hvor mange blekkfarger bruker en vanlig fargeskriver, medregnet svart?
+Hvor mange trykkfarger bruker en vanlig fargeskriver?|Hvor mange farger er det i CMYK, fargesettet som brukes når bilder trykkes, medregnet svart?
 Hvor mange kontaktpunkter har en full USB-C-kontakt?|Hvor mange små metallkontakter (pinner) er det i en full USB-C-kontakt?
 Hvor mange ledere er det i en vanlig nettverkskabel?|Hvor mange tynne ledninger er det inni en vanlig nettverkskabel?
 Hvor mange store firkanter i hjørnene har en vanlig QR-kode?|Hvor mange store firkanter er det i hjørnene på en vanlig QR-kode?
@@ -621,3 +619,12 @@ Når ble den spanske armada slått? Svar med de to siste sifrene.|Når ble den s
 Når var D-dagen i Normandie? Svar med de to siste sifrene.|Når var D-dagen, da de allierte gikk i land i Normandie? Svar med de to siste sifrene.
 Når var Praha-våren? Svar med de to siste sifrene.|Når var Praha-våren, reformtiden i Tsjekkoslovakia som ble stoppet av sovjetiske stridsvogner? Svar med de to siste sifrene.
 Når var Lockerbie-ulykken? Svar med de to siste sifrene.|Når ble et Pan Am-fly sprengt over Lockerbie i Skottland? Svar med de to siste sifrene.
+Hvor mange armer har en vanlig sjøstjerne?|Hvor mange armer har vanligvis korstrollet, den vanligste sjøstjernen langs norskekysten?
+Omtrent hvor mange prosent av øl er vann?|Omtrent hvor mange prosent av en vanlig pils er vann?
+Hvor mange prosent fett er det i vanlig kjøttdeig av storfe, omtrent?|Hvor mange prosent fett kan det høyst være i vanlig norsk kjøttdeig av storfe?
+Hvor mange centiliter er det i en vanlig vinflaske?|Hvor mange centiliter er det i en vinflaske i standardstørrelse, den som kalles en helflaske?
+Hvor mange prosent alkohol er det i vanlig vodka?|Hvor mange prosent alkohol er det i den svenske vodkaen Absolut, uten smak?
+Hvor mange mil er det omtrent mellom Oslo og Bergen med bil?|Hvor mange mil er det omtrent mellom Oslo og Bergen med bil når du kjører riksvei 7 over Hardangervidda?
+Hvor mange siffer er det på forsiden av et vanlig Visa-kort?|Hvor mange siffer er det i kortnummeret på et vanlig Visa-kort?
+Hvor mange centimeter bred er en vanlig norsk oppvaskmaskin?|Hvor mange centimeter bred er en oppvaskmaskin i full størrelse, altså ikke den smale typen?
+Hvor mange gram per kvadratmeter veier vanlig kopipapir?|Hvor mange gram per kvadratmeter veier den vanligste typen kopipapir til kontoret?

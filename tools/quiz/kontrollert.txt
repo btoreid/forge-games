@@ -120,7 +120,7 @@ Hvem ble konge av Norge i 2026?|Haakon 8.|https://snl.no/Haakon_8.
 Hvem fikk Nobels fredspris i 2026?|Navi Pillay|https://nobelpeaceprize.org
 Hvilken sykepleier ble kalt «damen med lampen»?|Florence Nightingale|https://en.wikipedia.org/wiki/Florence_Nightingale
 Hvem kom til Sørpolen etter Amundsen og døde på vei hjem?|Robert Falcon Scott|https://en.wikipedia.org/wiki/Robert_Falcon_Scott
-Hvem gikk først på ski over Grønland, i 1888?|Fridtjof Nansen|https://snl.no/Fridtjof_Nansen
+Hvem ledet den første skituren over Grønland, i 1888?|Fridtjof Nansen|https://snl.no/Fridtjof_Nansen
 Hvem skrev «Terje Vigen»?|Henrik Ibsen|https://snl.no/Terje_Vigen
 Hvem har skrevet bøkene om Ringenes herre?|J.R.R. Tolkien|https://en.wikipedia.org/wiki/List_of_best-selling_books
 Hvem malte seg selv med bandasjert øre?|Vincent van Gogh|https://en.wikipedia.org/wiki/Vincent_van_Gogh
@@ -258,7 +258,7 @@ Hvilken idrett er Hjalmar «Hjallis» Andersen kjent for?|Skøyter|https://en.wi
 Hvilket skirenn går fra Rena til Lillehammer?|Birkebeinerrennet|https://en.wikipedia.org/wiki/Birkebeinerrennet
 Hvem vant fotball-VM for menn i 2026?|Spania|https://en.wikipedia.org/wiki/List_of_FIFA_World_Cup_finals
 Hvilket lag slo Norge ut av fotball-VM i 2026?|England|https://en.wikipedia.org/wiki/2026_FIFA_World_Cup
-Hvilket lag slo Norge 2–1 i åttedelsfinalen i fotball-VM i 2026?|Brasil|https://en.wikipedia.org/wiki/Erling_Haaland
+Hvem vant Norge 2–1 over i åttedelsfinalen i fotball-VM i 2026?|Brasil|https://en.wikipedia.org/wiki/Erling_Haaland
 Hvor mange gull vant Johannes Høsflot Klæbo i OL i 2026?|6|https://en.wikipedia.org/wiki/Johannes_Høsflot_Klæbo
 Hvilket land kommer Alison dos Santos fra, som tok verdensrekorden på 400 meter hekk fra Warholm?|Brasil|https://en.wikipedia.org/wiki/Karsten_Warholm
 Hva var spesielt med maratonløpet til Sabastian Sawe i London i 2026?|Første under to timer|https://en.wikipedia.org/wiki/Sabastian_Sawe
