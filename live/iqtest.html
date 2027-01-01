@@ -49,13 +49,13 @@ async function blimed(kode, navn) {
   const b = $('#f .go'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
   try {
     me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.'); if (s.spill !== 'iqtest') { lagre('forge.live.rom', { R: kode, t: Date.now() }); return location.replace('./#' + kode) } // koden hører til et annet spill
-    const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t); Inngang.bilde(N, `rooms/${kode}/p/${me}`);
+    await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); Inngang.bilde(N, `rooms/${kode}/p/${me}`);
     meldInn(N, `rooms/${kode}/p/${me}`);
   } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
   R = kode; medlem = false; pane = ''; vm = null; S = null; sk = ''; side = ''; lagre(RK, { R, t: Date.now() }); history.replaceState(history.state, '', '#' + kode); vakt(); vaaken();
   av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`;
 }
-const slag = async () => { if (!R || document.hidden || !medlem) return; try { N.stillKlokka((await N.patch(`rooms/${R}/p/${me}`, { t: SV, b: false }))?.t) } catch (e) {} };
+const slag = async () => { if (!R || document.hidden || !medlem) return; try { await N.patch(`rooms/${R}/p/${me}`, { t: SV, b: false }) } catch (e) {} };
 document.addEventListener('visibilitychange', () => { if (!R || !medlem) return; if (document.hidden) N.patch(`rooms/${R}/p/${me}`, { b: true, t: SV }).catch(() => {}); else slag() });
 function ut(feil) { av?.(); av = null; clearInterval(puls); R = S = null; medlem = false; lagre(RK, null); hjem(feil) }
 function inn(s) {

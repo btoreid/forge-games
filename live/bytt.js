@@ -37,7 +37,7 @@ const Bytt = (() => {
     async arv(me) {
       const h = les(BK, null); if (!h || h.uid !== me || h.id === her || Date.now() - h.t > 108e5) return null;
       try {
-        N.stillKlokka(await N.put(`rooms/${h.code}/t`, SV)); const P = await N.get(`rooms/${h.code}/p`) || {};
+        await N.put(`rooms/${h.code}/t`, SV); const P = await N.get(`rooms/${h.code}/p`) || {};
         if (!(Date.now() - h.bytt < 6e4) && !Object.values(P).some(p => N.tid() - p.t < 6e5)) return null;
         const arv = {}; for (const u of new Set([...Object.keys(h.pl || {}), ...Object.keys(P)])) arv[u] = { ...h.pl?.[u], cid: P[u]?.c?.id || 0 }; // cid: kommandoer fra forrige spill skal ikke kjøres om igjen
         return { P, G: { code: h.code, nr: h.nr || 0, husk: h.husk || {}, arv } };
