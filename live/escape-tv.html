@@ -193,11 +193,11 @@ const nyG = g => ({ uid: me, ph: 'lobby', i: 0, r: '0', opt: { ...STD, ...g?.opt
 async function nyttRom() {
   av?.(); const g = les(GK, null); me = await N.uid(); const h = nyttRom.n ? null : await Bytt.arv(me); sistSendt = '';
   if (h) { if (g?.uid === me && g.code !== h.G.code) N.del('rooms/' + g.code).catch(() => {}); G = { ...nyG(g), ...h.G } }
-  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; G.dl = 0; if (gaar()) gaa() }
-  else for (let k = 0; ; k++) { if (!k) await tilgang(N, M); if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {}); const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join(''); try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { ...nyG(g), code }; break } catch (e) { if (k > 6) throw e } }
+  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; G.dl = 0; await N.put('rooms/' + g.code + '/t', SV).catch(() => 0); if (gaar()) gaa() }
+  else for (let k = 0; ; k++) { if (!k) await tilgang(N, M); if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {}); const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join(''); try { await N.put('rooms/' + code, { host: me, t: SV }); G = { ...nyG(g), code }; break } catch (e) { if (k > 6) throw e } }
   nyttRom.n = 1; if (!(G.opt.rom in ROM)) G.opt.rom = 'smia'; ELYD.paa(LYD.paa); G.opt.lyd = LYD.paa; E3.rom(G.opt.rom); E3.gate(G.ph === 'spill' ? G.t : '', G.q); if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, ok => { $('#nett').hidden = ok; Vekk.nett(ok) }); vis(); send(); gem(); Oppdater.fortsett(G.code, () => kommando('start'));
 }
-setInterval(() => { if (dirty) utsending() }, 3000); setInterval(() => { if (G) N.put(rot() + '/t', SV).catch(() => {}) }, 3e5);
+setInterval(() => { if (dirty) utsending() }, 3000); setInterval(() => { if (G) N.put(rot() + '/t', SV).catch(() => {}) }, 3e4);
 addEventListener('keydown', e => { ELYD.vekk(); if (!G || e.repeat || e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : kommando('next') } else if (e.key === 'p') kommando('pause'); else if (e.key === 'h') hint() }); addEventListener('pointerdown', () => ELYD.vekk());
 (async () => {
   if (!KLAR) return M.innerHTML = '<p class="mld">TV-spillet er ikke satt opp ennå. Firebase-verdiene mangler i live/config.js.</p>'; vaaken(); M.innerHTML = `<div class="mld">${SMIE.laster('Lager rommet …')}</div>`; await Promise.race([document.fonts?.load('900 20px Outfit'), new Promise(r => setTimeout(r, 2500))]).catch(() => {}); await new Promise(r => setTimeout(r, 60));

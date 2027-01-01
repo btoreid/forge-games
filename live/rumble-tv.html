@@ -360,16 +360,16 @@ const nyG = g => ({ uid: me, ph: 'lobby', i: 0, sh: 0, r: '0', opt: { ...STD, ..
 let av; async function nyttRom() {
   av?.(); const g = les(GK, null); me = await N.uid(); const h = nyttRom.n ? null : await Bytt.arv(me);
   if (h) { if (g?.uid === me && g.code !== h.G.code) N.del('rooms/' + g.code).catch(() => {}); G = { ...nyG(g), ...h.G } }
-  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; if (G.ph === 'run') G.ph = 'aim'; if (G.ph === 'aim') { dl = N.tid() + (G.pause || sek() * 1000); tenker = Object.keys(G.bot).filter(u => !G.bot[u].klar) } }
+  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; if (G.ph === 'run') G.ph = 'aim'; if (G.ph === 'aim') { await N.put('rooms/' + g.code + '/t', SV).catch(() => 0); dl = N.tid() + (G.pause || sek() * 1000); tenker = Object.keys(G.bot).filter(u => !G.bot[u].klar) } }
   else for (let k = 0; ; k++) {
     if (!k) await tilgang(N, M);
     if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {});
     const code = Array.from(crypto.getRandomValues(new Uint8Array(4)), x => 'BCDFGHJKLMNPRSTVXZ'[x % 18]).join('');
-    try { const r = await N.put('rooms/' + code, { host: me, t: SV }); N.stillKlokka(r?.t); G = { ...nyG(g), code }; break } catch (e) { if (k > 6) throw e }
+    try { await N.put('rooms/' + code, { host: me, t: SV }); G = { ...nyG(g), code }; break } catch (e) { if (k > 6) throw e }
   }
   nyttRom.n = 1; RLYD.paa(LYD.paa); G.opt.lyd = LYD.paa; if (h) innkomst(h.P); av = N.lytt(rot() + '/p', innkomst, ok => { $('#nett').hidden = ok; Vekk.nett(ok) }); vis(); send(); utsending(); gem(); Oppdater.fortsett(G.code, () => kommando('start'));
 }
-setInterval(utsending, 3000);
+setInterval(utsending, 3000); if (!ALENE) setInterval(() => { if (G) N.put(rot() + '/t', SV).catch(() => {}) }, 3e4); // holder klokka stilt
 addEventListener('keydown', e => { RLYD.vekk(); if (!G || e.repeat || ALENE) return; if (e.target.closest?.('button,dialog') || $('#inn').open || $('#bytt').open || LV.apen()) return; if (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight') { e.preventDefault(); G.ph === 'lobby' || G.ph === 'end' ? kommando('start') : neste() } else if (e.key === 'p') pause() }); addEventListener('pointerdown', () => RLYD.vekk());
 if (ALENE) AL.begynn(); else if (!KLAR) { M.innerHTML = '<p class="mld">TV-spillet er ikke satt opp ennå. Firebase-verdiene mangler i live/config.js.</p>' } else { vaaken(); M.innerHTML = `<div class="mld">${SMIE.laster('Lager et rom …')}</div>`; const go = () => nyttRom().catch(e => { M.innerHTML = `<div class="mld">${SMIE.laster('Får ikke kontakt med spilltjeneren. Prøver igjen …')}</div>`; setTimeout(go, 4000) }); go() }
 </script></body></html>

@@ -44,14 +44,14 @@ async function blimed(kode, navn) {
   const b = $('#f .go'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
   try {
     me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.'); if (/^[a-z]{3,12}$/.test(s.spill || "")) { lagre(`forge.${s.spill}.rom`, { R: kode, t: Date.now() }); return location.replace(`${s.spill}.html#${kode}`) } // koden hører til et annet TV-spill: <spill>.html
-    const r = await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); N.stillKlokka(r?.t); Inngang.bilde(N, `rooms/${kode}/p/${me}`); meldInn(N, `rooms/${kode}/p/${me}`);
+    await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); Inngang.bilde(N, `rooms/${kode}/p/${me}`); meldInn(N, `rooms/${kode}/p/${me}`);
   } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
   R = kode; medlem = false; pane = ''; vm = null; S = null; sk = ''; side = ''; lagre(RK, { R, t: Date.now() }); history.replaceState(history.state, '', '#' + kode); vakt(); vaaken();
   av?.(); av = N.lytt(`rooms/${R}/s`, inn, nett); clearInterval(puls); puls = setInterval(slag, 12000); M.innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`;
   clearTimeout(slipp); slipp = setTimeout(() => { if (R !== kode || medlem) return; const full = Object.keys(S?.pl || {}).length >= 24; N.del(`rooms/${kode}/p/${me}`).catch(() => {}); ut(full ? 'Spillet er fullt. Det er plass til 24.' : 'Du kom ikke inn. ' + TV_BORTE) }, 12000);
 }
 let slipp, tvt; // venter på at TV-en tar imot
-const slag = async () => { if (!R || document.hidden || !medlem) return; try { N.stillKlokka((await N.patch(`rooms/${R}/p/${me}`, { t: SV, b: false }))?.t) } catch (e) {} };
+const slag = async () => { if (!R || document.hidden || !medlem) return; try { await N.patch(`rooms/${R}/p/${me}`, { t: SV, b: false }) } catch (e) {} };
 document.addEventListener('visibilitychange', () => { if (!R || !medlem) return; if (document.hidden) N.patch(`rooms/${R}/p/${me}`, { b: true, t: SV }).catch(() => {}); else slag() });
 function ut(feil) { av?.(); av = null; clearInterval(puls); R = S = null; medlem = false; lagre(RK, null); hjem(feil) }
 function inn(s) {
@@ -108,8 +108,9 @@ function svar() { if (!tall || har() || S.pause) return; const k = S.k, v = +tal
 /* Tar svaret tilbake og åpner tastene igjen med tallet som sto der */
 function angre() { if (!kanAngre()) return; tall = String(sendt ?? tall); sendt = pen = null; angret = S.k; navigator.vibrate?.(20); sporsmal(); skriv({ a: null, c: { id: N.tid(), k: 'angre', v: S.k } }).catch(() => nett(false)) }
 function sendSvar(a) { skriv({ a }).catch(() => { if (S?.k !== a.k || S.ph !== 'ask' || sendt !== a.v) return; pen = a; nett(false); setTimeout(() => { if (pen === a) nett(navigator.onLine) }, 4000) }) }
-function tast(n) { if (n === 'ok') return svar(); if (n === 'x') tall = tall.slice(0, -1); else { const t = String(+(tall + n)); if (+t <= 100) tall = t } vtall() }
-function klokke() { const an = $('.angre'); if (an) an.hidden = !kanAngre(); if (S?.ph !== 'ask' || S.pause || !S.dl) return; const v = S.dl - N.tid(), u = $('#ub'); if (u) u.style.transform = `scaleX(${Math.max(0, Math.min(1, v / 1000 / (S.tt || S.opt.t || 30)))})`; $('#nett').hidden && v < -9000 && !klokke.sagt && (klokke.sagt = S.k, beskjed(TV_BORTE)); if (klokke.sagt && klokke.sagt !== S.k) klokke.sagt = ''; if (v < 100 && tall && !har()) svar() }
+let trykket = 0, uteFra = 0;
+function tast(n) { trykket = Date.now(); if (n === 'ok') return svar(); if (n === 'x') tall = tall.slice(0, -1); else { const t = String(+(tall + n)); if (+t <= 100) tall = t } vtall() }
+function klokke() { const an = $('.angre'); if (an) an.hidden = !kanAngre(); if (S?.ph !== 'ask' || S.pause || !S.dl) return; const v = S.dl - N.tid(), u = $('#ub'); if (u) u.style.transform = `scaleX(${Math.max(0, Math.min(1, v / 1000 / (S.tt || S.opt.t || 30)))})`; $('#nett').hidden && v < -9000 && !klokke.sagt && (klokke.sagt = S.k, beskjed(TV_BORTE)); if (klokke.sagt && klokke.sagt !== S.k) klokke.sagt = ''; uteFra = S.ute ? uteFra || Date.now() : 0; if ((S.ute === undefined ? v < 100 : uteFra && (Date.now() - trykket > 700 || Date.now() - uteFra > 1000)) && tall && !har()) svar() } // TV-en sier fra når tiden er ute. Mobilens egen klokke skal aldri sende et halvt tall, og den som er midt i tallet, får et øyeblikk til siste siffer
 setInterval(klokke, 200); Oppdater.mobil(() => R && medlem ? S : null, s => (s.ph === 'lobby' || s.ph === 'end') && !pane);
 const avslaatt = () => S.opt.off ? S.opt.off.split('|') : [];
 const tomt = () => avslaatt().length >= S.kat.split('|').length; // ingen kategorier er valgt

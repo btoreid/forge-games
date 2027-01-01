@@ -26,7 +26,12 @@ const NIVAA = [['easy', 'Lettere'], ['mix', 'Blandet'], ['hard', 'Vanskeligere']
 
 /* rolle: 'tv' eller 'mobil'. De har hver sin anonyme bruker, og den huskes så en låst mobil kommer tilbake som samme spiller. */
 function Nett(rolle) {
-  const KEY = 'forge.live.' + rolle; let A = les(KEY, null), venter = null, skeiv = 0;
+  const KEY = 'forge.live.' + rolle; let A = les(KEY, null), venter = null;
+  /* Tiden på tjeneren, lik på TV-en og alle mobilene. Hvert svar på en skriving med SV forteller hva klokka var mellom sending og mottak, så et tregt
+     svar gir en usikker måling. Den brukes bare når den er bedre enn det vi har, eller når de to ikke kan stemme samtidig (klokka på enheten er stilt eller den har sovet). */
+  const naa = () => performance.now(); let skeiv = Date.now() - naa(), feil = Infinity, maalt = 0, for0 = Date.now() - naa();
+  const tid = () => { const f = Date.now() - naa(), d = f - for0; if (Math.abs(d) > 1000) { for0 = f; feil = Infinity; if (d > 0) skeiv += d } return naa() + skeiv }; // framover = kan ha sovet, bakover = klokka er stilt
+  const maal = (t, a, b) => { tid(); const f = (b - a) / 2, ny = t - (a + b) / 2, usikker = feil + (b - maalt) / 200; if (f <= usikker || Math.abs(ny - skeiv) > f + usikker) { skeiv = ny; feil = f; maalt = b } };
   const id = EMU ? 'http://localhost:9099/identitytoolkit.googleapis.com' : 'https://identitytoolkit.googleapis.com';
   const st = EMU ? 'http://localhost:9099/securetoken.googleapis.com' : 'https://securetoken.googleapis.com';
   async function hent() {
@@ -46,8 +51,8 @@ function Nett(rolle) {
     for (let n = 0; ; n++) {
       const c = new AbortController(), ur = setTimeout(() => c.abort(), 8000);
       try {
-        const r = await fetch(url(p, await token(n > 0 && n < 2)), { method: m, signal: c.signal, body: b === undefined ? undefined : JSON.stringify(b) });
-        if (r.ok) return await r.json();
+        const adr = url(p, await token(n > 0 && n < 2)), fra = naa(), r = await fetch(adr, { method: m, signal: c.signal, body: b === undefined ? undefined : JSON.stringify(b) });
+        if (r.ok) { const til = naa(), d = await r.json(), t = b === SV ? d : b?.t === SV ? d?.t : null; if (typeof t === 'number') maal(t, fra, til); return d }
         if (r.status !== 401 || n) throw Object.assign(Error(m + ' ' + r.status), { nei: r.status });
       } catch (e) { if (e.nei || n > 3) throw e; await new Promise(f => setTimeout(f, 400 * 2 ** n)) }
       finally { clearTimeout(ur) }
@@ -82,7 +87,7 @@ function Nett(rolle) {
     /* Ett kall som en annen bruker enn siden selv: Google-kontoen fra forsiden. forny gir en ny nøkkel uten å røre det forsiden har lagret */
     som: async (m, p, t, b) => { const r = await fetch(url(p, t), { method: m, signal: AbortSignal.timeout(8000), body: b === undefined ? undefined : JSON.stringify(b) }); if (!r.ok) throw Object.assign(Error(m + ' ' + r.status), { nei: r.status }); return r.json() },
     forny: async k => { const r = await fetch(`${st}/v1/token?key=${CFG.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(k.r) }); if (!r.ok) throw Object.assign(Error('token ' + r.status), r.status === 400 ? { nei: 400 } : {}); const d = await r.json(); return { k: d.id_token, x: Date.now() + (d.expires_in - 120) * 1000 } },
-    tid: () => Date.now() + skeiv, stillKlokka: t => { if (typeof t === 'number') skeiv = t - Date.now() } };
+    tid };
 }
 /* Navnet fra Google-kontoen som er logget inn i denne nettleseren (navnet står i Firebase-nøkkelen), ellers tomt */
 const googleNavn = () => { const A = les('forge.konto', null); if (!A?.u) return ''; let n = ''; try { n = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(A.k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).name || '' } catch (e) {} return (n || (A.e || '').split('@')[0]).trim() };
@@ -125,7 +130,7 @@ const Vekk = {
   /* Har TV-en vært uten nett eller sovet, er alt den vet gammelt. Da stilles klokka, og mobilene får tid til å melde seg før noen tas bort */
   nett(ok) {
     if (!ok) { this.fra = Infinity; return } if (this.fra < Infinity || this.spor) return; const jeg = this.spor = {};
-    N.put(rot() + '/t', SV).then(t => { N.stillKlokka(t); this.fra = Date.now() + 15e3 }, () => {}).finally(() => { if (this.spor === jeg) this.spor = null });
+    N.put(rot() + '/t', SV).then(() => { this.fra = Date.now() + 15e3 }, () => {}).finally(() => { if (this.spor === jeg) this.spor = null });
   },
   /* Sant når noen er tatt bort fra lista eller er kommet tilbake. ut(uid) kalles for hver som tas bort */
   rydd(ut) {
