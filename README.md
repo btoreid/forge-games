@@ -50,10 +50,10 @@ Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live
 `live/feedback.js` er knappen, skjemaet og sendingen i alle spillene (Bjørn 1.1.2027). Knappen er en stille lenke, aldri en handlingsknapp, og merker feedbacken med spillet.
 
 - **Enspillerspill i `index.html`:** kommer av seg selv nederst på innstillingskortet når det har `data-hjelp` (eller står i `KORT` eller `SPILL`). Forsiden har den generelle.
-- **Mobilsidene til TV-spillene:** fila setter knappen inn selv i `#m`, ved «Forlat spillet» (`.nede>.link` med `data-x="ut"` eller `"hjem"`) og under `.slutt-rad` i menyen. Endres de, må `legg` i fila følge med. Starter et spørsmål mens noen skriver, lukkes skjemaet og teksten blir tatt vare på.
+- **Mobilsidene til TV-spillene:** fila setter knappen inn selv i `#m`, ved siden av «Forlat spillet» (`data-x="ut"` eller `"hjem"` rett under `.nede`) og nederst i menyen, over bunnlinja fra `MENY.bunn`. Endres de, må `legg` i fila følge med. Starter et spørsmål mens noen skriver, lukkes skjemaet og teksten blir tatt vare på.
 - **Andre sider i `live/`:** last `feedback.js` etter `nytt.js`, og sett inn `${Feedback.lenke}`.
 
-Den lagres i `feedback/<id>` og kan bare leses av eieren, på `/#feedback` eller fra kontokortet. `tools/live/varsel.gs` sender e-post og sletter det som er eldre enn ett år. Det som ikke går å sende, ligger i `forge.fb.ko` på enheten og prøves igjen neste gang. Knappen vises ikke i den installerte appen, som ikke har nett. Test: `feedback`.
+Den lagres i `feedback/<id>` og kan bare leses av eieren, på `/#feedback` eller fra kontokortet. `tools/live/varsel.gs` sender e-post og sletter det som er eldre enn ett år. Det som ikke går å sende, ligger i `forge.fb.ko` på enheten og prøves igjen neste gang. Knappen vises ikke i den installerte appen, som ikke har nett. Tester: `feedback` og `feedback-tv`. Kjør `feedback-tv` når mobilsidene eller `live/meny.js` endres.
 
 ## Ett riktig svar
 
