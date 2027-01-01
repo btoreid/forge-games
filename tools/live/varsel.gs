@@ -1,7 +1,7 @@
 /* E-post til eieren når noen ber om tilgang til Forge Games, og når noen sender feedback. Google Apps Script på eierens egen konto, gratis.
    Oppsett: script.google.com → nytt prosjekt → lim inn denne, og appsscript.json under → kjør start() én gang og godta.
    Endres skriptet, holder det å lime inn den nye koden og lagre: klokka fra start() kjører alltid den lagrede koden.
-   Sender bare til kontoen den kjører på. Svaret gis på siden, ikke her.
+   Sender til kontoen den kjører på. Skal varslene til en annen adresse: Prosjektinnstillinger → Skriptegenskaper → legg til «mottaker» med adressen. Den skal aldri stå i koden. Svaret gis på siden, ikke her.
 
    appsscript.json:
    { "timeZone": "Europe/Oslo", "exceptionLogging": "STACKDRIVER", "runtimeVersion": "V8",
@@ -14,6 +14,8 @@ function start() {
   ScriptApp.newTrigger('sjekk').timeBased().everyMinutes(1).create();
   sjekk();
 }
+
+const mottaker = () => PropertiesService.getScriptProperties().getProperty('mottaker') || Session.getEffectiveUser().getEmail();
 
 function sjekk() {
   try { feedback() } catch (e) { console.error(e) } // skal aldri stoppe forespørslene om tilgang
@@ -31,7 +33,7 @@ function feedback() {
   const slag = { feil: 'Feil', forslag: 'Forslag', ros: 'Ros' }, spill = [...new Set(nye.map(x => x.s))];
   const tekst = nye.slice(-20).map(x => `${x.s}${slag[x.k] ? ', ' + slag[x.k].toLowerCase() : ''}${x.n ? ', fra ' + x.n : ''}:\n${x.x}\n(${[x.v && 'versjon ' + x.v, x.d].filter(Boolean).join(', ')})`);
   if (nye.length > 20) tekst.unshift(`${nye.length} nye. Her er de 20 siste.`);
-  MailApp.sendEmail(Session.getEffectiveUser().getEmail(), `Forge Games: feedback på ${spill.length > 2 ? spill.length + ' spill' : spill.join(' og ')}`, `${tekst.join('\n\n')}\n\nAlt samlet:\n${ADR}#feedback`);
+  MailApp.sendEmail(mottaker(), `Forge Games: feedback på ${spill.length > 2 ? spill.length + ' spill' : spill.join(' og ')}`, `${tekst.join('\n\n')}\n\nAlt samlet:\n${ADR}#feedback`);
   P.setProperty('feedback', String(nye[nye.length - 1].t));
 }
 
@@ -42,7 +44,7 @@ function tilgang() {
     if (MailApp.getRemainingDailyQuota() < 1) return; // prøver igjen når kvoten er tilbake
     const hvem = nye.slice(0, 20).map(u => alle[u].h === 'tv' ? `${alle[u].n} (TV eller PC, kode ${alle[u].k})` : `${alle[u].e} (Google-konto)`);
     if (nye.length > 20) hvem.push(`og ${nye.length - 20} til`);
-    MailApp.sendEmail(Session.getEffectiveUser().getEmail(), nye.length === 1 ? 'Forge Games: noen ber om tilgang' : `Forge Games: ${nye.length} ber om tilgang`,
+    MailApp.sendEmail(mottaker(), nye.length === 1 ? 'Forge Games: noen ber om tilgang' : `Forge Games: ${nye.length} ber om tilgang`,
       `${hvem.join('\n')}\n\nGodkjenn eller avslå her:\n${SIDE}\n\nKjenner du dem ikke, velger du Avslå.`);
   }
   // husker bare dem som fortsatt venter
