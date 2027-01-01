@@ -35,9 +35,6 @@ Omtrent hvor mange prosent av tannemaljen er mineraler?|96
 Omtrent hvor mange centimeter lang er en nyfødt baby i Norge?|50
 Omtrent hvor mange centimeter er omkretsen på hodet til en nyfødt?|35
 Omtrent hvor mange gram proteiner er det i én liter blodplasma?|70
-Omtrent hvor mange ganger slår hjertet i minuttet hos en voksen i hvile?|70
-Omtrent hvor mange ganger puster en voksen i minuttet i hvile?|14
-Omtrent hvor mange dager er en vanlig menstruasjonssyklus?|28
 I hvilken svangerskapsuke gjøres den vanlige ultralyden i Norge, omtrent?|18|Uke 17 til 19.
 Hvor mange uker går det før et foster regnes som fullbårent?|37
 Hvor mange aminosyrer er kroppens proteiner bygd av?|20
@@ -100,21 +97,17 @@ Hvor mange kilometer i timen kan en struts løpe, omtrent?|70
 Hvor mange kilometer i timen kan en veddeløpshest galoppere, omtrent?|70
 Hvor mange kilometer i timen kan en mynde løpe, omtrent?|70
 Hvor mange kilometer i timen kan en huskatt løpe, omtrent?|48
-Hvor mange kilometer i timen kan en flodhest løpe, omtrent?|30
 Hvor mange kilometer i timen kan en isbjørn løpe, omtrent?|40
 Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?|55
 Omtrent hvor mange centimeter lang er tunga til en sjiraff?|50
-Omtrent hvor mange ganger i sekundet slår en kolibri av en vanlig liten art med vingene?|50
 Omtrent hvor mange centimeter lang er en lundefugl?|28
 Omtrent hvor mange kilo kan en ulvehann i Norge veie?|50
-Omtrent hvor mange kilo veier en gaupehann?|22
 Hvor mange tær har en vanlig katt til sammen?|18
 Hvor mange tær har en struts på hver fot?|2
 Hvor mange tær har en hest på hver fot?|1
 Hvor mange tær har et neshorn på hver fot?|3
 Hvor mange horn har et hvitt neshorn?|2
 Hvor mange pukler har en dromedar?|1
-Hvor mange arter pingviner regner man vanligvis med at det finnes?|18
 Hvor mange arter bjørn finnes det i verden?|8
 Hvor mange arter flodhest finnes det?|2
 Hvor mange arter av neshorn finnes det?|5
@@ -123,17 +116,12 @@ Hvor mange slangearter lever vilt på det norske fastlandet?|3|Hoggorm, buorm og
 Hvor mange arter hjortedyr lever vilt på det norske fastlandet, når dåhjort ikke regnes med?|4|Elg, hjort, rådyr og rein.
 Hvor mange store rovdyr regner norsk forvaltning med, når kongeørna ikke telles?|4|Bjørn, ulv, jerv og gaupe.
 Hvor mange liter melk gir ei norsk ku omtrent per dag?|25
-Omtrent hvor mange år kan en ara (papegøye) bli i fangenskap?|60
-Omtrent hvor mange år kan en asiatisk elefant bli?|60
-Omtrent hvor mange år blir en hest vanligvis?|27
-Omtrent hvor mange år blir en innekatt vanligvis?|15
 Omtrent hvor mange dager lever en arbeiderbie om sommeren?|40
 Omtrent hvor mange prosent av dyreartene er virvelløse dyr?|97
 Omtrent hvor mange prosent av kostholdet til en panda er bambus?|99
 Omtrent hvor mange prosent av en manet er vann?|95
 Omtrent hvor mange timer i døgnet sover en koala?|20
 Omtrent hvor mange timer i døgnet sover en løve?|20
-Omtrent hvor mange timer i døgnet sover en katt?|14
 Omtrent hvor mange timer i døgnet sover en hest?|3
 Omtrent hvor mange meter lang kan en blåhval bli?|30
 Omtrent hvor mange meter lang kan en spermhval bli?|18
@@ -160,7 +148,6 @@ Omtrent hvor mange prosent av laks er vann?|64
 Omtrent hvor mange prosent av torsk er vann?|81
 Omtrent hvor mange prosent av helmelk er vann?|89
 Omtrent hvor mange prosent av honning er vann?|21
-Omtrent hvor mange prosent av brød er vann?|37
 Omtrent hvor mange prosent av rosiner er vann?|16
 Omtrent hvor mange prosent av erter er vann?|79
 Omtrent hvor mange prosent av squash er vann?|95
@@ -170,9 +157,6 @@ Omtrent hvor mange prosent fett er det i mandler?|52
 Omtrent hvor mange prosent fett er det i valnøtter?|67
 Omtrent hvor mange prosent fett er det i peanøtter?|49
 Omtrent hvor mange prosent fett er det i makadamianøtter?|76
-Omtrent hvor mange prosent fett er det i potetgull?|33
-Omtrent hvor mange prosent fett er det i melkesjokolade?|32
-Omtrent hvor mange prosent fett er det i ekte majones?|77
 Omtrent hvor mange prosent fett er det i vanlig kremfløte?|37
 Omtrent hvor mange prosent fett er det i vanlig Norvegia?|27
 Omtrent hvor mange prosent fett er det i vanlig seterrømme?|35
@@ -184,14 +168,11 @@ Omtrent hvor mange prosent fett er det i helt egg?|11
 Hvor mange prosent fett får vanlig karbonadedeig høyst ha?|6
 Hvor mange prosent fett er det i vanlig kjøttdeig av storfe, omtrent?|14
 @Mat og drikke|matsukker
-Omtrent hvor mange prosent sukker er det i ketchup?|19
-Omtrent hvor mange prosent sukker er det i melkesjokolade?|52
 Omtrent hvor mange prosent sukker er det i Nutella?|56
 Omtrent hvor mange prosent sukker er det i honning?|79
 Omtrent hvor mange prosent sukker er det i rosiner?|64
 Omtrent hvor mange prosent sukker er det i vanlig Coca-Cola?|11
 Omtrent hvor mange gram sukker er det i en halvliter Coca-Cola?|53
-Omtrent hvor mange prosent sukker er det i en moden banan?|15
 Omtrent hvor mange prosent sukker er det i druer?|16
 Omtrent hvor mange prosent protein er det i kyllingfilet?|23
 Omtrent hvor mange prosent protein er det i helt egg?|13
@@ -200,7 +181,6 @@ Omtrent hvor mange prosent karbohydrater er det i ukokt hvit ris?|79
 Omtrent hvor mange prosent karbohydrater er det i ukokt pasta?|71
 Omtrent hvor mange kilokalorier er det i 100 gram appelsin?|41
 Omtrent hvor mange kilokalorier er det i 100 gram eple?|46
-Omtrent hvor mange kilokalorier er det i 100 gram poteter?|72
 Omtrent hvor mange kilokalorier er det i 100 gram gulrot?|25
 Omtrent hvor mange kilokalorier er det i 100 gram jordbær?|34
 Omtrent hvor mange kilokalorier er det i 100 gram banan?|88
@@ -218,19 +198,16 @@ Hva er høyeste alkoholprosent i drikke man lovlig kan selge i Norge?|60
 Hvor mange prosent alkohol har Aperol i Norge?|11
 Hvor mange prosent alkohol har vanlig portvin, omtrent?|20
 Hvor mange centiliter er det i en vanlig vinflaske?|75
-Hvor mange centiliter er det i en vanlig brusboks i Norge?|33
 Hvor mange flasker champagne går det i en Nebukadnesar-flaske?|20
 Hvor mange vanlige vinflasker rommer en Balthazar?|16
 Hvor mange vanlige vinflasker rommer en Jeroboam champagne?|4
 Hvor mange milliliter er det i en spiseskje?|15
 Hvor mange teskjeer går det i en desiliter?|20
 Hvor mange kvikklunsj-striper er det i en vanlig Kvikk Lunsj?|4
-Hvor mange grader celsius anbefales kjernetemperaturen på medium rare biff, omtrent?|55
 Ved hvor mange grader celsius bør væsken til bolledeig med fersk gjær være?|37
 Ved hvor mange grader celsius smelter kakaosmør, omtrent?|34
 Ved hvor mange grader pasteuriseres melk vanligvis i 15 sekunder?|72
 Omtrent hvor mange milligram koffein er det i en liten boks Red Bull på 25 cl?|80
-Omtrent hvor mange milligram koffein er det i en enkel espresso?|65
 Omtrent hvor mange milligram koffein er det i en halvliter Coca-Cola?|50
 Hvor mange krydder og urter sier KFC at det er i oppskriften?|11
 Hvor mange varianter lover Heinz på etiketten?|57
@@ -819,19 +796,15 @@ Hvor mange centimeter langt er et A2-ark, avrundet?|59
 Hvor mange gram per kvadratmeter veier vanlig kopipapir?|80
 Hvor mange millimeter bredt er et vanlig fotografi i småbildeformat (film)?|35
 Hvor mange centimeter bred er en vanlig norsk oppvaskmaskin?|60
-Hvor mange centimeter høy er en vanlig norsk kjøkkenbenk, omtrent?|90
-Hvor mange centimeter bred er en vanlig enkeltseng?|90
 Hvor mange centimeter bred er en vanlig innerdør i modulmål M9?|90
 Hvor mange hertz har strømmen i norske stikkontakter?|50
 Hvor mange grader må man vaske på for å drepe støvmidd?|60
-Hvor mange prosent alkohol er det i vanlig hånddesinfeksjon, omtrent?|70
 Hvor mange kilometer i timen er 10 meter i sekundet?|36
 Hvor mange kilometer i timen er 20 meter i sekundet?|72
 Hvor mange kilometer i timen er 10 knop, avrundet?|19
 Hvor mange kilometer i timen er 50 knop, avrundet?|93
 Hvor mange hestekrefter er 50 kilowatt, avrundet?|68
 Hvor mange kilowatt er 100 hestekrefter, avrundet?|74
-Hvor mange lys er det på den vanligste elektriske adventsstaken?|7
 Hvor mange lys er det i en adventskrans?|4
 Hvor mange dager varer juletiden fra første juledag til og med trettende dag jul?|13
 Hvor mange gaver får man til sammen de fem første dagene i sangen «The Twelve Days of Christmas»?|35
