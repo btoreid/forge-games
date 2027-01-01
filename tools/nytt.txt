@@ -1,6 +1,7 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
-1.202|TV-spillene: trykk på navnet ditt øverst på mobilen for å bytte det, også midt i spillet. Poengene følger med.
+1.203|TV-spillene: trykk på navnet ditt øverst på mobilen for å bytte det, også midt i spillet. Poengene følger med.
+1.202|ForgeEscape: 14 nye gåter, ingen gåtetype går igjen i to rom, og hver spiller får sitt eget spor når dere er mange.
 1.201|Koble til TV-en én gang, og velg spill etterpå. Koden er den samme i alle spill, og mobilen viser at du fortsatt er tilkoblet.
 1.201|Ny forside: kategoriene er ruter du går inn i, og favorittene dine ligger rett under.
 1.200|Spørsmål med flere mulige svar er tatt ut eller gjort tydeligere i Forge0-100, Forge0-1000, ForgeQuiz, ForgeJunior og ForgeIQ.
