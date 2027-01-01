@@ -71,6 +71,9 @@ const lov = (...a) => prov(true, ...a), nei = (...a) => prov(false, ...a);
   for (const h of ['ingen', 'gjest', 'annen', 'venn', 'tv']) { await nei(h, 'GET', 'feedback'); await nei(h, 'GET', F(1)); await nei(h, 'DELETE', F(1)); await nei(h, 'PUT', F(1), { ...FB, x: 'Noe annet' }); await nei(h, 'DELETE', 'feedback') }
   for (const x of [{ x: '' }, { x: 'x'.repeat(2001) }, { x: 5 }, { s: '' }, { s: 's'.repeat(41) }, { n: 'n'.repeat(31) }, { k: 'annet' }, { v: 'v'.repeat(13) }, { d: 'd'.repeat(81) }, { t: 1 }, { e: 'kari@test.no' }]) await nei('gjest', 'PUT', F(3), { ...FB, ...x });
   await nei('gjest', 'PUT', 'feedback/kort', FB); await nei('gjest', 'PUT', F(3), { s: 'ForgeQuiz', t: NA });
+  // håndtert: bare eieren merker og angrer, og en håndtert melding kan ikke sendes på nytt og bli ny igjen
+  const H = F(1) + '/h'; await nei('gjest', 'PUT', F(3), { ...FB, h: NA }); await nei('eier', 'PUT', F(3) + '/h', NA); await nei('eier', 'PUT', H, 5); await nei('gjest', 'PUT', H, NA); await lov('eier', 'PUT', H, NA);
+  for (const h of ['ingen', 'gjest', 'venn']) { await nei(h, 'PUT', H, NA); await nei(h, 'DELETE', H) } await nei('gjest', 'PUT', F(1), FB); await lov('eier', 'DELETE', H); await lov('gjest', 'PUT', F(1), FB);
   await lov('eier', 'GET', 'feedback'); await lov('eier', 'DELETE', F(1));
 
   // åpen for alle innloggede når bryteren er av
