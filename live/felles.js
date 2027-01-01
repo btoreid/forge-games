@@ -150,6 +150,31 @@ const Vekk = {
   /* Alle som er borte fra lista, men ikke tatt ut av den som styrer. Mobilen deres venter da på å komme på plass igjen */
   liste() { const l = [...Object.keys(P).filter(u => !G.pl[u]), ...Object.keys(G.pl).filter(u => G.pl[u].vk)]; return l.length ? { vk: Object.fromEntries(l.map(u => [u, 1])) } : {} },
 };
+/* Den som startet spillet på TV-en, styrer når de blir med på mobilen, også om andre kom først (Bjørn 1.1.2027). TV-en kjenner dem igjen når mobilen og nettleseren
+   med TV-siden er logget inn med samme Google-konto. Mobilen sender bare et merke laget av rommet og kontoen (meldInn i logg.js), så TV-en får ikke vite hvilken konto andre har.
+   admin() kalles først i styrer() på TV-siden. Den flytter vedkommende fremst i køen én gang per rom, så styringen kan gis videre etterpå. husk()._e = mobilen til den som startet. */
+const kontoMerke = async rom => { const u = les('forge.konto', null)?.u; if (!u) return ''; try { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rom + ':' + u))).slice(0, 16), b => b.toString(16).padStart(2, '0')).join('') } catch (e) { return '' } };
+function admin() {
+  const rom = G.code; if (admin.rom !== rom) { admin.rom = rom; admin.m = ''; kontoMerke(rom).then(m => { if (admin.rom === rom) admin.m = m }) }
+  const h = husk(), f = h._e; if (!admin.m || f && G.pl[f] && !G.pl[f].vk) return; // samme konto på to mobiler: den første beholder plassen
+  const t = Object.entries(G.pl).find(([u, p]) => p.km === admin.m && !p.vk && u !== f); if (!t) return;
+  t[1].nr = f ? h[f] : Math.min(...Object.values(h).filter(Number.isFinite)) - 1; h[t[0]] = t[1].nr; h._e = t[0];
+}
+/* Linja på forsiden av TV-en om hvem som styrer. m = spilleren som styrer nå */
+const styrtekst = (m, pc) => { const e = husk()._e ? '' : fornavn(), til = e && `til <b>${esc(e)}</b> er med (samme Google\u2011konto).`; return m ? `<b>${esc(m.n)}</b> styrer ${til || 'spillet fra mobilen sin.'}` : `Den som blir med først, styrer ${til || 'spillet.'}${pc ? ' Du kan også styre det herfra.' : ''}` };
+/* TV-spillene i 3D castes ofte som en Chrome-fane, og da lager maskinen video samtidig som den tegner. Derfor tegnes de aldri i mer enn full HD */
+const skala = () => Math.min(1.5, devicePixelRatio || 1, Math.sqrt(1920 * 1080 / (innerWidth * innerHeight)));
+/* Følger med på om bildet går jevnt: kalles med ms siden forrige bilde. Under 28 bilder i sekundet, eller mer enn tre rykk, i to perioder på 2,5 s på rad gir senk(tung).
+   kost() er ms ett bilde tar å tegne. tung er sann når det er tegningen som er treg, ellers er det castingen eller noe annet på maskinen, og da hjelper det også å tegne mindre.
+   Slipper nettleseren bare til noen få ganger i sekundet (skjult vindu), senkes det bare når tegningen er treg. */
+function Jevn(kost, senk) {
+  let t = 0, n = 0, rykk = 0, rad = 0;
+  return ms => {
+    if (ms > 1500) { t = n = rykk = rad = 0; return } t += ms; n++; if (ms > 80) rykk++; if (t < 2500) return;
+    const snitt = t / n; rad = snitt > 36 || rykk > 3 ? rad + 1 : 0; t = n = rykk = 0; if (rad < 2) return;
+    rad = 0; const tung = kost() > 28; if (tung || snitt < 180) senk(tung);
+  };
+}
 /* Skjermen skal ikke sovne midt i en runde */
 function vaaken() { // låsen slippes når siden skjules eller strømmen er lav, så den hentes på nytt ved neste trykk
   let l, i = false; const f = async () => { if (document.hidden || i || l && !l.released) return; i = true; try { l = await navigator.wakeLock?.request('screen') } catch (e) {} i = false }; document.addEventListener('visibilitychange', f); addEventListener('pointerdown', f); f();

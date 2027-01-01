@@ -1,15 +1,12 @@
 # Spørsmålene i Forge0-1000. @kategori|gruppe, så spørsmål|svar fra 0 til 1000|forklaring|nivå (1 lett, 2 middels, 3 vanskelig). Kjør ../forge100/bygg.py etterpå
 @Kropp|kropp
-Hvor mange knokler har et voksent menneske?|206|En nyfødt har rundt 300. Mange av dem vokser sammen etter hvert.|1
-Omtrent hvor mange knokler har et nyfødt barn?|300|Mange vokser sammen. En voksen har 206.|2
-Omtrent hvor mange muskler har kroppen som vi kan styre med viljen?|650|Tellemåten varierer litt, men vanligvis regner man rundt 650 skjelettmuskler.|2
+Hvor mange knokler har et voksent menneske?|206|En nyfødt har rundt 270. Mange av dem vokser sammen etter hvert.|1
+Omtrent hvor mange knokler har et nyfødt barn?|270|Mange vokser sammen. En voksen har 206.|2
 Omtrent hvor mange dager går det fra befruktning til fødsel hos mennesker?|266|38 uker er 266 dager. Regnet fra siste menstruasjon blir det 280.|2
 Omtrent hvor mange gram veier hjertet til en voksen mann?|300|Det er omtrent på størrelse med en knyttet neve.|2
 Omtrent hvor mange gram veier en nyre hos en voksen?|150|De fleste har to, og hver er omtrent så stor som en datamus.|3
-Omtrent hvor mange milliliter urin rommer en full blære hos en voksen?|500|De fleste kjenner at de må på do ved rundt det halve.|2
 Hvor mange milliliter blod gir man når man er blodgiver i Norge?|450|Kroppen har rundt fem liter, så det er under en tidel.|2
 Omtrent hvor mange milliliter luft går inn og ut i ett vanlig pust?|500|Tar du så dypt pust du kan, får du inn flere liter.|2
-Omtrent hvor mange centimeter lang er tynntarmen hos en voksen?|600|Rundt seks meter. Den ligger i mange folder i magen.|2
 @Dyr|dyr
 Omtrent hvor mange dager er en hest drektig?|340|Rundt elleve måneder. Føllet kan reise seg etter en times tid.|2
 Omtrent hvor mange dager er en ku drektig?|283|Litt over ni måneder, nesten det samme som mennesker.|2
@@ -18,17 +15,9 @@ Omtrent hvor mange dager er et esel drektig?|365|Ett år, en måned mer enn hest
 Omtrent hvor mange dager er en sau drektig?|150|Rundt fem måneder. Derfor kommer lammene om våren når sauen pares i november og desember.|2
 Omtrent hvor mange dager er en gris drektig?|113|Litt under fire måneder. Huskeregelen er tre måneder, tre uker og tre dager.|2
 Omtrent hvor mange dager er en sjiraff drektig?|430|Rundt 14 måneder. Kalven faller nesten to meter når den blir født.|3
-Omtrent hvor mange dager er en isbjørn drektig, fra paring til fødsel?|240|Rundt åtte måneder, men fosteret vokser bare den siste tiden.|3
 Omtrent hvor mange dager er en sjimpanse drektig?|240|Rundt åtte måneder.|3
-Hvor mange kilometer i timen kan en vandrefalk komme opp i når den stuper, omtrent?|390|Det er det raskeste dyret i verden. Målt rekord er 389 km/t.|2
-Omtrent hvor mange kilo kan en voksen hannløve veie?|190|Hunnen er mindre og veier rundt 130 kilo.|2
-Omtrent hvor mange kilo kan en voksen elgokse i Norge veie?|500|De største kan bli tyngre. Kua veier rundt 350.|2
-Omtrent hvor mange kilo veier en voksen isbjørnhann?|450|Hannen kan veie fra 300 til 700 kilo. Hunnen veier omtrent halvparten.|2
+Omtrent hvor mange kilometer i timen er den høyeste farten som er målt på en vandrefalk i stup?|390|Det er det raskeste dyret i verden. Målt rekord er 389 km/t.|2
 Omtrent hvor mange kilo veier hjertet til en blåhval?|180|Et hjerte som ble veid i Canada, var på 180 kilo.|3
-Hvor mange slag i minuttet slår hjertet til en mus i ro, omtrent?|600|Små dyr har rask puls. En elefant har rundt 30.|2
-Hvor mange centimeter høy er en voksen sjiraffhann, omtrent?|550|Halsen har sju virvler, like mange som hos oss.|1
-Hvor mange centimeter høy er en voksen struts, omtrent?|250|Den er verdens største fugl og veier over 100 kilo.|2
-Omtrent hvor mange år kan en grønlandshai bli?|400|Forskere anslo i 2016 at en hai var 392 år, med stor usikkerhet.|2
 Omtrent hvor mange år ble islandsskjellet Ming, det eldste dyret vi vet alderen på?|507|Alderen ble funnet ved å telle ringene i skallet.|3
 @Naturvitenskap|stoff
 Ved hvor mange grader celsius smelter bly?|327|Lavt for et metall. Derfor kan bly smeltes over et bål.|2
@@ -65,12 +54,10 @@ Hvor mange gram veier en liter is, omtrent?|917|En liter vann veier 1000 gram. D
 Hvor mange gram veier en liter ren alkohol, omtrent?|789|Sprit er lettere enn vann.|3
 Hvor mange gram veier en liter bensin, omtrent?|745|Den flyter på vann, og derfor slukker man ikke bensinbrann med vann.|3
 Hvor mange døgn er det i et vanlig år?|365|Jorda bruker 365 døgn og nesten seks timer. Derfor får vi skuddår.|1
-Hvor mange nanometer er bølgelengden til grønt lys, omtrent?|530|Synlig lys går fra rundt 380 til 750 nanometer.|3
-Hvor mange nanometer er bølgelengden til rødt lys, omtrent?|700|Rødt har den lengste bølgelengden vi ser. Fiolett er rundt 400.|3
-Hvor mange nanometer er bølgelengden til fiolett lys, omtrent?|400|Kortere bølgelengder er ultrafiolette, og dem ser vi ikke.|3
+Omtrent hvor mange nanometer er den korteste bølgelengden øyet kan se, der fiolett går over i ultrafiolett?|380|Det lengste vi ser, er rødt lys på rundt 750 nanometer.|3
 Omtrent hvor mange millioner år er det siden de første dinosaurene levde?|230|De dukket opp i perioden trias.|2
 Omtrent hvor mange millioner år er det siden dinosaurene døde ut?|66|En asteroide traff Mexico. Fuglene overlevde og er etterkommere av dinosaurer.|1
-Omtrent hvor mange millioner år er det siden perioden jura begynte?|201|Jura varte til for 145 millioner år siden.|3
+Omtrent hvor mange millioner år er det siden perioden jura begynte?|201|Jura varte til for 143 millioner år siden.|3
 Omtrent hvor mange millioner år er det siden perioden kambrium begynte?|539|Da dukket de fleste store dyregruppene opp.|3
 @Geografi|hoyde
 Hvor mange meter over vannet går tårnene på Golden Gate-broen, omtrent?|227|Broen åpnet i 1937 og er malt i fargen «International Orange».|3
@@ -156,7 +143,7 @@ I hvilket år før Kristus gikk Hannibal over Alpene med elefanter?|218|Han angr
 Omtrent hvor mange spartanere sto med kong Leonidas ved Thermopylene, ifølge historien?|300|De hadde flere tusen andre grekere med seg i starten.|1
 Hvor mange dager varte beleiringen av Leningrad?|872|Fra september 1941 til januar 1944.|3
 Hvor mange meter lang var Titanic?|269|Det var verdens største skip da det sank i 1912.|1
-Omtrent hvor mange overlevde forliset til Titanic?|710|Rundt 1500 døde.|2
+Omtrent hvor mange overlevde forliset til Titanic?|712|Rundt 1500 døde.|2
 @Sport|sport
 Hvor mange kamper spilles det i en Premier League-sesong til sammen?|380|20 lag spiller mot hverandre to ganger: 20 · 19 = 380.|2
 Hvor mange kamper spilles det i en Eliteserie-sesong til sammen?|240|16 lag spiller mot hverandre to ganger: 16 · 15 = 240.|2
@@ -193,17 +180,14 @@ Hvor mange måneder er det i 50 år?|600|50 · 12 = 600.|1
 Hvor mange måneder har du levd når du fyller 18 år?|216|18 · 12 = 216.|1
 Hvor mange milliliter er det i en vanlig halvliter?|500|En liter er 1000 milliliter.|1
 Hvor mange milliliter er det i en standard vinflaske?|750|Det holder til fem glass.|1
-Hvor mange milliliter er det i en vanlig liten boks brus i Norge?|330|En stor boks er 500.|1
 Hvor mange minutter er det i et halvt døgn?|720|12 · 60 = 720.|1
 Hvor mange dager er det i et skuddår?|366|29. februar kommer i tillegg.|1
 Hvor mange timer er det i en uke?|168|7 · 24 = 168.|1
 Hvor mange sekunder er det i et kvarter?|900|15 · 60 = 900.|1
-Hvor mange gram smør er det i en vanlig pakke Meierismør eller TINE Smør?|500|Det finnes også pakker på 250 gram.|1
 Hvor mange gram hvetemel er det i fem desiliter, omtrent?|300|En desiliter mel veier rundt 60 gram.|1
 Hvor mange kilokalorier er det i hundre gram smør, omtrent?|740|Smør er over 80 prosent fett, og hvert gram fett gir ni kilokalorier.|2
 Hvor mange kilokalorier er det i hundre gram ren olivenolje, omtrent?|900|Ren olje er bare fett: 100 · 9 = 900.|2
 Hvor mange kilokalorier er det i hundre gram sukker, omtrent?|400|Hvert gram karbohydrat gir fire kilokalorier.|2
-Hvor mange kilokalorier er det i hundre gram melkesjokolade, omtrent?|540|En vanlig plate på 200 gram har altså over tusen.|1
 Hvor mange milligram koffein om dagen regnes som trygt for en frisk voksen?|400|Det er omtrent fire kopper kaffe.|2
 Hvor mange millimeter høyt er et A4-ark?|297|Og 210 millimeter bredt.|1
 Hvor mange millimeter bredt er et A4-ark?|210|Og 297 millimeter høyt.|2
@@ -213,9 +197,8 @@ Hvor mange gram pasta går det til fire voksne når hver får 90 gram?|360|4 · 
 Hvor mange gram veier sju vanlige egg på 60 gram?|420|7 · 60 = 420.|1
 Hvor mange volt er det i en vanlig stikkontakt i Norge?|230|I USA er det 120.|1
 Hvor mange volt er det i en vanlig stikkontakt i USA?|120|I Norge er det 230.|2
-Hvor mange centimeter lang er en vanlig norsk seng?|200|Det finnes også senger på 210 og 220.|1
 Hvor mange kroner er den største norske seddelen verdt?|1000|Den har et bilde av havet på forsiden.|1
-Hvor mange centimeter høyt er taket i et vanlig nytt hus i Norge?|240|Kravet er minst 2,4 meter i rom for opphold, med noen unntak.|2
+Hvor mange centimeter høyt må taket minst være i stua i et nytt hus, etter hovedregelen i de norske byggereglene?|240|Kravet er minst 2,4 meter i rom for opphold, med noen unntak.|2
 @Kultur og spill|kultur
 Hvilket tall står i tittelen på Ray Bradburys roman om bokbrenning, «Fahrenheit …»?|451|Bradbury mente at papir tar fyr ved 451 grader fahrenheit.|1
 Hvor mange dalmatinere er det i den kjente Disney-filmen?|101|«101 dalmatinere» kom i 1961.|1
@@ -244,20 +227,18 @@ Hvor mange minutter varer «Oppenheimer», omtrent?|180|Nøyaktig tre timer.|2
 Hvor mange sekunder varer «Bohemian Rhapsody», omtrent?|355|5 minutter og 55 sekunder: 5 · 60 + 55 = 355.|2
 Hvor mange sekunder varer «Stairway to Heaven», omtrent?|482|8 minutter og 2 sekunder: 8 · 60 + 2 = 482.|2
 Hvor mange sekunder varer «Hey Jude», omtrent?|431|7 minutter og 11 sekunder: 7 · 60 + 11 = 431.|3
-Hvor mange sekunder varer «Hotel California», omtrent?|391|6 minutter og 31 sekunder: 6 · 60 + 31 = 391.|2
+Hvor mange sekunder varer «Hotel California», omtrent?|390|6 minutter og 30 sekunder: 6 · 60 + 30 = 390.|2
 Hvor mange sekunder varer komposisjonen «4′33″» av John Cage?|273|4 · 60 + 33 = 273. Musikerne spiller ingenting.|2
 @Teknologi|teknologi
-Hvor mange kilometer i timen flyr et vanlig rutefly, omtrent?|900|Lyden går rundt 1060 kilometer i timen i den høyden.|1
 Hvor mange kilometer i timen kjører det kinesiske hurtigtoget CR400 Fuxing på det raskeste i vanlig trafikk?|350|Kina prøver ut en etterfølger som skal kjøre enda raskere.|2
 Hvor mange kilometer i timen kjørte det japanske magnettoget som satte rekord i 2015?|603|Toget svever over skinnene.|3
 Hvor mange kilometer i timen var toppfarten til Flytoget da det startet i 1998?|210|Gardermobanen ble bygd for den farten.|2
 Hvor mange passasjerer har Airbus A380 plass til med bare økonomiklasse, høyest tillatte tall?|853|De fleste selskapene har rundt 500 seter.|3
-Hvor mange passasjerer har en Boeing 737-800 vanligvis, slik Norwegian bruker den?|186|Seks seter på hver rad med en midtgang.|2
 Hvilken feilkode får du når en nettside ikke finnes?|404|404 betyr at tjeneren svarer, men ikke finner siden.|1
 Hvilken statuskode betyr at en nettside er i orden?|200|404 betyr at den ikke finnes, og 500 at noe er galt på tjeneren.|2
 Hvor mange byte er det i en halv kibibyte?|512|En kibibyte er 1024 byte.|2
 Hvor mange verdier kan én byte ha?|256|Åtte biter: 2 opphøyd i 8.|1
-Hvor mange megabyte rommer en vanlig CD, omtrent?|700|Det er 80 minutter musikk.|1
+Hvor mange megabyte rommer en CD på 80 minutter, omtrent?|700|De eldre CD-ene på 74 minutter rommer 650.|1
 Hvor mange kilobyte var det plass til på en vanlig diskett på 5¼ tomme med dobbel tetthet?|360|Den senere 3½-tommeren hadde 1440.|3
 Hvor mange tegn var det plass til i den første SMS-standarden?|160|Lengre meldinger deles opp og settes sammen igjen på mobilen.|1
 Hvor mange tegn kan et innlegg på X ha uten abonnement?|280|Grensen var 140 fram til 2017.|2

@@ -1,5 +1,15 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.203|TV-spillene: trykk på navnet ditt øverst på mobilen for å bytte det, også midt i spillet. Poengene følger med.
+1.202|ForgeEscape: 14 nye gåter, ingen gåtetype går igjen i to rom, og hver spiller får sitt eget spor når dere er mange.
+1.201|Koble til TV-en én gang, og velg spill etterpå. Koden er den samme i alle spill, og mobilen viser at du fortsatt er tilkoblet.
+1.201|Ny forside: kategoriene er ruter du går inn i, og favorittene dine ligger rett under.
+1.200|Spørsmål med flere mulige svar er tatt ut eller gjort tydeligere i Forge0-100, Forge0-1000, ForgeQuiz, ForgeJunior og ForgeIQ.
+1.199|TV-spillene: navnene på alle som er med, får plass på skjermen, også når dere er mange.
+1.198|Starter du et TV-spill, får du styringen når du blir med på mobilen, også om andre kom først. Bruk samme Google-konto begge steder.
+1.197|Resten av svarene i Forge0-1000 er gått gjennom, og fem er rettet eller tatt ut.
+1.196|ForgeEscape hakker ikke lenger på TV-en etter at siden har hentet en ny versjon.
+1.196|ForgeEscape og ForgeRumble går jevnere på TV-en når du caster fra Chrome.
 1.195|Musikken: hammeren er dempet i alle TV-spillene, og Forge0-100, Forge0-1000, ForgeIQ og ForgeRumble har fått egne låter.
 1.194|Sju usikre spørsmål er tatt ut av Forge0-1000, og to svar er rettet.
 1.193|Flere svar i Forge0-1000 er slått opp og rettet.

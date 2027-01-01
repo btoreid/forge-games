@@ -13,6 +13,7 @@ def hent(u):
     for i in range(40):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': f"QuizImageFetcher/1.0 ({os.environ['KONTAKT']})"}), timeout=60).read()
         except urllib.error.HTTPError as e:
+            print(time.strftime('%X'), e.code, e.headers.get('Retry-After'), u[-60:], re.findall(rb'Error: [^<]{0,90}', e.read())[:1], flush=True)
             if e.code not in (429, 503) or i == 39: raise
             time.sleep(max(int(e.headers.get('Retry-After') or 0), 5) + 1)  # Wikimedia sier selv hvor lenge vi skal vente
 def api(vert, **p):
@@ -69,7 +70,7 @@ def last(f):
         d += '.jpg' if u.lower().endswith(('.tif', '.tiff')) else '.png' if u.lower().endswith('.svg') else ''
         if u.lower().endswith(('.tif', '.tiff')): d = d.replace('/960px-', '/lossy-page1-960px-')
         u = d
-    (UT / f['fil']).write_bytes(hent(u)); time.sleep(1)
+    (UT / f['fil']).write_bytes(hent(u)); time.sleep(3)
 with ThreadPoolExecutor(1) as p:
     for f, r in [(f, p.submit(last, f)) for f in funn.values() if f.get('fri')]:
         try: r.result()

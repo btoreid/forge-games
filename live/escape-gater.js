@@ -2,7 +2,7 @@
    Regelen for alle: ingen skal kunne løses med flaks. Enten må svaret sendes inn med en spak, og et galt svar låser gåten en stund, eller så er det altfor mange stillinger til å treffe på måfå.
    tools/test/escape-flaks.js lar en robot prøve seg på alle gåtene. */
 'use strict';
-const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
+const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd, fyll }) => {
   const SPERR = 6, sperret = (s, dt) => s.sperr > 0 && (s.sperr = Math.max(0, s.sperr - dt)) > 0, laas = s => s.sperr > 0 ? Math.ceil(s.sperr) : 0;
   const bom = (s, hen, sek = 10) => { s.sperr = SPERR; hen.push({ e: 'feil' }, { e: 'straff', s: sek }) }, vunnet = (s, hen) => { s.ferdig = 1; hen.push({ e: 'ferdig' }) };
   const smaa = id => TEGN[id][0].toLowerCase(), perm = l => l.length < 2 ? [l] : l.flatMap((x, i) => perm([...l.slice(0, i), ...l.slice(i + 1)]).map(p => [x, ...p]));
@@ -20,7 +20,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
       return prov(300, () => {
         const f = en(P), kand = [], er = a => ({ f: p => p[a] === f[a], t: `Den ${KRY[K[a]][1]} kabelen skal i kontakten med ${smaa(S[f[a]])}.` });
         for (let a = 0; a < k; a++) { for (let b = 0; b < k; b++) if (b !== f[a]) kand.push({ f: p => p[a] !== b, t: `Den ${KRY[K[a]][1]} kabelen skal ikke i kontakten med ${smaa(S[b])}.` }); if (f[a] === 0 || f[a] === k - 1) kand.push({ f: p => p[a] === 0 || p[a] === k - 1, t: `Den ${KRY[K[a]][1]} kabelen skal ytterst på en av sidene.` }); for (let b = 0; b < k; b++) if (a !== b) { if (f[a] < f[b]) kand.push({ f: p => p[a] < p[b], t: `Den ${KRY[K[a]][1]} kabelen skal lenger til venstre enn den ${KRY[K[b]][1]}.` }); if (a < b && Math.abs(f[a] - f[b]) === 1) kand.push({ f: p => Math.abs(p[a] - p[b]) === 1, t: `Den ${KRY[K[a]][1]} og den ${KRY[K[b]][1]} kabelen skal i to kontakter ved siden av hverandre.` }) } }
-        const L = finn(P, kand, niva < 2 ? [er(tal(0, k - 1))] : []); if (!L || L.length < 3 || L.length > mel(6, 8, n + 2)) return null; return { niva, k: K, sy: S, f, a: f.map(() => -1), led: stokk(L).map(r => r.t) };
+        const L = finn(P, kand, niva < 2 ? [er(tal(0, k - 1))] : []); if (!L || L.length < 3 || L.length > mel(6, 8, n + 2)) return null; return { niva, k: K, sy: S, f, a: f.map(() => -1), led: stokk(fyll(L, kand, n)).map(r => r.t) };
       });
     },
     hender: s => s.k.length + 1, spor: s => s.led.length, tlf: s => ({ l: laas(s), r: s.r, sy: s.sy, tatt: s.sy.map((_, j) => s.a.indexOf(j)), hd: [...s.k.map((f, i) => ({ f, a: s.a[i] })), { spak: 1, klar: s.a.every(a => a >= 0) ? 1 : 0 }], sp: s.led.map(t => ({ t })) }),
@@ -43,7 +43,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
         const f = I.map(() => tal(1, this.MAKS)), kand = [], sum = f.reduce((a, b) => a + b, 0); if (new Set(f).size < 3) return null; kand.push({ f: a => a.reduce((x, y) => x + y, 0) === sum, t: `Det skal være ${SK(sum)} til sammen.` });
         for (let a = 0; a < k; a++) { kand.push({ f: x => x[a] % 2 === f[a] % 2, t: `Det skal være et ${f[a] % 2 ? 'oddetall' : 'partall'} av skjeer med ${N(a)}.` }); if (f.every((q, j) => j === a || q < f[a])) kand.push({ f: x => x.every((q, j) => j === a || q < x[a]), t: `Det skal være mest ${N(a)}.` }); if (f.every((q, j) => j === a || q > f[a])) kand.push({ f: x => x.every((q, j) => j === a || q > x[a]), t: `Det skal være minst ${N(a)}.` });
           for (let b = 0; b < k; b++) if (a !== b) { if (f[a] === 2 * f[b]) kand.push({ f: x => x[a] === 2 * x[b], t: `Det skal være dobbelt så mye ${N(a)} som ${N(b)}.` }); if (f[a] === 3 * f[b]) kand.push({ f: x => x[a] === 3 * x[b], t: `Det skal være tre ganger så mye ${N(a)} som ${N(b)}.` }); if (a < b && f[a] === f[b]) kand.push({ f: x => x[a] === x[b], t: `Det skal være like mye ${N(a)} som ${N(b)}.` }); if (f[a] > f[b]) kand.push({ f: x => x[a] - x[b] === f[a] - f[b], t: `Det skal være ${SK(f[a] - f[b])} mer ${N(a)} enn ${N(b)}.` }); if (a < b) kand.push({ f: x => x[a] + x[b] === f[a] + f[b], t: `${storB(N(a))} og ${N(b)} skal være ${SK(f[a] + f[b])} til sammen.` }) } }
-        const a = tal(0, k - 1), L = finn(alle, kand, niva ? [] : [{ f: x => x[a] === f[a], t: `Det skal være ${SK(f[a])} med ${N(a)}.` }]); if (!L || L.length < Math.min(3, k) || L.length > k + 1) return null; return { niva, k: I, f, v: f.map(() => 0), led: stokk(L).map(r => r.t) };
+        const a = tal(0, k - 1), L = finn(alle, kand, niva ? [] : [{ f: x => x[a] === f[a], t: `Det skal være ${SK(f[a])} med ${N(a)}.` }]); if (!L || L.length < Math.min(3, k) || L.length > k + 1) return null; return { niva, k: I, f, v: f.map(() => 0), led: stokk(fyll(L, kand, n)).map(r => r.t) };
       });
     },
     hender: s => s.k.length + 1, spor: s => s.led.length, tlf: s => ({ l: laas(s), r: s.r, hd: [...s.k.map((f, i) => ({ f, n: storB(ING[f]), v: s.v[i] })), { spak: 1, klar: s.v.some(v => v) ? 1 : 0 }], sp: s.led.map(t => ({ t })) }), ING,
@@ -67,7 +67,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
         const mal = vei[vei.length - 1] / w | 0, D = d => ({ [-w]: 1, 1: 2, [w]: 4, [-1]: 8 })[d], r = Array.from({ length: w * h }, () => rnd() < .3 ? null : { s: en([0, 1, 1, 2]), r: tal(0, 3) }); let boyd = 0;
         vei.forEach((c, i) => { const m = (i ? D(vei[i - 1] - c) : 8) | (i + 1 < vei.length ? D(vei[i + 1] - c) : 2), s = m === 5 || m === 10 ? 0 : 1; boyd += s; const f = [0, 1, 2, 3].find(q => vri(FORM[s], q) === m); r[c] = { s, f, r: tal(0, 3) } }); if (boyd < 4) return null;
         const s = { w, h, y0, mal, r, kr: stokk(Object.keys(TEGN)).slice(0, h), niva }; for (const c of stokk(vei).slice(0, niva ? niva + 2 : 0)) r[c].sk = 1; if (this.renner(s).ut.length) return null; const fas = { ...s, r: r.map(q => q && q.f !== undefined ? { ...q, r: q.f } : null) }; if (String(this.renner(fas).ut) !== String(mal)) return null;
-        s.led = stokk(s.kr.map((id, i) => i === mal ? '' : `Vannet skal ikke ut av kranen med ${smaa(id)}.`).filter(Boolean)); s.kort = r.map((q, i) => q ? i : -1).filter(i => i >= 0); return s;
+        s.led = stokk(s.kr.map((id, i) => i === mal ? '' : `Vannet skal ikke ut av kranen med ${smaa(id)}.`).filter(Boolean)); for (const c of stokk(vei.slice(1))) if (s.led.length < n) s.led.push(`En av veiene går gjennom røret i ${this.navnet(s, c)}.`); s.kort = r.map((q, i) => q ? i : -1).filter(i => i >= 0); return s;
       });
     },
     apen: (s, c) => s.r[c] ? vri(FORM[s.r[c].s], s.r[c].r) : 0,
@@ -92,9 +92,9 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
     navn: 'Maskene', oppdrag: () => 'Finn riktig maske til hver nisje. En ser den, og en annen har den.', kort: s => `${s.v.filter(v => v >= 0).length} av ${s.m.length} nisjer er valgt`, maske,
     lag({ n, niva }) {
       const k = mel(4, 6, n), ant = niva ? 6 : 5, m = Array.from({ length: k }, () => MANT.map(a => tal(0, a - 1)).join('')); if (new Set(m).size < k) return this.lag({ n, niva });
-      const V = m.map(x => { const L = new Set([x]); while (L.size < ant) { const y = [...x]; for (const i of stokk([0, 1, 2, 3, 4, 5]).slice(0, niva > 1 ? 1 : tal(1, 2))) y[i] = String((+y[i] + tal(1, MANT[i] - 1)) % MANT[i]); L.add(y.join('')) } return stokk([...L]) }); return { niva, m, V, v: m.map(() => -1) };
+      const V = m.map(x => { const L = new Set([x]); while (L.size < ant) { const y = [...x]; for (const i of stokk([0, 1, 2, 3, 4, 5]).slice(0, niva > 1 ? 1 : tal(1, 2))) y[i] = String((+y[i] + tal(1, MANT[i] - 1)) % MANT[i]); L.add(y.join('')) } return stokk([...L]) }); return { niva, m, V, v: m.map(() => -1), bit: n > k ? m.flatMap((_, i) => [[i, 1], [i, 2]]) : m.map((_, i) => [i, 0]) };
     },
-    hender: s => s.m.length + 1, spor: s => s.m.length, tlf: s => ({ l: laas(s), r: s.r, hd: [...s.V.map((V, i) => ({ V, v: s.v[i] })), { spak: 1, klar: s.v.every(v => v >= 0) ? 1 : 0 }], sp: s.m.map((m, i) => ({ m, nr: i + 1 })) }),
+    hender: s => s.m.length + 1, spor: s => s.bit.length, tlf: s => ({ l: laas(s), r: s.r, hd: [...s.V.map((V, i) => ({ V, v: s.v[i] })), { spak: 1, klar: s.v.every(v => v >= 0) ? 1 : 0 }], sp: s.bit.map(([i, d]) => ({ m: s.m[i], nr: i + 1, d })) }),
     gjor(s, i, v, hen) { if (s.ferdig || s.sperr > 0) return false; if (i < s.m.length) { if (!s.V[i][v]) return false; s.v[i] = v; hen.push({ e: 'rune', i }); return true } if (s.v.some(v => v < 0)) { hen.push({ e: 'opptatt' }); return false } const r = s.v.filter((v, j) => s.V[j][v] === s.m[j]).length; if (r === s.m.length) vunnet(s, hen); else { s.r = s.niva > 1 ? null : r; bom(s, hen) } return true },
     tikk: (s, c) => { sperret(s, c.dt) },
     tips: () => 'Den som ser masken til en nisje, forklarer den nøye: form, øyne, munn, pynt og farge. Flere av maskene ligner, så spør til dere er sikre.',
@@ -104,7 +104,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
   /* Skattekartet: hver har ett steg av veien, og noen kan bare gå én vei */
   const STEDER = { palme: 'palmelunden', hytte: 'hytta', skalle: 'hodeskallen', bronn: 'brønnen', vrak: 'vraket', vulkan: 'vulkanen', fyr: 'fyrtårnet' }, KOMP = ['nord', 'øst', 'sør', 'vest'];
   function skattrunde(s) {
-    const st = s.st, ledd = mel(2, 5, s.n - 1);
+    const st = s.st, ledd = mel(2, 8, s.n - 1);
     prov(800, () => {
       const a = en(st.filter(q => STEDER[q.id])), L = []; let { x, y } = a, forr = -1; for (let i = 0; i < ledd; i++) { const d = en([0, 1, 2, 3].filter(d => d !== forr && d !== (forr + 2) % 4)), rom = [y, s.w - 1 - x, s.h - 1 - y, x][d]; if (rom < 1) return false; const n = tal(1, Math.min(5, rom)); L.push([d, n]); x += [0, n, 0, -n][d]; y += [-n, 0, n, 0][d]; forr = d }
       if (st.some(q => q.x === x && q.y === y) || s.tr.some(q => q.x === x && q.y === y) || Math.abs(x - s.x) + Math.abs(y - s.y) < 2) return false; s.mal = { x, y }; s.fra = a.id; s.L = L; return true;
@@ -117,7 +117,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
     navn: 'Skattekartet', oppdrag: s => `Følg veien steg for steg, og grav der den slutter. ${s.R} skatter ligger gjemt.`, kort: s => `${s.tr.length} av ${s.R} skatter funnet`, STEDER,
     lag({ n, niva }) {
       const w = 11, h = 6, opptatt = new Set(), st = []; for (const id of [...Object.keys(STEDER), 'krabbe', 'krabbe', ...(rnd() < .6 ? ['krabbe'] : []), ...(rnd() < .4 ? ['krabbe'] : [])]) { let c; do c = [tal(0, w - 1), tal(0, h - 1)]; while (opptatt.has(String(c)) || st.some(q => Math.abs(q.x - c[0]) + Math.abs(q.y - c[1]) < 2)); opptatt.add(String(c)); st.push({ id, x: c[0], y: c[1] }) }
-      const s = { niva, n, w, h, st, x: 5, y: 3, tr: [], hull: [], R: niva > 1 ? 4 : 3 }; skattrunde(s); return s;
+      const s = { niva, n, w, h, st, x: 5, y: 3, tr: [], hull: [], R: (niva > 1 ? 4 : 3) - (n > 6 ? 1 : 0) }; skattrunde(s); return s;
     },
     hender: () => 5, spor: s => s.led.length, tlf: s => ({ l: laas(s), hd: [0, 1, 2, 3].map(d => ({ d })).concat({ spak: 1, klar: 1 }), sp: s.led.map(t => ({ t })) }),
     gjor(s, i, v, hen) {
@@ -138,7 +138,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
         const F = stokk(sy.map((_, i) => i)).slice(0, m), kand = []; for (let a = 0; a < k; a++) { const p = F.indexOf(a); if (p < 0) kand.push({ f: q => !q.includes(a), t: `${T(a)} skal bli hengende.` }); else { if (p) kand.push({ f: q => q[p] === a, t: `${T(a)} skal ned som nummer ${p + 1}.` }); if (p + 1 < m) kand.push({ f: q => q.indexOf(F[p + 1]) === q.indexOf(a) + 1 && q.includes(a), t: `Rett etter ${t(a)} skal ${t(F[p + 1])} ned.` }); if (p + 2 < m) kand.push({ f: q => q.indexOf(F[p + 2]) === q.indexOf(a) + 2 && q.includes(a), t: `Mellom ${t(a)} og ${t(F[p + 2])} skal det én annen ting ned.` }) } }
         const L = finn(alle, kand, [{ f: q => q[0] === F[0], t: `${T(F[0])} skal ned først.` }]); if (!L || L.length < 3 || L.length > mel(6, 8, n + 2)) return null;
         const videre = q => { const nokler = q.map(x => x + rnd() * 4.2), rek = nokler.map((_, i) => i).sort((a, b) => nokler[a] - nokler[b]), ut = []; rek.forEach((i, j) => ut[i] = j); return ut }, niv = [videre(sy.map((_, i) => i))]; niv.push(videre(niv[0])); niv.push(videre(niv[1])); const p = videre(niv[2]); if (p.filter((x, i) => Math.abs(x - i) < 2).length > 3) return null; // hvert tau flytter seg noen plasser om gangen, så øyet kan følge det
-        return { niva, sy, F, p, m: sy.map((_, i) => niv.map(q => q[i])), ned: [], pos: 0, led: stokk(L).map(r => r.t) }; // p[i] = plassen tauet fra tall i ender på
+        return { niva, sy, F, p, m: sy.map((_, i) => niv.map(q => q[i])), ned: [], pos: 0, led: stokk(fyll(L, kand, n)).map(r => r.t) }; // p[i] = plassen tauet fra tall i ender på
       });
     },
     hender: s => s.sy.length, spor: s => s.led.length, tlf: s => ({ l: laas(s), hd: s.sy.map((_, i) => ({ ned: s.ned.includes(i) ? 1 : 0 })), sp: s.led.map(t => ({ t })) }),
@@ -154,10 +154,10 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
     lag({ n, niva }) {
       const { B, H } = this; return prov(3000, () => {
         const sti = [tal(0, H - 1) * B + tal(0, 1)], sett = new Set(sti), len = 19 + niva * 2; while (sti.length < len) { const c = sti[sti.length - 1], x = c % B, y = c / B | 0, l = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => x + a >= 0 && x + a < B && y + b >= 0 && y + b < H && !sett.has(c + a + b * B)); if (!l.length) return null; const [a, b] = en(l), d = c + a + b * B; sti.push(d); sett.add(d) }
-        const hull = stokk(Array.from({ length: B * H }, (_, i) => i).filter(i => !sett.has(i))).slice(0, 20 + niva * 3), q = c => [c % B + .5, (c / B | 0) + .5], m = mel(2, 4, n), s = { niva, hull, sett: niva ? [] : hull.filter((_, i) => i % 3 === 0), maal: [sti[6], sti[12 + niva], sti[len - 1]], start: sti[0], tatt: 0, vx: 0, vy: 0, tx: 0, ty: 0, del: Array.from({ length: m }, (_, i) => [Math.round(B * i / m), Math.round(B * (i + 1) / m)]) }; [s.x, s.y] = q(sti[0]); return s;
+        const hull = stokk(Array.from({ length: B * H }, (_, i) => i).filter(i => !sett.has(i))).slice(0, 20 + niva * 3), q = c => [c % B + .5, (c / B | 0) + .5], ra = n > 4 ? 2 : 1, m = n > 4 ? mel(3, 5, Math.ceil(n / 2)) : mel(2, 4, n), s = { niva, hull, sett: niva ? [] : hull.filter((_, i) => i % 3 === 0), maal: [sti[6], sti[12 + niva], sti[len - 1]], start: sti[0], tatt: 0, vx: 0, vy: 0, tx: 0, ty: 0, del: Array.from({ length: m * ra }, (_, i) => [Math.round(B * (i % m) / m), Math.round(B * (i % m + 1) / m), ...(ra < 2 ? [0, H] : i < m ? [0, 3] : [3, H])]) }; [s.x, s.y] = q(sti[0]); return s;
       });
     },
-    hender: () => 0, spor: s => s.del.length, tlf: s => ({ maal: s.maal.slice(s.tatt), kx: Math.round(s.x * 5) / 5, ky: Math.round(s.y * 5) / 5, sp: s.del.map(([a, b]) => ({ a, b, h: s.hull.filter(c => c % 10 >= a && c % 10 < b) })) }),
+    hender: () => 0, spor: s => s.del.length, tlf: s => ({ maal: s.maal.slice(s.tatt), kx: Math.round(s.x * 5) / 5, ky: Math.round(s.y * 5) / 5, sp: s.del.map(([a, b, c, d]) => ({ a, b, c, d, h: s.hull.filter(q => q % 10 >= a && q % 10 < b && (q / 10 | 0) >= c && (q / 10 | 0) < d) })) }),
     tikk(s, c, hen) {
       if (s.ferdig) return; if (sperret(s, c.dt)) { s.tx = s.ty = 0; return } const n = Math.max(1, c.lys.length); let tx = 0, ty = 0; for (const l of c.lys) { tx += (l.x - .5) * 2 / n; ty += (l.y - .5) * 2 / n } s.tx += (tx - s.tx) * Math.min(1, c.dt * 8); s.ty += (ty - s.ty) * Math.min(1, c.dt * 8);
       const N = Math.ceil(c.dt / .02), d = c.dt / N; for (let i = 0; i < N; i++) {
@@ -181,7 +181,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
     prov(3000, () => {
       const sett = new Set(); while (sett.size < N) sett.add([tal(0, 3), en([0, 0, 1, 2, 3]), tal(0, 1), tal(0, 1), tal(0, 3), tal(0, 1), tal(0, 3)].join('')); s.p = [...sett]; const D = s.p.map(p => p.split('').map(Number)), t = tal(0, N - 1), nab = i => [i % W ? i - 1 : -1, i % W < W - 1 ? i + 1 : -1].filter(x => x >= 0), alle = D.map((_, i) => i);
       const kand = K.map(([f, ja, nei]) => { const er = f(D[t]); return { f: i => f(D[i]) === er, t: er ? ja : nei, d: er && /hår|jakke/.test(ja) } }).filter(k => !(k.d && s.niva)); if (s.niva) { for (const v of [1, 2, 3]) if (nab(t).some(i => D[i][1] === v)) kand.push({ f: i => nab(i).some(x => D[x][1] === v), t: `Bildet av tyven henger rett ved siden av en med ${HATT[v]}.` }); kand.push({ f: i => (i < W) === (t < W), t: `Bildet av tyven henger i den ${t < W ? 'øverste' : 'nederste'} raden.` }) }
-      const L = finn(alle, kand); if (!L || L.length < Math.min(4, s.n + 2) || L.length > mel(4, 6, s.n + 1)) return false; s.t = t; s.led = stokk(L).map(r => r.t); s.ned = alle.map(() => 0); return true;
+      const L = finn(alle, kand); if (!L || L.length < Math.min(4, s.n + 2) || L.length > mel(4, 6, s.n + 1)) return false; s.t = t; s.led = stokk(fyll(L, kand, s.n)).map(r => r.t); s.ned = alle.map(() => 0); return true;
     });
   }
   G.vitner = {
@@ -195,12 +195,12 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
   };
 
   /* Safen: en dreier, en annen hører klikket */
-  function saferunde(s) { do { s.m = s.v.map(() => tal(0, 39)) } while (s.m.some((m, i) => G.safe.avstand(m, s.v[i]) < 6)); s.vidde = s.r ? [12, 9, 7][s.niva] : [20, 16, 12][s.niva]; s.dra = s.r && s.niva ? 1 : 0; s.ro = 0 }
+  function saferunde(s) { do { s.m = s.v.map(() => tal(0, 39)) } while (s.m.some((m, i) => G.safe.avstand(m, s.v[i]) < 6)); s.vidde = s.r ? [12, 9, 7][s.niva] : [20, 16, 12][s.niva]; s.dra = s.r && s.niva ? 1 : 0; s.ro = 0; const K = s.m.flatMap((m, i) => [`Hjul ${i + 1} skal stå på et ${m % 2 ? 'oddetall' : 'partall'}.`, `Hjul ${i + 1} skal stå på ${m < 20 ? '19 eller lavere' : '20 eller høyere'}.`]); s.led = stokk(K).slice(0, mel(0, K.length, s.n - s.v.length)) }
   G.safe = {
     navn: 'Safen', oppdrag: s => s.dra ? 'Finn tallene igjen. Nå henger hjulene sammen: et hjul drar med seg det neste.' : 'Finn tallet på hvert hjul. En dreier, og en annen hører når det klikker.', kort: s => `Lås ${s.r + 1} av ${s.R}`,
     avstand: (a, b) => { const d = Math.abs(a - b) % 40; return Math.min(d, 40 - d) },
-    lag({ n, niva }) { const s = { niva, r: 0, R: niva > 1 ? 3 : 2, v: Array.from({ length: mel(3, 5, n) }, () => tal(0, 39)) }; saferunde(s); return s },
-    hender: s => s.v.length, spor: s => s.v.length, tlf: s => ({ dra: s.dra, hd: s.v.map(v => ({ v })), sp: s.v.map((v, i) => { const d = G.safe.avstand(v, s.m[i]); return { nr: i + 1, h: Math.round(mel(0, 1, 1 - d / s.vidde) * 20), k: d ? 0 : 1 } }) }),
+    lag({ n, niva }) { const s = { niva, n, r: 0, R: niva > 1 ? 3 : 2, v: Array.from({ length: mel(3, 5, n) }, () => tal(0, 39)) }; saferunde(s); return s },
+    hender: s => s.v.length, spor: s => s.v.length + s.led.length, tlf: s => ({ dra: s.dra, hd: s.v.map(v => ({ v })), sp: [...s.v.map((v, i) => { const d = G.safe.avstand(v, s.m[i]); return { nr: i + 1, h: Math.round(mel(0, 1, 1 - d / s.vidde) * 20), k: d ? 0 : 1 } }), ...s.led.map(t => ({ t }))] }),
     gjor(s, i, v, hen) { if (s.ferdig || s.vent || !(i in s.v) || ![1, -1, 5, -5].includes(v)) return false; s.v[i] = (s.v[i] + v + 40) % 40; if (s.dra && i + 1 < s.v.length) s.v[i + 1] = (s.v[i + 1] + v + 40) % 40; hen.push({ e: 'tall', i }); return true },
     tikk(s, c, hen) { if (s.vent) { s.vent -= c.dt; if (s.vent <= 0) { s.vent = 0; s.r++; saferunde(s); hen.push({ e: 'nytt' }) } return } if (s.ferdig) return; s.ro = s.v.every((v, i) => v === s.m[i]) ? s.ro + c.dt : 0; if (s.ro < 1.6) return; if (s.r + 1 < s.R) { s.vent = 1.8; hen.push({ e: 'delvis' }) } else vunnet(s, hen) },
     tips: s => s.dra ? 'Et hjul drar med seg det neste. Begynn derfor med hjul 1, og gå videre først når det klikker og står stille.' : 'Den som lytter, sier varmere eller kaldere mens den andre dreier. Klikker det, slipper dere hjulet og finner det neste.',
@@ -210,11 +210,11 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
   /* Bølgene: hver har sin bryter, og kurven skal ligge oppå den andre */
   const BRY = ['Høyde', 'Bredde', 'Forskyvning', 'Krusning', 'Tetthet'];
   const kurve = (v, x) => (.22 + v[0] * .075) * Math.sin(x * (3 + v[1] * .9) + v[2] * Math.PI / 4) + v[3] * .045 * Math.sin(x * (18 + (v[4] ?? 3) * 3.2)), ulik = (a, b) => { let m = 0; for (let i = 0; i <= 40; i++) m = Math.max(m, Math.abs(kurve(a, i / 6.4) - kurve(b, i / 6.4))); return m };
-  function bolgerunde(s) { do { s.m = s.v.map((_, i) => i === 3 ? tal(2, 7) : tal(0, 7)) } while (s.v.filter((v, i) => v !== s.m[i]).length < s.v.length - 1 || ulik(s.v, s.m) < .3); s.ro = 0 }
+  function bolgerunde(s) { do { s.m = s.v.map((_, i) => i === 3 ? tal(2, 7) : tal(0, 7)) } while (s.v.filter((v, i) => v !== s.m[i]).length < s.v.length - 1 || ulik(s.v, s.m) < .3); s.ro = 0; if (s.n > s.v.length) s.led = stokk(s.m.flatMap((m, j) => { const b = s.niva ? 'Bryter ' + 'ABCDE'[s.b.indexOf(j)] : BRY[j]; return [`${b} skal stå på et ${m % 2 ? 'oddetall' : 'partall'}.`, `${b} skal stå på ${m < 4 ? '3 eller lavere' : '4 eller høyere'}.`] })).slice(0, s.n) }
   G.bolger = {
     navn: 'Signalet', oppdrag: () => 'Still inn bryterne til den gule kurven ligger oppå den hvite.', kort: s => `Signal ${s.r + 1} av ${s.R}`, kurve, lik: s => ulik(s.v, s.m) < .02,
-    lag({ n, niva }) { const k = n > 4 || niva > 1 ? 5 : 4, s = { niva, r: 0, R: niva > 1 ? 3 : 2, v: Array.from({ length: k }, (_, i) => i === 3 ? 0 : 3), b: niva ? stokk(Array.from({ length: k }, (_, i) => i)) : Array.from({ length: k }, (_, i) => i) }; bolgerunde(s); return s },
-    hender: s => s.v.length, spor: () => 0, tlf: s => ({ hd: s.b.map((j, i) => ({ v: s.v[j], n: s.niva ? 'Bryter ' + 'ABCDE'[i] : BRY[j] })) }),
+    lag({ n, niva }) { const k = n > 4 || niva > 1 ? 5 : 4, s = { niva, n, led: [], r: 0, R: niva > 1 ? 3 : 2, v: Array.from({ length: k }, (_, i) => i === 3 ? 0 : 3), b: niva ? stokk(Array.from({ length: k }, (_, i) => i)) : Array.from({ length: k }, (_, i) => i) }; bolgerunde(s); return s },
+    hender: s => s.v.length, spor: s => s.led.length, tlf: s => ({ hd: s.b.map((j, i) => ({ v: s.v[j], n: s.niva ? 'Bryter ' + 'ABCDE'[i] : BRY[j] })), sp: s.led.map(t => ({ t })) }),
     gjor(s, i, v, hen) { const j = s.b[i]; if (j === undefined || s.ferdig || s.vent) return false; const x = mel(0, 7, s.v[j] + (v > 0 ? 1 : -1)); if (x === s.v[j]) return false; s.v[j] = x; hen.push({ e: 'skru', i }); return true },
     tikk(s, c, hen) { if (s.vent) { s.vent -= c.dt; if (s.vent <= 0) { s.vent = 0; s.r++; bolgerunde(s); hen.push({ e: 'nytt' }) } return } if (s.ferdig) return; s.ro = this.lik(s) ? s.ro + c.dt : 0; if (s.ro < 1.5) return; if (s.r + 1 < s.R) { s.vent = 1.6; hen.push({ e: 'delvis' }) } else vunnet(s, hen) },
     tips: () => 'Skru på én bryter om gangen, og se hva den gjør med den gule kurven. Få høyden og bredden riktig først, så de små krusningene.',
@@ -234,7 +234,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
   const morseplan = s => { const e = [.3, .26, .22][s.niva], L = []; let t = 1; [...s.o].forEach((c, i) => { [...MORSE[c]].forEach((m, j) => { const d = e * (m === '.' ? 1 : 3.2); L.push([i, j, t, t + d]); t += d + e }); t += 1.3 }); return { L, T: t + 1.2 } };
   G.morse = {
     navn: 'Morsesignalet', oppdrag: () => 'Lampa blinker et ord. Finn bokstavene på mobilene, og still inn hjulene.', kort: ordhjul.kort, MORSE, plan: morseplan,
-    lag({ n, niva }) { const s = { niva, ...ordgaate(n, niva), tid: 0, bok: -1, paa: 0, vist: 0 }, k = mel(3, 6, n), L = stokk([...s.al]); s.led = Array.from({ length: k }, (_, i) => L.filter((_, j) => j % k === i).sort().join('')); return s },
+    lag({ n, niva }) { const s = { niva, ...ordgaate(n, niva), tid: 0, bok: -1, paa: 0, vist: 0 }, k = mel(3, 12, n), L = stokk([...s.al]); s.led = Array.from({ length: k }, (_, i) => L.filter((_, j) => j % k === i).sort().join('')); return s },
     hender: s => s.v.length + 1, spor: s => s.led.length, tlf: s => ({ l: laas(s), r: s.r, al: s.al, hd: ordhjul.hd(s), sp: s.led.map(b => ({ b })) }), gjor: ordhjul.gjor,
     tikk(s, c, hen) { sperret(s, c.dt); if (s.ferdig) return; const { L, T } = morseplan(s); s.tid += c.dt; if (s.tid >= T) { s.tid = 0; s.vist = 0 } const i = L.findIndex(q => s.tid >= q[2] && s.tid < q[3]), paa = i >= 0 ? i + 1 : 0; if (paa && paa !== s.paa) { s.bok = L[i][0]; s.vist = paa; hen.push({ e: 'pip', d: L[i][3] - L[i][2] }) } s.paa = paa },
     tips: s => s.niva > 1 ? 'Ta én bokstav i runden. Én sier «kort» og «lang» høyt, og den som har mønsteret, roper bokstaven.' : 'Et kort blink er en prikk, og et langt er en strek. Les mønsteret høyt, så finner en av dere bokstaven på mobilen.',
@@ -246,7 +246,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
     lag({ n, niva }) {
       return prov(300, () => {
         const s = { niva, ...ordgaate(n, niva), T: stokk(VERS).slice(0, 6) }, brukt = new Set(), O = s.T.map(r => r.split(' ')), led = [];
-        for (const [i, c] of [...s.o].entries()) { const P = []; O.forEach((r, y) => r.forEach((o, x) => [...o].forEach((b, j) => b === c && !brukt.has(`${y} ${x}`) && P.push([y, x, j, o])))); if (!P.length) return null; const [y, x, j, o] = en(P); brukt.add(`${y} ${x}`); const bak = niva && rnd() < .5, h = niva && x && rnd() < .5; led.push(`Bokstav ${i + 1}: rad ${y + 1}, ${h ? `ordet etter ${O[y][x - 1]}` : niva > 1 && rnd() < .5 ? `ord ${O[y].length - x} bakfra` : `ord ${x + 1}`}, ${bak ? j === o.length - 1 ? 'siste bokstav' : `bokstav ${o.length - j} bakfra` : `bokstav ${j + 1}`}.`) }
+        for (const [i, c] of [...s.o].entries()) { const P = []; O.forEach((r, y) => r.forEach((o, x) => [...o].forEach((b, j) => b === c && !brukt.has(`${y} ${x}`) && P.push([y, x, j, o])))); if (!P.length) return null; const [y, x, j, o] = en(P); brukt.add(`${y} ${x}`); const bak = niva && rnd() < .5, h = niva && x && rnd() < .5; const r1 = `Bokstav ${i + 1}: rad ${y + 1}`, r2 = `${h ? `ordet etter ${O[y][x - 1]}` : niva > 1 && rnd() < .5 ? `ord ${O[y].length - x} bakfra` : `ord ${x + 1}`}, ${bak ? j === o.length - 1 ? 'siste bokstav' : `bokstav ${o.length - j} bakfra` : `bokstav ${j + 1}`}.`; if (n > s.o.length) led.push(r1 + '.', `Bokstav ${i + 1}: ${r2}`); else led.push(`${r1}, ${r2}`) }
         s.led = stokk(led); return s;
       });
     },
@@ -264,7 +264,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
         const f = N.map(() => tal(0, 11)), kand = []; if (new Set(f).size < k) return null;
         for (let a = 0; a < k; a++) { if (f[a] in RET) kand.push({ f: x => x[a] === f[a], t: `Viseren i ${N[a]} peker ${RET[f[a]]}.` }); kand.push({ f: x => KL(x[a]) % 2 === KL(f[a]) % 2, t: `Klokka i ${N[a]} viser et ${f[a] % 2 ? 'oddetall' : 'partall'}.` }); if (f.every((q, i) => i === a || KL(q) < KL(f[a]))) kand.push({ f: x => x.every((q, i) => i === a || KL(q) < KL(x[a])), t: `Det høyeste tallet står i ${N[a]}.` });
           for (let b = 0; b < k; b++) if (a !== b) { const d = (f[b] - f[a] + 12) % 12; if (d === 6) { if (a < b) kand.push({ f: x => (x[b] - x[a] + 12) % 12 === 6, t: `Viserne i ${N[a]} og ${N[b]} peker hver sin vei.` }) } else { const t = tal(1, 12); kand.push({ f: x => (x[b] - x[a] + 12) % 12 === d, t: rnd() < .5 ? `Når klokka er ${t} i ${N[a]}, er den ${KL((t + d) % 12)} i ${N[b]}.` : d < 6 ? `${N[b]} ligger ${d} ${d === 1 ? 'time' : 'timer'} foran ${N[a]}.` : `${N[b]} ligger ${12 - d} ${d === 11 ? 'time' : 'timer'} bak ${N[a]}.` }) } if (a < b) kand.push({ f: x => KL(x[a]) + KL(x[b]) === KL(f[a]) + KL(f[b]), t: `Tallene i ${N[a]} og ${N[b]} blir ${KL(f[a]) + KL(f[b])} til sammen.` }) } }
-        const a = tal(0, k - 1), L = finn(alle, kand, niva ? [] : [{ f: x => x[a] === f[a], t: `Klokka er ${KL(f[a])} i ${N[a]}.` }]); if (!L || L.length < 3 || L.length > 6) return null; const v = f.map(() => tal(0, 11)); return v.some((x, i) => x === f[i]) ? null : { niva, N, f, v, led: stokk(L).map(r => r.t) };
+        const a = tal(0, k - 1), L = finn(alle, kand, niva ? [] : [{ f: x => x[a] === f[a], t: `Klokka er ${KL(f[a])} i ${N[a]}.` }]); if (!L || L.length < 3 || L.length > 6) return null; const v = f.map(() => tal(0, 11)); return v.some((x, i) => x === f[i]) ? null : { niva, N, f, v, led: stokk(fyll(L, kand, n)).map(r => r.t) };
       });
     },
     hender: s => s.v.length + 1, spor: s => s.led.length, tlf: s => ({ l: laas(s), r: s.r, hd: [...s.v.map((v, i) => ({ n: s.N[i], v: KL(v) })), { spak: 1, klar: 1 }], sp: s.led.map(t => ({ t })) }),
@@ -315,7 +315,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
   const nyordre = s => { const F = s.v.map((_, i) => i).filter(i => !s.o.some(o => o && o.h === i)), h = en(F); return { h, v: en([0, 1, 2, 3].filter(x => x !== s.v[h])), t: s.T } };
   G.reaktor = {
     navn: 'Kontrollrommet', oppdrag: () => 'Rop ut ordrene, og utfør dem før tiden går ut. Rør ingenting uten ordre.', kort: s => `${Math.floor(s.m)} av ${s.maal} ordrer`,
-    lag({ n, niva }) { const s = { niva, N: stokk(BRYT).slice(0, mel(6, 12, n * 2)), m: 0, maal: [10, 14, 18][niva] + mel(0, 6, n), T: [20, 16, 13][niva], o: [], sen: [] }; s.v = s.N.map(() => tal(0, 3)); for (let i = mel(2, 6, n); i > 0; i--) { const o = nyordre(s); o.t += i * 2; s.o.push(o) } return s },
+    lag({ n, niva }) { const s = { niva, N: stokk(BRYT).slice(0, mel(6, 12, n * 2)), m: 0, maal: [10, 14, 18][niva] + mel(0, 8, n), T: [20, 16, 13][niva], o: [], sen: [] }; s.v = s.N.map(() => tal(0, 3)); for (let i = mel(2, 10, n); i > 0; i--) { const o = nyordre(s); o.t += i * 2; s.o.push(o) } return s },
     hender: s => s.N.length, spor: s => s.o.length, tlf: s => ({ hd: s.v.map((v, i) => ({ n: s.N[i], v })), sp: s.o.map(o => ({ t: `${s.N[o.h]} på ${o.v}`, s: Math.max(0, Math.ceil(o.t)) })) }),
     gjor(s, i, v, hen) { if (s.ferdig || !(i in s.v) || !(v >= 0 && v <= 3) || v === s.v[i]) return false; s.v[i] = v; const j = s.o.findIndex(o => o.h === i && o.v === v); if (j >= 0) { s.m = Math.min(s.maal, s.m + 1); hen.push({ e: 'ordre', i }); if (s.m >= s.maal) { vunnet(s, hen); return true } s.o[j] = nyordre(s) } else if (!s.sen.some(o => o.h === i && o.v === v)) { s.m = Math.max(0, s.m - 1); hen.push({ e: 'alarm', i }) } return true },
     tikk(s, c, hen) { if (s.ferdig) return; s.sen = s.sen.filter(o => (o.t -= c.dt) > -2.5); s.o.forEach((o, j) => { o.t -= c.dt; if (o.t <= 0) { s.sen.push({ ...o }); s.o[j] = nyordre(s); s.m = Math.max(0, s.m - 1); hen.push({ e: 'alarm', i: o.h }) } }) },
@@ -325,16 +325,17 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd }) => {
 
   /* Graveringen: noen ser figuren, og andre fører nåla. Punktene står i 7 x 5, og et strøk går mellom to naboer */
   const strok = (a, b) => a < b ? `${a}-${b}` : `${b}-${a}`, GX = 7, GY = 5;
-  function figur(s) { prov(3000, () => { const L = [8, 10, 13][s.niva] + s.r * 2; let p = tal(1, 5) + tal(1, 3) * GX, forr = -1, sving = 0; const v = [p], S = []; for (let i = 0; i < L; i++) { const M = [0, 1, 2, 3].filter(d => { const x = p % GX + [0, 1, 0, -1][d], y = (p / GX | 0) + [-1, 0, 1, 0][d]; return x >= 0 && x < GX && y >= 0 && y < GY && !S.includes(strok(p, y * GX + x)) }); if (!M.length) return false; const d = en(M), q = p + [-GX, 1, GX, -1][d]; if (d !== forr) sving++; forr = d; S.push(strok(p, q)); p = q; v.push(p) } if (sving < L * .5 || new Set(v.map(q => q % GX)).size < 4) return false; s.vei = v; s.S = [...new Set(S)].sort(); return true }); s.p = [s.vei[0]] }
+  function figur(s) { prov(3000, () => { const L = Math.max(s.m, [8, 10, 13][s.niva] + s.r * 2); let p = tal(1, 5) + tal(1, 3) * GX, forr = -1, sving = 0; const v = [p], S = []; for (let i = 0; i < L; i++) { const M = [0, 1, 2, 3].filter(d => { const x = p % GX + [0, 1, 0, -1][d], y = (p / GX | 0) + [-1, 0, 1, 0][d]; return x >= 0 && x < GX && y >= 0 && y < GY && !S.includes(strok(p, y * GX + x)) }); if (!M.length) return false; const d = en(M), q = p + [-GX, 1, GX, -1][d]; if (d !== forr) sving++; forr = d; S.push(strok(p, q)); p = q; v.push(p) } if (sving < L * .5 || new Set(v.map(q => q % GX)).size < 4) return false; s.vei = v; s.S = [...new Set(S)].sort(); return true }); s.p = [s.vei[0]] }
   const tegnet_ = s => [...new Set(s.p.slice(1).map((q, i) => strok(s.p[i], q)))].sort();
   G.tegning = {
     navn: 'Graveringen', oppdrag: () => 'Før nåla så strekene blir som på figuren. Mobilene viser noen strøk hver.', kort: s => `Figur ${s.r + 1} av ${s.R}`, GX, GY, strekene: tegnet_,
-    lag({ n, niva }) { const s = { niva, r: 0, R: 2, m: mel(2, 4, n) }; figur(s); return s },
+    lag({ n, niva }) { const s = { niva, r: 0, R: 2, m: mel(2, 12, n) }; figur(s); return s },
     hender: () => 5, spor: s => s.m, tlf: s => ({ st: s.vei[0], p: s.p[s.p.length - 1], hd: [0, 1, 2, 3].map(d => ({ d })).concat({ spak: 1, klar: s.p.length > 1 ? 1 : 0 }), sp: Array.from({ length: s.m }, (_, i) => ({ S: s.vei.slice(1).map((q, j) => strok(s.vei[j], q)).filter((_, j) => j % s.m === i) })) }),
     gjor(s, i, v, hen) { if (s.ferdig || s.vent) return false; if (i === 4) { if (s.p.length < 2) return false; s.p.pop(); hen.push({ e: 'av' }); return true } const p = s.p[s.p.length - 1], x = p % GX + [0, 1, 0, -1][i], y = (p / GX | 0) + [-1, 0, 1, 0][i]; if (!(x >= 0 && x < GX && y >= 0 && y < GY)) return false; s.p.push(y * GX + x); if (s.p.length > 60) s.p = [s.vei[0]]; hen.push({ e: 'riss' }); if (String(tegnet_(s)) === String(s.S)) { if (s.r + 1 >= s.R) vunnet(s, hen); else { s.vent = 1.8; hen.push({ e: 'delvis' }) } } return true },
     tikk(s, c, hen) { if (s.vent) { s.vent -= c.dt; if (s.vent <= 0) { s.vent = 0; s.r++; figur(s); hen.push({ e: 'nytt' }) } } },
     tips: () => 'Start i ringen. Den som ser et strøk ved nåla, sier hvor det går. Går det galt, tar dere strøket tilbake med «Angre».',
     hint(s) { let j = 0; while (j + 1 < s.p.length && s.p[j + 1] === s.vei[j + 1]) j++; const til = j + 1 < s.p.length ? s.p.length - 1 - j : 0; if (til) return `Angre ${til} ${til === 1 ? 'gang' : 'ganger'}.`; const L = []; for (; j + 1 < s.vei.length && L.length < 4; j++) { const d = s.vei[j + 1] - s.vei[j]; L.push(d === 1 ? 'høyre' : d === -1 ? 'venstre' : d > 0 ? 'ned' : 'opp') } return `Neste strøk: ${L.join(', ')}.` },
   };
+  return { SPERR, sperret, laas, bom, vunnet, finn, fyll, smaa, perm };
 };
 if (typeof module === 'object') module.exports = ESCMER;

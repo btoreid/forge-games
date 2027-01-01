@@ -8,6 +8,8 @@ const ESC = (() => {
   const mel = (a, b, x) => Math.max(a, Math.min(b, x)), TAU = Math.PI * 2;
   let R = Math.random; const tal = (a, b) => a + Math.floor(R() * (b - a + 1)), en = l => l[Math.floor(R() * l.length)];
   const stokk = l => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(R() * (i + 1)); [l[i], l[j]] = [l[j], l[i]] } return l };
+  /* Flere sanne spor enn gåten strengt tatt trenger, så hver mobil får sitt eget når dere er mange. Spor: { t: teksten } */
+  const fyll = (L, kand, n) => { const ut = [...L], sett = new Set(L.map(r => r.t)); for (const r of stokk(kand)) { if (ut.length >= n) break; if (!sett.has(r.t)) { sett.add(r.t); ut.push(r) } } return ut };
   const prov = (n, f) => { for (let i = 0; i < n; i++) { const x = f(); if (x) return x } throw Error('fant ingen gåte') };
 
   /* ---- Tegnene, 64 x 64. Samme tegning på mobilen og i 3D ---- */
@@ -59,6 +61,12 @@ const ESC = (() => {
     const naa = eier.map(e => e.filter(u => F.includes(u))), laan = naa.map(e => e.length ? 0 : 1); naa.forEach((e, i) => { if (!laan[i] || !F.length) return; const f = gammel.laan?.[i] && gammel.naa[i].find(u => F.includes(u)); e.push(f || minst(F, naa)) }); return { eier, naa, laan };
   }
 
+  /* Ingen skal ha samme spor som en annen så lenge det går. Er det færre spor enn spillere, men nok når håndtakene regnes med, får hvert spor én leser, og de som deler håndtak, får spor først. h = utdelingen av håndtakene */
+  function sporhold(G, s, gammel, h, alle, her, skift) {
+    const ns = G.spor(s), nh = G.hender(s), F = her.length ? her : alle, enkel = ns < F.length && ns + nh >= F.length && nh > 0; if (!enkel) return hold(ns, gammel, alle, her, skift);
+    const deler = u => h?.eier.some(e => e.includes(u) && e.length > 1) ? 0 : 1; return hold(ns, gammel, alle, [...her].sort((a, b) => deler(a) - deler(b)), 0, true);
+  }
+
   /* ---- Gåtene. c = { dt, lys: [{ u, x, y }], sted: id => { x, y }, hold: [u], n } i tikk. hen er en liste med hendelser til TV-en ---- */
   const G = {};
   const HOLD = (s, ok, dt, tid, hen) => { s.ro = ok ? (s.ro || 0) + dt : 0; if (s.ro >= tid && !s.ferdig) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } };
@@ -104,7 +112,7 @@ const ESC = (() => {
         for (let i = 0; i < P.length; i++) for (let j = i + 2; j < P.length; j++) if (avst(P[i], P[j]) < P[i].r + P[j].r + .3) return null;
         const x = P.map(p => p.x), y = P.map(p => p.y), bx = Math.max(...P.map(p => p.x + p.r)) - Math.min(...P.map(p => p.x - p.r)), by = Math.max(...P.map(p => p.y + p.r)) - Math.min(...P.map(p => p.y - p.r)); if (bx > 15.5 || by > 6.6) return null;
         const cx = (Math.max(...P.map(p => p.x + p.r)) + Math.min(...P.map(p => p.x - p.r))) / 2, cy = (Math.max(...P.map(p => p.y + p.r)) + Math.min(...P.map(p => p.y - p.r))) / 2, Q = P.map(p => ({ x: +(p.x - cx).toFixed(3), y: +(p.y - cy).toFixed(3), r: p.r }));
-        const ak = Q.slice(1, -1).map(({ x, y }) => ({ x, y })), rek = stokk(T.map((_, i) => i)); return { inn: Q[0], ut: Q[Q.length - 1], ak, h: rek.map(i => ({ t: T[i], a: -1, rett: i })) };
+        const ak = Q.slice(1, -1).map(({ x, y }) => ({ x, y })), rek = stokk(T.map((_, i) => i)); return { inn: Q[0], ut: Q[Q.length - 1], ak, h: rek.map(i => ({ t: T[i], a: -1, rett: i })), led: stokk(T.map((t, i) => `På aksel ${'ABCDEFG'[i]} skal det henge et hjul med ${TENN[t]} tenner.`)).slice(0, mel(0, k, n - k - 1)) };
       });
     },
     /* Hvilke hjul som går rundt, og om noen klemmer. Hjul: { x, y, r, id } der id er -1 for drivhjulet, -2 for låsen */
@@ -114,7 +122,7 @@ const ESC = (() => {
       const gaar = { [-1]: 1 }, ko = [0], ledd = []; while (ko.length) { const i = ko.pop(); for (const j of N[i]) if (gaar[L[j].id] === undefined) { gaar[L[j].id] = 1; ledd.push([L[i].id, L[j].id, Math.atan2(L[j].y - L[i].y, L[j].x - L[i].x)]); ko.push(j) } }
       return { klem, ledd, gaar: klem.length ? {} : gaar, hel: !klem.length && gaar[-2] !== undefined };
     },
-    hender: s => s.h.length + 1, spor: () => 0, tlf: s => ({ l: Math.ceil(s.sperr || 0), n: s.ak.length, tatt: s.ak.map((_, a) => s.h.findIndex(h => h.a === a)), hd: [...s.h.map(h => ({ t: h.t, a: h.a })), { spak: 1, klar: s.h.every(h => h.a >= 0) ? 1 : 0 }] }),
+    hender: s => s.h.length + 1, spor: s => s.led.length, tlf: s => ({ sp: s.led.map(t => ({ t })), l: Math.ceil(s.sperr || 0), n: s.ak.length, tatt: s.ak.map((_, a) => s.h.findIndex(h => h.a === a)), hd: [...s.h.map(h => ({ t: h.t, a: h.a })), { spak: 1, klar: s.h.every(h => h.a >= 0) ? 1 : 0 }] }),
     gjor(s, i, v, hen, u) {
       if (s.ferdig || s.sperr > 0) return false; if (i === s.h.length) { if (s.h.some(h => h.a < 0)) { hen.push({ e: 'opptatt', u }); return false } if (this.gang(s).hel) { s.gaar = 1; hen.push({ e: 'spak' }) } else { s.sperr = 6; hen.push({ e: 'feil' }, { e: 'straff', s: 10 }) } return true }
       const h = s.h[i]; if (!h || s.gaar) return false; if (v < 0) { h.a = -1; hen.push({ e: 'av' }); return true } if (!s.ak[v] || s.h.some((x, j) => j !== i && x.a === v)) { hen.push({ e: 'opptatt', u }); return false } h.a = v; hen.push({ e: 'paa', i, klem: this.gang(s).klem.length > 0 }); return true;
@@ -132,12 +140,12 @@ const ESC = (() => {
       while (sti.length) { const c = sti[sti.length - 1], x = c % w, y = c / w | 0, l = [[1, 0], [-1, 0], [0, 1], [0, -1]].filter(([a, b]) => x + a >= 0 && x + a < w && y + b >= 0 && y + b < h && !sett.has(c + a + b * w)); if (!l.length) { sti.pop(); continue } const [a, b] = en(l), d = c + a + b * w; if (a) H[a > 0 ? c : d] = 0; else V[b > 0 ? c : d] = 0; sett.add(d); sti.push(d) }
       for (let i = 0; i < (niva ? 3 : 5); i++) { const c = tal(0, w * h - 1); if (R() < .5 && c % w < w - 1) H[c] = 0; else if (c < w * (h - 1)) V[c] = 0 }
       const start = (h >> 1) * w, ut = tal(0, h - 1) * w + w - 1, D = this.avstander({ w, h, H, V }, start), l = stokk(Array.from({ length: w * h }, (_, i) => i).filter(i => i !== ut && i !== start && D[i] > 3)), a = l[0], b = l.find(i => Math.abs(i % w - a % w) + Math.abs((i / w | 0) - (a / w | 0)) > 3) ?? l[1];
-      const m = mel(2, 4, n); return { w, h, H, V, v: start, start, ut, nk: [{ c: a, t: 0 }, { c: b, t: 0 }], sett: [], kart: Array.from({ length: m }, (_, i) => [Math.round(w * i / m), Math.round(w * (i + 1) / m)]) };
+      const ra = n > 4 ? 2 : 1, m = ra > 1 ? mel(3, 5, Math.ceil(n / 2)) : mel(2, 4, n); return { w, h, H, V, v: start, start, ut, nk: [{ c: a, t: 0 }, { c: b, t: 0 }], sett: [], kart: Array.from({ length: m * ra }, (_, i) => [Math.round(w * (i % m) / m), Math.round(w * (i % m + 1) / m), ...(ra < 2 ? [0, h] : i < m ? [0, h >> 1] : [h >> 1, h])]) };
     },
     aapen(s, c, d) { const x = c % s.w, y = c / s.w | 0; return d === 0 ? y > 0 && !s.V[c - s.w] : d === 1 ? x < s.w - 1 && !s.H[c] : d === 2 ? y < s.h - 1 && !s.V[c] : x > 0 && !s.H[c - 1] },
     steg: (s, c, d) => c + [-s.w, 1, s.w, -1][d],
     avstander(s, fra) { const D = Array(s.w * s.h).fill(99), k = [fra]; D[fra] = 0; for (const c of k) for (let d = 0; d < 4; d++) if (this.aapen(s, c, d)) { const e = this.steg(s, c, d); if (D[e] > D[c] + 1) { D[e] = D[c] + 1; k.push(e) } } return D },
-    hender: () => 4, spor: s => s.kart.length, tlf: s => ({ w: s.w, h: s.h, v: s.v, ut: s.ut, nk: s.nk.map(k => k.t ? -1 : k.c), hd: [0, 1, 2, 3].map(d => ({ d })), sp: s.kart.map(([a, b]) => ({ a, b, H: s.H.filter((_, i) => i % s.w >= a && i % s.w < b).join(''), V: s.V.filter((_, i) => i % s.w >= a && i % s.w < b).join(''), L: a ? s.H.filter((_, i) => i % s.w === a - 1).join('') : '1'.repeat(s.h) })) }),
+    hender: () => 4, spor: s => s.kart.length, tlf: s => ({ w: s.w, h: s.h, v: s.v, ut: s.ut, nk: s.nk.map(k => k.t ? -1 : k.c), hd: [0, 1, 2, 3].map(d => ({ d })), sp: s.kart.map(([a, b, c, d]) => { const inni = i => i % s.w >= a && i % s.w < b && (i / s.w | 0) >= c && (i / s.w | 0) < d, r = i => (i / s.w | 0) >= c && (i / s.w | 0) < d; return { a, b, c, d, H: s.H.filter((_, i) => inni(i)).join(''), V: s.V.filter((_, i) => inni(i)).join(''), L: a ? s.H.filter((_, i) => i % s.w === a - 1 && r(i)).join('') : '1'.repeat(d - c), T: c ? s.V.slice((c - 1) * s.w + a, (c - 1) * s.w + b).join('') : '1'.repeat(b - a) } }) }),
     gjor(s, d, v, hen) {
       if (s.ferdig || s.sperr > 0 || d < 0 || d > 3) return false; if (!this.aapen(s, s.v, d)) { const k = s.v + ':' + d, ny = !s.sett.includes(k); if (ny) s.sett.push(k); hen.push({ e: 'krasj', d }); if (ny) hen.push({ e: 'straff', s: 5 }); s.v = s.fra ?? s.start; s.sperr = 1.2; return true } // tilbake til forrige nøkkel, så ingen kommer fram ved å prøve seg
       s.v = this.steg(s, s.v, d); hen.push({ e: 'kjor', d }); const k = s.nk.find(k => !k.t && k.c === s.v); if (k) { k.t = 1; s.fra = s.v; hen.push({ e: 'nokkel' }) } if (s.v === s.ut) { if (s.nk.every(k => k.t)) { s.ferdig = 1; hen.push({ e: 'ferdig' }) } else hen.push({ e: 'stengt' }) } return true;
@@ -155,11 +163,11 @@ const ESC = (() => {
       const k = mel(niva ? 5 : 4, 6, n + (niva ? 1 : 0));
       return prov(3000, () => {
         const w = Array.from({ length: k }, () => { const a = [0, 0, 0], [x, y] = stokk([0, 1, 2]); a[x] = en([1, 2]); a[y] = niva ? en([-1, 1, -2]) : en([-1, 1]); return a }), f = w.map(() => tal(0, 4)), b = [0, 1, 2].map(() => tal(2, 8)), v = w.map(() => 0), s = { w, f, b, v }, m = this.les(s, f, 1);
-        if (new Set(w.map(String)).size < k || [0, 1, 2].some(j => w.filter(a => a[j]).length < 2) || f.filter(x => x).length < Math.min(k, 3) || m.some((x, j) => x < 1 || x > 11 || Math.abs(x - b[j]) < 1)) return null; return { ...s, mal: m, niva };
+        if (new Set(w.map(String)).size < k || [0, 1, 2].some(j => w.filter(a => a[j]).length < 2) || f.filter(x => x).length < Math.min(k, 3) || m.some((x, j) => x < 1 || x > 11 || Math.abs(x - b[j]) < 1)) return null; return { ...s, mal: m, niva, led: stokk(f.flatMap((x, i) => [`Ventil ${i + 1} kan stå på et ${x % 2 ? 'oddetall' : 'partall'}.`, `Ventil ${i + 1} kan stå på ${x < 2 ? '0 eller 1' : x > 2 ? '3 eller 4' : '2'}.`])).slice(0, mel(0, 9, n - 3)) };
       });
     },
     les: (s, v = s.v, raa) => [0, 1, 2].map(j => { const x = s.b[j] + v.reduce((a, q, i) => a + q * s.w[i][j], 0); return raa ? x : mel(0, 12, x) }),
-    hender: s => s.w.length, spor: () => 3, tlf: s => ({ hd: s.v.map((v, i) => ({ v, ...(s.vis || s.niva < 2 && s.pr?.[i] ? { e: s.w[i].map((x, j) => [j, x]).filter(x => x[1]) } : {}) })), sp: s.mal.map((m, j) => ({ t: `Måleren ${MALER[j]} skal stå på ${m}.`, f: G.trykk.les(s)[j] === m ? 1 : 0 })) }),
+    hender: s => s.w.length, spor: s => 3 + s.led.length, tlf: s => ({ hd: s.v.map((v, i) => ({ v, ...(s.vis || s.niva < 2 && s.pr?.[i] ? { e: s.w[i].map((x, j) => [j, x]).filter(x => x[1]) } : {}) })), sp: [...s.mal.map((m, j) => ({ t: `Måleren ${MALER[j]} skal stå på ${m}.`, f: G.trykk.les(s)[j] === m ? 1 : 0 })), ...s.led.map(t => ({ t }))] }),
     gjor(s, i, v, hen) { if (!(i in s.v) || s.ferdig || v < 0 || v > 4) return false; if (s.v[i] !== v) (s.pr ||= {})[i] = 1; s.v[i] = v | 0; hen.push({ e: 'skru', i }); return true },
     tikk(s, c, hen) { HOLD(s, this_ok(s) === 3, c.dt, 1.8, hen) },
     tips: () => 'Hver ventil flytter to målere, opp eller ned. Skru på én om gangen. Mobilen viser hva ventilen gjør, så regn sammen til alle tre stemmer.',
@@ -168,11 +176,11 @@ const ESC = (() => {
   const this_ok = s => G.trykk.les(s).filter((x, j) => x === s.mal[j]).length;
 
   /* Takten: krystallene synger en rekke, og hver spiller slår sin. Etter hvert er noen slag mørke, og de står på en annens mobil */
-  function taktrunde(s) { const l = 3 + s.r + (s.niva ? 1 : 0); s.sek = []; while (s.sek.length < l) { const x = tal(0, s.k.length - 1); if (x !== s.sek[s.sek.length - 1]) s.sek.push(x) } s.skjult = s.r ? stokk(s.sek.map((_, i) => i)).slice(0, Math.min(s.r, 2)).sort((a, b) => a - b) : []; s.pos = 0; s.fase = 'vis'; s.t = 0 }
+  function taktrunde(s) { const mork = mel(0, 6, (s.n || 0) - 6), l = Math.max(3 + s.r + (s.niva ? 1 : 0), mork ? mork + 2 : 0); s.sek = []; while (s.sek.length < l) { const x = tal(0, s.k.length - 1); if (x !== s.sek[s.sek.length - 1]) s.sek.push(x) } s.skjult = stokk(s.sek.map((_, i) => i)).slice(0, Math.max(mork, Math.min(s.r, 2))).sort((a, b) => a - b); s.pos = 0; s.fase = 'vis'; s.t = 0 }
   G.takt = {
     navn: 'Krystallene synger', oppdrag: s => `Hør og se rekken, og slå den tilbake i samme rekkefølge.`, kort: s => `Runde ${s.r + 1} av ${s.R}`,
     TAKT: .62, START: 1.1,
-    lag({ n, niva }) { const s = { niva, r: 0, R: niva > 1 ? 4 : 3, k: stokk(Object.keys(KRY)).slice(0, mel(4, 6, n)) }; taktrunde(s); return s },
+    lag({ n, niva }) { const s = { niva, n, r: 0, R: niva > 1 ? 4 : 3, k: stokk(Object.keys(KRY)).slice(0, mel(4, 6, n)) }; taktrunde(s); return s },
     hender: s => s.k.length, spor: s => s.skjult.length, tlf: s => ({ fase: s.fase, pos: s.pos, n: s.sek.length, hd: s.k.map(f => ({ f })), sp: s.skjult.map(i => ({ t: `Slag nummer ${i + 1} er mørkt på TV-en. Det er den ${KRY[s.k[s.sek[i]]][1]} krystallen.` })) }),
     gjor(s, i, v, hen, u, naa) {
       if (s.fase !== 'svar' || s.ferdig) return false; if (s.sist && s.sist[0] === i && naa - s.sist[1] < 700) return false; s.sist = [i, naa]; // to som deler en krystall, slår gjerne samtidig
@@ -180,7 +188,7 @@ const ESC = (() => {
       s.pos++; hen.push({ e: 'slag', i }); if (s.pos < s.sek.length) return true; if (s.r + 1 < s.R) { s.r++; taktrunde(s); s.t = -1.4; hen.push({ e: 'delvis' }, { e: 'nytt' }) } else { s.ferdig = 1; hen.push({ e: 'ferdig' }) } return true;
     },
     tikk(s, c, hen) { if (s.fase !== 'vis') return; const f = Math.floor((s.t - this.START) / this.TAKT); s.t += c.dt; const g = Math.floor((s.t - this.START) / this.TAKT); if (g !== f && g >= 0 && g < s.sek.length) hen.push({ e: 'syng', i: s.skjult.includes(g) ? -1 : s.sek[g], nr: g }); if (g >= s.sek.length) { s.fase = 'svar'; hen.push({ e: 'svar' }) } },
-    tips: s => s.r ? 'Noen slag er mørke på TV-en. Fargen står på en av mobilene, så les opp nummeret og fargen før dere slår.' : 'Si fargene høyt sammen mens krystallene synger. Da vet alle når det er deres tur.',
+    tips: s => s.skjult.length ? 'Noen slag er mørke på TV-en. Fargen står på en av mobilene, så les opp nummeret og fargen før dere slår.' : 'Si fargene høyt sammen mens krystallene synger. Da vet alle når det er deres tur.',
     hint(s) { return `Neste slag er den ${KRY[s.k[s.sek[s.pos]]][1]} krystallen, og så ${s.sek[s.pos + 1] === undefined ? 'er dere i mål' : `den ${KRY[s.k[s.sek[s.pos + 1]]][1]}`}.` },
     igjen(s) { s.fase = 'vis'; s.t = 0; s.pos = 0 },
   };
@@ -197,7 +205,7 @@ const ESC = (() => {
     },
     punkter: (s, b) => BILDER[b.id][0].map(([x, y]) => { const c = Math.cos(b.v), z = Math.sin(b.v); return [b.x + (x * c - y * z) * s.st / 1.78, b.y + (x * z + y * c) * s.st] }),
     /* På middels og vanskelig har én bildet, og en annen må peke. finn = utdelingen av hvem som peker */
-    delt: s => s.niva > 0 && s.n > 1, hender: s => G.stjerner.delt(s) ? s.b.length : 0, spor: s => s.b.length,
+    delt: s => s.n > 1 && (s.niva > 0 || s.n > 7), hender: s => G.stjerner.delt(s) ? s.b.length : 0, spor: s => s.b.length,
     tlf: s => ({ delt: G.stjerner.delt(s) ? 1 : 0, sperr: Object.fromEntries(Object.entries(s.sperr || {}).map(([u, t]) => [u, Math.ceil(t)])), hd: G.stjerner.delt(s) ? s.b.map(b => ({ id: b.id, f: b.f })) : [], sp: s.b.map(b => ({ id: b.id, f: b.f })) }),
     /* u trykker på (x, y). Bare den som har bildet, eller den som skal lete, kan svare, og et galt svar gir en pause */
     pekt(s, u, { x, y }, eier, hen) {
@@ -221,7 +229,7 @@ const ESC = (() => {
         const F = stokk(['rod', 'bla', 'gronn', 'gul']), form = stokk([0, 0, 1, 1]), kr = [{ x, y, f: F[0], form: form[0] }]; for (let i = 1; i < 4; i++) { const l = []; for (let a = 0; a < W; a++) for (let b = 0; b < H; b++) if (!opptatt.has(a + b * W) && !vei.has(a + b * W)) l.push([a, b]); if (!l.length) return null; const [a, b] = en(l); opptatt.add(a + b * W); kr.push({ x: a, y: b, f: F[i], form: form[i] }) }
         const alt = [...sp, ...kr]; if (alt.some((p, i) => alt.some((q, j) => j > i && Math.abs(p.x - q.x) + Math.abs(p.y - q.y) < 2))) return null; // luft mellom dem, så navnelappene får plass
         const rek = stokk([0, 1, 2, 3]), s = { y0, sp: sp.map(p => ({ ...p, k: (p.f + tal(1, 7)) % 8 })), kr: rek.map(i => kr[i]), mal: rek.indexOf(0) }; if (this.straale(s).treff >= 0) return null;
-        const fas = { ...s, sp: s.sp.map(p => ({ ...p, k: p.f })) }; if (this.straale(fas).treff !== s.mal) return null; s.led = this.ledetraader(s, n); return s;
+        const fas = { ...s, sp: s.sp.map(p => ({ ...p, k: p.f })) }; if (this.straale(fas).treff !== s.mal) return null; s.led = this.ledetraader(s, n); for (const i of stokk(s.sp.map((_, i) => i))) if (n > 6 && s.led.length < n) s.led.push(`Speil ${i + 1} skal ${['ligge vannrett', 'helle ned mot høyre', 'helle ned mot høyre', 'helle ned mot høyre', 'stå loddrett', 'helle opp mot høyre', 'helle opp mot høyre', 'helle opp mot høyre'][s.sp[i].f]}.`); return s;
       });
     },
     ledetraader(s, n) { const m = s.kr[s.mal], a = s.kr.filter(k => k !== m), sm = a.filter(k => k.form === m.form); return stokk(n < 3 && sm.length < 2 ? [`Den riktige krystallen er ${m.form ? 'rund' : 'spiss'}.`, ...sm.map(k => `Den riktige krystallen er ikke ${KRY[k.f][0]}.`)] : a.map(k => `Den riktige krystallen er ikke ${KRY[k.f][0]}.`)) },
@@ -253,7 +261,7 @@ const ESC = (() => {
         let L = [], igjen = alle; const nr = en(fas); L.push(['nr', [nr, pos(nr)]]); igjen = igjen.filter(REGEL.nr([nr, pos(nr)]));
         for (const r of stokk(kand)) { if (igjen.length === 1) break; const e = igjen.filter(REGEL[r[0]](r[1])); if (e.length < igjen.length * .8) { L.push(r); igjen = e } } if (igjen.length !== 1) return null;
         for (const r of [...L]) { const u = L.filter(x => x !== r); if (alle.filter(p => u.every(q => REGEL[q[0]](q[1])(p))).length === 1) L = u } // ingen regel er til overs
-        if (L.length > ant + 1 || L.length < Math.min(ant, 3)) return null; return { k: sym, fas, led: stokk(L).map(lag).map(x => x[2]), reg: L, tr: [], feil: null };
+        if (L.length > ant + 1 || L.length < Math.min(ant, 3)) return null; const T2 = stokk(kand.map(lag).map(x => x[2])), led = L.map(lag).map(x => x[2]); for (const x of T2) if (led.length < n && !led.includes(x)) led.push(x); return { k: sym, fas, led: stokk(led), reg: L, tr: [], feil: null };
       });
     },
     hender: s => s.k.length, spor: s => s.led.length, tlf: s => ({ hd: s.k.map((id, i) => ({ id, nr: s.tr.indexOf(i) })), sp: s.led.map(t => ({ t })), feil: s.feil }),
@@ -267,11 +275,11 @@ const ESC = (() => {
   const PLATE = ['Kobberplata', 'Messingplata', 'Stålplata'], bestemt = ['kobberplata', 'messingplata', 'stålplata'];
   G.dor = {
     navn: 'Døra ut', oppdrag: s => s.fase === 'hold' ? 'Koden er riktig. Alle må holde inne knappen samtidig!' : 'Still inn de fire hjulene. Bruk platene dere har samlet, og se dere rundt.', kort: s => s.fase === 'hold' ? 'Hold alle sammen' : 'Fire hjul',
-    lag({ niva, plater, rom }) {
+    lag({ n: folk = 1, niva, plater, rom }) {
       const ik = stokk(['sol', 'mane', 'stjerne', 'krone', 'nokkel', 'ild']).slice(0, 4), [en1, fl, i] = ROM[rom].telle, n = tal(3, 8), H = plater.map((tall, p) => { let d = 0; if (niva) for (let j = 0; j < 9 && (!d || tall + d < 0 || tall + d > 9); j++) d = en([-3, -2, -1, 1, 2, 3]); if (tall + d < 0 || tall + d > 9) d = 0; return { m: tall + d, t: `tallet på ${bestemt[p]}${d ? `, ${d > 0 ? 'pluss' : 'minus'} ${Math.abs(d)}` : ''}` } }); H.push({ m: n, t: `antallet ${fl} dere ser på TV-en` });
-      const rek = stokk([0, 1, 2, 3]); return { ik, ant: n, fase: 'kode', h: rek.map(j => ({ v: tal(0, 9), m: H[j].m })), led: stokk(rek.map((j, i) => i)).map(i => `Hjulet med ${TEGN[ik[i]][0].toLowerCase()}: ${H[rek[i]].t}.`), rom };
+      const rek = stokk([0, 1, 2, 3]); return { ik, ant: n, fase: 'kode', h: rek.map(j => ({ v: tal(0, 9), m: H[j].m })), led: stokk(rek.map((j, i) => i)).map(i => `Hjulet med ${TEGN[ik[i]][0].toLowerCase()}: ${H[rek[i]].t}.`).concat(stokk(rek.flatMap((j, i) => { const q = `Hjulet med ${TEGN[ik[i]][0].toLowerCase()} skal stå på`, m = H[j].m; return [`${q} et ${m % 2 ? 'oddetall' : 'partall'}.`, `${q} ${m < 5 ? '4 eller lavere' : '5 eller høyere'}.`] })).slice(0, mel(0, 8, folk - 4))), rom };
     },
-    hender: s => s.fase === 'hold' ? 0 : 4, spor: s => s.fase === 'hold' ? 0 : 4, tlf: s => ({ fase: s.fase, hd: s.h.map((h, i) => ({ v: h.v, ik: s.ik[i] })), sp: s.led.map(t => ({ t })) }),
+    hender: s => s.fase === 'hold' ? 0 : 4, spor: s => s.fase === 'hold' ? 0 : s.led.length, tlf: s => ({ fase: s.fase, hd: s.h.map((h, i) => ({ v: h.v, ik: s.ik[i] })), sp: s.led.map(t => ({ t })) }),
     gjor(s, i, v, hen) { const h = s.h[i]; if (!h || s.fase !== 'kode') return false; h.v = (h.v + (v > 0 ? 1 : 9)) % 10; hen.push({ e: 'tall', i }); return true },
     tikk(s, c, hen) {
       if (s.fase === 'kode') { s.ro = s.h.every(h => h.v === h.m) ? (s.ro || 0) + c.dt : 0; if (s.ro >= 1.2) { s.fase = 'hold'; s.p = 0; hen.push({ e: 'delvis' }, { e: 'nytt' }) } return }
@@ -282,22 +290,22 @@ const ESC = (() => {
   };
 
   /* Gåtene som kan stå i hvilket som helst rom, ligger i escape-gater.js */
-  (typeof module === 'object' ? require('./escape-gater.js') : ESCMER)(G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd: () => R() });
+  const V = { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, fyll, rnd: () => R() }, felles = (typeof module === 'object' ? require('./escape-gater.js') : ESCMER)(G, V); (typeof module === 'object' ? require('./escape-nye.js') : ESCNYE)(G, { ...V, ...felles });
 
   const ROM = {
     smia: { navn: 'Smia', gater: ['kabler', 'vekt', 'hjul', 'dor'], om: 'Den første kvelden som lærling', telle: ['hestesko', 'hestesko', 0], tekst: ['Mester Grim låste døra og gikk hjem. Han så ikke at dere sto bak kullhaugen.', 'Når tårnklokka slår, kommer nattevakta med hunden. Kom dere ut før det.'], klar: 'Døra står åpen. Hunden får nøye seg med kjøttbeinet sitt.' },
     gruva: { navn: 'Gruva', gater: ['vogn', 'takt', 'trykk', 'dor'], om: 'Heisen har stoppet, og vannet stiger', telle: ['lykt', 'lykter', 0], tekst: ['Heisen stoppet på det dypeste nivået, og nå stiger vannet i gangene.', 'Få vogna fram, få krystallene til å synge og pumpene til å gå. Så åpner porten seg.'], klar: 'Porten går opp, og heisen tar dere med til dagslyset.' },
     tarnet: { navn: 'Stjernetårnet', gater: ['stjerner', 'runer', 'speil', 'dor'], om: 'Tårnet låser seg ved midnatt', telle: ['stearinlys', 'stearinlys', 0], tekst: ['Stjernetyderen forsvant for hundre år siden. Ingen har vært i tårnet siden.', 'Ved midnatt låser det seg igjen, og da åpner det ikke før om hundre nye.'], klar: 'Luka glir opp, og trappa ligger badet i månelys.' },
-    kjeller: { navn: 'Alkymistens kjeller', gater: ['eliksir', 'ror', 'masker', 'dor'], om: 'Noe putrer der nede, og lemmen har gått i lås', telle: ['grønn flaske', 'grønne flasker', 0], tekst: ['Alkymisten Fendrik lovte å lage gull. I stedet laget han en røyk som låser alle dører.', 'Bland motgiften, få vannet til å renne, og gi maskene det de venter på.'], klar: 'Røyken letter, og døra svinger opp mot en stjerneklar natt.' },
+    kjeller: { navn: 'Alkymistens kjeller', gater: ['eliksir', 'ror', 'felles', 'dor'], om: 'Noe putrer der nede, og lemmen har gått i lås', telle: ['grønn flaske', 'grønne flasker', 0], tekst: ['Alkymisten Fendrik lovte å lage gull. I stedet laget han en røyk som låser alle dører.', 'Bland motgiften, få vannet til å renne, og finn tegnene han gjemte seg bak.'], klar: 'Røyken letter, og døra svinger opp mot en stjerneklar natt.' },
     skuta: { navn: 'Skuta', gater: ['tau', 'kule', 'skatt', 'dor'], om: 'Innelåst i lasterommet på et skip uten mannskap', telle: ['livbøye', 'livbøyer', 0], tekst: ['Dere våknet i lasterommet på Den siste måka. Kapteinen er borte, og skuta driver.', 'Han var redd for tyver, så alt om bord er en felle. Også kartet.'], klar: 'Døra går opp mot sol, sand og en strand uten et eneste spor.' },
-    hvelvet: { navn: 'Bankhvelvet', gater: ['vitner', 'bolger', 'safe', 'dor'], om: 'Tyven låste dere inne og stakk', telle: ['gullbarre', 'gullbarrer', 0], tekst: ['Noen tok kronjuvelen, og døra smalt igjen bak dere. Politiet tror det var dere.', 'Finn tyven, få liv i alarmen og åpne safen med beviset før lufta blir dårlig.'], klar: 'Døra ruller opp. Beviset er sikret, og dere er fri.' },
-    ubaten: { navn: 'Ubåten', gater: ['morse', 'ror', 'reaktor', 'dor'], om: 'Båten synker, og noen sender signaler utenfra', telle: ['dykkerhjelm', 'dykkerhjelmer', 0], tekst: ['Klokka er tre om natta, og ubåten Torsken har lagt seg på bunnen. Mannskapet er borte.', 'Noen blinker utenfor koøyet. Tyd signalet, få ut vannet og få båten opp.'], klar: 'Luka går opp, og dere kjenner frisk luft og sprøyt i ansiktet.' },
-    nattoget: { navn: 'Nattoget', gater: ['klokker', 'kasser', 'vitner', 'dor'], om: 'Siste vogn ruller uten lokfører', telle: ['koffert', 'kofferter', 0], tekst: ['Ekspressen til Nordnes stopper aldri før endestasjonen, og der er brua borte.', 'Lokføreren er låst ute av en som later som han sover. Kom dere fram gjennom toget.'], klar: 'Bremsene hviner, og toget stopper med snuten ute over kløfta.' },
-    museet: { navn: 'Museet', gater: ['mosaikk', 'bokkode', 'safe', 'dor'], om: 'Alarmen er på, og dere er utstillingen', telle: ['vase', 'vaser', 0], tekst: ['Dere skulle bare se på mosaikken litt til. Så gikk lyset, og gitteret falt.', 'Samleren som bygde museet, gjemte en utgang til seg selv. Han skrev det til og med på veggen.'], klar: 'Gitteret løfter seg, og byen ligger stille der ute.' },
-    romstasjon: { navn: 'Romstasjonen', gater: ['reaktor', 'bolger', 'kabler', 'dor'], om: 'Strømmen svikter høyt over jorda', telle: ['oksygenflaske', 'oksygenflasker', 0], tekst: ['En stein på størrelse med en ert gikk gjennom stasjonen Vega. Nå går alt på nødstrøm.', 'Hold reaktoren i live, få kontakt med jorda og kom dere til redningskapselen.'], klar: 'Kapselen løsner, og under dere blir det morgen.' },
-    pyramiden: { navn: 'Pyramiden', gater: ['tegning', 'masker', 'kule', 'dor'], om: 'Steinen falt igjen bak dere', telle: ['gullbille', 'gullbiller', 0], tekst: ['Ingen har vært her på tre tusen år. Den siste som var det, er her ennå.', 'Dronningen ville bare ha gjester som kunne samarbeide. Vis henne at dere kan det.'], klar: 'Steinen ruller til side, og sola slår inn over ørkenen.' },
-    urmaker: { navn: 'Urmakeren', gater: ['klokker', 'mosaikk', 'tegning', 'dor'], om: 'Når tolvslaget kommer, begynner dagen på nytt', telle: ['timeglass', 'timeglass', 0], tekst: ['Dere har vært i verkstedet til urmaker Tikk før. Dere bare husker det ikke.', 'Hver midnatt stiller klokkene alt tilbake. Kom dere ut før de slår igjen.'], klar: 'Døra går opp til i morgen. Endelig.' },
-    hotellet: { navn: 'Spøkelseshotellet', gater: ['morse', 'kasser', 'bokkode', 'dor'], om: 'Dere sjekket inn, men ingen sjekker ut', telle: ['nøkkel', 'nøkler', 0], tekst: ['Hotell Skumring har ikke hatt gjester siden brannen. Likevel var sengene oppredd.', 'Hun i rom 13 prøver å si noe. Følg med på lampa.'], klar: 'Døra går opp. Bak dere skrur noen av lyset.' },
+    hvelvet: { navn: 'Bankhvelvet', gater: ['vitner', 'laser', 'safe', 'dor'], om: 'Tyven låste dere inne og stakk', telle: ['gullbarre', 'gullbarrer', 0], tekst: ['Noen tok kronjuvelen, og døra smalt igjen bak dere. Politiet tror det var dere.', 'Finn tyven, kom forbi laserne og åpne safen med beviset før lufta blir dårlig.'], klar: 'Døra ruller opp. Beviset er sikret, og dere er fri.' },
+    ubaten: { navn: 'Ubåten', gater: ['morse', 'sonar', 'akvariet', 'dor'], om: 'Båten synker, og noen sender signaler utenfra', telle: ['dykkerhjelm', 'dykkerhjelmer', 0], tekst: ['Klokka er tre om natta, og ubåten Torsken har lagt seg på bunnen. Mannskapet er borte.', 'Noen blinker utenfor koøyet. Tyd signalet, finn minene og få båten opp.'], klar: 'Luka går opp, og dere kjenner frisk luft og sprøyt i ansiktet.' },
+    nattoget: { navn: 'Nattoget', gater: ['tunnel', 'kasser', 'veksler', 'dor'], om: 'Siste vogn ruller uten lokfører', telle: ['koffert', 'kofferter', 0], tekst: ['Ekspressen til Nordnes stopper aldri før endestasjonen, og der er brua borte.', 'Lokføreren er låst ute av en som later som han sover. Kom dere fram gjennom toget.'], klar: 'Bremsene hviner, og toget stopper med snuten ute over kløfta.' },
+    museet: { navn: 'Museet', gater: ['mosaikk', 'bokkode', 'falsk', 'dor'], om: 'Alarmen er på, og dere er utstillingen', telle: ['vase', 'vaser', 0], tekst: ['Dere skulle bare se på mosaikken litt til. Så gikk lyset, og gitteret falt.', 'Samleren som bygde museet, gjemte en utgang til seg selv. Han skrev det til og med på veggen.'], klar: 'Gitteret løfter seg, og byen ligger stille der ute.' },
+    romstasjon: { navn: 'Romstasjonen', gater: ['reaktor', 'bolger', 'panel', 'dor'], om: 'Strømmen svikter høyt over jorda', telle: ['oksygenflaske', 'oksygenflasker', 0], tekst: ['En stein på størrelse med en ert gikk gjennom stasjonen Vega. Nå går alt på nødstrøm.', 'Hold reaktoren i live, få kontakt med jorda og kom dere til redningskapselen.'], klar: 'Kapselen løsner, og under dere blir det morgen.' },
+    pyramiden: { navn: 'Pyramiden', gater: ['tegning', 'masker', 'hiero', 'dor'], om: 'Steinen falt igjen bak dere', telle: ['gullbille', 'gullbiller', 0], tekst: ['Ingen har vært her på tre tusen år. Den siste som var det, er her ennå.', 'Dronningen ville bare ha gjester som kunne samarbeide. Vis henne at dere kan det.'], klar: 'Steinen ruller til side, og sola slår inn over ørkenen.' },
+    urmaker: { navn: 'Urmakeren', gater: ['klokker', 'ringer', 'tidslinje', 'dor'], om: 'Når tolvslaget kommer, begynner dagen på nytt', telle: ['timeglass', 'timeglass', 0], tekst: ['Dere har vært i verkstedet til urmaker Tikk før. Dere bare husker det ikke.', 'Hver midnatt stiller klokkene alt tilbake. Kom dere ut før de slår igjen.'], klar: 'Døra går opp til i morgen. Endelig.' },
+    hotellet: { navn: 'Spøkelseshotellet', gater: ['heis', 'orgel', 'logner', 'dor'], om: 'Dere sjekket inn, men ingen sjekker ut', telle: ['nøkkel', 'nøkler', 0], tekst: ['Hotell Skumring har ikke hatt gjester siden brannen. Likevel var sengene oppredd.', 'Hun går igjen i gangene om natta, og en av gjestene vet mer enn han sier.'], klar: 'Døra går opp. Bak dere skrur noen av lyset.' },
   };
   const NIVA = ['Lett', 'Middels', 'Vanskelig'], TID = [20, 15, 12];
   /* Stjerner for rommet: alle tre krever at en tredel av tiden er igjen, og høyst ett hint */
@@ -305,6 +313,6 @@ const ESC = (() => {
   const poeng = ({ lost, igjen, hint, ute }) => Math.max(0, lost * 100 + (ute ? Math.floor(igjen / 1000) : 0));
   /* Siktet pakkes i ett tall fra 0 til 100, som databasen tar imot: tusendeler av bredden og høyden */
   const pakk = (x, y) => Math.round(mel(0, 1, x) * 999) / 10 + Math.round(mel(0, 1, y) * 999) / 10000, pakkUt = v => { const n = Math.round(v * 10000), a = Math.floor(n / 1000); return { x: a / 999, y: (n - a * 1000) / 999 } };
-  return { GATER: G, ROM, NIVA, TID, TEGN, KRY, LODD, BILDER, RAD, TENN, PLATE, MALER, fordel, hold, stjerner, poeng, pakk, pakkUt, veier, tal, mel, stokk, fro(f) { R = f || Math.random } };
+  return { GATER: G, ROM, NIVA, TID, TEGN, KRY, LODD, BILDER, RAD, TENN, PLATE, MALER, fordel, hold, sporhold, fyll, stjerner, poeng, pakk, pakkUt, veier, tal, mel, stokk, fro(f) { R = f || Math.random } };
 })();
 if (typeof module === 'object') module.exports = ESC;

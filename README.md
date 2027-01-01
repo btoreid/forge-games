@@ -43,6 +43,16 @@ Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live
 
 **Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
 
+## Ett riktig svar
+
+Gjelder alle spillene med spørsmål: Forge0-100, Forge0-1000, ForgeQuiz, ForgeJunior og ForgeIQ (Bjørns regel 01.01.2027: «vi må ikke ha spørsmål som er tvetydig, der det kan være mange riktige svar»).
+
+- Spørsmålet skal ha ett riktig svar. Finnes det flere typer, størrelser eller merker, skal spørsmålet si hvilken (smørpakke, brusboks, seng). «Vanlig» er ikke nok når butikken har flere.
+- Varierer svaret mye i virkeligheten, som vekt, levealder, puls eller fart hos dyr, skal spørsmålet bort. «Omtrent» er bare for tall som kildene er enige om.
+- Kan svaret endre seg, skal årstallet stå i spørsmålet.
+- I quizene skal ingen av de gale svarene kunne forsvares. Skal noe «skille seg ut», må bare ett av valgene gjøre det, uansett hva man ser etter.
+- Slå opp svaret før det legges ut.
+
 ## Spørsmålene i Forge0-100
 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.
@@ -146,11 +156,13 @@ Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en
 
 `live/escape.js` har alle reglene uten skjerm: `ROM` (tretten rom med tre gåter og en dør) og `GATER`. En gåte har `lag`, `hender` (det spillerne kan gjøre), `spor` (det bare én får lese), `tlf` (det mobilen får se), `gjor`, `tikk` og `hint`. `fordel` deler ut håndtak og spor, og deler på nytt når noen kommer, går eller legger bort mobilen. Alle gåter lages tilfeldig, og `node tools/test/escape-regler.js` løser alle typene. Kortene blir hos eieren (`ESC.hold`) og lånes bare bort mens eieren er borte. Det første hintet er gratis og forklarer hvordan man skal tenke. Notatene deles av alle mobilene.
 
-`live/escape-gater.js` har gåtene som kan brukes i alle rom. **Ingen gåte skal kunne løses på måfå:** `node tools/test/escape-flaks.js` lar en robot trykke tilfeldig og krever at den nesten aldri klarer det. Vanlig grep: flere valg som må stemme samtidig, en spak som sjekker alt på en gang, og seks sekunders sperre etter feil svar. `T=navn GANG=300` prøver bare én gåte. TV-en eier tilstanden; svaret sendes aldri til mobilene.
+`live/escape-gater.js` har gåtene til rom 4 til 13. **Ingen gåte skal kunne løses på måfå:** `node tools/test/escape-flaks.js` lar en robot trykke tilfeldig og krever at den nesten aldri klarer det. Vanlig grep: flere valg som må stemme samtidig, en spak som sjekker alt på en gang, og seks sekunders sperre etter feil svar. `T=navn GANG=300` prøver bare én gåte. TV-en eier tilstanden; svaret sendes aldri til mobilene.
 
-`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+`live/escape-nye.js` har 14 gåter til, og `live/escape3d-nye.js` tegner dem. **En gåtetype brukes i bare ett rom**, så et nytt rom trenger tre nye typer. **Alle skal ha noe eget:** `lag({ n })` får antall spillere, og `fyll` legger til flere sanne spor, så opptil ti spillere får hvert sitt. `ESC.sporhold` deler dem ut, først til dem som ikke har et eget håndtak. `escape-regler` sjekker begge reglene, og `escape-mange` spiller med ti mobiler (`ROM=navn` velger rom).
 
-Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-ubaten`, `escape-nattoget`, `escape-museet`, `escape-romstasjon`, `escape-pyramiden`, `escape-urmaker`, `escape-hotellet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
+`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis. `Jevn` og `skala` i `live/felles.js` styrer det, også i ForgeRumble: aldri mer enn full HD, og ett trinn ned når bildet hakker i fem sekunder, også når det er castingen som er treg. Test: `jevn`. Når TV-siden lastes på nytt midt i et rom, settes `G` først når klokka er stilt og alt er klart, for resten av siden går i gang så snart `G` finnes. Test: `omlasting`.
+
+Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-ubaten`, `escape-nattoget`, `escape-museet`, `escape-romstasjon`, `escape-pyramiden`, `escape-urmaker`, `escape-hotellet`, `escape-mange`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
 
 ## ForgeFrost
 
@@ -192,10 +204,21 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 - Ett minutt uten livstegn tar spilleren av lista. «Forlat spillet» gjør det med en gang. En låst skjerm eller et raskt blikk på en annen app endrer ingenting, og spillet venter uansett bare på mobiler som er i bruk.
 - Spilleren blir liggende i `G.pl` med `vk`, så navn, farge og poeng står. Spørsmål de ikke er med på, regnes som ubesvart. Når mobilen melder seg, er de med igjen av seg selv. Starter et nytt spill imens, blir de med der som andre som kommer sent.
 - Går den som styrer, overtar neste. Den første får styringen tilbake.
+- Den som startet spillet på TV-en, går foran den som kom først (Bjørn 1.1.2027). TV-en kjenner dem igjen når mobilen og nettleseren med TV-siden er logget inn med samme Google-konto: mobilen sender et merke av rom og konto (`kontoMerke`), og `admin()` i `felles.js` flytter dem fremst i køen én gang per rom. Gir de styringen videre, blir det slik. Er en av dem ikke logget inn, styrer den som kom først.
 - Lista på sluttskjermen røres ikke. Har TV-en sovet eller vært uten nett, får mobilene tid til å melde seg først.
 - «Ta ut en spiller» (`taUt`) er noe annet: da er poengene borte, men de kan bli med på nytt.
 
-Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. Testene er `vekk` og `tatt-ut`.
+Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. `styrer()` begynner med `admin()`, `innkomst` kaller `innlogga(p, x)`, og forsiden på TV-en bruker `styrtekst(m, PC)`. Testene er `vekk`, `tatt-ut` og `admin`.
+
+## Bytte navn på mobilen
+
+Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Knappen med blyant og navn øverst på mobilen er der hele tiden, i lobbyen, midt i spillet og på resultatet, og lobbyen har også «Bytt navn» under «Du er med». Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
+
+Et nytt TV-spill må ha: `Inngang.navnebytte({ N, NK, naa, beskjed })` én gang, `Inngang.navnet(p.n)` der siden tegnes, `Inngang.byttknapp` i lobbyen, og `#hv` uten navnet. Test: `navnebytte`.
+
+## Navnene på TV-en
+
+Bjørn 01.01.2027: navnene på deltakerne havnet under skjermkanten når mange var med. Alle navnene skal stå på TV-en, også med 24 spillere, som er det meste et rom tar. `live/navn.js` og `live/navn.css` er felles: `Navn.svart(boks, liste)` viser hvem som har svart, og `Navn.lobby` navnene i lobbyen i ForgeRumble og ForgeEscape. De legger navnene i én eller to spalter med så stor skrift som plassen tillater. Poengtavla får klassen `full` med flere enn 18 spillere. Kutt aldri lista med `slice`. Et nytt TV-spill bruker de samme delene og legges inn i testen `navn-plass`, som måler alle fasene med 1 til 24 spillere, også i en vanlig nettleserfane på PC.
 
 ## Ny versjon midt i kvelden
 
@@ -207,6 +230,29 @@ Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/op
 - Kan ikke versjonen hentes, starter spillet som vanlig.
 
 Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom` og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
+
+## Forsiden
+
+Bjørn 01.01.2027: kategoriene er ruter man går inn i, med favorittene under. Øverst ligger TV-kortet (`.tvk`), så rutene (`.ruter`, lista `RUTER`), så favorittene tre i bredden.
+
+- Kategorien ligger i adressen (`#kat-quiz`), så tilbakeknappen på mobilen går ut av den, og et spill går tilbake til kategorien det ble åpnet fra. `#kat-alle` er alle spillene.
+- Hjerte, dra-håndtak, beskrivelse og rekord vises inne i en kategori. På forsiden holder man inne en favoritt for å flytte den.
+- Et nytt spill havner i riktig rute med `data-kat="hjerne quiz kort action"` (ett eller flere) og `data-barn`. Bildene i ruta er de tre første spillene i kategorien.
+- Kategorier skrus av med knappen ved «Kategorier» (`forgegames.skjulkat`).
+
+Tester: `forside` og `kategori`.
+
+## Koble til TV-en én gang
+
+Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.
+
+- `live/stue-tv.html` er TV-en før noe spill er valgt, og `live/stue.html` er mobilen (`s.spill = 'stue'`). Den som styrer, velger spill der, og rommet går videre med `Bytt`.
+- QR-koden i alle TV-spillene er `Bytt.lenke(kode)`, altså `stue.html#KODE`. Den er helt lik hele kvelden. Siden sender mobilen til spillet TV-en står i, og en mobil som alt er med, kommer rett inn igjen som samme spiller. `live/` uten kode går også dit.
+- `Bytt.skann(adresse)` er overskriften ved koden. Etter et bytte står det «Dere er fortsatt tilkoblet».
+- `Bytt.folg` viser stripa «Tilkoblet TV-en» på mobilen. Etter et bytte sier den hvilket spill det er, og at ingen skal skanne på nytt. Under spillet er den en grønn prikk ved navnet, og den blir oransje når nettet er borte.
+- Forsiden har ett kort for TV-en (`.tvk`). Et TV-spill som også kan spilles alene, er en vanlig flis med `data-kat`. Et spill som bare finnes på TV, vises bare som bilde i kortet.
+
+Et nytt TV-spill legges i `SPILL` i `bytt.js`, og nøkkelen `forge.<spill>.rom` i `ROM` i `stue.html` og i TV-kortet i `index.html`. Test: `stue`.
 
 ## Bytte TV-spill i samme rom
 
