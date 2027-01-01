@@ -7,6 +7,7 @@ funn = json.loads((INN / 'funn.json').read_text()); valg = json.loads((H / 'pers
 LIS = {'Public domain': 'offentlig eie', 'No restrictions': 'ingen kjente begrensninger', 'Copyrighted free use': 'fri bruk', 'OGL 3': 'Open Government Licence 3.0'}
 def fotograf(t):
     t = re.sub(r'\b(Unknown author|Unknown photographer|Unidentified photographer|Photographer unidentified|Anonymous|uncredited|Official photographer)\b.*', '', t, flags=re.I)
+    t = re.sub(r' from [A-Z][^/;]*$', '', t)  # Flickr: «navn from sted»
     return re.sub(r'\s+([,;:)])', r'\1', re.sub(r'\[ ?\d+ ?\]|https?://(www\.)?|\|', '', t)).strip(' ,.;') or 'ukjent fotograf'
 ut = []; har = set()
 for n, f in funn.items():

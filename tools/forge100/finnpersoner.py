@@ -1,6 +1,6 @@
 """Finner bilde og lisens for personene i kjentfor.txt: python3 tools/forge100/finnpersoner.py <mappe>
 Slår opp navnet i Wikidata (bare mennesker), tar hovedbildet (P18) og leser lisens og fotograf fra Wikimedia Commons.
-Valgene i personvalg.json ({navn: {"q": "Q…", "bilde": "filnavn på Commons"}}) går foran.
+Valgene i personvalg.json ({navn: {"q": "Q…", "bilde": "filnavn på Commons"}}) går foran, og de med "utelat" lastes ikke ned.
 Wikimedia krever at den som henter mye, oppgir en adresse de kan skrive til: sett KONTAKT i miljøet. Uten den blir nedlastingen avvist.
 Skriver <mappe>/funn.json og originalene i <mappe>, og fortsetter der den slapp. Alt må kontrolleres for hånd før det legges i personbilder.txt."""
 import hashlib, html, json, os, pathlib, re, sys, time, urllib.error, urllib.parse, urllib.request
@@ -9,13 +9,13 @@ H = pathlib.Path(__file__).parent; UT = pathlib.Path(sys.argv[1]); UT.mkdir(pare
 les = lambda n: json.loads((UT / n).read_text()) if (UT / n).exists() else {}
 sok, valg = les('sok.json'), json.loads((H / 'personvalg.json').read_text())
 FRI = re.compile(r'^(public domain|pd\b|no restrictions|copyrighted free use|cc0|cc by(-sa)? \d|ogl 3|godl-india)', re.I)  # alle tillater salg. Aldri NC eller ND
-def hent(u):
-    for i in range(40):
+def hent(u, n=40):
+    for i in range(n):
         try: return urllib.request.urlopen(urllib.request.Request(u, headers={'User-Agent': f"QuizImageFetcher/1.0 ({os.environ['KONTAKT']})"}), timeout=60).read()
         except urllib.error.HTTPError as e:
             print(time.strftime('%X'), e.code, e.headers.get('Retry-After'), u[-60:], re.findall(rb'Error: [^<]{0,90}', e.read())[:1], flush=True)
-            if e.code not in (429, 503) or i == 39: raise
-            time.sleep(max(int(e.headers.get('Retry-After') or 0), 5) + 1)  # Wikimedia sier selv hvor lenge vi skal vente
+            if e.code in (429, 503): time.sleep(max(int(e.headers.get('Retry-After') or 0), 5) + 1)  # Wikimedia sier selv hvor lenge vi skal vente
+            if e.code not in (429, 503) or i == n - 1: raise
 def api(vert, **p):
     u = f'https://{vert}/w/api.php?' + urllib.parse.urlencode({**p, 'format': 'json'}); c = UT / 'svar' / (hashlib.sha1(u.encode()).hexdigest() + '.json'); c.parent.mkdir(exist_ok=True)
     if not c.exists(): c.write_bytes(hent(u))
@@ -64,15 +64,17 @@ for n, f in funn.items():
 (UT / 'funn.json').write_text(json.dumps(funn, ensure_ascii=False, indent=1))
 def last(f):
     if (UT / f['fil']).exists(): return
-    u = f['url'].split('?')[0]  # et ferdig skalert bilde der det finnes, ellers originalen
-    if f['bredde'] > 1000:
-        d = u.replace('/commons/', '/commons/thumb/') + '/960px-' + u.rsplit('/', 1)[1]
+    u = f['url'].split('?')[0]  # standardstørrelser, for Wikimedia stopper den som henter mange originaler
+    b = 960 if f['bredde'] > 960 else None
+    if b:
+        d = u.replace('/commons/', '/commons/thumb/') + f'/{b}px-' + u.rsplit('/', 1)[1]
         d += '.jpg' if u.lower().endswith(('.tif', '.tiff')) else '.png' if u.lower().endswith('.svg') else ''
-        if u.lower().endswith(('.tif', '.tiff')): d = d.replace('/960px-', '/lossy-page1-960px-')
+        if u.lower().endswith(('.tif', '.tiff')): d = d.replace(f'/{b}px-', f'/lossy-page1-{b}px-')
         u = d
-    (UT / f['fil']).write_bytes(hent(u)); time.sleep(3)
+    try: (UT / f['fil']).write_bytes(hent(u, 1))  # avvises bildet, prøves det igjen neste gang skriptet kjøres
+    finally: time.sleep(10)
 with ThreadPoolExecutor(1) as p:
-    for f, r in [(f, p.submit(last, f)) for f in funn.values() if f.get('fri')]:
+    for f, r in [(f, p.submit(last, f)) for n, f in sorted(funn.items(), key=lambda x: x[1].get('bredde', 0) <= 960) if f.get('fri') and 'utelat' not in valg.get(n, {})]:  # originalene sist, for de gir lengst pause
         try: r.result()
         except Exception as e: print('FEIL', f['tittel'], e, flush=True)
 print(len(funn), 'personer,', sum(bool(f.get('fri')) for f in funn.values()), 'med fritt bilde. Mangler:', ', '.join(f"{n} ({f.get('lisens')})" for n, f in funn.items() if not f.get('fri')))
