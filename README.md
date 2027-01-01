@@ -43,6 +43,16 @@ Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live
 
 **Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
 
+## Ett riktig svar
+
+Gjelder alle spillene med spørsmål: Forge0-100, Forge0-1000, ForgeQuiz, ForgeJunior og ForgeIQ (Bjørns regel 01.01.2027: «vi må ikke ha spørsmål som er tvetydig, der det kan være mange riktige svar»).
+
+- Spørsmålet skal ha ett riktig svar. Finnes det flere typer, størrelser eller merker, skal spørsmålet si hvilken (smørpakke, brusboks, seng). «Vanlig» er ikke nok når butikken har flere.
+- Varierer svaret mye i virkeligheten, som vekt, levealder, puls eller fart hos dyr, skal spørsmålet bort. «Omtrent» er bare for tall som kildene er enige om.
+- Kan svaret endre seg, skal årstallet stå i spørsmålet.
+- I quizene skal ingen av de gale svarene kunne forsvares. Skal noe «skille seg ut», må bare ett av valgene gjøre det, uansett hva man ser etter.
+- Slå opp svaret før det legges ut.
+
 ## Spørsmålene i Forge0-100
 
 Spørsmålene ligger i `tools/forge100/*.txt`. `python3 tools/forge100/bygg.py` kontrollerer dem (heltall 0–100, ingen like) og skriver dem inn i `index.html`. Kjør `python3 tools/pwa.py --sw` etterpå.

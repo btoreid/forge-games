@@ -4,7 +4,6 @@
 1|Hvor mange hjørnetenner har et menneske?
 1|Hvor mange visdomstenner kan et menneske vanligvis få?
 1|Hvor mange grader celsius er normal kroppstemperatur, avrundet?
-1|Omtrent hvor mange dager er en vanlig menstruasjonssyklus?
 1|Hvor mange tenner har en voksen med alle visdomstennene i behold?
 1|Hvor mange uker regnes et normalt svangerskap som, fra siste menstruasjon?
 1|Hvor mange bein har en edderkopp?
@@ -206,9 +205,7 @@
 3|Omtrent hvor mange dager ruger en keiserpingvin?
 3|Hvor mange dager bruker en biedronning fra egg til ferdig dronning?
 3|Hvor mange kilometer i timen kan en spekkhogger svømme, omtrent?
-3|Omtrent hvor mange ganger i sekundet slår en kolibri av en vanlig liten art med vingene?
 3|Omtrent hvor mange kilo kan en ulvehann i Norge veie?
-3|Omtrent hvor mange kilo veier en gaupehann?
 3|Hvor mange arter flodhest finnes det?
 3|Omtrent hvor mange prosent av dyreartene er virvelløse dyr?
 3|Omtrent hvor mange ganger så stor masse har jorda som månen?
