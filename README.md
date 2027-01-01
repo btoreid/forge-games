@@ -220,6 +220,12 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 
 Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. `styrer()` begynner med `admin()`, `innkomst` kaller `innlogga(p, x)`, og forsiden på TV-en bruker `styrtekst(m, PC)`. Testene er `vekk`, `tatt-ut` og `admin`.
 
+## Bytte navn på mobilen
+
+Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Knappen med blyant og navn øverst på mobilen er der hele tiden, i lobbyen, midt i spillet og på resultatet, og lobbyen har også «Bytt navn» under «Du er med». Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
+
+Et nytt TV-spill må ha: `Inngang.navnebytte({ N, NK, naa, beskjed })` én gang, `Inngang.navnet(p.n)` der siden tegnes, `Inngang.byttknapp` i lobbyen, og `#hv` uten navnet. Test: `navnebytte`.
+
 ## Navnene på TV-en
 
 Bjørn 01.01.2027: navnene på deltakerne havnet under skjermkanten når mange var med. Alle navnene skal stå på TV-en, også med 24 spillere, som er det meste et rom tar. `live/navn.js` og `live/navn.css` er felles: `Navn.svart(boks, liste)` viser hvem som har svart, og `Navn.lobby` navnene i lobbyen i ForgeRumble og ForgeEscape. De legger navnene i én eller to spalter med så stor skrift som plassen tillater. Poengtavla får klassen `full` med flere enn 18 spillere. Kutt aldri lista med `slice`. Et nytt TV-spill bruker de samme delene og legges inn i testen `navn-plass`, som måler alle fasene med 1 til 24 spillere, også i en vanlig nettleserfane på PC.
