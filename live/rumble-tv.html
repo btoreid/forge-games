@@ -275,11 +275,11 @@ setInterval(() => { if (!G) return; if (!ALENE && G.ph !== 'run' && Vekk.rydd(av
 let hast = '';
 
 /* ---- Tegningen ---- */
-const C = $('#c'), X = C.getContext('2d'); let W, H, px, mx, my, lava, kval = 1, treg = 0, trappe = 0;
+const C = $('#c'), X = C.getContext('2d'); let W, H, px, mx, my, lava, kval = 1, trappe = 0;
 /* 3D når maskinen klarer det, ellers den flate tegningen under */
 let R3 = null, film = null; const ROLIG = matchMedia('(prefers-reduced-motion:reduce)').matches; if (localStorage['forge.rumble.flat'] !== '1') { try { R3 = Rumble3D($('#g')) } catch (e) { console.warn(e) } } if (R3) film = RumbleFilm(R3); document.documentElement.classList.toggle('tre3', !!R3);
 function storrelse() {
-  const d = Math.min(1.5, devicePixelRatio || 1) * (R3 ? 1 : kval); W = C.width = Math.round(innerWidth * d); H = C.height = Math.round(innerHeight * d); const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) * d; storrelse.rem = rem; if (R3) R3.storrelse(W * kval, H * kval); else lagLava(); tegn.ny = true;
+  const d = skala() * (R3 ? 1 : kval); W = C.width = Math.round(innerWidth * d); H = C.height = Math.round(innerHeight * d); const rem = parseFloat(getComputedStyle(document.documentElement).fontSize) * d; storrelse.rem = rem; if (R3) R3.storrelse(W * kval, H * kval); else lagLava(); tegn.ny = true;
 }
 /* Størknet skorpe med glødende sprekker. Tegnes én gang */
 function lagLava() {
@@ -345,22 +345,23 @@ let D = null; function demo(naa) {
     else if (a.fase === 3 && naa - a.t2 > 700) { D.L = a.S.K.filter(q => !q.ute).map(q => ({ id: q.id, x: q.x, y: q.y, r: 10 })); D.malm = a.S.M.filter(m => !m.tatt && B.paa(D.p, ne, m.x, m.y)).map(m => [m.x, m.y]); D.sh++; D.a = null; D.neste = naa + 1100; if (D.L.length < 2 || D.sh > 5) return scene(D.p, ne, ne, D.L, D.malm, null, naa, info) } }
   const b = D.a; scene(D.p, B.krymp(D.sh), B.krymp(D.sh + 1), b?.S ? b.S.K.filter(q => !q.ute) : D.L, b?.S ? b.S.M.filter(m => !m.tatt).map(m => [m.x, m.y]) : D.malm, b, naa, info);
 }
+const jevn = Jevn(() => R3 ? R3.kostnad(() => tegn(performance.now())) : 99, tung => enklere(tung));
 let sisteBilde = 0; function bilde() {
   const naa = performance.now(), dt = naa - sisteBilde; sisteBilde = naa;
-  if ((A || R3) && G && !document.hidden) { treg = dt > 34 && dt < 1500 ? treg + Math.min(6, dt / 34) : Math.max(0, treg - 1); if (treg > 45) { treg = 0; if (!R3 || R3.kostnad(() => tegn(naa)) > 24) enklere() } }
+  if ((A || R3) && G && !document.hidden) jevn(dt);
   if (!G) { if (tegn.ny) { tegn.ny = false; tegn(naa) } return } if (A) { kjor(naa); tegn(naa); tegn.ny = true } else if (R3 || G.ph === 'lobby' || RP || tegn.ny) { tegn.ny = tegn.igjen = false; tegn(naa); if (tegn.igjen) tegn.ny = true }
 }
-/* Svak TV-boks: ett trinn enklere om gangen, så bevegelsene går jevnt. Til slutt den flate tegningen */
+/* Svak TV-boks: ett trinn enklere om gangen, så bevegelsene går jevnt. De to siste, halv oppløsning og flat tegning, bare når det er tegningen som er treg */
 function utenTre() { R3 = film = null; $('#g').hidden = true; kval = 1; document.documentElement.classList.remove('tre3'); storrelse(); if (G) vis() }
-function enklere() { if (!R3) { if (kval === 1) kval = .6; else return } else { const T = [[1, 1], [1, .75], [0, .7], [0, .5]][trappe++]; if (T) { R3.sett(T[0]); kval = T[1] } else { utenTre(); return } } storrelse() }
-(function lokke() { bilde(); requestAnimationFrame(lokke) })(); setInterval(() => { if (performance.now() - sisteBilde > 400) bilde() }, 100); // går videre selv om fanen ligger bak en annen
+function enklere(tung) { if (R3 && !tung && trappe > 2) return; if (!R3) { if (kval === 1) kval = .6; else return } else { const T = [[1, 1], [1, .75], [0, .7], [0, .5]][trappe++]; if (T) { R3.sett(T[0]); kval = T[1] } else { utenTre(); return } } storrelse() }
+(function lokke() { requestAnimationFrame(lokke); bilde() })(); setInterval(() => { if (performance.now() - sisteBilde > 400) bilde() }, 100); // går videre selv om fanen ligger bak en annen
 storrelse(); addEventListener('resize', storrelse); document.fonts?.ready.then(() => tegn.ny = true);
 
 const nyG = g => ({ uid: me, ph: 'lobby', i: 0, sh: 0, r: '0', opt: { ...STD, ...g?.opt, skarp: Number.isInteger(g?.opt?.skarp) ? g.opt.skarp : 1 }, pl: {}, bot: {}, pk: [], malm: [], rp: {}, nr: 0, master: '' }); // et nytt spill i lobbyen, med valgene fra sist
 let av; async function nyttRom() {
   av?.(); const g = les(GK, null); me = await N.uid(); const h = nyttRom.n ? null : await Bytt.arv(me);
   if (h) { if (g?.uid === me && g.code !== h.G.code) N.del('rooms/' + g.code).catch(() => {}); G = { ...nyG(g), ...h.G } }
-  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; if (G.ph === 'run') G.ph = 'aim'; if (G.ph === 'aim') { await N.put('rooms/' + g.code + '/t', SV).catch(() => 0); dl = N.tid() + (G.pause || sek() * 1000); tenker = Object.keys(G.bot).filter(u => !G.bot[u].klar) } }
+  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { if (g.ph === 'run' || g.ph === 'aim') await N.put('rooms/' + g.code + '/t', SV).catch(() => 0); G = g; if (G.ph === 'run') G.ph = 'aim'; if (G.ph === 'aim') { dl = N.tid() + (G.pause || sek() * 1000); tenker = Object.keys(G.bot).filter(u => !G.bot[u].klar) } }
   else for (let k = 0; ; k++) {
     if (!k) await tilgang(N, M);
     if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {});
