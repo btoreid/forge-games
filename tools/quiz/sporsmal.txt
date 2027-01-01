@@ -192,7 +192,7 @@
 3|Hvem fikk Nobels fredspris i 2026?|Navi Pillay|Malala Yousafzai|Greta Thunberg|Narges Mohammadi|Hun kommer fra Sør-Afrika og var FNs høykommissær for menneskerettigheter.
 2|Hvilken sykepleier ble kalt «damen med lampen»?|Florence Nightingale|Marie Curie|Cathinka Guldberg|Clara Barton|Hun gikk nattevakter hos sårede soldater i Krimkrigen.
 2|Hvem kom til Sørpolen etter Amundsen og døde på vei hjem?|Robert Falcon Scott|Ernest Shackleton|Roald Amundsen|James Cook|
-2|Hvem gikk først på ski over Grønland, i 1888?|Fridtjof Nansen|Roald Amundsen|Otto Sverdrup|Hjalmar Johansen|Otto Sverdrup og fire andre var med ham.
+2|Hvem ledet den første skituren over Grønland, i 1888?|Fridtjof Nansen|Roald Amundsen|Otto Sverdrup|Hjalmar Johansen|Otto Sverdrup og fire andre var med ham.
 2|Hvem skrev «Terje Vigen»?|Henrik Ibsen|Henrik Wergeland|Bjørnstjerne Bjørnson|Aasmund O. Vinje|Diktet handler om en mann som ror til Danmark etter korn.
 2|Hvem har skrevet bøkene om Ringenes herre?|J.R.R. Tolkien|C.S. Lewis|J.K. Rowling|George R.R. Martin|C.S. Lewis skrev om Narnia.
 2|Hvem malte seg selv med bandasjert øre?|Vincent van Gogh|Pablo Picasso|Paul Gauguin|Edvard Munch|
@@ -393,7 +393,7 @@
 2|Hvilken partikkel har negativ ladning?|Elektronet|Protonet|Nøytronet|Fotonet|
 2|Hvilken planet har de mest synlige ringene?|Saturn|Jupiter|Mars|Merkur|Ringene er mest is og stein. Også Jupiter, Uranus og Neptun har ringer, men de er svake.
 2|Hvorfor er himmelen blå?|Lufta sprer blått lys mest|Havet speiler seg i den|Ozon er blått|Verdensrommet er blått|Når sola står lavt, er det mest rødt og oransje igjen.
-2|Hva skjer med vann når det fryser?|Det utvider seg|Det krymper|Det blir tyngre|Det skiller ut salt|Derfor flyter is, og derfor kan vannrør sprekke.
+2|Hva skjer med vann når det fryser?|Det utvider seg|Det krymper|Det blir tyngre|Det blir varmere|Derfor flyter is, og derfor kan vannrør sprekke.
 3|Hvem fant på periodesystemet som grunnstoffene ordnes i?|Dmitrij Mendelejev|Marie Curie|Antoine Lavoisier|Niels Bohr|Han lot det stå åpne plasser til stoffer ingen hadde funnet ennå.
 3|Hva slags bergart er marmor laget av?|Kalkstein|Sandstein|Granitt|Skifer|Høyt trykk og varme gjør kalksteinen om til marmor.
 2|Hvilken kraft holder månen i bane rundt jorda?|Tyngdekraften|Magnetisme|Friksjon|Vind|
@@ -475,7 +475,7 @@
 1|Hvilket skirenn går fra Rena til Lillehammer?|Birkebeinerrennet|Holmenkollmarsjen|Skarverennet|Grenaderløpet|Løperne har med seg en sekk på 3,5 kilo.
 1|Hvem vant fotball-VM for menn i 2026?|Spania|Argentina|Frankrike|England|Spania slo Argentina 1–0 etter ekstraomganger.
 1|Hvilket lag slo Norge ut av fotball-VM i 2026?|England|Brasil|Frankrike|Argentina|Det skjedde i kvartfinalen, den første for de norske mennene.
-2|Hvilket lag slo Norge 2–1 i åttedelsfinalen i fotball-VM i 2026?|Brasil|Tyskland|Portugal|Nederland|Erling Braut Haaland scoret begge målene.
+2|Hvem vant Norge 2–1 over i åttedelsfinalen i fotball-VM i 2026?|Brasil|Tyskland|Portugal|Nederland|Erling Braut Haaland scoret begge målene.
 1|Hvor mange gull vant Johannes Høsflot Klæbo i OL i 2026?|6|4|5|3|Til sammen har han 11, flere enn noen annen i vinter-OL.
 2|Hvilket land kommer Alison dos Santos fra, som tok verdensrekorden på 400 meter hekk fra Warholm?|Brasil|USA|Qatar|Jamaica|Han løp på 45,80 i Zürich i august 2026.
 2|Hva var spesielt med maratonløpet til Sabastian Sawe i London i 2026?|Første under to timer|Han løp barbeint|Han var 60 år|Han løp baklengs|Kenyaneren kom i mål på 1.59.30.

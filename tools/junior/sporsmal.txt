@@ -225,7 +225,7 @@
 2|Musikk og sport|Hvilket instrument slår vi på?|tromme|fiolin; trompet; gitar|Tromma lager lyd når vi slår på den.
 2|Musikk og sport|Hvilket instrument blåser vi i?|trompet|piano; gitar; tromme|Leppene får lufta i trompeten til å svinge.
 2|Musikk og sport|Hvilket instrument spiller vi på med bue?|fiolin|gitar; fløyte; tromme|Buen strykes over strengene.
-2|Musikk og sport|Hvor mange er på hvert lag i en fotballkamp?#fotball|11|7; 9; 15|Voksne spiller 11 mot 11. Barn er ofte færre.
+2|Musikk og sport|Hvor mange er på hvert lag når voksne spiller fotball?#fotball|11|7; 9; 15|Voksne spiller 11 mot 11. Barn er ofte færre.
 2|Musikk og sport|Hvem har lov til å ta ballen med hendene i fotball?#fotball|keeperen|spissen; dommeren; alle|Keeperen kan bruke hendene i sitt eget straffefelt.
 2|Musikk og sport|Hva har vi på beina når vi går i løypa om vinteren?|ski|sko; støvel; sokker|Det sies at nordmenn er født med ski på beina.
 2|Former|Hvor mange hjørner har en trekant?#trekant|3|4; 5; 2|Tre hjørner og tre sider.
@@ -239,7 +239,7 @@
 3|Dyr|Hva kaller vi dyr som får levende unger og gir dem melk?|pattedyr|krypdyr; amfibier; insekter|Mennesker er også pattedyr.
 3|Dyr|Hvilket av disse dyrene er et pattedyr?|delfinen|haien; pingvinen; krokodillen|Delfinen puster med lunger og gir ungene melk.
 3|Dyr|Hva heter forvandlingen fra larve til sommerfugl, når den ligger i en hard kapsel?|puppe|rogn; rumpetroll; reir|Inne i puppa blir larven til en sommerfugl.
-3|Dyr|Hva heter froskens unger?|rumpetroll|yngel; larver; kalver|Rumpetrollene lever i vann til de får bein.
+3|Dyr|Hva heter froskens unger?|rumpetroll|killinger; valper; kalver|Rumpetrollene lever i vann til de får bein.
 3|Dyr|Hvilken fugl er verdens største?|strutsen|ørnen; svanen; påfuglen|Strutsen kan bli over to og en halv meter høy, men kan ikke fly.
 3|Dyr|Hvilken fugl kan fly baklengs?|kolibrien|ørnen; ugla; måka|Kolibrien slår med vingene mange ganger i sekundet.
 3|Dyr|Hva kaller vi et dyr som spiser både planter og kjøtt?|alteter|planteeter; rovdyr; åtseleter|Grisen, bjørnen og mennesket er altetere.
