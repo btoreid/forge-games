@@ -13,10 +13,13 @@ for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^forge(?!
 if(Object.keys(d).length){const b=new Uint8Array(await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let s='';for(const x of b)s+=String.fromCharCode(x);u=NY+'#flytt='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}}catch(e){}location.replace(u)})()}
 /* Fremgang fra den gamle adressen (tools/flytting/index.html). Bare derfra, bare én gang, og aldri over noe som er lagret her. stop() hindrer at spillene starter og lagrer først. */
 if(location.hash.startsWith('#flytt=')){const s=location.hash.slice(7);history.replaceState(null,'',location.pathname);
-if(document.referrer.startsWith('https://btoreid.github.io/')&&!localStorage.getItem('forgegames.flyttet')){window.stop();(async()=>{try{
+if(/^https:\/\/(btoreid\.github\.io|forge-games-live\.web\.app)\//.test(document.referrer)&&!localStorage.getItem('forgegames.flyttet')){window.stop();(async()=>{try{
 const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-for(const k in d)if(/^forge/.test(k)&&typeof d[k]==='string'&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k]);
+const inne=localStorage.getItem('forge.konto')!==null;
+for(const k in d)if((/^forge(?!\.)/.test(k)||!inne&&/^forge\.konto(\.(base|endret))?$/.test(k))&&typeof d[k]==='string'&&localStorage.getItem(k)===null)localStorage.setItem(k,d[k]);
 localStorage.setItem('forgegames.flyttet','1')}catch(e){}location.reload()})()}}
+/* Hvert spill har sin egen adresse, <navn>.forgeas.no, som sender hit med ?spill=<navn>.forgeas.no. Navnet huskes til spillene er låst opp, og forgeSpill() åpner spillet. */
+try{const s=new URLSearchParams(location.search).get('spill');if(s!==null){history.replaceState(null,'',location.pathname+location.hash);sessionStorage.setItem('forgegames.spill',s.toLowerCase().split('.')[0])}}catch(e){}
 /* Sikkerhetskopi som skal inn (kortet «Om Forge Games»): legges inn her, før spillene leser eller lagrer noe */
 try{const s=sessionStorage.getItem('forgegames.inn');if(s){sessionStorage.removeItem('forgegames.inn');const d=JSON.parse(s),mine=Object.keys(localStorage).filter(k=>/^forge(?!\.)/.test(k)),gml=mine.map(k=>[k,localStorage.getItem(k)]);
 try{mine.forEach(k=>localStorage.removeItem(k));for(const k in d)localStorage.setItem(k,d[k]);sessionStorage.setItem('forgegames.svar','ok')}
@@ -75,7 +78,7 @@ try{if(/^#(.*&)?(id_token|error)=/.test(location.hash)&&localStorage.getItem('fo
 try{leggInn()}catch(e){}
 /* Låst på nettet: bare innloggingssiden (#port) vises til en Google-konto er godkjent. g på forge.konto er svaret sist: 1 = ja, 0 = nei. Kontoer fra før det kom, er inne når de har lagret.
    Den installerte appen kan ikke logge inn med Google og er åpen. Det samme er localhost, unntatt når testen ber om lås. Husk laast() i live/felles.js. */
-const VEV=/\.web\.app$/.test(location.hostname)||location.hostname=='localhost'&&!!localStorage.getItem('forge.test.laast');
+const VEV=/\.web\.app$|(^|\.)forgeas\.no$/.test(location.hostname)||location.hostname=='localhost'&&!!localStorage.getItem('forge.test.laast');
 const inne=a=>!!a&&!!(a.g??les(K.base,null)?.u==a.u);
 if(VEV&&!inne(les('forge.konto',null))){document.documentElement.classList.add('laast');if(location.hash&&!/^#(tilgang$|feedback$|inviter=)/.test(location.hash))history.replaceState(null,'',location.pathname)}
 return{VEV,inne,K,les,med,samle,hash,lagBase,lik,flett};
@@ -1899,8 +1902,9 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.208 · 01.01.2027 16:20</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.209 · 01.01.2027 16:45</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
+  <button type="button" class="kontolinje" id="nyAdrBtn" hidden><span>Ny adresse: <u>games.forgeas.no</u>. Trykk for å flytte.</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
       <span class="pic dk" id="picDuko" style="grid-template-columns:repeat(4,1fr)"></span>
@@ -18556,10 +18560,20 @@ function stats(){
   if($('stYatzy'))$('stYatzy').textContent=window.forgeYatzy?.stat()||'';
 }
 
+// The old address keeps working. When NY_ADRESSE is on (tools/flytting/forgeas.py), the front page there offers to move, and brings progress and sign-in along after # (never sent to a server). <head> takes it in.
+const NY_ADRESSE=false;
+if(NY_ADRESSE&&location.hostname=='forge-games-live.web.app'&&window.CompressionStream){$('nyAdrBtn').hidden=false;$('nyAdrBtn').onclick=async()=>{let u='https://games.forgeas.no/';try{
+  const d={};for(const k of Object.keys(localStorage))if(/^forge(?!\.)|^forge\.konto(\.(base|endret))?$/.test(k)&&k!='forgegames.flyttet')d[k]=localStorage.getItem(k);
+  const b=new Uint8Array(await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let s='';for(const x of b)s+=String.fromCharCode(x);
+  u+='#flytt='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}catch(e){}location.href=u}}
+// <name>.forgeas.no: the name without «Forge» in front. The TV games have a page each, the same as their tile. Called at the start, and again when the sign-in page goes away.
+const ADRNAVN={duko:'duko',blast:'blast',placement:'place',shapes:'shapes',yatzy:'yatzy',solitaire:'sol',rummy:'rummy',assembly:'assembly',puzzle:'puzzle',art:'art',search:'search',smith:'willy',floor:'floor',chain:'chain',pairs:'pairs',march:'march',codebreaker:'code',cargo:'cargo',frost:'frost',scratch:'scratch',hammer:'hammer',slide:'slide',water:'water','0-100':'hundre','0-1000':'live/tusen.html',quiz:'live/quiz-solo.html',iq:'live/iqtest.html',junior:'live/junior.html',rumble:'live/rumble-tv.html?alene',escape:'live/escape.html'};
+const forgeSpill=window.forgeSpill=()=>{try{const s=sessionStorage.getItem('forgegames.spill');if(s===null||document.documentElement.classList.contains('laast'))return;sessionStorage.removeItem('forgegames.spill');const g=Object.hasOwn(ADRNAVN,s)&&ADRNAVN[s];if(!g)return;if(HASH[g]){if(location.hash!=HASH[g]){history.pushState(null,'',location.pathname+HASH[g]);inApp=true;fade(g)}}else location.href=g;return true}catch(e){}};
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash&&!document.documentElement.classList.contains('laast')){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='code'||s=='scratch'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
-show(v);
+if(sessionStorage.getItem('forgegames.spill')!==null&&v=='hub'&&!document.documentElement.classList.contains('laast')){show(v);if(forgeSpill())v=null}
+if(v&&!location.hash&&!document.documentElement.classList.contains('laast')){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='code'||s=='scratch'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(v)show(v);
 }
 
 </script>
@@ -18638,7 +18652,7 @@ const lag=(n,c,h)=>{const e=document.createElement(n);e.className=c;e.innerHTML=
 const hKat=lag('div','hkat','<h3 class="tilehd">Kategorier</h3><button type="button" class="velg" aria-label="Velg kategorier"><svg viewBox="0 0 24 24"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.500"/><circle cx="8" cy="17" r="2.500"/></svg></button>');
 const nav=lag('div','ruter',RUTER.map(([k,n])=>`<button type="button" class="rute" data-k="${k}"><span class="rbil" aria-hidden="true"></span><b>${n}</b><small></small></button>`).join(''));
 const topp=lag('button','kattopp','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span>'),tomF=lag('p','tomfav','Trykk på hjertet ved et spill, så ligger det her.');topp.type='button';
-document.getElementById('verBtn').after(tvk,hKat,nav,topp);favs.after(tomF);
+document.getElementById('verBtn').after(document.getElementById('nyAdrBtn'),tvk,hKat,nav,topp);favs.after(tomF);
 // three of the category's games as small pictures. Alle spill shows three that the other tiles do not
 addEventListener('load',()=>{for(const[i,[k,,f]]of RUTER.entries()){const m=allTiles().filter(f).sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b));nav.children[i].firstChild.append(...(k=='alle'?['slide','scratch','pairs'].map(g=>m.find(t=>t.dataset.go==g)).filter(Boolean):m.slice(0,3)).map(mini))}});
 const fra=()=>{const k=location.hash.slice(5);return location.hash.startsWith('#kat-')&&RUTER.some(q=>q[0]==k)?k:''};
@@ -18810,10 +18824,10 @@ try{const r=sessionStorage.getItem('forgegames.svar');if(r){sessionStorage.remov
 // What comes from the account is laid in by forgeSky after a reload, only from the menu, because the games keep their own state while they run.
 // localStorage: forge.konto = who, .base = what phone and account last agreed on, .endret = when a key was changed here, .vent = waiting to be laid in.
 {
-const KLIENT='988437397974-t9sgbcvum2g6uar548om8rkir96hlhk6.apps.googleusercontent.com',ADRESSE='https://forge-games-live.web.app';
+const KLIENT='988437397974-t9sgbcvum2g6uar548om8rkir96hlhk6.apps.googleusercontent.com',ADRESSER=['https://games.forgeas.no','https://forge-games-live.web.app']; // both are redirect addresses on the web client in Google Cloud
 const API='AIzaSyDjtVtRfSejVAxHm_DihJus3FqFjM5uXdw',DB='https://forge-games-live-default-rtdb.europe-west1.firebasedatabase.app';
 const EMU=location.hostname=='localhost',{K,les,med,samle,hash,lagBase,lik,flett,VEV,inne}=forgeSky;
-const KLAR=EMU||(location.origin==ADRESSE&&!!window.CompressionStream);
+const KLAR=EMU||(ADRESSER.includes(location.origin)&&!!window.CompressionStream);
 if(KLAR){
 const $=id=>document.getElementById(id),ov=$('kontoSetOv'),ID=EMU?'http://localhost:9099/identitytoolkit.googleapis.com':'https://identitytoolkit.googleapis.com',TK=EMU?'http://localhost:9099/securetoken.googleapis.com':'https://securetoken.googleapis.com';
 const sett=(k,v)=>v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));
@@ -18938,7 +18952,7 @@ function bilde(){const b=$('brukerBtn'),u=BILDE.test(A?.b)?A.b:'',g=b.querySelec
   const n=new Image();n.alt='';n.referrerPolicy='no-referrer';n.onerror=()=>n.remove();n.src=u;b.prepend(n);k.onerror=()=>k.removeAttribute('src');k.src=u}
 // the sign-in page. Never in the middle of a game: then it waits until the player is back at the menu
 function portVis(){
-  const H=document.documentElement.classList,i=inne(A),L=(VEV||port)&&!i&&(H.contains('laast')||document.body.dataset.view=='hub');H.toggle('laast',L);if(i)port=false;if(!L)return;
+  const H=document.documentElement.classList,i=inne(A),L=(VEV||port)&&!i&&(H.contains('laast')||document.body.dataset.view=='hub');H.toggle('laast',L);if(i)port=false;if(!L){window.forgeSpill?.();return}
   if(!valg)ov.hidden=true;
   const inv=!!invitasjon(),e=A?.e||'kontoen din',[t,p]=!A?inv?['Du er invitert','Logg inn med Google, så får du tilgang til Forge Games med en gang.']:['Siden er låst','Forge Games er bare for dem som har fått tilgang. Logg inn med Google for å spille.']
     :nei=='venter'?['Venter på godkjenning',`Forespørselen om tilgang er sendt fra ${e}. Ta kontakt med administrator for å få den godkjent. Siden åpner seg av seg selv.`]
@@ -19017,7 +19031,7 @@ $('kontoFb').onclick=fbkApne;
 $('fbkKopi').onclick=async()=>{try{await navigator.clipboard.writeText(FBK.map(([,x])=>`${x.s}: ${x.x}\n(${fbkUnder(x)})`).join('\n\n'));$('fbkSvar').textContent='Kopiert.'}catch(e){$('fbkSvar').textContent='Fikk ikke kopiert.'}};
 {const lukk=()=>{fbkOv.hidden=true};$('fbkLukk').onclick=lukk;fbkOv.onclick=e=>{if(e.target==fbkOv)lukk()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!fbkOv.hidden){e.stopImmediatePropagation();lukk()}},true)}
 // ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. Only the owner can make, see and remove it; the rules check it when it is used ----------
-{const io=$('invitSetOv');let K='',T=0;const si=t=>{$('invitSvar').textContent=t},adr=()=>(EMU?location.origin:ADRESSE)+'/#inviter='+K;
+{const io=$('invitSetOv');let K='',T=0;const si=t=>{$('invitSvar').textContent=t},adr=()=>location.origin+'/#inviter='+K;
 const tegn=async()=>{if(!window.qrcode)await new Promise((ok,nei)=>{const s=document.createElement('script');s.src='live/qr.js';s.onload=ok;s.onerror=nei;document.head.append(s)});
   const c=qrcode(0,'M');c.addData(adr());c.make();$('invitQr').innerHTML=c.createSvgTag({scalable:true,margin:2});$('invitDel').disabled=$('invitBort').disabled=false;$('invitBort').textContent='Trekk tilbake';
   si('Gjelder til '+new Date(T).toLocaleString('nb-NO',{weekday:'long',hour:'2-digit',minute:'2-digit'})+'. Alle som får lenken før det, slipper inn.')};

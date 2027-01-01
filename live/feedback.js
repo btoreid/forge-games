@@ -7,7 +7,7 @@
 const Feedback = (() => {
   const C = window.FORGE_LIVE || {}, EMU = location.hostname === 'localhost', KO = 'forge.fb.ko', UTKAST = 'forge.fb.utkast', MAKS = 2000;
   const ID = EMU ? 'http://localhost:9099/identitytoolkit.googleapis.com' : 'https://identitytoolkit.googleapis.com', API = EMU ? 'emu' : C.apiKey, DB = EMU ? 'http://localhost:9000' : (C.databaseURL || '').replace(/\/$/, '');
-  const paa = EMU || !!API && /\.web\.app$/.test(location.hostname); // den installerte appen har ikke nett
+  const paa = EMU || !!API && /\.web\.app$|(^|\.)forgeas\.no$/.test(location.hostname); // den installerte appen har ikke nett
   const les = (k, d, l = localStorage) => { try { return JSON.parse(l.getItem(k)) ?? d } catch (e) { return d } };
   const sett = (k, v, l = localStorage) => { try { v == null ? l.removeItem(k) : l.setItem(k, JSON.stringify(v)); return true } catch (e) { return false } };
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
