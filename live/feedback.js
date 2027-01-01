@@ -40,7 +40,7 @@ const Feedback = (() => {
     d.innerHTML = `<form><h2 id="gfbTittel">Feedback på ${esc(om)}</h2><div class="gfb-t" role="group" aria-label="Hva slags feedback">${TYPER.map(([k, t]) => `<button type="button" data-t="${k}" aria-pressed="${u.s === om && u.k === k}">${t}</button>`).join('')}</div>
 <label for="gfbTekst">Hva vil du si fra om?</label><textarea id="gfbTekst" rows="5" maxlength="${MAKS}">${esc(u.s === om ? u.x : '')}</textarea>
 <label for="gfbNavn">Navn, hvis du vil</label><input id="gfbNavn" maxlength="30" autocomplete="off" value="${esc(u.s === om ? u.n : mittNavn())}">
-<p>Går til den som lager spillene, med spillet, versjonen og hva slags enhet du bruker. <a href="${location.pathname.includes('/live/') ? '../' : ''}personvern.html" target="_blank" rel="noopener">Personvern</a></p>
+<p>Går til Forge AS, med opplysninger om spillet og enheten din. <a href="${location.pathname.includes('/live/') ? '../' : ''}personvern.html" target="_blank" rel="noopener">Personvern</a></p>
 <div class="gfb-b"><button type="button" data-lukk>Avbryt</button><button type="submit">Send</button></div></form>`;
     const f = d.querySelector('form'), x = d.querySelector('#gfbTekst'), n = d.querySelector('#gfbNavn'), send1 = d.querySelector('[type=submit]'), type = () => d.querySelector('[aria-pressed=true]')?.dataset.t || '';
     const utkast = () => { send1.disabled = !x.value.trim(); sett(UTKAST, x.value.trim() ? { s: om, x: x.value, n: n.value, k: type() } : null, sessionStorage) };

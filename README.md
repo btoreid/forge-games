@@ -188,7 +188,7 @@ På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen 
 
 Innloggingen tar også vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
 
-Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på adressene i `ADRESSER`. Kontaktadressen er en Google-gruppe som Bjørn eier.
+Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på adressene i `ADRESSER`. Kontaktadressen er post@forgeas.no.
 
 Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
 
@@ -204,7 +204,7 @@ Den gamle adressen virker videre. Flyttingen tas i denne rekkefølgen, for låse
 2. Google Cloud, nettklienten: legg til `https://games.forgeas.no/` som omdirigeringsadresse. Firebase, Authentication: legg til `games.forgeas.no` under godkjente domener.
 3. Firebase Hosting: legg til `games.forgeas.no`, og legg postene konsollen viser, i Cloudflare med «DNS only».
 4. DNS-postene for spillene og regelen i Cloudflare.
-5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes kontaktadressen, Forge AS settes inn som ansvarlig i `personvern.html`, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
+5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes lenkene, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
 
 Test: `adresser`.
 
