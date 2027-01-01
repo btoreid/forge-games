@@ -91,6 +91,9 @@ function Nett(rolle) {
     forny: async k => { const r = await fetch(`${st}/v1/token?key=${CFG.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(k.r) }); if (!r.ok) throw Object.assign(Error('token ' + r.status), r.status === 400 ? { nei: 400 } : {}); const d = await r.json(); return { k: d.id_token, x: Date.now() + (d.expires_in - 120) * 1000 } },
     tid };
 }
+/* Spillene på nettet er låst til Google-kontoen er godkjent (se forgeSky.inne i index.html). Sidene der man spiller alene, sender den som ikke er inne til innloggingen. TV-sidene har tilgang() under, og gjester med kode slipper inn. */
+const laast = () => { const A = les('forge.konto', null); return (/\.(web|firebaseapp)\.(app|com)$|\.github\.io$/.test(location.hostname) || EMU && !!localStorage.getItem('forge.test.laast')) && !(A && (A.g ?? les('forge.konto.base', null)?.u === A.u)) };
+const krevInn = () => { if (laast()) { document.documentElement.hidden = true; location.replace('../') } };
 /* Navnet fra Google-kontoen som er logget inn i denne nettleseren (navnet står i Firebase-nøkkelen), ellers tomt */
 const googleNavn = () => { const A = les('forge.konto', null); if (!A?.u) return ''; let n = ''; try { n = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(A.k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).name || '' } catch (e) {} return (n || (A.e || '').split('@')[0]).trim() };
 const fornavn = () => googleNavn().split(/\s+/)[0].slice(0, 14);
@@ -115,7 +118,7 @@ async function tilgang(N, M) {
     if (!s && !m && !vist && /CrKey/.test(navigator.userAgent)) { await sok('Chromecast'); continue } // ingen tastatur der
     const nei = !!m?.av || (!s && les(SK, null) === me), nå = s ? s.k : nei ? 'nei' : 'spør';
     if (nå !== vist) { vist = nå;
-      M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Spillet starter av seg selv når denne skjermen er godkjent.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
+      M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Ta kontakt med administrator for å få den godkjent. Spillet starter da av seg selv.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
         : m?.av ? '<div class="mld til"><h2>Denne skjermen har ikke lenger tilgang</h2></div>'
         : `<form class="mld til"><h2>${nei ? 'Forespørselen ble ikke godkjent' : 'Bare for inviterte'}</h2><p>Skjermen må godkjennes én gang før den kan starte spill. De som skanner koden på skjermen, trenger ikke spørre.</p><label for="tiln">Hvem spør?</label><input id="tiln" maxlength="30" autocomplete="off" required placeholder="Navnet ditt" value="${esc(googleNavn().slice(0, 30))}"><button class="pri">Be om tilgang</button><p class="feil" role="alert"></p><div class="lagres"><p>Navnet og koden sendes på e-post til den som driver siden. Dette lagres:</p><ul><li>Navnet du skriver</li><li>Koden og en tilfeldig bruker-id for denne skjermen</li><li>Når du spurte</li></ul><p><a href="../personvern.html">Les mer om personvern</a></p></div></form>`;
       const f = M.querySelector('form'); if (f) { f.querySelector('input').focus({ preventScroll: true }); f.onsubmit = async e => { e.preventDefault(); const n = f.querySelector('input').value.trim(); if (!n || f.sender) return; f.sender = 1; try { await sok(n); bedt?.() } catch (x) { f.sender = 0; f.querySelector('.feil').textContent = 'Fikk ikke sendt. Prøv igjen.' } } }

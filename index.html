@@ -4,9 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Forge Games</title>
-<meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble, ForgeEscape). Daily puzzles with a streak. Progress stays on the phone, or is saved to an optional Google account.">
+<meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble, ForgeEscape). Daily puzzles with a streak. Progress stays on the phone, and is saved to the player's Google account. On the web, the site is locked until the owner approves the account.">
 <meta name="theme-color" content="#0F0F0F">
 <script>
+/* Spillene finnes bare på én adresse. De andre (GitHub Pages og firebaseapp.com) sender videre, med framgangen, som tools/flytting/index.html. */
+if(/^btoreid\.github\.io$|^forge-games-live\.firebaseapp\.com$/.test(location.hostname)){window.stop();(async()=>{const NY='https://forge-games-live.web.app/',d={};let u=NY+location.hash;try{
+for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(/^forge(?!\.)/.test(k))d[k]=localStorage.getItem(k)}
+if(Object.keys(d).length){const b=new Uint8Array(await new Response(new Blob([JSON.stringify(d)]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());let s='';for(const x of b)s+=String.fromCharCode(x);u=NY+'#flytt='+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}}catch(e){}location.replace(u)})()}
 /* Fremgang fra den gamle adressen (tools/flytting/index.html). Bare derfra, bare én gang, og aldri over noe som er lagret her. stop() hindrer at spillene starter og lagrer først. */
 if(location.hash.startsWith('#flytt=')){const s=location.hash.slice(7);history.replaceState(null,'',location.pathname);
 if(document.referrer.startsWith('https://btoreid.github.io/')&&!localStorage.getItem('forgegames.flyttet')){window.stop();(async()=>{try{
@@ -69,7 +73,12 @@ const leggInn=()=>{const v=les(K.vent);if(!v)return;const rett=sessionStorage.ge
   catch(e){for(const k in gml)try{gml[k]===undefined?localStorage.removeItem(k):localStorage.setItem(k,gml[k])}catch(e){}localStorage.removeItem(K.vent);localStorage.removeItem(K.base)}};
 try{if(/^#(.*&)?(id_token|error)=/.test(location.hash)&&localStorage.getItem('forge.konto.inn')){sessionStorage.setItem('forge.konto.svar',location.hash.slice(1));history.replaceState(null,'',location.pathname)}}catch(e){}
 try{leggInn()}catch(e){}
-return{K,les,med,samle,hash,lagBase,lik,flett};
+/* Låst på nettet: bare innloggingssiden (#port) vises til en Google-konto er godkjent. g på forge.konto er svaret sist: 1 = ja, 0 = nei. Kontoer fra før det kom, er inne når de har lagret.
+   Den installerte appen kan ikke logge inn med Google og er åpen. Det samme er localhost, unntatt når testen ber om lås. Husk laast() i live/felles.js. */
+const VEV=/\.web\.app$/.test(location.hostname)||location.hostname=='localhost'&&!!localStorage.getItem('forge.test.laast');
+const inne=a=>!!a&&!!(a.g??les(K.base,null)?.u==a.u);
+if(VEV&&!inne(les('forge.konto',null))){document.documentElement.classList.add('laast');if(location.hash&&!/^#(tilgang$|inviter=)/.test(location.hash))history.replaceState(null,'',location.pathname)}
+return{VEV,inne,K,les,med,samle,hash,lagBase,lik,flett};
 })();
 </script>
 <link rel="stylesheet" href="fonts.css">
@@ -189,9 +198,9 @@ body:not([data-view=hub])>#hub,body:not([data-view=blast])>#fb{display:none}
 /* hub */
 #hub{height:100%;overflow:auto;display:flex;flex-direction:column;align-items:center;gap:22px;padding:max(28px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(20px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 #hub>*{width:min(100%,600px)}
-#hub h1{font-size:clamp(26px,8.4vw,46px);gap:12px;justify-content:flex-start}
-#hub h1 .mk{width:clamp(48px,14vw,64px);height:clamp(48px,14vw,64px);border-radius:14px}
-#hub h1 b{text-shadow:1.8px 0 var(--ember),-1.8px 0 var(--ember),0 1.8px var(--ember),0 -1.8px var(--ember),1.3px 1.3px var(--ember),-1.3px -1.3px var(--ember),1.3px -1.3px var(--ember),-1.3px 1.3px var(--ember)}
+#hub h1,#port h1{font-size:clamp(26px,8.4vw,46px);gap:12px;justify-content:flex-start}
+#hub h1 .mk,#port h1 .mk{width:clamp(48px,14vw,64px);height:clamp(48px,14vw,64px);border-radius:14px}
+#hub h1 b,#port h1 b{text-shadow:1.8px 0 var(--ember),-1.8px 0 var(--ember),0 1.8px var(--ember),0 -1.8px var(--ember),1.3px 1.3px var(--ember),-1.3px -1.3px var(--ember),1.3px -1.3px var(--ember),-1.3px 1.3px var(--ember)}
 .tiles{display:grid;gap:14px}
 .tiles{gap:6px}
 .tile{display:grid;grid-template-columns:88px minmax(0,1fr);gap:16px;align-items:center;text-align:left;padding:14px 0;border:0;background:transparent;color:var(--ink);border-radius:12px}
@@ -979,15 +988,24 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .bruker[data-st=ok]>i{display:grid}.bruker>i svg{width:12px;height:12px;fill:none;stroke:#111;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
 .om .hvemb{display:flex;align-items:center;gap:12px;text-align:left}.om .hvemb img{width:44px;height:44px;flex:none}.om .hvemb img:not([src]){display:none}
 .om label.set[hidden]{display:none}.ov[id=kontoSetOv] label.set{margin:10px 0 12px}.om label.set small{display:block;margin-top:3px;color:var(--mute);font-size:13px;font-weight:400}
-.om .gknapp{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:16px 0 12px;padding:0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font:500 16px/1 Inter,system-ui,sans-serif}
+.om .gknapp,#port .gknapp{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;min-height:48px;margin:16px 0 12px;padding:0 16px;border:1px solid #747775;border-radius:12px;background:#fff;color:#1f1f1f;font:500 16px/1 Inter,system-ui,sans-serif}
+/* the sign-in page: the only thing on the site until the account is approved */
+#port{display:none}.laast #port{display:block;position:fixed;inset:0;overflow:auto;background:var(--bg)}
+.laast body>:not(#port):not(.ov){display:none!important}
+.portinn{box-sizing:border-box;width:min(100%,440px);min-height:100%;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 20px max(24px,env(safe-area-inset-bottom));display:flex;flex-direction:column;justify-content:center}
+#port h2{margin:28px 0 8px;color:var(--ink);font-size:30px;line-height:1.1}#port p{margin:0;color:#CFCFC8;font-size:16px;line-height:1.45}#port .liten{margin-top:18px;font-size:14px;color:var(--mute)}
+#port .gknapp{min-height:54px;margin:20px 0 0;font-size:17px}#port [hidden]{display:none}#port .pri{min-height:54px;margin-top:20px;border:0;border-radius:12px;background:var(--ember);color:#111;font:600 17px/1 Inter,system-ui,sans-serif}
+#port .omsvar{min-height:0;margin:14px 0;color:var(--ink)}#port #portP{overflow-wrap:anywhere}#port a{color:var(--ember)}#port .portlenker{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:6px}#port .portlenker a{display:flex;align-items:center;min-height:44px}#port .lagres p,#port .lagres li{font-size:14px}#port .row{margin-top:20px}
 .gknapp svg{width:20px;height:20px;flex:none}
 .om .liten{color:var(--mute);font-size:14px}
 .om #kontoHvem{overflow-wrap:anywhere}
 .om .slett{min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#kontoInvitRad{margin-top:10px}#kontoInvitRad:has([hidden]){display:none}#kontoInvit[hidden]{display:none}
+#invitQr{width:min(100%,36vh,280px);aspect-ratio:1;margin:14px auto;border-radius:12px;background:#fff;overflow:hidden}#invitQr:empty{background:#0F0F0F}#invitQr svg{display:block;width:100%;height:100%}
 .om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}.om #tilListe h3{margin:18px 0 4px;font-size:15px;text-align:left}
 .om .slett.sikker{color:var(--bad)}
 .om p{line-height:1.45}.om a{color:var(--ember)}
-.om .lagres{margin:16px 0;text-align:left;font-size:14px;color:#CFCFC8}.om .lagres h3{margin:0 0 6px}.lagres ul{margin:0 0 8px;padding-left:18px;line-height:1.4}.lagres li{margin:4px 0}.lagres li::marker{color:var(--ember)}.om .lagres p{margin:0;font-size:14px}
+.om .lagres,#port .lagres{margin:16px 0;text-align:left;font-size:14px;color:#CFCFC8}.om .lagres h3,#port .lagres h3{margin:0 0 6px}.lagres ul{margin:0 0 8px;padding-left:18px;line-height:1.4}.lagres li{margin:4px 0}.lagres li::marker{color:var(--ember)}.om .lagres p{margin:0;font-size:14px}
 .om h3{margin:20px 0 6px;color:var(--ink);font:600 16px/1.3 Inter,system-ui,sans-serif}
 .om textarea{width:100%;box-sizing:border-box;margin:4px 0 10px;padding:10px 12px;border:1px solid var(--edge);border-radius:12px;background:#0F0F0F;color:var(--ink);font:16px/1.3 ui-monospace,monospace;resize:none}
 .om textarea:focus{outline:2px solid var(--ember);outline-offset:0}
@@ -1837,10 +1855,24 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>
 <body data-view="hub">
+<main id="port" aria-labelledby="portT">
+  <div class="portinn">
+    <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
+    <h2 id="portT">Siden er låst</h2>
+    <p id="portP">Forge Games er bare for dem som har fått tilgang. Logg inn med Google for å spille.</p>
+    <button type="button" class="gknapp" id="kontoInn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Logg inn med Google</button>
+    <button type="button" class="pri" id="portIgjen" hidden>Sjekk igjen</button>
+    <p class="omsvar" id="portSvar" role="status"></p>
+    <p id="portNy">Er du ny, sendes en forespørsel om tilgang når du logger inn. Ta kontakt med administrator for å få den godkjent.</p>
+    <p class="portlenker"><a href="mailto:forge-games-kontakt@googlegroups.com?subject=Tilgang%20til%20Forge%20Games" id="portAdm">Kontakt administrator</a><a href="live/" id="portTv">Bli med i TV-spill med kode</a></p>
+    <div id="portUte"><p class="liten">Er du under 13 år, må en voksen si ja først.</p><div id="portLagres"></div></div>
+    <div class="row" id="portInne" hidden><button type="button" id="portBytt">Bruk en annen konto</button><button type="button" id="portSlett">Slett forespørselen</button></div>
+  </div>
+</main>
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.191 · 01.01.2027 13:36</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.192 · 01.01.2027 13:37</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -1943,7 +1975,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#F9A800"/><g stroke="#111" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 66L27 32 53 60z" fill="#111"/><circle cx="50" cy="63" r="6" fill="#111"/></svg></span>
       <span><h2>Forge<b>0-1000</b></h2><p>Gjett et tall fra 0 til 1000. Nærmest vinner.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="quiz" data-v="1.189" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
+    <button type="button" class="tile" data-go="quiz" data-v="1.191" data-live="live/quiz.html" data-solo="live/quiz-solo.html">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><rect x="8" y="6" width="84" height="14.5" rx="4" fill="#0B7A7A"/><g transform="translate(12 8) scale(.164)" fill="#fff"><path transform="translate(-4 -6) scale(.745)" d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z"/></g><rect x="28" y="11" width="40" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="23" width="84" height="14.5" rx="4" fill="#7447C6"/><g transform="translate(12 25) scale(.164)" fill="#fff"><g transform="rotate(-42 32 32)"><rect x="28.6" y="22" width="6.8" height="40" rx="3.2"/><path d="M14 5h27c7 0 11 3 14 9l-3 1c-3-2-6-2-10-1v7H14a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></g></g><rect x="28" y="28" width="52" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="40" width="84" height="14.5" rx="4" fill="#B84E14"/><g transform="translate(12 42) scale(.164)" fill="#fff"><g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 60L35 33C46 25 46 13 36 5"/><path d="M49 60L29 33C18 25 18 13 28 5"/></g><circle cx="32" cy="36" r="6.5"/></g><rect x="28" y="45" width="30" height="4.5" rx="2.2" fill="#fff" opacity=".8"/><rect x="8" y="57" width="84" height="14.5" rx="4" fill="#D9DDE2"/><g transform="translate(12 59) scale(.164)" fill="#111"><path fill-rule="evenodd" d="M35 3c3 11 17 18 17 36 0 13-9 22-20 22S12 52 12 40c0-9 5-14 9-21 1 5 2 8 5 10 5-8 9-15 9-26zM33 33c-2 7-9 9-9 16 0 5 4 8 8 8s8-3 8-8c0-6-5-9-7-16z"/></g><rect x="28" y="62" width="46" height="4.5" rx="2.2" fill="#111" opacity=".8"/></svg></span>
       <span><h2>Forge<b>Quiz</b></h2><p>Fire svar, og poeng for å være rask.</p><span class="st"></span></span>
     </button>
@@ -1951,11 +1983,11 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><defs><linearGradient id="iqg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#454a51"/><stop offset="1" stop-color="#24272b"/></linearGradient><linearGradient id="iqo" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffc64a"/><stop offset="1" stop-color="#ee8f00"/></linearGradient><linearGradient id="iqb" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#7fc0ff"/><stop offset="1" stop-color="#1f6fe0"/></linearGradient></defs><rect x="15" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="52" y="4" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M58 5.2h21" stroke="#6b727b" stroke-width="1"/><rect x="15" y="41" width="33" height="33" rx="6" fill="url(#iqg)"/><path d="M21 42.2h21" stroke="#6b727b" stroke-width="1"/><circle cx="31.500" cy="21" r="10.500" fill="url(#iqo)"/><path d="M68.500 9.500l12 21h-24z" fill="url(#iqb)"/><rect x="21.500" y="47.500" width="20" height="20" rx="2" fill="url(#iqb)"/><rect x="53" y="42" width="31" height="31" rx="6" fill="none" stroke="#F9A800" stroke-width="2" stroke-dasharray="5 3.500"/><path d="M63.500 53.500c0-7 11-7 11-.500 0 4.500-5.500 4.500-5.500 9" fill="none" stroke="#F9A800" stroke-width="4.200" stroke-linecap="round"/><circle cx="69" cy="68" r="2.700" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>IQ</b></h2><p>Mønster, hukommelse og lurespørsmål. Hvem er skarpest?</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="junior" data-v="1.181" data-barn data-live="live/quiz.html?junior" data-solo="live/junior.html">
+    <button type="button" class="tile" data-go="junior" data-v="1.191" data-barn data-live="live/quiz.html?junior" data-solo="live/junior.html">
       <span class="pic nhpic jrpic"><img src="icons/junior.webp" alt="" width="200" height="156"></span>
       <span><h2>Forge<b>Junior</b></h2><p>Quiz for barn fra 5 til 10 år, med bilder og opplesing.</p><span class="st"></span></span>
     </button>
-    <button type="button" class="tile" data-go="rumble" data-v="1.189" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
+    <button type="button" class="tile" data-go="rumble" data-v="1.191" data-live="live/rumble.html" data-solo="live/rumble-tv.html?alene">
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><ellipse cx="50" cy="42" rx="45" ry="33" fill="#17181a" stroke="#ff8a1f" stroke-width="1.4"/><ellipse cx="50" cy="38" rx="45" ry="33" fill="#54585d"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#1b1b1b" stroke-width="6"/><ellipse cx="50" cy="38" rx="42" ry="30" fill="none" stroke="#F9A800" stroke-width="6" stroke-dasharray="4.5 4.5"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M36 41H54M48 35.500l6 5.500-6 5.500" fill="none" stroke="#d9405f" stroke-width="3.400" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(27 41)"><circle r="8.5" fill="#d9405f" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-1.4" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="4.6" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-0.2799999999999998" cy="-.6" r="1.3"/><circle cx="5.720000000000001" cy="-.6" r="1.3"/></g><g transform="translate(68 41)"><circle r="8.5" fill="#1f7ae0" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-4.2" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="1.8" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-5.04" cy="-.6" r="1.3"/><circle cx="0.96" cy="-.6" r="1.3"/></g><g transform="translate(48 20)"><circle r="8.5" fill="#12a06a" stroke="#fff" stroke-width="1.4"/><path d="M-8 -2.6h16v3h-16z" fill="#151515"/><circle cx="-3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="3" cy="-1" r="3.1" fill="#fff" stroke="#151515"/><circle cx="-3.0" cy="-.6" r="1.3"/><circle cx="3.0" cy="-.6" r="1.3"/></g></svg></span>
       <span><h2>Forge<b>Rumble</b></h2><p>Sikt i hemmelighet, og dytt de andre i smelta.</p><span class="st"></span></span>
     </button>
@@ -3418,24 +3450,6 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <div class="ov" id="kontoSetOv" hidden>
   <div class="card om" role="dialog" aria-modal="true" aria-labelledby="kontoTittel">
     <h2 id="kontoTittel">Ta vare på framgangen</h2>
-    <div id="kontoUte">
-      <p>Logg inn med Google, så følger framgangen med til en ny telefon. Spillene virker like godt uten.</p>
-      <p id="kontoStengt" hidden>Bare for inviterte: Er du ny, sendes e-postadressen din til den som driver siden, som en forespørsel om tilgang.</p>
-      <div class="lagres" id="kontoLagres">
-        <h3>Dette lagres</h3>
-        <ul>
-          <li>Navn, e-postadresse og profilbilde fra Google</li>
-          <li>Rekorder, brett, samlinger og innstillinger i spillene</li>
-          <li>Runder du spiller alene i ForgeQuiz og ForgeRumble</li>
-          <li>En bruker-id, og når du ba om tilgang og sist lagret</li>
-          <li>Navnet ditt på skjermer der du starter TV-spill</li>
-          <li>I TV-spill: navnet du skriver, svar, poeng og bildet ditt. Skjermen husker navn og poeng under «Tidligere spill»</li>
-        </ul>
-        <p>Du kan slette kontoen og kopien når du vil. <a href="personvern.html">Les mer om personvern</a></p>
-      </div>
-      <button type="button" class="gknapp" id="kontoInn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.500c3.540 0 6.710 1.220 9.210 3.600l6.850-6.850C35.900 2.380 30.470 0 24 0 14.620 0 6.510 5.380 2.560 13.220l7.980 6.190C12.430 13.720 17.740 9.500 24 9.500z"/><path fill="#4285F4" d="M46.980 24.550c0-1.570-.15-3.090-.38-4.550H24v9.020h12.940c-.58 2.960-2.260 5.480-4.780 7.180l7.730 6c4.510-4.180 7.090-10.360 7.090-17.650z"/><path fill="#FBBC05" d="M10.530 28.590c-.48-1.450-.76-2.990-.76-4.590s.27-3.140.76-4.590l-7.980-6.190C.92 16.460 0 20.120 0 24c0 3.880.92 7.540 2.560 10.780l7.970-6.190z"/><path fill="#34A853" d="M24 48c6.480 0 11.930-2.130 15.890-5.810l-7.730-6c-2.150 1.450-4.920 2.300-8.160 2.300-6.260 0-11.570-4.220-13.470-9.910l-7.980 6.190C6.510 42.620 14.620 48 24 48z"/></svg>Logg inn med Google</button>
-      <p class="liten">Er du under 13 år, må en voksen si ja først.</p>
-    </div>
     <div id="kontoValg" hidden>
       <p>Telefonen har framgang fra en annen konto. Hva vil du gjøre med den?</p>
       <div class="row"><button type="button" class="pri" id="kontoBytt">Bruk bare min</button><button type="button" id="kontoSlaa">Slå sammen</button></div>
@@ -3443,14 +3457,37 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <div id="kontoInne" hidden>
       <p class="hvemb"><img id="kontoBilde" alt="" referrerpolicy="no-referrer"><span>Innlogget som <b id="kontoHvem"></b></span></p>
       <div class="row"><button type="button" class="pri" id="kontoNaa">Lagre nå</button><button type="button" id="kontoUt">Logg ut</button></div>
+      <div class="row" id="kontoInvitRad"><button type="button" id="kontoInvit" hidden>Inviter med QR-kode</button></div>
       <label class="set" for="kontoTv" id="kontoTvRad"><span>Vis bildet mitt i TV-spill<small>De som er med, ser det på TV-en.</small></span><input type="checkbox" class="sw" id="kontoTv"></label>
       <button type="button" class="slett" id="kontoHentB" hidden>Hent profilbildet fra Google</button>
       <button type="button" class="slett" id="kontoTil" hidden>Tilgang</button>
       <button type="button" class="slett" id="kontoSlett">Slett kontoen og kopien</button>
     </div>
     <p class="omsvar" id="kontoSvar" role="status"></p>
-    <div id="kontoLagres2" hidden></div>
+    <div class="lagres" id="kontoLagres">
+      <h3>Dette lagres</h3>
+      <ul>
+        <li>Navn, e-postadresse og profilbilde fra Google</li>
+        <li>Rekorder, brett, samlinger og innstillinger i spillene</li>
+        <li>Runder du spiller alene i ForgeQuiz og ForgeRumble</li>
+        <li>En bruker-id, når du ba om tilgang og sist lagret, og invitasjonen du brukte</li>
+        <li>Navnet ditt på skjermer der du starter TV-spill</li>
+        <li>I TV-spill: navnet du skriver, svar, poeng og bildet ditt. Skjermen husker navn og poeng under «Tidligere spill»</li>
+      </ul>
+      <p>Du kan slette kontoen og kopien når du vil. <a href="personvern.html">Les mer om personvern</a></p>
+    </div>
     <div class="row ferdig"><button type="button" id="kontoLukk">Lukk</button></div>
+  </div>
+</div>
+
+<div class="ov" id="invitSetOv" hidden>
+  <div class="card om" role="dialog" aria-modal="true" aria-labelledby="invitTittel">
+    <h2 id="invitTittel">Inviter noen</h2>
+    <p>De skanner koden eller åpner lenken, logger inn med Google og får tilgang med en gang.</p>
+    <div id="invitQr" role="img" aria-label="QR-kode med invitasjonen"></div>
+    <p class="omsvar" id="invitSvar" role="status"></p>
+    <div class="row"><button type="button" id="invitDel" disabled>Del lenken</button><button type="button" id="invitBort" disabled>Trekk tilbake</button></div>
+    <div class="row ferdig"><button type="button" class="pri" id="invitLukk">Ferdig</button></div>
   </div>
 </div>
 
@@ -3484,7 +3521,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
   <div class="card om" role="dialog" aria-modal="true" aria-labelledby="omTittel">
     <h2 id="omTittel">Om Forge Games</h2>
     <p>Forge Games er en samling spill uten reklame og uten sporing.</p>
-    <p id="omSky" hidden>Logg inn med Google, så lagres framgangen av seg selv og følger med til alle telefoner du bruker. Uten innlogging ligger den bare på denne telefonen.</p>
+    <p id="omSky" hidden>Framgangen lagres av seg selv på Google-kontoen din, og følger med til alle telefoner du bruker.</p>
     <p><a href="personvern.html">Personvern</a> · <a href="live/bilder.html">Bildene i ForgeQuiz</a></p>
     <div id="omKopi">
     <h3>Ta med framgangen til en ny telefon</h3>
@@ -18491,7 +18528,7 @@ function stats(){
 
 let v=VIEWS[location.hash];
 if(v===undefined)v='hub';
-if(!location.hash){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='code'||s=='scratch'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
+if(!location.hash&&!document.documentElement.classList.contains('laast')){try{const s=localStorage.getItem('forgegames.view');if(s=='hundre'||s=='code'||s=='scratch'||s=='cargo'||s=='pairs'||s=='chain'||s=='floor'||s=='hammer'||s=='water'||s=='march'||s=='slide'||s=='willy'||s=='search'||s=='art'||s=='puzzle'||s=='assembly'||s=='rummy'||s=='sol'||s=='duko'||s=='blast'||s=='place'||s=='shapes'||s=='yatzy'){const base=location.pathname+location.search;history.replaceState(null,'',base);history.pushState(null,'',base+HASH[s]);inApp=true;v=s}}catch(e){}}
 show(v);
 }
 
@@ -18720,17 +18757,18 @@ try{const r=sessionStorage.getItem('forgegames.svar');if(r){sessionStorage.remov
 {
 const KLIENT='988437397974-t9sgbcvum2g6uar548om8rkir96hlhk6.apps.googleusercontent.com',ADRESSE='https://forge-games-live.web.app';
 const API='AIzaSyDjtVtRfSejVAxHm_DihJus3FqFjM5uXdw',DB='https://forge-games-live-default-rtdb.europe-west1.firebasedatabase.app';
-const EMU=location.hostname=='localhost',{K,les,med,samle,hash,lagBase,lik,flett}=forgeSky;
+const EMU=location.hostname=='localhost',{K,les,med,samle,hash,lagBase,lik,flett,VEV,inne}=forgeSky;
 const KLAR=EMU||(location.origin==ADRESSE&&!!window.CompressionStream);
 if(KLAR){
 const $=id=>document.getElementById(id),ov=$('kontoSetOv'),ID=EMU?'http://localhost:9099/identitytoolkit.googleapis.com':'https://identitytoolkit.googleapis.com',TK=EMU?'http://localhost:9099/securetoken.googleapis.com':'https://securetoken.googleapis.com';
 const sett=(k,v)=>v==null?localStorage.removeItem(k):localStorage.setItem(k,JSON.stringify(v));
 const til=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(x=>(x%36).toString(36)).join('');
 const strom=(b,t)=>new Response(new Blob([b]).stream().pipeThrough(t));
-const svar=t=>{$('kontoSvar').textContent=t};
+const svar=t=>{$('kontoSvar').textContent=t;$('portSvar').textContent=nei&&A?'':t};
 const hub=()=>document.body.dataset.view=='hub'&&![...document.querySelectorAll('.ov')].some(o=>!o.hidden&&o!=ov);
 const BILDE=/^https:\/\/lh\d\.googleusercontent\.com\/[\w\/=.-]{1,400}$/; // the same as in live/felles.js and the rules
-let A=les('forge.konto',null),valg=null,opptatt=null,sjekket=0,sist=0;
+// nei = why the account is not let in: venter, avslag or stengt ute. port = the sign-in page was asked for (localhost only, on the web it is always there)
+let A=les('forge.konto',null),nei='',port=false,valg=null,opptatt=null,sjekket=0,sist=0;
 
 // ---------- sign-in ----------
 async function tilGoogle(hva){
@@ -18784,9 +18822,10 @@ const lagBasen=b=>{sett(K.base,b);localStorage.removeItem('forge.konto.paavei')}
 // An account that saved before the site was closed puts itself on the list. Old rules answer no to stengt, which counts as open.
 let harLov='';
 async function lov(B){
-  if(harLov==A.u)return;const u=A.u,m=await db('GET','medlem/'+u).catch(e=>{if(!e.nei)throw e});
-  if(m?.av)throw Error('stengt ute');
-  if(!m?.t){
+  if(harLov==A.u)return;const inv=invitasjon();const u=A.u,m=await db('GET','medlem/'+u).catch(e=>{if(!e.nei)throw e});
+  if(m?.av){sett('forge.invitasjon',null);throw Error('stengt ute')}
+  if(!m?.t&&inv&&await db('PUT','medlem/'+u,{h:'google',e:A.e,i:inv,t:{'.sv':'timestamp'}}).then(()=>1,e=>{if(!e.nei)throw e;sett('forge.invitasjon',null)}))await db('DELETE','soknad/'+u).catch(()=>{});
+  else if(!m?.t){
     if(await db('GET','lagring/'+u+'/r')){await db('PUT','medlem/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}}).catch(e=>{if(!e.nei)throw e})}
     else if(await db('GET','stengt').catch(e=>{if(!e.nei)throw e})===true){
       if(B)return; // the copy was deleted from another phone, jobb says so
@@ -18800,7 +18839,8 @@ async function jobb(spurt,bare){
   if(!A)return'';
   if(les(K.vent)){legg();return''}
   let B=les(K.base,null);if(B&&B.u!=A.u)B=null;
-  await lov(B);
+  try{await lov(B)}catch(e){if(/^(venter|avslag|stengt ute)$/.test(e.message)){nei=e.message;if(A.g!==0)hvem({...A,g:0});else vis()}throw e}
+  nei='';sett('forge.invitasjon',null);if(!A.g)hvem({...A,g:1});
   const her=samle(),L=bare?{}:her,e=merk(L,B?.b||{}),nye=Object.keys(e).length;
   if(B&&!nye&&!spurt&&Date.now()-sjekket<6e4)return'';
   // only this phone has news: write straight away, the rules say no if the account has moved on
@@ -18828,7 +18868,7 @@ function legg(){
   sett(K.vent,v);sessionStorage.setItem('forge.konto.rett','1');if(!ov.hidden)sessionStorage.setItem('forge.konto.vis','1');location.reload();
 }
 const stille=()=>{if(A)synk().catch(()=>{})};
-new MutationObserver(()=>{if(document.body.dataset.view=='hub')stille()}).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+new MutationObserver(()=>{if(document.body.dataset.view=='hub'){vis();stille()}}).observe(document.body,{attributes:true,attributeFilter:['data-view']});
 // the games save on the same event, so wait until they have
 document.addEventListener('visibilitychange',()=>setTimeout(stille,0));addEventListener('online',stille);
 
@@ -18841,18 +18881,37 @@ function linje(t){if(t)tilstand=t;const b=$('kontoBtn');if(A)b.dataset.st=tilsta
 // the picture lies on top of the person icon, so the icon is back if it can not be fetched
 function bilde(){const b=$('brukerBtn'),u=BILDE.test(A?.b)?A.b:'',g=b.querySelector('img'),k=$('kontoBilde');if((g?.src||'')==u&&(k.getAttribute('src')||'')==u)return;g?.remove();k.removeAttribute('src');if(!u)return;
   const n=new Image();n.alt='';n.referrerPolicy='no-referrer';n.onerror=()=>n.remove();n.src=u;b.prepend(n);k.onerror=()=>k.removeAttribute('src');k.src=u}
+// the sign-in page. Never in the middle of a game: then it waits until the player is back at the menu
+function portVis(){
+  const H=document.documentElement.classList,i=inne(A),L=(VEV||port)&&!i&&(H.contains('laast')||document.body.dataset.view=='hub');H.toggle('laast',L);if(i)port=false;if(!L)return;
+  if(!valg)ov.hidden=true;
+  const inv=!!invitasjon(),e=A?.e||'kontoen din',[t,p]=!A?inv?['Du er invitert','Logg inn med Google, så får du tilgang til Forge Games med en gang.']:['Siden er låst','Forge Games er bare for dem som har fått tilgang. Logg inn med Google for å spille.']
+    :nei=='venter'?['Venter på godkjenning',`Forespørselen om tilgang er sendt fra ${e}. Ta kontakt med administrator for å få den godkjent. Siden åpner seg av seg selv.`]
+    :nei=='avslag'?['Ikke godkjent',`Forespørselen fra ${e} ble ikke godkjent. Ta kontakt med administrator hvis det er feil.`]
+    :nei?['Ikke lenger tilgang',`${e} har ikke lenger tilgang til Forge Games. Ta kontakt med administrator hvis det er feil.`]
+    :['Sjekker tilgangen',`Innlogget som ${e}.`];
+  $('portT').textContent=t;$('portP').textContent=p;$('kontoInn').hidden=$('portUte').hidden=!!A;$('portIgjen').hidden=!A;$('portInne').hidden=!A;$('portSlett').hidden=nei!='venter';
+  $('portNy').hidden=!!A||inv||aapen;$('portAdm').hidden=!A&&inv}
+let aapen=false; // «Bare inviterte» is off: nobody has to ask
+// an invitation is a link or QR code from the owner (#inviter=code). It is kept through the trip to Google and used once, in lov
+const invitasjon=()=>{const i=les('forge.invitasjon',null);return i&&Date.now()-i.t<6048e5?i.k:''};
 function vis(){
   bilde();$('kontoTvRad').hidden=!A?.b;$('kontoTv').checked=les('forge.live.bilde',true)!==false;$('kontoHentB').hidden=!A||!!A.b;
-  $('kontoUte').hidden=!!A||!!valg;$('kontoValg').hidden=!valg;$('kontoInne').hidden=$('kontoLagres2').hidden=!A||!!valg;$('kontoHvem').textContent=A?.e||'Google';
-  linje();
+  $('kontoValg').hidden=!valg;$('kontoInne').hidden=!A||!!valg;$('kontoLagres').hidden=!!valg;$('kontoHvem').textContent=A?.e||'Google';
+  linje();portVis();
   if(A&&!valg&&!ov.hidden&&sist&&/^(Lagret kl.*)?$/.test($('kontoSvar').textContent))svar('Lagret kl. '+kl(sist)+'.');
 }
-const feil=e=>{const m=e?.message||'';return m=='venter'?'Forespørselen om tilgang er sendt. Framgangen blir på telefonen, og lagres av seg selv når du er godkjent.':m=='avslag'?'Forespørselen om tilgang ble ikke godkjent. Framgangen er på telefonen som før.':m=='stengt ute'?'Denne kontoen har ikke lenger tilgang til å lagre. Framgangen er på telefonen som før.':m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
+const feil=e=>{const m=e?.message||'';return m=='venter'?'Forespørselen om tilgang er sendt. Ta kontakt med administrator for å få den godkjent.':m=='avslag'?'Forespørselen om tilgang ble ikke godkjent. Framgangen er på telefonen som før.':m=='stengt ute'?'Denne kontoen har ikke lenger tilgang til å lagre. Framgangen er på telefonen som før.':m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
 const prov=async(t,f)=>{svar(t);try{const s=await f();if(s!=null)svar(s)}catch(e){vis();svar(feil(e))}};
-const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';ov.hidden=false;vis();eierSjekk();if(!A)fetch(`${DB_()}/stengt.json${EMU?'?ns=forge':''}`).then(r=>r.json()).then(x=>{$('kontoStengt').hidden=x!==true}).catch(()=>{})},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
-document.getElementById('verBtn').after($('kontoBtn'));$('kontoLagres2').replaceWith(Object.assign($('kontoLagres').cloneNode(true),{id:'kontoLagres2',hidden:!A||!!valg})); // the same list before and after signing in
-$('kontoBtn').hidden=$('brukerBtn').hidden=false;$('kontoBtn').onclick=$('brukerBtn').onclick=aapne;$('omKopi').hidden=true;$('omSky').hidden=false;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
+const sjekkStengt=()=>fetch(`${DB_()}/stengt.json${EMU?'?ns=forge':''}`).then(r=>r.json()).then(x=>{aapen=x!==true;portVis()}).catch(()=>{});
+const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';if(!A){port=true;vis();sjekkStengt();return}ov.hidden=false;vis();eierSjekk()},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
+document.getElementById('verBtn').after($('kontoBtn'));$('kontoBtn').hidden=$('brukerBtn').hidden=false;$('kontoBtn').onclick=$('brukerBtn').onclick=aapne;$('omKopi').hidden=true;$('omSky').hidden=false;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!tilOv.hidden){e.stopImmediatePropagation();tilOv.hidden=true}else if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
+{const l=$('kontoLagres').cloneNode(true);l.removeAttribute('id');$('portLagres').replaceWith(l)} // what is stored, also before signing in
+$('portIgjen').onclick=()=>prov('Sjekker …',()=>synk(true));
+$('portBytt').onclick=()=>{hvem(null);nei='';svar('');sett('forge.konto.sokt',null);prov('Åpner Google …',()=>tilGoogle('inn'))};
+$('portSlett').onclick=()=>prov('Åpner Google …',()=>tilGoogle('slett'));
+setInterval(()=>{if(A&&!document.hidden&&document.documentElement.classList.contains('laast'))stille()},8000); // approved while waiting
 $('kontoInn').onclick=()=>prov('Åpner Google …',()=>tilGoogle('inn'));
 $('kontoHentB').onclick=()=>prov('Åpner Google …',()=>tilGoogle('inn'));$('kontoTv').onchange=e=>sett('forge.live.bilde',e.target.checked);
 $('kontoNaa').onclick=()=>prov('Lagrer …',()=>synk(true));
@@ -18861,13 +18920,13 @@ $('kontoSlaa').onclick=()=>{const a=valg;valg=null;for(const k of[K.base,K.vent,
 $('kontoBytt').onclick=()=>{const a=valg;prov('Henter …',async()=>{
   A=a;try{await kall('GET','/r');await lov()}catch(e){A=null;throw e}
   valg=null;for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(a);return synk(true,true)})};
-$('kontoUt').onclick=()=>prov('Lagrer først …',async()=>{try{await synk(true)}catch(e){}hvem(null);sett('forge.konto.sokt',null);return'Du er logget ut. Framgangen er på telefonen fortsatt.'});
+$('kontoUt').onclick=()=>prov('Lagrer først …',async()=>{try{await synk(true)}catch(e){}nei='';hvem(null);sett('forge.konto.sokt',null);return'Du er logget ut. Framgangen er på telefonen fortsatt.'});
 $('kontoSlett').onclick=()=>{const b=$('kontoSlett');if(!b.classList.contains('sikker')){b.classList.add('sikker');b.textContent='Trykk en gang til for å slette';svar('Google spør deg én gang til hvem du er. Framgangen på denne telefonen blir ikke slettet.');return}prov('Åpner Google …',()=>tilGoogle('slett'))};
 
 // ---------- who may save and start TV games: only for the owner (eier in the database). The e-mail about a new request links to #tilgang ----------
 const tilOv=$('tilgangSetOv');let eier='';
-async function eierSjekk(){$('kontoTil').hidden=true;if(!A)return false;const u=A.u;
-  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=false;return true}catch(e){return false}}
+async function eierSjekk(){$('kontoTil').hidden=$('kontoInvit').hidden=true;if(!A)return false;const u=A.u;
+  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=$('kontoInvit').hidden=false;return true}catch(e){return false}}
 async function tilVis(){
   const[so,me,st]=await Promise.all(['soknad','medlem','stengt'].map(x=>db('GET',x))),L=$('tilListe');L.textContent='';
   const el=(t,tx,c)=>{const e=document.createElement(t);if(tx)e.textContent=tx;if(c)e.className=c;return e};
@@ -18881,17 +18940,37 @@ async function tilVis(){
   for(const[u,x]of inne)rad(x,...(u==eier?[]:[['Fjern',()=>db('PUT','medlem/'+u,{...x,av:true})]]));
   if(ute.length){L.append(el('h3','Fjernet'));for(const[u,x]of ute){const{av,...y}=x;rad(x,['Gi tilgang',()=>db('PUT','medlem/'+u,y)])}}
   const b=el('button',st===true?'Bare inviterte: på':'Bare inviterte: av',st===true?'pri':'');b.type='button';const br=el('div','','row');br.append(b);br.style.marginTop='18px';b.onclick=gjor(b,()=>st===true?db('DELETE','stengt'):db('PUT','stengt',true));
-  L.append(br,el('p',st===true?'Nye må godkjennes før de kan lagre eller starte TV-spill.':'Alle med lenken kan lagre og starte TV-spill.','liten'));
+  L.append(br,el('p',st===true?'Nye må godkjennes før de kan spille.':'Alle som logger inn med Google, kan spille.','liten'));
 }
-const tilApne=async()=>{if(!await eierSjekk()){aapne();svar(A?'Denne kontoen kan ikke godkjenne andre.':'Logg inn med kontoen din for å svare på forespørsler.');return}ov.hidden=true;$('tilSvar').textContent='';$('tilListe').textContent='Henter …';tilOv.hidden=false;try{await tilVis()}catch(e){$('tilListe').textContent='';$('tilSvar').textContent='Ingen kontakt med nettet.'}};
-$('kontoTil').onclick=tilApne;$('tilLukk').onclick=()=>{tilOv.hidden=true};tilOv.onclick=e=>{if(e.target==tilOv)tilOv.hidden=true};
-const tilLenke=()=>{if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}};addEventListener('hashchange',tilLenke);
+const tilApne=async()=>{if(!await eierSjekk()){if(A&&inne(A)||!VEV)aapne();svar(A?'Denne kontoen kan ikke godkjenne andre.':'Logg inn med kontoen din for å svare på forespørsler.');return}ov.hidden=true;$('tilSvar').textContent='';$('tilListe').textContent='Henter …';tilOv.hidden=false;try{await tilVis()}catch(e){$('tilListe').textContent='';$('tilSvar').textContent='Ingen kontakt med nettet.'}};
+$('kontoTil').onclick=tilApne;
+// ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. Only the owner can make, see and remove it; the rules check it when it is used ----------
+{const io=$('invitSetOv');let K='',T=0;const si=t=>{$('invitSvar').textContent=t},adr=()=>(EMU?location.origin:ADRESSE)+'/#inviter='+K;
+const tegn=async()=>{if(!window.qrcode)await new Promise((ok,nei)=>{const s=document.createElement('script');s.src='live/qr.js';s.onload=ok;s.onerror=nei;document.head.append(s)});
+  const c=qrcode(0,'M');c.addData(adr());c.make();$('invitQr').innerHTML=c.createSvgTag({scalable:true,margin:2});$('invitDel').disabled=$('invitBort').disabled=false;$('invitBort').textContent='Trekk tilbake';
+  si('Gjelder til '+new Date(T).toLocaleString('nb-NO',{weekday:'long',hour:'2-digit',minute:'2-digit'})+'. Alle som får lenken før det, slipper inn.')};
+const tom=t=>{K='';$('invitQr').textContent='';$('invitDel').disabled=true;si(t)};
+const hent=async ny=>{$('invitBort').disabled=true;try{const alle=await db('GET','invitasjon')||{},na=Date.now();
+    for(const k in alle)if(alle[k].t<na)await db('DELETE','invitasjon/'+k);
+    [K,T]=Object.entries(alle).filter(([,x])=>x.t>na+36e5).map(([k,x])=>[k,x.t])[0]||[];
+    if(!K){K=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x&31]).join('');T=na+864e5;await db('PUT','invitasjon/'+K,{t:T})}
+    await tegn()}catch(e){tom(e instanceof TypeError?'Ingen kontakt med nettet.':'Det gikk ikke. Prøv igjen.')}};
+$('kontoInvit').onclick=()=>{ov.hidden=true;tom('Lager koden …');io.hidden=false;hent()};
+$('invitDel').onclick=async()=>{const d={title:'Forge Games',text:'Du er invitert til Forge Games.',url:adr()};try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);si('Lenken er kopiert.')}}catch(e){if(e.name!='AbortError')si(d.url)}};
+// takes away every invitation that is out, then the same button makes a new one
+$('invitBort').onclick=async()=>{if(!K){tom('Lager koden …');return hent()}$('invitBort').disabled=true;try{await db('DELETE','invitasjon');tom('Invitasjonen er trukket tilbake. De som alt er inne, beholder tilgangen.');$('invitBort').textContent='Lag en ny'}catch(e){si('Det gikk ikke. Prøv igjen.')}$('invitBort').disabled=false};
+const igjen=()=>{io.hidden=true};$('invitLukk').onclick=igjen;io.onclick=e=>{if(e.target==io)igjen()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!io.hidden){e.stopImmediatePropagation();igjen()}},true)}
+$('tilLukk').onclick=()=>{tilOv.hidden=true};tilOv.onclick=e=>{if(e.target==tilOv)tilOv.hidden=true};
+const tilLenke=()=>{const inv=location.hash.match(/^#inviter=([a-z0-9]{20})$/);if(inv){history.replaceState(null,'',location.pathname);if(!inne(A)){sett('forge.invitasjon',{k:inv[1],t:Date.now()});harLov='';if(!A)port=true;vis();(opptatt||Promise.resolve()).catch(()=>{}).then(stille)}}if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}};addEventListener('hashchange',tilLenke);
 vis();
 const s=sessionStorage.getItem('forge.konto.svar');sessionStorage.removeItem('forge.konto.svar');
-if(s){aapne();prov('Logger inn …',()=>tilbake(s)).then(()=>{if(A&&sessionStorage.getItem('forge.tilgang')){sessionStorage.removeItem('forge.tilgang');tilApne()}})}
+if(s){port=!A;if(A)aapne();prov('Logger inn …',()=>tilbake(s)).then(()=>{if(valg){ov.hidden=false}if(A&&sessionStorage.getItem('forge.tilgang')){sessionStorage.removeItem('forge.tilgang');tilApne()}})}
 else{if(sessionStorage.getItem('forge.konto.vis')){sessionStorage.removeItem('forge.konto.vis');aapne();svar('Framgangen fra kontoen er hentet inn.')}
   setTimeout(stille,600);tilLenke()}
+if(!A&&VEV)sjekkStengt();
+if(/FBA[NV]|Instagram|; wv\)/.test(navigator.userAgent)&&!A)svar('Åpne siden i Chrome eller Safari. Google slipper deg ikke inn fra nettleseren i andre apper.');
 }
+else if(VEV){const $=id=>document.getElementById(id);$('kontoInn').hidden=true;$('portP').textContent='Denne nettleseren er for gammel til å logge inn. Oppdater den, eller bruk Chrome eller Safari.'}
 }
 
 </script>
