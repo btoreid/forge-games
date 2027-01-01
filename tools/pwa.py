@@ -50,6 +50,12 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
     assert not leftover, f'external resources would break offline: {leftover}'
     (root / 'index.html').write_text(html, encoding='utf-8')
 
+# Handlingsknappene er de samme i alle spill. Kilden er live/meny.css, og enspillerspillene får en kopi, for de skal virke uten nett
+FELLES = re.compile(r'/\* FELLES START.*?/\* FELLES SLUTT \*/', re.S)
+felles = FELLES.search((root / 'live/meny.css').read_text(encoding='utf-8'))[0].split('\n', 2)[2]
+assert len(FELLES.findall(html)) == 1, 'index.html mangler merkene FELLES START og FELLES SLUTT'
+html = FELLES.sub(lambda m: '/* FELLES START: kopi fra live/meny.css, laget av tools/pwa.py. Endre den der. */\n' + felles, html)
+
 # Versjonsnummer under hvert spill
 import spillversjon
 html = spillversjon.oppdater(html)

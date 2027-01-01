@@ -8,12 +8,13 @@ const Bytt = (() => {
   const BK = 'forge.live.skjerm', idAv = s => s.spill === 'quiz' ? s.jr ? 'junior' : 'quiz' : s.spill || 'hundre';
   let her = '', GK = '', borte = false, d;
   const rader = (naa, valgt) => `<div class="sty" role="group" aria-label="Velg spill">${Object.entries(SPILL).filter(([i]) => i !== naa).map(([i, [n, , t]]) => `<button type="button" data-til="${i}"${valgt === undefined ? '' : ` aria-pressed="${i === valgt}"`}><span>${esc(n)}<small>${esc(t)}</small></span></button>`).join('')}</div>`;
-  const B = {
+  const B = { SPILL,
     /* ---- Mobilen ---- */
     folg(s, spill, RK, R) {
       const til = s?.spill || ''; if (!s || til === spill || !/^[a-z]{0,12}$/.test(til)) return false; if (borte) return true; borte = true;
       lagre(RK, null); lagre(til ? `forge.${til}.rom` : 'forge.live.rom', { R, t: Date.now() }); location.replace(`${til ? til + '.html' : './'}#${R}`); return true;
     },
+    handling: MENY.knapp('Bytt spill', 'bytt', 'data-x="bytt"'),
     rad: () => MENY.lenke('Bytt spill', '', 'data-x="bytt"'),
     side: (S, valgt) => `<h1>Bytt spill</h1><p class="mute">Alle blir med videre. Ingen trenger å skanne koden på nytt.${['lobby', 'end'].includes(S.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(idAv(S), valgt)}<div class="nede"><button type="button" class="go" ${SPILL[valgt] ? `data-bytt="${valgt}"` : 'disabled'}>${SPILL[valgt] ? 'Bytt til ' + SPILL[valgt][0] : 'Velg et spill'}</button></div>`,
     /* ---- TV-en ---- */
@@ -24,6 +25,7 @@ const Bytt = (() => {
       d.onclick = e => { const b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b?.dataset.til) return; b.disabled = true; B.til(b.dataset.til).then(ok => { if (!ok) { b.disabled = false; d.querySelector('p').textContent = 'Fikk ikke åpnet spillet. Sjekk nettet og prøv igjen.' } }) };
     },
     get ute() { return borte },
+    tvHandling: MENY.knapp('Bytt spill', 'bytt', 'data-k="spill"'),
     knapp: '<button type="button" data-k="spill">Bytt spill</button>',
     vindu() { d.innerHTML = `<h2>Bytt spill</h2><p>Alle blir med videre.${['lobby', 'end'].includes(G.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(her)}<h3></h3><div><button type="button" data-lukk>Avbryt</button></div>`; if (!d.open) d.showModal() },
     /* Det neste spill trenger: rommet, hvem som styrer, og fargen til hver spiller */
