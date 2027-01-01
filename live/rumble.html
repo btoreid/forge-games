@@ -80,7 +80,7 @@ const REGLER = `<div class="rgl"><div><b>Dra</b> fra smeden din dit du vil støt
 const minSmed = u => { const c = $('.smed'); if (c && R3) return portrett(c, u); if (c) B.tegnSmed(c.getContext('2d'), 110, 104, 78, farge(jeg()), { ute: u }) };
 function tegn() {
   if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + pane + (S.rep || ''), rull = side === ny ? M.scrollTop : 0; if (S.ph !== 'run') vp = false;
-  $('#hv').textContent = (S.ph === 'lobby' || S.ph === 'end' ? '' : sjef() ? `${p.tot} p · nr. ${p.r}` : `${p.tot} p · ${plass()}`) || p.n; topp();
+  $('#hv').textContent = S.ph === 'lobby' || S.ph === 'end' ? '' : sjef() ? `${p.tot} p · nr. ${p.r}` : `${p.tot} p · ${plass()}`; Inngang.navnet(p.n); topp();
   if (pane === 'innst') { M.className = ''; return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0) } if (pane === 'styr' || pane === 'bytt') { M.className = ''; return pane === 'bytt' ? spillvalg() : overlat() } M.dataset.p = pane; if (pane === 'meny') { M.className = ''; side = ny; return meny(rull) }
   if (pane === 'regler') { M.className = ''; if (side !== ny) M.innerHTML = `<h1>Slik spiller dere</h1>${REGLER}<div class="nede"><button class="go" data-x="lukk">Skjønner</button></div>`; side = ny; return }
   if (S.ph === 'lobby') { M.className = ''; const k = ny + sjef() + p.c; if (side !== k || !$('#ov')) forside(); side = k; return forsidetekst() }
@@ -130,7 +130,7 @@ function ovTegn(t = 0) {
   const L = O.S ? O.S.K.filter(q => !q.ute).map(q => ({ ...q, f: O.L.find(z => z.id === q.id).f })) : O.L; for (const f of O.fall) { const u = (t - f.t) / 300; if (t && u < 1) B.tegnSmed(x, f.x, f.y + u * 5, 10, O.L.find(z => z.id === f.id)?.f || '#777', { z: 1 - u * .6, alfa: 1 - u * u, ute: true }) }
   for (const q of L) B.tegnSmed(x, q.x, q.y, q.r, q.f, { meg: q.id === 'jeg', ser: q.vx || q.vy ? Math.atan2(q.vy, q.vx) : q.id === 'jeg' && O.s ? O.s.a : Math.PI / 2 }); const j = O.s && L.find(q => q.id === 'jeg'); if (j) B.tegnPil(x, j.x, j.y, j.r, O.s.a, O.s.l, '#F9A800', { spok: true, w: 3.4 });
 }
-function forsidetekst() { const p = jeg(), n = Object.keys(S.pl).length, h = `<h1>Du er med, ${esc(p.n)}</h1><p class="mute">${sjef() ? `Du styrer. ${n} med så langt, kode ${R}.` : `${n} med så langt. ${esc(S.pl[S.master]?.n || 'Den som styrer')} starter.`}</p>`, e = $('#lt'); if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h } }
+function forsidetekst() { const p = jeg(), n = Object.keys(S.pl).length, h = `<h1>Du er med, ${esc(p.n)}</h1>${Inngang.byttknapp}<p class="mute">${sjef() ? `Du styrer. ${n} med så langt, kode ${R}.` : `${n} med så langt. ${esc(S.pl[S.master]?.n || 'Den som styrer')} starter.`}</p>`, e = $('#lt'); if (e.dataset.h !== h) { e.innerHTML = h; e.dataset.h = h } }
 
 /* ---- Siktet ---- */
 let C, X, px, plt; const T1 = B.Trekk(), T2 = B.Trekk(); // T1 = i spillet, T2 = øvingsplata
@@ -224,6 +224,7 @@ const vis = Inngang.vis; M.addEventListener('focusin', vis);
 const hoyde = () => { const v = visualViewport; if (v && v.scale < 1.05) { $('#a').style.setProperty('--h', Math.round(v.height) + 'px'); $('#a').style.top = Math.round(v.offsetTop) + 'px'; maal() } };
 visualViewport?.addEventListener('resize', () => { hoyde(); vis() }); visualViewport?.addEventListener('scroll', hoyde); hoyde();
 addEventListener('hashchange', () => { if (!R) hjem() });
+Inngang.navnebytte({ N, NK, naa: () => R && S && jeg() ? { rom: R, me, pl: S.pl } : null, beskjed });
 if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillet er ikke satt opp.</p></div>';
 else Inngang.start(N, RK, les(NK, ''), hjem, blimed);
 </script></body></html>

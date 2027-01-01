@@ -87,13 +87,13 @@ const mitt = (v, kl = '') => S.inn === 'rute' ? `<div class="lysm">${IQ.lysrute(
 const NIVN = ['', 'Lett', 'Middels', 'Vanskelig'], hvorfor = (p, a) => { const [opp, ned] = S.vd, f = a === 1 ? p.p - opp : 0; return !p.p && p.v < 0 ? 'IQ-en står når oppgaven blir vist før tiden er ute, eller når du var borte.' : `${NIVN[S.l]} oppgave: rett gir ${opp}, og feil trekker ${ned}.${a > 0 && a < 1 ? ' Nesten riktig havner imellom.' : f > 0 ? ` Farten ga ${f} ekstra.` : ''}` };
 function tegn() {
   if (!S || !jeg()) return; const p = jeg(), ny = S.ph + S.k + (S.kort || '') + pane; if (pane === 'rett' && side === 'rett' + rq) return; const rull = side === ny ? M.scrollTop : 0;
-  $('#hv').textContent = (S.ph === 'reveal' || (S.ph === 'ask' && S.i) ? `IQ ${p.tot} · ` : '') + p.n;
+  $('#hv').textContent = (S.ph === 'reveal' || (S.ph === 'ask' && S.i) ? `IQ ${p.tot}` : ''); Inngang.navnet(p.n);
   topp();
   if (pane === 'innst') return innstillinger(M.dataset.p === 'innst' ? M.scrollTop : 0); if (pane === 'bytt') return spillvalg(); if (pane === 'styr') return overlat(); M.dataset.p = pane;
   if (pane === 'rett') return retting(); if (pane === 'meny') { side = ny; return meny(rull) }
   if (S.ph === 'ask') { if (side !== ny || M.dataset.d !== dkey()) sporsmal(); side = ny; return }
   side = ny;
-  if (S.ph === 'lobby') M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1><p>${sjef() ? 'Du styrer spillet. Start når alle er med.' : `Vent til ${esc(S.pl[S.master]?.n || 'den som styrer')} starter.`}</p><p class="mute">${Object.keys(S.pl).length} med så langt. Kode ${R}.</p>${sjef() ? '' : `<h2>Slik spiller dere</h2>${MENY.regler(iqregler(valgene()))}<h2>Slik regnes IQ-en</h2><p class="mute">${iqpoeng(valgene())}</p>`}</div>${sjef() ? `<div class="innst">${Bytt.rad()}${iqvalg(valgene())}${styrRad()}${MENY.lenke('Spillere og lyd', '', 'data-x="innst"')}</div><h2>Slik regnes IQ-en</h2><p class="mute">${iqpoeng(valgene())}</p>${loggTv(S.lg)}` : ''}<div class="nede">${sjef() ? `<button class="go" data-k="start">Start spillet</button>` : ''}${MENY.forlatKnapp}</div>`;
+  if (S.ph === 'lobby') M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1>${Inngang.byttknapp}<p>${sjef() ? 'Du styrer spillet. Start når alle er med.' : `Vent til ${esc(S.pl[S.master]?.n || 'den som styrer')} starter.`}</p><p class="mute">${Object.keys(S.pl).length} med så langt. Kode ${R}.</p>${sjef() ? '' : `<h2>Slik spiller dere</h2>${MENY.regler(iqregler(valgene()))}<h2>Slik regnes IQ-en</h2><p class="mute">${iqpoeng(valgene())}</p>`}</div>${sjef() ? `<div class="innst">${Bytt.rad()}${iqvalg(valgene())}${styrRad()}${MENY.lenke('Spillere og lyd', '', 'data-x="innst"')}</div><h2>Slik regnes IQ-en</h2><p class="mute">${iqpoeng(valgene())}</p>${loggTv(S.lg)}` : ''}<div class="nede">${sjef() ? `<button class="go" data-k="start">Start spillet</button>` : ''}${MENY.forlatKnapp}</div>`;
   else if (S.ph === 'reveal') { const a = andel(p.v), del = a > 0 && a < 1;
     M.innerHTML = `<div class="midt"><p class="res${S.x ? '' : a === 1 ? ' ja' : del || p.v < 0 ? '' : ' nei'}">${S.x ? 'Oppgaven er strøket' : a === 1 ? 'Riktig!' : p.v < 0 ? 'Ikke noe svar' : del ? 'Nesten' : 'Feil'}</p>${del && !S.x ? `<p>${Math.round(a * S.m)} av ${S.m} ${S.inn === 'rute' ? 'plater riktige' : 'tall på rett plass'}</p>` : ''}${S.x ? '' : `<p class="end ${p.p < 0 ? 'ned' : p.p ? 'opp' : ''}">${pluss(p.p)}</p>`}<p class="mute">IQ ${p.tot}, ${plass()}${p.nr && a === 1 ? `. Du brukte ${sekunder(p.ms)}` : ''}</p>${S.x ? '' : `<p class="mute">${hvorfor(p, a)}</p>`}
 <p class="q" style="font-size:17px;margin-top:20px">${esc(S.q)}</p>${S.inn === 'rute' && p.v >= 0 && a < 1 ? `<div class="mini"><div><p class="mute">Riktig</p>${mitt(S.a)}</div><div><p class="mute">Ditt svar</p>${mitt(p.v)}</div></div>` : `${mitt(S.a, ' rik')}${a < 1 && p.v >= 0 ? `<p class="mute" style="margin-top:14px">Du svarte</p>${mitt(p.v)}` : ''}`}${S.e ? `<p class="mute" style="margin-top:14px">${esc(S.e)}</p>` : ''}</div>${styr(S.i + 1 < S.n ? 'Neste oppgave' : 'Se resultatet')}` }
@@ -200,6 +200,7 @@ const hoyde = () => { const v = visualViewport; if (v && v.scale < 1.05) { $('#a
 visualViewport?.addEventListener('resize', () => { hoyde(); vis() }); visualViewport?.addEventListener('scroll', hoyde); hoyde();
 addEventListener('hashchange', () => { if (!R) hjem() });
 const castKnapp = () => {}; // kommer når Google har åpnet Cast-kontoen
+Inngang.navnebytte({ N, NK, naa: () => R && S && jeg() ? { rom: R, me, pl: S.pl } : null, beskjed });
 if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillet er ikke satt opp.</p></div>';
 else Inngang.start(N, RK, les(NK, ''), hjem, blimed);
 </script></body></html>
