@@ -15,9 +15,11 @@ const mittBilde = () => bildeOk(les('forge.konto', null)?.b), visBilde = () => l
 const bildeAv = p => p.f ? `<img src="${esc(p.f)}" alt="" referrerpolicy="no-referrer" decoding="sync" onerror="this.remove()">` : '';
 const SV = { '.sv': 'timestamp' };
 /* Reglene for runden i korte ord, til forsiden på TV-en og mobilene */
-const regler = (o, av, k) => [['Spørsmål', o.n], ['Tid', o.t ? o.t + ' sekunder' : 'Ingen grense'], ['Nivå', NIVAA.find(x => x[0] === o.lvl)[1]], ['Kategorier', av.length === k ? 'Ingen valgt' : av.length ? `${k - av.length} av ${k}` : 'Alle'], ...(o.bull ? [['Helt riktig', '10 poeng mindre']] : []), ...(o.fart ? [['Tempo teller', '+1 for hver før deg']] : []), ...(o.hel ? [['Årstall', 'Teller hele veien']] : [])];
+/* Forge0-1000 er de samme sidene med TUSEN satt (tools/forge1000/bygg.py). TI er hvor mye større alt er */
+const TI = window.TUSEN ? 10 : 1, MAKSTALL = 100 * TI;
+const regler = (o, av, k) => [['Spørsmål', o.n], ['Tid', o.t ? o.t + ' sekunder' : 'Ingen grense'], ['Nivå', NIVAA.find(x => x[0] === o.lvl)[1]], ['Kategorier', av.length === k ? 'Ingen valgt' : av.length ? `${k - av.length} av ${k}` : 'Alle'], ...(o.bull ? [['Helt riktig', `${10 * TI} poeng mindre`]] : []), ...(o.fart ? [['Tempo teller', `+${TI} for hver før deg`]] : []), ...(o.hel ? [['Årstall', 'Teller hele veien']] : [])];
 /* Forge0-100 på én linje, for den som aldri har spilt før */
-const IDE = 'Alle svar er tall fra 0 til 100. Bommer du med 7, får du 7 poeng. Lavest sum vinner.';
+const IDE = `Alle svar er tall fra 0 til ${MAKSTALL}. Bommer du med ${7 * TI}, får du ${7 * TI} poeng. Lavest sum vinner.`;
 /* Varsel når det er lite igjen av ubrukte spørsmål. ny = antall ubrukte med valgene som er gjort, n = spørsmål i runden */
 const fåNye = (ny, n) => ny == null || ny >= 3 * n ? '' : ny ? `Bare ${ny} ${ny === 1 ? 'nytt' : 'nye'} spørsmål igjen med disse valgene.` : 'Alle spørsmål med disse valgene er brukt. De som er lengst siden, kommer igjen.';
 /* Spørsmålet uten svarhjelpen, til bruk når fasiten er vist */

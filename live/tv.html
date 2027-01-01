@@ -31,17 +31,17 @@ dialog{background:var(--panel);color:var(--ink);border:0;border-radius:1.4rem;pa
 .tab .fasit{background:var(--ember);color:#111;font-weight:700}.tab .fasit .sv{color:#111}.tab .fasit::after{content:"";flex:none;width:8.8rem}.stj{display:inline-block;width:1.2em;height:1.2em;vertical-align:-.2em;margin-right:.25em;fill:var(--ember)}.tab .fl0{position:absolute;right:-2.2rem;top:50%;margin-top:-.7rem;width:1.4rem;height:1.4rem;fill:var(--ember);stroke:var(--ember);stroke-width:2;stroke-linejoin:round}.fl0.ned{fill:none}.fl0.lik{fill:var(--mute);stroke:none}.tab .fork{margin:.3rem 0 0;font-size:1.2rem;color:var(--mute)}
 .tab.tett div:not(.hode) .sv{font-size:1.6rem}.tab.tett .rp,.tab.tett.rund b{font-size:1.15rem}.tab.tett .fork{margin:0;font-size:1rem}
 .lob.mange{grid-template-rows:auto auto;align-content:center;gap:1.4rem 3rem!important}.mange .qr{width:24rem;height:24rem}.mange h2{font-size:2.6rem;margin-bottom:.4rem}.mange .kode{font-size:4.6rem;margin:.4rem 0}.lob.mange p{font-size:1.45rem;margin:.3rem 0}.mange>.fl{grid-column:1/3;margin:0;gap:.5rem;justify-content:center}.mange .fl span{font-size:1.3rem;padding-block:.25rem;padding-right:.8rem}.lob .ide{font-size:1.9rem;font-weight:700;margin:1rem 0 0;text-wrap:balance}.lob .lite{color:var(--ember);font-size:1.4rem;margin:.9rem 0 0}
-</style><link rel="stylesheet" href="meny.css"></head><body><div id="a"><header><h1>Forge0-100</h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
+.tusen .tab.rund .sv{width:5.2rem;font-size:2.3rem}.tusen .tab.rund .hode .sv{font-size:1.15rem}.tusen .tab.rund .rp{width:6.4rem}.tusen .tab.rund b{width:4.6rem}.tusen .tab .fasit::after{width:11.5rem}.tusen .tab.rund.tett div:not(.hode) .sv{font-size:1.5rem}.med{grid-template-columns:25rem minmax(0,1fr)!important;gap:3rem!important;align-items:center}.pers{width:100%;max-height:34rem;object-fit:cover;object-position:top;border-radius:1.4rem}.med .q{font-size:3.4rem}.sp .kj{display:flex;align-items:center;justify-content:center;gap:1.2rem;color:var(--ember)}.persl{flex:none;width:6rem;height:6rem;object-fit:cover;object-position:top;border-radius:50%}.sp .pfoto{font-size:1.1rem;color:var(--mute)}</style><link rel="stylesheet" href="meny.css"></head><body><div id="a"><header><h1>Forge0-100</h1><span id="hv"></span><div id="kn" hidden></div><span class="r" id="hh"></span></header><main id="m"></main></div><div class="pau" id="pau" hidden>Pause</div><dialog id="inn" aria-label="Innstillinger"></dialog><div id="nett" role="status" hidden>Mistet nettet. Prøver igjen …</div>
 <script src="config.js"></script><script src="versjon.js"></script><script src="oppdater.js"></script><script src="felles.js"></script><script src="nytt.js"></script><script src="meny.js"></script><script src="logg.js"></script><script src="bytt.js"></script><script src="tilbake.js"></script><script src="brukt.js"></script><script src="smie.js"></script><script src="laater.js"></script><script src="lyd.js"></script><script src="bank.js"></script><script>window.KARTSTR = 1.36 /* større navn på kartene, så de kan leses fra sofaen */</script><script src="figur.js"></script><script src="qr.js"></script><script>
 'use strict';
-const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set(BANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = 'forge.live.spill', TK = 'forge.live.tommel';
+const $ = s => document.querySelector(s), M = $('#m'), KATS = [...new Set(BANK.map(b => b.c))].sort((a, b) => a.localeCompare(b, 'nb')), GK = TI > 1 ? 'forge.tusen.spill' : 'forge.live.spill', TK = 'forge.live.tommel';
 const N = Nett('tv'); let me, P = {}, G, B = Brukt(N, 'forge.live.brukt'), tommel = les(TK, {}), borte = new Set(), dl = 0, dirty = false, forrige = {};
 const L = Lyd('forge.live.lyd'), RO = matchMedia('(prefers-reduced-motion:reduce)').matches, SPENN = 1500; // SPENN: ms nålen bruker på å finne svaret
 const STD = { n: 10, t: 30, lvl: 'mix', off: [], bull: false, fart: false, hel: false };
 const rot = () => 'rooms/' + G.code;
-L.tv(); Bytt.tv('hundre', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
+L.tv(); Bytt.tv(TI > 1 ? 'tusen' : 'hundre', GK); const gem = () => { if (Bytt.ute) return; lagre(GK, { ...G, lagra: Date.now() }); Bytt.husk() };
 /* Loggen skrives når resultatet vises, og på nytt når et svar rettes der. Lavest snitt per spørsmål er best. */
-const LG = Logg('forge.live.logg', { tittel: 'Snitt', tall: s => ({ vis: s.q ? (s.r / s.q).toFixed(1).replace('.', ',').replace('-', '−') : '–', sort: s.q ? -s.r / s.q : -1e9 }) }), LV = LoggTv(LG);
+const LG = Logg(TI > 1 ? 'forge.tusen.logg' : 'forge.live.logg', { tittel: 'Snitt', tall: s => ({ vis: s.q ? (s.r / s.q).toFixed(1).replace('.', ',').replace('-', '−') : '–', sort: s.q ? -s.r / s.q : -1e9 }) }), LV = LoggTv(LG);
 const loggfor = () => LV.for(tavle().map(p => p.sv?.some(v => v != null) ? p : { ...p, g: 0 }), { n: G.qs.length, of: Math.max(G.av || 0, G.qs.length), niv: NIVAA.find(x => x[0] === G.opt.lvl)[1] }, p => ({ r: p.sv.reduce((a, v, i) => a + (v === undefined ? 0 : p.pt[i] ?? 0), 0), q: G.qs.filter((_, i) => p.sv[i] !== undefined).length }));
 
 /* Trekning: samme regler som Forge0-100 på én mobil. har = spørsmål som allerede er med, n = antall til slutt */
@@ -64,7 +64,9 @@ const tomt = () => G.opt.off.length >= KATS.length; let lite = () => tomt() ? 'V
 const aar = q => q.y ? (q.n.match(/\d{3,4}/) || [''])[0] : '';
 const samla = t => t.replace(/\d[\d,.]*(?: [=+−·×:] \d[\d,.]*)+/g, m => m.length < 23 ? m.replace(/ /g, '\u00a0') : m); // regnestykker brytes ikke midt i
 const grunn = q => { const y = +aar(q), d = new Date().getFullYear() - y; return q.e && samla(q.e) || (y ? d > 1 ? `Det er ${d} år siden.` : `Det var i ${d ? 'fjor' : 'år'}.` : q.n || '') };
-const avvik = (v, q) => { const e = Math.abs(v - q.a), d = q.y && !G.opt.hel ? Math.min(e, 100 - e) : e; return d === 0 && G.opt.bull ? -10 : d };
+const avvik = (v, q) => { const e = Math.abs(v - q.a), d = q.y && !G.opt.hel ? Math.min(e, 100 - e) : e; return d === 0 && G.opt.bull ? -10 * TI : d };
+/* Bildet av personen spørsmålet handler om. Det hentes før spørsmålet vises, og uten nett vises spørsmålet uten */
+const PB = {}, hentPB = () => G.qs.slice(G.i, G.i + 4).forEach(x => x.p && (PB[x.p] ||= Object.assign(new Image, { src: `personer/${x.p}.webp` }))), pbilde = (x, k) => x.p && PB[x.p]?.naturalWidth ? `<img class="${k}" src="personer/${x.p}.webp" alt="">` : '';
 const q = () => G.qs[G.i], qk = () => G.r + '-' + G.i + (G.h ? 'h' + G.h : ''); // h teller hopp, så et svar på det gamle spørsmålet ikke gjelder det nye
 const spillere = () => Object.entries(G.pl).filter(([, p]) => !p.vk).map(([u, p]) => ({ u, ...p }));
 const paa = u => P[u] && !P[u].b && N.tid() - P[u].t < 40000; // b = mobilen er lagt bort
@@ -74,25 +76,25 @@ const tavle = () => { const l = spillere().map(p => ({ ...p, tot: total(p) })).s
 function send() { dirty = true; setTimeout(utsending, 20) }
 async function utsending() {
   if (!dirty || send.i) return; dirty = false; send.i = true;
-  const T = tavle(), s = { ph: G.ph, i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', lyd: L.paa, opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), an: true, pause: !!G.pause, ...(LV.apen() ? { lg: true } : {}), ver: VERSJON, ...Vekk.liste(), pl: {}, ...(G.ph === 'ask' ? {} : { ny: nye() }) };
-  for (const p of T) s.pl[p.u] = { n: p.n, c: p.c, d: p.v != null, tot: p.tot, r: p.r, ...(G.ph === 'reveal' || G.ph === 'end' ? { v: p.v ?? -1, p: p.pt[G.i] ?? 0, t: G.opt.fart && p.v != null ? p.o || 0 : 0 } : {}) };
+  const T = tavle(), s = { ...(TI > 1 ? { spill: 'tusen' } : {}), ph: G.ph, i: G.i, n: G.qs.length || G.opt.n, k: qk(), master: G.master || '', lyd: L.paa, opt: { ...G.opt, off: G.opt.off.join('|') }, kat: KATS.join('|'), an: true, pause: !!G.pause, ...(LV.apen() ? { lg: true } : {}), ver: VERSJON, ...Vekk.liste(), pl: {}, ...(G.ph === 'ask' ? {} : { ny: nye() }) };
+  for (const p of T) s.pl[p.u] = { n: p.n, c: p.c, d: p.v != null, tot: p.tot, r: p.r, ...(G.ph === 'reveal' || G.ph === 'end' ? { v: p.v ?? -1, p: p.pt[G.i] ?? 0, t: G.opt.fart && p.v != null ? (p.o || 0) * TI : 0 } : {}) };
   if (G.ph === 'ask' || G.ph === 'reveal') Object.assign(s, { q: q().q, c: q().c, y: q().y });
   if (G.ph === 'ask') { if (G.fri) s.fri = true; else { s.tt = tt(); if (!G.pause) { s.dl = Math.round(dl); s.ute = N.tid() >= dl } } }
   if (G.ph !== 'lobby') { const L = spillere(), m = G.ph === 'ask' ? G.i : G.i + 1; s.tm = tommel[q().q] || 0; s.svart = L.filter(p => p.v != null).length; // historikken brukes når den som styrer, retter et svar
     if (m && (G.pause || G.ph !== 'ask')) s.h = G.qs.slice(0, m).map((x, i) => ({ q: x.q, a: x.a, v: Object.fromEntries(L.filter(p => p.sv?.[i] !== undefined).map(p => ['s' + p.c, p.sv[i] ?? -1])) })) }
-  if (G.ph === 'reveal') Object.assign(s, { a: q().a, big: String(aar(q()) || q().a), e: grunn(q()) });
+  if (G.ph === 'reveal') Object.assign(s, { a: q().a, big: String(aar(q()) || q().a), e: [q().k, grunn(q())].filter(Boolean).join(' ') });
   try { await N.put(rot() + '/s', s) } catch (e) { dirty = true; if (e.nei) nyttRom() } finally { send.i = false; setTimeout(utsending, 60) }
 }
 
-function sporr() { G.ph = 'ask'; G.pause = 0; for (const p of Object.values(G.pl)) { p.v = null; p.o = 0 } G.fri = !G.opt.t; G.tt = G.opt.t; dl = G.fri ? Infinity : N.tid() + G.opt.t * 1000 + 800; B.merk(q().q); vis(); send(); gem() }
+function sporr() { G.ph = 'ask'; G.pause = 0; for (const p of Object.values(G.pl)) { p.v = null; p.o = 0 } G.fri = !G.opt.t; G.tt = G.opt.t; dl = G.fri ? Infinity : N.tid() + G.opt.t * 1000 + 800; B.merk(q().q); hentPB(); vis(); send(); gem() }
 function avslor() {
   if (G.ph !== 'ask') return; forrige = !G.i ? {} : Object.fromEntries(tavle().map(p => [p.u, p.r]));
-  for (const p of Object.values(G.pl)) { (p.sv ||= [])[G.i] = p.v ?? null; (p.od ||= [])[G.i] = G.opt.fart ? p.o || 0 : 0 }
+  for (const p of Object.values(G.pl)) { (p.sv ||= [])[G.i] = p.v ?? null; (p.od ||= [])[G.i] = G.opt.fart ? (p.o || 0) * TI : 0 }
   poeng(G.i); G.pause = 0; G.ph = 'reveal'; vis(); send(); gem(); if (RO) L.fx('slag');
 }
 /* Avstand til fasiten, og med tempo +0 til første, +1 til neste og så videre. Uten svar: som det dårligste svaret, men minst 20. */
 function poeng(i) {
-  const x = G.qs[i], L = Object.values(G.pl).filter(p => p.sv?.[i] !== undefined), s = L.filter(p => p.sv[i] !== null), d = s.map(p => avvik(p.sv[i], x)), verst = d.length ? Math.max(...d, 0) + Math.max(0, ...s.map(p => p.od[i] + 1)) * (s.some(p => p.od[i]) ? 1 : 0) : 50, uten = Math.max(verst, 20); // treffer alle andre blink, skal det likevel ikke lønne seg å la være å svare
+  const x = G.qs[i], L = Object.values(G.pl).filter(p => p.sv?.[i] !== undefined), s = L.filter(p => p.sv[i] !== null), d = s.map(p => avvik(p.sv[i], x)), verst = d.length ? Math.max(...d, 0) + Math.max(0, ...s.map(p => p.od[i] + TI)) * (s.some(p => p.od[i]) ? 1 : 0) : 50 * TI, uten = Math.max(verst, 20 * TI); // treffer alle andre blink, skal det likevel ikke lønne seg å la være å svare
   L.forEach(p => p.pt[i] = p.sv[i] === null ? uten : avvik(p.sv[i], x) + p.od[i]);
 }
 /* Hopper over spørsmålet: et nytt kommer i stedet, og ingen får poeng */
@@ -100,7 +102,7 @@ function hopp() { if (G.ph !== 'ask') return; const r = G.qs.filter((_, i) => i 
 /* Den som styrer, retter svar i et spørsmål som er vist: s = [[fargenummer, svar eller null], …] */
 function rett(v) {
   let o; try { o = JSON.parse(v) } catch (e) { return } const m = G.ph === 'ask' ? G.i : G.ph === 'lobby' ? 0 : G.i + 1; if (!Number.isInteger(o?.i) || o.i < 0 || o.i >= m || !Array.isArray(o.s)) return;
-  for (const [c, n] of o.s) { const p = Object.values(G.pl).find(p => p.c === c); if (p?.sv?.[o.i] === undefined || !(n === null || Number.isInteger(n) && n >= 0 && n <= 100)) continue; p.sv[o.i] = n; if (o.i === G.i && G.ph !== 'ask') p.v = n }
+  for (const [c, n] of o.s) { const p = Object.values(G.pl).find(p => p.c === c); if (p?.sv?.[o.i] === undefined || !(n === null || Number.isInteger(n) && n >= 0 && n <= MAKSTALL)) continue; p.sv[o.i] = n; if (o.i === G.i && G.ph !== 'ask') p.v = n }
   poeng(o.i); send(); gem(); if (G.ph !== 'ask') vis();
 }
 async function start() { if (start.i) return; start.i = true; await B.hent(1500); start.i = false; if (G.ph !== 'lobby' && G.ph !== 'end') return; LV.vis(false); const qs = trekk(); Vekk.glem(); if (!qs.length || !spillere().length) return; Object.assign(G, { qs, av: 0, i: 0, r: Date.now().toString(36), h: 0 }); for (const p of Object.values(G.pl)) { p.pt = []; p.sv = []; p.od = []; p.start = 0 } forrige = {}; sporr() }
@@ -144,7 +146,7 @@ function innkomst(d) {
     innlogga(p, x);
     if ((p.f || '') !== bildeOk(x.f)) { p.f = bildeOk(x.f); ny = true }
     if (x.c?.k === 'angre' && x.c.id > p.cid) { p.cid = x.c.id; if (G.ph === 'ask' && x.c.v === qk() && p.v != null) { p.v = null; p.o = 0; ny = true } } // spilleren tar svaret sitt tilbake
-    if (G.ph === 'ask' && !G.pause && (p.v == null || p.v !== x.a?.v) && x.a?.k === qk() && Number.isInteger(x.a.v) && x.a.v >= 0 && x.a.v <= 100) { p.o = Object.values(G.pl).filter(z => z.v != null).length; p.v = x.a.v; ny = true; L.fx('trykk') }
+    const av = Math.round(x.a?.v * TI); if (G.ph === 'ask' && !G.pause && (p.v == null || p.v !== av) && x.a?.k === qk() && Math.abs(av - x.a.v * TI) < .01 && av >= 0 && av <= MAKSTALL) { p.o = Object.values(G.pl).filter(z => z.v != null).length; p.v = av; ny = true; L.fx('trykk') }
   }
   if (G.ph === 'lobby') for (const u in G.pl) if (!P[u]) { delete G.pl[u]; ny = true }
   if (Vekk.rydd()) ny = true;
@@ -156,9 +158,9 @@ function innkomst(d) {
 function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
 
 const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
-const pos = (v, r) => { const t = Math.PI * (1 - v / 100); return [200 + r * Math.cos(t), 200 - r * Math.sin(t)] };
+const pos = (v, r) => { const t = Math.PI * (1 - v / MAKSTALL); return [200 + r * Math.cos(t), 200 - r * Math.sin(t)] };
 function skive() {
-  let t = ''; for (let v = 0; v <= 100; v += 2) { const [a, b] = pos(v, 174), [c, d] = pos(v, v % 10 ? 166 : 156); t += `<path d="M${a} ${b}L${c} ${d}" stroke="#F5F5F2" stroke-width="${v % 10 ? 1.5 : 4}"/>`; if (v % 10 === 0) { const [x, y] = pos(v, 139); t += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="16" font-weight="700" fill="#F5F5F2">${v}</text>` } }
+  let t = ''; for (let v = 0; v <= 100; v += 2) { const [a, b] = pos(v * TI, 174), [c, d] = pos(v * TI, v % 10 ? 166 : 156); t += `<path d="M${a} ${b}L${c} ${d}" stroke="#F5F5F2" stroke-width="${v % 10 ? 1.5 : 4}"/>`; if (v % 10 === 0) { const [x, y] = pos(v * TI, TI > 1 ? 136 : 139); t += `<text x="${x}" y="${y + 5}" text-anchor="middle" font-size="${TI > 1 ? 14 : 16}" font-weight="700" fill="#F5F5F2">${v * TI}</text>` } }
   const put = [], mk = spillere().filter(p => p.v != null).map(p => { let x, y, r = 114; do { [x, y] = pos(p.v, r); r -= 21 } while (r > 28 && put.some(([a, b]) => Math.hypot(a - x, b - y) < 21)); put.push([x, y]); return `<circle cx="${x}" cy="${y}" r="10" fill="${COL[p.c % COL.length]}" stroke="#fff" stroke-width="2"/><text x="${x}" y="${y + 4}" text-anchor="middle" font-size="11" font-weight="700" fill="#fff">${esc([...p.n][0] || '')}</text>` }).join('');
   return `<svg class="dial" viewBox="0 0 400 222" role="img" aria-label="Skiven viser ${q().a}"><path d="M6 206a194 194 0 0 1 388 0v14H6z" fill="#3a3a3a"/><path d="M18 206a182 182 0 0 1 364 0z" fill="#161616"/>${t}<g id="nal"><path d="M200 191L48 200 200 209z" fill="#F9A800"/></g>${mk}<circle cx="200" cy="200" r="20" fill="#3a3a3a"/><circle cx="200" cy="200" r="7" fill="#F9A800"/></svg>`;
 }
@@ -169,7 +171,7 @@ const rams = l => l.map(p => esc(p.n)).join(', ').replace(/, ([^,]*)$/, ' og $1'
 const bonus = p => G.opt.bull && p.v === q().a;
 /* Hvem som var nærmest på dette spørsmålet, så det er lett å se også når mange er med */
 const naer = () => { const l = spillere().filter(p => p.v != null), m = Math.min(...l.map(p => avvik(p.v, q()))), n = l.filter(p => avvik(p.v, q()) === m); return l.length > 1 && n.length < l.length ? `<p>Nærmest: <strong>${n.length > 3 ? n.length + ' spillere' : rams(n)}</strong></p>` : '' };
-function liste(T, runde) { return `<div class="tab${T.length > 9 ? ' tett' : T.length > 6 ? ' mid' : ''}${runde ? ' rund' : ''}">${runde ? naer() + `<div class="hode"><span class="nm"></span><span class="sv">Svar</span><span class="rp">Poeng</span><b>Totalt</b></div><div class="fasit"><span class="nm">Riktig svar</span><span class="sv">${q().a}</span></div>` : ''}${T.slice(0, 18).map(p => { const f = runde && forrige[p.u] ? forrige[p.u] - p.r : null, x = p.pt[G.i] ?? 0; return `<div data-u="${p.u}" class="n${p.r}"><span class="nr">${p.r}</span>${boks(p)}<span class="nm">${esc(p.n)}</span>${runde ? `<span class="sv">${p.v ?? '–'}</span><span class="rp">${bonus(p) ? STJ : ''}${x < 0 ? '' : '+'}${fmt(x)}</span>` : ''}<b>${fmt(p.tot)}</b>${f == null ? '' : flyttet(f)}</div>` }).join('')}${T.length > 18 ? `<p class="fork">og ${T.length - 18} til</p>` : ''}${runde && T.some(bonus) ? `<p class="fork">${STJ}Helt riktig svar gir −10 poeng</p>` : ''}</div>` }
+function liste(T, runde) { return `<div class="tab${T.length > 9 ? ' tett' : T.length > 6 ? ' mid' : ''}${runde ? ' rund' : ''}">${runde ? naer() + `<div class="hode"><span class="nm"></span><span class="sv">Svar</span><span class="rp">Poeng</span><b>Totalt</b></div><div class="fasit"><span class="nm">Riktig svar</span><span class="sv">${q().a}</span></div>` : ''}${T.slice(0, 18).map(p => { const f = runde && forrige[p.u] ? forrige[p.u] - p.r : null, x = p.pt[G.i] ?? 0; return `<div data-u="${p.u}" class="n${p.r}"><span class="nr">${p.r}</span>${boks(p)}<span class="nm">${esc(p.n)}</span>${runde ? `<span class="sv">${p.v ?? '–'}</span><span class="rp">${bonus(p) ? STJ : ''}${x < 0 ? '' : '+'}${fmt(x)}</span>` : ''}<b>${fmt(p.tot)}</b>${f == null ? '' : flyttet(f)}</div>` }).join('')}${T.length > 18 ? `<p class="fork">og ${T.length - 18} til</p>` : ''}${runde && T.some(bonus) ? `<p class="fork">${STJ}Helt riktig svar gir −${10 * TI} poeng</p>` : ''}</div>` }
 /* Høydepunkter fra runden, til sluttskjermen */
 function best() {
   const L = spillere(), r = L.map(p => ({ n: p.n, naer: 0, midt: 0 })); if (L.length < 2) return '';
@@ -189,7 +191,7 @@ function knapper() {
 let ro; function rort() { const k = $('#kn'); k.classList.remove('gjemt'); clearTimeout(ro); ro = setTimeout(() => { if (G && (G.ph === 'ask' || G.ph === 'reveal') && !k.contains(document.activeElement)) k.classList.add('gjemt') }, 4000) }
 function panel() {
   const o = G.opt, d = $('#inn'), fok = document.activeElement?.dataset?.o, rull = d.scrollTop, spill = G.ph === 'ask' || G.ph === 'reveal';
-  d.innerHTML = `<h2>Innstillinger</h2>${MENY.handlinger([Bytt.tvHandling, spill && MENY.avsluttKnapp])}${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', [5, 10, 15, 20], o.n)}${MENY.seg('Sekunder', 't', [15, 30, 45, 60, [0, 'Av']], o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.bryter('Bonus for helt riktig', '10 poeng mindre når du treffer blink', o.bull, 'data-o="bull:"')}${MENY.bryter('Tempo teller', 'Ett poeng mer for hver som svarte før deg', o.fart, 'data-o="fart:"')}${MENY.bryter('Årstall teller hele veien', '97 mot 1 blir 96 feil, ikke 4', o.hel, 'data-o="hel:"')}${MENY.kategorier(KATS, o.off, true)}${MENY.spillere(spillere().map(p => ({ u: p.u, n: p.n, farge: COL[p.c % COL.length] })), G.master)}${MENY.ferdig}`;
+  d.innerHTML = `<h2>Innstillinger</h2>${MENY.handlinger([Bytt.tvHandling, spill && MENY.avsluttKnapp])}${spill ? 'Gjelder fra neste spørsmål.' : ''}${MENY.seg('Spørsmål', 'n', [5, 10, 15, 20], o.n)}${MENY.seg('Sekunder', 't', [15, 30, 45, 60, [0, 'Av']], o.t)}${MENY.seg('Nivå', 'lvl', NIVAA, o.lvl)}${MENY.bryter('Bonus for helt riktig', `${10 * TI} poeng mindre når du treffer blink`, o.bull, 'data-o="bull:"')}${MENY.bryter('Tempo teller', `${TI > 1 ? 'Ti' : 'Ett'} poeng mer for hver som svarte før deg`, o.fart, 'data-o="fart:"')}${TI > 1 ? '' : MENY.bryter('Årstall teller hele veien', '97 mot 1 blir 96 feil, ikke 4', o.hel, 'data-o="hel:"')}${MENY.kategorier(KATS, o.off, true)}${MENY.spillere(spillere().map(p => ({ u: p.u, n: p.n, farge: COL[p.c % COL.length] })), G.master)}${MENY.ferdig}`;
   d.scrollTop = rull; if (fok) d.querySelector(`[data-o="${CSS.escape(fok)}"]`)?.focus();
 }
 addEventListener('pointermove', rort); addEventListener('focusin', rort); document.addEventListener('fullscreenchange', () => G && knapper());
@@ -203,8 +205,8 @@ let varKlar = false; const lydtips = () => { const t = $('#lydtips'); if (t) t.h
 let soker; function spenn(y) {
   const e = M.querySelector('.fas'), n = $('#nal'), a = q().a, t0 = performance.now(), jeg = soker = {}, skriv = v => { if (y) e.lastChild.data = String(v).padStart(2, '0'); else e.textContent = v }; let ti = 0;
   M.classList.add('vent'); skriv(0); n.style.transition = 'none';
-  const slutt = () => { if (soker !== jeg || !M.contains(e)) return; soker = null; skriv(a); n.style.transform = `rotate(${a * 1.8}deg)`; M.classList.remove('vent'); L.fx('slag'); if (spillere().some(p => p.v === a)) setTimeout(() => L.fx('rett'), 350) };
-  const steg = () => { const t = (performance.now() - t0) / SPENN; if (soker !== jeg || t >= 1 || !M.contains(e)) return; const v = a * (1 - (1 - t) ** 3); skriv(Math.round(v)); n.style.transform = `rotate(${v * 1.8}deg)`; if (Math.floor(v / 10) > ti) { ti = Math.floor(v / 10); L.fx('trykk') } requestAnimationFrame(steg) };
+  const slutt = () => { if (soker !== jeg || !M.contains(e)) return; soker = null; skriv(a); n.style.transform = `rotate(${a / MAKSTALL * 180}deg)`; M.classList.remove('vent'); L.fx('slag'); if (spillere().some(p => p.v === a)) setTimeout(() => L.fx('rett'), 350) };
+  const steg = () => { const t = (performance.now() - t0) / SPENN; if (soker !== jeg || t >= 1 || !M.contains(e)) return; const v = a * (1 - (1 - t) ** 3); skriv(Math.round(v)); n.style.transform = `rotate(${v / MAKSTALL * 180}deg)`; if (Math.floor(v / 10 / TI) > ti) { ti = Math.floor(v / 10 / TI); L.fx('trykk') } requestAnimationFrame(steg) };
   requestAnimationFrame(steg); setTimeout(slutt, SPENN);
 }
 $('#inn').onclick = e => {
@@ -212,7 +214,7 @@ $('#inn').onclick = e => {
   if (x.gi) { kommando('gi', x.gi); panel() } else if (x.kast) { if (sikker('Sikker?')) kommando('kast', x.kast) } else if ('slutt' in x) { MENY.avsluttTv() }
   else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (k === 'bull' || k === 'fart' || k === 'hel') o[k] = !o[k]; else o.off = v === '*' ? [] : v === '-' ? [...KATS] : o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
 };
-const LENKE = () => new URL('./#' + G.code, location.href).href;
+const LENKE = () => new URL((TI > 1 ? 'tusen.html#' : './#') + G.code, location.href).href, ADR = () => new URL('./', location.href).href; // koden virker fra den korte adressen også
 function hode() { $('#hv').textContent = G.ph === 'ask' || G.ph === 'reveal' ? `Spørsmål ${G.i + 1} av ${G.qs.length}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
 function vis() { knapper(); musikk();
   const flytt = Object.fromEntries([...document.querySelectorAll('.tab [data-u]')].map(e => [e.dataset.u, e.getBoundingClientRect().top]));
@@ -220,13 +222,13 @@ function vis() { knapper(); musikk();
   const T = tavle();
   if (G.ph === 'lobby') {
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master]; const mange = spillere().length + (regler(G.opt, G.opt.off, KATS.length).length > 4 ? 3 : 0) + (lite() ? 4 : 0) > 6, fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`; M.className = 'lob' + (mange ? ' mange' : ''); // mange spillere får en egen rad under koden
-    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(LENKE().replace(/^https?:\/\//, '').replace(/#.*/, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
+    M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(ADR().replace(/^https?:\/\//, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
 <p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><p class="ide">${IDE}</p>${PC ? '<p class="lite" id="lydtips" hidden>Klikk hvor som helst her for å få lyd.</p>' : ''}${MENY.regler(regler(G.opt, G.opt.off, KATS.length))}${lite() ? `<p class="lite">${lite()}</p>` : ''}${mange ? '</div>' + fl : fl + '</div>'}`; const lt = $('#lydtips'); if (lt) lt.hidden = false; passe(M); lydtips(); // plass til lydtipset også når det kommer etterpå
   } else if (G.ph === 'ask') {
-    M.className = ''; M.innerHTML = `<div class="sp"><div class="kat">${esc(q().c)}</div><div class="q${q().q.length > 85 ? ' l' : ''}">${esc(q().q)}</div>${G.fri ? '' : '<div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div>'}<div class="fl svar" id="sv" style="justify-content:center"></div></div>`; klokke(); svart();
+    const pb = pbilde(q(), 'pers'); M.className = pb ? 'med' : ''; M.innerHTML = `${pb}<div class="sp"><div class="kat">${esc(q().c)}</div><div class="q${q().q.length > 85 ? ' l' : ''}">${esc(q().q)}</div>${G.fri ? '' : '<div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div>'}<div class="fl svar" id="sv" style="justify-content:center"></div></div>`; klokke(); svart();
   } else if (G.ph === 'reveal') {
-    const y = aar(q()), f = figur(q(), G.qs.map(x => x.q), G.qs.slice(0, G.i + 1).map(x => x.q)), e = grunn(q()), sam = M.dataset.k === qk() + 'r', mal = `${skive()}<div class="fas${y ? ' aa' : ''}">${y ? `<i>${y.slice(0, -2)}</i>${y.slice(-2)}` : q().a}</div>`; M.className = 'to'; M.innerHTML = `<div class="sp"><p class="q2">${esc(kortQ(q().q))}</p>${f ? `<div class="dk"><div>${mal}</div><div class="fig">${f}</div></div>` : mal}${e ? `<p class="e">${esc(e)}</p>` : ''}</div>${liste(T, true)}`;
-    M.querySelectorAll('.sp').forEach(passe); if (sam || RO) $('#nal').style.transform = `rotate(${q().a * 1.8}deg)`; else spenn(y); M.dataset.k = qk() + 'r';
+    const y = aar(q()), f = figur(q(), G.qs.map(x => x.q), G.qs.slice(0, G.i + 1).map(x => x.q)), e = grunn(q()), sam = M.dataset.k === qk() + 'r', mal = `${skive()}<div class="fas${y ? ' aa' : ''}">${y ? `<i>${y.slice(0, -2)}</i>${y.slice(-2)}` : q().a}</div>`; M.className = 'to'; M.innerHTML = `<div class="sp"><p class="q2">${esc(kortQ(q().q))}</p>${f ? `<div class="dk"><div>${mal}</div><div class="fig">${f}</div></div>` : mal}${q().k ? `<div class="e kj">${pbilde(q(), 'persl')}<strong>${esc(q().k)}</strong></div>` : ''}${e ? `<p class="e">${esc(e)}</p>` : ''}${q().p && PFOTO[q().p] ? `<p class="e pfoto">Bilde: ${esc(PFOTO[q().p])}</p>` : ''}</div>${liste(T, true)}`;
+    M.querySelectorAll('.sp').forEach(passe); if (sam || RO) $('#nal').style.transform = `rotate(${q().a / MAKSTALL * 180}deg)`; else spenn(y); M.dataset.k = qk() + 'r';
   } else {
     const sis = T.length > 3 && T[T.length - 1].r > 3 ? T[T.length - 1] : null, v = T.filter(p => p.r === 1); M.className = 'slutt';
     M.innerHTML = `<div class="pw"><h2>${T.length > 1 ? rams(v.slice(0, 3)) + ' vant' : 'Resultat'}</h2><div class="pall">${[1, 0, 2].map(i => T[i]).filter(Boolean).map(p => `<div class="p${Math.min(3, p.r)}">${boks(p)}<b>${esc(p.n)}</b><span>${fmt(p.tot)} p</span><div>${p.r}.</div></div>`).join('')}</div>${sis ? `<div class="finf"><strong>Finfin ${sis.r}. plass</strong>${esc(sis.n)}, ${fmt(sis.tot)} p</div>` : ''}</div><div class="hs">${liste(T, false)}${T.length < 10 ? best() : ''}</div>`;

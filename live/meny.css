@@ -41,7 +41,7 @@ button.hkn.av{background:#4a1f1b;color:#ffc2b8}button.hkn.pri{background:var(--e
 button.hkn.bred{flex-direction:row;gap:.5em;width:100%;min-height:48px;font-size:16px}
 /* Reglene som gjelder (MENY.regler), og forklaringene i «Slik spiller dere»: lister med tynne streker, ingen bokser */
 .rgl{margin:1em 0 0;text-align:left;border-top:1px solid #3a3a38}.rgl>div{display:flex;align-items:baseline;justify-content:space-between;gap:1em;padding:.5em 0;border-bottom:1px solid #3a3a38;line-height:1.3}.rgl dt{color:var(--mute)}.rgl dd{margin:0;font-weight:700;text-align:right}div.rgl>div{display:block;padding:.75em 0}div.rgl b{color:var(--ember)}
-.lob .rgl{font-size:1.4rem;max-width:30rem}.lob .rgl>div{padding:.32em 0}.lob .rgl.mange,.lob.mange .rgl{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4rem;max-width:none}.lob.mange .rgl{font-size:1.3rem;margin-top:.6rem}
+.lob .rgl{font-size:1.4rem;max-width:30rem}.lob .rgl>div{padding:.32em 0}.lob .rgl.mange,.lob.mange .rgl{display:grid;grid-template-columns:1fr 1fr;column-gap:2.4rem;max-width:none}.lob.mange .rgl{font-size:1.3rem;margin-top:.6rem}.lob.mange .rgl>div{padding:.16em 0}
 /* TV: i innstillingene ligger ikonet ved siden av teksten, og under Pause står handlingene midt på skjermen */
 #inn .hdl{grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));margin:1rem 0}#inn .hkn{flex-direction:row;gap:.6em;min-height:max(3.2rem,44px);font-size:1.3rem}
 #pau:has(.hdl){place-content:center;gap:2.2rem;top:5.4rem;pointer-events:auto}#pau .hdl{display:flex;flex-wrap:wrap;justify-content:center;gap:1rem;margin:0 1rem}#pau .hkn{width:10rem;min-height:6.6rem;font-size:1.35rem;gap:.6rem}

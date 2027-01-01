@@ -57,6 +57,10 @@ Kategorien Verden ble 26.12.2026 delt i Geografi og Allmennkunnskap (Bjørns øn
 
 Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og `niva.txt` overstyrer enkeltspørsmål. Trekningen i `index.html` (`draw1`) gir hvert spørsmål en vekt = nivå × tommel opp/ned × variasjon.
 
+### Personene: kjent for og bilde
+
+På spørsmål om hvor gammel noen ble eller var, og når noen ble født eller døde, står det sammen med svaret hva personen er kjent for (Bjørns ønske 01.01.2027). Tekstene ligger i `kjentfor.txt`, og byggingen stopper hvis en person i kategorien Kjente personer mangler. TV-en kan også vise et bilde av personen sammen med spørsmålet: legg bildet i `live/personer/<fil>.webp` og linja `navn|fil|fotograf|lisens|adresse` i `personbilder.txt`. Bare bilder som kan brukes i noe som selges, og fotografen vises sammen med svaret. Uten bilde vises spørsmålet som før.
+
 ### Begrunnelsen bak «i»-knappen
 
 Hvert spørsmål har en kort begrunnelse, og mange har en figur. `tools/forge100/forklar.py` lager dem når `bygg.py` kjøres: utregning, naboland, landkoder, breddegrader, atomnumre, alder og prosenter regnes ut. Resten står i `forklaring.txt` (`spørsmål|begrunnelse`), og byggingen stopper hvis et spørsmål mangler begrunnelse eller en begrunnelse ikke har noe spørsmål. Nye byer og steder på kartene legges i `steder.txt`. Kartgrensene (`kart.json`) er laget av `kart.js` fra Natural Earth, som er fritt å bruke.
@@ -72,6 +76,10 @@ Svarene ligger i `rooms/<kode>/p/<uid>` og kan bare leses av TV-en og den som sv
 Lokal test: `node tools/live/emulator.js <mappe med firebase-database-emulator-*.jar>`, og åpne `http://localhost:8123/live/tv.html`.
 
 **Skanne TV-koden:** `live/skann.js` åpner kameraet, fra kodesiden og fra forsiden. Leseren i nettleseren brukes der den finnes, og ZXing (`live/qrleser.js` og `.wasm`, hentes når kameraet åpnes) leser ved siden av den. Zoomen slår seg på etter 2,5 sekunder der mobilen har den. QR-koden på TV-en skal ha feilretting `L` og hvit marg (`margin: 5`): færre og større ruter leses på lengre avstand. Gjør den ikke mindre enn 19rem. Test: `skann`.
+
+## Forge0-1000 på TV
+
+Eget spill i menyen, samme motor som Forge0-100 (`s.spill = 'tusen'`). `live/tusen-tv.html` og `live/tusen.html` lages av `live/tv.html` og `live/index.html` med `window.TUSEN`: endre aldri de ferdige filene, men kjør `python3 tools/forge100/bygg.py` når TV- eller mobilsiden til Forge0-100 er endret. `TI` og `MAKSTALL` i `live/felles.js` skalerer skiven, poengene, bonusen og tempoet. Mobilen sender svaret delt på ti, så regelen i databasen (0 til 100) er den samme. Spørsmålene ligger i `tools/forge1000/sporsmal.txt`, og `lag.txt` gir areal, landkoder og avstander som regnes ut. Ingen spørsmål skal trenge «delt på ti» eller lignende for å passe. Test: `tusen`.
 
 ## ForgeQuiz på TV
 
