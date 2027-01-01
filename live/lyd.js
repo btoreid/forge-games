@@ -52,11 +52,11 @@ function Lyd(nokkel, stil = 'felles', ac) {
   function takt(t) {
     const i = steg % L.N, bar = Math.floor(steg / L.N), r = L.akk ? L.akk[bar % L.akk.length] : 0, d = trykk = Math.min(1, Math.max(0, del())), sek = L.sek; if (L.stem) return stemning(t, i, bar);
     const klokket = !L.bpm, inn = x => !klokket || d >= x, omg = Math.floor(steg / (L.m.length || L.N * L.akk.length)), I = L.i, n = L.m[steg % (L.m.length || 1)], b = L.b[i], a = L.a[i], k = L.k[i], o = L.o || 0;
-    if (b) INST[I[2]](t, dypt(r + b[0]), .24, b[1] * sek); if (n && inn(L.fra || 0)) INST[omg % 2 && I[1] || I[0]](t, hz(n[0], o + (L.T < 40 ? 2 : 1)), .13, n[1] * sek);
+    if (b) INST[I[2]](t, dypt(r + b[0]), .24, b[1] * sek); if (n && inn((L.fra || 0) * .35)) INST[omg % 2 && I[1] || I[0]](t, hz(n[0], o + (L.T < 40 ? 2 : 1)), .13, n[1] * sek);
     if (a) INST[I[4]](t, hz(r % 7 + a[0], L.T < 38 ? 2 : 1), omg % 2 ? .075 : .06, sek * 1.5); if (k) for (const q of [0, 2, 4]) INST[I[3]](t, hz((r + q) % 7, L.T < 42 ? 2 : 1), .05, k[1] * sek);
-    if (L.tr?.[i] === 'x') dunk(t, .3); if (L.sk?.[i] === 'x' && inn(.12)) { sus(t, .16, .11, 1700); tone(t, 185, .1, .08) } if (L.ha?.[i] === 'x' && inn(.06)) sus(t, i % 4 ? .045 : .06, .045, 7000); if (L.ti?.[i] === 'x') stal(t, i % 8 ? 1130 : 940, .045, .16);
+    if (L.tr?.[i] === 'x') dunk(t, .3); if (L.sk?.[i] === 'x' && inn(.12)) { sus(t, .16, .11, 1700); tone(t, 185, .1, .08) } if (L.ha?.[i] === 'x' && inn(.06)) sus(t, i % 4 ? .045 : .06, .045, 7000); if (L.ti?.[i] === 'x') stal(t, i % 8 ? 1130 : 940, .024, .14);
     if (L.lyd && !i) for (const x of L.lyd) STEMNING[x](t, .05);
-    if (klokket) { const h = L.N / 2; if (i % h === 0) stal(t, i ? 742 : 782, .13, .4); if (d > .72 && i % 2 === 0) stal(t, i % 4 ? 1470 : 1110, .045, .1); if (d > .72 && i % h === h / 2) dunk(t, .2) } // hammeren på hvert sekund, og tettere mot slutten
+    if (klokket) { const h = L.N / 2; if (i % h === 0) stal(t, i ? 742 : 782, .045 * (L.h ?? 1), .22); if (d > .72 && i % 2 === 0) stal(t, i % 4 ? 1470 : 1110, .02, .08); if (d > .72 && i % h === h / 2) dunk(t, .2) } // hammeren på hvert sekund, og tettere mot slutten. Den skal ligge bak melodien (Bjørn 01.01.2027: «litt høy»)
   }
   /* Rommene i ForgeEscape: en drone, korte motiver med pauser imellom og lyder fra rommet. Alt trekkes underveis */
   function stemning(t, i, bar) {
@@ -74,7 +74,7 @@ function Lyd(nokkel, stil = 'felles', ac) {
   /* Ny utgang for musikken, med ekko for låtene som har det */
   function buss() {
     const E = L.stem ? .5 : L.e || 0; mus = c.createGain(); mus.gain.value = nivaa(); mus.connect(ut); rom = mus; if (!E) return;
-    rom = c.createGain(); rom.connect(mus); const d = c.createDelay(1), q = c.createBiquadFilter(), g = c.createGain(), inn = c.createGain(); d.delayTime.value = Math.min(.95, L.sek * (L.N === 12 ? 2 : 3)); q.type = 'lowpass'; q.frequency.value = 2200; g.gain.value = L.stem ? .55 : .35; inn.gain.value = E; rom.connect(inn); inn.connect(d); d.connect(q); q.connect(mus); q.connect(g); g.connect(d);
+    rom = c.createGain(); rom.connect(mus); const d = c.createDelay(1), q = c.createBiquadFilter(), g = c.createGain(), inn = c.createGain(); d.delayTime.value = Math.min(.95, L.sek * (L.N === 12 ? 2 : L.N === 24 ? 4 : 3)); q.type = 'lowpass'; q.frequency.value = 2200; g.gain.value = L.stem ? .55 : .35; inn.gain.value = E; rom.connect(inn); inn.connect(d); d.connect(q); q.connect(mus); q.connect(g); g.connect(d);
   }
   const nivaa = () => 1.5 * L.v * dempet;
   /* Lyden høres litt etter at den er laget. Nettleseren sier omtrent hvor mye, men vet ikke om forsinkelsen i selve TV-en */
@@ -119,7 +119,7 @@ function Lyd(nokkel, stil = 'felles', ac) {
     for (const e of ['pointerdown', 'keydown']) addEventListener(e, () => setTimeout(sjekk, 300));
   }
   const FX = {
-    trykk: t => stal(t, 1040, .12, .14, ut), tikk: t => stal(t, 1487, .09, .1, ut), slag: t => { stal(t, 520, .3, 1.1, ut); const m = mus; mus = ut; dunk(t, .5); mus = m },
+    trykk: t => stal(t, 1040, .12, .14, ut), tikk: t => stal(t, 1487, .06, .1, ut), slag: t => { stal(t, 520, .3, 1.1, ut); const m = mus; mus = ut; dunk(t, .5); mus = m },
     rett: t => [74, 78, 81].forEach((n, i) => tone(t + i * .08, HZ(n), .2, .32, 'triangle', .005, 0, ut)), feil: t => [57, 53].forEach((n, i) => tone(t + i * .13, HZ(n), .2, .28, 'triangle', .008, 900, ut)),
     seier: t => { [62, 66, 69, 74].forEach((n, i) => { stal(t + i * .16, HZ(n + 12), .14, .7, ut); tone(t + i * .16, HZ(n), .2, .5, 'triangle', .008, 0, ut) });[62, 69, 74, 78].forEach(n => tone(t + .7, HZ(n), .13, 1.8, 'triangle', .02, 0, ut)) } };
   const fx = n => { if (!paa || !start() || !ac && c.state !== 'running') return; FX[n]((c.currentTime || 0) + .01) };
