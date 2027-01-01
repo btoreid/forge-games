@@ -171,7 +171,7 @@ function innkomst(d) {
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
-function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
+function styrer() { admin(); const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
 
 const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
 const STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="Bonus"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
@@ -228,7 +228,7 @@ function vis() { knapper(); musikk();
     const fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`;
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], n = spillere().length; M.className = 'lob' + (n > 4 ? ' mange' : '') + (n > 14 ? ' svml' : '');
     M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div>${Bytt.skann(ADR().replace(/^https?:\/\//, ''))}<div class="kode">${G.code}</div>
-<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><div class="rgl">${qregler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div>${lite() ? `<p class="lite">${lite()}</p>` : ''}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
+<p>${styrtekst(m, PC)}</p><div class="rgl">${qregler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div>${lite() ? `<p class="lite">${lite()}</p>` : ''}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
   } else if (G.ph === 'ask' && G.intro) { M.className = 'intro'; M.innerHTML = intro();
   } else if (G.ph === 'ask') {
     M.className = 'spm' + (q().im ? ' medb' : ''); M.innerHTML = `${topp(esc(q().c) + dob())}${q().im ? foto(q()) : ''}<div class="vlg" id="vlg"><div class="les">${SMIE.laster('Les spørsmålet')}</div></div><div class="sde"><div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div><div class="fl svar" id="sv" style="justify-content:center;margin:0"></div></div>`; svart(); apne(); klokke();
@@ -255,7 +255,7 @@ const nyG = g => ({ uid: me, ph: 'lobby', i: 0, r: '0', qs: [], opt: { ...STD, .
 let av; async function nyttRom() {
   av?.(); const g = les(GK, null); me = await N.uid(); const h = nyttRom.n ? null : await Bytt.arv(me);
   if (h) { if (g?.uid === me && g.code !== h.G.code) N.del('rooms/' + g.code).catch(() => {}); G = { ...nyG(g), ...h.G } }
-  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { G = g; G.opt = { ...STD, ...G.opt }; if (G.ph === 'ask') { await N.put('rooms/' + g.code + '/t', SV).catch(() => 0); dl = N.tid() + (G.pause || G.t * 1000); } }
+  else if (g?.uid === me && Date.now() - g.lagra < 108e5 && !nyttRom.n && await N.get('rooms/' + g.code + '/s').catch(() => 0)) { if (g.ph === 'ask') await N.put('rooms/' + g.code + '/t', SV).catch(() => 0); G = g; G.opt = { ...STD, ...G.opt }; if (G.ph === 'ask') { dl = N.tid() + (G.pause || G.t * 1000); } }
   else for (let k = 0; ; k++) {
     if (!k) await tilgang(N, M);
     if (g?.uid === me) N.del('rooms/' + g.code).catch(() => {});

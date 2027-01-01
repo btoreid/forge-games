@@ -50,7 +50,7 @@ function innkomst(d) {
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
-function styrer() { const l = spillere(), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; return true }
+function styrer() { admin(); const l = spillere(), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; return true }
 function kommando(k, v) {
   if (k === 'bytt') velg(v); else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
   else if (k === 'kast' && G.pl[v]) { delete G.pl[v]; delete P[v]; borte.add(v); const slett = () => N.del(rot() + '/p/' + v).then(() => setTimeout(() => borte.delete(v), 4000), e => e.nei || setTimeout(slett, 3000)); slett(); styrer(); vis(); send(); gem() }
@@ -60,13 +60,13 @@ function vis() {
   if (Bytt.ute) return; const L = spillere(), m = G.pl[G.master], c = qrcode(0, 'L'); c.addData(Bytt.lenke(G.code)); c.make(); $('#hh').innerHTML = `Kode <b>${G.code}</b>`; knapper();
   M.className = 'lob' + (L.length > 5 ? ' mange' : '');
   M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div class="hoy">${Bytt.skann(new URL('./', location.href).href.replace(/^https?:\/\//, ''))}<div class="kode">${G.code}</div>
-<p>${m ? `<b>${esc(m.n)}</b> velger spill på mobilen sin.` : 'Alle kobler seg til én gang. Så velger dere spill.'}</p>${L.length ? `<div class="fl">${L.map(p => `<span${p.u === G.master ? ' class="styrer"' : ''}>${boks(p)}${esc(p.n)}</span>`).join('')}</div>` : ''}<div class="valg"><h3>${PC ? 'Velg spill her eller på mobilen' : 'Spillene'}</h3>${Bytt.liste(!PC)}</div></div>`;
+<p>${styrtekst(m, PC)}</p>${L.length ? `<div class="fl">${L.map(p => `<span${p.u === G.master ? ' class="styrer"' : ''}>${boks(p)}${esc(p.n)}</span>`).join('')}</div>` : ''}<div class="valg"><h3>${PC ? 'Velg spill her eller på mobilen' : 'Spillene'}</h3>${Bytt.liste(!PC)}</div></div>`;
 }
 function knapper() { if (!PC || !document.fullscreenEnabled) return; const k = $('#kn'); k.hidden = false; k.innerHTML = `<button type="button">${document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm'}</button>` }
 $('#kn').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); document.addEventListener('fullscreenchange', () => G && knapper());
 M.onclick = e => { const b = e.target.closest('[data-til]'); if (b && !b.disabled) velg(b.dataset.til) };
 
-const nyG = () => ({ uid: me, ph: 'lobby', pl: {}, nr: 0, master: '' });
+const nyG = () => ({ uid: me, ph: 'lobby', pl: {}, nr: 0, master: '', husk: {} });
 let av; async function nyttRom() {
   av?.(); const g = les(GK, null); me = await N.uid(); const h = nyttRom.n ? null : await Bytt.arv(me);
   if (h) { if (g?.uid === me && g.code !== h.G.code) N.del('rooms/' + g.code).catch(() => {}); G = { ...nyG(), ...h.G } }
