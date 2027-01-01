@@ -77,7 +77,7 @@ try{leggInn()}catch(e){}
    Den installerte appen kan ikke logge inn med Google og er åpen. Det samme er localhost, unntatt når testen ber om lås. Husk laast() i live/felles.js. */
 const VEV=/\.web\.app$/.test(location.hostname)||location.hostname=='localhost'&&!!localStorage.getItem('forge.test.laast');
 const inne=a=>!!a&&!!(a.g??les(K.base,null)?.u==a.u);
-if(VEV&&!inne(les('forge.konto',null))){document.documentElement.classList.add('laast');if(location.hash&&!/^#(tilgang$|inviter=)/.test(location.hash))history.replaceState(null,'',location.pathname)}
+if(VEV&&!inne(les('forge.konto',null))){document.documentElement.classList.add('laast');if(location.hash&&!/^#(tilgang$|feedback$|inviter=)/.test(location.hash))history.replaceState(null,'',location.pathname)}
 return{VEV,inne,K,les,med,samle,hash,lagBase,lik,flett};
 })();
 </script>
@@ -944,6 +944,7 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 /* Hjelp er ikke et valg og ikke en handling i runden: stille lenke med ikon */
 .hjknapp{display:flex;align-items:center;gap:8px;min-height:44px;margin:0 0 12px;padding:0;border:0;background:none;color:var(--mute);font-size:15px;font-weight:500}
 .hjknapp::before{content:"?";flex:none;box-sizing:border-box;width:22px;height:22px;border:1.5px solid currentColor;border-radius:50%;font:700 13px/19px Inter,system-ui,sans-serif;text-align:center}
+.fbknapp::before{content:"";border:0;border-radius:0;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-5 4v-4H4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v11H11l-5 4v-4H4z'/%3E%3C/svg%3E") center/contain no-repeat}
 .ov .card{max-height:100%;overflow:auto}
 .ov .card .set+.hjknapp{margin-top:4px}
 /* Knappen som lukker innstillingene: egen bunnlinje som blir stående når kortet ruller, aldri på rad med valgene */
@@ -971,7 +972,7 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 #hub .skjul{display:none}
 #hub .ver{align-self:auto;flex:none;min-height:44px;margin:-22px 0 -20px;padding:0;border:0;background:transparent;color:var(--ember);font:500 14px/1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;text-align:left;opacity:1}
 #nyttListe section{display:flex;flex-wrap:wrap;padding:10px 0 10px 56px;border-bottom:1px solid #2b2b2a;text-align:left}#nyttListe h3{width:56px;margin:0 0 0 -56px;color:var(--ember);font:700 15px/1.4 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums}#nyttListe p{flex:1 0 100%;margin:0;font-size:15px;line-height:1.4}#nyttListe h3+p{flex:1 1 0}#nyttListe p+p{margin-top:4px}
-#hub .omknapp{flex:none;width:auto;min-height:44px;margin-top:-14px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
+#hub .omrad{flex:none;display:flex;justify-content:center;margin-top:-14px}#hub .omknapp{flex:none;width:auto;min-height:44px;padding:0 16px;border:0;background:transparent;color:var(--mute);font:500 14px/1 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 #hub .kontolinje{display:flex;align-items:center;justify-content:flex-start;gap:8px;flex:none;min-height:44px;margin:-16px 0 -14px;padding:0;border:0;background:transparent;color:var(--ink);font:500 14px/1.2 Inter,system-ui,sans-serif}
 #hub .kontolinje[hidden]{display:none}
 .kontolinje svg{width:22px;height:22px;flex:none;fill:none;stroke:var(--ember);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -1002,7 +1003,8 @@ body>section,body>main{isolation:isolate} /* cards and pieces with their own z-i
 .om .slett{min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
 #kontoInvitRad{margin-top:10px}#kontoInvitRad:has([hidden]){display:none}#kontoInvit[hidden]{display:none}
 #invitQr{width:min(100%,36vh,280px);aspect-ratio:1;margin:14px auto;border-radius:12px;background:#fff;overflow:hidden}#invitQr:empty{background:#0F0F0F}#invitQr svg{display:block;width:100%;height:100%}
-.om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}.om #tilListe h3{margin:18px 0 4px;font-size:15px;text-align:left}
+.om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}.fbkr{padding:12px 0;border-bottom:1px solid #333;text-align:left}.fbkr div{display:flex;align-items:center;justify-content:space-between;gap:12px}.om .fbkr p{margin:0 0 6px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}.fbkr small{color:var(--mute);font-size:13px}.om .fbkr button{flex:none;width:auto;min-height:44px;padding:0 4px;border:0;background:none;color:#ff9c8f;font-size:14px}
+.om #tilListe h3{margin:18px 0 4px;font-size:15px;text-align:left}
 .om .slett.sikker{color:var(--bad)}
 .om p{line-height:1.45}.om a{color:var(--ember)}
 .om .lagres,#port .lagres{margin:16px 0;text-align:left;font-size:14px;color:#CFCFC8}.om .lagres h3,#port .lagres h3{margin:0 0 6px}.lagres ul{margin:0 0 8px;padding-left:18px;line-height:1.4}.lagres li{margin:4px 0}.lagres li::marker{color:var(--ember)}.om .lagres p{margin:0;font-size:14px}
@@ -1846,7 +1848,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 #nhWhy .tid li{position:relative;display:flex;gap:12px;padding:5px 0}#nhWhy .tid b{flex:none;white-space:nowrap}#nhWhy .tid li::before{content:"";position:absolute;left:-18px;top:12px;width:10px;height:10px;border-radius:50%;background:#8a8a86}#nhWhy .tid .on{color:#F9A800;font-weight:700}#nhWhy .tid .on::before{background:#F9A800;box-shadow:0 0 0 3px #1c1c1c}
 #nh .nhapp button:focus-visible,#nh .nhapp input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 </style>
-<script src="live/config.js" defer></script><script src="live/nytt.js" defer></script>
+<script src="live/config.js" defer></script><script src="live/nytt.js" defer></script><script src="live/feedback.js" defer></script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icons/favicon-64.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -1996,7 +1998,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span><h2>Forge<b>Escape</b></h2><p>Løs gåtene sammen, og kom dere ut før tiden går.</p><span class="st"></span></span>
     </button>
   </div>
-  <button type="button" class="omknapp" id="omBtn">Om Forge Games</button>
+  <div class="omrad"><button type="button" class="omknapp" data-fb="Forge Games">Gi feedback</button><button type="button" class="omknapp" id="omBtn">Om Forge Games</button></div>
 </section>
 
 <section id="fb" aria-label="Forge Blast">
@@ -3461,6 +3463,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <label class="set" for="kontoTv" id="kontoTvRad"><span>Vis bildet mitt i TV-spill<small>De som er med, ser det på TV-en.</small></span><input type="checkbox" class="sw" id="kontoTv"></label>
       <button type="button" class="slett" id="kontoHentB" hidden>Hent profilbildet fra Google</button>
       <button type="button" class="slett" id="kontoTil" hidden>Tilgang</button>
+      <button type="button" class="slett" id="kontoFb" hidden>Feedback</button>
       <button type="button" class="slett" id="kontoSlett">Slett kontoen og kopien</button>
     </div>
     <p class="omsvar" id="kontoSvar" role="status"></p>
@@ -3472,6 +3475,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
         <li>Runder du spiller alene i ForgeQuiz og ForgeRumble</li>
         <li>En bruker-id, når du ba om tilgang og sist lagret, og invitasjonen du brukte</li>
         <li>Navnet ditt på skjermer der du starter TV-spill</li>
+        <li>Feedback du sender, med navnet hvis du skriver det. Slettes etter høyst ett år</li>
         <li>I TV-spill: navnet du skriver, svar, poeng, bildet ditt og et merke som viser om du startet spillet. Skjermen husker navn og poeng under «Tidligere spill»</li>
       </ul>
       <p>Du kan slette kontoen og kopien når du vil. <a href="personvern.html">Les mer om personvern</a></p>
@@ -3497,6 +3501,16 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <div id="tilListe"></div>
     <p class="omsvar" id="tilSvar" role="status"></p>
     <div class="row ferdig"><button type="button" class="pri" id="tilLukk">Ferdig</button></div>
+  </div>
+</div>
+
+<div class="ov" id="fbkSetOv" hidden>
+  <div class="card om" role="dialog" aria-modal="true" aria-labelledby="fbkTittel">
+    <h2 id="fbkTittel">Feedback</h2>
+    <div id="fbkListe"></div>
+    <p class="omsvar" id="fbkSvar" role="status"></p>
+    <div class="row"><button type="button" id="fbkKopi" hidden>Kopier alt</button></div>
+    <div class="row ferdig"><button type="button" class="pri" id="fbkLukk">Ferdig</button></div>
   </div>
 </div>
 
@@ -3671,6 +3685,12 @@ for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){
   const v=ov.dataset.hjelp||KORT[ov.id];
   if(v){const b=document.createElement('button');b.type='button';b.className='hjknapp';b.textContent='Slik spiller du';b.onclick=()=>{ov.hidden=true;aapne(v)};const f=ov.querySelector('.card>.ferdig'),r=f.previousElementSibling;(r.matches('.row')?r:f).before(b)}
 }
+
+// ---------- «Gi feedback» last in every settings card, tagged with the game (live/feedback.js) ----------
+// A new game with data-hjelp on its settings card is in by itself
+{const SPILL={...KORT,fySetOv:'yatzy',faSetOv:'assembly',wiSetOv:'willy'};
+for(const ov of document.querySelectorAll('.ov[id$="etOv"]')){const t=document.querySelector(`#hub [data-go="${ov.dataset.hjelp||SPILL[ov.id]}"] h2`),f=ov.querySelector('.card>.ferdig');if(!t||!f)continue;
+  const b=document.createElement('button'),r=f.previousElementSibling;b.type='button';b.className='hjknapp fbknapp';b.dataset.fb=t.textContent;b.textContent='Gi feedback';(r?.matches('.row')?r:f).before(b)}}
 
 // ---------- today's puzzles ----------
 // Not in use: Bjørn 2026-12-26 wanted them off the front page, so nothing opens them. The games still know how to run one.
@@ -18168,7 +18188,7 @@ const pls=del=>S.players.map(p=>`<div class="pl" data-pl="${p.id}"><button class
 /* Menyrader: navn til venstre, valg til høyre. Samme utseende som live/meny.css */
 const seg=(t,k,l,now)=>`<div class="mrad"><span>${t}</span><div class="seg" role="group" aria-label="${t}">${l.map(([v,n])=>press(n,v===now,k+':'+v)).join('')}</div></div>`;
 const bryter=(t,s,on,a)=>`<button class="mrad br" data-a="${a}" aria-pressed="${on}"><span>${t}<small>${s}</small></span></button>`;
-const IK={tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',menu:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>'};
+const IK={tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8"/>',log:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/>',menu:'<path d="M7 10v11H3V10zM7 10l4.5-8c1.7 0 2.8 1.3 2.4 3L13 9h6.2c1.3 0 2.2 1.2 1.9 2.4l-2 8c-.2.9-1 1.6-2 1.6H7"/>',fb:'<path d="M4 5h16v11h-9l-4 4v-4H4z"/>'};
 const ik=n=>`<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${IK[n]}</svg>`;
 const MINI=(()=>{let t='';for(let v=10;v<=90;v+=10){const[a,b]=pos(v,168),[c,d]=pos(v,142);t+=`M${a} ${b}L${c} ${d}`}return`<svg class="mini" viewBox="0 0 400 214" aria-hidden="true"><path d="M14 200a186 186 0 0 1 372 0" fill="none" stroke="#3a3a3a" stroke-width="22" stroke-linecap="round"/><path d="${t}" stroke="#F5F5F2" stroke-width="9"/><path d="M191 186L292 74 213 206z" fill="#F9A800"/><circle cx="200" cy="196" r="17" fill="#F9A800"/></svg>`})();
 let katOpen=false;app.addEventListener('toggle',e=>{if(e.target.id==='nhKat')katOpen=e.target.open},true);
@@ -18181,7 +18201,7 @@ ${window.FORGE_LIVE?.apiKey?`<button class="mrad vid tvr" data-a="tv">${ik('tv')
 <p id="nhMsg" role="status" style="min-height:0"></p><div id="nhQuick">${quick()}</div>
 <div id="nhPls">${pls(1)}</div><p class="note tips" id="nhTips">${tips()}</p>
 <h2>Runden</h2><div class="rader">${seg('Spørsmål','n',[5,10,15,20].map(n=>[n,n]),S.n)}${seg('Vis svaret','mode',[['each','Hver gang'],['end','Til slutt']],S.mode)}${tune()}${bryter('Bonus for helt riktig','10 poeng mindre når noen treffer blink',S.bull,'bull')}${bryter('Årstall teller hele veien','97 mot 1 blir 96 feil, ikke 4',S.hel,'hel')}</div>
-<div class="mer"><button data-a="log">${ik('log')}Tidligere spill</button><button data-a="menu">${ik('menu')}Tilbakemeldinger</button></div>
+<div class="mer"><button data-a="log">${ik('log')}Tidligere spill</button><button data-a="menu">${ik('menu')}Tommel opp og ned</button><button data-fb="Forge0-100">${ik('fb')}Gi feedback</button></div>
 <div class="bar"><button class="go" data-a="start"${nOn()?'':' disabled'}>Start spillet</button></div>`}
 const TH='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4.5-8c1.7 0 2.8 1.3 2.4 3L13 9h6.2c1.3 0 2.2 1.2 1.9 2.4l-2 8c-.2.9-1 1.6-2 1.6H7"/></svg>';
 const nOn=()=>CATS.length-S.off.length;
@@ -18191,7 +18211,7 @@ function tune(){const p=pool(),n=nOn();return`${seg('Nivå','lvl',[['easy','Lett
 const fbBtn=a=>{const u=a==='up';return`<button class="tb${u?'':' dn'}" data-a="${a}" aria-pressed="${FB[S.qs[S.i]]?.v===(u?1:-1)}" aria-label="${u?'Tommel opp, mer av dette':'Tommel ned, mindre av dette'}">${TH}</button>`};
 const fbList=()=>Object.entries(FB).map(([q,f])=>({b:BANK.find(x=>x.q===q),f})).filter(x=>x.b).sort((a,b)=>b.f.t-a.f.t);
 const fbTxt=f=>[f.v===1?'Tommel opp':f.v===-1?'Tommel ned':'',...(f.k||[]).map(x=>KIND[x])].filter(Boolean).join(', ');
-function menu(){const l=fbList(),live=['ask','reveal'].includes(S.mback);app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${live?'Spørsmålene':'Tilbakemeldinger'}</div>${live?`<p>Endringer gjelder fra neste spørsmål.</p><div class="rader">${tune()}</div><h2>Tilbakemeldinger</h2>`:''}<p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende.</p>
+function menu(){const l=fbList(),live=['ask','reveal'].includes(S.mback);app.innerHTML=`<div class="ttl" role="heading" aria-level="2">${live?'Spørsmålene':'Tommel opp og ned'}</div>${live?`<p>Endringer gjelder fra neste spørsmål.</p><div class="rader">${tune()}</div><h2>Tommel opp og ned</h2>`:''}<p>Tommel opp gir oftere lignende spørsmål. Tommel ned fjerner spørsmålet og gir sjeldnere lignende.</p>
 ${l.length?`<p><button class="link" data-a="fbshare">Del listen</button><button class="link" data-a="fbreset">Nullstill alt</button></p>${l.map(({b,f})=>`<div class="lg"><div class="hdr"><span>${fbTxt(f)}</span><button class="link" data-a="fbdel:${esc(b.q)}">Angre</button></div>${b.q} <b>${ansTxt(b)}</b></div>`).join('')}`:'<p>Ingen ennå. Tomlene vises sammen med svaret.</p>'}<div style="height:20px"></div><div class="bar"><button class="go" data-a="menuback"${nOn()?'':' disabled'}>${live?'Tilbake til spillet':'Ferdig'}</button></div>`}
 /* «i»-knappen: kort begrunnelse for svaret. Teksten (e) og figurkoden (v) lages av tools/forge100/forklar.py */
 const WHY=document.getElementById('nhWhy');
@@ -18925,8 +18945,8 @@ $('kontoSlett').onclick=()=>{const b=$('kontoSlett');if(!b.classList.contains('s
 
 // ---------- who may save and start TV games: only for the owner (eier in the database). The e-mail about a new request links to #tilgang ----------
 const tilOv=$('tilgangSetOv');let eier='';
-async function eierSjekk(){$('kontoTil').hidden=$('kontoInvit').hidden=true;if(!A)return false;const u=A.u;
-  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=$('kontoInvit').hidden=false;return true}catch(e){return false}}
+async function eierSjekk(){$('kontoTil').hidden=$('kontoInvit').hidden=$('kontoFb').hidden=true;if(!A)return false;const u=A.u;
+  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=$('kontoInvit').hidden=$('kontoFb').hidden=false;return true}catch(e){return false}}
 async function tilVis(){
   const[so,me,st]=await Promise.all(['soknad','medlem','stengt'].map(x=>db('GET',x))),L=$('tilListe');L.textContent='';
   const el=(t,tx,c)=>{const e=document.createElement(t);if(tx)e.textContent=tx;if(c)e.className=c;return e};
@@ -18942,8 +18962,25 @@ async function tilVis(){
   const b=el('button',st===true?'Bare inviterte: på':'Bare inviterte: av',st===true?'pri':'');b.type='button';const br=el('div','','row');br.append(b);br.style.marginTop='18px';b.onclick=gjor(b,()=>st===true?db('DELETE','stengt'):db('PUT','stengt',true));
   L.append(br,el('p',st===true?'Nye må godkjennes før de kan spille.':'Alle som logger inn med Google, kan spille.','liten'));
 }
-const tilApne=async()=>{if(!await eierSjekk()){if(A&&inne(A)||!VEV)aapne();svar(A?'Denne kontoen kan ikke godkjenne andre.':'Logg inn med kontoen din for å svare på forespørsler.');return}ov.hidden=true;$('tilSvar').textContent='';$('tilListe').textContent='Henter …';tilOv.hidden=false;try{await tilVis()}catch(e){$('tilListe').textContent='';$('tilSvar').textContent='Ingen kontakt med nettet.'}};
+const ikkeEier=(uten,logg)=>{if(A&&inne(A)||!VEV)aapne();svar(A?uten:logg)};
+const tilApne=async()=>{if(!await eierSjekk())return ikkeEier('Denne kontoen kan ikke godkjenne andre.','Logg inn med kontoen din for å svare på forespørsler.');ov.hidden=true;$('tilSvar').textContent='';$('tilListe').textContent='Henter …';tilOv.hidden=false;try{await tilVis()}catch(e){$('tilListe').textContent='';$('tilSvar').textContent='Ingen kontakt med nettet.'}};
 $('kontoTil').onclick=tilApne;
+// ---------- feedback/<id>: what the players have sent with live/feedback.js, {s: game, x: text, n: name, k: kind, v: version, d: device, t}. Deleted by the owner, or here and in varsel.gs after a year ----------
+const fbkOv=$('fbkSetOv');let FBK=[];
+const fbkTid=x=>new Date(x.t).toLocaleString('nb-NO',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),fbkSlag={feil:'Feil',forslag:'Forslag',ros:'Ros'};
+const fbkUnder=x=>[fbkSlag[x.k],x.n,fbkTid(x),x.v&&'versjon '+x.v,x.d].filter(Boolean).join(' · ');
+async function fbkVis(){
+  const alle=Object.entries(await db('GET','feedback')||{}),L=$('fbkListe');for(const[id,x]of alle)if(x.t<Date.now()-31536e6)db('DELETE','feedback/'+id).catch(()=>{});
+  FBK=alle.filter(([,x])=>x.t>=Date.now()-31536e6).sort((a,b)=>b[1].t-a[1].t);L.textContent='';$('fbkKopi').hidden=!FBK.length;
+  const el=(t,tx,c)=>{const e=document.createElement(t);if(tx)e.textContent=tx;if(c)e.className=c;return e};if(!FBK.length)L.append(el('p','Ingen feedback ennå.'));
+  for(const[id,x]of FBK){const r=el('div','','fbkr'),b=el('button','Slett');b.type='button';b.setAttribute('aria-label','Slett feedback på '+x.s);
+    b.onclick=async()=>{if(!b.dataset.sikker){b.dataset.sikker=1;b.textContent='Slett for godt?';return}b.disabled=true;$('fbkSvar').textContent='';try{await db('DELETE','feedback/'+id);await fbkVis()}catch(e){b.disabled=false;$('fbkSvar').textContent='Det gikk ikke. Prøv igjen.'}};
+    const h=el('div');h.append(el('b',x.s),b);r.append(h,el('p',x.x),el('small',fbkUnder(x)));L.append(r)}
+}
+const fbkApne=async()=>{if(!await eierSjekk())return ikkeEier('Denne kontoen kan ikke lese feedback.','Logg inn med kontoen din for å lese feedback.');ov.hidden=true;$('fbkSvar').textContent='';$('fbkListe').textContent='Henter …';$('fbkKopi').hidden=true;fbkOv.hidden=false;try{await fbkVis()}catch(e){$('fbkListe').textContent='';$('fbkSvar').textContent=e.nei?'Databasen gir ikke tilgang til feedback ennå.':'Ingen kontakt med nettet.'}};
+$('kontoFb').onclick=fbkApne;
+$('fbkKopi').onclick=async()=>{try{await navigator.clipboard.writeText(FBK.map(([,x])=>`${x.s}: ${x.x}\n(${fbkUnder(x)})`).join('\n\n'));$('fbkSvar').textContent='Kopiert.'}catch(e){$('fbkSvar').textContent='Fikk ikke kopiert.'}};
+{const lukk=()=>{fbkOv.hidden=true};$('fbkLukk').onclick=lukk;fbkOv.onclick=e=>{if(e.target==fbkOv)lukk()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!fbkOv.hidden){e.stopImmediatePropagation();lukk()}},true)}
 // ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. Only the owner can make, see and remove it; the rules check it when it is used ----------
 {const io=$('invitSetOv');let K='',T=0;const si=t=>{$('invitSvar').textContent=t},adr=()=>(EMU?location.origin:ADRESSE)+'/#inviter='+K;
 const tegn=async()=>{if(!window.qrcode)await new Promise((ok,nei)=>{const s=document.createElement('script');s.src='live/qr.js';s.onload=ok;s.onerror=nei;document.head.append(s)});
@@ -18961,10 +18998,10 @@ $('invitDel').onclick=async()=>{const d={title:'Forge Games',text:'Du er inviter
 $('invitBort').onclick=async()=>{if(!K){tom('Lager koden …');return hent()}$('invitBort').disabled=true;try{await db('DELETE','invitasjon');tom('Invitasjonen er trukket tilbake. De som alt er inne, beholder tilgangen.');$('invitBort').textContent='Lag en ny'}catch(e){si('Det gikk ikke. Prøv igjen.')}$('invitBort').disabled=false};
 const igjen=()=>{io.hidden=true};$('invitLukk').onclick=igjen;io.onclick=e=>{if(e.target==io)igjen()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!io.hidden){e.stopImmediatePropagation();igjen()}},true)}
 $('tilLukk').onclick=()=>{tilOv.hidden=true};tilOv.onclick=e=>{if(e.target==tilOv)tilOv.hidden=true};
-const tilLenke=()=>{const inv=location.hash.match(/^#inviter=([a-z0-9]{20})$/);if(inv){history.replaceState(null,'',location.pathname);if(!inne(A)){sett('forge.invitasjon',{k:inv[1],t:Date.now()});harLov='';if(!A)port=true;vis();(opptatt||Promise.resolve()).catch(()=>{}).then(stille)}}if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}};addEventListener('hashchange',tilLenke);
+const tilLenke=()=>{const inv=location.hash.match(/^#inviter=([a-z0-9]{20})$/);if(inv){history.replaceState(null,'',location.pathname);if(!inne(A)){sett('forge.invitasjon',{k:inv[1],t:Date.now()});harLov='';if(!A)port=true;vis();(opptatt||Promise.resolve()).catch(()=>{}).then(stille)}}if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}if(location.hash=='#feedback'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','fb');fbkApne()}};addEventListener('hashchange',tilLenke);
 vis();
 const s=sessionStorage.getItem('forge.konto.svar');sessionStorage.removeItem('forge.konto.svar');
-if(s){port=!A;if(A)aapne();prov('Logger inn …',()=>tilbake(s)).then(()=>{if(valg){ov.hidden=false}if(A&&sessionStorage.getItem('forge.tilgang')){sessionStorage.removeItem('forge.tilgang');tilApne()}})}
+if(s){port=!A;if(A)aapne();prov('Logger inn …',()=>tilbake(s)).then(()=>{if(valg){ov.hidden=false}const vil=sessionStorage.getItem('forge.tilgang');if(A&&vil){sessionStorage.removeItem('forge.tilgang');vil=='fb'?fbkApne():tilApne()}})}
 else{if(sessionStorage.getItem('forge.konto.vis')){sessionStorage.removeItem('forge.konto.vis');aapne();svar('Framgangen fra kontoen er hentet inn.')}
   setTimeout(stille,600);tilLenke()}
 if(!A&&VEV)sjekkStengt();
