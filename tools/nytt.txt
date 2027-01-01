@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.206|«Gi feedback» er tilbake på mobilen i TV-spillene, ved siden av «Forlat spillet» og i menyen.
 1.205|Alle spill: Avslutt, Bytt spill og Hopp over er store knapper som synes med en gang, uten å rulle.
 1.205|TV-spillene: reglene står som en liste, ikke i bokser.
 1.204|Gi feedback i alle spillene: på innstillingskortet, og på mobilen i TV-spillene. På forsiden kan du si fra om noe generelt.
