@@ -13,13 +13,13 @@ Omtrent hvor mange centimeter lang er tynntarmen hos en voksen?|600|Rundt seks m
 @Dyr|dyr
 Omtrent hvor mange dager er en hest drektig?|340|Rundt elleve måneder. Føllet kan reise seg etter en times tid.|2
 Omtrent hvor mange dager er en ku drektig?|283|Litt over ni måneder, nesten det samme som mennesker.|2
-Omtrent hvor mange dager er en afrikansk elefant drektig?|660|Rundt 22 måneder. Det er det lengste av alle landdyr.|2
+Omtrent hvor mange dager er en afrikansk elefant drektig?|670|Rundt 22 måneder. Det er det lengste av alle landdyr.|2
 Omtrent hvor mange dager er et esel drektig?|365|Ett år, en måned mer enn hesten.|3
-Omtrent hvor mange dager er en sau drektig?|147|Litt under fem måneder. Derfor kommer lammene om våren når sauen pares i november og desember.|2
-Omtrent hvor mange dager er en gris drektig?|115|Huskeregelen er tre måneder, tre uker og tre dager.|2
-Omtrent hvor mange dager er en sjiraff drektig?|450|Rundt 15 måneder. Kalven faller nesten to meter når den blir født.|3
+Omtrent hvor mange dager er en sau drektig?|150|Rundt fem måneder. Derfor kommer lammene om våren når sauen pares i november og desember.|2
+Omtrent hvor mange dager er en gris drektig?|113|Litt under fire måneder. Huskeregelen er tre måneder, tre uker og tre dager.|2
+Omtrent hvor mange dager er en sjiraff drektig?|430|Rundt 14 måneder. Kalven faller nesten to meter når den blir født.|3
 Omtrent hvor mange dager er en isbjørn drektig, fra paring til fødsel?|240|Rundt åtte måneder, men fosteret vokser bare den siste tiden.|3
-Omtrent hvor mange dager er en sjimpanse drektig?|230|Litt under åtte måneder.|3
+Omtrent hvor mange dager er en sjimpanse drektig?|240|Rundt åtte måneder.|3
 Hvor mange kilometer i timen kan en vandrefalk komme opp i når den stuper, omtrent?|390|Det er det raskeste dyret i verden. Målt rekord er 389 km/t.|2
 Omtrent hvor mange kilo kan en voksen hannløve veie?|190|Hunnen er mindre og veier rundt 130 kilo.|2
 Omtrent hvor mange kilo kan en voksen elgokse i Norge veie?|500|De største kan bli tyngre. Kua veier rundt 350.|2
@@ -86,7 +86,7 @@ Hvor mange meter høy er One World Trade Center i New York, med spiret?|541|1776
 Omtrent hvor mange meter høy var Keopspyramiden da den var ny?|147|I dag er den rundt 138 meter.|2
 Hvor mange meter høyt er fossen Angel i Venezuela, fra topp til bunn?|979|Verdens høyeste foss.|1
 Hvor mange meter høy er Petronas-tårnene i Kuala Lumpur?|452|De to tårnene er knyttet sammen med en bro i 41. etasje.|3
-Hvor mange meter under havet ligger bredden av Dødehavet, omtrent?|430|Det laveste stedet på land. Vannet synker rundt en meter i året.|2
+Hvor mange meter under havet ligger bredden av Dødehavet, omtrent?|440|Det laveste stedet på land. Vannet synker rundt en meter i året.|2
 Hvor mange meter høy er Uluru over sletta rundt, omtrent?|348|Den røde klippen i Australia har også blitt kalt Ayers Rock.|3
 Hvor mange meter høy er Gateway Arch i St. Louis?|192|Buen er like bred som den er høy.|3
 Hvor mange trinn er det i det skjeve tårnet i Pisa? Svar omtrent.|294|Tallet varierer litt, for trappa på den ene siden har to trinn mindre.|3
@@ -97,19 +97,19 @@ Omtrent hvor mange meter dypt er Loch Ness på det dypeste?|230|Det er mer vann 
 Hvor mange kilometer lang er Suezkanalen?|193|Den åpnet i 1869 og knytter Middelhavet til Rødehavet.|2
 Hvor mange kilometer lang er Themsen, omtrent?|346|Den renner gjennom London og ut i Nordsjøen.|3
 Hvor mange kilometer lang er Seinen, omtrent?|777|Den renner gjennom Paris og ut i Den engelske kanal.|3
-Omtrent hvor mange millioner innbyggere har USA?|340|Det er verdens tredje mest folkerike land.|1
-Omtrent hvor mange millioner innbyggere har Brasil?|213|Det er størst i Sør-Amerika.|2
-Omtrent hvor mange millioner innbyggere har Indonesia?|285|Landet ligger på flere enn 17 000 øyer.|2
+Omtrent hvor mange millioner innbyggere har USA?|342|Det er verdens tredje mest folkerike land.|1
+Omtrent hvor mange millioner innbyggere har Brasil?|214|Det er størst i Sør-Amerika.|2
+Omtrent hvor mange millioner innbyggere har Indonesia?|290|Landet ligger på flere enn 17 000 øyer.|2
 Omtrent hvor mange millioner innbyggere har Pakistan?|255|Det er det femte mest folkerike landet.|3
 Omtrent hvor mange millioner innbyggere har Nigeria?|235|Flest i Afrika.|2
 Omtrent hvor mange millioner innbyggere har Russland?|144|De fleste bor i den europeiske delen.|2
-Omtrent hvor mange millioner innbyggere har Japan?|123|Tallet går ned hvert år.|2
+Omtrent hvor mange millioner innbyggere har Japan?|122|Tallet går ned hvert år.|2
 Omtrent hvor mange millioner innbyggere har Mexico?|131|Det er størst av landene der spansk er hovedspråk.|3
 Omtrent hvor mange millioner mennesker bor i EU?|450|Etter at Storbritannia gikk ut, er Tyskland størst.|1
-Omtrent hvor mange tusen innbyggere har Island?|390|Over halvparten bor i og rundt Reykjavik.|2
-Omtrent hvor mange tusen innbyggere har Malta?|570|Et av de tettest befolkede landene i Europa.|3
-Omtrent hvor mange tusen innbyggere har Luxembourg?|680|Nesten halvparten er utenlandske statsborgere.|3
-Hvor mange kvadratkilometer er Singapore, omtrent?|735|Landet vokser fordi de fyller ut i havet.|3
+Omtrent hvor mange tusen innbyggere har Island?|398|Over halvparten bor i og rundt Reykjavik.|2
+Omtrent hvor mange tusen innbyggere har Malta?|588|Et av de tettest befolkede landene i Europa.|3
+Omtrent hvor mange tusen innbyggere har Luxembourg?|691|Nesten halvparten er utenlandske statsborgere.|3
+Hvor mange kvadratkilometer er Singapore, omtrent?|745|Landet vokser fordi de fyller ut i havet.|3
 Hvor mange kvadratkilometer er Malta?|316|Mindre enn Oslo kommune, som er på 454.|3
 Hvor mange kvadratkilometer er Liechtenstein?|160|Landet ligger mellom Sveits og Østerrike.|2
 Hvor mange kvadratkilometer er Andorra?|468|Landet ligger i Pyreneene mellom Frankrike og Spania.|3
@@ -124,20 +124,20 @@ Hvor mange meter over havet ligger utsiktspunktet på Fløyen i Bergen?|320|Flø
 Hvor mange meter dyp er Mjøsa på det dypeste, omtrent?|453|Norges største innsjø.|2
 Hvor mange meter dypt er Hornindalsvatnet på det dypeste?|514|Europas dypeste innsjø.|2
 Hvor mange kvadratkilometer er Mjøsa, omtrent?|369|Den er nesten dobbelt så stor som Femunden.|2
-Hvor mange kilometer lang er Glomma, omtrent?|621|Norges lengste elv. Den renner ut ved Fredrikstad.|1
+Hvor mange kilometer lang er Glomma, omtrent?|623|Norges lengste elv. Den renner ut ved Fredrikstad.|1
 Hvor mange kilometer lang er Sognefjorden, omtrent?|205|Norges lengste fjord og en av de lengste i verden.|1
-Hvor mange kilometer lang er Hardangerfjorden, omtrent?|179|Den nest lengste i Norge.|2
-Omtrent hvor mange tusen innbyggere har Oslo kommune?|725|Byen har vokst med over 200 000 siden år 2000.|1
-Omtrent hvor mange tusen innbyggere har Bergen kommune?|294|Norges nest største kommune.|1
-Omtrent hvor mange tusen innbyggere har Trondheim kommune?|216|Norges tredje største kommune.|2
-Omtrent hvor mange tusen innbyggere har Stavanger kommune?|150|Fjerde størst, og størst i Rogaland.|2
+Hvor mange kilometer lang er Hardangerfjorden, omtrent?|180|Den nest lengste i Norge.|2
+Omtrent hvor mange tusen innbyggere har Oslo kommune?|731|Byen har vokst med over 200 000 siden år 2000.|1
+Omtrent hvor mange tusen innbyggere har Bergen kommune?|295|Norges nest største kommune.|1
+Omtrent hvor mange tusen innbyggere har Trondheim kommune?|218|Norges tredje største kommune.|2
+Omtrent hvor mange tusen innbyggere har Stavanger kommune?|152|Fjerde størst, og størst i Rogaland.|2
 Hvor mange tusen kvadratkilometer er Norge med Svalbard og Jan Mayen, omtrent?|385|Uten dem er det rundt 324 000 kvadratkilometer.|2
 Omtrent hvor mange kvadratkilometer er Oslo kommune?|454|To tredeler er skog og vann.|2
 Hvor mange kilometer lang er Bergensbanen mellom Hønefoss og Bergen, omtrent?|371|Banen går over Hardangervidda og åpnet i 1909.|2
 Hvor mange kilometer lang er Nordlandsbanen, omtrent?|729|Norges lengste jernbanestrekning, fra Trondheim til Bodø.|3
-Hvor mange meter over havet ligger Myrdal stasjon, der Flåmsbana møter Bergensbanen?|866|Flåmsbana starter nede ved fjorden og klatrer hele veien på 20 kilometer.|2
+Hvor mange meter over havet ligger Myrdal stasjon, der Flåmsbana møter Bergensbanen?|867|Flåmsbana starter nede ved fjorden og klatrer hele veien på 20 kilometer.|2
 Hvor mange figurer er det på Monolitten i Vigelandsparken?|121|Den er hogd i én blokk og er over 14 meter høy.|2
-Hvor mange meter over havet ligger Røros, omtrent?|628|Bergstaden står på UNESCOs verdensarvliste.|3
+Hvor mange meter over havet ligger Røros, omtrent?|630|Bergstaden står på UNESCOs verdensarvliste.|3
 @Historie|hist
 I hvilket år begravde Vesuv byen Pompeii?|79|Asken dekket byen, og den ble først gravd fram på 1700-tallet.|2
 I hvilket år falt det vestromerske riket, slik det vanligvis regnes?|476|Den siste keiseren ble avsatt av hærføreren Odovakar.|3
@@ -255,9 +255,9 @@ Hvor mange sekunder varer «Hotel California», omtrent?|391|6 minutter og 31 se
 Hvor mange sekunder varer komposisjonen «4′33″» av John Cage?|273|4 · 60 + 33 = 273. Musikerne spiller ingenting.|2
 @Teknologi|teknologi
 Hvor mange kilometer i timen flyr et vanlig rutefly, omtrent?|900|Lyden går rundt 1060 kilometer i timen i den høyden.|1
-Hvor mange kilometer i timen kjører det raskeste hurtigtoget i Kina som går i vanlig trafikk, mellom byene?|350|Noen tog går på magneter og er enda raskere, men på korte strekninger.|2
+Hvor mange kilometer i timen kjører det kinesiske hurtigtoget CR400 Fuxing på det raskeste i vanlig trafikk?|350|Kina prøver ut en etterfølger som skal kjøre enda raskere.|2
 Hvor mange kilometer i timen kjørte det japanske magnettoget som satte rekord i 2015?|603|Toget svever over skinnene.|3
-Hvor mange kilometer i timen er toppfarten til Flytoget?|210|Det er også farten på Gardermobanen.|2
+Hvor mange kilometer i timen var toppfarten til Flytoget da det startet i 1998?|210|Gardermobanen ble bygd for den farten.|2
 Hvor mange passasjerer har Airbus A380 plass til med bare økonomiklasse, høyest tillatte tall?|853|De fleste selskapene har rundt 500 seter.|3
 Hvor mange passasjerer har en Boeing 737-800 vanligvis, slik Norwegian bruker den?|186|Seks seter på hver rad med en midtgang.|2
 Hvilken feilkode får du når en nettside ikke finnes?|404|404 betyr at tjeneren svarer, men ikke finner siden.|1
