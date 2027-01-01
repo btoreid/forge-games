@@ -158,7 +158,9 @@ Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøre
 
 ## Google-konto
 
-Innlogging er frivillig og tar vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
+På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen `laast`, og da vises bare innloggingssiden `#port`. `forge.konto.g` er svaret sist (1 eller 0), så den som er inne, kan spille uten nett. Sider der man spiller alene under `live/`, kaller `krevInn()` fra `felles.js`. Låsen ligger i nettleseren: filene på tjeneren er åpne, og det er bare databasen som er beskyttet av regler. Den installerte appen kan ikke bruke Google-innlogging og er åpen. På localhost er låsen av, unntatt når `forge.test.laast` er satt. GitHub Pages og firebaseapp.com sender videre til den riktige adressen.
+
+Innloggingen tar også vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
 
 Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
 
@@ -168,11 +170,12 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 ## Bare for inviterte
 
-`stengt: true` i databasen gjør at bare godkjente kan lagre på Google-konto og lage TV-rom. Reglene håndhever det. Spillfilene er åpne for alle med lenken, og gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
+`stengt: true` i databasen gjør at bare godkjente slipper inn på siden, kan lagre på Google-konto og lage TV-rom. Reglene håndhever lagring og rom. Er den av, holder det å logge inn. Gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
 
 - `eier` = uid-en til den som godkjenner. Settes for hånd i Firebase-konsollen.
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
 - Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
+- `invitasjon/<kode>` = `{t: utløp}`. Eieren lager den fra kontokortet («Inviter med QR-kode»), og den gjelder i et døgn. Den som åpner `/#inviter=<kode>` og logger inn, skriver seg selv inn i `medlem` med koden i `i`, og reglene sjekker at den finnes og ikke er utløpt. «Trekk tilbake» sletter den.
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
 
@@ -204,6 +207,18 @@ Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/op
 - Kan ikke versjonen hentes, starter spillet som vanlig.
 
 Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom` og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
+
+## Koble til TV-en én gang
+
+Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.
+
+- `live/stue-tv.html` er TV-en før noe spill er valgt, og `live/stue.html` er mobilen (`s.spill = 'stue'`). Den som styrer, velger spill der, og rommet går videre med `Bytt`.
+- QR-koden i alle TV-spillene er `Bytt.lenke(kode)`, altså `stue.html#KODE`. Den er helt lik hele kvelden. Siden sender mobilen til spillet TV-en står i, og en mobil som alt er med, kommer rett inn igjen som samme spiller. `live/` uten kode går også dit.
+- `Bytt.skann(adresse)` er overskriften ved koden. Etter et bytte står det «Dere er fortsatt tilkoblet».
+- `Bytt.folg` viser stripa «Tilkoblet TV-en» på mobilen. Etter et bytte sier den hvilket spill det er, og at ingen skal skanne på nytt. Under spillet er den en grønn prikk ved navnet, og den blir oransje når nettet er borte.
+- Forsiden har ett kort for TV-en (`.tvk`). Et TV-spill som også kan spilles alene, er en vanlig flis med `data-kat`. Et spill som bare finnes på TV, vises bare som bilde i kortet.
+
+Et nytt TV-spill legges i `SPILL` i `bytt.js`, og nøkkelen `forge.<spill>.rom` i `ROM` i `stue.html` og i TV-kortet i `index.html`. Test: `stue`.
 
 ## Bytte TV-spill i samme rom
 
