@@ -202,7 +202,7 @@ Den gamle adressen virker videre. Flyttingen tas i denne rekkefølgen, for låse
 2. Google Cloud, nettklienten: legg til `https://games.forgeas.no/` som omdirigeringsadresse. Firebase, Authentication: legg til `games.forgeas.no` under godkjente domener.
 3. Firebase Hosting: legg til `games.forgeas.no`, og legg postene konsollen viser, i Cloudflare med «DNS only».
 4. DNS-postene for spillene og regelen i Cloudflare.
-5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes kontaktadressen, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
+5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes kontaktadressen, Forge AS settes inn som ansvarlig i `personvern.html`, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
 
 Test: `adresser`.
 
