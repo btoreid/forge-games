@@ -1,6 +1,7 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
-1.192|Musikken: hammeren er dempet i alle TV-spillene, og Forge0-100, Forge0-1000, ForgeIQ og ForgeRumble har fått egne låter.
+1.193|Musikken: hammeren er dempet i alle TV-spillene, og Forge0-100, Forge0-1000, ForgeIQ og ForgeRumble har fått egne låter.
+1.192|Siden er låst: logg inn med Google for å spille. Administrator kan invitere med QR-kode.
 1.191|Nytt spill: Forge0-1000, med egne spørsmål der svaret er fra 0 til 1000. Forge0-100 forteller hva personene er kjent for.
 1.190|Forge0-100: klokka på mobilen følger TV-en, og svaret sendes ikke før du er ferdig med tallet.
 1.189|ForgeMarch er mye hardere: du må flytte deg hele tiden, og kjempene slår tett og i tre faser
