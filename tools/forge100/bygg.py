@@ -87,6 +87,14 @@ h, n = re.subn(r'const LAND=.*?;/\*kart\*/', lambda m: 'const LAND=' + json.dump
 p.write_text(h, encoding='utf-8')
 # samme bank til TV-spillet: kategori, spørsmål, svar, merknad, gruppe, årstall, nivå, begrunnelse, figurkode
 (ROOT / 'live/bank.js').write_text('/* Laget av tools/forge100/bygg.py */\nconst BANK=' + json.dumps([list(r[:11] if r[10] else r[:10] if r[9] else r[:9]) for r in rows], ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,a,n,g,y,l,e,v,k,p])=>({c,q,a,n,g,y,l,e,v,...(k?{k}:{}),...(p?{p}:{})}));\nconst PFOTO=' + json.dumps({b[0]: f'{b[1]}, {b[2]}' for b in BILDER.values()}, ensure_ascii=False, separators=(',', ':')) + ';\nconst OMSKREVET=' + json.dumps({v: k for k, v in OM.items()}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+# kildene til portrettene: navn, fotograf, lisens og lenke til vilkårene
+import html
+def vilkar(l):
+    m = re.match(r'CC (BY(?:-SA)?) (\d\.\d)(?: (\w\w))?$', l, re.I)
+    if m: return f'https://creativecommons.org/licenses/{m[1].lower()}/{m[2]}/' + (f'{m[3]}/' if m[3] else '')
+    return {'CC0': 'https://creativecommons.org/publicdomain/zero/1.0/', 'Open Government Licence 3.0': 'https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/', 'GODL-India': 'https://data.gov.in/government-open-data-license-india'}.get(l)
+def rad(n, b): u = vilkar(b[2]); return f'<li><img src="personer/{b[0]}.webp" alt="" loading="lazy" width="72" height="90"><div><a href="{html.escape(b[3])}" rel="noopener">{html.escape(n)}</a><br>{html.escape(b[1])}, ' + (f'<a href="{u}" rel="license noopener">{b[2]}</a>' if u else b[2]) + '</div></li>'
+(ROOT / 'live/personbilder.html').write_text((H / 'personer.mal.html').read_text(encoding='utf-8').replace('__LISTE__', '\n'.join(rad(n, b) for n, b in sorted(BILDER.items()))).replace('__ANTALL__', str(len(BILDER))), encoding='utf-8')
 # figurene bak «i»-knappen (kart, periodesystem, tidslinje) hentes fra index.html, så TV-en tegner dem likt
 kode = re.search(r'const NAMN=new Intl.*?\n  return\'\'}\n', h, re.S).group(0)
 (ROOT / 'live/figur.js').write_text('/* Laget av tools/forge100/bygg.py fra index.html */\nconst figur=(()=>{let S;const LAND=' + json.dumps(LAND, separators=(',', ':')) + ';\nconst year=q=>{const m=q.y&&q.n.match(/\\d{3,4}/);return m?m[0]:\'\'},byQ=t=>BANK.find(b=>b.q===t);\n' + kode + 'return(q,qs,used)=>{S={qs,used};return figur(q)}})();\n', encoding='utf-8')
