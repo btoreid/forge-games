@@ -86,16 +86,13 @@ Hvor mange meter høy er One World Trade Center i New York, med spiret?|541|1776
 Omtrent hvor mange meter høy var Keopspyramiden da den var ny?|147|I dag er den rundt 138 meter.|2
 Hvor mange meter høyt er fossen Angel i Venezuela, fra topp til bunn?|979|Verdens høyeste foss.|1
 Hvor mange meter høy er Petronas-tårnene i Kuala Lumpur?|452|De to tårnene er knyttet sammen med en bro i 41. etasje.|3
-Hvor mange meter under havet ligger bredden av Dødehavet, omtrent?|440|Det laveste stedet på land. Vannet synker rundt en meter i året.|2
+Hvor mange meter under havet ligger bredden av Dødehavet, omtrent?|442|Det laveste stedet på land. Vannet synker rundt en meter i året.|2
 Hvor mange meter høy er Uluru over sletta rundt, omtrent?|348|Den røde klippen i Australia har også blitt kalt Ayers Rock.|3
 Hvor mange meter høy er Gateway Arch i St. Louis?|192|Buen er like bred som den er høy.|3
-Hvor mange trinn er det i det skjeve tårnet i Pisa? Svar omtrent.|294|Tallet varierer litt, for trappa på den ene siden har to trinn mindre.|3
-Omtrent hvor mange meter dyp er Nordsjøen i snitt?|95|Den er grunn. Norskerenna langs kysten vår går ned i over 700 meter.|3
 Omtrent hvor mange meter dypt er Bodensjøen på det dypeste?|251|Sjøen deles av Tyskland, Østerrike og Sveits.|3
 Omtrent hvor mange meter dypt er Loch Ness på det dypeste?|230|Det er mer vann der enn i alle sjøene i England og Wales til sammen.|2
 @Geografi|geo
 Hvor mange kilometer lang er Suezkanalen?|193|Den åpnet i 1869 og knytter Middelhavet til Rødehavet.|2
-Hvor mange kilometer lang er Themsen, omtrent?|346|Den renner gjennom London og ut i Nordsjøen.|3
 Hvor mange kilometer lang er Seinen, omtrent?|777|Den renner gjennom Paris og ut i Den engelske kanal.|3
 Omtrent hvor mange millioner innbyggere har USA?|342|Det er verdens tredje mest folkerike land.|1
 Omtrent hvor mange millioner innbyggere har Brasil?|214|Det er størst i Sør-Amerika.|2
@@ -207,7 +204,6 @@ Hvor mange kilokalorier er det i hundre gram smør, omtrent?|740|Smør er over 8
 Hvor mange kilokalorier er det i hundre gram ren olivenolje, omtrent?|900|Ren olje er bare fett: 100 · 9 = 900.|2
 Hvor mange kilokalorier er det i hundre gram sukker, omtrent?|400|Hvert gram karbohydrat gir fire kilokalorier.|2
 Hvor mange kilokalorier er det i hundre gram melkesjokolade, omtrent?|540|En vanlig plate på 200 gram har altså over tusen.|1
-Hvor mange kilokalorier er det i en Big Mac, omtrent?|505|Tallet varierer litt fra land til land.|2
 Hvor mange milligram koffein om dagen regnes som trygt for en frisk voksen?|400|Det er omtrent fire kopper kaffe.|2
 Hvor mange millimeter høyt er et A4-ark?|297|Og 210 millimeter bredt.|1
 Hvor mange millimeter bredt er et A4-ark?|210|Og 297 millimeter høyt.|2
@@ -238,15 +234,12 @@ Hvilket nummer har Harry Potters eget hvelv i Gringotts?|687|Foreldrene hans la 
 Hvor mange poeng er en gullsnopp verdt i rumpeldunk?|150|Kampen er over når den er fanget.|1
 Hvilket agentnummer har James Bond?|7|007. De to nullene betyr at han har lov til å drepe.|1
 Hvor mange engelske mil vil The Proclaimers gå først i refrenget på «I'm Gonna Be»?|500|Og så 500 til.|1
-Hvor mange episoder er det av «Friends»?|236|Fordelt på ti sesonger.|2
 Hvor mange episoder er det av «Seinfeld»?|180|Fordelt på ni sesonger.|3
 Hvor mange episoder er det av «The Big Bang Theory»?|279|Fordelt på tolv sesonger.|2
 Hvor mange episoder er det av «How I Met Your Mother»?|208|Fordelt på ni sesonger.|3
-Hvor mange episoder er det av den amerikanske «The Office»?|201|Fordelt på ni sesonger.|2
-Hvor mange minutter varer «Titanic» fra 1997, omtrent?|194|Tre timer og et kvarter. Filmen fikk elleve Oscar-priser.|2
+Hvor mange minutter varer «Titanic» fra 1997, omtrent?|195|Tre timer og et kvarter. Filmen fikk elleve Oscar-priser.|2
 Hvor mange minutter varer «Atter en konge» i kinoversjonen, omtrent?|201|Den siste filmen i «Ringenes herre» vant elleve Oscar-priser.|2
 Hvor mange minutter varer «Avengers: Endgame», omtrent?|181|Litt over tre timer.|2
-Hvor mange minutter varer «Tatt av vinden», omtrent?|238|Nesten fire timer, og med pause midtveis da den gikk på kino.|3
 Hvor mange minutter varer «Oppenheimer», omtrent?|180|Nøyaktig tre timer.|2
 Hvor mange sekunder varer «Bohemian Rhapsody», omtrent?|355|5 minutter og 55 sekunder: 5 · 60 + 55 = 355.|2
 Hvor mange sekunder varer «Stairway to Heaven», omtrent?|482|8 minutter og 2 sekunder: 8 · 60 + 2 = 482.|2

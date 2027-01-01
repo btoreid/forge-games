@@ -1,7 +1,7 @@
 /* Lages av tools/pwa.py fra tools/nytt.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/nytt.js for hånd.
    Lastes sammen med siden, så UTGAVE er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
 'use strict';
-const UTGAVE = '1.193', NYTT = [["1.193", ["Svar i Forge0-1000 er kontrollert, og flere tall er rettet."]], ["1.192", ["Siden er låst: logg inn med Google for å spille. Administrator kan invitere med QR-kode."]], ["1.191", ["Nytt spill: Forge0-1000, med egne spørsmål der svaret er fra 0 til 1000. Forge0-100 forteller hva personene er kjent for."]], ["1.190", ["Forge0-100: klokka på mobilen følger TV-en, og svaret sendes ikke før du er ferdig med tallet."]], ["1.189", ["ForgeMarch er mye hardere: du må flytte deg hele tiden, og kjempene slår tett og i tre faser"]], ["1.188", ["ForgeCodeBreaker: velg selv om koden kan ha like farger, og se hver rad forklart kule for kule."]]];
+const UTGAVE = '1.194', NYTT = [["1.194", ["Sju usikre spørsmål er tatt ut av Forge0-1000, og to svar er rettet."]], ["1.193", ["Flere svar i Forge0-1000 er slått opp og rettet."]], ["1.192", ["Siden er låst: logg inn med Google for å spille. Administrator kan invitere med QR-kode."]], ["1.191", ["Nytt spill: Forge0-1000, med egne spørsmål der svaret er fra 0 til 1000. Forge0-100 forteller hva personene er kjent for."]], ["1.190", ["Forge0-100: klokka på mobilen følger TV-en, og svaret sendes ikke før du er ferdig med tallet."]], ["1.189", ["ForgeMarch er mye hardere: du må flytte deg hele tiden, og kjempene slår tett og i tre faser"]]];
 (() => {
   const liste = NYTT.map(([v, l]) => `<section><h3>${v}</h3>${l.map(t => `<p>${t}</p>`).join('')}</section>`).join('');
   const hub = document.getElementById('verBtn');
