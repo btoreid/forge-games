@@ -65,7 +65,7 @@ for n, f in funn.items():
 def last(f):
     if (UT / f['fil']).exists(): return
     u = f['url'].split('?')[0]  # standardstørrelser, for Wikimedia stopper den som henter mange originaler
-    b = 960 if f['bredde'] > 960 else None
+    b = next((x for x in (960, 500) if f['bredde'] > x), None)
     if b:
         d = u.replace('/commons/', '/commons/thumb/') + f'/{b}px-' + u.rsplit('/', 1)[1]
         d += '.jpg' if u.lower().endswith(('.tif', '.tiff')) else '.png' if u.lower().endswith('.svg') else ''
@@ -74,7 +74,7 @@ def last(f):
     try: (UT / f['fil']).write_bytes(hent(u, 1))  # avvises bildet, prøves det igjen neste gang skriptet kjøres
     finally: time.sleep(10)
 with ThreadPoolExecutor(1) as p:
-    for f, r in [(f, p.submit(last, f)) for n, f in sorted(funn.items(), key=lambda x: x[1].get('bredde', 0) <= 960) if f.get('fri') and 'utelat' not in valg.get(n, {})]:  # originalene sist, for de gir lengst pause
+    for f, r in [(f, p.submit(last, f)) for n, f in sorted(funn.items(), key=lambda x: x[1].get('bredde', 0) <= 500) if f.get('fri') and 'utelat' not in valg.get(n, {})]:  # originalene sist, for de gir lengst pause
         try: r.result()
         except Exception as e: print('FEIL', f['tittel'], e, flush=True)
 print(len(funn), 'personer,', sum(bool(f.get('fri')) for f in funn.values()), 'med fritt bilde. Mangler:', ', '.join(f"{n} ({f.get('lisens')})" for n, f in funn.items() if not f.get('fri')))
