@@ -18902,7 +18902,9 @@ let harLov='';
 async function lov(B){
   if(harLov==A.u)return;const inv=invitasjon();const u=A.u,m=await db('GET','medlem/'+u).catch(e=>{if(!e.nei)throw e});
   if(m?.av){sett('forge.invitasjon',null);throw Error('stengt ute')}
-  if(!m?.t&&inv&&await db('PUT','medlem/'+u,{h:'google',e:A.e,i:inv,t:{'.sv':'timestamp'}}).then(()=>1,e=>{if(!e.nei)throw e;sett('forge.invitasjon',null)}))await db('DELETE','soknad/'+u).catch(()=>{});
+  const M={h:'google',e:A.e,i:inv,t:{'.sv':'timestamp'}},ja=p=>p.then(()=>1,e=>{if(!e.nei)throw e});
+  // a code for a limited number of people (n, from forgeas.no) is counted down in the same write, the rules ask for it
+  if(!m?.t&&inv&&(await ja(db('PUT','medlem/'+u,M))||await ja(db('PATCH','',{['medlem/'+u]:M,[`invitasjon/${inv}/n`]:{'.sv':{increment:-1}}}))||sett('forge.invitasjon',null)))await db('DELETE','soknad/'+u).catch(()=>{});
   else if(!m?.t){
     if(await db('GET','lagring/'+u+'/r')){await db('PUT','medlem/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}}).catch(e=>{if(!e.nei)throw e})}
     else if(await db('GET','stengt').catch(e=>{if(!e.nei)throw e})===true){
@@ -19050,21 +19052,22 @@ const fbkApne=async()=>{if(!await eierSjekk())return ikkeEier('Denne kontoen kan
 $('kontoFb').onclick=fbkApne;
 $('fbkKopi').onclick=async()=>{try{await navigator.clipboard.writeText(fbkValgt().map(([,x])=>`${x.s}: ${x.x}\n(${fbkUnder(x)})`).join('\n\n'));fbkSi('Kopiert.')}catch(e){fbkSi('Fikk ikke kopiert.')}};
 {const lukk=()=>{fbkOv.hidden=true};$('fbkLukk').onclick=lukk;fbkOv.onclick=e=>{if(e.target==fbkOv)lukk()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!fbkOv.hidden){e.stopImmediatePropagation();lukk()}},true)}
-// ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. Only the owner can make, see and remove it; the rules check it when it is used ----------
+// ---------- an invitation that approves by itself: invitasjon/<code> = {t: when it ends}. f = made by forgeas.no: never shown or removed here. Only the owner can make, see and remove it; the rules check it when it is used ----------
 {const io=$('invitSetOv');let K='',T=0;const si=t=>{$('invitSvar').textContent=t},adr=()=>location.origin+'/#inviter='+K;
 const tegn=async()=>{if(!window.qrcode)await new Promise((ok,nei)=>{const s=document.createElement('script');s.src='live/qr.js';s.onload=ok;s.onerror=nei;document.head.append(s)});
   const c=qrcode(0,'M');c.addData(adr());c.make();$('invitQr').innerHTML=c.createSvgTag({scalable:true,margin:2});$('invitDel').disabled=$('invitBort').disabled=false;$('invitBort').textContent='Trekk tilbake';
   si('Gjelder til '+new Date(T).toLocaleString('nb-NO',{weekday:'long',hour:'2-digit',minute:'2-digit'})+'. Alle som får lenken før det, slipper inn.')};
 const tom=t=>{K='';$('invitQr').textContent='';$('invitDel').disabled=true;si(t)};
-const hent=async ny=>{$('invitBort').disabled=true;try{const alle=await db('GET','invitasjon')||{},na=Date.now();
+const vaare=async()=>Object.fromEntries(Object.entries(await db('GET','invitasjon')||{}).filter(([,x])=>!x.f));
+const hent=async ny=>{$('invitBort').disabled=true;try{const alle=await vaare(),na=Date.now();
     for(const k in alle)if(alle[k].t<na)await db('DELETE','invitasjon/'+k);
     [K,T]=Object.entries(alle).filter(([,x])=>x.t>na+36e5).map(([k,x])=>[k,x.t])[0]||[];
     if(!K){K=Array.from(crypto.getRandomValues(new Uint8Array(20)),x=>'abcdefghijkmnpqrstuvwxyz23456789'[x&31]).join('');T=na+864e5;await db('PUT','invitasjon/'+K,{t:T})}
     await tegn()}catch(e){tom(e instanceof TypeError?'Ingen kontakt med nettet.':'Det gikk ikke. Prøv igjen.')}};
 $('kontoInvit').onclick=()=>{ov.hidden=true;tom('Lager koden …');io.hidden=false;hent()};
 $('invitDel').onclick=async()=>{const d={title:'Forge Games',text:'Du er invitert til Forge Games.',url:adr()};try{if(navigator.share&&matchMedia('(pointer:coarse)').matches)await navigator.share(d);else{await navigator.clipboard.writeText(d.url);si('Lenken er kopiert.')}}catch(e){if(e.name!='AbortError')si(d.url)}};
-// takes away every invitation that is out, then the same button makes a new one
-$('invitBort').onclick=async()=>{if(!K){tom('Lager koden …');return hent()}$('invitBort').disabled=true;try{await db('DELETE','invitasjon');tom('Invitasjonen er trukket tilbake. De som alt er inne, beholder tilgangen.');$('invitBort').textContent='Lag en ny'}catch(e){si('Det gikk ikke. Prøv igjen.')}$('invitBort').disabled=false};
+// takes away every invitation made here that is out, then the same button makes a new one
+$('invitBort').onclick=async()=>{if(!K){tom('Lager koden …');return hent()}$('invitBort').disabled=true;try{const k=Object.keys(await vaare());if(k.length)await db('PATCH','invitasjon',Object.fromEntries(k.map(k=>[k,null])));tom('Invitasjonen er trukket tilbake. De som alt er inne, beholder tilgangen.');$('invitBort').textContent='Lag en ny'}catch(e){si('Det gikk ikke. Prøv igjen.')}$('invitBort').disabled=false};
 const igjen=()=>{io.hidden=true};$('invitLukk').onclick=igjen;io.onclick=e=>{if(e.target==io)igjen()};addEventListener('keydown',e=>{if(e.key=='Escape'&&!io.hidden){e.stopImmediatePropagation();igjen()}},true)}
 $('tilLukk').onclick=()=>{tilOv.hidden=true};tilOv.onclick=e=>{if(e.target==tilOv)tilOv.hidden=true};
 const tilLenke=()=>{const inv=location.hash.match(/^#inviter=([a-z0-9]{20})$/);if(inv){history.replaceState(null,'',location.pathname);if(!inne(A)){sett('forge.invitasjon',{k:inv[1],t:Date.now()});harLov='';if(!A)port=true;vis();(opptatt||Promise.resolve()).catch(()=>{}).then(stille)}}if(location.hash=='#tilgang'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','1');tilApne()}if(location.hash=='#feedback'){history.replaceState(null,'',location.pathname);if(!A)sessionStorage.setItem('forge.tilgang','fb');fbkApne()}};addEventListener('hashchange',tilLenke);

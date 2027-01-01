@@ -8,7 +8,7 @@ const b64 = o => Buffer.from(JSON.stringify(o)).toString('base64url'), T = Date.
 const tok = (u, g) => `${b64({ alg: 'none', typ: 'JWT' })}.${b64({ sub: u, user_id: u, ...(g ? { email: u + '@test.no' } : {}), iat: T, auth_time: T, exp: T + 3600, aud: 'forge', iss: 'https://securetoken.google.com/forge', firebase: { sign_in_provider: g ? 'google.com' : 'anonymous', identities: {} } })}.`;
 const kall = (m, sti, v, q = '', h) => fetch(DB + sti + '.json?ns=' + NS + q, { method: m, headers: h, body: v === undefined ? undefined : JSON.stringify(v) });
 const rot = async (m, sti, v) => { const r = await kall(m, sti, v, '', { authorization: 'Bearer owner' }); if (!r.ok) throw Error('oppsett: ' + await r.text()); return r.json() };
-const som = { ingen: '', eier: '&auth=' + tok('eier', 1), venn: '&auth=' + tok('venn', 1), ny: '&auth=' + tok('ny', 1), ute: '&auth=' + tok('ute', 1), gjest: '&auth=' + tok('gjest'), annen: '&auth=' + tok('annen'), tv: '&auth=' + tok('tv') };
+const som = { ingen: '', eier: '&auth=' + tok('eier', 1), venn: '&auth=' + tok('venn', 1), ny: '&auth=' + tok('ny', 1), ute: '&auth=' + tok('ute', 1), gjest: '&auth=' + tok('gjest'), annen: '&auth=' + tok('annen'), ...Object.fromEntries(['to', 'tre', 'fire', 'fem'].map(x => [x, '&auth=' + tok(x, 1)])), tv: '&auth=' + tok('tv') };
 const prov = (ja, hvem, m, sti, v) => kall(m, sti, v, som[hvem]).then(async r => { await r.text(); if (![200, 401].includes(r.status)) throw Error(`${m} ${sti}: uventet svar ${r.status}`); krev(`${hvem} ${m} /${sti} skal være ${ja ? 'lov' : 'stengt'}`, r.ok === ja) });
 const lov = (...a) => prov(true, ...a), nei = (...a) => prov(false, ...a);
 
@@ -50,6 +50,13 @@ const lov = (...a) => prov(true, ...a), nei = (...a) => prov(false, ...a);
   await lov('venn', 'GET', 'lagring/venn'); for (const h of ['eier', 'ny', 'gjest', 'ute']) await nei(h, 'GET', 'lagring/venn');
   await nei('ny', 'PUT', 'lagring/venn', { ...L, f: '1' }); await nei('ny', 'PUT', 'lagring/ny', L); await nei('ute', 'PUT', 'lagring/ute', L); await nei('gjest', 'PUT', 'lagring/gjest', L);
   await nei('venn', 'PUT', 'lagring/venn', { ...L, f: 'feil' }); await nei('venn', 'PUT', 'lagring/venn', { ...L, f: '1', x: 1 }); await lov('venn', 'PUT', 'lagring/venn', { ...L, f: '1' }); await nei('ny', 'DELETE', 'lagring/venn'); await lov('venn', 'DELETE', 'lagring/venn');
+
+  // kode fra forgeas.no for et begrenset antall: telles ned i samme skriving som medlem, og bare da
+  const KF = 'e'.repeat(20), N1 = { '.sv': { increment: -1 } }, MF = h => ({ h: 'google', e: h + '@test.no', t: NA, i: KF }), begge = h => ({ ['medlem/' + h]: MF(h), [`invitasjon/${KF}/n`]: N1 });
+  await nei('eier', 'PUT', 'invitasjon/' + KF, { t: Date.now() + 1e7, f: 'ja' }); await nei('eier', 'PUT', 'invitasjon/' + KF, { t: Date.now() + 1e7, n: 101 }); await lov('eier', 'PUT', 'invitasjon/' + KF, { t: Date.now() + 1e7, f: true, n: 2 });
+  await nei('to', 'PUT', 'medlem/to', MF('to')); await nei('to', 'PUT', `invitasjon/${KF}/n`, N1); await nei('to', 'PATCH', '', { 'medlem/to': MF('to'), [`invitasjon/${KF}/n`]: 2 }); await nei('to', 'PATCH', '', { 'medlem/to': MF('to'), [`invitasjon/${KF}/n`]: 0 });
+  await lov('to', 'PATCH', '', begge('to')); await nei('to', 'PATCH', '', begge('to')); await nei('to', 'PUT', `invitasjon/${KF}/n`, N1); await nei('ute', 'PATCH', '', begge('ute')); await nei('venn', 'PATCH', '', begge('venn'));
+  const samtidig = await Promise.all(['tre', 'fire', 'fem'].map(h => kall('PATCH', '', begge(h), som[h]).then(r => r.ok))); krev('tre samtidig om siste plass: bare én slipper inn', samtidig.filter(Boolean).length === 1); krev('koden er brukt opp', await rot('GET', `invitasjon/${KF}/n`) === 0);
 
   // invitasjon slipper inn, og da virker lagring
   await lov('ny', 'PUT', 'medlem/ny', M(K)); await lov('ny', 'PUT', 'lagring/ny', L); await nei('ny', 'PUT', 'medlem/ny/av', true);
