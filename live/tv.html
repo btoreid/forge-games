@@ -153,7 +153,7 @@ function innkomst(d) {
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
-function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
+function styrer() { admin(); const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
 
 const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
 const pos = (v, r) => { const t = Math.PI * (1 - v / 100); return [200 + r * Math.cos(t), 200 - r * Math.sin(t)] };
@@ -220,7 +220,7 @@ function vis() { knapper(); musikk();
   if (G.ph === 'lobby') {
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master]; const mange = spillere().length + (regler(G.opt, G.opt.off, KATS.length).length > 4 ? 3 : 0) + (lite() ? 4 : 0) > 6, fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`; M.className = 'lob' + (mange ? ' mange' : ''); // mange spillere får en egen rad under koden
     M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div><h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(LENKE().replace(/^https?:\/\//, '').replace(/#.*/, ''))}</b> og skriv</p><div class="kode">${G.code}</div>
-<p>${m ? `<b>${esc(m.n)}</b> styrer spillet fra mobilen sin.` : 'Den som blir med først, styrer spillet.' + (PC ? ' Du kan også styre det herfra.' : '')}</p><p class="ide">${IDE}</p>${PC ? '<p class="lite" id="lydtips" hidden>Klikk hvor som helst her for å få lyd.</p>' : ''}<div class="rgl">${regler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div>${lite() ? `<p class="lite">${lite()}</p>` : ''}${mange ? '</div>' + fl : fl + '</div>'}`; const lt = $('#lydtips'); if (lt) lt.hidden = false; passe(M); lydtips(); // plass til lydtipset også når det kommer etterpå
+<p>${styrtekst(m, PC)}</p><p class="ide">${IDE}</p>${PC ? '<p class="lite" id="lydtips" hidden>Klikk hvor som helst her for å få lyd.</p>' : ''}<div class="rgl">${regler(G.opt, G.opt.off, KATS.length).map(t => `<span>${esc(t)}</span>`).join('')}</div>${lite() ? `<p class="lite">${lite()}</p>` : ''}${mange ? '</div>' + fl : fl + '</div>'}`; const lt = $('#lydtips'); if (lt) lt.hidden = false; passe(M); lydtips(); // plass til lydtipset også når det kommer etterpå
   } else if (G.ph === 'ask') {
     M.className = ''; M.innerHTML = `<div class="sp"><div class="kat">${esc(q().c)}</div><div class="q${q().q.length > 85 ? ' l' : ''}">${esc(q().q)}</div>${G.fri ? '' : '<div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div>'}<div class="fl svar" id="sv" style="justify-content:center"></div></div>`; klokke(); svart();
   } else if (G.ph === 'reveal') {
