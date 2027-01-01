@@ -64,6 +64,18 @@ uten = [r[1] for r, w in zip(rows, WHY) if not w[0] and not w[1]]; assert not ut
 bad = set(TXT) - {r[1] for r in rows}; assert not bad, ('begrunnelse uten spørsmål', bad)
 assert not any('|' in x or '`' in x or '${' in x or '\\' in x for w in WHY for x in w)
 rows = [(*r, *w) for r, w in zip(rows, WHY)]
+# Hva personen er kjent for (kjentfor.txt) og bildet av personen (personbilder.txt: navn|fil|fotograf|lisens|adresse, filen er live/personer/<fil>.webp). Svaret røpes ikke: teksten vises først med fasiten
+KJENT_FOR = {n: (l.split('|')[0].split(';')[0], l.split('|')[1]) for l in lines('kjentfor.txt') for n in l.split('|')[0].split(';')}
+BILDER = {(x := l.split('|'))[0]: x[1:] for l in lines('personbilder.txt')}; brukt_navn = set()
+for n, b in BILDER.items(): assert n in KJENT_FOR and len(b) == 4 and (ROOT / f'live/personer/{b[0]}.webp').exists(), ('personbilde', n)
+def person(q):
+    if not re.match(r'Hvor gammel (ble|var) |Når (ble .+ (født|henrettet|drept)|døde .+)\?', q): return '', ''
+    l = [n for n in KJENT_FOR if re.search(r'(?<!\w)' + re.escape(n) + r'(?!\w)', q, re.I)]
+    if not l: return '', ''
+    navn, k = KJENT_FOR[max(l, key=len)]; brukt_navn.add(navn); return k, BILDER.get(navn, [''])[0]
+rows = [(*r, *person(r[1])) for r in rows]
+bad = {v[0] for v in KJENT_FOR.values()} - brukt_navn; assert not bad, ('kjentfor.txt uten spørsmål', bad)
+bad = [r[1] for r in rows if r[0] == 'Kjente personer' and not r[9]]; assert not bad, ('mangler i kjentfor.txt', bad)
 # Teksten spillerne ser. Alt over bruker den gamle teksten, og den følger med til TV-spillet (OMSKREVET), så brukte spørsmål fortsatt regnes som brukt
 OM = dict(l.split('|') for l in lines('omskrevet.txt')); bad = set(OM) - {r[1] for r in rows}; assert not bad, ('omskrevet uten spørsmål', bad)
 rows = [(r[0], OM.get(r[1], r[1]), *r[2:]) for r in rows]; assert len({r[1] for r in rows}) == len(rows), 'to spørsmål har fått samme tekst'
@@ -74,7 +86,7 @@ h, n = re.subn(r'const BANK=`.*?`\.trim', lambda m: 'const BANK=`\n' + bank + '\
 h, n = re.subn(r'const LAND=.*?;/\*kart\*/', lambda m: 'const LAND=' + json.dumps(LAND, separators=(',', ':')) + ';/*kart*/', h); assert n == 1
 p.write_text(h, encoding='utf-8')
 # samme bank til TV-spillet: kategori, spørsmål, svar, merknad, gruppe, årstall, nivå, begrunnelse, figurkode
-(ROOT / 'live/bank.js').write_text('/* Laget av tools/forge100/bygg.py */\nconst BANK=' + json.dumps([list(r[:9]) for r in rows], ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,a,n,g,y,l,e,v])=>({c,q,a,n,g,y,l,e,v}));\nconst OMSKREVET=' + json.dumps({v: k for k, v in OM.items()}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
+(ROOT / 'live/bank.js').write_text('/* Laget av tools/forge100/bygg.py */\nconst BANK=' + json.dumps([list(r[:11] if r[10] else r[:10] if r[9] else r[:9]) for r in rows], ensure_ascii=False, separators=(',', ':')) + '.map(([c,q,a,n,g,y,l,e,v,k,p])=>({c,q,a,n,g,y,l,e,v,...(k?{k}:{}),...(p?{p}:{})}));\nconst PFOTO=' + json.dumps({b[0]: f'{b[1]}, {b[2]}' for b in BILDER.values()}, ensure_ascii=False, separators=(',', ':')) + ';\nconst OMSKREVET=' + json.dumps({v: k for k, v in OM.items()}, ensure_ascii=False, separators=(',', ':')) + ';\n', encoding='utf-8')
 # figurene bak «i»-knappen (kart, periodesystem, tidslinje) hentes fra index.html, så TV-en tegner dem likt
 kode = re.search(r'const NAMN=new Intl.*?\n  return\'\'}\n', h, re.S).group(0)
 (ROOT / 'live/figur.js').write_text('/* Laget av tools/forge100/bygg.py fra index.html */\nconst figur=(()=>{let S;const LAND=' + json.dumps(LAND, separators=(',', ':')) + ';\nconst year=q=>{const m=q.y&&q.n.match(/\\d{3,4}/);return m?m[0]:\'\'},byQ=t=>BANK.find(b=>b.q===t);\n' + kode + 'return(q,qs,used)=>{S={qs,used};return figur(q)}})();\n', encoding='utf-8')
@@ -82,4 +94,5 @@ css = [l for l in h.split('\n') if re.match(r'#nhWhy (svg|\.(kart|per|kake|ter|l
 (ROOT / 'live/figur.css').write_text('/* Laget av tools/forge100/bygg.py fra index.html */\n' + '\n'.join(css).replace('#nhWhy', '.fig') + '\n', encoding='utf-8')
 from collections import Counter
 print(len(rows), 'spørsmål,', sum(r[5] for r in rows), 'årstall'); print(Counter(r[0] for r in rows))
-print('nivå', Counter(r[6] for r in rows))
+print('nivå', Counter(r[6] for r in rows), 'kjent for:', sum(bool(r[9]) for r in rows), 'bilder:', sum(bool(r[10]) for r in rows))
+import runpy; runpy.run_path(str(H.parent / 'forge1000/bygg.py'), run_name='__main__')  # sidene til Forge0-1000 lages av TV- og mobilsiden her
