@@ -1,5 +1,7 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.201|Koble til TV-en én gang, og velg spill etterpå. Koden er den samme i alle spill, og mobilen viser at du fortsatt er tilkoblet.
+1.201|Ny forside: kategoriene er ruter du går inn i, og favorittene dine ligger rett under.
 1.200|Spørsmål med flere mulige svar er tatt ut eller gjort tydeligere i Forge0-100, Forge0-1000, ForgeQuiz, ForgeJunior og ForgeIQ.
 1.199|TV-spillene: navnene på alle som er med, får plass på skjermen, også når dere er mange.
 1.198|Starter du et TV-spill, får du styringen når du blir med på mobilen, også om andre kom først. Bruk samme Google-konto begge steder.
