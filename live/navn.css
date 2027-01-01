@@ -12,3 +12,5 @@
 .tab.tett.rund div{gap:.4rem}.tab.tett.rund .sn{width:2.6rem;display:flex;justify-content:flex-end;white-space:nowrap}
 /* To spalter i poenglista i ForgeRumble */
 .side .tab.to div{padding-inline:.45rem;gap:.28rem}.side .tab.to{font-size:1.1rem}.side .tab.to b{font-size:1.15rem}.side .tab.to .st:empty{display:none}
+/* Svarrutene i ForgeIQ skal aldri bli høyere enn plassen: figuren inni skjøv C og D under kanten når oppgaven gikk over to linjer */
+.akt>.vfg>.vf{contain:size}
