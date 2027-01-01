@@ -7,7 +7,7 @@
 .opp.fler:not(.fas):has(.q.xl) .top{grid-column:1}.opp.fler:not(.fas):has(.q.xl) .sde{grid-area:1/2/-1}
 .navn.lagt,.navn.lagt .nv{flex:none}.navn.lagt .nv{justify-content:start}.navn.lagt .nv span{background:#242424;color:var(--ink)}.lob .tx.mange .navn{margin-top:.8rem}.lob .tx.mange h2{font-size:2.15rem;margin:0 0 .3rem;white-space:nowrap}.lob .tx.mange .kode{font-size:4.8rem;margin:.3rem 0}.lob .tx.mange .rgl,.lob .tx.mange .ekstra{display:none}
 /* Poengtavla med flere enn 18: alle står der */
-.tab.full{gap:.14rem}.tab.full div{padding-block:0;line-height:1.3}.tab.full,.tab.full.rund .rp,.tab.full .sn{font-size:1.05rem}.tab.full.rund b,.tab.full b{font-size:1.1rem}.tab.full .bo{width:1.2rem;height:1.2rem;font-size:.75rem}.tab.full .sv,.tab.full div:not(.hode) .sv{font-size:1.15rem}.tab.full .hode span,.tab.full .hode b{font-size:1rem}.tab.full .fork{margin:0;font-size:.95rem}
+.tab.full{gap:.12rem;justify-content:flex-start!important}.tab.full div{flex:0 1 1.45rem;min-height:0;padding-block:0;line-height:1}.tab.full,.tab.full.rund .rp,.tab.full .sn{font-size:1.05rem}.tab.full.rund b,.tab.full b{font-size:1.1rem}.tab.full .bo{width:1.08rem;height:1.08rem;font-size:.7rem}.tab.full .nm{line-height:1.15}.tab.full .mk{height:1rem}.tab.full .sv,.tab.full.rund.tett div:not(.hode) .sv,.tusen .tab.full.rund.tett div:not(.hode) .sv{font-size:1.15rem}.tab.full .hode span,.tab.full .hode b{font-size:1rem}.tab.full .fork{margin:0;font-size:.95rem}
 /* Trangt: tallene tar mindre plass, så navnet får den */
 .tab.tett.rund div{gap:.4rem}.tab.tett.rund .sn{width:2.6rem;display:flex;justify-content:flex-end;white-space:nowrap}
 /* To spalter i poenglista i ForgeRumble */

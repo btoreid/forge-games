@@ -15,9 +15,11 @@ const mittBilde = () => bildeOk(les('forge.konto', null)?.b), visBilde = () => l
 const bildeAv = p => p.f ? `<img src="${esc(p.f)}" alt="" referrerpolicy="no-referrer" decoding="sync" onerror="this.remove()">` : '';
 const SV = { '.sv': 'timestamp' };
 /* Reglene for runden i korte ord, til forsiden på TV-en og mobilene */
-const regler = (o, av, k) => [o.n + ' spørsmål', o.t ? o.t + ' sekunder' : 'Uten tid', 'Nivå: ' + NIVAA.find(x => x[0] === o.lvl)[1].toLowerCase(), av.length === k ? 'Ingen kategorier valgt' : av.length ? `${k - av.length} av ${k} kategorier` : 'Alle kategorier', ...(o.bull ? ['Helt riktig gir −10 poeng'] : []), ...(o.fart ? ['Tempo teller'] : []), ...(o.hel ? ['Årstall teller hele veien'] : [])];
+/* Forge0-1000 er de samme sidene med TUSEN satt (tools/forge1000/bygg.py). TI er hvor mye større alt er */
+const TI = window.TUSEN ? 10 : 1, MAKSTALL = 100 * TI;
+const regler = (o, av, k) => [o.n + ' spørsmål', o.t ? o.t + ' sekunder' : 'Uten tid', 'Nivå: ' + NIVAA.find(x => x[0] === o.lvl)[1].toLowerCase(), av.length === k ? 'Ingen kategorier valgt' : av.length ? `${k - av.length} av ${k} kategorier` : 'Alle kategorier', ...(o.bull ? [`Helt riktig gir −${10 * TI} poeng`] : []), ...(o.fart ? ['Tempo teller'] : []), ...(o.hel ? ['Årstall teller hele veien'] : [])];
 /* Forge0-100 på én linje, for den som aldri har spilt før */
-const IDE = 'Alle svar er tall fra 0 til 100. Bommer du med 7, får du 7 poeng. Lavest sum vinner.';
+const IDE = `Alle svar er tall fra 0 til ${MAKSTALL}. Bommer du med ${7 * TI}, får du ${7 * TI} poeng. Lavest sum vinner.`;
 /* Varsel når det er lite igjen av ubrukte spørsmål. ny = antall ubrukte med valgene som er gjort, n = spørsmål i runden */
 const fåNye = (ny, n) => ny == null || ny >= 3 * n ? '' : ny ? `Bare ${ny} ${ny === 1 ? 'nytt' : 'nye'} spørsmål igjen med disse valgene.` : 'Alle spørsmål med disse valgene er brukt. De som er lengst siden, kommer igjen.';
 /* Spørsmålet uten svarhjelpen, til bruk når fasiten er vist */
@@ -89,6 +91,9 @@ function Nett(rolle) {
     forny: async k => { const r = await fetch(`${st}/v1/token?key=${CFG.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(k.r) }); if (!r.ok) throw Object.assign(Error('token ' + r.status), r.status === 400 ? { nei: 400 } : {}); const d = await r.json(); return { k: d.id_token, x: Date.now() + (d.expires_in - 120) * 1000 } },
     tid };
 }
+/* Spillene på nettet er låst til Google-kontoen er godkjent (se forgeSky.inne i index.html). Sidene der man spiller alene, sender den som ikke er inne til innloggingen. TV-sidene har tilgang() under, og gjester med kode slipper inn. */
+const laast = () => { const A = les('forge.konto', null); return (/\.(web|firebaseapp)\.(app|com)$|\.github\.io$/.test(location.hostname) || EMU && !!localStorage.getItem('forge.test.laast')) && !(A && (A.g ?? les('forge.konto.base', null)?.u === A.u)) };
+const krevInn = () => { if (laast()) { document.documentElement.hidden = true; location.replace('../') } };
 /* Navnet fra Google-kontoen som er logget inn i denne nettleseren (navnet står i Firebase-nøkkelen), ellers tomt */
 const googleNavn = () => { const A = les('forge.konto', null); if (!A?.u) return ''; let n = ''; try { n = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(A.k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).name || '' } catch (e) {} return (n || (A.e || '').split('@')[0]).trim() };
 const fornavn = () => googleNavn().split(/\s+/)[0].slice(0, 14);
@@ -113,7 +118,7 @@ async function tilgang(N, M) {
     if (!s && !m && !vist && /CrKey/.test(navigator.userAgent)) { await sok('Chromecast'); continue } // ingen tastatur der
     const nei = !!m?.av || (!s && les(SK, null) === me), nå = s ? s.k : nei ? 'nei' : 'spør';
     if (nå !== vist) { vist = nå;
-      M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Spillet starter av seg selv når denne skjermen er godkjent.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
+      M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Ta kontakt med administrator for å få den godkjent. Spillet starter da av seg selv.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
         : m?.av ? '<div class="mld til"><h2>Denne skjermen har ikke lenger tilgang</h2></div>'
         : `<form class="mld til"><h2>${nei ? 'Forespørselen ble ikke godkjent' : 'Bare for inviterte'}</h2><p>Skjermen må godkjennes én gang før den kan starte spill. De som skanner koden på skjermen, trenger ikke spørre.</p><label for="tiln">Hvem spør?</label><input id="tiln" maxlength="30" autocomplete="off" required placeholder="Navnet ditt" value="${esc(googleNavn().slice(0, 30))}"><button class="pri">Be om tilgang</button><p class="feil" role="alert"></p><div class="lagres"><p>Navnet og koden sendes på e-post til den som driver siden. Dette lagres:</p><ul><li>Navnet du skriver</li><li>Koden og en tilfeldig bruker-id for denne skjermen</li><li>Når du spurte</li></ul><p><a href="../personvern.html">Les mer om personvern</a></p></div></form>`;
       const f = M.querySelector('form'); if (f) { f.querySelector('input').focus({ preventScroll: true }); f.onsubmit = async e => { e.preventDefault(); const n = f.querySelector('input').value.trim(); if (!n || f.sender) return; f.sender = 1; try { await sok(n); bedt?.() } catch (x) { f.sender = 0; f.querySelector('.feil').textContent = 'Fikk ikke sendt. Prøv igjen.' } } }
