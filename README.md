@@ -197,6 +197,12 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 
 Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. Testene er `vekk` og `tatt-ut`.
 
+## Bytte navn på mobilen
+
+Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Knappen med blyant og navn øverst på mobilen er der hele tiden, i lobbyen, midt i spillet og på resultatet, og lobbyen har også «Bytt navn» under «Du er med». Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
+
+Et nytt TV-spill må ha: `Inngang.navnebytte({ N, NK, naa, beskjed })` én gang, `Inngang.navnet(p.n)` der siden tegnes, `Inngang.byttknapp` i lobbyen, og `#hv` uten navnet. Test: `navnebytte`.
+
 ## Ny versjon midt i kvelden
 
 Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/oppdater.js` gjør det, og bare når noen starter et spill, aldri midt i det. Flere versjoner på rad gir da én omlasting. TV-en sjekket først også i ro mellom to spill, men det ga «mye refreshs» da flere versjoner kom tett (Bjørn samme kveld).
