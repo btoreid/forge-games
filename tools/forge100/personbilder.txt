@@ -1,1 +1,9 @@
 # navn fra kjentfor.txt|filnavn i live/personer uten .webp|fotograf eller maler|lisens|adressen til kilden. Bare bilder som kan brukes i noe som selges
+Napoleon Bonaparte|Q517|Jacques-Louis David|offentlig eie|https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg
+Ludwig van Beethoven|Q255|Joseph Karl Stieler|offentlig eie|https://commons.wikimedia.org/wiki/File:Beethoven.jpg
+Johann Sebastian Bach|Q1339|Elias Gottlob Haussmann|offentlig eie|https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.png
+Frédéric Chopin|Q1268|Maria Wodzińska|offentlig eie|https://commons.wikimedia.org/wiki/File:Chopin,_by_Wodzinska.JPG
+Pjotr Tsjajkovskij|Q7315|Nikolai Kuznetsov|offentlig eie|https://commons.wikimedia.org/wiki/File:Portr%C3%A4t_des_Komponisten_Pjotr_I._Tschaikowski_(1840-1893).jpg
+Giuseppe Verdi|Q7317|A. Cairoli og Ernesto Mancastroppa|offentlig eie|https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_xilografia.jpg
+Edvard Grieg|Q80621|Bergen Offentlige Bibliotek|ingen kjente begrensninger|https://commons.wikimedia.org/wiki/File:(Edvard_Grieg_portrait)_(3470673354).jpg
+Ole Bull|Q318385|Abraham Bogardus|offentlig eie|https://commons.wikimedia.org/wiki/File:Ole_Bull_cabinet_card_portrait.jpg
