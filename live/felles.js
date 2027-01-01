@@ -91,6 +91,9 @@ function Nett(rolle) {
     forny: async k => { const r = await fetch(`${st}/v1/token?key=${CFG.apiKey}`, { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(k.r) }); if (!r.ok) throw Object.assign(Error('token ' + r.status), r.status === 400 ? { nei: 400 } : {}); const d = await r.json(); return { k: d.id_token, x: Date.now() + (d.expires_in - 120) * 1000 } },
     tid };
 }
+/* Spillene på nettet er låst til Google-kontoen er godkjent (se forgeSky.inne i index.html). Sidene der man spiller alene, sender den som ikke er inne til innloggingen. TV-sidene har tilgang() under, og gjester med kode slipper inn. */
+const laast = () => { const A = les('forge.konto', null); return (/\.(web|firebaseapp)\.(app|com)$|\.github\.io$/.test(location.hostname) || EMU && !!localStorage.getItem('forge.test.laast')) && !(A && (A.g ?? les('forge.konto.base', null)?.u === A.u)) };
+const krevInn = () => { if (laast()) { document.documentElement.hidden = true; location.replace('../') } };
 /* Navnet fra Google-kontoen som er logget inn i denne nettleseren (navnet står i Firebase-nøkkelen), ellers tomt */
 const googleNavn = () => { const A = les('forge.konto', null); if (!A?.u) return ''; let n = ''; try { n = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(A.k.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')), x => x.charCodeAt(0)))).name || '' } catch (e) {} return (n || (A.e || '').split('@')[0]).trim() };
 const fornavn = () => googleNavn().split(/\s+/)[0].slice(0, 14);
@@ -115,7 +118,7 @@ async function tilgang(N, M) {
     if (!s && !m && !vist && /CrKey/.test(navigator.userAgent)) { await sok('Chromecast'); continue } // ingen tastatur der
     const nei = !!m?.av || (!s && les(SK, null) === me), nå = s ? s.k : nei ? 'nei' : 'spør';
     if (nå !== vist) { vist = nå;
-      M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Spillet starter av seg selv når denne skjermen er godkjent.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
+      M.innerHTML = s ? `<div class="mld til" role="status"><h2>Forespørselen er sendt</h2><p>Ta kontakt med administrator for å få den godkjent. Spillet starter da av seg selv.</p><p>Kode: <b>${esc(s.k)}</b></p></div>`
         : m?.av ? '<div class="mld til"><h2>Denne skjermen har ikke lenger tilgang</h2></div>'
         : `<form class="mld til"><h2>${nei ? 'Forespørselen ble ikke godkjent' : 'Bare for inviterte'}</h2><p>Skjermen må godkjennes én gang før den kan starte spill. De som skanner koden på skjermen, trenger ikke spørre.</p><label for="tiln">Hvem spør?</label><input id="tiln" maxlength="30" autocomplete="off" required placeholder="Navnet ditt" value="${esc(googleNavn().slice(0, 30))}"><button class="pri">Be om tilgang</button><p class="feil" role="alert"></p><div class="lagres"><p>Navnet og koden sendes på e-post til den som driver siden. Dette lagres:</p><ul><li>Navnet du skriver</li><li>Koden og en tilfeldig bruker-id for denne skjermen</li><li>Når du spurte</li></ul><p><a href="../personvern.html">Les mer om personvern</a></p></div></form>`;
       const f = M.querySelector('form'); if (f) { f.querySelector('input').focus({ preventScroll: true }); f.onsubmit = async e => { e.preventDefault(); const n = f.querySelector('input').value.trim(); if (!n || f.sender) return; f.sender = 1; try { await sok(n); bedt?.() } catch (x) { f.sender = 0; f.querySelector('.feil').textContent = 'Fikk ikke sendt. Prøv igjen.' } } }
@@ -147,6 +150,19 @@ const Vekk = {
   /* Alle som er borte fra lista, men ikke tatt ut av den som styrer. Mobilen deres venter da på å komme på plass igjen */
   liste() { const l = [...Object.keys(P).filter(u => !G.pl[u]), ...Object.keys(G.pl).filter(u => G.pl[u].vk)]; return l.length ? { vk: Object.fromEntries(l.map(u => [u, 1])) } : {} },
 };
+/* TV-spillene i 3D castes ofte som en Chrome-fane, og da lager maskinen video samtidig som den tegner. Derfor tegnes de aldri i mer enn full HD */
+const skala = () => Math.min(1.5, devicePixelRatio || 1, Math.sqrt(1920 * 1080 / (innerWidth * innerHeight)));
+/* Følger med på om bildet går jevnt: kalles med ms siden forrige bilde. Under 28 bilder i sekundet, eller mer enn tre rykk, i to perioder på 2,5 s på rad gir senk(tung).
+   kost() er ms ett bilde tar å tegne. tung er sann når det er tegningen som er treg, ellers er det castingen eller noe annet på maskinen, og da hjelper det også å tegne mindre.
+   Slipper nettleseren bare til noen få ganger i sekundet (skjult vindu), senkes det bare når tegningen er treg. */
+function Jevn(kost, senk) {
+  let t = 0, n = 0, rykk = 0, rad = 0;
+  return ms => {
+    if (ms > 1500) { t = n = rykk = rad = 0; return } t += ms; n++; if (ms > 80) rykk++; if (t < 2500) return;
+    const snitt = t / n; rad = snitt > 36 || rykk > 3 ? rad + 1 : 0; t = n = rykk = 0; if (rad < 2) return;
+    rad = 0; const tung = kost() > 28; if (tung || snitt < 180) senk(tung);
+  };
+}
 /* Skjermen skal ikke sovne midt i en runde */
 function vaaken() { // låsen slippes når siden skjules eller strømmen er lav, så den hentes på nytt ved neste trykk
   let l, i = false; const f = async () => { if (document.hidden || i || l && !l.released) return; i = true; try { l = await navigator.wakeLock?.request('screen') } catch (e) {} i = false }; document.addEventListener('visibilitychange', f); addEventListener('pointerdown', f); f();

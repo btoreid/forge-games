@@ -105,7 +105,7 @@ Reglene vises foran det første spørsmålet i et rom (`G.intro`). Siste spørsm
 
 `live/smie.js` har svarikonene og lasteikonet med hammer og ambolt. `live/lyd.js` lager musikk og lyder med Web Audio, uten lydfiler. Begge kan brukes av alle spillene i `live/`. Musikk som går mens en klokke teller ned, får en funksjon som gir sekundene som er igjen (`musikk(navn, f, rest)`), og tikkene settes med `nedtell`. Da faller slagene på sekundene; `lyd-klokke` måler det.
 
-Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
+Låtene er skrevet som noter i `live/laater.js`, som må lastes før `lyd.js` på sider med musikk. Hvert spill trekker fra sin egen liste (`SPILLELISTE`), og alle låtene i lista spilles før noen kommer igjen. Et nytt TV-spill skal ha sin egen lobby og egne spørsmålslåter i `SPILLELISTE`, og navnet på lista som andre felt i `Lyd(…)`, ellers høres det ut som ForgeQuiz. Endringer i miksen gjøres i `live/lyd.js`, så de gjelder alle spillene. Fjerde felt i `musikk` er spørsmålet eller runden: nytt nummer gir ny låt, samme nummer etter en pause fortsetter. Lobbyen bytter låt etter et snaut minutt. Rommene i ForgeEscape spiller `rom:<id>`: et nytt rom får en post i `LAATER` med samme id, ellers brukes `rommet`. `node tools/musikk/lag.js <mappe>` lager lydprøver, og med `--styrke` jevnes styrken ut; kjør det etter en ny låt. Test: `laater`.
 
 `tv()` i `lyd.js` kalles på hver TV-side: den vekker lyden når den har stanset, og viser en melding når nettleseren krever et trykk eller lyden er slått av. Test: `lyd-tv`.
 
@@ -150,7 +150,7 @@ Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en
 
 `live/escape-gater.js` har gåtene som kan brukes i alle rom. **Ingen gåte skal kunne løses på måfå:** `node tools/test/escape-flaks.js` lar en robot trykke tilfeldig og krever at den nesten aldri klarer det. Vanlig grep: flere valg som må stemme samtidig, en spak som sjekker alt på en gang, og seks sekunders sperre etter feil svar. `T=navn GANG=300` prøver bare én gåte. TV-en eier tilstanden; svaret sendes aldri til mobilene.
 
-`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis.
+`live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis. `Jevn` og `skala` i `live/felles.js` styrer det, også i ForgeRumble: aldri mer enn full HD, og ett trinn ned når bildet hakker i fem sekunder, også når det er castingen som er treg. Test: `jevn`. Når TV-siden lastes på nytt midt i et rom, settes `G` først når klokka er stilt og alt er klart, for resten av siden går i gang så snart `G` finnes. Test: `omlasting`.
 
 Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-ubaten`, `escape-nattoget`, `escape-museet`, `escape-romstasjon`, `escape-pyramiden`, `escape-urmaker`, `escape-hotellet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
 
@@ -160,7 +160,9 @@ Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøre
 
 ## Google-konto
 
-Innlogging er frivillig og tar vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
+På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen `laast`, og da vises bare innloggingssiden `#port`. `forge.konto.g` er svaret sist (1 eller 0), så den som er inne, kan spille uten nett. Sider der man spiller alene under `live/`, kaller `krevInn()` fra `felles.js`. Låsen ligger i nettleseren: filene på tjeneren er åpne, og det er bare databasen som er beskyttet av regler. Den installerte appen kan ikke bruke Google-innlogging og er åpen. På localhost er låsen av, unntatt når `forge.test.laast` er satt. GitHub Pages og firebaseapp.com sender videre til den riktige adressen.
+
+Innloggingen tar også vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
 
 Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
 
@@ -170,11 +172,12 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 ## Bare for inviterte
 
-`stengt: true` i databasen gjør at bare godkjente kan lagre på Google-konto og lage TV-rom. Reglene håndhever det. Spillfilene er åpne for alle med lenken, og gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
+`stengt: true` i databasen gjør at bare godkjente slipper inn på siden, kan lagre på Google-konto og lage TV-rom. Reglene håndhever lagring og rom. Er den av, holder det å logge inn. Gjester med romkode trenger ingen godkjenning. Et rom som er i gang, virker videre.
 
 - `eier` = uid-en til den som godkjenner. Settes for hånd i Firebase-konsollen.
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
 - Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
+- `invitasjon/<kode>` = `{t: utløp}`. Eieren lager den fra kontokortet («Inviter med QR-kode»), og den gjelder i et døgn. Den som åpner `/#inviter=<kode>` og logger inn, skriver seg selv inn i `medlem` med koden i `i`, og reglene sjekker at den finnes og ikke er utløpt. «Trekk tilbake» sletter den.
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
 

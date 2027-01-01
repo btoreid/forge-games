@@ -15,7 +15,7 @@ await A.click('#hb');await overlat('100',A,B,tv);await B.click('text=Neste spør
 // uten tid kan man angre til svaret vises
 await tv.waitForFunction(()=>G.ph==='reveal');await tv.evaluate(()=>{G.opt.t=0;neste()});await A.waitForSelector('.keys');await svar(A,9);await A.waitForSelector('.angre:not([hidden])');await A.click('.angre');await blir(tv,'Anna',null);
 // styring fra innstillingene på TV-en
-await tv.mouse.move(200,200);await tv.click('[data-k=inn]');await tv.waitForTimeout(300);await tv.screenshot({path:D+'an-100-tv.png'});await tv.click('#inn [data-gi]:has-text("Anna")');await A.waitForSelector('text=Nå er det du som styrer')};
+await tv.mouse.move(200,200);await tv.click('[data-k=inn]');await tv.waitForTimeout(300);await tv.screenshot({path:D+'an-100-tv.png'});await tv.click('#inn .sp1:has-text("Anna") [data-gi]');await A.waitForSelector('text=Nå er det du som styrer')};
 const quiz=async(navn,q)=>{const[tv,A,B]=await rom('quiz-tv.html'+q,'quiz.html');const trykk=(p,i)=>p.locator(`[data-n="${i}"]`).tap();await A.screenshot({path:D+`an-${navn}-lobby.png`});await overlat(navn,A,B,tv);await B.click('text=Start spillet');await B.click('text=Hopp over reglene');await B.waitForSelector('[data-n]');
 await A.waitForSelector('[data-n]');await trykk(A,1);await blir(tv,'Anna',1);await A.waitForSelector('.angre:not([hidden])');await A.screenshot({path:D+`an-${navn}-svart.png`});await A.click('.angre');await blir(tv,'Anna',null);await trykk(A,2);await blir(tv,'Anna',2);
 await trykk(B,0);await blir(tv,'Kari',0);await B.click('.angre');await blir(tv,'Kari',null);await tv.evaluate(()=>{dl=N.tid()+2500;send()});await B.waitForSelector('.poe');krev(navn+': gammelt svar gjelder når man ikke rekker et nytt',await v(tv,'Kari')===0&&await v(tv,'Anna')===2)};

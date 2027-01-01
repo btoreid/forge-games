@@ -1,7 +1,7 @@
 /* ForgeRumble alene på mobilen: rumble-tv.html?alene. Samme spill som på TV-en, men uten nett: støtene regnes ut her, du sikter rett på plata,
    og resten er datasmeder. Hendelser og regler ligger i rumble-tv.html. Her er skjermen og fingrene. */
 'use strict';
-const ALENE = new URLSearchParams(location.search).has('alene'), MEG = 'meg', AK = 'forge.rumble.meg';
+const ALENE = new URLSearchParams(location.search).has('alene'), MEG = 'meg', AK = 'forge.rumble.meg'; if (ALENE) krevInn();
 function NettAlene() { const ingen = async () => null; return { uid: async () => MEG, tid: () => Date.now(), put: ingen, patch: ingen, del: ingen, get: ingen, lytt: () => () => {} } }
 const AL = (() => {
   if (!ALENE) return null; const std = { v: 0, c: 0, mot: 3, niva: 0, n: 5, rekke: 0, best: 0, sett: 0 }; let v = { ...std, ...les(AK, {}) }, sikt = null, drar = null, meny = false, logg = false, el;
