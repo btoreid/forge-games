@@ -216,6 +216,7 @@ Test: `adresser`.
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
 - Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
 - `invitasjon/<kode>` = `{t: utløp}`. Eieren lager den fra kontokortet («Inviter med QR-kode»), og den gjelder i et døgn. Den som åpner `/#inviter=<kode>` og logger inn, skriver seg selv inn i `medlem` med koden i `i`, og reglene sjekker at den finnes og ikke er utløpt. «Trekk tilbake» sletter den.
+- `forhand/<e-post>` = `{t}`: godkjent av Admin på forgeas.no før første innlogging her. Nøkkelen er adressen fra Google med små bokstaver og komma i stedet for punktum. Bare eieren leser og skriver. Ved innlogging skriver kontoen seg inn i `medlem` og ut av `forhand` i samme skriving. Databasen er vår egen: ForgeApps har ingen tilgang ut over det eier-kontoen har.
 - Koder med `f: true` er laget av Admin på forgeas.no. QR-kortet viser og sletter dem ikke. `n` er hvor mange som kan bruke koden: appen teller ned i samme skriving som `medlem`, og reglene krever det. Slettes koden, slipper ingen nye inn.
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør, og når noen sender feedback. Oppsettet står øverst i filen.

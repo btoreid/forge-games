@@ -38,7 +38,7 @@
       ".read": "auth != null && root.child('eier').val() === auth.uid",
       "$u": {
         ".read": "auth != null && auth.uid === $u",
-        ".write": "auth != null && (root.child('eier').val() === auth.uid || (auth.uid === $u && data.child('av').val() !== true && (!newData.exists() || (!data.exists() && newData.child('h').val() === 'google' && auth.token.firebase.sign_in_provider === 'google.com' && (root.child('lagring/' + auth.uid).exists() || (newData.child('i').isString() && root.child('invitasjon/' + newData.child('i').val() + '/t').val() > now && (!root.child('invitasjon/' + newData.child('i').val() + '/n').exists() || newData.parent().parent().child('invitasjon/' + newData.child('i').val() + '/n').val() === root.child('invitasjon/' + newData.child('i').val() + '/n').val() - 1)))))) || (!data.exists() && newData.child('h').val() === 'tv' && newData.hasChildren(['n', 'k']) && auth.token.firebase.sign_in_provider === 'google.com' && (root.child('medlem/' + auth.uid + '/t').exists() && root.child('medlem/' + auth.uid + '/av').val() !== true)))",
+        ".write": "auth != null && (root.child('eier').val() === auth.uid || (auth.uid === $u && data.child('av').val() !== true && (!newData.exists() || (!data.exists() && newData.child('h').val() === 'google' && auth.token.firebase.sign_in_provider === 'google.com' && (root.child('lagring/' + auth.uid).exists() || (auth.token.email_verified === true && root.child('forhand/' + auth.token.email.toLowerCase().replace('.', ',')).exists()) || (newData.child('i').isString() && root.child('invitasjon/' + newData.child('i').val() + '/t').val() > now && (!root.child('invitasjon/' + newData.child('i').val() + '/n').exists() || newData.parent().parent().child('invitasjon/' + newData.child('i').val() + '/n').val() === root.child('invitasjon/' + newData.child('i').val() + '/n').val() - 1)))))) || (!data.exists() && newData.child('h').val() === 'tv' && newData.hasChildren(['n', 'k']) && auth.token.firebase.sign_in_provider === 'google.com' && (root.child('medlem/' + auth.uid + '/t').exists() && root.child('medlem/' + auth.uid + '/av').val() !== true)))",
         ".validate": "newData.hasChildren(['h', 't'])",
         "h": {
           ".validate": "newData.val() === 'google' || newData.val() === 'tv'"
@@ -66,13 +66,26 @@
         }
       }
     },
+    "forhand": {
+      ".read": "auth != null && root.child('eier').val() === auth.uid",
+      "$e": {
+        ".write": "auth != null && (root.child('eier').val() === auth.uid || (!newData.exists() && auth.token.firebase.sign_in_provider === 'google.com' && auth.token.email_verified === true && auth.token.email.toLowerCase().replace('.', ',') === $e))",
+        ".validate": "$e.length <= 254 && $e.matches(/^[^A-Z ]+@[^A-Z ]+,[^A-Z ]+$/) && newData.hasChildren(['t'])",
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$x": {
+          ".validate": false
+        }
+      }
+    },
     "invitasjon": {
       ".read": "auth != null && root.child('eier').val() === auth.uid",
       ".write": "auth != null && root.child('eier').val() === auth.uid",
       "$k": {
         ".validate": "$k.matches(/^[a-z0-9]{20}$/) && newData.hasChildren(['t'])",
         "t": {
-          ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 604800000"
+          ".validate": "newData.isNumber() && newData.val() > now && newData.val() <= now + 1209600000"
         },
         "f": {
           ".validate": "newData.val() === true"

@@ -18860,7 +18860,7 @@ async function tilbake(tekst){
   if(c.nonce!=inn.h||c.aud!=KLIENT)throw Error('nonce');
   const d=await post(`${ID}/v1/accounts:signInWithIdp?key=${API}`,{postBody:new URLSearchParams({id_token:t,providerId:'google.com',nonce:inn.n}).toString(),requestUri:location.origin,returnSecureToken:true,returnIdpCredential:false});
   const ny={u:d.localId,e:c.email||'',b:BILDE.test(c.picture)?c.picture:'',k:d.idToken,r:d.refreshToken,x:Date.now()+(d.expiresIn-120)*1000};
-  if(inn.hva=='slett'){if(!A||ny.u!=A.u)throw Error('feil konto');A=ny;await kall('DELETE');for(const n of['soknad','medlem'])await db('DELETE',n+'/'+A.u).catch(e=>{if(!e.nei)throw e});sett('forge.konto.sokt',null);await post(`${ID}/v1/accounts:delete?key=${API}`,{idToken:A.k});for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(null);return'Kontoen og kopien er slettet. Framgangen på denne telefonen er her fortsatt.'}
+  if(inn.hva=='slett'){if(!A||ny.u!=A.u)throw Error('feil konto');A=ny;await kall('DELETE');for(const n of['soknad','medlem'])await db('DELETE',n+'/'+A.u).catch(e=>{if(!e.nei)throw e});await db('PATCH','',forh()).catch(e=>{if(!e.nei)throw e});sett('forge.konto.sokt',null);await post(`${ID}/v1/accounts:delete?key=${API}`,{idToken:A.k});for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(null);return'Kontoen og kopien er slettet. Framgangen på denne telefonen er her fortsatt.'}
   const b=les(K.base,null);
   if(b&&b.u!=ny.u){valg=ny;vis();return''}
   hvem(ny);return await synk(true);
@@ -18895,15 +18895,17 @@ const lagBasen=b=>{sett(K.base,b);localStorage.removeItem('forge.konto.paavei')}
 // spurt = the player asked, so always look at the account. bare = take the account as it is, nothing from this phone
 // Only for the invited (stengt in the database): a new account asks once and saves when the owner has said yes. The rules enforce it, this only asks.
 // An account that saved before the site was closed puts itself on the list. Old rules answer no to stengt, which counts as open.
-let harLov='';
+// forhand/<address> = approved on forgeas.no before the first sign-in here. Only the owner sees that list; the account takes itself off it when it gets in
+let harLov='';const forh=()=>{const e=A.e?.toLowerCase().replaceAll('.',',');return e&&!/[#$[\]/]/.test(e)?{['forhand/'+e]:null}:{}};
 async function lov(B){
   if(harLov==A.u)return;const inv=invitasjon();const u=A.u,m=await db('GET','medlem/'+u).catch(e=>{if(!e.nei)throw e});
   if(m?.av){sett('forge.invitasjon',null);throw Error('stengt ute')}
-  const M={h:'google',e:A.e,i:inv,t:{'.sv':'timestamp'}},ja=p=>p.then(()=>1,e=>{if(!e.nei)throw e});
-  // a code for a limited number of people (n, from forgeas.no) is counted down in the same write, the rules ask for it
-  if(!m?.t&&inv&&(await ja(db('PUT','medlem/'+u,M))||await ja(db('PATCH','',{['medlem/'+u]:M,[`invitasjon/${inv}/n`]:{'.sv':{increment:-1}}}))||sett('forge.invitasjon',null)))await db('DELETE','soknad/'+u).catch(()=>{});
+  const G={h:'google',e:A.e,t:{'.sv':'timestamp'}},M={...G,i:inv},ja=p=>p.then(()=>1,e=>{if(!e.nei)throw e});
+  // first: yes if the address is on that list. Then a code; one for a limited number of people (n, from forgeas.no) is counted down in the same write, the rules ask for it
+  if(!m?.t&&await ja(db('PATCH','',{['medlem/'+u]:G,['soknad/'+u]:null,...forh()})));
+  else if(!m?.t&&inv&&(await ja(db('PUT','medlem/'+u,M))||await ja(db('PATCH','',{['medlem/'+u]:M,[`invitasjon/${inv}/n`]:{'.sv':{increment:-1}}}))||sett('forge.invitasjon',null)))await db('DELETE','soknad/'+u).catch(()=>{});
   else if(!m?.t){
-    if(await db('GET','lagring/'+u+'/r')){await db('PUT','medlem/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}}).catch(e=>{if(!e.nei)throw e})}
+    if(await db('GET','lagring/'+u+'/r'))await ja(db('PUT','medlem/'+u,G));
     else if(await db('GET','stengt').catch(e=>{if(!e.nei)throw e})===true){
       if(B)return; // the copy was deleted from another phone, jobb says so
       if(!await db('GET','soknad/'+u)){if(les('forge.konto.sokt',null)==u)throw Error('avslag');await db('PUT','soknad/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}});sett('forge.konto.sokt',u)}
@@ -18971,7 +18973,7 @@ function portVis(){
   $('portNy').hidden=!!A||inv||aapen;$('portAdm').hidden=!A&&inv}
 let aapen=false; // «Bare inviterte» is off: nobody has to ask
 // an invitation is a link or QR code from the owner (#inviter=code). It is kept through the trip to Google and used once, in lov
-const invitasjon=()=>{const i=les('forge.invitasjon',null);return i&&Date.now()-i.t<6048e5?i.k:''};
+const invitasjon=()=>{const i=les('forge.invitasjon',null);return i&&Date.now()-i.t<12096e5?i.k:''};
 function vis(){
   bilde();$('kontoTvRad').hidden=!A?.b;$('kontoTv').checked=les('forge.live.bilde',true)!==false;$('kontoHentB').hidden=!A||!!A.b;
   $('kontoValg').hidden=!valg;$('kontoInne').hidden=!A||!!valg;$('kontoLagres').hidden=!!valg;$('kontoHvem').textContent=A?.e||'Google';
