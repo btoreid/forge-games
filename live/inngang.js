@@ -28,7 +28,7 @@ body:has(#f) #nb{display:none}@media(max-width:519px){header:has(#hb:not([hidden
     const r = les(RK, null), fersk = r && navn && Date.now() - r.t < 108e5;
     let sk = null; try { sk = sessionStorage.getItem('forge.skannet'); sessionStorage.removeItem('forge.skannet') } catch (e) {} // koden er nettopp skannet fra forsiden: rett inn når navnet er kjent
     if (navn && sk && sk === kode()) { $('#m').innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`; return blimed(sk, navn) }
-    if (fersk && kode() === r.R) { $('#m').innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`; return blimed(r.R, navn) }
+    if (fersk && kode() === r.R) { $('#m').innerHTML = `<div class="midt">${SMIE.laster(Bytt.nettopp ? 'Du er fortsatt tilkoblet. Henter spillet …' : 'Kobler til …')}</div>`; return blimed(r.R, navn) }
     hjem(); if (!fersk || kode()) return;
     try {
       const me = await N.uid(), s = await N.get(`rooms/${r.R}/s`); if (!s?.pl?.[me] && !s?.vk?.[me]) return lagre(RK, null);
