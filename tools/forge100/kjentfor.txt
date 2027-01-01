@@ -1,0 +1,243 @@
+# navn (flere skrivemåter skilles med ;)|hva personen er kjent for. Vises sammen med svaret på spørsmål om hvor gammel noen ble, eller når noen ble født eller døde
+Napoleon Bonaparte;Napoleon|Fransk general og keiser som la under seg store deler av Europa.
+Ludwig van Beethoven|Tysk komponist. Skrev ni symfonier og ble døv mens han komponerte.
+Johann Sebastian Bach|Tysk komponist og organist i barokken.
+Frédéric Chopin|Polsk komponist og pianist, kjent for klavermusikken sin.
+Pjotr Tsjajkovskij|Russisk komponist. Skrev «Svanesjøen» og «Nøtteknekkeren».
+Giuseppe Verdi|Italiensk operakomponist. Skrev «Aida» og «La Traviata».
+Edvard Grieg|Norsk komponist. Skrev klaverkonserten i a-moll og musikken til «Peer Gynt».
+Ole Bull|Norsk fiolinist og verdensstjerne på 1800-tallet.
+Henrik Ibsen|Norsk dramatiker. Skrev «Peer Gynt» og «Et dukkehjem».
+Bjørnstjerne Bjørnson|Norsk forfatter. Skrev «Ja, vi elsker» og fikk Nobelprisen i litteratur.
+Knut Hamsun|Norsk forfatter. Skrev «Sult» og «Markens grøde».
+Sigrid Undset|Norsk forfatter. Skrev «Kristin Lavransdatter» og fikk Nobelprisen i litteratur.
+Alexander Kielland|Norsk forfatter fra Stavanger. Skrev «Gift» og «Skipper Worse».
+Henrik Wergeland|Norsk dikter som kjempet for 17. mai og for at jøder skulle få komme inn i landet.
+Camilla Collett|Norsk forfatter og kvinnesaksforkjemper. Skrev «Amtmandens Døttre».
+Edvard Munch|Norsk maler. Malte «Skrik».
+Gustav Vigeland|Norsk billedhugger. Laget skulpturene i Vigelandsparken i Oslo.
+Fridtjof Nansen|Polarforsker, vitenskapsmann og diplomat. Gikk over Grønland på ski og fikk Nobels fredspris.
+Roald Amundsen|Norsk polarforsker. Ledet den første ekspedisjonen som nådde Sørpolen.
+Thor Heyerdahl|Norsk forsker og eventyrer. Krysset Stillehavet på flåten Kon-Tiki.
+Vidkun Quisling|Leder i Nasjonal Samling og ministerpresident under den tyske okkupasjonen.
+Max Manus|Norsk motstandsmann og sabotør under krigen.
+Einar Gerhardsen|Statsminister for Arbeiderpartiet i 17 år etter krigen, kalt landsfaderen.
+Trygve Lie|Norsk politiker og FNs første generalsekretær.
+Haakon 7.|Norges konge fra 1905. Sa nei til tyskernes krav i 1940.
+Olav 5.;kong Olav|Norges konge fra 1957, kalt folkekongen. Vant OL-gull i seiling.
+kong Harald|Norges konge fra 1991. Seilte i OL tre ganger.
+Dronning Maud|Britisk prinsesse som ble Norges dronning i 1905.
+Kronprinsesse Märtha|Svensk prinsesse og norsk kronprinsesse. Talte Norges sak i USA under krigen.
+Sonja Henie|Norsk kunstløper og filmstjerne i Hollywood. Vant tre OL-gull.
+Grete Waitz|Norsk langdistanseløper. Vant New York Marathon ni ganger.
+Jahn Teigen|Norsk artist. Sang «Mil etter mil» og «Optimist».
+Wenche Foss|Norsk skuespiller, mest kjent fra Nationaltheatret.
+Rolv Wesenlund|Norsk komiker og skuespiller. Spilte i «Norske Byggeklosser» og «Fleksnes».
+Alf Prøysen|Norsk forfatter og visesanger. Skapte Teskjekjerringa.
+Thorbjørn Egner|Norsk forfatter. Skrev «Folk og røvere i Kardemomme by».
+Anne-Cath. Vestly|Norsk barnebokforfatter. Skrev om Mormor og de åtte ungene.
+Kjell Aukrust|Norsk forfatter og tegner. Skapte Flåklypa, Solan og Ludvig.
+Arne Næss|Norsk filosof og fjellklatrer, kjent for dypøkologien.
+Erik Bye|Norsk programleder, journalist og visesanger i NRK.
+Niels Henrik Abel|Norsk matematiker. Viste at femtegradslikninger ikke har en generell løsning.
+Isaac Newton|Engelsk fysiker og matematiker. Forklarte tyngdekraften og bevegelseslovene.
+Galileo Galilei|Italiensk astronom. Så Jupiters måner i teleskop og forsvarte at jorda går rundt sola.
+Charles Darwin|Britisk naturforsker. Forklarte evolusjonen med naturlig utvalg.
+Marie Curie|Polsk-fransk forsker på radioaktivitet. Fikk to nobelpriser.
+Nikola Tesla|Serbisk-amerikansk oppfinner, kjent for vekselstrømsmotoren.
+Thomas Edison|Amerikansk oppfinner. Laget fonografen og en lyspære som varte.
+Alfred Nobel|Svensk kjemiker. Fant opp dynamitten og opprettet nobelprisene.
+Stephen Hawking|Britisk fysiker. Forsket på sorte hull og skrev «A Brief History of Time».
+Louis Pasteur|Fransk kjemiker. Har gitt navn til pasteurisering og laget vaksine mot rabies.
+Alexander Fleming|Skotsk lege. Oppdaget penicillinet.
+Sigmund Freud|Østerriksk lege. Grunnla psykoanalysen.
+Karl Marx|Tysk filosof og økonom. Skrev «Kapitalen» og «Det kommunistiske manifest».
+Friedrich Nietzsche|Tysk filosof. Skrev «Slik talte Zarathustra».
+Immanuel Kant|Tysk filosof i opplysningstiden. Skrev «Kritikk av den rene fornuft».
+Alan Turing|Britisk matematiker. La grunnlaget for datamaskinen og hjalp til med å knekke Enigma.
+Niels Bohr|Dansk fysiker. Laget en modell av atomet og fikk Nobelprisen i fysikk.
+Robert Oppenheimer|Amerikansk fysiker. Ledet laboratoriet som laget den første atombomben.
+Florence Nightingale|Britisk sykepleier. Grunnla moderne sykepleie etter Krimkrigen.
+Neil Armstrong|Amerikansk astronaut. Det første mennesket på månen.
+Jurij Gagarin|Sovjetisk kosmonaut. Det første mennesket i verdensrommet.
+Steve Jobs|Amerikansk gründer. Var med på å starte Apple og lanserte iPhone.
+Walt Disney|Amerikansk filmskaper. Skapte Mikke Mus og Disneyland.
+Henry Ford|Amerikansk bilprodusent. Masseproduserte T-Forden på samlebånd.
+Ingvar Kamprad|Svensk gründer. Startet IKEA.
+Coco Chanel|Fransk motedesigner. Kjent for den lille sorte kjolen og parfymen Chanel No. 5.
+George Washington|USAs første president. Ledet hæren i uavhengighetskrigen.
+Abraham Lincoln|USAs president under borgerkrigen. Ledet kampen som avsluttet slaveriet.
+Theodore Roosevelt|USAs 26. president. Fikk Nobels fredspris og har gitt navn til teddybjørnen.
+Franklin D. Roosevelt|USAs president under depresjonen og andre verdenskrig. Valgt fire ganger.
+Richard Nixon|USAs president som gikk av etter Watergate-skandalen.
+Ronald Reagan|Filmskuespiller som ble USAs 40. president.
+George H.W. Bush|USAs president da Berlinmuren falt og under Golfkrigen.
+Martin Luther King|Amerikansk prest og leder i borgerrettsbevegelsen. Holdt talen «I Have a Dream».
+Malcolm X|Amerikansk borgerrettsforkjemper og talsmann for Nation of Islam.
+Rosa Parks|Amerikansk borgerrettsforkjemper. Nektet å gi fra seg plassen på bussen i Montgomery.
+Nelson Mandela|Kjempet mot apartheid, satt 27 år i fengsel og ble Sør-Afrikas president.
+Mahatma Gandhi|Ledet Indias kamp for frihet fra britene uten å bruke vold.
+Indira Gandhi|Indias første kvinnelige statsminister.
+Mor Teresa|Katolsk nonne som hjalp fattige i Kolkata. Fikk Nobels fredspris.
+Pave Johannes Paul 2.|Polsk pave i over 26 år. Den første ikke-italienske paven på 455 år.
+Adolf Hitler|Diktator i Nazi-Tyskland. Startet andre verdenskrig og sto bak holocaust.
+Josef Stalin;Stalin|Diktator i Sovjetunionen fra 1920-årene til 1953.
+Vladimir Lenin|Ledet den russiske revolusjonen i 1917 og grunnla Sovjetunionen.
+Benito Mussolini|Fascistisk diktator i Italia.
+Mao Zedong|Kommunistleder som grunnla Folkerepublikken Kina.
+Che Guevara|Argentinsk revolusjonær som var med i revolusjonen på Cuba.
+Fidel Castro|Ledet revolusjonen på Cuba og styrte landet i nesten 50 år.
+Mikhail Gorbatsjov|Sovjetunionens siste leder. Kjent for glasnost og perestrojka.
+Margaret Thatcher|Storbritannias første kvinnelige statsminister, kalt Jernkvinnen.
+Charles de Gaulle|Ledet de frie franske styrkene under krigen og ble Frankrikes president.
+Olof Palme|Svensk statsminister som ble skutt på gata i Stockholm.
+Dag Hammarskjöld|Svensk diplomat og FNs generalsekretær. Døde i en flyulykke i Afrika.
+Dronning Victoria|Britisk dronning i nesten 64 år. Har gitt navn til viktoriatiden.
+Dronning Elizabeth 2.|Britisk dronning i 70 år, lengre enn noen annen.
+Prins Philip|Gift med dronning Elizabeth 2. i over 73 år.
+Prinsesse Diana|Prinsesse av Wales, kjent for arbeidet mot landminer. Døde i en bilulykke i Paris.
+Marie Antoinette|Fransk dronning som ble henrettet i giljotin under revolusjonen.
+Ludvig 16.|Fransk konge som mistet makten under revolusjonen.
+Henrik 8. av England|Engelsk konge med seks koner. Brøt med paven.
+Peter den store|Russisk tsar. Grunnla St. Petersburg.
+Katarina den store|Tyskfødt keiserinne som styrte Russland i 34 år.
+Rembrandt|Nederlandsk maler. Malte «Nattevakten».
+Vincent van Gogh|Nederlandsk maler. Malte «Stjernenatt» og «Solsikker».
+Claude Monet|Fransk maler og impresjonist, kjent for vannliljene.
+Pablo Picasso|Spansk maler. Var med på å skape kubismen og malte «Guernica».
+Salvador Dalí|Spansk surrealist, kjent for de smeltende klokkene.
+Frida Kahlo|Meksikansk maler, kjent for selvportrettene sine.
+Andy Warhol|Amerikansk popkunstner, kjent for bilder av suppebokser og Marilyn Monroe.
+Michelangelo|Italiensk kunstner. Laget «David» og malte taket i Det sixtinske kapell.
+Astrid Lindgren|Svensk forfatter. Skrev om Pippi, Emil og Brødrene Løvehjerte.
+H.C. Andersen|Dansk forfatter. Skrev «Den stygge andungen» og «Den lille havfruen».
+Karen Blixen|Dansk forfatter. Skrev «Den afrikanske farm».
+Jane Austen|Engelsk forfatter. Skrev «Stolthet og fordom».
+Charles Dickens|Engelsk forfatter. Skrev «Oliver Twist» og «Et juleeventyr».
+Oscar Wilde|Irsk forfatter. Skrev «Bildet av Dorian Gray».
+Mark Twain|Amerikansk forfatter. Skrev om Tom Sawyer og Huckleberry Finn.
+Lev Tolstoj|Russisk forfatter. Skrev «Krig og fred» og «Anna Karenina».
+Fjodor Dostojevskij|Russisk forfatter. Skrev «Forbrytelse og straff».
+Franz Kafka|Tyskspråklig forfatter fra Praha. Skrev «Forvandlingen» og «Prosessen».
+Ernest Hemingway|Amerikansk forfatter. Skrev «Den gamle mannen og havet».
+Agatha Christie|Britisk krimforfatter. Skapte Hercule Poirot og Miss Marple.
+J.R.R. Tolkien|Britisk forfatter. Skrev «Hobbiten» og «Ringenes herre».
+George Orwell|Britisk forfatter. Skrev «1984» og «Kamerat Napoleon».
+Roald Dahl|Britisk forfatter med norske foreldre. Skrev «Charlie og sjokoladefabrikken» og «Matilda».
+Jules Verne|Fransk forfatter. Skrev «Jorden rundt på 80 dager».
+Arthur Conan Doyle|Britisk forfatter og lege. Skapte Sherlock Holmes.
+Goethe|Tysk forfatter. Skrev «Faust».
+John Lennon|Britisk musiker i The Beatles. Skrev «Imagine».
+George Harrison|Gitarist i The Beatles. Skrev «Here Comes the Sun».
+Freddie Mercury|Vokalist i Queen. Skrev «Bohemian Rhapsody».
+David Bowie|Britisk artist, kjent for «Space Oddity» og figuren Ziggy Stardust.
+Michael Jackson|Amerikansk artist, kalt «King of Pop». Ga ut «Thriller».
+Prince|Amerikansk artist og gitarist. Ga ut «Purple Rain».
+Whitney Houston|Amerikansk sanger, kjent for «I Will Always Love You».
+Jimi Hendrix|Amerikansk gitarist. Spilte USAs nasjonalsang på Woodstock.
+Janis Joplin|Amerikansk bluesrocksanger, kjent for «Piece of My Heart».
+Kurt Cobain|Vokalist og gitarist i Nirvana. Skrev «Smells Like Teen Spirit».
+Amy Winehouse|Britisk sanger, kjent for «Rehab» og albumet «Back to Black».
+Bob Marley|Jamaicansk artist som gjorde reggae kjent i hele verden.
+Johnny Cash|Amerikansk countryartist, kjent for «Ring of Fire».
+Frank Sinatra|Amerikansk sanger og skuespiller, kjent for «My Way».
+Louis Armstrong|Amerikansk jazztrompetist og sanger, kjent for «What a Wonderful World».
+Édith Piaf|Fransk sanger, kjent for «La Vie en rose».
+Tina Turner|Sanger, kjent for «The Best» og «What's Love Got to Do with It».
+Leonard Cohen|Kanadisk poet og artist. Skrev «Hallelujah».
+George Michael|Britisk artist i Wham!, kjent for «Last Christmas» og «Careless Whisper».
+Luciano Pavarotti|Italiensk operasanger og en av De tre tenorer.
+Maria Callas|Gresk-amerikansk sopran og en av operaens største stjerner.
+Aretha Franklin|Amerikansk sanger, kalt «Queen of Soul». Kjent for «Respect».
+Buddy Holly|Amerikansk rockepioner. Skrev «Peggy Sue» og døde i en flyulykke.
+Tupac Shakur|Amerikansk rapper, kjent for «California Love» og «Changes».
+Avicii|Svensk DJ og produsent, kjent for «Wake Me Up» og «Levels».
+James Dean|Amerikansk skuespiller, kjent for «Rebel Without a Cause».
+Audrey Hepburn|Skuespiller, kjent for «Breakfast at Tiffany's», og UNICEF-ambassadør.
+Grace Kelly|Amerikansk filmstjerne som ble fyrstinne av Monaco.
+Humphrey Bogart|Amerikansk skuespiller, kjent for «Casablanca».
+Marlon Brando|Amerikansk skuespiller, kjent som Don Corleone i «Gudfaren».
+Alfred Hitchcock|Britisk filmregissør. Laget «Psycho» og «Fuglene».
+Ingrid Bergman|Svensk skuespiller, kjent for «Casablanca».
+Greta Garbo|Svensk filmstjerne i Hollywood i 1920- og 1930-årene.
+Bruce Lee|Skuespiller og kampsportmester, kjent for «Enter the Dragon».
+Heath Ledger|Australsk skuespiller. Spilte Jokeren i «The Dark Knight».
+Robin Williams|Amerikansk skuespiller og komiker, kjent for «Mrs. Doubtfire».
+Sean Connery|Skotsk skuespiller. Den første James Bond på kino.
+Roger Moore|Britisk skuespiller. Spilte James Bond i sju filmer.
+Stan Laurel|Den tynne i komikerparet Helan og Halvan.
+Oliver Hardy|Den tykke i komikerparet Helan og Halvan.
+Patrick Swayze|Amerikansk skuespiller, kjent for «Dirty Dancing» og «Ghost».
+Muhammad Ali|Amerikansk bokser. Verdensmester i tungvekt tre ganger.
+Diego Maradona|Argentinsk fotballspiller. Verdensmester i 1986, kjent for «Guds hånd».
+Pelé|Brasiliansk fotballspiller. Verdensmester tre ganger.
+George Best|Nordirsk fotballspiller, stjerne i Manchester United.
+Johan Cruyff|Nederlandsk fotballspiller og trener i Ajax og Barcelona.
+Kobe Bryant|Amerikansk basketballspiller. Vant fem NBA-titler med Los Angeles Lakers.
+Ayrton Senna|Brasiliansk racerfører. Verdensmester i Formel 1 tre ganger.
+Al Capone|Gangster i Chicago i forbudstiden. Ble dømt for skattesvik.
+Osama bin Laden|Leder for al-Qaida, som sto bak angrepene 11. september.
+Saddam Hussein|Diktator i Irak til USA gikk inn i landet i 2003.
+Yasir Arafat|Palestinsk leder. Delte Nobels fredspris med Rabin og Peres.
+Mata Hari|Nederlandsk danser som ble henrettet for spionasje under første verdenskrig.
+Harry Houdini|Utbryterkonge og illusjonist.
+Amelia Earhart|Amerikansk flyger. Den første kvinnen som fløy alene over Atlanterhavet.
+Ernest Shackleton|Polarforsker. Reddet mannskapet etter at skipet Endurance ble knust i isen.
+Robert Falcon Scott|Britisk polarforsker som kom til Sørpolen etter Amundsen og døde på vei tilbake.
+James Cook|Britisk sjøfarer som kartla Stillehavet, New Zealand og østkysten av Australia.
+Thomas Jefferson|USAs tredje president. Skrev uavhengighetserklæringen.
+Woodrow Wilson|USAs president under første verdenskrig. Arbeidet for Folkeforbundet.
+Harry S. Truman|USAs president da atombombene ble sluppet over Japan.
+Dwight D. Eisenhower|General som ledet landgangen i Normandie, og senere USAs president.
+John F. Kennedy|USAs president under Cubakrisen. Ble skutt i Dallas.
+Lyndon B. Johnson|USAs president etter Kennedy. Undertegnet borgerrettsloven av 1964.
+Gerald Ford|Overtok som USAs president da Nixon gikk av.
+Jimmy Carter|USAs 39. president. Fikk Nobels fredspris i 2002.
+Bill Clinton|USAs president gjennom det meste av 1990-årene.
+George W. Bush|USAs president under angrepene 11. september og krigen i Irak.
+Barack Obama|USAs første svarte president. Fikk Nobels fredspris i 2009.
+Donald Trump|Eiendomsmann og TV-kjendis som ble valgt til USAs president to ganger.
+Joe Biden|USAs visepresident under Obama og senere president.
+Vladimir Putin|Tidligere KGB-offiser som har styrt Russland siden rundt 2000. Gikk til krig mot Ukraina.
+Emmanuel Macron|Frankrikes yngste president. Startet sitt eget parti.
+Winston Churchill|Storbritannias statsminister under andre verdenskrig. Fikk Nobelprisen i litteratur.
+Tony Blair|Britisk statsminister for Labour i ti år. Var med på invasjonen av Irak.
+Angela Merkel|Tysklands første kvinnelige forbundskansler. Satt i 16 år.
+Christian Michelsen|Skipsreder og statsminister da unionen med Sverige ble oppløst.
+Per Borten|Statsminister fra Senterpartiet. Ledet regjeringen fra 1965 til 1971.
+Trygve Bratteli|Statsminister for Arbeiderpartiet. Satt i tyske leirer under krigen.
+Odvar Nordli|Statsminister for Arbeiderpartiet fra 1976 til 1981.
+Gro Harlem Brundtland|Norges første kvinnelige statsminister. Ledet senere Verdens helseorganisasjon.
+Kåre Willoch|Statsminister for Høyre fra 1981 til 1986.
+Thorbjørn Jagland|Statsminister for Arbeiderpartiet, senere generalsekretær i Europarådet.
+Kjell Magne Bondevik|Prest og statsminister for Kristelig Folkeparti i to perioder.
+Jens Stoltenberg|Statsminister for Arbeiderpartiet og senere generalsekretær i NATO.
+Erna Solberg|Statsminister for Høyre i åtte år.
+Jonas Gahr Støre|Tidligere utenriksminister som ble statsminister for Arbeiderpartiet.
+Haakon 8.|Norges konge og sønn av kong Harald.
+Charles 3.|Britisk konge. Var tronarving i over 70 år.
+Dronning Margrethe 2.|Dansk dronning i 52 år, til hun overlot tronen til sønnen Frederik.
+Carl 16. Gustaf|Den svenske kongen som har sittet lengst på tronen.
+Pave Frans|Argentinsk pave. Den første fra Latin-Amerika.
+Mozart|Østerriksk komponist og vidunderbarn. Skrev «Tryllefløyten».
+Marilyn Monroe|Amerikansk filmstjerne, kjent for «Some Like It Hot».
+Elvis Presley|Amerikansk artist, kalt kongen av rock 'n' roll.
+Albert Einstein|Tyskfødt fysiker. Laget relativitetsteorien og formelen E = mc².
+Leonardo da Vinci|Italiensk kunstner og oppfinner. Malte «Mona Lisa».
+Charlie Chaplin|Britisk komiker og filmskaper. Skapte landstrykeren i stumfilmene.
+Tutankhamon|Egyptisk farao, kjent for graven med gullmasken.
+Jeanne d'Arc|Fransk bondejente som ledet soldater mot engelskmennene.
+Aleksander den store|Makedonsk konge som erobret riket fra Hellas til India.
+Julius Cæsar|Romersk hærfører som erobret Gallia og tok makten i Roma.
+Kleopatra|Den siste dronningen av det gamle Egypt.
+Malala|Pakistansk forkjemper for jenters rett til skolegang.
+Edmund Hillary|Newzealandsk fjellklatrer.
+Mark Zuckerberg|Amerikansk programmerer som startet Facebook.
+Bill Gates|Amerikansk programmerer og gründer bak Microsoft.
+Ingrid Alexandra|Datter av kong Haakon og Norges tronarving.
+Erling Braut Haaland|Norsk fotballspiss, kjent fra Manchester City.
+Martin Ødegaard|Norsk fotballspiller og kaptein i Arsenal.
+Lionel Messi|Argentinsk fotballspiller. Verdensmester i 2022.
+Cristiano Ronaldo|Portugisisk fotballspiller, kjent fra Manchester United og Real Madrid.
+Marit Bjørgen|Norsk skiløper med åtte OL-gull og 15 OL-medaljer.
+Bjørn Dæhlie|Norsk skiløper med åtte OL-gull.

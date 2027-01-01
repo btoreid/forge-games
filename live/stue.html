@@ -21,7 +21,7 @@ label{display:block;margin:14px 0 6px;font-weight:700}input{width:100%;height:54
 /* Koble til TV-en. QR-koden i alle TV-spillene peker hit, så den er den samme hele kvelden. Siden sender mobilen videre til spillet TV-en står i.
    Er ikke noe spill valgt ennå, velger den som styrer, her. */
 'use strict';
-const $ = s => document.querySelector(s), M = $('#m'), N = Nett('mobil'), RK = 'forge.stue.rom', NK = 'forge.live.navn';
+const $ = s => document.querySelector(s), M = $('#m'), N = Nett('mobil'), RK = 'forge.stue.rom', NK = 'forge.live.navn', ROM = ['live', 'tusen', 'quiz', 'iqtest', 'rumble', 'escape', 'stue'].map(s => `forge.${s}.rom`);
 let me, R = null, S = null, av = null, pane = '', ny0 = '', by0 = '', vm = null, medlem = false, puls, slipp;
 const minKode = () => (location.hash.slice(1).toUpperCase().match(/^[A-Z]{4}$/) || [''])[0], sjef = () => S?.master === me, jeg = () => S?.pl?.[me];
 const nett = ok => $('#nett').hidden = ok, TV_BORTE = 'TV-en svarer ikke. Sjekk at den er på, og at den har nett.';
@@ -39,7 +39,7 @@ function hjem(feil = '') {
 async function blimed(kode, navn) {
   const b = $('#f .go'); if (b) { b.disabled = true; b.textContent = 'Kobler til …' }
   try {
-    me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) return hjem('Fant ikke noe spill med den koden.');
+    me = await N.uid(); const s = await N.get(`rooms/${kode}/s`); if (!s) { for (const k of ROM) if (les(k, null)?.R === kode) lagre(k, null); return hjem('Fant ikke noe spill med den koden.') }
     await N.patch(`rooms/${kode}/p/${me}`, { n: navn.slice(0, 14), t: SV, b: false }); Inngang.bilde(N, `rooms/${kode}/p/${me}`); meldInn(N, `rooms/${kode}/p/${me}`);
     const til = s.spill || ''; if (til !== 'stue' && /^[a-z]{0,12}$/.test(til)) { lagre(`forge.${til || 'live'}.rom`, { R: kode, t: Date.now() }); return location.replace(`${til ? til + '.html' : './'}#${kode}`) }
   } catch (e) { return hjem(e.nei === 401 || e.nei === 403 ? 'Fant ikke noe spill med den koden.' : 'Får ikke kontakt. Sjekk nettet og prøv igjen.') }
@@ -75,6 +75,6 @@ M.addEventListener('click', e => {
 });
 Oppdater.mobil(() => R && medlem ? S : null, () => !pane);
 /* Er mobilen alt koblet til et rom, går den rett inn igjen, også når noen skanner koden på nytt */
-const rom = ['live', 'quiz', 'iqtest', 'rumble', 'escape', 'stue'].map(s => `forge.${s}.rom`).filter(k => { const r = les(k, null); return r && (!minKode() || r.R === minKode()) }).sort((a, b) => les(b).t - les(a).t)[0];
-if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillene er ikke satt opp.</p></div>'; else Inngang.start(N, rom || RK, les(NK, ''), hjem, blimed);
+const rom = ROM.filter(k => { const r = les(k, null); return r && (!minKode() || r.R === minKode()) }).sort((a, b) => les(b).t - les(a).t)[0];
+if (!KLAR) M.innerHTML = '<div class="midt"><h1>Ikke klart ennå</h1><p>TV-spillene er ikke satt opp.</p></div>'; else Inngang.start(N, location.search === '?ny' ? RK : rom || RK, les(NK, ''), hjem, blimed);
 </script></body></html>
