@@ -27,7 +27,7 @@ await p.evaluate(k=>{localStorage['forge.konto']=k},KONTO);await p.reload();awai
 await p.goto(GML+'/');await p.waitForSelector('#hub',{state:'visible'});krev('den gamle adressen virker fortsatt'+(av?', uten knapp':''),await p.locator('#nyAdrBtn').isHidden()==av);
 await p.context().route(GML+'/',r=>r.fulfill({contentType:'text/html',body:html.replace('const NY_ADRESSE=false','const NY_ADRESSE=true')}));
 await p.reload();await p.click('#nyAdrBtn');await p.waitForURL(NY+'/');await p.waitForSelector('#hub',{state:'visible'});const l=await p.evaluate(()=>({...localStorage}));krev('knappen flytter framgang og innlogging',l['forgeslide.best']=='77'&&JSON.parse(l['forge.konto']).u=='u1');
-await p.goto(GML+'/');await p.waitForSelector('#nyAdrBtn',{state:'visible'});await p.screenshot({path:'adresser.png'})}
+await p.goto(GML+'/');await p.waitForSelector('#nyAdrBtn',{state:'visible'});krev('knappen står øverst',(await p.locator('#nyAdrBtn').boundingBox()).y<160);await p.screenshot({path:'adresser.png'})}
 
 // fra den gamle adressen: framgang og innlogging er med, men aldri over noe som finnes
 const pakk=d=>'#flytt='+require('zlib').gzipSync(JSON.stringify(d)).toString('base64url');
