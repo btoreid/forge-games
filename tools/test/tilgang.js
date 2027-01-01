@@ -32,7 +32,7 @@ krev('og å godkjenne seg selv',await kode(nye,'PUT','medlem/$',{h:'google',e:'n
 for(const[m,s,v]of[['GET','soknad'],['GET','medlem'],['GET','medlem/'+E],['GET','eier'],['PUT','eier',Y],['DELETE','stengt'],['PUT','soknad/annen',{h:'tv',n:'x',k:'AAAA',t:1}],['DELETE','soknad/'+E+'x']])krev(m+' '+s+' er stengt for andre',await kode(nye,m,s,v)==401);
 // TV
 const tv=await ny('tv',false);await tv.goto(U+'live/tv.html');await tv.waitForSelector('#tiln');await tv.screenshot({path:D+'tilgang-tv.png'});await tv.fill('#tiln','Ola');await tv.keyboard.press('Enter');await tv.waitForSelector('text=Forespørselen er sendt');await tv.screenshot({path:D+'tilgang-tv-sendt.png'});
-await eier.reload();await eier.click('#brukerBtn');await eier.waitForSelector('text=Tilgang (2 venter)');await eier.click('#kontoTil');await eier.waitForSelector('.tilr .pri');await eier.waitForTimeout(400);await eier.screenshot({path:D+'tilgang-eier.png'});krev('kortet får plass',await eier.evaluate(()=>{const k=document.querySelector('#tilgangSetOv .card');return k.scrollWidth<=k.clientWidth}));
+await eier.reload();await eier.click('#brukerBtn');await eier.waitForSelector('#kontoTil:has-text("2 venter")');await eier.click('#kontoTil');await eier.waitForSelector('.tilr .pri');await eier.waitForTimeout(400);await eier.screenshot({path:D+'tilgang-eier.png'});krev('kortet får plass',await eier.evaluate(()=>{const k=document.querySelector('#tilgangSetOv .card');return k.scrollWidth<=k.clientWidth}));
 await eier.locator('.tilr',{hasText:'Ola'}).locator('text=Godkjenn').click();await tv.waitForSelector('.kode');krev('TV-en starter av seg selv',true);
 const rom=(await tv.textContent('.kode')).trim();
 // skjermen kjenner igjen kontoen som er logget inn i samme nettleser

@@ -1028,12 +1028,14 @@ button.hkn.av{background:#4a1f1b;color:#ffc2b8}button.hkn.pri{background:var(--e
 .gknapp svg{width:20px;height:20px;flex:none}
 .om .liten{color:var(--mute);font-size:14px}
 .om #kontoHvem{overflow-wrap:anywhere}
-.om .slett{min-height:44px;padding:0;border:0;background:transparent;color:var(--mute);font:500 14px/1.3 Inter,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px}
-#kontoInvitRad{margin-top:10px}#kontoInvitRad:has([hidden]){display:none}#kontoInvit[hidden]{display:none}
+/* the account card: groups of rows, so the owner's pages, the account and "Dette lagres" do not run into each other */
+.kgr{margin:24px 0 0;text-align:left}.kgr[hidden]{display:none}.om .kgr h3{margin:0 0 8px;color:var(--mute);font:600 14px/1.2 Inter,system-ui,sans-serif;letter-spacing:0}.kgr>div{border-radius:14px;background:#0F0F0F;overflow:hidden}
+.om .kgr button,.om .kgr label.set{box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:54px;margin:0;padding:8px 16px;border:0;border-radius:0;background:none;color:var(--ink);font:500 16px/1.25 Inter,system-ui,sans-serif;text-align:left}.om .kgr>div>:is(button,label)[hidden]{display:none}.om .kgr>div>:not([hidden])~:not([hidden]){border-top:1px solid #333}
+.kgr button span{flex:1;min-width:0}.kgr button:has(span)::after{content:"";flex:none;width:8px;height:8px;border:solid var(--mute);border-width:2px 2px 0 0;transform:rotate(45deg)}.kgr em{flex:none;padding:5px 10px;border-radius:99px;background:var(--ember);color:#111;font:700 13px/1 Inter,system-ui,sans-serif}.kgr em:empty{display:none}.om .kgr .slettk{color:#ff9c8f}.om .kgr button:focus-visible{outline-offset:-3px}#kontoInne+.omsvar:empty{display:none}.kgr~.lagres,#kontoSvar+.lagres{margin-top:24px}
 #invitQr{width:min(100%,36vh,280px);aspect-ratio:1;margin:14px auto;border-radius:12px;background:#fff;overflow:hidden}#invitQr:empty{background:#0F0F0F}#invitQr svg{display:block;width:100%;height:100%}
-.om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}.fbkr{padding:12px 0;border-bottom:1px solid #333;text-align:left}.fbkr div{display:flex;align-items:center;justify-content:space-between;gap:12px}.om .fbkr p{margin:0 0 6px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}.fbkr small{color:var(--mute);font-size:13px}.om .fbkr button{flex:none;width:auto;min-height:44px;padding:0 4px;border:0;background:none;color:#ff9c8f;font-size:14px}.fbkr .fbkk{flex:none;gap:10px}.om .fbkr button.fbkh{padding:0 14px;border-radius:12px;background:#34332f;color:var(--ink);font-weight:700}.fbkr b{min-width:0;overflow-wrap:anywhere}.fbkv{display:flex;padding:3px;border-radius:13px;background:#0f0f0f}.fbkv[hidden]{display:none}.om .fbkv button{flex:1;width:auto;min-height:44px;margin:0;padding:0 8px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px;font-weight:500}.om .fbkv [aria-pressed=true]{background:#34332f;color:var(--ember);font-weight:700}.om .fbks{display:flex;align-items:center;justify-content:center;gap:4px 12px;min-height:44px;margin:0}.om .fbks button{width:auto;min-height:44px;margin:0;padding:0 8px;border:0;background:none;color:var(--ember);font-size:15px;text-decoration:underline;text-underline-offset:3px}.om .fbks button[hidden]{display:none}
+.om .tilr{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-bottom:1px solid #333;text-align:left}.tilr span{flex:1 1 150px;min-width:0;overflow-wrap:anywhere}.tilr small{display:block;color:var(--mute);font-size:13px}.om .tilr .row{flex:0 1 auto;margin:0;gap:8px}.om .tilr .row button{flex:none;width:auto;min-height:44px;padding:0 16px}#fbkListe{display:grid;gap:14px}.fbkr{padding:16px;border-radius:14px;background:#0F0F0F;text-align:left}.fbkr b{display:block;overflow-wrap:anywhere}.om .fbkr p{margin:8px 0 10px;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;text-align:left}.fbkr small{display:block;color:var(--mute);font-size:13px;line-height:1.45}.fbkk{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px}.om .fbkr button{flex:none;width:auto;min-height:48px;margin:0;padding:0 12px 0 0;border:0;background:none;color:#ff9c8f;font-size:15px}.om .fbkr button.fbkh{padding:0 22px;border-radius:12px;background:#34332f;color:var(--ink);font-weight:700}#fbkListe+.row{margin-top:18px}.fbkv{display:flex;padding:3px;border-radius:13px;background:#0f0f0f}.fbkv[hidden]{display:none}.om .fbkv button{flex:1;width:auto;min-height:44px;margin:0;padding:0 8px;border:0;border-radius:10px;background:none;color:var(--mute);font-size:15px;font-weight:500}.om .fbkv [aria-pressed=true]{background:#34332f;color:var(--ember);font-weight:700}.om .fbks{display:flex;align-items:center;justify-content:center;gap:4px 12px;min-height:44px;margin:0}.om .fbks button{width:auto;min-height:44px;margin:0;padding:0 8px;border:0;background:none;color:var(--ember);font-size:15px;text-decoration:underline;text-underline-offset:3px}.om .fbks button[hidden]{display:none}
 .om #tilListe h3{margin:18px 0 4px;font-size:15px;text-align:left}
-.om .slett.sikker{color:var(--bad)}
+.om .kgr .slettk.sikker{font-weight:700}
 .om p{line-height:1.45}.om a{color:var(--ember)}
 .om .lagres,#port .lagres{margin:16px 0;text-align:left;font-size:14px;color:#CFCFC8}.om .lagres h3,#port .lagres h3{margin:0 0 6px}.lagres ul{margin:0 0 8px;padding-left:18px;line-height:1.4}.lagres li{margin:4px 0}.lagres li::marker{color:var(--ember)}.om .lagres p{margin:0;font-size:14px}
 .om h3{margin:20px 0 6px;color:var(--ink);font:600 16px/1.3 Inter,system-ui,sans-serif}
@@ -1902,7 +1904,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.211 · 01.01.2027 19:10</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.212 · 01.01.2027 19:20</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <button type="button" class="kontolinje" id="nyAdrBtn" hidden><span>Ny adresse: <u>games.forgeas.no</u>. Trykk for å flytte.</span></button>
   <div class="tiles">
@@ -3488,12 +3490,18 @@ body:not([data-view=hundre])>#nh.brd{display:none}
     <div id="kontoInne" hidden>
       <p class="hvemb"><img id="kontoBilde" alt="" referrerpolicy="no-referrer"><span>Innlogget som <b id="kontoHvem"></b></span></p>
       <div class="row"><button type="button" class="pri" id="kontoNaa">Lagre nå</button><button type="button" id="kontoUt">Logg ut</button></div>
-      <div class="row" id="kontoInvitRad"><button type="button" id="kontoInvit" hidden>Inviter med QR-kode</button></div>
-      <label class="set" for="kontoTv" id="kontoTvRad"><span>Vis bildet mitt i TV-spill<small>De som er med, ser det på TV-en.</small></span><input type="checkbox" class="sw" id="kontoTv"></label>
-      <button type="button" class="slett" id="kontoHentB" hidden>Hent profilbildet fra Google</button>
-      <button type="button" class="slett" id="kontoTil" hidden>Tilgang</button>
-      <button type="button" class="slett" id="kontoFb" hidden>Feedback</button>
-      <button type="button" class="slett" id="kontoSlett">Slett kontoen og kopien</button>
+      <section class="kgr" id="kontoEier" hidden aria-labelledby="kontoEierT">
+        <h3 id="kontoEierT">Administrer</h3>
+        <div><button type="button" id="kontoTil"><span>Tilgang</span><em></em></button>
+        <button type="button" id="kontoFb"><span>Feedback</span><em></em></button>
+        <button type="button" id="kontoInvit"><span>Inviter med QR-kode</span></button></div>
+      </section>
+      <section class="kgr" aria-labelledby="kontoDinT">
+        <h3 id="kontoDinT">Kontoen din</h3>
+        <div><label class="set" for="kontoTv" id="kontoTvRad"><span>Vis bildet mitt i TV-spill<small>De som er med, ser det på TV-en.</small></span><input type="checkbox" class="sw" id="kontoTv"></label>
+        <button type="button" id="kontoHentB" hidden><span>Hent profilbildet fra Google</span></button>
+        <button type="button" class="slettk" id="kontoSlett">Slett kontoen og kopien</button></div>
+      </section>
     </div>
     <p class="omsvar" id="kontoSvar" role="status"></p>
     <div class="lagres" id="kontoLagres">
@@ -18995,8 +19003,8 @@ $('kontoSlett').onclick=()=>{const b=$('kontoSlett');if(!b.classList.contains('s
 
 // ---------- who may save and start TV games: only for the owner (eier in the database). The e-mail about a new request links to #tilgang ----------
 const tilOv=$('tilgangSetOv');let eier='';
-async function eierSjekk(){$('kontoTil').hidden=$('kontoInvit').hidden=$('kontoFb').hidden=true;if(!A)return false;const u=A.u;
-  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').textContent=n?`Tilgang (${n} venter)`:'Tilgang';$('kontoTil').hidden=$('kontoInvit').hidden=$('kontoFb').hidden=false;return true}catch(e){return false}}
+async function eierSjekk(){$('kontoEier').hidden=true;if(!A)return false;const u=A.u;
+  try{if(eier!=u&&await db('GET','eier')!==u)return false;eier=u;if(A?.u!=u)return false;const n=Object.keys(await db('GET','soknad')||{}).length;$('kontoTil').lastChild.textContent=n?n+' venter':'';$('kontoEier').hidden=false;db('GET','feedback').then(f=>{const k=Object.values(f||{}).filter(x=>!x.h).length;$('kontoFb').lastChild.textContent=k?k+(k>1?' nye':' ny'):''}).catch(()=>{});return true}catch(e){return false}}
 async function tilVis(){
   const[so,me,st]=await Promise.all(['soknad','medlem','stengt'].map(x=>db('GET',x))),L=$('tilListe');L.textContent='';
   const el=(t,tx,c)=>{const e=document.createElement(t);if(tx)e.textContent=tx;if(c)e.className=c;return e};
@@ -19035,7 +19043,7 @@ function fbkTegn(){
   for(const[id,x]of v){const r=el('div','','fbkr'),b=kn('Slett','Slett feedback på '+x.s),m=kn(x.h?'Flytt tilbake':'Håndtert',x.h?`Flytt feedback på ${x.s} tilbake til Nye`:`Merk feedback på ${x.s} som håndtert`,'fbkh');
     m.onclick=()=>{m.disabled=b.disabled=true;fbkSett(id,!x.h)};
     b.onclick=async()=>{if(!b.dataset.sikker){b.dataset.sikker=1;b.textContent='Slett for godt?';return}b.disabled=m.disabled=true;fbkSi('');try{await db('DELETE','feedback/'+id);await fbkVis()}catch(e){b.disabled=m.disabled=false;fbkSi('Det gikk ikke. Prøv igjen.')}};
-    const h=el('div'),k=el('div','','fbkk');k.append(b,m);h.append(el('b',x.s),k);r.append(h,el('p',x.x),el('small',fbkUnder(x)));L.append(r)}
+    const k=el('div','','fbkk');k.append(b,m);r.append(el('b',x.s),el('p',x.x),el('small',fbkUnder(x)),k);L.append(r)}
 }
 for(const b of $('fbkValg').children)b.onclick=()=>{fbkH=b.dataset.h=='1';fbkSi('');fbkTegn()};
 const fbkApne=async()=>{if(!await eierSjekk())return ikkeEier('Denne kontoen kan ikke lese feedback.','Logg inn med kontoen din for å lese feedback.');ov.hidden=true;fbkH=false;fbkSi('');$('fbkListe').textContent='Henter …';$('fbkKopi').hidden=$('fbkValg').hidden=true;fbkOv.hidden=false;try{await fbkVis()}catch(e){$('fbkListe').textContent='';$('fbkSvar').textContent=e.nei?'Databasen gir ikke tilgang til feedback ennå.':'Ingen kontakt med nettet.'}};
