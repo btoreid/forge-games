@@ -1,0 +1,14 @@
+/* Navnene på deltakerne på TV-en. Hører til navn.js */
+.navn{flex:1;min-height:0;width:100%;display:flex;flex-direction:column;gap:.5rem}.navn p{margin:0;flex:none;text-align:center;font-size:1.4rem}
+.nv{flex:1;min-height:0;display:grid;grid-template:repeat(var(--r),auto)/repeat(var(--k),minmax(0,max-content));grid-auto-flow:column;justify-content:center;align-content:start;gap:.24em .4rem}
+.nv span{display:flex;align-items:center;gap:.35em;min-width:0;height:1.46em;line-height:1.3;background:var(--panel);color:var(--mute);border-radius:1em;padding:0 .65em 0 .15em}.nv .ok{background:var(--ember);color:#111}.nv .bort{opacity:.4}
+.nv em{flex:1;min-width:0;font-style:normal;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.nv b{flex:none;min-width:1.1em;text-align:right;font-variant-numeric:tabular-nums}.nv .bo{width:1.26em;height:1.26em;font-size:.95em;line-height:1}
+.sde .ur{min-height:1em}.fler .sde{position:relative}.fler .sde .ur{font-size:4.6rem;width:42%;align-self:flex-start;text-align:center}.fler .sde .bar{margin:.5rem 0 .7rem}.fler .navn p{position:absolute;right:0;top:0;width:58%;height:4.6rem;display:grid;place-items:center}.opp.fler:not(.fas){grid-template-columns:minmax(0,1fr) 23rem}
+.opp.fler:not(.fas):has(.q.xl) .top{grid-column:1}.opp.fler:not(.fas):has(.q.xl) .sde{grid-area:1/2/-1}
+.navn.lagt,.navn.lagt .nv{flex:none}.navn.lagt .nv{justify-content:start}.navn.lagt .nv span{background:#242424;color:var(--ink)}.lob .tx.mange .navn{margin-top:.8rem}.lob .tx.mange h2{font-size:2.15rem;margin:0 0 .3rem;white-space:nowrap}.lob .tx.mange .kode{font-size:4.8rem;margin:.3rem 0}.lob .tx.mange .rgl,.lob .tx.mange .ekstra{display:none}
+/* Poengtavla med flere enn 18: alle står der */
+.tab.full{gap:.14rem}.tab.full div{padding-block:0;line-height:1.3}.tab.full,.tab.full.rund .rp,.tab.full .sn{font-size:1.05rem}.tab.full.rund b,.tab.full b{font-size:1.1rem}.tab.full .bo{width:1.2rem;height:1.2rem;font-size:.75rem}.tab.full .sv,.tab.full div:not(.hode) .sv{font-size:1.15rem}.tab.full .hode span,.tab.full .hode b{font-size:1rem}.tab.full .fork{margin:0;font-size:.95rem}
+/* Trangt: tallene tar mindre plass, så navnet får den */
+.tab.tett.rund div{gap:.4rem}.tab.tett.rund .sn{width:2.6rem;display:flex;justify-content:flex-end;white-space:nowrap}
+/* To spalter i poenglista i ForgeRumble */
+.side .tab.to div{padding-inline:.45rem;gap:.28rem}.side .tab.to{font-size:1.1rem}.side .tab.to b{font-size:1.15rem}.side .tab.to .st:empty{display:none}

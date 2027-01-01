@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.191|TV-spillene: navnene på alle som er med, får plass på skjermen, også når dere er mange.
 1.190|Forge0-100: klokka på mobilen følger TV-en, og svaret sendes ikke før du er ferdig med tallet.
 1.189|ForgeMarch er mye hardere: du må flytte deg hele tiden, og kjempene slår tett og i tre faser
 1.188|ForgeCodeBreaker: velg selv om koden kan ha like farger, og se hver rad forklart kule for kule.
