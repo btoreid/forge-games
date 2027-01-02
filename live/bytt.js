@@ -11,19 +11,20 @@ const Bytt = (() => {
   /* Bildene lages fra rutene på forsiden av tools/pwa.py. Farget flate bak, så de ser like store ut */
   const bilde = i => `<img src="../icons/${i === 'junior' ? 'junior.webp' : `spill-${i}.svg`}" alt="" decoding="sync">`;
   const rader = (naa, valgt) => `<div class="sty" role="group" aria-label="Velg spill">${Object.entries(SPILL).filter(([i]) => i !== naa).map(([i, [n, , t]]) => `<button type="button" data-til="${i}"${valgt === undefined ? '' : ` aria-pressed="${i === valgt}"`}>${bilde(i)}<span>${esc(n)}<small>${esc(t)}</small></span></button>`).join('')}</div>`;
-  /* Stripa under toppen på mobilen: du er tilkoblet. Etter et bytte sier den at ingen trenger å skanne på nytt. Under spillet er den bare en prikk ved navnet, så den ikke tar plass. */
+  /* Mobilen viser «● Tilkoblet» ved siden av versjonsnummeret under logoen, likt i alle spill og hele tiden, så det aldri tar plass fra spillet. Uten nett står det «Kobler til …» i oransje.
+     Rett etter et bytte kommer også stripa under toppen, som sier at ingen trenger å skanne på nytt. */
   const FK = 'forge.byttet', ses = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v) } catch (e) { return null } };
   /* Toppen på mobilen: telleren («2. av 4») skal aldri klippes til «2. a…». Spillnavnet krymper til den får plass. */
   const toppen = () => requestAnimationFrame(() => { const b = document.querySelector('header > b'), h = document.getElementById('hv'); if (!b || !h) return; b.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(b).fontSize), hd = b.parentNode; (h.scrollWidth > h.clientWidth || hd.scrollWidth > hd.clientWidth) && f > 11;) b.style.fontSize = --f + 'px' });
   let tk; function stripe(s, R) { toppen();
-    const med = !!s?.pl?.[me], ro = s?.ph === 'lobby' || s?.ph === 'end';
+    const med = !!s?.pl?.[me];
     if (!tk) { if (!med) return;
-      document.head.insertAdjacentHTML('beforeend', `<style>#tilk{flex:none;display:flex;align-items:center;gap:8px;min-height:26px;margin-top:4px;font:500 15px/1.3 Inter,system-ui,sans-serif;color:#9be3a6}#tilk i,.tkp header>b::after{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#4cc862}#tilk .av{display:none}body:has(#f) #tilk,.tkp #tilk{display:none}
-#tilk.ny{align-items:flex-start;padding:12px 14px;border-radius:14px;background:#17351d;color:var(--ink)}#tilk.ny i{margin-top:6px}#tilk b{display:block;font-weight:700;font-size:17px}body:not(:has(#f)).tkp header>b::after{position:absolute;right:-7px;top:0;width:8px;height:8px}
-body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b::after{background:#f27a1a}body:has(#nett:not([hidden])) #tilk .paa{display:none}body:has(#nett:not([hidden])) #tilk .av{display:inline}</style>`);
+      document.head.insertAdjacentHTML('beforeend', `<style>#tilk{display:flex;gap:8px;align-items:flex-start;flex:none;margin-top:8px;padding:12px 14px;border-radius:14px;background:#17351d;color:var(--ink);font:500 15px/1.3 Inter,system-ui,sans-serif}#tilk i{flex:none;width:10px;height:10px;margin-top:6px;border-radius:50%;background:#4cc862}#tilk b{display:block;font-weight:700;font-size:17px}#tilk .av{display:none}body:has(#f) #tilk{display:none}#tilk:not(.ny){position:absolute;width:1px;height:1px;margin:0;padding:0;overflow:hidden;clip-path:inset(50%)}
+.tkp:not(:has(#f)) #vn::before{content:"Tilkoblet";order:2;margin-left:.6em;padding-left:.95em;color:#9be3a6;white-space:nowrap;background:radial-gradient(circle at .32em 50%,#4cc862 .29em,transparent .33em)}
+body:has(#nett:not([hidden])) #tilk i{background:#f27a1a}.tkp:not(:has(#f)):has(#nett:not([hidden])) #vn::before{content:"Kobler til …";color:#ffb37a;background-image:radial-gradient(circle at .32em 50%,#f27a1a .29em,transparent .33em)}body:has(#nett:not([hidden])) #tilk .paa{display:none}body:has(#nett:not([hidden])) #tilk .av{display:inline}</style>`);
       tk = document.createElement('div'); tk.id = 'tilk'; tk.setAttribute('role', 'status'); document.querySelector('header').after(tk) }
     const ny = med && s.ph === 'lobby' && ses(FK) === R, n = SPILL[idAv(s || {})]?.[0], h = !med ? '' : ny && n ? `<i></i><span class="paa"><b>Du er fortsatt tilkoblet</b>Nå spiller dere ${esc(n)}. Ikke skann koden på nytt.</span><span class="av">Kobler til igjen …</span>` : '<i></i><span class="paa">Tilkoblet TV-en</span><span class="av">Kobler til igjen …</span>';
-    if (med && !ny) ses(FK, null); if (tk.dataset.h !== h) { tk.dataset.h = h; tk.className = ny && n ? 'ny' : ''; tk.innerHTML = h } tk.hidden = !med; document.body.classList.toggle('tkp', med && !ro);
+    if (med && !ny) ses(FK, null); if (tk.dataset.h !== h) { tk.dataset.h = h; tk.className = ny && n ? 'ny' : ''; tk.innerHTML = h } tk.hidden = !med; document.body.classList.toggle('tkp', med);
   }
   const B = { SPILL,
     /* Ett sted å koble seg til, uansett hvilket spill TV-en står i */
@@ -42,7 +43,7 @@ body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b
     /* Alle spillene, til mobilen i stua */
     liste: (valgt = '') => rader('', valgt),
     /* Alle spillene med store bilder, til TV-en. De deler bredden: én rad til og med åtte spill, så to. laast = bare til å se på */
-    ruter: laast => { const n = Object.keys(SPILL).length; return rader('').replace('class="sty"', `class="sty ruter${n > 8 ? ' to' : ''}" style="--k:${n > 8 ? Math.ceil(n / 2) : n}"`).replace(/<button /g, laast ? '<button disabled ' : '<button ') },
+    ruter: (laast, naa = '') => { const n = Object.keys(SPILL).filter(i => i !== naa).length; return rader(naa).replace('class="sty"', `class="sty ruter${n > 8 ? ' to' : ''}" style="--k:${n > 8 ? Math.ceil(n / 2) : n}"`).replace(/<button /g, laast ? '<button disabled ' : '<button ') },
     rad: () => MENY.lenke('Bytt spill', '', 'data-x="bytt"'),
     side: (S, valgt) => `<h1>Bytt spill</h1><p class="mute">Alle blir med videre.${['lobby', 'end'].includes(S.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(idAv(S), valgt)}<div class="nede"><button type="button" class="go" ${SPILL[valgt] ? `data-bytt="${valgt}"` : 'disabled'}>${SPILL[valgt] ? 'Bytt til ' + SPILL[valgt][0] : 'Velg et spill'}</button></div>`,
     /* ---- TV-en ---- */
@@ -55,7 +56,7 @@ body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b
     get ute() { return borte },
     tvHandling: MENY.knapp('Bytt spill', 'bytt', 'data-k="spill"'),
     knapp: '<button type="button" data-k="spill">Bytt spill</button>',
-    vindu() { d.innerHTML = `<h2>Bytt spill</h2><p>Alle blir med videre.${['lobby', 'end'].includes(G.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(her)}<h3></h3><div><button type="button" data-lukk>Avbryt</button></div>`; if (!d.open) d.showModal() },
+    vindu() { d.innerHTML = `<h2>Bytt spill</h2><p>Alle blir med videre.${['lobby', 'end'].includes(G.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${B.ruter(false, her)}<h3></h3><div><button type="button" data-lukk>Avbryt</button></div>`; if (!d.open) d.showModal() },
     /* Det neste spill trenger: rommet, hvem som styrer, og fargen til hver spiller */
     husk() { lagre(BK, { id: her, uid: G.uid, code: G.code, t: Date.now(), nr: G.nr, husk: G.husk || {}, pl: { ...G.arv, ...Object.fromEntries(Object.entries(G.pl).map(([u, p]) => [u, { c: p.c, ...(p.g ? { g: 1 } : {}) }])) } }) },
     async til(id) {

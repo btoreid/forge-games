@@ -252,7 +252,7 @@ Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i t
 
 ## Bytte navn på mobilen
 
-Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Knappen med blyant og navn øverst på mobilen er der hele tiden, i lobbyen, midt i spillet og på resultatet, og lobbyen har også «Bytt navn» under «Du er med». Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
+Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Bjørn 02.01.2027: ikke en egen knapp med tekst, bare ikonet til høyre for navnet. I lobbyen står blyanten i «Du er med, …» (`Inngang.navn(p.n)`), og i spillet og på resultatet øverst ved navnet. Den som styrer, ser bare blyanten i spillet, for der er det trangt. Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
 
 Et nytt TV-spill må ha: `Inngang.navnebytte({ N, NK, naa, beskjed })` én gang, `Inngang.navnet(p.n)` der siden tegnes, `Inngang.byttknapp` i lobbyen, og `#hv` uten navnet. Test: `navnebytte`.
 
@@ -292,11 +292,11 @@ Eieren ser alle. Andre ser det som står i feltet `apper` på egen rad i `medlem
 
 Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.
 
-- Bildene i spillista er `icons/spill-<id>.svg`. `tools/pwa.py --sw` lager dem fra rutene i `index.html`, så et nytt TV-spill får bilde av seg selv. `Bytt.ruter` viser dem store på TV-en, `Bytt.liste` og «Bytt spill» viser dem i radene.
+- Bildene i spillista er `icons/spill-<id>.svg`. `tools/pwa.py --sw` lager dem fra rutene i `index.html`, så et nytt TV-spill får bilde av seg selv. `Bytt.ruter` viser dem store på TV-en, også i «Bytt spill», og `Bytt.liste` viser dem i radene på mobilen.
 - `live/stue-tv.html` er TV-en før noe spill er valgt, og `live/stue.html` er mobilen (`s.spill = 'stue'`). Den som styrer, velger spill der, og rommet går videre med `Bytt`.
 - QR-koden i alle TV-spillene er `Bytt.lenke(kode)`, altså `stue.html#KODE`. Den er helt lik hele kvelden. Siden sender mobilen til spillet TV-en står i, og en mobil som alt er med, kommer rett inn igjen som samme spiller. `live/` uten kode går også dit.
 - `Bytt.skann(adresse)` er overskriften ved koden. Etter et bytte står det «Dere er fortsatt tilkoblet».
-- `Bytt.folg` viser stripa «Tilkoblet TV-en» på mobilen. Etter et bytte sier den hvilket spill det er, og at ingen skal skanne på nytt. Under spillet er den en grønn prikk ved navnet, og den blir oransje når nettet er borte.
+- `Bytt.folg` viser «● Tilkoblet» ved siden av versjonsnummeret under logoen på mobilen, likt i alle spill og faser, og «Kobler til …» i oransje når nettet er borte (Bjørn 2.1.2027: etikett, ikke bare en prikk). Etter et bytte kommer også en stripe som sier hvilket spill det er, og at ingen skal skanne på nytt.
 - Forsiden har ett kort for TV-en (`.tvk`). Et TV-spill som også kan spilles alene, er en vanlig flis med `data-kat`. Et spill som bare finnes på TV, vises bare som bilde i kortet.
 
 Et nytt TV-spill legges i `SPILL` i `bytt.js`, og nøkkelen `forge.<spill>.rom` i `ROM` i `stue.html` og i TV-kortet i `index.html`. Test: `stue`.

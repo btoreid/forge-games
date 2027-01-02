@@ -13,7 +13,7 @@ await fulgt('quiz.html','ForgeQuiz');
 await B.goto(U+'stue.html#'+kode);await B.waitForURL(/quiz\.html/);await B.waitForSelector('#tilk');await tv.waitForTimeout(500);krev('skannet på nytt: fortsatt tre spillere',await tv.evaluate(()=>Object.keys(G.pl).length)===3&&!(await B.locator('#f').count()));
 for(const[id,url,mob,navn]of[['iqtest',/iqtest-tv/,'iqtest.html','ForgeIQ'],['rumble',/rumble-tv/,'rumble.html','ForgeRumble'],['escape',/escape-tv/,'escape.html','ForgeEscape'],['hundre',/\/tv\.html/,'/live/','Forge0-100']]){await A.click('[data-x=bytt]');await A.click(`[data-til=${id}]`);await A.click('[data-bytt]');await tv.waitForURL(url);await fulgt(mob,navn)}
 // under spillet er stripa bare en prikk
-await A.click('[data-k=start]');for(const p of alle)await p.waitForSelector('.keys');krev('stripa er borte under spillet',await B.locator('#tilk').isHidden()&&await B.evaluate(()=>document.body.classList.contains('tkp')));await B.screenshot({path:D+'stue-mob-spill.png'});
+await A.click('[data-k=start]');for(const p of alle)await p.waitForSelector('.keys');krev('stripa er borte under spillet',await B.evaluate(()=>document.querySelector('#tilk').className==='')&&await B.evaluate(()=>document.body.classList.contains('tkp')));await B.screenshot({path:D+'stue-mob-spill.png'});
 // uten nett sier stripa fra
 // forlat: stripa er borte, og kodesiden er tilbake
 await C.evaluate(()=>{ut('')});await C.waitForSelector('#f');krev('koblet fra',await C.locator('#tilk').isHidden());
