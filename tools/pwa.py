@@ -36,10 +36,12 @@ if not sw_only:
 
     # Head + service worker registration
     html = html.replace('</head>', '''<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/forge-games-64.png">
+<link rel="apple-touch-icon" href="icons/forge-games-apple-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forge Games">
+<meta name="application-name" content="Forge Games">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>''', 1)
     html = html.replace('</body>', '''<script>

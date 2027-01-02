@@ -11,7 +11,9 @@ const Bytt = (() => {
   const rader = (naa, valgt) => `<div class="sty" role="group" aria-label="Velg spill">${Object.entries(SPILL).filter(([i]) => i !== naa).map(([i, [n, , t]]) => `<button type="button" data-til="${i}"${valgt === undefined ? '' : ` aria-pressed="${i === valgt}"`}><span>${esc(n)}<small>${esc(t)}</small></span></button>`).join('')}</div>`;
   /* Stripa under toppen på mobilen: du er tilkoblet. Etter et bytte sier den at ingen trenger å skanne på nytt. Under spillet er den bare en prikk ved navnet, så den ikke tar plass. */
   const FK = 'forge.byttet', ses = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v) } catch (e) { return null } };
-  let tk; function stripe(s, R) {
+  /* Toppen på mobilen: telleren («2. av 4») skal aldri klippes til «2. a…». Spillnavnet krymper til den får plass. */
+  const toppen = () => requestAnimationFrame(() => { const b = document.querySelector('header > b'), h = document.getElementById('hv'); if (!b || !h) return; b.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(b).fontSize); h.scrollWidth > h.clientWidth && f > 14;) b.style.fontSize = --f + 'px' });
+  let tk; function stripe(s, R) { toppen();
     const med = !!s?.pl?.[me], ro = s?.ph === 'lobby' || s?.ph === 'end';
     if (!tk) { if (!med) return;
       document.head.insertAdjacentHTML('beforeend', `<style>#tilk{flex:none;display:flex;align-items:center;gap:8px;min-height:26px;margin-top:4px;font:500 15px/1.3 Inter,system-ui,sans-serif;color:#9be3a6}#tilk i,.tkp header>b::after{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#4cc862}#tilk .av{display:none}body:has(#f) #tilk,.tkp #tilk{display:none}

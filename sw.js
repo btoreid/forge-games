@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = 'bf17854d00';
+const VERSION = '0317618a3e';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -12,13 +12,14 @@ const FILES = [
   'fonts/Inter-latin-ext-8db985.woff2',
   'fonts/Outfit-latin-c8e7a7.woff2',
   'fonts/Outfit-latin-ext-f37fa5.woff2',
-  'icons/apple-touch-icon.png',
-  'icons/favicon-64.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
+  'icons/forge-games-192.png',
+  'icons/forge-games-512.png',
+  'icons/forge-games-64.png',
+  'icons/forge-games-apple-180.png',
+  'icons/forge-games-maskable-192.png',
+  'icons/forge-games-maskable-512.png',
+  'icons/forge-games.svg',
   'icons/junior.webp',
-  'icons/maskable-192.png',
-  'icons/maskable-512.png',
   'live/quiz-solo.html',
   'live/config.js',
   'live/versjon.js',
