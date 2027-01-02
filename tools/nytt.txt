@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.228|ForgeEscape: lobbyen viser bilde av alle rommene, og hvert rom har fått en ny historie som følger dere fra start til slutt.
 1.227|TV-spillene: spillene vises med bilder, på TV-en og på mobilen.
 1.227|TV-spillene: den som startet økten, styrer til de selv gir det fra seg.
 1.227|TV-spillene: «Tilkoblet» står under logoen, og du bytter navn med blyanten ved navnet ditt.

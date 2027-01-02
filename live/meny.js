@@ -28,6 +28,8 @@ const MENY = (() => {
     forlat: (igang, gjor) => MENY.sikker({ t: 'Forlate spillet?', p: () => 'De andre spiller videre. Du kan bli med igjen med samme kode.', ja: 'Forlat', nei: 'Bli', gjelder: igang, gjor }),
     /* Ett av noen få valg. l = [[verdi, tekst], …] eller bare verdier */
     seg: (t, k, l, naa) => `<div class="mrad">${navn(t)}<div class="seg" role="group" aria-label="${esc(t)}">${l.map(x => Array.isArray(x) ? x : [x, x]).map(([v, n]) => valg(k, v, n, v === naa)).join('')}</div></div>`,
+    /* Ett av mange valg, der et bilde sier mest. l = [[verdi, navn, bilde, forklaring], …] */
+    bilder: (t, k, l, naa) => `<div class="bilv" role="group" aria-label="${esc(t)}">${l.map(([v, n, b, s]) => `<button type="button" data-o="${k}:${v}" aria-pressed="${v === naa}"><img src="${b}" alt="" width="640" height="360"><b>${esc(n)}</b>${s ? `<small>${esc(s)}</small>` : ''}</button>`).join('')}</div>`,
     /* Av eller på. a = attributtet som sier hva knappen gjør */
     bryter: (t, s, on, a) => `<button type="button" class="mrad br" aria-pressed="${!!on}" ${a}>${navn(t, s)}</button>`,
     lenke: (t, s, a) => `<button type="button" class="mrad vid" ${a}>${navn(t, s)}</button>`,
