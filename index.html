@@ -1441,6 +1441,7 @@ body:not([data-view=code])>#cb{display:none}
 .cbr em{font:800 15px/1 "Big Shoulders Display",sans-serif;text-align:center;color:#0c0d0e;text-shadow:0 1px 0 #ffffff2e}
 .cbr.now em{color:var(--ember);text-shadow:none;font-size:18px}
 .cbans,.cbh{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:center;justify-items:center;height:calc(100% - 3px);border-radius:999px;background:#0000002b;box-shadow:inset 0 1px 2px #0009,0 1px 0 #ffffff1c;transition:background-color var(--motion-base) var(--ease),box-shadow var(--motion-base) var(--ease)}
+.cbh{max-height:calc(var(--b) + 12px)}
 .cbans{height:min(20px,72%);padding:0 3px}
 .cbr.now .cbh{background:#3a260080;box-shadow:inset 0 0 0 1.5px var(--ember),inset 0 0 16px #f9a80052}
 .cbr.wait .cbh,.cbr.wait .cbans{opacity:.62}
@@ -1458,16 +1459,17 @@ body:not([data-view=code])>#cb{display:none}
 .cbans i.w{width:12px;height:12px;margin:-2px;background:radial-gradient(circle,#17181a 0 27%,#8d9194 31%,#fff 50%,#e9ebec 62%,#8f9396);box-shadow:0 1px 2px #000c;animation:m-fade var(--motion-fast) var(--ease)}
 .cbans.sum{display:flex;justify-content:center;gap:5px;background:none;box-shadow:none}
 .cbans.sum i:not(.e,.w){display:none}
-.cbcode{flex:1.55 1 0;min-height:0;position:relative;display:grid;grid-template-columns:20px 78px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:3px;perspective:420px}
+.cbcode{flex:0 0 34px;transition:flex var(--motion-base) var(--ease);min-height:0;position:relative;display:grid;grid-template-columns:20px 78px minmax(0,1fr);gap:6px;align-items:center;margin-bottom:3px;perspective:420px}
 .cbcode.n4{grid-template-columns:20px 64px minmax(0,1fr)}
 .cbcode .cbh{grid-column:3;--b:var(--ba);background:#0006}
+.cbcode.open{flex:1.55 1 0}
+.cbcode:not(.open) .cbh{visibility:hidden}
 .cbcode.now .cbh{box-shadow:inset 0 0 0 1.5px var(--ember),inset 0 0 16px #f9a80052}
 .cbcode p{grid-column:1/3;grid-row:1;margin:0;font-size:12.5px;line-height:1.25;color:#d9d9d4;padding-left:4px}
-.cblid{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;transform-origin:50% 0;backface-visibility:hidden;background:linear-gradient(180deg,#ffd268,#F9A800 16%,#e69a00 82%,#9c6600);box-shadow:inset 0 1px 0 #fff3cf,inset 0 -2px 0 #6d4700,inset 0 0 0 5px #f9a800,inset 0 0 0 6px #b67900,inset 0 7px 0 -0px #ffd97e,0 3px 6px #000a;transition:transform var(--motion-slow) var(--ease),opacity var(--motion-slow) var(--ease)}
-.cblid b{font:800 clamp(15px,calc(var(--b)*.72),22px)/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;color:#3a2500;text-shadow:0 1px 0 #ffd982}
-.cblid svg{height:58%;fill:#3a2500;filter:drop-shadow(0 1px 0 #ffd982)}
-.cblid::before,.cblid::after{content:"";position:absolute;top:50%;width:9px;height:9px;margin-top:-5px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#f5f5f2,#8b8e90 50%,#3c3e40);box-shadow:0 1px 2px #0009}
-.cblid::before{left:14px}.cblid::after{right:14px}
+.cblid{position:absolute;inset:0;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;transform-origin:50% 0;backface-visibility:hidden;background:linear-gradient(180deg,#ffd268,#F9A800 16%,#e69a00 82%,#9c6600);box-shadow:inset 0 1px 0 #fff3cf,inset 0 -2px 0 #6d4700,0 3px 6px #000a;transition:transform var(--motion-slow) var(--ease),opacity var(--motion-slow) var(--ease)}
+.cblid b{font:800 19px/1 "Big Shoulders Display",sans-serif;letter-spacing:.02em;color:#3a2500;text-shadow:0 1px 0 #ffd982}
+.cblid::before,.cblid::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:radial-gradient(circle at 36% 28%,#fff 0 6%,#d5d8da 20%,#8b8f92 48%,#4a4d50 74%,#2b2d2f);box-shadow:0 0 0 2px #7a5000,0 1px 0 2px #ffe09a,0 3px 4px 1px #0009}
+.cblid::before{left:13px}.cblid::after{right:13px}
 .open .cblid{transform:rotateX(100deg);opacity:0;pointer-events:none}
 .cbpal{flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);height:clamp(50px,8.2vh,64px);touch-action:none}
 .cbpal button{position:relative;display:grid;place-items:center;padding:0;border:0;background:none;touch-action:none;--b:min(calc((var(--pw))/var(--c) - 4px),52px,100%)}
@@ -1913,7 +1915,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><img class="mk hlogo" src="icons/forge-games-logo.svg" alt="Forge Games" width="300" height="32"></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.219 · 02.01.2027 02:40</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.220 · 02.01.2027 11:30</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <button type="button" class="kontolinje" id="nyAdrBtn" hidden><span>Ny adresse: <u>games.forgeas.no</u>. Trykk for å flytte.</span></button>
   <div class="tiles">
@@ -1981,7 +1983,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic mrpic" id="picMarch"></span>
       <span><h2>Forge<b>March</b></h2><p>Led følget, bli sterkere og knus rusten.</p><span class="st" id="stMarch"></span></span>
     </button>
-    <button type="button" class="tile" data-go="code" data-v="1.218" data-kat="hjerne">
+    <button type="button" class="tile" data-go="code" data-v="1.220" data-kat="hjerne">
       <span class="pic cbpic" id="picCode"></span>
       <span><h2>Forge<b>CodeBreaker</b></h2><p>Knekk den skjulte fargekoden, alene eller mot en annen.</p><span class="st" id="stCode"></span></span>
     </button>
@@ -13150,19 +13152,19 @@ function paintAll(){const st=document.documentElement.style;for(let k=0;k<8;k++)
 const mark=k=>{const i=document.createElement('i');i.className='cbk';i.style.backgroundImage=`var(--cb${k})`;return i};
 
 // ---------- the board ----------
-const ANV=document.querySelector('#cb .mk svg').innerHTML;
 function build(){
   const{n,rows,c}=L(),b=$('cbBoard');cells=[];b.replaceChildren();
   const holes=(r)=>{const h=document.createElement('div');h.className='cbh';cells[r]=[];for(let i=0;i<n;i++){const s=document.createElement('span');s.dataset.r=r;s.dataset.i=i;h.append(s);cells[r][i]=s}return h};
-  const k=document.createElement('div');k.className='cbcode n'+n;k.id='cbCode';k.innerHTML='<p></p>';k.append(holes(-1));const lid=document.createElement('div');lid.className='cblid';lid.innerHTML=`<svg viewBox="6 22 84 56" aria-hidden="true">${ANV.replace(/fill="[^"]*"/g,'')}</svg><b>${L().rep?'Kan ha like farger':'Bare ulike farger'}</b>`;k.append(lid);b.append(k);
+  const k=document.createElement('div');k.className='cbcode n'+n;k.id='cbCode';k.innerHTML='<p></p>';k.append(holes(-1));const lid=document.createElement('div');lid.className='cblid';lid.innerHTML=`<b>${L().rep?'Kan ha like farger':'Bare ulike farger'}</b>`;k.append(lid);b.append(k);
   for(let r=rows-1;r>=0;r--){const d=document.createElement('div');d.className='cbr n'+n;d.innerHTML=`<em>${r+1}</em><div class="cbans" role="img">${'<i></i>'.repeat(n)}</div>`;d.append(holes(r));d.dataset.row=r;b.append(d)}
   const P=$('cbPal');P.style.setProperty('--c',c);P.innerHTML='';
   for(let i=0;i<c;i++){const t=document.createElement('button');t.type='button';t.dataset.c=i;t.append(mark(i));t.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>');P.append(t)}
   size();
 }
+const LID=34; // height of the closed lid, the same as in the CSS
 function size(){
   if(!S||!cells.length)return;const b=$('cbBoard'),H=b.clientHeight-17,W=b.clientWidth-18,{n,rows}=L();if(!b.clientHeight)return;
-  const u=(H-2*rows-3)/(rows-1+1.42+1.55),col=(W-(n==4?64:78)-32)/n,st=$('cb').style;
+  const open=S.done&&!busy||S.ph=='make',u=(H-2*rows-3-(open?0:LID))/(rows-1+1.42+(open?1.55:0)),col=(W-(n==4?64:78)-32)/n,st=$('cb').style;
   st.setProperty('--b',Math.floor(Math.min(u-4,col-4,44))+'px');st.setProperty('--ba',Math.floor(Math.min(u*1.42-6,col-3,54))+'px');
 }
 const cur=()=>S.ph=='make'?-1:S.done?-2:S.G.length;
@@ -13172,7 +13174,7 @@ function set(r,i,k,anim){
 }
 function paint(anim){
   const{n,rows,c}=L(),now=cur(),open=S.done||S.ph=='make',code=$('cbCode');
-  code.classList.toggle('open',open);code.classList.toggle('now',now==-1);code.querySelector('p').textContent=S.ph=='make'?'Lag koden':open?'Koden':'';
+  if(code.classList.contains('open')!=open){code.classList.toggle('open',open);size()}code.classList.toggle('now',now==-1);code.querySelector('p').textContent=S.ph=='make'?'Lag koden':open?'Koden':'';
   // behind the lid there is nothing to find for the one who looks in the page
   for(let i=0;i<n;i++){set(-1,i,S.ph=='make'?S.d[i]:S.done?S.code[i]:null,anim);cells[-1][i].classList.toggle('sel',now==-1&&sel==i)}
   for(let r=0;r<rows;r++){
