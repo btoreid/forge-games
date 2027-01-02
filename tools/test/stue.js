@@ -18,9 +18,9 @@ await A.click('[data-k=start]');for(const p of alle)await p.waitForSelector('.ke
 // forlat: stripa er borte, og kodesiden er tilbake
 await C.evaluate(()=>{ut('')});await C.waitForSelector('#f');krev('koblet fra',await C.locator('#tilk').isHidden());
 // logget inn med Google: skanningen går rett inn, uten skjema. Gjester får skjemaet, og det gjør også den som forlot spillet og laster siden på nytt
-{const c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});c.setDefaultTimeout(12000);await c.addInitScript(()=>{localStorage['forge.konto']=JSON.stringify({u:'g1',e:'ola@test.no',k:'k',r:'r',x:0,g:1})});const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));
-await p.goto(U+'stue.html#'+kode);await p.waitForSelector('#tilk');krev('innlogget går rett inn med navnet fra kontoen',await p.locator('#f').count()==0&&await tv.evaluate(()=>Object.values(G.pl).some(x=>x.n=='ola')));
-await p.evaluate(()=>{ut('')});await p.waitForSelector('#f');await p.reload();await p.waitForSelector('#f');krev('forlatt: skjemaet igjen',await p.locator('#navn').inputValue()=='ola');await c.close()}
+{const c=await b.newContext({viewport:{width:360,height:640},hasTouch:true,isMobile:true,serviceWorkers:'block'});c.setDefaultTimeout(12000);await c.addInitScript(()=>{localStorage['forge.konto']=JSON.stringify({u:'g1',e:'per@test.no',k:'k',r:'r',x:0,g:1})});const p=await c.newPage();p.on('pageerror',e=>err.push(e.message));
+await p.goto(U+'stue.html#'+kode);await p.waitForSelector('#tilk',{state:'attached'});await p.waitForFunction(()=>medlem);krev('innlogget går rett inn med navnet fra kontoen',await p.locator('#f').count()==0&&!!await tv.waitForFunction(()=>Object.values(G.pl).some(x=>x.n=='per')));
+await p.evaluate(()=>{ut('')});await p.waitForSelector('#f');await p.reload();await p.waitForSelector('#f');krev('forlatt: skjemaet igjen',await p.locator('#navn').inputValue()=='per');await c.close()}
 // adressen uten kode går til den felles siden
 const X=await side(360,640,true,'');await X.waitForSelector('text=Koble til TV-en');krev('én inngang',X.url().endsWith('stue.html'));
 if(err.length)throw Error('sidefeil '+err);await b.close()})().catch(e=>{console.log('STOPP',e.message.slice(0,700));process.exit(1)})
