@@ -2,7 +2,7 @@
 
 Forge Games: Forgeduko (finn de skjulte amboltene) og Forge Blast (blokkpuslespill).
 
-Spill: https://btoreid.github.io/forge-games/ (installerbar web-app, virker offline).
+Spill: https://games.forgeas.no/ (installerbar web-app, virker offline).
 
 Forge AS, org.nr. 837 386 292, står bak spillene, eier rettighetene til det som er laget her, og er kontakten utad: post@forgeas.no. Bruk aldri en privatperson som ansvarlig, utgiver eller kontakt (Bjørn 01.01.2027). Bilder og kode fra andre har egne lisenser, som står der de er brukt.
 
@@ -207,13 +207,7 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 Alt ligger på én adresse, `https://games.forgeas.no/` (Firebase Hosting, samme nettsted som `forge-games-live.web.app`). Framgang og innlogging er knyttet til adressen, så spillene kan ikke ligge på hver sin. `<navn>.forgeas.no` er derfor en omdirigering i Cloudflare til `https://games.forgeas.no/?spill=<navn>.forgeas.no`, og `forgeSpill` i `index.html` åpner spillet, også etter innlogging. Navnet er spillnavnet uten «Forge», med små bokstaver. Et nytt spill trenger en linje i `ADRNAVN`, en DNS-post og navnet sitt i Cloudflare-regelen. Firebase tillater høyst 20 underdomener per domene, så bare `games` er koblet til der.
 
-Den gamle adressen virker videre. Flyttingen tas i denne rekkefølgen, for låsen må ligge ute før domenet kobles til:
-
-1. Legg ut denne versjonen.
-2. Google Cloud, nettklienten: legg til `https://games.forgeas.no/` som omdirigeringsadresse. Firebase, Authentication: legg til `games.forgeas.no` under godkjente domener.
-3. Firebase Hosting: legg til `games.forgeas.no`, og legg postene konsollen viser, i Cloudflare med «DNS only».
-4. DNS-postene for spillene og regelen i Cloudflare.
-5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes lenkene, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
+De gamle adressene (`forge-games-live.web.app`, `.firebaseapp.com` og GitHub Pages) sender videre med `live/flytt.js`, som lastes først på hver side. Resten av lenken, framgangen, innloggingen og rommet følger med etter `#`, og `index.html` legger det inn. Uten nett, eller når den nye adressen ikke svarer, blir man på den gamle. Et TV-spill som er i gang der, spilles ferdig der. Nye spillsider i `live/` må laste `flytt.js`.
 
 Test: `adresser`.
 
