@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.222|Knapp øverst på forsiden med de andre Forge-appene dine, for den som har mer enn én.
 1.221|Forge0-100 viser bilde av 69 flere personer i spørsmålene.
 1.220|ForgeCodeBreaker: lavere skilt på lokket, uten ikon, så radene får mer plass.
 1.219|Spillene på TV og mobil har den nye logostilen øverst.
