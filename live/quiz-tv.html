@@ -134,7 +134,7 @@ function kommando(k, v) {
   if (G.auto && ['vent', 'rett', 'tom', 'opt'].includes(k)) { G.auto = 0; $('.auto')?.remove(); send() } // den som styrer, holder på med noe
   if (k === 'bytt') Bytt.til(v); else if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) { if (!tomt()) Oppdater.start(G.code, start) } else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp(); else if (k === 'rett') rett(v);
   else if (k === 'tom' && G.qs[G.i]) { const t = v === '1' ? 1 : v === '-1' ? -1 : 0; if (t) tommel[q().id] = t; else delete tommel[q().id]; lagre(TK, tommel); send() }
-  else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
+  else if (k === 'gi' && G.pl[v]) { gitt(v); G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
   else if (k === 'lobby') lobby(); else if (k === 'lyd') { L.sett(v === '1'); if (!L.paa) JUNIOR.ti(); knapper(); send() }
   else if (k === 'logg' && (G.ph === 'lobby' || G.ph === 'end')) LV.vis(v === undefined ? !LV.apen() : v === '1'), send();
   else if (k === 'slutt' && G.ph !== 'lobby') { G.av = G.qs.length; if (G.ph === 'ask') { G.qs.length = G.i; for (const p of Object.values(G.pl)) { for (const l of [p.sv, p.od]) if (l) l.length = Math.min(l.length, G.i); p.v = null } G.i = Math.max(0, G.i - 1) } else G.qs.length = G.i + 1; $('#pau').hidden = true; G.pause = 0; if (!G.qs.length) lobby(); else { G.ph = 'end'; regn(); vis(); send(); gem(); L.fx('seier') } }
@@ -171,7 +171,7 @@ function innkomst(d) {
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
-function styrer() { admin(); const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
+function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = sjefen(l); if (m === G.master) return false; G.master = m; hode(); return true }
 
 const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
 const STJ = '<svg class="stj" viewBox="0 0 24 24" aria-label="Bonus"><path d="M12 2l3 6.6 7.2.8-5.4 4.8 1.5 7.1L12 17.7l-6.3 3.6 1.5-7.1L1.8 9.4 9 8.6z"/></svg>';
@@ -229,7 +229,7 @@ function vis() { knapper(); musikk();
     const fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`;
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master], n = spillere().length; M.className = 'lob' + (n > 4 ? ' mange' : '') + (n > 14 ? ' svml' : '');
     M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div>${Bytt.skann(ADR().replace(/^https?:\/\//, ''))}<div class="kode">${G.code}</div>
-<p>${styrtekst(m, PC)}</p>${MENY.regler(qregler(G.opt, G.opt.off, KATS.length))}${lite() ? `<p class="lite">${lite()}</p>` : ''}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
+${styrtekst(m)}${MENY.regler(qregler(G.opt, G.opt.off, KATS.length))}${lite() ? `<p class="lite">${lite()}</p>` : ''}${n > 4 ? '</div>' + fl : fl + '</div>'}`;
   } else if (G.ph === 'ask' && G.intro) { M.className = 'intro'; M.innerHTML = intro();
   } else if (G.ph === 'ask') {
     M.className = 'spm' + (q().im ? ' medb' : ''); M.innerHTML = `${topp(esc(q().c) + dob())}${q().im ? foto(q()) : ''}<div class="vlg" id="vlg"><div class="les">${SMIE.laster('Les spørsmålet')}</div></div><div class="sde"><div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div><div class="navn" id="sv"></div></div>`; svart(); apne(); klokke();

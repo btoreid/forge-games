@@ -31,7 +31,7 @@ let bt; const beskjed = t => { const e = $('#besk'); e.textContent = t; e.hidden
 function hjem(feil = '') {
   if (feil && Inngang.feil(feil)) return; const k = minKode(); $('#hv').textContent = ''; $('#hb').hidden = true;
   const kf = `<label for="kode">Kode${k ? '' : ' fra TV-en'}</label><input id="kode" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" value="${k}">`;
-  M.innerHTML = `<form id="f"><h1>Koble til TV-en</h1><p>Du gjør det én gang. Etterpå kan dere bytte spill uten å koble til på nytt.</p>${k ? '' : kf}<label for="navn">Navnet ditt</label><input id="navn" maxlength="14" autocomplete="off" enterkeyhint="go" value="${esc(les(NK, '') || fornavn())}"><p class="feil" role="alert" id="feil">${esc(feil)}</p><button class="go">Koble til</button>${k ? kf : ''}</form>
+  M.innerHTML = `<form id="f"><h1>Koble til TV-en</h1>${k ? '' : kf}<label for="navn">Navnet ditt</label><input id="navn" maxlength="14" autocomplete="off" enterkeyhint="go" value="${esc(les(NK, '') || fornavn())}"><p class="feil" role="alert" id="feil">${esc(feil)}</p><button class="go">Koble til</button>${k ? kf : ''}</form>
 <h2>Ikke noe på TV-en ennå?</h2><p>Åpne <a href="stue-tv.html">TV-skjermen</a> på en PC. Fra Chrome kan fanen castes til en Chromecast.</p>`;
   if (k) $('#navn').focus({ preventScroll: true }); Inngang.skjema();
   $('#f').onsubmit = e => { e.preventDefault(); const kode = $('#kode').value.trim().toUpperCase(), n = $('#navn').value.trim(); if (!/^[A-Z]{4}$/.test(kode)) return $('#feil').textContent = 'Koden er fire bokstaver.'; if (!n) { $('#feil').textContent = 'Skriv navnet ditt.'; return $('#navn').focus() } lagre(NK, n); blimed(kode, n) };
@@ -63,8 +63,8 @@ const FRA = MENY.knapp('Koble fra TV-en', 'ut', 'data-x="ut"', 'av bred');
 function tegn() {
   const p = jeg(), rull = M.scrollTop; if (!p || M.querySelector('.go')?.dataset.venter) return; Inngang.navnet(p.n); $('#hb').hidden = !pane; $('#hb').textContent = 'Avbryt';
   if (pane === 'styr') { if (!S.pl[ny0]) ny0 = ''; M.innerHTML = MENY.styr(andre(), ny0) }
-  else if (sjef()) M.innerHTML = `<h1>Velg spill</h1><p class="mute">${andre().length ? `${andre().length + 1} er tilkoblet. Alle blir med videre.` : 'Du er den eneste som er tilkoblet så langt.'}</p>${Bytt.liste(false, by0)}${andre().length ? MENY.lenke('La en annen styre', '', 'data-x="styr"') : ''}<div class="nede"><button class="go" ${by0 ? `data-bytt="${by0}"` : 'disabled'}>${by0 ? 'Åpne ' + Bytt.navn(by0) : 'Velg et spill'}</button>${FRA}</div>`;
-  else M.innerHTML = `<div class="midt"><h1>Du er med, ${esc(p.n)}</h1>${Inngang.byttknapp}<p>${esc(S.pl[S.master]?.n || 'Den som styrer')} velger spill. Det kommer opp her av seg selv.</p><p class="mute">${Object.keys(S.pl).length} er tilkoblet så langt.</p></div><div class="nede">${FRA}</div>`;
+  else if (sjef()) M.innerHTML = `<h1>Velg spill</h1><p class="mute">${andre().length ? `${andre().length + 1} er tilkoblet. Alle blir med videre.` : 'Du er den eneste som er tilkoblet så langt.'}</p>${Bytt.liste(by0)}${andre().length ? MENY.lenke('La en annen styre', '', 'data-x="styr"') : ''}<div class="nede"><button class="go" ${by0 ? `data-bytt="${by0}"` : 'disabled'}>${by0 ? 'Åpne ' + Bytt.navn(by0) : 'Velg et spill'}</button>${FRA}</div>`;
+  else M.innerHTML = `<div class="midt"><h1>Du er med, ${Inngang.navn(p.n)}</h1><p>${esc(S.pl[S.master]?.n || 'Den som styrer')} velger spill.</p><p class="mute">${Object.keys(S.pl).length} er tilkoblet så langt.</p></div><div class="nede">${FRA}</div>`;
   M.scrollTop = rull;
 }
 M.addEventListener('click', e => {

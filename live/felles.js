@@ -154,9 +154,11 @@ const Vekk = {
   /* Alle som er borte fra lista, men ikke tatt ut av den som styrer. Mobilen deres venter da på å komme på plass igjen */
   liste() { const l = [...Object.keys(P).filter(u => !G.pl[u]), ...Object.keys(G.pl).filter(u => G.pl[u].vk)]; return l.length ? { vk: Object.fromEntries(l.map(u => [u, 1])) } : {} },
 };
-/* Den som startet spillet på TV-en, styrer når de blir med på mobilen, også om andre kom først (Bjørn 1.1.2027). TV-en kjenner dem igjen når mobilen og nettleseren
-   med TV-siden er logget inn med samme Google-konto. Mobilen sender bare et merke laget av rommet og kontoen (meldInn i logg.js), så TV-en får ikke vite hvilken konto andre har.
-   admin() kalles først i styrer() på TV-siden. Den flytter vedkommende fremst i køen én gang per rom, så styringen kan gis videre etterpå. husk()._e = mobilen til den som startet. */
+/* Hvem som styrer TV-spillene (Bjørn 2.1.2027): kontoen som startet økten, er admin hele veien, til den selv gir styringen fra seg. Ingen andre overtar fordi de kom først eller fordi
+   mobilen til admin er borte; da styres spillet fra skjermen. Er skjermen ikke logget inn, eller kan den ikke styres med mus, styrer den som kom først, for ellers kan ingen starte.
+   TV-en kjenner igjen admin når mobilen og nettleseren med TV-siden er logget inn med samme Google-konto. Mobilen sender bare et merke laget av rommet og kontoen (meldInn i logg.js),
+   så TV-en får ikke vite hvilken konto andre har. husk()._e = mobilen til admin, husk()._g = den som har fått styringen. Begge følger med når spillet byttes.
+   Regelen skal aldri stå som tekst i spillet. */
 const kontoMerke = async rom => { const u = les('forge.konto', null)?.u; if (!u) return ''; try { return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(rom + ':' + u))).slice(0, 16), b => b.toString(16).padStart(2, '0')).join('') } catch (e) { return '' } };
 function admin() {
   const rom = G.code; if (admin.rom !== rom) { admin.rom = rom; admin.m = ''; kontoMerke(rom).then(m => { if (admin.rom === rom) admin.m = m }) }
@@ -164,8 +166,16 @@ function admin() {
   const t = Object.entries(G.pl).find(([u, p]) => p.km === admin.m && !p.vk && u !== f); if (!t) return;
   t[1].nr = f ? h[f] : Math.min(...Object.values(h).filter(Number.isFinite)) - 1; h[t[0]] = t[1].nr; h._e = t[0];
 }
+/* Den som skal styre nå, '' når det er skjermen. l = spillerne i den rekkefølgen de kom. Kalles i styrer() på TV-siden */
+function sjefen(l) {
+  admin(); const h = husk(), finn = u => l.find(p => p.u === u), her = p => p && P[p.u] && N.tid() - P[p.u].t < 60000;
+  if (les('forge.konto', null)?.u) { const g = finn(h._g), m = her(g) ? g : finn(h._e); if (m || PC) return m?.u || '' }
+  return (l.find(her) || finn(G.master) || l[0])?.u || '';
+}
+/* Styringen er gitt til u. Får admin den tilbake, gjelder den vanlige regelen igjen */
+const gitt = u => { const h = husk(); if (u === h._e) delete h._g; else h._g = u };
 /* Linja på forsiden av TV-en om hvem som styrer. m = spilleren som styrer nå */
-const styrtekst = (m, pc) => { const e = husk()._e ? '' : fornavn(), til = e && `til <b>${esc(e)}</b> er med (samme Google\u2011konto).`; return m ? `<b>${esc(m.n)}</b> styrer ${til || 'spillet fra mobilen sin.'}` : `Den som blir med først, styrer ${til || 'spillet.'}${pc ? ' Du kan også styre det herfra.' : ''}` };
+const styrtekst = m => m ? `<p><b>${esc(m.n)}</b> styrer spillet.</p>` : '';
 /* TV-spillene i 3D castes ofte som en Chrome-fane, og da lager maskinen video samtidig som den tegner. Derfor tegnes de aldri i mer enn full HD */
 const skala = () => Math.min(1.5, devicePixelRatio || 1, Math.sqrt(1920 * 1080 / (innerWidth * innerHeight)));
 /* Følger med på om bildet går jevnt: kalles med ms siden forrige bilde. Under 28 bilder i sekundet, eller mer enn tre rykk, i to perioder på 2,5 s på rad gir senk(tung).

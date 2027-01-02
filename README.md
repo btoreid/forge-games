@@ -245,15 +245,15 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 - Ett minutt uten livstegn tar spilleren av lista. «Forlat spillet» gjør det med en gang. En låst skjerm eller et raskt blikk på en annen app endrer ingenting, og spillet venter uansett bare på mobiler som er i bruk.
 - Spilleren blir liggende i `G.pl` med `vk`, så navn, farge og poeng står. Spørsmål de ikke er med på, regnes som ubesvart. Når mobilen melder seg, er de med igjen av seg selv. Starter et nytt spill imens, blir de med der som andre som kommer sent.
 - Går den som styrer, overtar neste. Den første får styringen tilbake.
-- Den som startet spillet på TV-en, går foran den som kom først (Bjørn 1.1.2027). TV-en kjenner dem igjen når mobilen og nettleseren med TV-siden er logget inn med samme Google-konto: mobilen sender et merke av rom og konto (`kontoMerke`), og `admin()` i `felles.js` flytter dem fremst i køen én gang per rom. Gir de styringen videre, blir det slik. Er en av dem ikke logget inn, styrer den som kom først.
+- Kontoen som startet økten på TV-en, er admin hele veien, til den selv gir styringen fra seg (Bjørn 2.1.2027). Ingen andre overtar fordi de kom først eller fordi mobilen til admin er borte: da styres spillet fra skjermen. TV-en kjenner igjen admin når mobilen og nettleseren med TV-siden er logget inn med samme Google-konto (`kontoMerke` og `admin()` i `felles.js`). Faller den som har fått styringen, ut, går den tilbake til admin. Er skjermen ikke logget inn, eller kan den ikke styres med mus (TV-nettleser, Chromecast), styrer den som kom først til admin er med.
 - Lista på sluttskjermen røres ikke. Har TV-en sovet eller vært uten nett, får mobilene tid til å melde seg først.
 - «Ta ut en spiller» (`taUt`) er noe annet: da er poengene borte, men de kan bli med på nytt.
 
-Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. `styrer()` begynner med `admin()`, `innkomst` kaller `innlogga(p, x)`, og forsiden på TV-en bruker `styrtekst(m, PC)`. Testene er `vekk`, `tatt-ut` og `admin`.
+Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. `styrer()` bruker `sjefen(l)`, `gi` i `kommando` kaller `gitt(v)`, `innkomst` kaller `innlogga(p, x)`, og forsiden på TV-en bruker `styrtekst(m)`. Testene er `vekk`, `tatt-ut` og `admin`.
 
 ## Bytte navn på mobilen
 
-Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Knappen med blyant og navn øverst på mobilen er der hele tiden, i lobbyen, midt i spillet og på resultatet, og lobbyen har også «Bytt navn» under «Du er med». Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
+Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Bjørn 02.01.2027: ikke en egen knapp med tekst, bare ikonet til høyre for navnet. I lobbyen står blyanten i «Du er med, …» (`Inngang.navn(p.n)`), og i spillet og på resultatet øverst ved navnet. Er det ikke plass til navnet øverst, står blyanten alene (`toppen` i `live/bytt.js`). Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
 
 Et nytt TV-spill må ha: `Inngang.navnebytte({ N, NK, naa, beskjed })` én gang, `Inngang.navnet(p.n)` der siden tegnes, `Inngang.byttknapp` i lobbyen, og `#hv` uten navnet. Test: `navnebytte`.
 
@@ -293,10 +293,11 @@ Eieren ser alle. Andre ser det som står i feltet `apper` på egen rad i `medlem
 
 Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.
 
+- Bildene i spillista er `icons/spill-<id>.svg`. `tools/pwa.py --sw` lager dem fra rutene i `index.html`, så et nytt TV-spill får bilde av seg selv. `Bytt.ruter` viser dem store på TV-en, også i «Bytt spill», og `Bytt.liste` viser dem i radene på mobilen.
 - `live/stue-tv.html` er TV-en før noe spill er valgt, og `live/stue.html` er mobilen (`s.spill = 'stue'`). Den som styrer, velger spill der, og rommet går videre med `Bytt`.
 - QR-koden i alle TV-spillene er `Bytt.lenke(kode)`, altså `stue.html#KODE`. Den er helt lik hele kvelden. Siden sender mobilen til spillet TV-en står i, og en mobil som alt er med, kommer rett inn igjen som samme spiller. `live/` uten kode går også dit.
 - `Bytt.skann(adresse)` er overskriften ved koden. Etter et bytte står det «Dere er fortsatt tilkoblet».
-- `Bytt.folg` viser stripa «Tilkoblet TV-en» på mobilen. Etter et bytte sier den hvilket spill det er, og at ingen skal skanne på nytt. Under spillet er den en grønn prikk ved navnet, og den blir oransje når nettet er borte.
+- `Bytt.folg` viser «● Tilkoblet» ved siden av versjonsnummeret under logoen på mobilen, likt i alle spill og faser, og «Kobler til …» i oransje når nettet er borte (Bjørn 2.1.2027: etikett, ikke bare en prikk). Etter et bytte kommer også en stripe som sier hvilket spill det er, og at ingen skal skanne på nytt.
 - Forsiden har ett kort for TV-en (`.tvk`). Et TV-spill som også kan spilles alene, er en vanlig flis med `data-kat`. Et spill som bare finnes på TV, vises bare som bilde i kortet.
 
 Et nytt TV-spill legges i `SPILL` i `bytt.js`, og nøkkelen `forge.<spill>.rom` i `ROM` i `stue.html` og i TV-kortet i `index.html`. Test: `stue`.
