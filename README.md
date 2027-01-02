@@ -280,6 +280,12 @@ Bjørn 01.01.2027: kategoriene er ruter man går inn i, med favorittene under. �
 
 Tester: `forside` og `kategori`.
 
+## Appvelgeren
+
+Knappen med ni prikker ved kontobildet viser de andre Forge-appene. `velger.js` og `velger.css` er kopier fra `btoreid/forgeas` (`felles/web/`, forklart i `felles/VELGER.md`). Endre dem der, aldri her. Navn, adresser og ikoner hentes fra `https://forgeas.no/apper.json`.
+
+Eieren ser alle. Andre ser det som står i feltet `apper` på egen rad i `medlem`, og reglene godtar ikke feltet ennå, så de ser ingen knapp. Valget huskes i `forge.apper`, så knappen er der uten nett. Den gir aldri tilgang til noe. Test: `velger`.
+
 ## Koble til TV-en én gang
 
 Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.

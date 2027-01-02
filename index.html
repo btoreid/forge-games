@@ -7,23 +7,21 @@
 <meta name="google" content="notranslate">
 <meta name="claude:search" content="Forge Games is a yellow and black collection of small games for phones, in Norwegian, with no ads or tracking. Logic and packing puzzles (ForgeDuko, ForgePlacement, ForgeShapes, ForgeWater), block games (ForgeBlast, ForgeSlide), cards and dice (ForgeSolitaire, ForgeRummy, ForgeYatzy), action (ForgeHammer, ForgeFloor), a category for children (ForgeAssembly, ForgePuzzle, ForgeArt, ForgeSearch, ForgeSmith), and group games on a TV (Forge0-100, ForgeQuiz, ForgeRumble, ForgeEscape). Daily puzzles with a streak. Progress stays on the phone, and is saved to the player's Google account. On the web, the site is locked until the owner approves the account.">
 <meta name="theme-color" content="#0F0F0F">
-<script src="live/flytt.js"></script>
+<meta name="color-scheme" content="dark">
+<script>if(/\.(web\.app|firebaseapp\.com|github\.io)$/.test(location.hostname))document.write('<script src="live/flytt.js"><\/script>')</script>
 <script>
-/* Framgang, innlogging og rom fra de gamle adressene (live/flytt.js). Bare derfra. Er samme konto inne her, slås framgangen sammen. Er en annen inne, røres ingenting. forgegames.flyttet = slik det var der sist (lagBase), så bare det som er nytt der, tas inn neste gang, og en som har logget ut her, ikke logges inn igjen. til = resten av lenken. stop() hindrer at spillene starter og lagrer først; resten skjer når forgeSky under er klar. */
-if(location.hash.startsWith('#flytt=')){const[s,til='']=location.hash.slice(7).split('&til=');history.replaceState(null,'',location.pathname);window.stop();document.documentElement.hidden=true;(async()=>{try{await 0;
-const L=localStorage,{les,med,samle,flett,lagBase,K}=forgeSky,S=les('forgegames.flyttet',null),sist=S&&typeof S=='object'?S:null;
+/* Framgang, innlogging og rom fra de gamle adressene (live/flytt.js). Bare derfra. Er ingen vært inne her før, tas alt. Ellers kommer framgangen fra kontoen, så her fylles bare hull, og en som har logget ut, logges ikke inn igjen. Er en annen konto inne, røres ingenting.
+   til = resten av lenken. stop() hindrer at spillene starter og lagrer først; resten skjer når forgeSky under er klar. */
+if(location.hash.startsWith('#flytt=')){const[s,til='']=location.hash.slice(7).split('&til=');history.replaceState(null,'',location.pathname);window.stop();(async()=>{let u='';try{await 0;
+if(!document.referrer)return location.replace('https://forge-games-live.web.app/#bli');
+const L=localStorage,{les,med,K}=forgeSky;
 if(/^https:\/\/(btoreid\.github\.io|forge-games-live\.(web\.app|firebaseapp\.com))\//.test(document.referrer)){
 const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
-for(const k in d)if(!/^forge/.test(k)||typeof d[k]!='string')delete d[k];
-const fra=JSON.parse(d['forge.konto']||'null'),her=les('forge.konto',null),spilt=sist||L.getItem('forge.live.tv')||L.getItem('forge.live.mobil');
-const ny=Object.fromEntries(Object.entries(d).filter(([k,v])=>med(k,v)));
-if(!fra||!her&&!sist||fra.u==her?.u){const B=JSON.parse(d[K.base]||'null'),e=JSON.parse(d[K.endret]||'{}'),
-  m=fra?flett(sist||(B?.u==fra.u&&B.b||{}),ny,samle(),Object.fromEntries(Object.entries(e).map(([k,v])=>[k,v[1]]))).m:{};
-  if(fra&&!her)for(const k of Object.keys(L))if(k.startsWith('forge.konto'))L.removeItem(k);
-  for(const k in d){if(k=='forgegames.flyttet'||k=='forge.konto.inn')continue;
-    if(k in m)L.setItem(k,m[k]);else if(!(fra&&k in ny)&&L.getItem(k)===null&&(k.startsWith('forge.konto')?!her:!k.startsWith('forge.')||!spilt))L.setItem(k,d[k])}}
-L.setItem('forgegames.flyttet',JSON.stringify(lagBase(ny)))}}catch(e){}
-let u='';try{u=decodeURIComponent(til)}catch(e){}if(/^(live\/[\w-]+\.html)?(\?[\w=.&-]*)?(#.*)?$/.test(u))history.replaceState(null,'',location.pathname+u);location.reload()})()}
+const fra=JSON.parse(d['forge.konto']||'null'),her=les('forge.konto',null),foer=L.getItem('forgegames.flyttet'),ny=!her&&!L.getItem(K.base)&&!foer,spilt=L.getItem('forge.live.tv')||L.getItem('forge.live.mobil');
+if(!fra||(her?fra.u==her.u:ny))for(const k in d){const v=d[k];if(!/^forge/.test(k)||typeof v!='string'||/^(forgegames\.flyttet|forge\.(bli|konto\.(inn|id|paavei)))$/.test(k))continue;
+  if(k.startsWith('forge.konto')?ny:med(k,v)?ny||!fra&&!foer&&L.getItem(k)===null:L.getItem(k)===null&&(!k.startsWith('forge.')||!spilt))L.setItem(k,v)}
+L.setItem('forgegames.flyttet','1')}}catch(e){}
+try{u=decodeURIComponent(til)}catch(e){}if(/^(live\/([\w-]+\.html)?)?(\?[\w=.&-]*)?(#.*)?$/.test(u))history.replaceState(null,'',location.pathname+u);location.reload()})()}
 /* Hvert spill har sin egen adresse, <navn>.forgeas.no, som sender hit med ?spill=<navn>.forgeas.no. Navnet huskes til spillene er låst opp, og forgeSpill() åpner spillet. */
 try{const s=new URLSearchParams(location.search).get('spill');if(s!==null){history.replaceState(null,'',location.pathname+location.hash);sessionStorage.setItem('forgegames.spill',s.toLowerCase().split('.')[0])}}catch(e){}
 /* Google-konto (kortet «Ta vare på framgangen»): forgeSky slår sammen framgangen på telefonen med den på kontoen. Ligger her fordi det må skje før spillene leser noe. Resten står nederst i fila. */
@@ -87,6 +85,7 @@ return{VEV,inne,K,les,med,samle,hash,lagBase,lik,flett};
 })();
 </script>
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="velger.css"><script src="velger.js"></script>
 <style>
 :root{color-scheme:dark;--bg:#0F0F0F;--well:#000;--panel:#1A1A1A;--edge:#333;--ink:#F5F5F2;--mute:#A3A39C;--ember:#F9A800;--gold:#F9A800;--bad:#FF4D4D;
 --w:max(260px,min(calc(100vw - 20px),calc(100vh - 160px),620px))}
@@ -1012,6 +1011,7 @@ button.hkn.av{background:#4a1f1b;color:#ffc2b8}button.hkn.pri{background:var(--e
 /* level with the logo, right edge on the edge of the games */
 #hub .bruker{position:absolute;top:calc(clamp(48px,14vw,64px)/2 - 22px);right:-5px;z-index:2;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:transparent}
 #hub .bruker[hidden]{display:none}
+#hub .f-apper{position:absolute;top:calc(clamp(48px,14vw,64px)/2 - 22px);right:39px;z-index:2}#hub:has(.f-apper:not([hidden])) h1 .hlogo{width:min(100% - 104px,340px)}
 .bruker>svg,.bruker>img,.om .hvemb img{width:34px;height:34px;box-sizing:border-box;border-radius:50%;grid-area:1/1}
 .bruker>svg{padding:5px;background:var(--panel);fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
 .bruker>img{z-index:1;object-fit:cover}
@@ -1920,7 +1920,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><img class="mk hlogo" src="icons/forge-games-logo.svg" alt="Forge Games" width="300" height="32"></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.222 · 02.01.2027 13:02</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.223 · 02.01.2027 13:10</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <div class="tiles">
     <button type="button" class="tile" data-go="duko" data-v="1.118" data-kat="hjerne">
@@ -18832,6 +18832,13 @@ async function tilbake(tekst){
   if(b&&b.u!=ny.u){valg=ny;vis();return''}
   hvem(ny);return await synk(true);
 }
+// the button with the other Forge apps (velger.js, a copy from btoreid/forgeas). It only shows links and never gives access.
+// What the account has is remembered, so the button is there at once and without a connection. The owner gets all of them
+let velgerFor;
+function velger(){const u=A?.u||'';if(u===velgerFor)return;velgerFor=u;if(!u)sett('forge.apper',null);const v=les('forge.apper',null);window.Velger?.sett(v&&v.u==u?{denne:'games',apper:v.a}:undefined)}
+async function velgApper(u,m){if(!window.Velger)return;let a=String(m?.apper||'').split(',').filter(x=>/^[a-z0-9-]{1,30}$/.test(x));
+  try{if(await db('GET','eier')===u)a='alle'}catch(e){if(!e.nei)return}
+  if(A?.u!=u)return;sett('forge.apper',{u,a});velgerFor=null;velger()}
 function hvem(a){A=a;sett('forge.konto',a);vis()}
 let venter=null;
 const token=()=>A.x>Date.now()?A.k:venter??=(async()=>{const u=A.u,r=await fetch(`${TK}/v1/token?key=${API}`,{method:'POST',headers:{'content-type':'application/x-www-form-urlencoded'},body:new URLSearchParams({grant_type:'refresh_token',refresh_token:A.r})});
@@ -18880,7 +18887,7 @@ async function lov(B){
       if(!await db('GET','soknad/'+u)){if(les('forge.konto.sokt',null)==u)throw Error('avslag');await db('PUT','soknad/'+u,{h:'google',e:A.e,t:{'.sv':'timestamp'}});sett('forge.konto.sokt',u)}
       throw Error('venter')}
     else return}
-  harLov=u;sett('forge.konto.sokt',null);
+  harLov=u;sett('forge.konto.sokt',null);velgApper(u,m);
 }
 function synk(spurt,bare){if(!opptatt){const v=setTimeout(()=>linje('lagrer'),400);opptatt=jobb(spurt,bare).then(r=>{clearTimeout(v);linje('ok');return r},e=>{clearTimeout(v);linje(e.message=='venter'?'venter':'feil');throw e}).finally(()=>opptatt=null)}return opptatt}
 async function jobb(spurt,bare){
@@ -18916,6 +18923,8 @@ function legg(){
   sett(K.vent,v);sessionStorage.setItem('forge.konto.rett','1');if(!ov.hidden)sessionStorage.setItem('forge.konto.vis','1');location.reload();
 }
 const stille=()=>{if(A)synk().catch(()=>{})};
+// live/flytt.js on the old address: everything is on the account before it goes to the new one. Only a network error stops it, an account that is not let in goes along as it is
+window.forgeSynk=async()=>{if(A)try{await synk(true)}catch(e){if(!/^(venter|avslag|stengt ute|ute|slettet)$/.test(e.message))throw e}};
 new MutationObserver(()=>{if(document.body.dataset.view=='hub'){vis();stille()}}).observe(document.body,{attributes:true,attributeFilter:['data-view']});
 // the games save on the same event, so wait until they have
 document.addEventListener('visibilitychange',()=>setTimeout(stille,0));addEventListener('online',stille);
@@ -18944,7 +18953,7 @@ let aapen=false; // «Bare inviterte» is off: nobody has to ask
 // an invitation is a link or QR code from the owner (#inviter=code). It is kept through the trip to Google and used once, in lov
 const invitasjon=()=>{const i=les('forge.invitasjon',null);return i&&Date.now()-i.t<12096e5?i.k:''};
 function vis(){
-  bilde();$('kontoTvRad').hidden=!A?.b;$('kontoTv').checked=les('forge.live.bilde',true)!==false;$('kontoHentB').hidden=!A||!!A.b;
+  bilde();velger();$('kontoTvRad').hidden=!A?.b;$('kontoTv').checked=les('forge.live.bilde',true)!==false;$('kontoHentB').hidden=!A||!!A.b;
   $('kontoValg').hidden=!valg;$('kontoInne').hidden=!A||!!valg;$('kontoLagres').hidden=!!valg;$('kontoHvem').textContent=A?.e||'Google';
   linje();portVis();
   if(A&&!valg&&!ov.hidden&&sist&&/^(Lagret kl.*)?$/.test($('kontoSvar').textContent))svar('Lagret kl. '+kl(sist)+'.');
@@ -18953,6 +18962,7 @@ const feil=e=>{const m=e?.message||'';return m=='venter'?'Forespørselen om tilg
 const prov=async(t,f)=>{svar(t);try{const s=await f();if(s!=null)svar(s)}catch(e){vis();svar(feil(e))}};
 const sjekkStengt=()=>fetch(`${DB_()}/stengt.json${EMU?'?ns=forge':''}`).then(r=>r.json()).then(x=>{aapen=x!==true;portVis()}).catch(()=>{});
 const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen';if(!A){port=true;vis();sjekkStengt();return}ov.hidden=false;vis();eierSjekk()},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
+if(window.Velger){$('brukerBtn').insertAdjacentHTML('beforebegin',Velger.knapp());$('hub').addEventListener('scroll',()=>Velger.lukk(),{passive:true})}
 document.getElementById('verBtn').after($('kontoBtn'));$('kontoBtn').hidden=$('brukerBtn').hidden=false;$('kontoBtn').onclick=$('brukerBtn').onclick=aapne;$('omSky').hidden=false;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!tilOv.hidden){e.stopImmediatePropagation();tilOv.hidden=true}else if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
 {const H=document.documentElement.classList,T='forge.tema';try{H.toggle('lys',localStorage[T]=='lys')}catch(e){}$('portTema').onclick=()=>{const l=H.toggle('lys');try{localStorage[T]=l?'lys':'mork'}catch(e){}}}
