@@ -1,0 +1,50 @@
+# Personer som ikke står i ../forge100/personer.txt: navn|født|dødsår (tomt når personen lever). Navnet er det første i kjentfor.txt.
+# Alle datoene, også de i personer.txt, er sammenlignet med Wikidata (P569 og P570) 02.01.2027.
+Ludvig 16.|23.08.1754|1793
+Thomas Jefferson|1743|1826
+Woodrow Wilson|28.12.1856|1924
+Harry S. Truman|08.05.1884|1972
+Dwight D. Eisenhower|14.10.1890|1969
+John F. Kennedy|29.05.1917|1963
+Lyndon B. Johnson|27.08.1908|1973
+Gerald Ford|14.07.1913|2006
+Jimmy Carter|01.10.1924|2024
+Winston Churchill|30.11.1874|1965
+Odvar Nordli|03.11.1927|2018
+Kåre Willoch|03.10.1928|2021
+Pave Frans|17.12.1936|2025
+Marilyn Monroe|01.06.1926|1962
+Elvis Presley|08.01.1935|1977
+Albert Einstein|14.03.1879|1955
+Leonardo da Vinci|15.04.1452|1519
+Charlie Chaplin|16.04.1889|1977
+Edmund Hillary|20.07.1919|2008
+Bill Clinton|19.08.1946|
+George W. Bush|06.07.1946|
+Barack Obama|04.08.1961|
+Donald Trump|14.06.1946|
+Joe Biden|20.11.1942|
+Vladimir Putin|07.10.1952|
+Emmanuel Macron|21.12.1977|
+Tony Blair|06.05.1953|
+Angela Merkel|17.07.1954|
+Gro Harlem Brundtland|20.04.1939|
+Thorbjørn Jagland|05.11.1950|
+Kjell Magne Bondevik|03.09.1947|
+Jens Stoltenberg|16.03.1959|
+Erna Solberg|24.02.1961|
+Jonas Gahr Støre|25.08.1960|
+Haakon 8.|20.07.1973|
+Charles 3.|14.11.1948|
+Dronning Margrethe 2.|16.04.1940|
+Carl 16. Gustaf|30.04.1946|
+Malala|12.07.1997|
+Mark Zuckerberg|14.05.1984|
+Bill Gates|28.10.1955|
+Ingrid Alexandra|21.01.2004|
+Erling Braut Haaland|21.07.2000|
+Martin Ødegaard|17.12.1998|
+Lionel Messi|24.06.1987|
+Cristiano Ronaldo|05.02.1985|
+Marit Bjørgen|21.03.1980|
+Bjørn Dæhlie|19.06.1967|
