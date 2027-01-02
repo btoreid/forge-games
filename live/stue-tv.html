@@ -59,7 +59,7 @@ async function velg(id) { if (!await Bytt.til(id)) { const e = $('#hv'); e.textC
 function vis() {
   if (Bytt.ute) return; const L = spillere(), m = G.pl[G.master], c = qrcode(0, 'L'); c.addData(Bytt.lenke(G.code)); c.make(); $('#hh').innerHTML = `Kode <b>${G.code}</b>`; knapper();
   M.className = 'lob' + (L.length > 5 ? ' mange' : '');
-  M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div class="hoy">${Bytt.skann(new URL('./', location.href).href.replace(/^https?:\/\//, ''))}<div class="kode">${G.code}</div>
+  M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div class="hoy">${Bytt.skann(Bytt.rot.replace(/^https?:\/\//, ''))}<div class="kode">${G.code}</div>
 <p>${styrtekst(m, PC)}</p>${L.length ? `<div class="fl">${L.map(p => `<span${p.u === G.master ? ' class="styrer"' : ''}>${boks(p)}${esc(p.n)}</span>`).join('')}</div>` : ''}<div class="valg"><h3>${PC ? 'Velg spill her eller på mobilen' : 'Spillene'}</h3>${Bytt.liste(!PC)}</div></div>`;
 }
 function knapper() { if (!PC || !document.fullscreenEnabled) return; const k = $('#kn'); k.hidden = false; k.innerHTML = `<button type="button">${document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm'}</button>` }

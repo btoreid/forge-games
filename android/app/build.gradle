@@ -10,8 +10,8 @@ android {
         applicationId 'no.forge.games' // samme som i Google Play og i .well-known/assetlinks.json
         minSdk 26
         targetSdk 36
-        versionCode 2 // økes for hver APK som skal installeres over en gammel
-        versionName '2.0'
+        versionCode 3 // økes for hver APK som skal installeres over en gammel
+        versionName '2.1'
         resValue 'string', 'adresse', adresse + '/'
         resValue 'string', 'asset_statements', /[{\"relation\": [\"delegate_permission\/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"/ + adresse + /\"}}]/
     }
