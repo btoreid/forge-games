@@ -16,7 +16,7 @@ await p.reload();await p.waitForTimeout(500);krev('veien fortsetter fra smia ett
 await p.mouse.move(180,500);await p.mouse.down();await p.mouse.move(182,500);await p.mouse.up();
 await S('(S.leg=3,S.q=[],S.foes=[],S.items=[],S.ore=80,S.phase="smie",MRC.forge(S,"folk"),document.getElementById("mrForge").hidden=true,S.z=S.end-.5,1)');
 await p.waitForSelector('#mrBoss:not([hidden])');await p.waitForTimeout(600);await p.screenshot({path:D+'march-3.png'});await S('(S.boss.hp=0,1)');
-await p.waitForSelector('#mrEndOv:not([hidden])');await p.waitForTimeout(400);await p.screenshot({path:D+'march-4.png'});krev('varden brenner',/Varden brenner/.test(await p.innerText('#mrEndTitle')));
+await p.waitForSelector('#mrEndOv:not([hidden])');await p.waitForTimeout(400);await p.screenshot({path:D+'march-4.png'});krev('varden brenner',/Varden er tent/.test(await p.innerText('#mrEndTitle')));
 krev('sluttkortet får plass',await p.evaluate(()=>{const k=document.querySelector('#mrEndOv .card');return k.scrollHeight<=k.clientHeight+1}));
 const m=+await p.innerText('#mrBank');await p.click('#mrUps [data-u=kraft]');krev('smikjøp trekker malm',+await p.innerText('#mrBank')<m);
 await p.click('#mrGo');krev('neste vei',await S('S.road')===2);await S('(S.n=1,S.x)');
