@@ -83,7 +83,7 @@ for p in sorted((root / 'live').iterdir()):
 (root / 'live' / 'versjon.js').write_text(f"/* Laget av tools/pwa.py --sw */\nconst VERSJON = '{lv.hexdigest()[:10]}';\n", encoding='utf-8')
 
 # Service worker
-files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
+files = ['./', 'index.html', 'fonts.css', 'velger.css', 'velger.js', 'manifest.webmanifest'] + \
         sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())
 # Solospillene i live/ skal virke uten nett. Resten av live/ trenger nett uansett.
 SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'versjon.js', 'oppdater.js', 'felles.js', 'nytt.js', 'feedback.js', 'meny.js', 'meny.css', 'logg.js', 'bytt.js', 'brukt.js', 'smie.js', 'lyd.js', 'laater.js', 'quizbank.js', 'flagg.js', 'quizbilder.js', 'quizvalg.js', 'quizfelles.js', 'junior.html', 'juniorbank.js', 'juniorvalg.js', 'junior.webp',
