@@ -4,6 +4,8 @@ Forge Games: Forgeduko (finn de skjulte amboltene) og Forge Blast (blokkpuslespi
 
 Spill: https://btoreid.github.io/forge-games/ (installerbar web-app, virker offline).
 
+Forge AS, org.nr. 837 386 292, står bak spillene, eier rettighetene til det som er laget her, og er kontakten utad: post@forgeas.no. Bruk aldri en privatperson som ansvarlig, utgiver eller kontakt (Bjørn 01.01.2027). Bilder og kode fra andre har egne lisenser, som står der de er brukt.
+
 ## Oppdatere spillet
 
 Spillene utvikles som én HTML-fil (spill/games/index.html i prosjektet).
@@ -28,10 +30,10 @@ Ved konflikt når `main` flettes inn: behold begge linjene i `tools/nytt.txt`, �
 - **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen, og i sikkerhetskopien der innlogging ikke er mulig (`#omKopi`, i den installerte appen). Lagre aldri HTML.
+- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen. Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, knappen `<button type="button" data-home aria-label="Meny"></button>` først i raden (bare et hus, aldri tekst), og `forgeRandom('id', nivå)` for neste nivå.
 
-Tester: `hjem`, `enspiller`, `dag`, `kopi` og `forside`.
+Tester: `hjem`, `enspiller`, `dag` og `forside`.
 
 ## Menyer
 
@@ -186,7 +188,7 @@ På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen 
 
 Innloggingen tar også vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
 
-Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på adressene i `ADRESSER`. Kontaktadressen er en Google-gruppe som Bjørn eier.
+Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på adressene i `ADRESSER`. Kontaktadressen er post@forgeas.no.
 
 Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
 
@@ -209,7 +211,7 @@ Den gamle adressen virker videre. Flyttingen tas i denne rekkefølgen, for låse
 2. Google Cloud, nettklienten: legg til `https://games.forgeas.no/` som omdirigeringsadresse. Firebase, Authentication: legg til `games.forgeas.no` under godkjente domener.
 3. Firebase Hosting: legg til `games.forgeas.no`, og legg postene konsollen viser, i Cloudflare med «DNS only».
 4. DNS-postene for spillene og regelen i Cloudflare.
-5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes kontaktadressen, Forge AS settes inn som ansvarlig i `personvern.html`, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
+5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes lenkene, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
 
 Test: `adresser`.
 
@@ -221,6 +223,7 @@ Test: `adresser`.
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
 - Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
 - `invitasjon/<kode>` = `{t: utløp}`. Eieren lager den fra kontokortet («Inviter med QR-kode»), og den gjelder i et døgn. Den som åpner `/#inviter=<kode>` og logger inn, skriver seg selv inn i `medlem` med koden i `i`, og reglene sjekker at den finnes og ikke er utløpt. «Trekk tilbake» sletter den.
+- `forhand/<e-post>` = `{t: servertid}`: godkjent av Admin på forgeas.no før første innlogging her. Nøkkelen er adressen fra Google med små bokstaver og komma i stedet for punktum. Bare eieren leser og skriver. Ved innlogging skriver kontoen seg inn i `medlem` og ut av `forhand` i samme skriving. Databasen er vår egen: ForgeApps har ingen tilgang ut over det eier-kontoen har.
 - Koder med `f: true` er laget av Admin på forgeas.no. QR-kortet viser og sletter dem ikke. `n` er hvor mange som kan bruke koden: appen teller ned i samme skriving som `medlem`, og reglene krever det. Slettes koden, slipper ingen nye inn.
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
 - `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør, og når noen sender feedback. Oppsettet står øverst i filen.

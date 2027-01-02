@@ -1,7 +1,7 @@
 {
   "name": "Forge Games",
   "short_name": "Forge Games",
-  "description": "Smiespill: Forgeduko og Forge Blast.",
+  "description": "Spill alene på telefonen eller sammen på TV-en.",
   "lang": "nb",
   "id": "./",
   "start_url": "./",
@@ -20,25 +20,25 @@
   ],
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icons/forge-games-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/icon-512.png",
+      "src": "icons/forge-games-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "icons/maskable-192.png",
+      "src": "icons/forge-games-maskable-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "maskable"
     },
     {
-      "src": "icons/maskable-512.png",
+      "src": "icons/forge-games-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
