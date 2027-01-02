@@ -41,3 +41,9 @@ jobs:
           path: |
             android/app/build/outputs/apk/release/*.apk
             android/test/ut/
+      - name: Skriv filene til loggen
+        if: always()
+        run: |
+          cd android; sudo apt-get install -qq imagemagick > /dev/null 2>&1 || true
+          for f in test/ut/*.png; do convert "$f" -resize 540x "${f%.png}.jpg" && rm "$f"; done
+          for f in app/build/outputs/apk/release/*.apk test/ut/*.jpg; do echo "FIL $(basename "$f") $(base64 -w0 "$f")" | fold -w 30000; echo SLUTT; done
