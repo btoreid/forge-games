@@ -7,7 +7,7 @@
    { "timeZone": "Europe/Oslo", "exceptionLogging": "STACKDRIVER", "runtimeVersion": "V8",
      "oauthScopes": ["https://www.googleapis.com/auth/firebase.database", "https://www.googleapis.com/auth/userinfo.email",
        "https://www.googleapis.com/auth/script.external_request", "https://www.googleapis.com/auth/script.send_mail", "https://www.googleapis.com/auth/script.scriptapp"] } */
-const DB = 'https://forge-games-live-default-rtdb.europe-west1.firebasedatabase.app', ADR = 'https://forge-games-live.web.app/', SIDE = ADR + '#tilgang';
+const DB = 'https://forge-games-live-default-rtdb.europe-west1.firebasedatabase.app', ADR = 'https://games.forgeas.no/', SIDE = ADR + '#tilgang';
 
 function start() {
   ScriptApp.getProjectTriggers().forEach(t => ScriptApp.deleteTrigger(t));

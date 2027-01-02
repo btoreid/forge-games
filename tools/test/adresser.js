@@ -22,19 +22,27 @@ krev('innloggingen virker der',await p.locator('#kontoInn').isVisible());
 await p.goto(NY+'/live/junior.html');await p.waitForURL(NY+'/');krev('også spillene på egne sider',true);
 await p.evaluate(k=>{localStorage['forge.konto']=k},KONTO);await p.reload();await p.waitForFunction(()=>document.body.dataset.view=='blast');krev('spillet åpnes etter innlogging',true)}
 
-// knappen på den gamle adressen er av til flyttingen er klar. Her slås den på.
-{const p=await ny();await p.goto(GML+'/fra');await p.evaluate(k=>{localStorage['forge.konto']=k;localStorage['forgeslide.best']='77'},KONTO);const av=/const NY_ADRESSE=false/.test(html);
-await p.goto(GML+'/');await p.waitForSelector('#hub',{state:'visible'});krev('den gamle adressen virker fortsatt'+(av?', uten knapp':''),await p.locator('#nyAdrBtn').isHidden()==av);
-await p.context().route(GML+'/',r=>r.fulfill({contentType:'text/html',body:html.replace('const NY_ADRESSE=false','const NY_ADRESSE=true')}));
-await p.reload();await p.click('#nyAdrBtn');await p.waitForURL(NY+'/');await p.waitForSelector('#hub',{state:'visible'});const l=await p.evaluate(()=>({...localStorage}));krev('knappen flytter framgang og innlogging',l['forgeslide.best']=='77'&&JSON.parse(l['forge.konto']).u=='u1');
-await p.goto(GML+'/');await p.waitForSelector('#nyAdrBtn',{state:'visible'});krev('knappen står øverst',(await p.locator('#nyAdrBtn').boundingBox()).y<160);await p.screenshot({path:'adresser.png'})}
+// den gamle adressen sender videre av seg selv, med lenken, framgangen, innloggingen og rommet
+const sett=(p,o)=>p.evaluate(o=>{for(const k in o)localStorage[k]=o[k]},o),alt=p=>p.evaluate(()=>({...localStorage}));
+const SYNK={u:'u1',r:'r',t:{},d:{},b:{'forgeslide.best':'50','forgeyatzy.games':'5'}};
+{const p=await ny();await p.goto(GML+'/fra');await sett(p,{'forge.konto':KONTO,'forgeslide.best':'77','forge.live.mobil':'{"u":"m1"}','forge.quiz.rom':'"abcd"','forge.konto.inn':'x'});
+await p.goto(GML+'/#forge-cargo');await p.waitForURL(NY+'/#forge-cargo');await p.waitForFunction(()=>document.body.dataset.view=='cargo');const l=await alt(p);krev('samme spill, med framgang og innlogging',l['forgeslide.best']=='77'&&JSON.parse(l['forge.konto']).u=='u1');krev('rommet er med, halv innlogging ikke',l['forge.live.mobil']&&l['forge.quiz.rom']=='"abcd"'&&!('forge.konto.inn' in l));
+// en gang til: framgangen på den nye adressen står
+await sett(p,{'forgeslide.best':'90','forgegames.view':'hub'});await p.goto(GML+'/');await p.waitForURL(NY+'/');await p.waitForSelector('#hub',{state:'visible'});krev('andre gang tar ikke tilbake noe',(await alt(p))['forgeslide.best']=='90')}
+{const p=await ny();await p.goto(GML+'/fra');await sett(p,{'forge.konto':KONTO,'forgeslide.best':'7'});await p.goto(GML+'/');await p.waitForURL(NY+'/');await p.waitForSelector('#hub',{state:'visible'});await p.evaluate(()=>localStorage.removeItem('forge.konto'));await p.goto(GML+'/');await p.waitForURL(NY+'/');await p.waitForSelector('#port',{state:'visible'});krev('logget ut på den nye: blir ikke logget inn igjen',!(await alt(p))['forge.konto'])}
+{const p=await ny();await p.goto(GML+'/#inviter=abc123');await p.waitForURL(u=>u.href.startsWith(NY));await p.waitForSelector('#port',{state:'visible'});krev('invitasjonen følger med',/abc123/.test(JSON.stringify(await alt(p))+p.url()))}
+{const p=await ny();await p.goto(NY+'/fra');await sett(p,{'forge.konto':KONTO,'forge.konto.base':JSON.stringify(SYNK),'forgeslide.best':'50','forgeyatzy.games':'8','forge.live.mobil':'{"u":"ny"}'});await p.goto(GML+'/fra');await sett(p,{'forge.konto':KONTO,'forge.konto.base':JSON.stringify(SYNK),'forgeslide.best':'60','forgeyatzy.games':'7','forge.quiz.rom':'"abcd"'});
+for(let i=0;i<2;i++){await p.goto(GML+'/');await p.waitForURL(NY+'/');await p.waitForSelector('#hub',{state:'visible'})}const l=await alt(p);krev('samme konto begge steder: slås sammen, bare én gang',l['forgeslide.best']=='60'&&l['forgeyatzy.games']=='10'&&!l['forge.quiz.rom'])}
+{const p=await ny();await p.goto(GML+'/live/quiz.html#abcd');await p.waitForURL(NY+'/live/quiz.html#abcd');krev('QR-koder til et rom',true);
+await p.goto(GML+'/fra');await p.evaluate(()=>{location.href='/live/quiz-tv.html'});await p.waitForURL(GML+'/live/quiz-tv.html');await p.waitForTimeout(600);await p.reload();await p.waitForTimeout(600);krev('et TV-spill i gang blir stående',p.url().startsWith(GML))}
+{const p=await ny();await p.goto(GML+'/fra');await sett(p,{'forge.konto':KONTO});await p.context().route(NY+'/**',r=>r.abort());await p.goto(GML+'/');await p.waitForSelector('#hub',{state:'visible'});await p.waitForTimeout(500);krev('svarer ikke den nye, virker den gamle',p.url()==GML+'/'&&await p.evaluate(()=>getComputedStyle(document.body).visibility=='visible'))}
 
 // fra den gamle adressen: framgang og innlogging er med, men aldri over noe som finnes
 const pakk=d=>'#flytt='+require('zlib').gzipSync(JSON.stringify(d)).toString('base64url');
-const D={'forgeslide.best':'77','forge.konto':KONTO,'forge.konto.base':'{"u":"u1"}','forge.live.rom':'x','forge.konto.inn':'x'};
+const D={'forgeslide.best':'77','forge.konto':KONTO,'forge.konto.base':'{"u":"u1"}','forge.konto.inn':'x'};
 const flytt=async(p,fra)=>{await p.goto(fra+'/fra');await p.evaluate(u=>{location.href=u},NY+'/'+pakk(D));await p.waitForURL(u=>u.href.startsWith(NY)&&!u.hash.includes('flytt'));await p.waitForTimeout(700)};
 const les=p=>p.evaluate(()=>({...localStorage}));
-{const p=await ny();await flytt(p,GML);const l=await les(p);krev('framgang og innlogging følger med',l['forgeslide.best']=='77'&&JSON.parse(l['forge.konto']||'{}').u=='u1'&&await p.locator('#port').isHidden());krev('rom og halv innlogging blir igjen',!('forge.live.rom' in l)&&!('forge.konto.inn' in l))}
+{const p=await ny();await flytt(p,GML);const l=await les(p);krev('framgang og innlogging følger med',l['forgeslide.best']=='77'&&JSON.parse(l['forge.konto']||'{}').u=='u1'&&await p.locator('#port').isHidden());krev('halv innlogging blir igjen',!('forge.konto.inn' in l))}
 {const p=await ny();await p.goto(NY+'/fra');await p.evaluate(k=>{localStorage['forge.konto']=k;localStorage['forgeslide.best']='99'},KONTO.replace('u1','u2'));await flytt(p,GML);const l=await les(p);krev('ingenting skrives over',l['forgeslide.best']=='99'&&JSON.parse(l['forge.konto']).u=='u2'&&!/u1/.test(l['forge.konto.base']||''))}
 {const p=await ny();await p.goto(L+'/fonts.css');await p.evaluate(u=>{setTimeout(()=>{location.href=u})},NY+'/'+pakk(D));await p.waitForURL(u=>u.href==NY+'/');await p.waitForSelector('#port',{state:'visible'});const l=await les(p);krev('andre sider kan ikke legge inn noe',!l['forge.konto']&&!l['forgeslide.best'])}
 console.log(err.length?'ERR '+err.join(' | '):'ferdig');await b.close()})().catch(e=>{console.log('STOPP',e.message);process.exit(1)});
