@@ -252,7 +252,7 @@ Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i t
 
 ## Bytte navn på mobilen
 
-Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Bjørn 02.01.2027: ikke en egen knapp med tekst, bare ikonet til høyre for navnet. I lobbyen står blyanten i «Du er med, …» (`Inngang.navn(p.n)`), og i spillet og på resultatet øverst ved navnet. Den som styrer, ser bare blyanten i spillet, for der er det trangt. Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
+Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Bjørn 02.01.2027: ikke en egen knapp med tekst, bare ikonet til høyre for navnet. I lobbyen står blyanten i «Du er med, …» (`Inngang.navn(p.n)`), og i spillet og på resultatet øverst ved navnet. Er det ikke plass til navnet øverst, står blyanten alene (`toppen` i `live/bytt.js`). Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
 
 Et nytt TV-spill må ha: `Inngang.navnebytte({ N, NK, naa, beskjed })` én gang, `Inngang.navnet(p.n)` der siden tegnes, `Inngang.byttknapp` i lobbyen, og `#hv` uten navnet. Test: `navnebytte`.
 
