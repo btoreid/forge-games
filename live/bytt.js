@@ -12,7 +12,7 @@ const Bytt = (() => {
   /* Stripa under toppen på mobilen: du er tilkoblet. Etter et bytte sier den at ingen trenger å skanne på nytt. Under spillet er den bare en prikk ved navnet, så den ikke tar plass. */
   const FK = 'forge.byttet', ses = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v) } catch (e) { return null } };
   /* Toppen på mobilen: telleren («2. av 4») skal aldri klippes til «2. a…». Spillnavnet krymper til den får plass. */
-  const toppen = () => requestAnimationFrame(() => { const b = document.querySelector('header > b'), h = document.getElementById('hv'); if (!b || !h) return; b.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(b).fontSize); h.scrollWidth > h.clientWidth && f > 14;) b.style.fontSize = --f + 'px' });
+  const toppen = () => requestAnimationFrame(() => { const b = document.querySelector('header > b'), h = document.getElementById('hv'); if (!b || !h) return; b.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(b).fontSize), hd = b.parentNode; (h.scrollWidth > h.clientWidth || hd.scrollWidth > hd.clientWidth) && f > 11;) b.style.fontSize = --f + 'px' });
   let tk; function stripe(s, R) { toppen();
     const med = !!s?.pl?.[me], ro = s?.ph === 'lobby' || s?.ph === 'end';
     if (!tk) { if (!med) return;
