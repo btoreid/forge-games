@@ -6,7 +6,7 @@ cd "$(dirname "$0")/../.."; P=no.forge.games; UT=android/test/ut; mkdir -p $UT; 
 adb root; sleep 3; adb wait-for-device
 # Chrome tar bare én adresse i dette flagget
 flagg() { echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=\"$1\"" > /tmp/flagg; adb push /tmp/flagg /data/local/tmp/chrome-command-line; adb shell chmod 644 /data/local/tmp/chrome-command-line; }
-adb shell am set-debug-app --persistent com.android.chrome; flagg http://localhost:8123
+adb shell settings put global hide_error_dialogs 1; adb shell am set-debug-app --persistent com.android.chrome; flagg http://localhost:8123
 adb shell dumpsys package com.android.chrome | grep -m1 versionName
 adb forward tcp:9222 localabstract:chrome_devtools_remote
 start() { adb shell am force-stop com.android.chrome; adb shell am force-stop $P; adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep $1; }
