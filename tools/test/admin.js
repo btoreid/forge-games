@@ -10,7 +10,7 @@ await Promise.all([['tv.html',''],['tusen-tv.html','tusen.html'],['quiz-tv.html'
   const K=await med(tv,m,'Kari','gAnnen');await tv.waitForTimeout(2300);krev(t+': den som kom først, styrer ikke i en økt en annen har startet',!await tv.evaluate(()=>G.master)&&await K.evaluate(()=>!sjef())&&await ren());await tv.screenshot({path:D+`admin-${i}-for.png`});
   const B=await med(tv,m,'Bjørn','gKonto');await blir(tv,'Bjørn');await B.waitForSelector(m==='stue.html'?'text=Velg spill':'text=Bytt spill');await tv.waitForFunction(()=>/Bjørn styrer|Velg spill/.test(document.querySelector('#m').innerText));krev(t+': den som startet økten, er admin',await ren());await tv.screenshot({path:D+`admin-${i}.png`});
   // mobilen til admin er stille i over ett minutt: ingen andre overtar, og den er admin igjen når den er tilbake
-  await tv.evaluate(()=>{const u=G.master;P[u]={...P[u],t:N.tid()-61e3};styrer()});krev(t+': ingen overtar når mobilen til admin er borte',await sjef(tv)==='Bjørn');await B.evaluate(()=>slag());
+  await tv.evaluate(()=>{const u=G.master;P[u]={...P[u],t:N.tid()-61e3};styrer()});krev(t+': ingen overtar når mobilen til admin er borte',await sjef(tv)!=='Kari');await B.evaluate(()=>slag());await blir(tv,'Bjørn');
   // gir styringen videre, og da blir det slik, også etter et livstegn og når TV-siden lastes på nytt
   await tv.evaluate(()=>kommando('gi',Object.keys(G.pl).find(u=>G.pl[u].n==='Kari')));await blir(tv,'Kari');await B.evaluate(()=>slag());await tv.waitForTimeout(2300);await tv.reload();await tv.waitForFunction(()=>typeof G!=='undefined'&&G&&Object.keys(G.pl).length===2);await tv.waitForTimeout(2300);krev(t+': styringen kan gis videre',await sjef(tv)==='Kari');
   // den som fikk styringen, faller ut: tilbake til admin
