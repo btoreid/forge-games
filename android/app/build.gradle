@@ -1,0 +1,23 @@
+plugins { id 'com.android.application' }
+
+// Adressen appen viser. Testen i emulatoren bruker -Padresse=http://localhost:8123
+def adresse = project.findProperty('adresse') ?: 'https://games.forgeas.no'
+
+android {
+    namespace 'no.forge.app'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'no.btoreid.forgegames' // byttes aldri: da mister telefonene framgangen fra den gamle appen
+        minSdk 26
+        targetSdk 36
+        versionCode 2000 // må være høyere enn den som ligger på telefonene
+        versionName '2.0'
+        resValue 'string', 'adresse', adresse + '/'
+        resValue 'string', 'asset_statements', /[{\"relation\": [\"delegate_permission\/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"/ + adresse + /\"}}]/
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    buildTypes { release { minifyEnabled true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt') } }
+    lint { checkReleaseBuilds false }
+}
+
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.8.0' }

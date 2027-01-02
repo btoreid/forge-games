@@ -76,6 +76,14 @@ const leggInn=()=>{const v=les(K.vent);if(!v)return;const rett=sessionStorage.ge
   catch(e){for(const k in gml)try{gml[k]===undefined?localStorage.removeItem(k):localStorage.setItem(k,gml[k])}catch(e){}localStorage.removeItem(K.vent);localStorage.removeItem(K.base)}};
 try{if(/^#(.*&)?(id_token|error)=/.test(location.hash)&&localStorage.getItem('forge.konto.inn')){sessionStorage.setItem('forge.konto.svar',location.hash.slice(1));history.replaceState(null,'',location.pathname)}}catch(e){}
 try{leggInn()}catch(e){}
+/* Framgang fra den gamle telefonappen (android/, GammelFramgang.java). Appen sender den hver gang den åpnes, og den tas inn én gang: det beste fra begge, og brett som er i gang her, beholdes.
+   Bare appen får gjøre det uten å spørre, så ingen kan lage en lenke som endrer framgangen. */
+if(location.hash.startsWith('#app=')){const s=location.hash.slice(5),h=hash(s);history.replaceState(null,'',location.pathname);
+if(localStorage.getItem('forge.app')!==h&&(document.referrer.startsWith('android-app://no.btoreid.forgegames')||confirm('Hente framgangen fra appen på telefonen?')||(localStorage.setItem('forge.app',h),0))){window.stop();(async()=>{try{
+const b=Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)),d=JSON.parse(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).text()),L=samle();
+for(const k in d)if(!med(k,d[k]))delete d[k];
+const m=flett({},d,L).m;for(const k in m)if(m[k]!==L[k])localStorage.setItem(k,m[k]);
+localStorage.setItem('forge.app',h)}catch(e){}location.reload()})()}}
 /* Låst på nettet: bare innloggingssiden (#port) vises til en Google-konto er godkjent. g på forge.konto er svaret sist: 1 = ja, 0 = nei. Kontoer fra før det kom, er inne når de har lagret.
    Den installerte appen kan ikke logge inn med Google og er åpen. Det samme er localhost, unntatt når testen ber om lås. Husk laast() i live/felles.js. */
 const VEV=/\.web\.app$|(^|\.)forgeas\.no$/.test(location.hostname)||location.hostname=='localhost'&&!!localStorage.getItem('forge.test.laast');
