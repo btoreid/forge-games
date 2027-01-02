@@ -30,7 +30,32 @@ body:has(#nett:not([hidden])) #tilk i{background:#f27a1a}.tkp:not(:has(#f)):has(
     const ny = med && s.ph === 'lobby' && ses(FK) === R, n = SPILL[idAv(s || {})]?.[0], h = !med ? '' : ny && n ? `<i></i><span class="paa"><b>Du er fortsatt tilkoblet</b>Nå spiller dere ${esc(n)}. Ikke skann koden på nytt.</span><span class="av">Kobler til igjen …</span>` : '<i></i><span class="paa">Tilkoblet TV-en</span><span class="av">Kobler til igjen …</span>';
     if (med && !ny) ses(FK, null); if (tk.dataset.h !== h) { tk.dataset.h = h; tk.className = ny && n ? 'ny' : ''; tk.innerHTML = h } tk.hidden = !med; document.body.classList.toggle('tkp', med);
   }
-  const B = { SPILL,
+  /* Varsel på TV-en når noen blir tilkoblet eller frakoblet (Bjørn 2.1.2027), likt i lobbyen og alle TV-spillene. Det ligger oppå logoen øverst til venstre i noen sekunder, så det aldri dekker spørsmål, svar, navn eller knapper.
+     En mobil som låses et øyeblikk eller henter siden på nytt, gir ikke varsel: LAAST er tiden etter at mobilen er lagt bort, TAUS er tiden uten livstegn (mobilen melder seg hvert 12. sekund). De som kommer samtidig, samles i ett varsel.
+     Den som er med fra før når siden åpnes, eller følger med fra et annet spill, gir heller ikke varsel. Har TV-en selv vært uten nett, vet den ikke noe før Vekk.fra. */
+  const V = { LAAST: 2e4, TAUS: 32e3, VIS: 4500, kjent: null, kode: '', mangler: {}, inn: [], ut: [], fra: 0, til: 0,
+    tekst(l, t) { const n = l.length; return `${n < 3 ? l.join(' og ') : n === 3 ? `${l[0]}, ${l[1]} og ${l[2]}` : `${l[0]}, ${l[1]} og ${n - 2} til`} er ${t}` },
+    html: (l, paa) => `<i></i><span>${esc(V.tekst(l, paa ? 'tilkoblet' : 'frakoblet'))}</span>`,
+    sjekk() {
+      if (borte || !G?.pl) return; const naa = Date.now(), e = document.getElementById('varsel');
+      if (V.kode !== G.code) { V.kode = G.code; V.kjent = {}; V.inn = []; V.ut = []; for (const u of Object.keys({ ...G.arv, ...G.pl })) V.kjent[u] = { n: G.pl[u]?.n || P[u]?.n || '', paa: true } }
+      const sikker = naa > Vekk.fra && naa - Vekk.sist < 5000; // ellers er det TV-en som har vært borte
+      for (const u of new Set([...Object.keys(V.kjent), ...Object.keys(G.pl)])) {
+        const x = P[u], p = G.pl[u]; if (p?.bot) continue; const k = V.kjent[u] ||= { n: '', paa: false }, alder = x ? N.tid() - x.t : 0; if (p) k.n = p.n; if (x) delete V.mangler[u]; else V.mangler[u] ||= naa;
+        if (!k.paa && p && x && !x.b && alder < V.TAUS) { k.paa = true; V.meld(k.n, 'inn', 'ut') }
+        else if (k.paa && sikker && (x ? alder > (x.b ? V.LAAST : V.TAUS) : naa - V.mangler[u] > 2500)) { k.paa = false; V.meld(k.n, 'ut', 'inn') }
+      }
+      if (naa < V.til) return; const s = V.ut.length ? 'ut' : 'inn'; if (!V[s].length || naa - V.fra < 1500) { if (naa > V.til + 400) e.hidden = true; document.body.classList.remove('varsles'); return e.classList.remove('paa') }
+      const l = V[s], paa = s === 'inn', h = document.querySelector('header > h1').getBoundingClientRect(), kn = [...document.querySelectorAll('#kn button')].find(b => b.offsetWidth), em = parseFloat(getComputedStyle(document.documentElement).fontSize), x = h.left, H = document.querySelector('header').getBoundingClientRect();
+      e.className = paa ? '' : 'av'; e.hidden = false; e.style.left = x + 'px'; e.style.top = H.top + H.height / 2 + 'px'; e.style.width = ''; V[s] = [];
+      const plass = (kn ? kn.getBoundingClientRect().left : innerWidth) - x - em * .6, trang = () => e.offsetWidth > plass; // knappene øverst skal alltid kunne trykkes
+      e.innerHTML = V.html(l, paa); if (l.length > 2 && trang()) e.innerHTML = `<i></i><span>${l.length} er ${paa ? 'tilkoblet' : 'frakoblet'}</span>`; if (trang()) { e.classList.add('to'); e.style.width = plass + 'px' }
+      e.classList.add('paa'); document.body.classList.add('varsles'); V.til = naa + V.VIS;
+    },
+    /* Ut og inn igjen før det er vist, er ingenting å si fra om. Det gjelder også den som bytter nettleser og får plassen sin tilbake */
+    meld(n, s, m) { if (!n) return; const i = V[m].indexOf(n); if (i >= 0) return V[m].splice(i, 1); if (!V.inn.length && !V.ut.length) V.fra = Date.now(); if (!V[s].includes(n)) V[s].push(n) },
+  };
+  const B = { SPILL, varsel: V,
     /* Ett sted å koble seg til, uansett hvilket spill TV-en står i */
     rot: ROT, lenke: kode => ROT + 'stue.html#' + kode,
     /* Overskriften ved QR-koden. Er rommet tatt med fra et annet spill, er det bare nye som skal skanne */
@@ -54,7 +79,7 @@ body:has(#nett:not([hidden])) #tilk i{background:#f27a1a}.tkp:not(:has(#f)):has(
     tv(id, nokkel) {
       her = id; GK = nokkel;
       addEventListener('storage', e => { if (e.key !== BK || borte) return; const h = les(BK, null); if (h && h.id !== her && h.code === G?.code) { stopp(); location.replace('../') } }); // rommet er tatt med til et annet vindu
-      document.body.insertAdjacentHTML('beforeend', '<dialog id="bytt" aria-label="Bytt spill"></dialog>'); d = document.getElementById('bytt');
+      document.body.insertAdjacentHTML('beforeend', '<div id="varsel" role="status" hidden></div><dialog id="bytt" aria-label="Bytt spill"></dialog>'); setInterval(V.sjekk, 500); d = document.getElementById('bytt');
       d.onclick = e => { const b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b?.dataset.til) return; b.disabled = true; B.til(b.dataset.til).then(ok => { if (!ok) { b.disabled = false; d.querySelector('p').textContent = 'Fikk ikke åpnet spillet. Sjekk nettet og prøv igjen.' } }) };
     },
     get ute() { return borte },

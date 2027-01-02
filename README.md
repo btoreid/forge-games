@@ -294,6 +294,7 @@ Eieren ser alle. Andre ser det som står i feltet `apper` på egen rad i `medlem
 Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.
 
 - Bildene i spillista er `icons/spill-<id>.svg`. `tools/pwa.py --sw` lager dem fra rutene i `index.html`, så et nytt TV-spill får bilde av seg selv. `Bytt.ruter` viser dem store på TV-en, også i «Bytt spill», og `Bytt.liste` viser dem i radene på mobilen.
+- Varsel på TV-en når noen blir tilkoblet eller frakoblet (Bjørn 2.1.2027: «da er det lettere å få med seg») ligger i `varsel` i `live/bytt.js` og startes av `Bytt.tv`, så et nytt TV-spill får det av seg selv. Det vises i 4,5 sekunder oppå logoen. En mobil som er lagt bort, må være borte i 20 sekunder, og en som er stille, i 32, før det sies fra. De som følger med fra et annet spill, gir ikke varsel. Testen er `varsel`.
 - `live/stue-tv.html` er TV-en før noe spill er valgt, og `live/stue.html` er mobilen (`s.spill = 'stue'`). Den som styrer, velger spill der, og rommet går videre med `Bytt`.
 - QR-koden i alle TV-spillene er `Bytt.lenke(kode)`, altså `stue.html#KODE`. Den er helt lik hele kvelden. Siden sender mobilen til spillet TV-en står i, og en mobil som alt er med, kommer rett inn igjen som samme spiller. `live/` uten kode går også dit.
 - `Bytt.skann(adresse)` er overskriften ved koden. Etter et bytte står det «Dere er fortsatt tilkoblet».
