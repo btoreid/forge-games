@@ -4,8 +4,9 @@
 # Emulatoren bruker en testsignatur, så sjekken av assetlinks.json er slått av her. tools/test kan ikke se den heller: se README, «Telefonappen».
 cd "$(dirname "$0")/../.."; P=no.forge.games; UT=android/test/ut; mkdir -p $UT; F=0
 adb root; sleep 3; adb wait-for-device
-echo '_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=http://localhost:8123,https://games.forgeas.no' > /tmp/flagg
-adb push /tmp/flagg /data/local/tmp/chrome-command-line; adb shell chmod 644 /data/local/tmp/chrome-command-line; adb shell am set-debug-app --persistent com.android.chrome
+# Chrome tar bare én adresse i dette flagget
+flagg() { echo "_ --disable-fre --no-default-browser-check --no-first-run --disable-digital-asset-link-verification-for-url=\"$1\"" > /tmp/flagg; adb push /tmp/flagg /data/local/tmp/chrome-command-line; adb shell chmod 644 /data/local/tmp/chrome-command-line; }
+adb shell am set-debug-app --persistent com.android.chrome; flagg http://localhost:8123
 adb shell dumpsys package com.android.chrome | grep -m1 versionName
 adb forward tcp:9222 localabstract:chrome_devtools_remote
 start() { adb shell am force-stop com.android.chrome; adb shell am force-stop $P; adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep $1; }
@@ -14,7 +15,7 @@ python3 -m http.server 8123 --bind 127.0.0.1 > /dev/null 2>&1 & S=$!; adb revers
 adb install -r /tmp/lokal.apk || exit 1
 start 20; prov lokal http://localhost:8123/ hub
 kill $S; adb reverse --remove-all; start 10; prov uten-nett http://localhost:8123/ hub
-adb install -r /tmp/ekte.apk || exit 1
+adb install -r /tmp/ekte.apk || exit 1; flagg https://games.forgeas.no
 start 20; prov ekte https://games.forgeas.no/ laast
-adb logcat -d -s TWALauncherActivity TwaLauncher AndroidRuntime | tail -40
+adb logcat -d | grep -i 'twa\|trusted\|OriginVerif\|asset' | tail -25; adb logcat -d -s TWALauncherActivity TwaLauncher AndroidRuntime | tail -40
 exit $F
