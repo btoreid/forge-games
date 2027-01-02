@@ -1904,7 +1904,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
 <section id="hub" aria-label="Forge Games">
   <div class="brukerrad"><button type="button" class="bruker" id="brukerBtn" aria-label="Logg inn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.500" r="4"/><path d="M4.500 20c.9-4 3.800-6 7.500-6s6.600 2 7.500 6"/></svg><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5.500 12.500l4.500 4.500 8.500-9.500"/></svg></i></button></div>
   <h1><span class="mk"><svg viewBox="6 22 84 56"><path d="M9.8 37.3C16 36.6 24 36.1 32.4 35.9V34.1H37.8V31.7H86.6V38.3H84.6V44.6C78 48 72 50 66.6 51.6C63.6 54.5 62.6 58 63.4 61C66.5 62.4 70 63.4 73.2 64.1H74.4V72.4H67Q54.9 64.6 42.7 72.4H30.5V64.6L33.9 63.4C37 62.6 39.6 62 41.5 61C42.6 58 43.2 55 43.9 52.4C40 51 36 50.5 31.7 50C24 48.6 16 44 9.8 37.3Z" fill="#111"/></svg></span><span>Forge<b>Games</b></span></h1>
-  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.213 · 01.01.2027 20:11</button>
+  <button type="button" class="ver" id="verBtn" disabled>Versjon 1.214 · 02.01.2027 00:59</button>
   <button type="button" class="kontolinje" id="kontoBtn" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path class="sky" d="M7 18.500a4.500 4.500 0 0 1-.6-8.960 6 6 0 0 1 11.500 1.260A3.900 3.900 0 0 1 17.500 18.500z"/><path class="opp" d="M12 16v-4.500M9.900 13.200 12 11.100l2.100 2.100"/><path class="hak" d="m9.300 13.900 1.900 1.900 3.500-3.700"/></svg><span id="kontoTxt">Logg inn og lagre framgangen</span></button>
   <button type="button" class="kontolinje" id="nyAdrBtn" hidden><span>Ny adresse: <u>games.forgeas.no</u>. Trykk for å flytte.</span></button>
   <div class="tiles">
@@ -18896,15 +18896,17 @@ const lagBasen=b=>{sett(K.base,b);localStorage.removeItem('forge.konto.paavei')}
 // Only for the invited (stengt in the database): a new account asks once and saves when the owner has said yes. The rules enforce it, this only asks.
 // An account that saved before the site was closed puts itself on the list. Old rules answer no to stengt, which counts as open.
 // forhand/<address> = approved on forgeas.no before the first sign-in here. Only the owner sees that list; the account takes itself off it when it gets in
-let harLov='';const forh=()=>{const e=A.e?.toLowerCase().replaceAll('.',',');return e&&!/[#$[\]/]/.test(e)?{['forhand/'+e]:null}:{}};
+let harLov='',brukt=''; // brukt = the account whose invitation no longer worked
+const forh=(e=A.e)=>{e=e?.toLowerCase().replaceAll('.',',');return e&&!/[#$[\]/]/.test(e)?{['forhand/'+e]:null}:{}};
 async function lov(B){
   if(harLov==A.u)return;const inv=invitasjon();const u=A.u,m=await db('GET','medlem/'+u).catch(e=>{if(!e.nei)throw e});
   if(m?.av){sett('forge.invitasjon',null);throw Error('stengt ute')}
   const G={h:'google',e:A.e,t:{'.sv':'timestamp'}},M={...G,i:inv},ja=p=>p.then(()=>1,e=>{if(!e.nei)throw e});
   // first: yes if the address is on that list. Then a code; one for a limited number of people (n, from forgeas.no) is counted down in the same write, the rules ask for it
   if(!m?.t&&await ja(db('PATCH','',{['medlem/'+u]:G,['soknad/'+u]:null,...forh()})));
-  else if(!m?.t&&inv&&(await ja(db('PUT','medlem/'+u,M))||await ja(db('PATCH','',{['medlem/'+u]:M,[`invitasjon/${inv}/n`]:{'.sv':{increment:-1}}}))||sett('forge.invitasjon',null)))await db('DELETE','soknad/'+u).catch(()=>{});
-  else if(!m?.t){
+  else if(m?.t)await ja(db('PATCH','',forh())); // approved twice: nothing is left that could let a removed person in again
+  else if(inv&&(await ja(db('PUT','medlem/'+u,M))||await ja(db('PATCH','',{['medlem/'+u]:M,[`invitasjon/${inv}/n`]:{'.sv':{increment:-1}}}))||(brukt=u,sett('forge.invitasjon',null))))await db('DELETE','soknad/'+u).catch(()=>{});
+  else{
     if(await db('GET','lagring/'+u+'/r'))await ja(db('PUT','medlem/'+u,G));
     else if(await db('GET','stengt').catch(e=>{if(!e.nei)throw e})===true){
       if(B)return; // the copy was deleted from another phone, jobb says so
@@ -18965,7 +18967,7 @@ function portVis(){
   const H=document.documentElement.classList,i=inne(A),L=(VEV||port)&&!i&&(H.contains('laast')||document.body.dataset.view=='hub');H.toggle('laast',L);if(i)port=false;if(!L){window.forgeSpill?.();return}
   if(!valg)ov.hidden=true;
   const inv=!!invitasjon(),e=A?.e||'kontoen din',[t,p]=!A?inv?['Du er invitert','Logg inn med Google, så får du tilgang til Forge Games med en gang.']:['Siden er låst','Forge Games er bare for dem som har fått tilgang. Logg inn med Google for å spille.']
-    :nei=='venter'?['Venter på godkjenning',`Forespørselen om tilgang er sendt fra ${e}. Ta kontakt med administrator for å få den godkjent. Siden åpner seg av seg selv.`]
+    :nei=='venter'?['Venter på godkjenning',`${brukt&&brukt==A?.u?'Invitasjonen gjelder ikke lenger. ':''}Forespørselen om tilgang er sendt fra ${e}. Ta kontakt med administrator for å få den godkjent. Siden åpner seg av seg selv.`]
     :nei=='avslag'?['Ikke godkjent',`Forespørselen fra ${e} ble ikke godkjent. Ta kontakt med administrator hvis det er feil.`]
     :nei?['Ikke lenger tilgang',`${e} har ikke lenger tilgang til Forge Games. Ta kontakt med administrator hvis det er feil.`]
     :['Sjekker tilgangen',`Innlogget som ${e}.`];
@@ -19016,7 +19018,7 @@ async function tilVis(){
   for(const[u,x]of liste(so))rad(x,['Avslå',()=>db('DELETE','soknad/'+u)],['Godkjenn',async()=>{const{t,...y}=x;await db('PUT','medlem/'+u,{...y,t:{'.sv':'timestamp'}});await db('DELETE','soknad/'+u)},'pri']);
   const inne=liste(me).filter(x=>!x[1].av),ute=liste(me).filter(x=>x[1].av);
   L.append(el('h3','Har tilgang'));if(!inne.length)L.append(el('p','Ingen ennå.'));
-  for(const[u,x]of inne)rad(x,...(u==eier?[]:[['Fjern',()=>db('PUT','medlem/'+u,{...x,av:true})]]));
+  for(const[u,x]of inne)rad(x,...(u==eier?[]:[['Fjern',()=>db('PATCH','',{['medlem/'+u]:{...x,av:true},...forh(x.e)})]]));
   if(ute.length){L.append(el('h3','Fjernet'));for(const[u,x]of ute){const{av,...y}=x;rad(x,['Gi tilgang',()=>db('PUT','medlem/'+u,y)])}}
   const b=el('button',st===true?'Bare inviterte: på':'Bare inviterte: av',st===true?'pri':'');b.type='button';const br=el('div','','row');br.append(b);br.style.marginTop='18px';b.onclick=gjor(b,()=>st===true?db('DELETE','stengt'):db('PUT','stengt',true));
   L.append(br,el('p',st===true?'Nye må godkjennes før de kan spille.':'Alle som logger inn med Google, kan spille.','liten'));

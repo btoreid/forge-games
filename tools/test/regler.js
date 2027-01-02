@@ -57,6 +57,7 @@ const lov = (...a) => prov(true, ...a), nei = (...a) => prov(false, ...a);
   for (const k of ['Per,Ola@test,no', 'perola', 'per%20ola@test,no']) await nei('eier', 'PUT', 'forhand/' + k, { t: NA }); await nei('eier', 'PUT', FG, { t: NA, n: 'Per' }); await nei('eier', 'PUT', FG, { t: 5 });
   for (const k of ['per,ola', 'uv', 'ute']) await lov('eier', 'PUT', `forhand/${k}@test,no`, { t: NA }); await lov('eier', 'GET', 'forhand');
   await nei('annen', 'PUT', 'medlem/annen', GM('annen@test.no')); await nei('uv', 'PATCH', '', inn('uv', 'uv@test.no', 'uv@test,no')); await nei('ute', 'PATCH', '', inn('ute', 'ute@test.no', 'ute@test,no')); await nei('ny', 'PATCH', '', inn('ny', 'ny@test.no', 'per,ola@test,no')); await nei('venn', 'DELETE', FG);
+  await nei('po', 'PUT', 'medlem/po', GM('Per.Ola@test.no')); // må ut av lista i samme skriving
   await lov('po', 'PUT', 'soknad/po', GM('Per.Ola@test.no')); await lov('po', 'PATCH', '', po); krev('forhåndsgodkjent er inne, og ute av begge listene', await rot('GET', FG) === null && await rot('GET', 'soknad/po') === null && (await rot('GET', 'medlem/po')).e === 'Per.Ola@test.no');
 
   // kode fra forgeas.no for et begrenset antall: telles ned i samme skriving som medlem, og bare da
@@ -64,6 +65,7 @@ const lov = (...a) => prov(true, ...a), nei = (...a) => prov(false, ...a);
   await nei('eier', 'PUT', 'invitasjon/' + KF, { t: Date.now() + 1e7, f: 'ja' }); await nei('eier', 'PUT', 'invitasjon/' + KF, { t: Date.now() + 1e7, n: 101 }); await lov('eier', 'PUT', 'invitasjon/' + KF, { t: Date.now() + 1e7, f: true, n: 2 });
   await nei('to', 'PUT', 'medlem/to', MF('to')); await nei('to', 'PUT', `invitasjon/${KF}/n`, N1); await nei('to', 'PATCH', '', { 'medlem/to': MF('to'), [`invitasjon/${KF}/n`]: 2 }); await nei('to', 'PATCH', '', { 'medlem/to': MF('to'), [`invitasjon/${KF}/n`]: 0 });
   await lov('to', 'PATCH', '', begge('to')); await nei('to', 'PATCH', '', begge('to')); await nei('to', 'PUT', `invitasjon/${KF}/n`, N1); await nei('ute', 'PATCH', '', begge('ute')); await nei('venn', 'PATCH', '', begge('venn'));
+  await nei('eier', 'DELETE', 'invitasjon'); // en gammel app skal ikke slette alle kodene på én gang
   const samtidig = await Promise.all(['tre', 'fire', 'fem'].map(h => kall('PATCH', '', begge(h), som[h]).then(r => r.ok))); krev('tre samtidig om siste plass: bare én slipper inn', samtidig.filter(Boolean).length === 1); krev('koden er brukt opp', await rot('GET', `invitasjon/${KF}/n`) === 0);
 
   // invitasjon slipper inn, og da virker lagring
