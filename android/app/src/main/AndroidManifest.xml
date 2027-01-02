@@ -6,8 +6,9 @@
         android:theme="@android:style/Theme.Translucent.NoTitleBar">
         <meta-data android:name="asset_statements" android:resource="@string/asset_statements" />
 
-        <!-- Ingen filter for lenker: nettadressene åpnes i nettleseren, som deler innlogging og framgang med appen -->
-        <activity android:name=".StartActivity" android:exported="true" android:alwaysRetainTaskState="true">
+        <!-- Trusted Web Activity: Chrome viser siden uten adresselinje når /.well-known/assetlinks.json kjenner signaturen. Appen har ingen egen kode.
+             Ingen filter for lenker: nettadressene åpnes i nettleseren, som deler innlogging og framgang med appen -->
+        <activity android:name="com.google.androidbrowserhelper.trusted.LauncherActivity" android:exported="true" android:alwaysRetainTaskState="true">
             <meta-data android:name="android.support.customtabs.trusted.DEFAULT_URL" android:value="@string/adresse" />
             <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR" android:resource="@color/bunn" />
             <meta-data android:name="android.support.customtabs.trusted.STATUS_BAR_COLOR_DARK" android:resource="@color/bunn" />

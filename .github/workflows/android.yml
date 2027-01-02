@@ -2,7 +2,7 @@
 name: Android
 on:
   push:
-    paths: ['android/**', '.github/workflows/android.yml']
+    paths: ['android/**', '.github/workflows/android.yml', '.well-known/**']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,7 +20,7 @@ jobs:
       - name: Bygg
         run: |
           cd android && chmod +x gradlew
-          ./gradlew --no-daemon -q assembleRelease && ./gradlew --no-daemon -q assembleDebug -Padresse=http://localhost:8123
+          ./gradlew --no-daemon -q assembleRelease assembleDebug && cp app/build/outputs/apk/debug/app-debug.apk /tmp/ekte.apk && ./gradlew --no-daemon -q assembleDebug -Padresse=http://localhost:8123 && cp app/build/outputs/apk/debug/app-debug.apk /tmp/lokal.apk
           ls -l app/build/outputs/apk/*/
       - name: Slå på KVM
         run: |

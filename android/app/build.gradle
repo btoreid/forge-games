@@ -4,13 +4,13 @@ plugins { id 'com.android.application' }
 def adresse = project.findProperty('adresse') ?: 'https://games.forgeas.no'
 
 android {
-    namespace 'no.forge.app'
+    namespace 'no.forge.games'
     compileSdk 36
     defaultConfig {
-        applicationId 'no.btoreid.forgegames' // byttes aldri: da mister telefonene framgangen fra den gamle appen
+        applicationId 'no.forge.games' // samme som i Google Play og i .well-known/assetlinks.json
         minSdk 26
         targetSdk 36
-        versionCode 2000 // må være høyere enn den som ligger på telefonene
+        versionCode 2 // økes for hver APK som skal installeres over en gammel
         versionName '2.0'
         resValue 'string', 'adresse', adresse + '/'
         resValue 'string', 'asset_statements', /[{\"relation\": [\"delegate_permission\/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"/ + adresse + /\"}}]/
