@@ -1,0 +1,5 @@
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <background android:drawable="@color/gul" />
+    <!-- Android viser bare de midterste to tredelene. Ikonet fra nettet må krympes, ellers går ambolten ut i kanten av sirkelen -->
+    <foreground><inset android:drawable="@drawable/ikon" android:inset="12%" /></foreground>
+</adaptive-icon>
