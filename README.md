@@ -198,7 +198,7 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 `android/` er en app uten egen kode: Chrome viser `https://games.forgeas.no/` uten adresselinje (Trusted Web Activity). Innlogging, synk, nye versjoner og spill uten nett er derfor de samme som på nettet, og appen deler lagring med Chrome på telefonen. Den må åpnes én gang med nett før den virker uten.
 
 - Id-en er `no.forge.games`, og signaturen er opplastingsnøkkelen for Google Play. Begge må stå i `.well-known/assetlinks.json`, ellers viser Chrome en adresselinje. Nøkkelen ligger aldri i repoet, og skal aldri lages på nytt.
-- `.github/workflows/android.yml` bygger usignert APK og prøver appen i en emulator når `android/` endres. Signer APK-en utenfor GitHub med `zipalign` og `apksigner`, og øk `versionCode` først. Appen trenger ny APK bare når noe i `android/` endres.
+- `.github/workflows/android.yml` bygger usignert APK (til telefonen) og AAB (til Google Play), og prøver appen i en emulator når `android/` endres. Signer utenfor GitHub: APK-en med `zipalign` og `apksigner`, AAB-en med `jarsigner`. Øk `versionCode` først. Appen trenger ny APK bare når noe i `android/` endres.
 - Test: `app` (samme konto i app og på nett, spill uten nett og synk etterpå).
 
 ## Adresser på forgeas.no
