@@ -1,5 +1,6 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
+1.219|Spillene på TV og mobil har den nye logostilen øverst.
 1.218|Ny logo, og ny innloggingsside med lys og mørk visning.
 1.217|Chrome spør ikke lenger om å oversette spillene på telefoner med et annet språk.
 1.216|Nytt appikon.
