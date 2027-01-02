@@ -6,6 +6,8 @@
 'use strict';
 const Bytt = (() => {
   const SPILL = { hundre: ['Forge0-100', 'tv.html', 'Gjett et tall fra 0 til 100'], tusen: ['Forge0-1000', 'tusen-tv.html', 'Gjett et tall fra 0 til 1000'], quiz: ['ForgeQuiz', 'quiz-tv.html', 'Fire svar, vær raskest'], junior: ['ForgeJunior', 'quiz-tv.html?junior', 'Quiz for barn fra 5 til 10 år'], iqtest: ['ForgeIQ', 'iqtest-tv.html', 'IQ-nøtter og lurespørsmål'], rumble: ['ForgeRumble', 'rumble-tv.html', 'Dytt de andre ut i smelta'], escape: ['ForgeEscape', 'escape-tv.html', 'Kom dere ut av rommet'] };
+  /* Adressen mobilene skal til: alltid den nye, også fra en TV som fortsatt står på en gammel adresse, for der er appen og innloggingen */
+  const ROT = /\.(web\.app|firebaseapp\.com|github\.io)$/.test(location.hostname) ? 'https://games.forgeas.no/live/' : new URL('./', location.href).href;
   const BK = 'forge.live.skjerm', idAv = s => s.spill === 'quiz' ? s.jr ? 'junior' : 'quiz' : s.spill || 'hundre';
   let her = '', GK = '', borte = false, d;
   /* Bildene lages fra rutene på forsiden av tools/pwa.py. Farget flate bak, så de ser like store ut */
@@ -30,7 +32,7 @@ body:has(#nett:not([hidden])) #tilk i{background:#f27a1a}.tkp:not(:has(#f)):has(
   }
   const B = { SPILL,
     /* Ett sted å koble seg til, uansett hvilket spill TV-en står i */
-    lenke: kode => new URL('stue.html#' + kode, location.href).href,
+    rot: ROT, lenke: kode => ROT + 'stue.html#' + kode,
     /* Overskriften ved QR-koden. Er rommet tatt med fra et annet spill, er det bare nye som skal skanne */
     skann: adr => G.arv && Object.values(G.pl).some(p => !p.vk) ? `<h2>Dere er fortsatt tilkoblet</h2><p>Bare nye spillere skanner. Koden på <b>${esc(adr)}</b> er</p>` : `<h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(adr)}</b> og skriv</p>`,
     /* Sant rett etter et bytte: mobilen er på vei inn i det nye spillet i samme rom */

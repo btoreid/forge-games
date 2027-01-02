@@ -208,7 +208,7 @@ $('#inn').onclick = e => {
   if (x.gi) { kommando('gi', x.gi); panel() } else if (x.kast) { if (sikker('Sikker?')) kommando('kast', x.kast) } else if ('slutt' in x) { MENY.avsluttTv() }
   else if (x.o) { const o = iqendre(G.opt, x.o); if (o) kommando('opt', JSON.stringify(o)); panel() }
 };
-const LENKE = () => Bytt.lenke(G.code), ADR = () => new URL('./', location.href).href; // koden virker fra forsiden også
+const LENKE = () => Bytt.lenke(G.code), ADR = () => Bytt.rot; // koden virker fra forsiden også
 function hode() { $('#hv').textContent = (G.ph === 'ask' && G.kort !== 'regler') || G.ph === 'reveal' ? `Oppgave ${G.i + 1} av ${G.qs.length}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
 /* Den beste i hver del, når ikke halve gjengen er like gode */
 function priser(T) {

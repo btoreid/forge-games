@@ -29,6 +29,8 @@ body:has(#f) #nb,body:has(.bnavn) #nb{display:none}@media(max-width:519px){.tran
     let sk = null; try { sk = sessionStorage.getItem('forge.skannet'); sessionStorage.removeItem('forge.skannet') } catch (e) {} // koden er nettopp skannet fra forsiden: rett inn når navnet er kjent
     if (navn && sk && sk === kode()) { $('#m').innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`; return blimed(sk, navn) }
     if (fersk && kode() === r.R) { $('#m').innerHTML = `<div class="midt">${SMIE.laster(Bytt.nettopp ? 'Du er fortsatt tilkoblet. Henter spillet …' : 'Kobler til …')}</div>`; return blimed(r.R, navn) }
+    /* QR-koden er skannet med kameraet på mobilen, og en konto er logget inn: rett inn, uten skjema. Navnet kan byttes etterpå. Den som forlot spillet og laster siden på nytt, får skjemaet */
+    if (kode() && kontoInne() && (navn || fornavn()) && performance.getEntriesByType('navigation')[0]?.type === 'navigate') { $('#m').innerHTML = `<div class="midt">${SMIE.laster('Kobler til …')}</div>`; return blimed(kode(), navn || fornavn()) }
     hjem(); if (!fersk || kode()) return;
     try {
       const me = await N.uid(), s = await N.get(`rooms/${r.R}/s`); if (!s?.pl?.[me] && !s?.vk?.[me]) return lagre(RK, null);

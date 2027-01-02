@@ -201,6 +201,7 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 
 - Id-en er `no.forge.games`, og signaturen er opplastingsnøkkelen for Google Play. Begge må stå i `.well-known/assetlinks.json`, ellers viser Chrome en adresselinje. Nøkkelen ligger aldri i repoet, og skal aldri lages på nytt.
 - `.github/workflows/android.yml` bygger usignert APK (til telefonen) og AAB (til Google Play), og prøver appen i en emulator når `android/` endres. Signer utenfor GitHub: APK-en med `zipalign` og `apksigner`, AAB-en med `jarsigner`. Øk `versionCode` først. Appen trenger ny APK bare når noe i `android/` endres.
+- Lenker til `games.forgeas.no`, også QR-koden på TV-en, åpnes i appen (fra 2.1). `Bytt.lenke` gir alltid den nye adressen. Er en godkjent konto inne, går mobilen rett inn i rommet uten skjema (`Inngang.start`). Gjester får skjemaet.
 - Test: `app` (samme konto i app og på nett, spill uten nett og synk etterpå).
 
 ## Adresser på forgeas.no

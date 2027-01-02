@@ -209,7 +209,7 @@ $('#inn').onclick = e => {
   if (x.gi) { kommando('gi', x.gi); panel() } else if (x.kast) { if (sikker('Sikker?')) kommando('kast', x.kast) } else if ('slutt' in x) { MENY.avsluttTv() }
   else if (x.o) { const [k, v] = x.o.split(':'), o = { ...G.opt }; if (k === 'n' || k === 't') o[k] = +v; else if (k === 'lvl') o.lvl = v; else if (JREGEL.some(r => r[0] === k)) o[k] = !o[k]; else o.off = v === '*' ? [] : v === '-' ? [...KATS] : o.off.includes(v) ? o.off.filter(c => c !== v) : [...o.off, v]; kommando('opt', JSON.stringify(o)); panel() }
 };
-const LENKE = () => Bytt.lenke(G.code), ADR = () => new URL('./', location.href).href; // koden virker fra forsiden også
+const LENKE = () => Bytt.lenke(G.code), ADR = () => Bytt.rot; // koden virker fra forsiden også
 function hode() { $('#hv').textContent = (G.ph === 'ask' && !G.intro) || G.ph === 'reveal' ? `Spørsmål ${G.i + 1} av ${G.qs.length}${!PC && G.pl[G.master] ? ` · ${G.pl[G.master].n} styrer` : ''}` : '' }
 /* Tre små priser på sluttbildet: flest rette, raskest i snitt på rette svar, og lengste rekke */
 function priser(T) {
