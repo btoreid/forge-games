@@ -4,6 +4,8 @@ Forge Games: Forgeduko (finn de skjulte amboltene) og Forge Blast (blokkpuslespi
 
 Spill: https://btoreid.github.io/forge-games/ (installerbar web-app, virker offline).
 
+Forge AS, org.nr. 837 386 292, står bak spillene, eier rettighetene til det som er laget her, og er kontakten utad: post@forgeas.no. Bruk aldri en privatperson som ansvarlig, utgiver eller kontakt (Bjørn 01.01.2027). Bilder og kode fra andre har egne lisenser, som står der de er brukt.
+
 ## Oppdatere spillet
 
 Spillene utvikles som én HTML-fil (spill/games/index.html i prosjektet).
@@ -28,20 +30,32 @@ Ved konflikt når `main` flettes inn: behold begge linjene i `tools/nytt.txt`, �
 - **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen, og i sikkerhetskopien der innlogging ikke er mulig (`#omKopi`, i den installerte appen). Lagre aldri HTML.
+- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen. Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, knappen `<button type="button" data-home aria-label="Meny"></button>` først i raden (bare et hus, aldri tekst), og `forgeRandom('id', nivå)` for neste nivå.
 
-Tester: `hjem`, `enspiller`, `dag`, `kopi` og `forside`.
+Tester: `hjem`, `enspiller`, `dag` og `forside`.
 
 ## Menyer
 
 Valg står som rader: navn til venstre, valg til høyre, tynn strek under. `live/meny.js` (`MENY.seg`, `bryter`, `lenke`, `kategorier`, `lyd`) og `live/meny.css` brukes av alle sidene i `live/`. Forge0-100 på én mobil har samme utseende i `index.html` (`#nh .mrad`), fordi den må virke uten nett. Gult betyr «på» eller «start». Lange lister (kategorier) er slått sammen til én rad. Historikk, hjelp, tilbakemeldinger og avslutning er ikke valg, og skal aldri ha samme form som valgene.
+
+**Handlinger** (avslutt, bytt spill, hopp over, gi styringen, ny runde) er store knapper med ikon, og synes uten å rulle. Mobil: `MENY.handlinger` øverst i menyen og `MENY.bunn` nederst, med Avslutt ved siden av den gule. TV: `MENY.pause` midt på skjermen og `MENY.handlinger` øverst i `#inn`. Enspillerspill: skriv knappene i en vanlig `<div class="row">` på innstillingskortet, så flytter `index.html` dem øverst, gir dem ikon og legger til «Avslutt spillet». De som ikke styrer, har «Forlat» øverst til høyre under spillet. **Regler** som bare skal leses, er en liste (`MENY.regler`), aldri bokser. Alt vises på `live/deler.html`. Tester: `handling` og `deler`.
 
 **Ferdig** lukker innstillingene og er ikke et menyvalg. Knappen er gul, i full bredde, i en egen bunnlinje som blir stående mens resten ruller, og ingen andre knapper står i den linja. TV: `${MENY.ferdig}` sist i `#inn`. Mobil: `<div class="nede ferdig">`. Enspillerspill: `<div class="row ferdig">` sist i `.card`. Test: `ferdig`.
 
 `live/logg.js` er «Tidligere spill», likt i Forge0-100, ForgeQuiz, ForgeJunior, ForgeIQ, ForgeRumble og ForgeEscape. Bare de som er logget inn med Google, kommer i loggen: mobilen kaller `meldInn` når den blir med, og TV-en setter `p.g` med `innlogga`. Gjester blir bare telt. Et nytt TV-spill lager `LG = Logg('forge.<spill>.logg', …)` og `LV = LoggTv(LG)`, kaller `LV.for(…)` når resultatet vises, og sender `lg` og kommandoen `logg`, så mobilen som styrer, åpner loggen på TV-en. TV-loggen har navn på flere, så nøklene begynner med `forge.` og blir aldri med på Google-kontoen. Loggen for den som spiller alene (`forgequiz.logg`, `forgerumble.logg`), følger kontoen. Forge0-100 på én mobil har sin egen eldre logg (`forge100.log` i `index.html`): der velger den innloggede navnet sitt én gang (`forge100.meg`), og spill fra før 26.12.2026 beholder navnene. Test: `logg` og `quiz-logg`.
 
 **Angre et svar:** mobilen sender `a: null` og kommandoen `angre` med spørsmålets nøkkel, og TV-en tar svaret bort og venter på et nytt. Knappen vises bare når TV-en sender `an`, og mens klokka går. Når alle har svart, venter TV-en to sekunder før den viser svaret, så den siste også rekker å angre. **La en annen styre** (`MENY.styr`, kommandoen `gi`) står i lobbyen, i menyen, på sluttskjermen og i innstillingene på TV-en. Test: `angre`.
+
+## Gi feedback
+
+`live/feedback.js` er knappen, skjemaet og sendingen i alle spillene (Bjørn 1.1.2027). Knappen er en stille lenke, aldri en handlingsknapp, og merker feedbacken med spillet.
+
+- **Enspillerspill i `index.html`:** kommer av seg selv nederst på innstillingskortet når det har `data-hjelp` (eller står i `KORT` eller `SPILL`). Forsiden har den generelle.
+- **Mobilsidene til TV-spillene:** fila setter knappen inn selv i `#m`, ved siden av «Forlat spillet» (`data-x="ut"` eller `"hjem"` rett under `.nede`) og nederst i menyen, over bunnlinja fra `MENY.bunn`. Endres de, må `legg` i fila følge med. Starter et spørsmål mens noen skriver, lukkes skjemaet og teksten blir tatt vare på.
+- **Andre sider i `live/`:** last `feedback.js` etter `nytt.js`, og sett inn `${Feedback.lenke}`.
+
+Den lagres i `feedback/<id>` og kan bare leses av eieren, på `/#feedback` eller fra kontokortet. «Håndtert» setter `h` (tidspunktet) og flytter meldingen til en egen liste uten å slette den. `tools/live/varsel.gs` sender e-post og sletter det som er eldre enn ett år. Det som ikke går å sende, ligger i `forge.fb.ko` på enheten og prøves igjen neste gang. Knappen vises ikke i den installerte appen, som ikke har nett. Tester: `feedback` og `feedback-tv`. Kjør `feedback-tv` når mobilsidene eller `live/meny.js` endres.
 
 ## Ett riktig svar
 
@@ -67,7 +81,7 @@ Vanskelighet (1 lett, 2 middels, 3 vanskelig) settes av reglene i `bygg.py`, og 
 
 ### Personene: kjent for og bilde
 
-På spørsmål om hvor gammel noen ble eller var, og når noen ble født eller døde, står det sammen med svaret hva personen er kjent for (Bjørns ønske 01.01.2027). Tekstene ligger i `kjentfor.txt`, og byggingen stopper hvis en person i kategorien Kjente personer mangler. TV-en kan også vise et bilde av personen sammen med spørsmålet: legg bildet i `live/personer/<fil>.webp` og linja `navn|fil|fotograf|lisens|adresse` i `personbilder.txt`. Bare bilder som kan brukes i noe som selges, og fotografen vises sammen med svaret. Uten bilde vises spørsmålet som før.
+På spørsmål om hvor gammel noen ble eller var, og når noen ble født eller døde, står det sammen med svaret hva personen er kjent for (Bjørns ønske 01.01.2027). Tekstene ligger i `kjentfor.txt`, og byggingen stopper hvis en person i kategorien Kjente personer mangler. TV-en kan også vise et bilde av personen sammen med spørsmålet: legg bildet i `live/personer/<fil>.webp` og linja `navn|fil|fotograf|lisens|adresse` i `personbilder.txt`. Bare bilder som kan brukes i noe som selges, og fotografen vises sammen med svaret. Uten bilde vises spørsmålet som før. Bildene finnes slik: `KONTAKT=<adresse> python3 tools/forge100/finnpersoner.py <mappe>` slår opp personene i Wikidata og henter bilde, lisens og fotograf fra Wikimedia Commons, `lagpersoner.py <mappe>` lager de ferdige bildene og `personbilder.txt`, og så kjøres `bygg.py`. Wikimedia stopper den som henter mange bilder. Da hentes bildet rett fra arkivet: sett `kilde` (sida hos Flickr, Library of Congress eller Nationaal Archief) i `personvalg.json` og kjør `finnkilder.py <mappe>` før `lagpersoner.py`. Den leser lisensen hos kilden og avviser NC og ND, for den kan være strengere der enn på Wikimedia. Det som er bestemt for hånd (riktig person, annet bilde, utsnitt, fotograf), står i `personvalg.json`. Se over hvert bilde: riktig person, ingen årstall eller tekst i bildet, og en lisens som tillater salg. Alle kildene står i `live/personbilder.html`. Er det tvil om rettighetene, får personen ikke bilde (Bjørn 01.01.2027): bruk bilder der fotografen selv eller et arkiv har gitt fri lisens, offisielle bilder fra amerikanske myndigheter, eller bilder der vernetiden er over. Merkene «no notice», «not renewed» og lignende er ikke nok. Test: `personbilder`.
 
 ### Begrunnelsen bak «i»-knappen
 
@@ -156,11 +170,13 @@ Escape room der alle er på samme lag. `live/escape-tv.html` er rommet på TV-en
 
 `live/escape.js` har alle reglene uten skjerm: `ROM` (tretten rom med tre gåter og en dør) og `GATER`. En gåte har `lag`, `hender` (det spillerne kan gjøre), `spor` (det bare én får lese), `tlf` (det mobilen får se), `gjor`, `tikk` og `hint`. `fordel` deler ut håndtak og spor, og deler på nytt når noen kommer, går eller legger bort mobilen. Alle gåter lages tilfeldig, og `node tools/test/escape-regler.js` løser alle typene. Kortene blir hos eieren (`ESC.hold`) og lånes bare bort mens eieren er borte. Det første hintet er gratis og forklarer hvordan man skal tenke. Notatene deles av alle mobilene.
 
-`live/escape-gater.js` har gåtene som kan brukes i alle rom. **Ingen gåte skal kunne løses på måfå:** `node tools/test/escape-flaks.js` lar en robot trykke tilfeldig og krever at den nesten aldri klarer det. Vanlig grep: flere valg som må stemme samtidig, en spak som sjekker alt på en gang, og seks sekunders sperre etter feil svar. `T=navn GANG=300` prøver bare én gåte. TV-en eier tilstanden; svaret sendes aldri til mobilene.
+`live/escape-gater.js` har gåtene til rom 4 til 13. **Ingen gåte skal kunne løses på måfå:** `node tools/test/escape-flaks.js` lar en robot trykke tilfeldig og krever at den nesten aldri klarer det. Vanlig grep: flere valg som må stemme samtidig, en spak som sjekker alt på en gang, og seks sekunders sperre etter feil svar. `T=navn GANG=300` prøver bare én gåte. TV-en eier tilstanden; svaret sendes aldri til mobilene.
+
+`live/escape-nye.js` har 14 gåter til, og `live/escape3d-nye.js` tegner dem. **En gåtetype brukes i bare ett rom**, så et nytt rom trenger tre nye typer. **Alle skal ha noe eget:** `lag({ n })` får antall spillere, og `fyll` legger til flere sanne spor, så opptil ti spillere får hvert sitt. `ESC.sporhold` deler dem ut, først til dem som ikke har et eget håndtak. `escape-regler` sjekker begge reglene, og `escape-mange` spiller med ti mobiler (`ROM=navn` velger rom).
 
 `live/escape3d.js` tegner rommene med three.js (`live/three.js`, lages med `tools/escape/bygg.sh`, MIT). En ny gåte får en post i `ST` der, og et nytt rom en egen byggefunksjon. De nyere rommene ligger i `live/escape3d-rom.js` (rom 4 til 6) og `live/escape3d-rom2.js` (rom 7 til 13). `lagRom` gir skallet, tre plasser på veggene og døra. `live/escape-lyd.js` har lydene. Er maskinen treg, går oppløsningen ned trinnvis. `Jevn` og `skala` i `live/felles.js` styrer det, også i ForgeRumble: aldri mer enn full HD, og ett trinn ned når bildet hakker i fem sekunder, også når det er castingen som er treg. Test: `jevn`. Når TV-siden lastes på nytt midt i et rom, settes `G` først når klokka er stilt og alt er klart, for resten av siden går i gang så snart `G` finnes. Test: `omlasting`.
 
-Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-ubaten`, `escape-nattoget`, `escape-museet`, `escape-romstasjon`, `escape-pyramiden`, `escape-urmaker`, `escape-hotellet`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
+Mobilen sender de siste kommandoene samlet i `c.v` med løpenummer, så raske trykk ikke forsvinner. Peking (stjerner, kulebrett) og holding ved døra går i `a`. Databasereglene er uendret. Tester: `escape-regler`, `escape-flaks`, `escape-spill`, `escape-gruva`, `escape-tarnet`, `escape-kjeller`, `escape-skuta`, `escape-hvelvet`, `escape-ubaten`, `escape-nattoget`, `escape-museet`, `escape-romstasjon`, `escape-pyramiden`, `escape-urmaker`, `escape-hotellet`, `escape-mange`, `escape-regi`, `escape-vekk`, `escape-oppdater` og `escape-ut`.
 
 ## ForgeFrost
 
@@ -168,15 +184,36 @@ Tårnforsvar i `index.html`: regler, brett og bølger ligger i `FFC` (kan kjøre
 
 ## Google-konto
 
-På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen `laast`, og da vises bare innloggingssiden `#port`. `forge.konto.g` er svaret sist (1 eller 0), så den som er inne, kan spille uten nett. Sider der man spiller alene under `live/`, kaller `krevInn()` fra `felles.js`. Låsen ligger i nettleseren: filene på tjeneren er åpne, og det er bare databasen som er beskyttet av regler. Den installerte appen kan ikke bruke Google-innlogging og er åpen. På localhost er låsen av, unntatt når `forge.test.laast` er satt. GitHub Pages og firebaseapp.com sender videre til den riktige adressen.
+På nettet er alt låst til Google-kontoen er godkjent: `<head>` setter klassen `laast`, og da vises bare innloggingssiden `#port`. `forge.konto.g` er svaret sist (1 eller 0), så den som er inne, kan spille uten nett. Sider der man spiller alene under `live/`, kaller `krevInn()` fra `felles.js`. Låsen ligger i nettleseren: filene på tjeneren er åpne, og det er bare databasen som er beskyttet av regler. På localhost er låsen av, unntatt når `forge.test.laast` er satt. GitHub Pages og firebaseapp.com sender videre til den riktige adressen.
 
 Innloggingen tar også vare på framgangen. `forgeSky` i `<head>` slår sammen og legger inn, kortet og nettdelen står nederst i `index.html`. Kopien ligger i `lagring/<uid>` i databasen, og bare eieren kommer til den.
 
-Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på den adressen. Kontaktadressen er en Google-gruppe som Bjørn eier.
+Oppsett: slå på Google under Authentication i Firebase, legg `https://forge-games-live.web.app/` til som omdirigeringsadresse på nettklienten i Google Cloud, legg ut `tools/live/regler.json` i databasen, og sett `KLIENT` i `index.html`. Gjort 26.12.2026. Knappen vises bare på adressene i `ADRESSER`. Kontaktadressen er post@forgeas.no.
 
 Et nytt spill er med av seg selv: den nyeste verdien vinner når to telefoner har endret det samme. Rekorder, antall og samlinger må ha en linje i `REGEL`, ellers kan den ene telefonens framgang gå tapt. Telefonens egne valg står i `IKKE`. Test: `konto`.
 
 Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øverst til høyre på forsiden. På TV-en vises det i `.bo` ved navnet: mobilen skriver adressen i `rooms/<kode>/p/<uid>/f`, som bare TV-en kan lese, og den skal ikke videre til `s`. Et nytt TV-spill bruker `Inngang.bilde` på mobilen, og `bildeOk` og `bildeAv` på TV-en. Spilleren kan skru det av (`forge.live.bilde`). Test: `tv-bilde`.
+
+## Telefonappen
+`android/` er en app uten egen kode: Chrome viser `https://games.forgeas.no/` uten adresselinje (Trusted Web Activity). Innlogging, synk, nye versjoner og spill uten nett er derfor de samme som på nettet, og appen deler lagring med Chrome på telefonen. Den må åpnes én gang med nett før den virker uten.
+
+- Id-en er `no.forge.games`, og signaturen er opplastingsnøkkelen for Google Play. Begge må stå i `.well-known/assetlinks.json`, ellers viser Chrome en adresselinje. Nøkkelen ligger aldri i repoet, og skal aldri lages på nytt.
+- `.github/workflows/android.yml` bygger usignert APK (til telefonen) og AAB (til Google Play), og prøver appen i en emulator når `android/` endres. Signer utenfor GitHub: APK-en med `zipalign` og `apksigner`, AAB-en med `jarsigner`. Øk `versionCode` først. Appen trenger ny APK bare når noe i `android/` endres.
+- Test: `app` (samme konto i app og på nett, spill uten nett og synk etterpå).
+
+## Adresser på forgeas.no
+
+Alt ligger på én adresse, `https://games.forgeas.no/` (Firebase Hosting, samme nettsted som `forge-games-live.web.app`). Framgang og innlogging er knyttet til adressen, så spillene kan ikke ligge på hver sin. `<navn>.forgeas.no` er derfor en omdirigering i Cloudflare til `https://games.forgeas.no/?spill=<navn>.forgeas.no`, og `forgeSpill` i `index.html` åpner spillet, også etter innlogging. Navnet er spillnavnet uten «Forge», med små bokstaver. Et nytt spill trenger en linje i `ADRNAVN`, en DNS-post og navnet sitt i Cloudflare-regelen. Firebase tillater høyst 20 underdomener per domene, så bare `games` er koblet til der.
+
+Den gamle adressen virker videre. Flyttingen tas i denne rekkefølgen, for låsen må ligge ute før domenet kobles til:
+
+1. Legg ut denne versjonen.
+2. Google Cloud, nettklienten: legg til `https://games.forgeas.no/` som omdirigeringsadresse. Firebase, Authentication: legg til `games.forgeas.no` under godkjente domener.
+3. Firebase Hosting: legg til `games.forgeas.no`, og legg postene konsollen viser, i Cloudflare med «DNS only».
+4. DNS-postene for spillene og regelen i Cloudflare.
+5. Når siden svarer og `post@forgeas.no` tar imot e-post: `python3 tools/flytting/forgeas.py --skriv`, ny versjon, og lim inn `varsel.gs` på nytt. Da byttes lenkene, og forsiden på den gamle adressen får en knapp som flytter framgang og innlogging.
+
+Test: `adresser`.
 
 ## Bare for inviterte
 
@@ -186,10 +223,19 @@ Profilbildet fra Google ligger som adresse i `forge.konto` (`b`). Det vises øve
 - `soknad/<uid>` = venter på svar, `medlem/<uid>` = godkjent (`av: true` = fjernet). Kontoer som lagret før det ble stengt, melder seg inn selv.
 - Er en godkjent Google-konto logget inn i samme nettleser, går den god for TV-en uten søknad (`gaaGod` i `felles.js`).
 - `invitasjon/<kode>` = `{t: utløp}`. Eieren lager den fra kontokortet («Inviter med QR-kode»), og den gjelder i et døgn. Den som åpner `/#inviter=<kode>` og logger inn, skriver seg selv inn i `medlem` med koden i `i`, og reglene sjekker at den finnes og ikke er utløpt. «Trekk tilbake» sletter den.
+- `forhand/<e-post>` = `{t: servertid}`: godkjent av Admin på forgeas.no før første innlogging her. Nøkkelen er adressen fra Google med små bokstaver og komma i stedet for punktum. Bare eieren leser og skriver. Ved innlogging skriver kontoen seg inn i `medlem` og ut av `forhand` i samme skriving. Databasen er vår egen: ForgeApps har ingen tilgang ut over det eier-kontoen har.
+- Koder med `f: true` er laget av Admin på forgeas.no. QR-kortet viser og sletter dem ikke. `n` er hvor mange som kan bruke koden: appen teller ned i samme skriving som `medlem`, og reglene krever det. Slettes koden, slipper ingen nye inn.
 - Eieren svarer på `/#tilgang`, som også har bryteren for å stenge og åpne.
-- `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør. Oppsettet står øverst i filen.
+- `tools/live/varsel.gs` er et Google Apps Script på eierens konto som sender e-post når noen spør, og når noen sender feedback. Oppsettet står øverst i filen.
 
-Databasereglene legges ut for hånd i konsollen, siden utleggingen bare gjelder nettsiden. Test: `tilgang`.
+**Databasereglene** (`tools/live/regler.json`) legges ut av seg selv fra hovedgrenen, rett før nettsiden. Endre dem aldri i Firebase-konsollen.
+
+- Først kjører `regler`-testen (`tools/test/regler.js`), også på PR-er som endrer reglene. Den prøver hvem som får lese og skrive hver gren. En ny gren må inn i testen, ellers stopper utleggingen.
+- Så sammenligner `tools/live/regler.js` med det som er live. Har det som er live aldri stått i historikken, er det endret for hånd. Da stopper alt, og ingenting skrus tilbake: legg endringen inn i `regler.json` først.
+- Stopper noe av dette, legges heller ikke nettsiden ut, så spill og regler alltid passer sammen.
+- Tilgangen er kontoen `github-regler`, satt opp med `tools/live/regler-tilgang.sh`. Den kan lese og endre databasen, og bare hovedgrenen i dette repoet kan bruke den.
+
+Test av sidene rundt: `tilgang`.
 
 ## Tester
 
@@ -208,6 +254,12 @@ Bjørn 26.12.2026: de som går ut av appen, skal bort fra lista, men må kunne k
 
 Et nytt TV-spill må ha: `spillere()` uten dem som har `vk`, `Vekk.nett(ok)` i tilstanden fra `N.lytt`, `Vekk.rydd()` i `innkomst` og i den faste runden, `Vekk.fersk(x)` før en ny spiller lages, `Vekk.glem()` når et spill starter, `...Vekk.liste()` i det som sendes til mobilene, og linja med `s.vk` i `inn` på mobilsiden. `styrer()` begynner med `admin()`, `innkomst` kaller `innlogga(p, x)`, og forsiden på TV-en bruker `styrtekst(m, PC)`. Testene er `vekk`, `tatt-ut` og `admin`.
 
+## Bytte navn på mobilen
+
+Bjørn 01.01.2027: det var tungvint for gjestene å endre navn. Knappen med blyant og navn øverst på mobilen er der hele tiden, i lobbyen, midt i spillet og på resultatet, og lobbyen har også «Bytt navn» under «Du er med». Mobilen skriver bare navnet i `rooms/<kode>/p/<uid>/n`. TV-en kjenner spilleren på brukeren, så poeng, farge, plass, svar og styring står. Koden ligger i `live/inngang.js`.
+
+Et nytt TV-spill må ha: `Inngang.navnebytte({ N, NK, naa, beskjed })` én gang, `Inngang.navnet(p.n)` der siden tegnes, `Inngang.byttknapp` i lobbyen, og `#hv` uten navnet. Test: `navnebytte`.
+
 ## Navnene på TV-en
 
 Bjørn 01.01.2027: navnene på deltakerne havnet under skjermkanten når mange var med. Alle navnene skal stå på TV-en, også med 24 spillere, som er det meste et rom tar. `live/navn.js` og `live/navn.css` er felles: `Navn.svart(boks, liste)` viser hvem som har svart, og `Navn.lobby` navnene i lobbyen i ForgeRumble og ForgeEscape. De legger navnene i én eller to spalter med så stor skrift som plassen tillater. Poengtavla får klassen `full` med flere enn 18 spillere. Kutt aldri lista med `slice`. Et nytt TV-spill bruker de samme delene og legges inn i testen `navn-plass`, som måler alle fasene med 1 til 24 spillere, også i en vanlig nettleserfane på PC.
@@ -222,6 +274,29 @@ Bjørn 26.12.2026: mobilene skal ikke måtte lastes på nytt for hånd. `live/op
 - Kan ikke versjonen hentes, starter spillet som vanlig.
 
 Et nytt TV-spill må ha: `versjon.js` og `oppdater.js` før `felles.js`, `ver: VERSJON` i det som sendes til mobilene, `Oppdater.start` rundt start, `Oppdater.fortsett` til slutt i `nyttRom` og `Oppdater.mobil` på mobilsiden. Testen er `oppdater`.
+
+## Forsiden
+
+Bjørn 01.01.2027: kategoriene er ruter man går inn i, med favorittene under. Øverst ligger TV-kortet (`.tvk`), så rutene (`.ruter`, lista `RUTER`), så favorittene tre i bredden.
+
+- Kategorien ligger i adressen (`#kat-quiz`), så tilbakeknappen på mobilen går ut av den, og et spill går tilbake til kategorien det ble åpnet fra. `#kat-alle` er alle spillene.
+- Hjerte, dra-håndtak, beskrivelse og rekord vises inne i en kategori. På forsiden holder man inne en favoritt for å flytte den.
+- Et nytt spill havner i riktig rute med `data-kat="hjerne quiz kort action"` (ett eller flere) og `data-barn`. Bildene i ruta er de tre første spillene i kategorien.
+- Kategorier skrus av med knappen ved «Kategorier» (`forgegames.skjulkat`).
+
+Tester: `forside` og `kategori`.
+
+## Koble til TV-en én gang
+
+Bjørn 01.01.2027: folk skal koble seg til TV-en, ikke til hvert spill, og mobilen skal vise at de fortsatt er tilkoblet. Mange skannet på nytt hver gang spillet skiftet.
+
+- `live/stue-tv.html` er TV-en før noe spill er valgt, og `live/stue.html` er mobilen (`s.spill = 'stue'`). Den som styrer, velger spill der, og rommet går videre med `Bytt`.
+- QR-koden i alle TV-spillene er `Bytt.lenke(kode)`, altså `stue.html#KODE`. Den er helt lik hele kvelden. Siden sender mobilen til spillet TV-en står i, og en mobil som alt er med, kommer rett inn igjen som samme spiller. `live/` uten kode går også dit.
+- `Bytt.skann(adresse)` er overskriften ved koden. Etter et bytte står det «Dere er fortsatt tilkoblet».
+- `Bytt.folg` viser stripa «Tilkoblet TV-en» på mobilen. Etter et bytte sier den hvilket spill det er, og at ingen skal skanne på nytt. Under spillet er den en grønn prikk ved navnet, og den blir oransje når nettet er borte.
+- Forsiden har ett kort for TV-en (`.tvk`). Et TV-spill som også kan spilles alene, er en vanlig flis med `data-kat`. Et spill som bare finnes på TV, vises bare som bilde i kortet.
+
+Et nytt TV-spill legges i `SPILL` i `bytt.js`, og nøkkelen `forge.<spill>.rom` i `ROM` i `stue.html` og i TV-kortet i `index.html`. Test: `stue`.
 
 ## Bytte TV-spill i samme rom
 

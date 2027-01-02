@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = '241d320b6b';
+const VERSION = 'eed8b63d6e';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -12,19 +12,23 @@ const FILES = [
   'fonts/Inter-latin-ext-8db985.woff2',
   'fonts/Outfit-latin-c8e7a7.woff2',
   'fonts/Outfit-latin-ext-f37fa5.woff2',
-  'icons/apple-touch-icon.png',
-  'icons/favicon-64.png',
-  'icons/icon-192.png',
-  'icons/icon-512.png',
+  'icons/forge-games-192.png',
+  'icons/forge-games-512.png',
+  'icons/forge-games-64.png',
+  'icons/forge-games-apple-180.png',
+  'icons/forge-games-logo-lys.svg',
+  'icons/forge-games-logo.svg',
+  'icons/forge-games-maskable-192.png',
+  'icons/forge-games-maskable-512.png',
+  'icons/forge-games.svg',
   'icons/junior.webp',
-  'icons/maskable-192.png',
-  'icons/maskable-512.png',
   'live/quiz-solo.html',
   'live/config.js',
   'live/versjon.js',
   'live/oppdater.js',
   'live/felles.js',
   'live/nytt.js',
+  'live/feedback.js',
   'live/meny.js',
   'live/meny.css',
   'live/logg.js',
@@ -50,7 +54,7 @@ const FILES = [
   'live/qr.js'
 ];
 const BILDER = 'forge-bilder'; // bildene i ForgeQuiz blir liggende når spillet oppdateres
-const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/versjon.js', 'live/oppdater.js', 'live/felles.js', 'live/nytt.js', 'live/meny.js', 'live/meny.css', 'live/logg.js', 'live/bytt.js', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/laater.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizbilder.js', 'live/quizvalg.js', 'live/quizfelles.js', 'live/junior.html', 'live/juniorbank.js', 'live/juniorvalg.js', 'live/junior.webp', 'live/rumble-tv.html', 'live/rumble.js', 'live/rumble3d.js', 'live/rumble-alene.js', 'live/rumble-lyd.js', 'live/qr.js'];
+const SOLO = ['live/quiz-solo.html', 'live/config.js', 'live/versjon.js', 'live/oppdater.js', 'live/felles.js', 'live/nytt.js', 'live/feedback.js', 'live/meny.js', 'live/meny.css', 'live/logg.js', 'live/bytt.js', 'live/brukt.js', 'live/smie.js', 'live/lyd.js', 'live/laater.js', 'live/quizbank.js', 'live/flagg.js', 'live/quizbilder.js', 'live/quizvalg.js', 'live/quizfelles.js', 'live/junior.html', 'live/juniorbank.js', 'live/juniorvalg.js', 'live/junior.webp', 'live/rumble-tv.html', 'live/rumble.js', 'live/rumble3d.js', 'live/rumble-alene.js', 'live/rumble-lyd.js', 'live/qr.js'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
 });

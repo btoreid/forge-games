@@ -1,6 +1,7 @@
 /* Bytte mellom TV-spillene uten at noen må koble til på nytt. Rommet, koden og spillerne er de samme; bare siden på TV-en og på mobilene skiftes.
    TV: Bytt.tv(id, nøkkelen spillet lagres under) øverst på siden, Bytt.husk() i gem, Bytt.arv(me) i nyttRom og Bytt.til(id) når den som styrer, bytter.
-   Mobil: Bytt.folg(s, spill, RK, R) først i inn. TV-siden skriver nytt innhold i rommet, og da går mobilene etter. Et nytt TV-spill legges i SPILL.
+   I lobbyen: Bytt.lenke(kode) i QR-koden, så bildet er helt likt i alle spill, og Bytt.skann(adresse) som overskrift, så den sier fra at alle fortsatt er med.
+   Mobil: Bytt.folg(s, spill, RK, R) først i inn. Den viser også «Tilkoblet TV-en» under toppen. TV-siden skriver nytt innhold i rommet, og da går mobilene etter. Et nytt TV-spill legges i SPILL.
    Krever felles.js og meny.js. */
 'use strict';
 const Bytt = (() => {
@@ -8,12 +9,36 @@ const Bytt = (() => {
   const BK = 'forge.live.skjerm', idAv = s => s.spill === 'quiz' ? s.jr ? 'junior' : 'quiz' : s.spill || 'hundre';
   let her = '', GK = '', borte = false, d;
   const rader = (naa, valgt) => `<div class="sty" role="group" aria-label="Velg spill">${Object.entries(SPILL).filter(([i]) => i !== naa).map(([i, [n, , t]]) => `<button type="button" data-til="${i}"${valgt === undefined ? '' : ` aria-pressed="${i === valgt}"`}><span>${esc(n)}<small>${esc(t)}</small></span></button>`).join('')}</div>`;
-  const B = {
+  /* Stripa under toppen på mobilen: du er tilkoblet. Etter et bytte sier den at ingen trenger å skanne på nytt. Under spillet er den bare en prikk ved navnet, så den ikke tar plass. */
+  const FK = 'forge.byttet', ses = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v) } catch (e) { return null } };
+  /* Toppen på mobilen: telleren («2. av 4») skal aldri klippes til «2. a…». Spillnavnet krymper til den får plass. */
+  const toppen = () => requestAnimationFrame(() => { const b = document.querySelector('header > b'), h = document.getElementById('hv'); if (!b || !h) return; b.style.fontSize = ''; for (let f = parseFloat(getComputedStyle(b).fontSize), hd = b.parentNode; (h.scrollWidth > h.clientWidth || hd.scrollWidth > hd.clientWidth) && f > 11;) b.style.fontSize = --f + 'px' });
+  let tk; function stripe(s, R) { toppen();
+    const med = !!s?.pl?.[me], ro = s?.ph === 'lobby' || s?.ph === 'end';
+    if (!tk) { if (!med) return;
+      document.head.insertAdjacentHTML('beforeend', `<style>#tilk{flex:none;display:flex;align-items:center;gap:8px;min-height:26px;margin-top:4px;font:500 15px/1.3 Inter,system-ui,sans-serif;color:#9be3a6}#tilk i,.tkp header>b::after{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#4cc862}#tilk .av{display:none}body:has(#f) #tilk,.tkp #tilk{display:none}
+#tilk.ny{align-items:flex-start;padding:12px 14px;border-radius:14px;background:#17351d;color:var(--ink)}#tilk.ny i{margin-top:6px}#tilk b{display:block;font-weight:700;font-size:17px}body:not(:has(#f)).tkp header>b::after{position:absolute;right:-7px;top:0;width:8px;height:8px}
+body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b::after{background:#f27a1a}body:has(#nett:not([hidden])) #tilk .paa{display:none}body:has(#nett:not([hidden])) #tilk .av{display:inline}</style>`);
+      tk = document.createElement('div'); tk.id = 'tilk'; tk.setAttribute('role', 'status'); document.querySelector('header').after(tk) }
+    const ny = med && s.ph === 'lobby' && ses(FK) === R, n = SPILL[idAv(s || {})]?.[0], h = !med ? '' : ny && n ? `<i></i><span class="paa"><b>Du er fortsatt tilkoblet</b>Nå spiller dere ${esc(n)}. Ikke skann koden på nytt.</span><span class="av">Kobler til igjen …</span>` : '<i></i><span class="paa">Tilkoblet TV-en</span><span class="av">Kobler til igjen …</span>';
+    if (med && !ny) ses(FK, null); if (tk.dataset.h !== h) { tk.dataset.h = h; tk.className = ny && n ? 'ny' : ''; tk.innerHTML = h } tk.hidden = !med; document.body.classList.toggle('tkp', med && !ro);
+  }
+  const B = { SPILL,
+    /* Ett sted å koble seg til, uansett hvilket spill TV-en står i */
+    lenke: kode => new URL('stue.html#' + kode, location.href).href,
+    /* Overskriften ved QR-koden. Er rommet tatt med fra et annet spill, er det bare nye som skal skanne */
+    skann: adr => G.arv && Object.values(G.pl).some(p => !p.vk) ? `<h2>Dere er fortsatt tilkoblet</h2><p>Bare nye spillere skanner. Koden på <b>${esc(adr)}</b> er</p>` : `<h2>Skann koden for å bli med</h2><p>Eller gå til <b>${esc(adr)}</b> og skriv</p>`,
+    /* Sant rett etter et bytte: mobilen er på vei inn i det nye spillet i samme rom */
+    get nettopp() { return !!ses(FK) },
     /* ---- Mobilen ---- */
     folg(s, spill, RK, R) {
-      const til = s?.spill || ''; if (!s || til === spill || !/^[a-z]{0,12}$/.test(til)) return false; if (borte) return true; borte = true;
+      const til = s?.spill || ''; if (!s || til === spill || !/^[a-z]{0,12}$/.test(til)) { stripe(s, R); return false } if (borte) return true; borte = true; ses(FK, R);
       lagre(RK, null); lagre(til ? `forge.${til}.rom` : 'forge.live.rom', { R, t: Date.now() }); location.replace(`${til ? til + '.html' : './'}#${R}`); return true;
     },
+    handling: MENY.knapp('Bytt spill', 'bytt', 'data-x="bytt"'),
+    navn: id => SPILL[id][0],
+    /* Alle spillene, til stua. laast = bare til å se på */
+    liste: (laast, valgt = '') => laast ? rader('').replace(/<button /g, '<button disabled ') : rader('', valgt),
     rad: () => MENY.lenke('Bytt spill', '', 'data-x="bytt"'),
     side: (S, valgt) => `<h1>Bytt spill</h1><p class="mute">Alle blir med videre. Ingen trenger å skanne koden på nytt.${['lobby', 'end'].includes(S.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(idAv(S), valgt)}<div class="nede"><button type="button" class="go" ${SPILL[valgt] ? `data-bytt="${valgt}"` : 'disabled'}>${SPILL[valgt] ? 'Bytt til ' + SPILL[valgt][0] : 'Velg et spill'}</button></div>`,
     /* ---- TV-en ---- */
@@ -24,6 +49,7 @@ const Bytt = (() => {
       d.onclick = e => { const b = e.target.closest('button'); if (e.target === d || b && 'lukk' in b.dataset) return d.close(); if (!b?.dataset.til) return; b.disabled = true; B.til(b.dataset.til).then(ok => { if (!ok) { b.disabled = false; d.querySelector('p').textContent = 'Fikk ikke åpnet spillet. Sjekk nettet og prøv igjen.' } }) };
     },
     get ute() { return borte },
+    tvHandling: MENY.knapp('Bytt spill', 'bytt', 'data-k="spill"'),
     knapp: '<button type="button" data-k="spill">Bytt spill</button>',
     vindu() { d.innerHTML = `<h2>Bytt spill</h2><p>Alle blir med videre.${['lobby', 'end'].includes(G.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(her)}<h3></h3><div><button type="button" data-lukk>Avbryt</button></div>`; if (!d.open) d.showModal() },
     /* Det neste spill trenger: rommet, hvem som styrer, og fargen til hver spiller */

@@ -1,1 +1,201 @@
 # navn fra kjentfor.txt|filnavn i live/personer uten .webp|fotograf eller maler|lisens|adressen til kilden. Bare bilder som kan brukes i noe som selges
+Napoleon Bonaparte|Q517|Jacques-Louis David|offentlig eie|https://commons.wikimedia.org/wiki/File:Jacques-Louis_David_-_The_Emperor_Napoleon_in_His_Study_at_the_Tuileries_-_Google_Art_Project.jpg
+Ludwig van Beethoven|Q255|Joseph Karl Stieler|offentlig eie|https://commons.wikimedia.org/wiki/File:Beethoven.jpg
+Johann Sebastian Bach|Q1339|Elias Gottlob Haussmann|offentlig eie|https://commons.wikimedia.org/wiki/File:Johann_Sebastian_Bach.png
+Frédéric Chopin|Q1268|Maria Wodzińska|offentlig eie|https://commons.wikimedia.org/wiki/File:Chopin,_by_Wodzinska.JPG
+Pjotr Tsjajkovskij|Q7315|Nikolai Kuznetsov|offentlig eie|https://commons.wikimedia.org/wiki/File:Portr%C3%A4t_des_Komponisten_Pjotr_I._Tschaikowski_(1840-1893).jpg
+Giuseppe Verdi|Q7317|A. Cairoli og Ernesto Mancastroppa|offentlig eie|https://commons.wikimedia.org/wiki/File:Giuseppe_Verdi_xilografia.jpg
+Edvard Grieg|Q80621|Bergen Offentlige Bibliotek|ingen kjente begrensninger|https://commons.wikimedia.org/wiki/File:(Edvard_Grieg_portrait)_(3470673354).jpg
+Ole Bull|Q318385|Abraham Bogardus|offentlig eie|https://commons.wikimedia.org/wiki/File:Ole_Bull_cabinet_card_portrait.jpg
+Henrik Ibsen|Q36661|Henrik Olrik|offentlig eie|https://commons.wikimedia.org/wiki/File:Ibsen_by_Olrik.jpg
+Bjørnstjerne Bjørnson|Q46405|Anders Beer Wilse|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Bj%C3%B8rnson_blds_01655.jpg
+Knut Hamsun|Q40826|Anders Beer Wilse|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Hamsun_bldsa_HA0187.jpg
+Sigrid Undset|Q80889|Carl Van Vechten, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2004663646/
+Alexander Kielland|Q318358|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:Alexander_Kielland_by_Emil_Hohlenberg_(cropped).jpg
+Henrik Wergeland|Q351705|O. F. Knutsen|offentlig eie|https://commons.wikimedia.org/wiki/File:Wergeland_daguerreotype.jpg
+Camilla Collett|Q243045|Johan Gørbitz|offentlig eie|https://commons.wikimedia.org/wiki/File:Camilla_Collett_1839.jpg
+Edvard Munch|Q41406|Anders Beer Wilse|offentlig eie|https://commons.wikimedia.org/wiki/File:Edvard_Munch_1933-2.jpg
+Gustav Vigeland|Q213956|Anders Beer Wilse|offentlig eie|https://commons.wikimedia.org/wiki/File:Gustav_Vigeland_1929.jpg
+Fridtjof Nansen|Q72292|Henry Van der Weyde|offentlig eie|https://commons.wikimedia.org/wiki/File:Fridtjof_Nansen_LOC_03377u-3.jpg
+Roald Amundsen|Q926|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:Amundsen_in_fur_skins.jpg
+Thor Heyerdahl|Q133622|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:ThorHeyerdahl.jpg
+Einar Gerhardsen|Q164346|Ernest Rude|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Einar_Gerhardsen_1945.jpeg
+Trygve Lie|Q1271|atelier Benkow|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:Trygve_Lie_1938.jpg
+Haakon 7.|Q154927|Gustav Borgen|offentlig eie|https://commons.wikimedia.org/wiki/File:Haakon_VII_1906_half_figure_oval_Gustav_Borgen.jpg
+Olav 5.|Q154912|U. A. Saarinen|CC BY 4.0|https://commons.wikimedia.org/wiki/File:Olav_V_of_Norway_in_Helsinki_1961_(JOKAUAS2_7868-3).tif
+kong Harald|Q57287|Harry Johansen / Sámediggi Sametinget|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Kong_Harald_%C3%A5pner_Sametinget_1993_(cropped).jpg
+Dronning Maud|Q154423|Mittet & Co|offentlig eie|https://commons.wikimedia.org/wiki/File:Dronning_Maud.jpg
+Grete Waitz|Q233880|ShanMcG213|CC BY-SA 2.0|https://www.flickr.com/photos/7830943@N03/5149601416/
+Jahn Teigen|Q720005|Bamble kommune|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Jahn_Teigen_i_2011.jpg
+Wenche Foss|Q270441|Rigmor Dahl Delphin|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:66382_Wenche_Foss.jpg
+Rolv Wesenlund|Q2798546|Rigmor Dahl Delphin|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:57196_Rolv_Wesenlund.jpg
+Thorbjørn Egner|Q721766|ukjent fotograf, Oslo Museum|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Thorbj%C3%B8r_Egner_-_OB.F13341.jpg
+Anne-Cath. Vestly|Q291638|Rigmor Dahl Delphin|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Anne-Cath._Vestly.jpg
+Arne Næss|Q335152|Vindheim|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:Arne_N%C3%A6ss,_2003_(cropped)_(cropped).jpg
+Erik Bye|Q1769878|Ingar Sagedal Bie, Redningsselskapet|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:Erik_Bye.jpg
+Niels Henrik Abel|Q124115|Johan Gørbitz|offentlig eie|https://commons.wikimedia.org/wiki/File:Niels_Henrik_Abel.jpg
+Isaac Newton|Q935|Godfrey Kneller|offentlig eie|https://commons.wikimedia.org/wiki/File:GodfreyKneller-IsaacNewton-1689.jpg
+Charles Darwin|Q1035|Julia Margaret Cameron, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2004674431/
+Marie Curie|Q7186|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:Marie_Curie_(1900)_(cropped).jpg
+Nikola Tesla|Q9036|Bain News Service, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2014684845/
+Thomas Edison|Q8743|ukjent fotograf, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2004667705/
+Alfred Nobel|Q23810|ukjent fotograf, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2017669231/
+Stephen Hawking|Q17714|NASA|offentlig eie|https://commons.wikimedia.org/wiki/File:Stephen_Hawking.StarChild.jpg
+Louis Pasteur|Q529|Paul Nadar|offentlig eie|https://commons.wikimedia.org/wiki/File:Louis_Pasteur_(1822_-_1895),_microbiologist_and_chemist_Wellcome_V0026980.jpg
+Alexander Fleming|Q37064|ukjent fotograf, Ministry of Information|offentlig eie|https://commons.wikimedia.org/wiki/File:Synthetic_Production_of_Penicillin_TR1468.jpg
+Sigmund Freud|Q9215|Max Halberstadt|offentlig eie|https://commons.wikimedia.org/wiki/File:Sigmund_Freud,_by_Max_Halberstadt_(cropped).jpg
+Karl Marx|Q9061|John Jabez Edwin Mayall|offentlig eie|https://commons.wikimedia.org/wiki/File:Karl_Marx_001_restored.jpg
+Friedrich Nietzsche|Q9358|Friedrich Hermann Hartmann|offentlig eie|https://commons.wikimedia.org/wiki/File:Nietzsche187a.jpg
+Immanuel Kant|Q9312|Becker|offentlig eie|https://commons.wikimedia.org/wiki/File:Immanuel_Kant_-_Gemaelde_2.jpg
+Niels Bohr|Q7085|Bain News Service, bearbeidet av Bammesk|offentlig eie|https://commons.wikimedia.org/wiki/File:Niels_Bohr_-_LOC_-_ggbain_-_35303.jpg
+Robert Oppenheimer|Q132537|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:Oppenheimer_(cropped).jpg
+Florence Nightingale|Q37103|Henry Hering|offentlig eie|https://commons.wikimedia.org/wiki/File:Florence_Nightingale_(H_Hering_NPG_x82368).jpg
+Neil Armstrong|Q1615|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:Neil_Armstrong_pose.jpg
+Walt Disney|Q8704|Orange County Archives|CC BY 2.0|https://www.flickr.com/photos/ocarchives/3952964087/
+Henry Ford|Q8768|Fred Hartsook, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/94506959/
+Ingvar Kamprad|Q216932|Sandra Baqirjazid, Näringsdepartementet|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Ingvar_Kamprad_Haparanda_June_2010.jpg
+Coco Chanel|Q45661|Los Angeles Times|CC BY 4.0|https://commons.wikimedia.org/wiki/File:Coco_Chanel_in_Los_Angeles,_1931_(cropped).jpg
+George Washington|Q23|Gilbert Stuart|offentlig eie|https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg
+Abraham Lincoln|Q91|Alexander Gardner|offentlig eie|https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg
+Theodore Roosevelt|Q33866|Pach Brothers, restaurert av Adam Cuerden|offentlig eie|https://commons.wikimedia.org/wiki/File:Theodore_Roosevelt_by_the_Pach_Bros.jpg
+Franklin D. Roosevelt|Q8007|Leon Perskie|CC BY 2.0|https://commons.wikimedia.org/wiki/File:FDR_1944_Color_Portrait.jpg
+Richard Nixon|Q9588|U.S. Army|offentlig eie|https://commons.wikimedia.org/wiki/File:Richard_Nixon_presidential_portrait.jpg
+Ronald Reagan|Q9960|Det hvite hus, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/96522678/
+George H.W. Bush|Q23505|David Valdez|offentlig eie|https://commons.wikimedia.org/wiki/File:George_H._W._Bush_presidential_portrait_(cropped).jpg
+Martin Luther King|Q8027|Marion S. Trikosko|offentlig eie|https://commons.wikimedia.org/wiki/File:Martin_Luther_King_press_conference_01269u_edit.jpg
+Malcolm X|Q43303|Marion S. Trikosko|offentlig eie|https://commons.wikimedia.org/wiki/File:Malcolm_X_in_1964.jpg
+Rosa Parks|Q41921|John Mathew Smith & www.celebrity-photos.com|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Rosa_Parks_1997.jpg
+Nelson Mandela|Q8023|Kingkongphoto & www.celebrity-photos.com|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg
+Indira Gandhi|Q1149|Warren K. Leffler, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2004666286/
+Mor Teresa|Q30547|Túrelio|CC BY-SA 2.0 de|https://commons.wikimedia.org/wiki/File:MotherTeresa_090.jpg
+Pave Johannes Paul 2.|Q989|Pontificia Universidad Católica de Chile|CC BY-SA 2.0|https://www.flickr.com/photos/universidadcatolica/33666400812/
+Adolf Hitler|Q352|ukjent fotograf, Bundesarchiv, Bild 183-S33882|CC BY-SA 3.0 de|https://commons.wikimedia.org/wiki/File:Adolf_Hitler_cropped_restored_3x4.jpg
+Josef Stalin|Q855|FDR Presidential Library & Museum|CC BY 2.0|https://www.flickr.com/photos/fdrlibrary/5692883651/
+Vladimir Lenin|Q1394|Pavel Zhukov|offentlig eie|https://commons.wikimedia.org/wiki/File:Vlad%C3%ADmir_Lenin_(fotograf%C3%ADa_coloreada).jpg
+Benito Mussolini|Q23559|Bain News Service, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2014717666/
+Fidel Castro|Q11256|U.S. News & World Report, Library of Congress|offentlig eie|https://commons.wikimedia.org/wiki/File:Fidel_Castro_-_MATS_Terminal_Washington_1959.jpg
+Mikhail Gorbatsjov|Q30487|Leo Medvedev/Лев Леонидович Медведев|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:GorbachevMS.jpg
+Margaret Thatcher|Q7416|Marion S. Trikosko, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2004672750/
+Charles de Gaulle|Q2042|Henri Manuel|offentlig eie|https://commons.wikimedia.org/wiki/File:Charles_de_Gaulle_-_photo_Henri_Manuel.jpg
+Olof Palme|Q53713|Bert Verhoeff, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/ac54f330-d0b4-102d-bcf8-003048976d84
+Dag Hammarskjöld|Q1267|Anefo|CC0|https://commons.wikimedia.org/wiki/File:Dag_Hammerskjold,_Bestanddeelnr_912-9459_(cropped).jpg
+Dronning Victoria|Q9439|Alexander Bassano|offentlig eie|https://commons.wikimedia.org/wiki/File:Queen_Victoria_by_Bassano.jpg
+Dronning Elizabeth 2.|Q9682|Joel Rouse / Ministry of Defence, bearbeidet av nagualdesign|Open Government Licence 3.0|https://commons.wikimedia.org/wiki/File:Queen_Elizabeth_II_in_March_2015.jpg
+Prins Philip|Q80976|Allan Warren|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:Duke_of_Edinburgh_33_Allan_Warren.jpg
+Prinsesse Diana|Q9685|John Mathew Smith & www.celebrity-photos.com|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Diana,_Princess_of_Wales_1997_(2)_(cropped).jpg
+Marie Antoinette|Q47365|Élisabeth Louise Vigée Le Brun|offentlig eie|https://commons.wikimedia.org/wiki/File:Louise_Elisabeth_Vig%C3%A9e-Lebrun_-_Marie-Antoinette_dit_%C2%AB_%C3%A0_la_Rose_%C2%BB_-_Google_Art_Project.jpg
+Ludvig 16.|Q7732|Antoine-François Callet|offentlig eie|https://commons.wikimedia.org/wiki/File:Antoine-Fran%C3%A7ois_Callet_-_Louis_XVI,_roi_de_France_et_de_Navarre_(1754-1793),_rev%C3%AAtu_du_grand_costume_royal_en_1779_-_Google_Art_Project.jpg
+Peter den store|Q8479|tilskrevet Jean-Marc Nattier|offentlig eie|https://commons.wikimedia.org/wiki/File:Inconnu_d%27apr%C3%A8s_J.-M._Nattier,_Portrait_de_Pierre_Ier_(mus%C3%A9e_de_l%E2%80%99Ermitage).jpg
+Katarina den store|Q36450|etter Alexander Roslin|offentlig eie|https://commons.wikimedia.org/wiki/File:Catherine_II_after_Roslin,_Rokotov_(1780s,_Kunsthistorisches_Museum).jpg
+Rembrandt|Q5598|Rembrandt|offentlig eie|https://commons.wikimedia.org/wiki/File:Rembrandt_van_Rijn_-_Self-Portrait_-_Google_Art_Project.jpg
+Vincent van Gogh|Q5582|Vincent van Gogh|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Self-portrait_-_Vincent_van_Gogh.jpg
+Claude Monet|Q296|Nadar|offentlig eie|https://commons.wikimedia.org/wiki/File:Claude_Monet_1899_Nadar_crop.jpg
+Pablo Picasso|Q5593|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:Portrait_de_Picasso,_1908.jpg
+Salvador Dalí|Q5577|Carl Van Vechten, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2004662764/
+Frida Kahlo|Q5588|Magda Pach, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_NPG.2015.136
+Andy Warhol|Q5603|Bernard Gotfryd, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2020734073/
+H.C. Andersen|Q5673|Thora Hallager|offentlig eie|https://commons.wikimedia.org/wiki/File:Hans_Christian_Andersen_by_Thora_Hallager_1869.jpg
+Karen Blixen|Q182804|Carl Van Vechten, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2004662795/
+Charles Dickens|Q5686|Jeremiah Gurney|offentlig eie|https://commons.wikimedia.org/wiki/File:Dickens_Gurney_head.jpg
+Oscar Wilde|Q30875|Napoleon Sarony / Adam Cuerden|offentlig eie|https://commons.wikimedia.org/wiki/File:Oscar_Wilde_by_Napoleon_Sarony._Three-quarter-length_photograph,_seated.jpg
+Mark Twain|Q7245|A.F. Bradley, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2014645013/
+Lev Tolstoj|Q7243|Sergei Prokudin-Gorskii|offentlig eie|https://commons.wikimedia.org/wiki/File:L.N.Tolstoy_Prokudin-Gorsky.jpg
+Franz Kafka|Q905|Atelier Jacobi|offentlig eie|https://commons.wikimedia.org/wiki/File:Kafka1906_cropped.jpg
+Ernest Hemingway|Q23434|ukjent fotograf, National Archives|offentlig eie|https://commons.wikimedia.org/wiki/File:Ernest_Hemingway_Portrait_1918_-_NARA_-_192668.tif
+Agatha Christie|Q35064|Joop van Bilsen, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/aa799426-d0b4-102d-bcf8-003048976d84
+Roald Dahl|Q25161|Hans van Dijk, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/ad1fe9b4-d0b4-102d-bcf8-003048976d84
+Arthur Conan Doyle|Q35610|Walter Benington|offentlig eie|https://commons.wikimedia.org/wiki/File:Arthur_Conan_Doyle_by_Walter_Benington,_1914.png
+John Lennon|Q1203|Jack Mitchell|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:John_Lennon_portrait.jpg
+George Harrison|Q2643|David Hume Kennerly|offentlig eie|https://commons.wikimedia.org/wiki/File:George_Harrison_1974_(cropped).jpg
+Freddie Mercury|Q15869|Carl Lender|CC BY 2.0|https://www.flickr.com/photos/clender/257193818/
+David Bowie|Q5383|Adam Bielawski|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:David-Bowie_Chicago_2002-08-08_photoby_Adam-Bielawski-cropped.jpg
+Michael Jackson|Q2831|Alan Light|CC BY 2.0|https://www.flickr.com/photos/alan-light/4518178333/
+Prince|Q7542|Scott Penner|CC BY-SA 2.0|https://www.flickr.com/photos/penner/2450784866/
+Whitney Houston|Q34389|PH2 Mark Kettenhofen|offentlig eie|https://commons.wikimedia.org/wiki/File:Whitney_Houston_(cropped3).JPEG
+Jimi Hendrix|Q5928|A. Vente (VPRO)|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:HendrixHoepla1967-2.jpg
+Kurt Cobain|Q8446|P.B. Rage|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Nirvana_around_1992_(cropped).jpg
+Amy Winehouse|Q15897|Rama|CC BY-SA 2.0 fr|https://commons.wikimedia.org/wiki/File:Amy_Winehouse_f4962007_crop.jpg
+Bob Marley|Q409|Eddie Mallin|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Bob-Marley.jpg
+Frank Sinatra|Q40912|Los Angeles Times|CC BY 4.0|https://commons.wikimedia.org/wiki/File:Frank_Sinatra_signing_cement_at_Grauman%27s_Chinese_Theatre_(Sinatra_crop).jpg
+Louis Armstrong|Q1779|Harry Warnecke og Gus Schoenbaechler, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_NPG.94.43
+Édith Piaf|Q1631|Eric Koch, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/aa23b88a-d0b4-102d-bcf8-003048976d84
+Tina Turner|Q131814|Iris Schneider, Los Angeles Times|CC BY 4.0|https://commons.wikimedia.org/wiki/File:Tina_Turner_1985_(cropped).jpg
+Leonard Cohen|Q1276|Rama|CC BY-SA 2.0 fr|https://commons.wikimedia.org/wiki/File:Leonard_Cohen_concert_of_the_2008_tour.jpg
+George Michael|Q130311|Insasse|CC BY-SA 2.5|https://commons.wikimedia.org/wiki/File:George_Michael_02_(cropped_3).jpg
+Luciano Pavarotti|Q37615|Kingkongphoto & www.celebrity-photos.com|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Luciano_Pavarotti_2004.jpg
+Aretha Franklin|Q125121|The White House|offentlig eie|https://commons.wikimedia.org/wiki/File:Aretha_Franklin_April_2015.jpg
+Avicii|Q505476|The Perfect World Foundation|CC BY 3.0|https://commons.wikimedia.org/wiki/File:Avicii_2014_003cr.jpg
+Audrey Hepburn|Q42786|ukjent fotograf, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/aafcd52a-d0b4-102d-bcf8-003048976d84
+Grace Kelly|Q3925|Hans Peters, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/abf58896-d0b4-102d-bcf8-003048976d84
+Marlon Brando|Q34012|Carl Van Vechten|offentlig eie|https://commons.wikimedia.org/wiki/File:Marlon_Brando_1948.jpg
+Alfred Hitchcock|Q7374|Fred Palumbo|offentlig eie|https://commons.wikimedia.org/wiki/File:Alfred_Hitchcock_NYWTS.jpg
+Greta Garbo|Q5443|Alexander Binder|offentlig eie|https://commons.wikimedia.org/wiki/File:Greta_Garbo02.jpg
+Heath Ledger|Q40572|Howie|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Heath_Ledger.jpg
+Robin Williams|Q83338|Eva Rinaldi|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Robin_Williams_2011a_(2).jpg
+Sean Connery|Q4573|Rob Bogaerts, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/ad7c6b12-d0b4-102d-bcf8-003048976d84
+Roger Moore|Q134333|ibsan73|CC BY 2.0|https://www.flickr.com/photos/63465486@N07/15204144976/
+Stan Laurel|Q72869|US Department of Agriculture|offentlig eie|https://commons.wikimedia.org/wiki/File:Stan_in_color.jpg
+Oliver Hardy|Q72911|Harry Warnecke, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_NPG.94.47
+Patrick Swayze|Q49004|Alan Light|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Patrick_Swayze_-_1990_Grammy_Awards_(cropped).jpg
+Muhammad Ali|Q36107|Ira Rosenberg|offentlig eie|https://commons.wikimedia.org/wiki/File:Muhammad_Ali_NYWTS.jpg
+Diego Maradona|Q17515|Doha Stadium Plus|CC BY 2.0|https://www.flickr.com/photos/66463488@N06/7448907672/
+Pelé|Q12897|Hugo van Gelderen / Anefo|CC0|https://commons.wikimedia.org/wiki/File:Braziliaanse_voetbalelftal_uit_Parijs_op_Schiphol_aangekomen_Pele_(kop),_Bestanddeelnr_915-0967.jpg
+George Best|Q164521|Hans Peters for Anefo|CC0|https://commons.wikimedia.org/wiki/File:George_Best_(1976).jpg
+Johan Cruyff|Q17163|Rob Mieremet / Anefo|CC0|https://commons.wikimedia.org/wiki/File:Johan_Cruijff_(1974).jpg
+Kobe Bryant|Q25369|Keith Allison|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Kobe_Bryant_2015.jpg
+Ayrton Senna|Q10490|Instituto Ayrton Senna|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Ayrton_Senna_9_-_Cropped.jpg
+Osama bin Laden|Q1317|Hamid Mir|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:Osama_bin_Laden_portrait.jpg
+Saddam Hussein|Q1316|ukjent fotograf|offentlig eie|https://commons.wikimedia.org/wiki/File:Saddam_Hussein_at_trial,_July_2004.JPEG
+Yasir Arafat|Q34211|Gideon Markowiz|CC BY 4.0|https://commons.wikimedia.org/wiki/File:Leader_of_the_PLO,_Yasser_Arafat,_1996_Dan_Hadani_Archive.jpg
+Mata Hari|Q82180|Bain News Service, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2014705666/
+Harry Houdini|Q131545|ukjent fotograf, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_NPG.2000.15
+Amelia Earhart|Q3355|Tekniska museet|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Amelia_Earhart_(12835319215).jpg
+Ernest Shackleton|Q957543|Bain News Service, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2014704471/
+Robert Falcon Scott|Q102527|Herbert Ponting, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2009633378/
+James Cook|Q7324|Nathaniel Dance-Holland|offentlig eie|https://commons.wikimedia.org/wiki/File:Captainjamescookportrait.jpg
+Thomas Jefferson|Q11812|Edward Orme etter Gilbert Stuart, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_S_NPG.78.39
+Woodrow Wilson|Q34296|Harris & Ewing, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2016857913/
+Harry S. Truman|Q11613|Harris & Ewing, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_NPG.84.254
+Dwight D. Eisenhower|Q9916|Robert F. Cranston, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_NPG.2013.19
+John F. Kennedy|Q9696|Cecil W. Stoughton|offentlig eie|https://commons.wikimedia.org/wiki/File:John_F._Kennedy,_White_House_color_photo_portrait.jpg
+Lyndon B. Johnson|Q9640|Oscar White, Pach Brothers, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_NPG.93.388.22
+Gerald Ford|Q9582|Det hvite hus, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/96522670/
+Jimmy Carter|Q23685|U.S. Navy|offentlig eie|https://commons.wikimedia.org/wiki/File:JimmyCarterPortrait2.jpg
+Bill Clinton|Q1124|Det hvite hus, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/93505822/
+George W. Bush|Q207|Eric Draper|offentlig eie|https://commons.wikimedia.org/wiki/File:George-W-Bush.jpeg
+Barack Obama|Q76|Pete Souza, Det hvite hus|offentlig eie|https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg
+Donald Trump|Q22686|Daniel Torok|offentlig eie|https://commons.wikimedia.org/wiki/File:Official_Presidential_Portrait_of_President_Donald_J._Trump_(2025)_(3x4).jpg
+Joe Biden|Q6279|Adam Schultz|offentlig eie|https://commons.wikimedia.org/wiki/File:Joe_Biden_presidential_portrait.jpg
+Emmanuel Macron|Q3052772|Det hvite hus|laget av USAs myndigheter, offentlig eie|https://www.flickr.com/photos/whitehouse/51267677087/
+Winston Churchill|Q8016|Harris & Ewing, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2016889469/
+Tony Blair|Q9545|Web Summit|CC BY 2.0|https://www.flickr.com/photos/websummit/49018994123/
+Angela Merkel|Q567|Armin Linnartz|CC BY-SA 3.0 de|https://commons.wikimedia.org/wiki/File:Angela_Merkel_Juli_2010_-_3zu4.jpg
+Odvar Nordli|Q337295|Bert Verhoeff, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/ac8d40d2-d0b4-102d-bcf8-003048976d84
+Kåre Willoch|Q317405|Miljøstiftelsen ZERO|CC BY 2.0|https://www.flickr.com/photos/zero_org/8202251553/
+Thorbjørn Jagland|Q209611|Estonian Foreign Ministry|CC BY 2.0|https://www.flickr.com/photos/estonian-foreign-ministry/30366602783/
+Kjell Magne Bondevik|Q207655|Bjarte Sørensen|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:KjellMagneBondevik.JPG
+Jens Stoltenberg|Q57665|U.S. Department of State|laget av USAs myndigheter, offentlig eie|https://www.flickr.com/photos/statephotos/33654760448/
+Erna Solberg|Q291644|European People's Party|CC BY 2.0|https://www.flickr.com/photos/eppofficial/54484743746/
+Jonas Gahr Støre|Q467948|Torbjørn Kjosvold/SMK|CC BY 4.0|https://commons.wikimedia.org/wiki/File:Jonas_Gahr_St%C3%B8re_under_%C3%A5pningen_av_det_nye_regjeringskvartalet_130426_(cropped).jpg
+Haakon 8.|Q165241|Sámediggi - Sametinget|CC BY 4.0|https://www.flickr.com/photos/samediggi/54856784655/
+Carl 16. Gustaf|Q45068|Lula Oficial|CC BY-SA 4.0|https://www.flickr.com/photos/lulaoficial/54906269035/
+Pave Frans|Q450675|Korea.net / Jeon Han|CC BY-SA 2.0|https://commons.wikimedia.org/wiki/File:Pope_Francis_Korea_Haemi_Castle_19.jpg
+Marilyn Monroe|Q4616|USMC Archives|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Marilyn_Monroe,_Korea,_1954.jpg
+Elvis Presley|Q303|Ollie Atkins, Det hvite hus|offentlig eie|https://commons.wikimedia.org/wiki/File:Elvis-nixon.jpg
+Albert Einstein|Q937|Harris & Ewing, National Portrait Gallery, Smithsonian|CC0|https://npg.si.edu/object/npg_S_NPG.84.288
+Leonardo da Vinci|Q762|Cosimo Colombini, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/94509797/
+Charlie Chaplin|Q882|Bain News Service, Library of Congress|ingen kjente begrensninger|https://www.loc.gov/item/2014701081/
+Tutankhamon|Q12154|Mark Fischer|CC BY-SA 2.0|https://www.flickr.com/photos/fischerfotos/23785641449/
+Julius Cæsar|Q1048|Ángel M. Felicísimo|offentlig eie|https://commons.wikimedia.org/wiki/File:Retrato_de_Julio_C%C3%A9sar_(26724093101)_(cropped).jpg
+Kleopatra|Q635|Louis le Grand|offentlig eie|https://commons.wikimedia.org/wiki/File:Kleopatra-VII.-Altes-Museum-Berlin1.jpg
+Malala|Q32732|DFID, UK Department for International Development|CC BY 2.0|https://commons.wikimedia.org/wiki/File:Malala_Yousafzai_2015.jpg
+Edmund Hillary|Q33817|Harry Pot, Anefo, Nationaal Archief|CC0|https://proxy.handle.net/10648/a9c3e996-d0b4-102d-bcf8-003048976d84
+Mark Zuckerberg|Q36215|The White House|laget av USAs myndigheter, offentlig eie|https://www.flickr.com/photos/whitehouse/55561811540/
+Bill Gates|Q5284|Foreign, Commonwealth & Development Office|CC BY 2.0|https://www.flickr.com/photos/foreignoffice/53376969086/
+Ingrid Alexandra|Q165249|Johannes Østby|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Prinsesse_Ingrid_Alexandra_Kadettangen_03.jpg
+Erling Braut Haaland|Q28967995|Bryan Berlin|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Erling_Haaland_France_v_Norway_26_June_26-008.jpg
+Martin Ødegaard|Q16902219|MDGovpics|CC BY 2.0|https://www.flickr.com/photos/mdgovpics/52222894833/
+Lionel Messi|Q615|Bryan Berlin|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg
+Cristiano Ronaldo|Q11571|Bryan Berlin|CC BY-SA 4.0|https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg
+Marit Bjørgen|Q216256|Frankie Fouganthin|CC BY-SA 3.0|https://commons.wikimedia.org/wiki/File:Marit_Bj%C3%B8rgen.jpg
+Bjørn Dæhlie|Q217505|NHD-INFO|CC BY 2.0|https://www.flickr.com/photos/nhd-info/5485128079/

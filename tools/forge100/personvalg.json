@@ -1,0 +1,990 @@
+{
+"Dronning Victoria": {
+"q": "Q9439"
+},
+"Malala": {
+"q": "Q32732",
+"fotograf": "DFID, UK Department for International Development"
+},
+"Giuseppe Verdi": {
+"fotograf": "A. Cairoli og Ernesto Mancastroppa"
+},
+"Edvard Grieg": {
+"fotograf": "Bergen Offentlige Bibliotek"
+},
+"Vidkun Quisling": {
+"bilde": "UI 198Fo30141702140013 Nasjonal Samling. Quisling taler i Colosseum. 1941-04-08 (NTBs krigsarkiv, Riksarkivet).jpg"
+},
+"Haakon 7.": {
+"bilde": "Haakon VII 1906 half figure oval Gustav Borgen.jpg"
+},
+"Knut Hamsun": {
+"bilde": "Hamsun bldsa HA0187.jpg",
+"utsnitt": [
+0.08,
+0.05,
+0.92,
+0.88
+]
+},
+"Erik Bye": {
+"fotograf": "Ingar Sagedal Bie, Redningsselskapet"
+},
+"Thomas Edison": {
+"bilde": "Thomas Alva Edison, 1847-1931 LCCN2004667705 (cropped).jpg",
+"kilde": "https://www.loc.gov/item/2004667705/",
+"utsnitt": [
+0.25,
+0,
+0.8,
+0.92
+],
+"fotograf": "ukjent fotograf, Library of Congress"
+},
+"Niels Bohr": {
+"bilde": "Niels Bohr - LOC - ggbain - 35303.jpg",
+"fotograf": "Bain News Service, bearbeidet av Bammesk"
+},
+"Alexander Fleming": {
+"fotograf": "ukjent fotograf, Ministry of Information"
+},
+"Jurij Gagarin": {
+"bilde": "Gagarin's press conference.jpg"
+},
+"Steve Jobs": {
+"fotograf": "Matt Yohe, bearbeidet av MetalGearLiquid"
+},
+"Richard Nixon": {
+"fotograf": "U.S. Army"
+},
+"Rosa Parks": {
+"bilde": "Rosa Parks 1997.jpg"
+},
+"Nelson Mandela": {
+"fotograf": "Kingkongphoto & www.celebrity-photos.com"
+},
+"Luciano Pavarotti": {
+"fotograf": "Kingkongphoto & www.celebrity-photos.com"
+},
+"Prinsesse Diana": {
+"fotograf": "John Mathew Smith & www.celebrity-photos.com"
+},
+"Dronning Elizabeth 2.": {
+"fotograf": "Joel Rouse / Ministry of Defence, bearbeidet av nagualdesign"
+},
+"Salvador Dalí": {
+"fotograf": "Carl Van Vechten, Library of Congress",
+"kilde": "https://www.loc.gov/item/2004662764/",
+"utsnitt": [
+0.2,
+0.05,
+0.94,
+0.96
+]
+},
+"Karen Blixen": {
+"bilde": "Blixenvanvechten5a52728r.jpg",
+"kilde": "https://www.loc.gov/item/2004662795/",
+"fotograf": "Carl Van Vechten, Library of Congress",
+"utsnitt": [
+0.12,
+0.22,
+0.9,
+0.9
+]
+},
+"J.R.R. Tolkien": {
+"fotograf": "ukjent fotograf",
+"utelat": "usikre rettigheter"
+},
+"Aretha Franklin": {
+"bilde": "Aretha Franklin April 2015.jpg",
+"utsnitt": [
+0.2,
+0.06,
+0.75,
+0.5
+]
+},
+"Buddy Holly": {
+"fotograf": "Brunswick Records, bearbeidet av GDuwen",
+"utelat": "usikre rettigheter"
+},
+"Humphrey Bogart": {
+"fotograf": "WCCO / CBS",
+"utelat": "usikre rettigheter"
+},
+"Al Capone": {
+"bilde": "Al Capone in 1929.jpg"
+},
+"Robert Falcon Scott": {
+"fotograf": "Herbert Ponting, Library of Congress",
+"kilde": "https://www.loc.gov/item/2009633378/",
+"utsnitt": [
+0.5,
+0.2,
+0.92,
+0.95
+]
+},
+"Harry S. Truman": {
+"bilde": "HarryTruman.jpg",
+"kilde": "https://npg.si.edu/object/npg_NPG.84.254",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-8400594C_1.jpg",
+"lisens": "CC0",
+"fotograf": "Harris & Ewing, National Portrait Gallery, Smithsonian",
+"utsnitt": [
+0.12,
+0.09,
+0.89,
+0.74
+]
+},
+"Jimmy Carter": {
+"fotograf": "U.S. Navy"
+},
+"Bob Marley": {
+"bilde": "Bob-Marley.jpg"
+},
+"Pave Frans": {
+"fotograf": "Korea.net / Jeon Han"
+},
+"Theodore Roosevelt": {
+"fotograf": "Pach Brothers, restaurert av Adam Cuerden"
+},
+"Greta Garbo": {
+"bilde": "Greta Garbo02.jpg"
+},
+"Margaret Thatcher": {
+"bilde": "Margaret Thatcher in September 1975 (cropped).jpg",
+"kilde": "https://www.loc.gov/item/2004672750/",
+"utsnitt": [
+0.1,
+0.15,
+0.93,
+0.9
+],
+"fotograf": "Marion S. Trikosko, Library of Congress"
+},
+"Marlon Brando": {
+"bilde": "Marlon Brando 1948.jpg"
+},
+"Pablo Picasso": {
+"bilde": "Portrait de Picasso, 1908.jpg"
+},
+"Fidel Castro": {
+"bilde": "Fidel Castro - MATS Terminal Washington 1959.jpg",
+"utsnitt": [
+0.2,
+0,
+0.85,
+0.8
+],
+"fotograf": "U.S. News & World Report, Library of Congress"
+},
+"Erna Solberg": {
+"fotograf": "European People's Party",
+"kilde": "https://www.flickr.com/photos/eppofficial/54484743746/",
+"utsnitt": [
+0.3,
+0.08,
+0.8,
+1
+]
+},
+"Sigrid Undset": {
+"bilde": "Sigrid Undset OB.RP18176a.jpg",
+"kilde": "https://www.loc.gov/item/2004663646/",
+"fotograf": "Carl Van Vechten, Library of Congress",
+"utsnitt": [
+0.06,
+0.2,
+0.9,
+0.95
+]
+},
+"Max Manus": {
+"utelat": "usikre rettigheter"
+},
+"Olav 5.": {
+"bilde": "Olav V of Norway in Helsinki 1961 (JOKAUAS2 7868-3).tif"
+},
+"Kronprinsesse Märtha": {
+"bilde": "Norwegian Crownprince and Princess on official visit to Finland 1936 (9329A; JOKAHBL3B G08-4).tif"
+},
+"Sonja Henie": {
+"bilde": "Sonja Henie - L0020 340bFo30141605020045.jpg"
+},
+"Alf Prøysen": {
+"bilde": "Rigmor Delphin Alf Prøysen med skrivemaskin 1964 3.jpg"
+},
+"Alan Turing": {
+"utelat": "usikre rettigheter"
+},
+"Walt Disney": {
+"bilde": "Walt disney portrait right.jpg",
+"kilde": "https://www.flickr.com/photos/ocarchives/3952964087/",
+"utsnitt": [
+0.38,
+0.12,
+0.62,
+0.5
+]
+},
+"Ingvar Kamprad": {
+"bilde": "Ingvar Kamprad Haparanda June 2010.jpg",
+"fotograf": "Sandra Baqirjazid, Näringsdepartementet"
+},
+"Martin Luther King": {
+"bilde": "Martin Luther King press conference 01269u edit.jpg"
+},
+"Mahatma Gandhi": {
+"bilde": "Gandhi, Marseille, 1931.jpg"
+},
+"Josef Stalin": {
+"bilde": "Tehran Conference.tif",
+"kilde": "https://www.flickr.com/photos/fdrlibrary/5692883651/",
+"utsnitt": [
+0.14,
+0.16,
+0.42,
+0.55
+]
+},
+"Benito Mussolini": {
+"bilde": "Mussolini LCCN2014717666 (cropped).tif",
+"kilde": "https://www.loc.gov/item/2014717666/",
+"utsnitt": [
+0.25,
+0.1,
+0.85,
+0.6
+],
+"fotograf": "Bain News Service, Library of Congress"
+},
+"Mao Zedong": {
+"bilde": "President Richard Nixon and Mao Zedong.jpg"
+},
+"Che Guevara": {
+"utelat": "usikre rettigheter"
+},
+"Charles de Gaulle": {
+"bilde": "Charles de Gaulle - photo Henri Manuel.jpg"
+},
+"Dag Hammarskjöld": {
+"bilde": "Dag Hammerskjold, Bestanddeelnr 912-9459 (cropped).jpg"
+},
+"Astrid Lindgren": {
+"bilde": "AstridLindgrenRightLivelihoodAward.jpg"
+},
+"Ernest Hemingway": {
+"bilde": "Ernest Hemingway Portrait 1918 - NARA - 192668.tif",
+"utsnitt": [
+0.03,
+0.02,
+0.97,
+0.96
+],
+"fotograf": "ukjent fotograf, National Archives"
+},
+"Michael Jackson": {
+"bilde": "Michael Jackson - High Res version (4518187565).jpg",
+"kilde": "https://www.flickr.com/photos/alan-light/4518178333/",
+"utsnitt": [
+0.38,
+0.16,
+0.62,
+0.8
+]
+},
+"Janis Joplin": {
+"utelat": "usikre rettigheter"
+},
+"Johnny Cash": {
+"bilde": "Radio host Yitzhak Shimoni interviewing Mr. Johnny Cash (FL61603770).jpg"
+},
+"Frank Sinatra": {
+"bilde": "Frank Sinatra signing cement at Grauman's Chinese Theatre (Sinatra crop).jpg"
+},
+"Édith Piaf": {
+"bilde": "Édith Piaf 914-6440.jpg",
+"kilde": "https://proxy.handle.net/10648/aa23b88a-d0b4-102d-bcf8-003048976d84",
+"fotograf": "Eric Koch, Anefo, Nationaal Archief",
+"utsnitt": [
+0.33,
+0.12,
+0.85,
+0.55
+]
+},
+"Tina Turner": {
+"bilde": "Tina Turner 1985 (cropped).jpg"
+},
+"George Michael": {
+"bilde": "George Michael 02 (cropped 3).jpg"
+},
+"Maria Callas": {
+"bilde": "Maria Callas bezoekt de Bovema studio, 1959 - 03.jpg"
+},
+"James Dean": {
+"utelat": "usikre rettigheter"
+},
+"Alfred Hitchcock": {
+"bilde": "Alfred Hitchcock NYWTS.jpg"
+},
+"Ingrid Bergman": {
+"bilde": "Ingrid Bergman USA - Nordiska museet - NMAx.0012010.tif"
+},
+"Bruce Lee": {
+"utelat": "usikre rettigheter"
+},
+"Diego Maradona": {
+"bilde": "Diego Maradona 2012 2.jpg",
+"kilde": "https://www.flickr.com/photos/66463488@N06/7448907672/"
+},
+"Pelé": {
+"bilde": "Braziliaanse voetbalelftal uit Parijs op Schiphol aangekomen Pele (kop), Bestanddeelnr 915-0967.jpg",
+"utsnitt": [
+0.42,
+0,
+0.88,
+1
+]
+},
+"Saddam Hussein": {
+"bilde": "Saddam Hussein at trial, July 2004.JPEG"
+},
+"Amelia Earhart": {
+"bilde": "Amelia Earhart (12835319215).jpg",
+"utsnitt": [
+0.2,
+0.02,
+0.85,
+0.6
+]
+},
+"Lyndon B. Johnson": {
+"bilde": "President Johnson press Dec 1963.jpg",
+"kilde": "https://npg.si.edu/object/npg_NPG.93.388.22",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_93_388_22.jpg",
+"lisens": "CC0",
+"fotograf": "Oscar White, Pach Brothers, National Portrait Gallery, Smithsonian"
+},
+"Emmanuel Macron": {
+"bilde": "Emmanuel Macron par Claude Truong-Ngoc avril 2015.jpg",
+"kilde": "https://www.flickr.com/photos/whitehouse/51267677087/",
+"utsnitt": [
+0.15,
+0.22,
+0.5,
+0.85
+],
+"fotograf": "Det hvite hus"
+},
+"Winston Churchill": {
+"bilde": "Winston Churchill in Washington during His 'mission To America', January 1942 A6921.jpg",
+"kilde": "https://www.loc.gov/item/2016889469/",
+"utsnitt": [
+0.22,
+0.15,
+0.75,
+0.6
+],
+"fotograf": "Harris & Ewing, Library of Congress"
+},
+"Marilyn Monroe": {
+"bilde": "Marilyn Monroe, Korea, 1954.jpg",
+"utsnitt": [
+0.18,
+0.2,
+0.78,
+0.66
+]
+},
+"Elvis Presley": {
+"bilde": "Elvis-nixon.jpg",
+"utsnitt": [
+0.52,
+0.08,
+0.76,
+0.72
+],
+"fotograf": "Ollie Atkins, Det hvite hus"
+},
+"Charlie Chaplin": {
+"bilde": "Charles Chaplin by Witzel.jpg",
+"kilde": "https://www.loc.gov/item/2014701081/",
+"utsnitt": [
+0.3,
+0.12,
+0.97,
+0.72
+],
+"fotograf": "Bain News Service, Library of Congress"
+},
+"Edmund Hillary": {
+"bilde": "Aankomst bekende Engelse bergbeklimmer Edmund Hillary op doorreis naar Londen, t, Bestanddeelnr 911-9211.jpg",
+"kilde": "https://proxy.handle.net/10648/a9c3e996-d0b4-102d-bcf8-003048976d84",
+"utsnitt": [
+0.48,
+0.24,
+0.82,
+0.6
+],
+"fotograf": "Harry Pot, Anefo, Nationaal Archief"
+},
+"George Orwell": {
+"utelat": "usikre rettigheter"
+},
+"Pave Johannes Paul 2.": {
+"bilde": "Ioannes Paulus II, Vatican, 2004-10-13 um 11-18-54.jpg",
+"kilde": "https://www.flickr.com/photos/universidadcatolica/33666400812/",
+"utsnitt": [
+0.3,
+0.2,
+0.6,
+0.68
+]
+},
+"Tony Blair": {
+"bilde": "2019 - Future Societies - Day 1 PM1 3594 (49018994123).jpg",
+"kilde": "https://www.flickr.com/photos/websummit/49018994123/",
+"utsnitt": [
+0.2,
+0.05,
+1,
+0.75
+]
+},
+"Tupac Shakur": {
+"utelat": "usikre rettigheter"
+},
+"Jahn Teigen": {
+"utsnitt": [
+0.28,
+0,
+0.82,
+1
+]
+},
+"Jimi Hendrix": {
+"utsnitt": [
+0.3,
+0,
+1,
+0.62
+]
+},
+"Lev Tolstoj": {
+"utsnitt": [
+0.25,
+0.1,
+0.95,
+0.7
+]
+},
+"Napoleon Bonaparte": {
+"utsnitt": [
+0.2,
+0,
+0.85,
+0.55
+]
+},
+"Trygve Lie": {
+"utsnitt": [
+0.1,
+0,
+1,
+0.97
+]
+},
+"Bjørnstjerne Bjørnson": {
+"utsnitt": [
+0.03,
+0.02,
+0.97,
+0.9
+]
+},
+"Edvard Munch": {
+"utsnitt": [
+0,
+0,
+1,
+0.9
+]
+},
+"Gustav Vigeland": {
+"utsnitt": [
+0.35,
+0.15,
+1,
+0.93
+]
+},
+"Peter den store": {
+"fotograf": "tilskrevet Jean-Marc Nattier"
+},
+"Franz Kafka": {
+"fotograf": "Atelier Jacobi"
+},
+"Florence Nightingale": {
+"fotograf": "Henry Hering"
+},
+"Barack Obama": {
+"fotograf": "Pete Souza, Det hvite hus"
+},
+"Julius Cæsar": {
+"fotograf": "Ángel M. Felicísimo"
+},
+"Lionel Messi": {
+"utsnitt": [
+0.05,
+0,
+0.95,
+0.7
+]
+},
+"Ludvig 16.": {
+"utsnitt": [
+0.25,
+0.2,
+0.8,
+0.62
+]
+},
+"Thorbjørn Egner": {
+"utsnitt": [
+0.08,
+0.08,
+0.68,
+0.8
+],
+"fotograf": "ukjent fotograf, Oslo Museum"
+},
+"James Cook": {
+"utsnitt": [
+0.2,
+0.1,
+0.95,
+0.8
+]
+},
+"Adolf Hitler": {
+"fotograf": "ukjent fotograf, Bundesarchiv, Bild 183-S33882"
+},
+"Oscar Wilde": {
+"utsnitt": [
+0,
+0.05,
+1,
+0.75
+]
+},
+"Katarina den store": {
+"fotograf": "etter Alexander Roslin"
+},
+"Freddie Mercury": {
+"kilde": "https://www.flickr.com/photos/clender/257193818/",
+"fotograf": "Carl Lender",
+"utsnitt": [
+0.1,
+0,
+0.9,
+0.75
+]
+},
+"Prince": {
+"kilde": "https://www.flickr.com/photos/penner/2450784866/",
+"utsnitt": [
+0.3,
+0.02,
+0.75,
+0.95
+]
+},
+"Thorbjørn Jagland": {
+"kilde": "https://www.flickr.com/photos/estonian-foreign-ministry/30366602783/",
+"utsnitt": [
+0.52,
+0.05,
+0.82,
+0.65
+]
+},
+"Jens Stoltenberg": {
+"kilde": "https://www.flickr.com/photos/statephotos/33654760448/",
+"utsnitt": [
+0.13,
+0.1,
+0.5,
+0.7
+]
+},
+"Carl 16. Gustaf": {
+"kilde": "https://www.flickr.com/photos/lulaoficial/54906269035/",
+"utsnitt": [
+0.33,
+0.2,
+0.5,
+0.55
+]
+},
+"Mark Zuckerberg": {
+"kilde": "https://www.flickr.com/photos/whitehouse/55561811540/",
+"utsnitt": [
+0.36,
+0.3,
+0.53,
+0.65
+]
+},
+"Olof Palme": {
+"kilde": "https://proxy.handle.net/10648/ac54f330-d0b4-102d-bcf8-003048976d84",
+"utsnitt": [
+0.25,
+0.08,
+0.52,
+0.75
+],
+"fotograf": "Bert Verhoeff, Anefo, Nationaal Archief"
+},
+"Agatha Christie": {
+"kilde": "https://proxy.handle.net/10648/aa799426-d0b4-102d-bcf8-003048976d84",
+"utsnitt": [
+0.25,
+0.05,
+0.8,
+0.85
+],
+"fotograf": "Joop van Bilsen, Anefo, Nationaal Archief"
+},
+"Roald Dahl": {
+"kilde": "https://proxy.handle.net/10648/ad1fe9b4-d0b4-102d-bcf8-003048976d84",
+"utsnitt": [
+0.05,
+0.05,
+0.5,
+0.85
+],
+"fotograf": "Hans van Dijk, Anefo, Nationaal Archief"
+},
+"Audrey Hepburn": {
+"kilde": "https://proxy.handle.net/10648/aafcd52a-d0b4-102d-bcf8-003048976d84",
+"utsnitt": [
+0.25,
+0.12,
+0.72,
+0.95
+],
+"fotograf": "ukjent fotograf, Anefo, Nationaal Archief"
+},
+"Grace Kelly": {
+"kilde": "https://proxy.handle.net/10648/abf58896-d0b4-102d-bcf8-003048976d84",
+"utsnitt": [
+0.3,
+0.05,
+0.72,
+0.95
+],
+"fotograf": "Hans Peters, Anefo, Nationaal Archief"
+},
+"Sean Connery": {
+"kilde": "https://proxy.handle.net/10648/ad7c6b12-d0b4-102d-bcf8-003048976d84",
+"fotograf": "Rob Bogaerts, Anefo, Nationaal Archief"
+},
+"Andy Warhol": {
+"kilde": "https://www.loc.gov/item/2020734073/",
+"utsnitt": [
+0.04,
+0.1,
+0.96,
+0.96
+],
+"fotograf": "Bernard Gotfryd, Library of Congress"
+},
+"Woodrow Wilson": {
+"kilde": "https://www.loc.gov/item/2016857913/",
+"utsnitt": [
+0.08,
+0.05,
+0.92,
+0.9
+],
+"fotograf": "Harris & Ewing, Library of Congress"
+},
+"Michelangelo": {},
+"Charles Darwin": {
+"kilde": "https://www.loc.gov/item/2004674431/",
+"utsnitt": [
+0.18,
+0.16,
+0.82,
+0.84
+],
+"fotograf": "Julia Margaret Cameron, Library of Congress"
+},
+"Nikola Tesla": {
+"kilde": "https://www.loc.gov/item/2014684845/",
+"utsnitt": [
+0.08,
+0.06,
+0.9,
+0.92
+],
+"fotograf": "Bain News Service, Library of Congress"
+},
+"Henry Ford": {
+"kilde": "https://www.loc.gov/item/94506959/",
+"utsnitt": [
+0.07,
+0.06,
+0.93,
+0.94
+],
+"fotograf": "Fred Hartsook, Library of Congress"
+},
+"Indira Gandhi": {
+"kilde": "https://www.loc.gov/item/2004666286/",
+"utsnitt": [
+0.15,
+0.12,
+0.88,
+0.9
+],
+"fotograf": "Warren K. Leffler, Library of Congress"
+},
+"Ernest Shackleton": {
+"kilde": "https://www.loc.gov/item/2014704471/",
+"utsnitt": [
+0.28,
+0.08,
+0.8,
+0.52
+],
+"fotograf": "Bain News Service, Library of Congress"
+},
+"Alfred Nobel": {
+"kilde": "https://www.loc.gov/item/2017669231/",
+"utsnitt": [
+0.3,
+0.08,
+0.9,
+0.55
+],
+"fotograf": "ukjent fotograf, Library of Congress"
+},
+"Louis Armstrong": {
+"kilde": "https://npg.si.edu/object/npg_NPG.94.43",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_94_43Armstrong-000002.jpg",
+"lisens": "CC0",
+"fotograf": "Harry Warnecke og Gus Schoenbaechler, National Portrait Gallery, Smithsonian",
+"utsnitt": [
+0.35,
+0,
+0.95,
+1
+]
+},
+"Oliver Hardy": {
+"kilde": "https://npg.si.edu/object/npg_NPG.94.47",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_94_47Laurel_Hardy-000001.jpg",
+"lisens": "CC0",
+"fotograf": "Harry Warnecke, National Portrait Gallery, Smithsonian",
+"utsnitt": [
+0.44,
+0.03,
+0.95,
+0.95
+]
+},
+"Harry Houdini": {
+"kilde": "https://npg.si.edu/object/npg_NPG.2000.15",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_2000_15Houdini-000001.jpg",
+"lisens": "CC0",
+"fotograf": "ukjent fotograf, National Portrait Gallery, Smithsonian"
+},
+"Dwight D. Eisenhower": {
+"kilde": "https://npg.si.edu/object/npg_NPG.2013.19",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_2013_19.jpg",
+"lisens": "CC0",
+"fotograf": "Robert F. Cranston, National Portrait Gallery, Smithsonian",
+"utsnitt": [
+0.15,
+0.12,
+0.85,
+0.82
+]
+},
+"Albert Einstein": {
+"kilde": "https://npg.si.edu/object/npg_S_NPG.84.288",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-S-NPG_84_288.jpg",
+"lisens": "CC0",
+"fotograf": "Harris & Ewing, National Portrait Gallery, Smithsonian",
+"utsnitt": [
+0.16,
+0.1,
+0.84,
+0.72
+]
+},
+"Frida Kahlo": {
+"kilde": "https://npg.si.edu/object/npg_NPG.2015.136",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-NPG_2015_136.jpg",
+"lisens": "CC0",
+"fotograf": "Magda Pach, National Portrait Gallery, Smithsonian"
+},
+"Thomas Jefferson": {
+"kilde": "https://npg.si.edu/object/npg_S_NPG.78.39",
+"direkte": "https://smithsonian-open-access.s3-us-west-2.amazonaws.com/media/npg/NPG-S-NPG_78_39.jpg",
+"lisens": "CC0",
+"fotograf": "Edward Orme etter Gilbert Stuart, National Portrait Gallery, Smithsonian",
+"utsnitt": [
+0.14,
+0.1,
+0.86,
+0.7
+]
+},
+"Grete Waitz": {
+"kilde": "https://www.flickr.com/photos/7830943@N03/5149601416/",
+"utsnitt": [
+0.1,
+0.12,
+0.55,
+0.6
+]
+},
+"Ronald Reagan": {
+"kilde": "https://www.loc.gov/item/96522678/",
+"utsnitt": [
+0.06,
+0.08,
+0.92,
+0.93
+],
+"fotograf": "Det hvite hus, Library of Congress"
+},
+"Bill Clinton": {
+"kilde": "https://www.loc.gov/item/93505822/",
+"utsnitt": [
+0.08,
+0.1,
+0.9,
+0.92
+],
+"fotograf": "Det hvite hus, Library of Congress"
+},
+"Gerald Ford": {
+"kilde": "https://www.loc.gov/item/96522670/",
+"utsnitt": [
+0.1,
+0.02,
+0.95,
+0.8
+],
+"fotograf": "Det hvite hus, Library of Congress"
+},
+"Mark Twain": {
+"kilde": "https://www.loc.gov/item/2014645013/",
+"utsnitt": [
+0.05,
+0.1,
+0.85,
+0.95
+],
+"fotograf": "A.F. Bradley, Library of Congress"
+},
+"Roger Moore": {
+"kilde": "https://www.flickr.com/photos/63465486@N07/15204144976/"
+},
+"Mata Hari": {
+"kilde": "https://www.loc.gov/item/2014705666/",
+"fotograf": "Bain News Service, Library of Congress",
+"utsnitt": [
+0.08,
+0.12,
+0.9,
+0.9
+]
+},
+"Dronning Margrethe 2.": {},
+"Leonardo da Vinci": {
+"kilde": "https://www.loc.gov/item/94509797/",
+"utsnitt": [
+0.13,
+0.06,
+0.88,
+0.8
+],
+"fotograf": "Cosimo Colombini, Library of Congress"
+},
+"Trygve Bratteli": {},
+"Odvar Nordli": {
+"kilde": "https://proxy.handle.net/10648/ac8d40d2-d0b4-102d-bcf8-003048976d84",
+"utsnitt": [
+0.3,
+0.15,
+0.68,
+0.95
+],
+"fotograf": "Bert Verhoeff, Anefo, Nationaal Archief"
+},
+"Gro Harlem Brundtland": {},
+"Kåre Willoch": {
+"kilde": "https://www.flickr.com/photos/zero_org/8202251553/",
+"utsnitt": [
+0.1,
+0.02,
+0.62,
+0.85
+]
+},
+"Haakon 8.": {
+"kilde": "https://www.flickr.com/photos/samediggi/54856784655/",
+"utsnitt": [
+0.1,
+0.15,
+0.5,
+0.95
+]
+},
+"Charles 3.": {},
+"Tutankhamon": {
+"kilde": "https://www.flickr.com/photos/fischerfotos/23785641449/",
+"utsnitt": [
+0.22,
+0,
+0.78,
+1
+]
+},
+"Bill Gates": {
+"kilde": "https://www.flickr.com/photos/foreignoffice/53376969086/",
+"utsnitt": [
+0.5,
+0.2,
+0.72,
+0.72
+]
+},
+"Martin Ødegaard": {
+"kilde": "https://www.flickr.com/photos/mdgovpics/52222894833/",
+"utsnitt": [
+0.18,
+0.08,
+0.5,
+0.6
+]
+},
+"Bjørn Dæhlie": {
+"kilde": "https://www.flickr.com/photos/nhd-info/5485128079/",
+"utsnitt": [
+0.38,
+0.08,
+0.68,
+0.62
+]
+}
+}

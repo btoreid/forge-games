@@ -2,7 +2,7 @@
 const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();const U='http://localhost:8123/';
 const mk=async(w,h,o={})=>{const c=await b.newContext({viewport:{width:w,height:h},hasTouch:true,isMobile:true,...o});const p=await c.newPage();p.on('pageerror',e=>console.log('ERR',e.message));p.on('console',m=>m.type()==='error'&&console.log('CON',m.text()));return p};
 await Promise.all([
-(async()=>{for(const [mode,W,H] of [['each',412,860],['end',360,640]]){const p=await mk(W,H);await p.goto(U);await p.locator('[data-go=hundre]').scrollIntoViewIfNeeded();await p.waitForTimeout(400);await p.screenshot({path:process.cwd()+`/${mode}0.png`});await p.tap('[data-go=hundre] h2');await p.waitForTimeout(700);
+(async()=>{for(const [mode,W,H] of [['each',412,860],['end',360,640]]){const p=await mk(W,H);await p.goto(U+'#kat-alle');await p.locator('[data-go=hundre]').scrollIntoViewIfNeeded();await p.waitForTimeout(400);await p.screenshot({path:process.cwd()+`/${mode}0.png`});await p.tap('[data-go=hundre] h2');await p.waitForTimeout(700);
 const t=s=>p.tap('#nh '+s),w=()=>p.waitForTimeout(500);
 for(const n of['Anna','Per','Kari','Ola']){await p.fill('#nhName',n);await t('#nhAdd button')}
 await t('[data-a="n:5"]');await t(`[data-a="mode:${mode}"]`);await p.screenshot({path:process.cwd()+`/${mode}1.png`});await w();await t('.go');await w();

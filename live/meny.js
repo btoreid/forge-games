@@ -6,7 +6,26 @@ const MENY = (() => {
   const navn = (t, s) => `<span>${esc(t)}${s ? `<small>${esc(s)}</small>` : ''}</span>`;
   const valg = (k, v, l, on) => `<button type="button" aria-pressed="${!!on}" data-o="${esc(k + ':' + v)}">${esc(l)}</button>`;
   const fold = (id, t, verdi, html) => `<details data-fold="${id}"${apne.has(id) ? ' open' : ''}><summary class="mrad"><span>${esc(t)}</span><b>${esc(verdi)}</b></summary>${html}</details>`;
+  const knapp = (t, ikon, a, c = '') => `<button type="button" class="hkn${c ? ' ' + c : ''}" data-ik="${ikon}" ${a}><span>${esc(t)}</span></button>`;
   return {
+    /* Handlinger: noe som skjer med en gang. Store knapper med ikon, øverst i menyen eller i bunnlinja, aldri nederst i det som ruller.
+       ikon = et av navnene under data-ik i meny.css, a = attributtet som sier hva knappen gjør. Tomme elementer i lista hoppes over */
+    knapp, handlinger: l => `<div class="hdl" role="group" aria-label="Handlinger">${l.filter(Boolean).join('')}</div>`,
+    /* Bunnlinja i menyen på mobilen: Avslutt og den gule knappen side om side */
+    bunn: (t, a) => `<div class="nede bunn">${knapp('Avslutt', 'ut', 'data-k="slutt" aria-label="Avslutt spillet"', 'av')}<button type="button" class="go" ${a}>${t}</button></div>`,
+    /* Reglene og innstillingene som gjelder, der ingen kan trykke: en liste med navn til venstre og verdi til høyre, aldri bokser. l = [[navn, verdi], …] */
+    regler: l => `<dl class="rgl${l.length > 4 ? ' mange' : ''}">${l.map(([t, v]) => `<div><dt>${esc(t)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>`,
+    /* Spillerne i innstillingene på TV-en: én rad per navn, med det man kan gjøre til høyre. l = [{ u, n, farge, mer }], mer = egne knapper for spillet. Tekstene må stå i html-trygg form i mer */
+    spillere: (l, sjef) => l.length ? `<h3>Spillere</h3>${l.map(p => `<div class="mrad sp1"><i class="dot" style="background:${p.farge}"></i><span>${esc(p.n)}</span>${p.mer || ''}${l.length > 1 ? `<button type="button" data-gi="${esc(p.u)}" aria-pressed="${p.u === sjef}" aria-label="${p.u === sjef ? esc(p.n) + ' styrer fra mobilen' : 'La ' + esc(p.n) + ' styre'}">${p.u === sjef ? 'Styrer' : 'La styre'}</button>` : ''}<button type="button" data-kast="${esc(p.u)}" aria-label="Ta ut ${esc(p.n)}">Ta ut</button></div>`).join('')}` : '',
+    forlatKnapp: knapp('Forlat spillet', 'ut', 'data-x="ut"', 'av bred'),
+    /* TV-en: knappene under «Pause», og de to øverst i innstillingene. Trykkene går til samme sted som knappene øverst */
+    pause(l) { const p = document.getElementById('pau'), h = `<span>Pause</span>${MENY.handlinger(l)}`; if (p.dataset.h !== h) { p.innerHTML = h; p.dataset.h = h } p.onclick = e => { if (e.target.closest('button')) document.getElementById('kn').onclick(e) } },
+    avsluttKnapp: knapp('Avslutt spillet', 'ut', 'data-slutt', 'av'),
+    full: () => `<button type="button" data-k="full" data-ik="full" aria-label="${document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm'}" title="${document.fullscreenElement ? 'Avslutt fullskjerm' : 'Fullskjerm'}"></button>`,
+    /* Spørsmålet før et spill avsluttes, likt overalt. igang = () => om spillet fortsatt går */
+    avslutt: (igang, gjor) => MENY.sikker({ t: 'Avslutte spillet?', p: () => 'Stillingen så langt blir resultatet.', ja: 'Avslutt', nei: 'Spill videre', gjelder: igang, gjor }),
+    avsluttTv: () => MENY.avslutt(() => !['lobby', 'end'].includes(G.ph), () => { document.getElementById('inn').close(); kommando('slutt') }),
+    forlat: (igang, gjor) => MENY.sikker({ t: 'Forlate spillet?', p: () => 'De andre spiller videre. Du kan bli med igjen med samme kode.', ja: 'Forlat', nei: 'Bli', gjelder: igang, gjor }),
     /* Ett av noen få valg. l = [[verdi, tekst], …] eller bare verdier */
     seg: (t, k, l, naa) => `<div class="mrad">${navn(t)}<div class="seg" role="group" aria-label="${esc(t)}">${l.map(x => Array.isArray(x) ? x : [x, x]).map(([v, n]) => valg(k, v, n, v === naa)).join('')}</div></div>`,
     /* Av eller på. a = attributtet som sier hva knappen gjør */
@@ -34,4 +53,20 @@ const MENY = (() => {
     ferdig: '<div class="ferdig"><button type="button" class="pri" data-lukk>Ferdig</button></div>',
     lyd: (t, on) => MENY.bryter(t, '', on, `data-k="lyd" data-v="${on ? 0 : 1}"`),
   };
+})();
+/* Hodet øverst på alle sidene i live/: ambolten fra logoen, «FORGE» tykk og spillnavnet tynt. Utseendet er .fhode i meny.css.
+   Sidene skriver bare <h1>ForgeQuiz</h1> eller <b>ForgeQuiz</b> i <header>; versjonsknappen (#vn) fra nytt.js får stå. */
+(() => {
+  const AMBOLT = '<svg viewBox="0 -23.1 361.8 255.1" aria-hidden="true"><path fill-rule="evenodd" d="M0 21.8H111.6V101.1H53.5L0 47.1ZM246.7 0V17.5L277.4 48.7 247.6 78.5 216.3 47.8H196.1L164.4 79V99.2L195.7 130.4 206 130.9 206.2 141.5 237.5 172.3H257.7L275.1 154.3 307.3 187.6H330.3V232H246.9L213.6 198H184.2L152 232H68.3V187.6H91.4L133.8 143.3V113.9L122.8 102.2V13.8L136.4 0ZM282.7-23.1H294.7L319.8 2.1V14L294.7 39.1H282.7L257.6 14V2.1ZM324.8 17.5H336.7L361.8 42.6V54.6L336.7 79.7H324.8L299.6 54.6V42.6ZM282.7 58.4H294.7L319.8 83.5V95.4L294.7 120.6H282.7L257.6 95.4V83.5ZM200 58.3H212L237.1 83.4V95.4L212 120.5H200L174.9 95.4V83.4ZM241.4 99.7H253.3L278.5 124.8V136.7L253.3 161.9H241.4L216.3 136.7V124.8Z"/></svg>';
+  /* Det som står i hodet for et navn som starter på Forge. Brukes også på live/deler.html */
+  MENY.hodet = t => `${AMBOLT}<em>Forge<i>${esc(t.slice(5))}</i></em>`;
+  const hode = () => {
+    const n = document.querySelector('header>h1,header>b'); if (!n || n.querySelector(':scope>svg,img')) return;
+    const vn = n.querySelector('#vn'), t = [...n.childNodes].filter(x => x !== vn).map(x => x.textContent).join('').trim(); if (!/^Forge./.test(t)) return;
+    [...n.childNodes].forEach(x => x !== vn && x.remove()); n.classList.add('fhode'); n.setAttribute('aria-label', t);
+    n.insertAdjacentHTML('afterbegin', MENY.hodet(t));
+  };
+  hode(); document.addEventListener('DOMContentLoaded', hode);
+  /* Noen sider skriver navnet på nytt (ForgeQuiz blir ForgeJunior). Da tegnes hodet igjen */
+  const n = document.querySelector('header>h1,header>b'); if (n) new MutationObserver(hode).observe(n, { childList: true });
 })();

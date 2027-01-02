@@ -36,10 +36,12 @@ if not sw_only:
 
     # Head + service worker registration
     html = html.replace('</head>', '''<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" type="image/png" href="icons/favicon-64.png">
-<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icons/forge-games-64.png">
+<link rel="apple-touch-icon" href="icons/forge-games-apple-180.png">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Forge Games">
+<meta name="application-name" content="Forge Games">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 </head>''', 1)
     html = html.replace('</body>', '''<script>
@@ -49,6 +51,12 @@ if ('serviceWorker' in navigator) addEventListener('load', () => navigator.servi
     leftover = re.findall(r'(?:src|href)="(https?://[^"]+)"', html)
     assert not leftover, f'external resources would break offline: {leftover}'
     (root / 'index.html').write_text(html, encoding='utf-8')
+
+# Handlingsknappene er de samme i alle spill. Kilden er live/meny.css, og enspillerspillene får en kopi, for de skal virke uten nett
+FELLES = re.compile(r'/\* FELLES START.*?/\* FELLES SLUTT \*/', re.S)
+felles = FELLES.search((root / 'live/meny.css').read_text(encoding='utf-8'))[0].split('\n', 2)[2]
+assert len(FELLES.findall(html)) == 1, 'index.html mangler merkene FELLES START og FELLES SLUTT'
+html = FELLES.sub(lambda m: '/* FELLES START: kopi fra live/meny.css, laget av tools/pwa.py. Endre den der. */\n' + felles, html)
 
 # Versjonsnummer under hvert spill
 import spillversjon
@@ -78,7 +86,7 @@ for p in sorted((root / 'live').iterdir()):
 files = ['./', 'index.html', 'fonts.css', 'manifest.webmanifest'] + \
         sorted(str(p.relative_to(root)) for d in ('icons', 'fonts') for p in (root / d).iterdir())
 # Solospillene i live/ skal virke uten nett. Resten av live/ trenger nett uansett.
-SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'versjon.js', 'oppdater.js', 'felles.js', 'nytt.js', 'meny.js', 'meny.css', 'logg.js', 'bytt.js', 'brukt.js', 'smie.js', 'lyd.js', 'laater.js', 'quizbank.js', 'flagg.js', 'quizbilder.js', 'quizvalg.js', 'quizfelles.js', 'junior.html', 'juniorbank.js', 'juniorvalg.js', 'junior.webp',
+SOLO = ['live/' + f for f in ('quiz-solo.html', 'config.js', 'versjon.js', 'oppdater.js', 'felles.js', 'nytt.js', 'feedback.js', 'meny.js', 'meny.css', 'logg.js', 'bytt.js', 'brukt.js', 'smie.js', 'lyd.js', 'laater.js', 'quizbank.js', 'flagg.js', 'quizbilder.js', 'quizvalg.js', 'quizfelles.js', 'junior.html', 'juniorbank.js', 'juniorvalg.js', 'junior.webp',
                               'rumble-tv.html', 'rumble.js', 'rumble3d.js', 'rumble-alene.js', 'rumble-lyd.js', 'qr.js')]
 files += SOLO
 h = hashlib.sha256(html.encode())
