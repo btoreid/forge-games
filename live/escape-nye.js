@@ -57,7 +57,7 @@ const ESCNYE = (G, { mel, tal, en, stokk, prov, TEGN, KRY, rnd, sperret, laas, b
   /* ---- Koøyet: dyrene svømmer forbi, og hver har sitt å telle ---- */
   const ART = [['fisk', 'fisker'], ['blekksprut', 'blekkspruter'], ['manet', 'maneter']], DYRF = [['røde', '#ff5a4a'], ['blå', '#4aa3ff'], ['gule', '#ffc93c'], ['grønne', '#4fdc84']];
   G.akvariet = {
-    navn: 'Koøyet', oppdrag: () => 'Tell dyrene utenfor koøyet. Spørsmålet står på én mobil, og svaret stilles inn på en annen.', kort: s => `${s.v.filter(v => v >= 0).length} av ${s.v.length} svar`, ART, DYRF,
+    navn: 'Koøyet', oppdrag: () => 'Tell dyrene utenfor, så skipet finner dere. Spørsmålet står på én mobil, og svaret stilles inn på en annen.', kort: s => `${s.v.filter(v => v >= 0).length} av ${s.v.length} svar`, ART, DYRF,
     lag({ n, niva }) {
       const k = mel(4, 10, n), N = [13, 16, 19][niva]; return prov(500, () => {
         const d = Array.from({ length: N }, () => [tal(0, 2), tal(0, 3), rnd() < .4 ? 1 : 0]), Q = [];
@@ -78,7 +78,7 @@ const ESCNYE = (G, { mel, tal, en, stokk, prov, TEGN, KRY, rnd, sperret, laas, b
     const sett = {}, L = []; for (const q of stokk(Q)) { const k = q[0].match(/rute \d+/) ? id[+q[0].match(/\d+/)[0] - 1] : id.find(t => q[0].includes(smaa(t))), g = q[3] === 'f' ? 'f' : 'p'; if (sett[k + g] || L.length >= s.k) continue; sett[k + g] = 1; L.push(q) } s.q = L.map(([t, o, f, a]) => ({ t, o, f, a })); s.v = L.map(() => -1); s.fase = 'lys'; s.t = s.T;
   }
   G.tunnel = {
-    navn: 'Tunnelen', oppdrag: s => s.fase === 'lys' ? 'Husk alt dere ser. Snart går toget inn i tunnelen, og da kommer spørsmålene.' : 'Svar på spørsmålene fra hukommelsen. Spør de andre hvis du er usikker.', kort: s => `Tunnel ${s.r + 1} av ${s.R}`,
+    navn: 'Tunnelen', oppdrag: s => s.fase === 'lys' ? 'Bildene er koden til neste vogn. Husk alle, for i tunnelen blir det mørkt.' : 'Svar på spørsmålene fra hukommelsen. Spør de andre hvis du er usikker.', kort: s => `Tunnel ${s.r + 1} av ${s.R}`,
     lag({ n, niva }) { const s = { niva, r: 0, R: 2 + (niva > 1 ? 1 : 0), m: mel(6, 9, 5 + niva + (n > 5 ? 2 : 0)), k: mel(5, 10, n), T: [11, 9, 7][niva] }; tunnelrunde(s); return s },
     hender: s => s.q.length + 2, spor: () => 0, tlf: s => ({ l: laas(s), r: s.rk, fase: s.fase, s: Math.ceil(s.t), hd: [...s.q.map((q, i) => s.fase === 'lys' ? {} : { t: q.t, o: q.o, a: q.a, v: s.v[i] }), { spak: 1, klar: s.fase !== 'lys' && s.v.every(v => v >= 0) ? 1 : 0 }, { igjen: 1 }] }),
     gjor(s, i, v, hen) {

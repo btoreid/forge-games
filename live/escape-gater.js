@@ -114,7 +114,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd, fyll }) =>
   }
   const SKRITT = n => `${n} ${n === 1 ? 'rute' : 'ruter'}`;
   G.skatt = {
-    navn: 'Skattekartet', oppdrag: s => `Følg veien steg for steg, og grav der den slutter. ${s.R} skatter ligger gjemt.`, kort: s => `${s.tr.length} av ${s.R} skatter funnet`, STEDER,
+    navn: 'Skattekartet', oppdrag: s => `Følg veien steg for steg, og merk av der den slutter. ${s.R} skatter ligger gjemt.`, kort: s => `${s.tr.length} av ${s.R} skatter funnet`, STEDER,
     lag({ n, niva }) {
       const w = 11, h = 6, opptatt = new Set(), st = []; for (const id of [...Object.keys(STEDER), 'krabbe', 'krabbe', ...(rnd() < .6 ? ['krabbe'] : []), ...(rnd() < .4 ? ['krabbe'] : [])]) { let c; do c = [tal(0, w - 1), tal(0, h - 1)]; while (opptatt.has(String(c)) || st.some(q => Math.abs(q.x - c[0]) + Math.abs(q.y - c[1]) < 2)); opptatt.add(String(c)); st.push({ id, x: c[0], y: c[1] }) }
       const s = { niva, n, w, h, st, x: 5, y: 3, tr: [], hull: [], R: (niva > 1 ? 4 : 3) - (n > 6 ? 1 : 0) }; skattrunde(s); return s;
@@ -125,7 +125,7 @@ const ESCMER = (G, { mel, tal, en, stokk, prov, HOLD, TEGN, KRY, rnd, fyll }) =>
       if (s.x === s.mal.x && s.y === s.mal.y) { s.tr.push({ x: s.x, y: s.y }); hen.push({ e: 'nokkel' }); if (s.tr.length >= s.R) vunnet(s, hen); else s.vent = 1.6 } else { if (!s.hull.some(q => q.x === s.x && q.y === s.y)) s.hull.push({ x: s.x, y: s.y }); bom(s, hen) } return true;
     },
     tikk(s, c, hen) { sperret(s, c.dt); if (s.vent) { s.vent -= c.dt; if (s.vent <= 0) { s.vent = 0; skattrunde(s); hen.push({ e: 'delvis' }, { e: 'nytt' }) } } },
-    tips: () => 'Les stegene i rekkefølge, og flytt spaden etter hvert. Nord er opp på kartet. Grav først når dere har gått alle stegene.',
+    tips: () => 'Les stegene i rekkefølge, og flytt spaden etter hvert. Nord er opp på kartet. Merk av først når dere har gått alle stegene.',
     hint(s) { return `Skatten ligger i rute ${'ABCDEFGHIJK'[s.mal.x]}${s.mal.y + 1}.` },
   };
 
