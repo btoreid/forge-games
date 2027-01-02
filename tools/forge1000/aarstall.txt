@@ -1,0 +1,91 @@
+# Årstall med fire siffer. @kategori|gruppe. Linjer: spørsmål|år|forklaring|nivå|person (bildet og «kjent for» hentes fra ../forge100)
+# Bare hendelser med ett riktig år, og hvert år er slått opp 02.01.2027: Wikipedia (Timeline of the 19th, 20th og 21st century, List of Nobel laureates, 1628 in Sweden),
+# snl.no (Oversikt over Norges historie), datolista til Life in the UK-prøven og kildene i ../quiz/kontrollert.txt.
+@Årstall|aarnorge
+I hvilket år falt Olav den hellige i slaget på Stiklestad?|1030|Spelet om Heilag Olav spilles der hver sommer.|1
+I hvilket år kom svartedauden til Norge?|1349|Pesten tok livet av rundt halvparten av dem som bodde her.|1
+I hvilket år ble Kalmarunionen mellom Norge, Danmark og Sverige opprettet?|1397|Unionen er oppkalt etter den svenske byen Kalmar.|2
+I hvilket år fikk Norge sitt første trykkeri?|1643|Det lå i Christiania. Før det ble norske bøker trykt i utlandet.|3
+I hvilket år ble eneveldet innført i Danmark-Norge?|1660|Kongen het Frederik 3. Eneveldet varte i Norge til 1814.|3
+I hvilket år fikk Norge sitt første universitet?|1811|Det ble opprettet av Frederik 6. og er i dag Universitetet i Oslo.|2
+I hvilket år fikk Norge sin egen grunnlov?|1814|Den ble underskrevet på Eidsvoll 17. mai.|1
+I hvilket år ble Norges Bank opprettet?|1816|Hovedsetet lå i Trondheim til 1897.|3
+I hvilket år åpnet Norges første jernbane?|1854|Den gikk mellom Christiania og Eidsvoll.|2
+I hvilket år gikk Fridtjof Nansen på ski over Grønland?|1888|Han og fem andre var de første som krysset innlandsisen.|2|Fridtjof Nansen
+I hvilket år brant Ålesund?|1904|Byen ble bygd opp igjen i jugendstil.|2
+I hvilket år gikk Norge ut av unionen med Sverige?|1905|Stortinget erklærte unionen oppløst 7. juni.|1
+I hvilket år fikk alle norske kvinner stemmerett?|1913|Norge var det første selvstendige landet i Europa der alle kvinner fikk stemme.|1
+I hvilket år fløy Tryggve Gran alene over Nordsjøen?|1914|Han fløy fra Skottland til Jæren, få dager før første verdenskrig.|3
+I hvilket år var det vinter-OL i Oslo?|1952|Hjalmar Andersen vant tre gull på skøyter.|2
+I hvilket år veltet plattformen Alexander L. Kielland?|1980|123 mennesker omkom i Nordsjøen.|2
+I hvilket år brakk Oddvar Brå staven i ski-VM i Oslo?|1982|Norge og Sovjetunionen delte gullet på stafetten.|1
+I hvilket år ble Harald 5. konge av Norge?|1991|Han tok over etter faren, Olav 5.|1|kong Harald
+I hvilket år var det vinter-OL på Lillehammer?|1994|Norge tok ti gull.|1
+I hvilket år ble Haakon 8. konge av Norge?|2026|Han tok over etter faren, Harald 5.|1|Haakon 8.
+@Årstall|aarverden
+I hvilket år sto slaget ved Hastings?|1066|Vilhelm Erobreren vant og ble konge av England.|1
+I hvilket år gikk kong Johan av England med på Magna Carta?|1215|Dokumentet slo fast at også kongen må følge loven.|3
+I hvilket år ble Jeanne d'Arc brent på bålet?|1431|Hun var rundt 19 år.|3|Jeanne d'Arc
+I hvilket år kom Christofer Columbus til Amerika?|1492|Han trodde han var kommet til Asia.|1
+I hvilket år la Martin Luther fram de 95 tesene sine?|1517|Tesene regnes som starten på reformasjonen.|2
+I hvilket år ble den spanske armada slått av England?|1588|Mange av skipene forliste i storm på vei hjem.|3
+I hvilket år veltet regalskipet «Vasa» i Stockholm?|1628|Skipet sank på jomfruturen og står nå på Vasamuseet.|2
+I hvilket år ble London rammet av den store bybrannen?|1666|Brannen startet i et bakeri i Pudding Lane.|2
+I hvilket år gikk England og Skottland sammen til kongeriket Storbritannia?|1707|De hadde hatt samme konge siden 1603.|3
+I hvilket år erklærte de amerikanske koloniene seg selvstendige?|1776|Derfor feirer USA nasjonaldag 4. juli.|1
+I hvilket år kronet Napoleon seg til keiser?|1804|Det skjedde i Notre-Dame i Paris.|2|Napoleon Bonaparte
+I hvilket år sto slaget ved Trafalgar?|1805|Admiral Nelson vant, men ble skutt under slaget.|3
+I hvilket år tapte Napoleon slaget ved Waterloo?|1815|Etterpå ble han sendt til øya St. Helena.|1
+I hvilket år ble Victoria dronning av Storbritannia?|1837|Hun var 18 år og satt på tronen til 1901.|2|Dronning Victoria
+I hvilket år ga Charles Darwin ut «Artenes opprinnelse»?|1859|Første opplag ble utsolgt på kort tid.|2|Charles Darwin
+I hvilket år kjøpte USA Alaska av Russland?|1867|Prisen var 7,2 millioner dollar.|2
+I hvilket år åpnet Suezkanalen?|1869|Den korter inn sjøveien mellom Europa og Asia, så skipene slipper å gå rundt Afrika.|3
+I hvilket år kom den første T-Forden?|1908|Over 15 millioner biler ble bygd av modellen.|2|Henry Ford
+I hvilket år kom Roald Amundsen fram til Sørpolen?|1911|Han var der en drøy måned før Robert Falcon Scott.|1|Roald Amundsen
+I hvilket år sank Titanic?|1912|Skipet traff et isfjell på jomfruturen.|1
+I hvilket år startet første verdenskrig?|1914|Krigen varte til 1918.|1
+I hvilket år ble graven til Tutankhamon funnet?|1922|Howard Carter fant den i Kongenes dal.|2
+I hvilket år fløy Charles Lindbergh alene over Atlanterhavet?|1927|Turen fra New York til Paris tok over 33 timer.|2
+I hvilket år oppdaget Alexander Fleming penicillinet?|1928|Han så at mugg i en skål hadde drept bakteriene rundt.|2|Alexander Fleming
+I hvilket år var det store børskrakket på Wall Street?|1929|Det ble starten på den store depresjonen.|1
+I hvilket år ble Adolf Hitler rikskansler i Tyskland?|1933|Året etter ble han også statsoverhode.|1|Adolf Hitler
+I hvilket år brant luftskipet «Hindenburg»?|1937|Det skulle lande i Lakehurst i USA etter turen fra Tyskland.|2
+I hvilket år startet andre verdenskrig i Europa?|1939|Tyskland angrep Polen 1. september.|1
+I hvilket år ble Winston Churchill statsminister for første gang?|1940|Han tok over 10. mai, samme dag som Tyskland angrep Nederland, Belgia og Frankrike.|2|Winston Churchill
+I hvilket år var D-dagen i Normandie?|1944|De allierte gikk i land 6. juni.|1
+I hvilket år ble FN opprettet?|1945|Trygve Lie fra Norge ble den første generalsekretæren.|1
+I hvilket år ble India selvstendig fra Storbritannia?|1947|Samtidig ble Pakistan et eget land.|2
+I hvilket år ble NATO stiftet?|1949|Norge var med fra starten, sammen med elleve andre land.|1
+I hvilket år ble Elizabeth 2. dronning av Storbritannia?|1952|Hun satt på tronen i over 70 år.|1|Dronning Elizabeth 2.
+I hvilket år nådde de første menneskene toppen av Mount Everest?|1953|Det var Edmund Hillary og Tenzing Norgay.|2|Edmund Hillary
+I hvilket år slo Sovjetunionen ned oppstanden i Ungarn?|1956|Rundt 200 000 flyktet fra landet.|3
+I hvilket år ble satellitten Sputnik 1 skutt opp?|1957|Det var den første satellitten i bane rundt jorda.|2
+I hvilket år ble Jurij Gagarin det første mennesket i verdensrommet?|1961|Han brukte 108 minutter på turen.|2
+I hvilket år begynte byggingen av Berlinmuren?|1961|Det startet natt til 13. august.|1
+I hvilket år ble det første hjertet transplantert fra menneske til menneske?|1967|Christiaan Barnard opererte i Cape Town i Sør-Afrika.|2
+I hvilket år gikk mennesker på månen for første gang?|1969|Neil Armstrong gikk ut først, så fulgte Buzz Aldrin.|1|Neil Armstrong
+I hvilket år ble Margaret Thatcher statsminister i Storbritannia?|1979|Hun var landets første kvinnelige statsminister.|1|Margaret Thatcher
+I hvilket år var atomulykken i Tsjernobyl?|1986|Kraftverket ligger i Ukraina, som den gang var en del av Sovjetunionen.|1
+I hvilket år falt Berlinmuren?|1989|Grensen ble åpnet om kvelden 9. november.|1
+I hvilket år vant Danmark fotball-EM for menn?|1992|Laget kom med i siste liten fordi Jugoslavia ble utestengt.|2
+I hvilket år var terrorangrepet mot World Trade Center i New York?|2001|Det skjedde 11. september.|1
+I hvilket år ble Angela Merkel forbundskansler i Tyskland?|2005|Hun satt i 16 år.|2|Angela Merkel
+I hvilket år kom den første iPhone i salg?|2007|Steve Jobs viste den fram i januar, og salget startet i juni.|1
+I hvilket år ble Barack Obama innsatt som president i USA?|2009|Han vant valget i november året før.|2|Barack Obama
+I hvilket år stengte askeskyen fra Eyjafjallajökull luftrommet over Europa?|2010|Vulkanen ligger sør på Island.|1
+I hvilket år ble pave Frans valgt til pave?|2013|Forgjengeren, Benedikt 16., hadde gått av.|2|Pave Frans
+I hvilket år stemte britene for å forlate EU?|2016|52 prosent stemte for.|1
+I hvilket år brant katedralen Notre-Dame i Paris?|2019|Spiret falt ned under brannen. Kirken åpnet igjen i 2024.|1
+@Kjente personer|nobel
+I hvilket år fikk Bjørnstjerne Bjørnson Nobelprisen i litteratur?|1903|Han var den første nordmannen som fikk en nobelpris.|3|Bjørnstjerne Bjørnson
+I hvilket år fikk Theodore Roosevelt Nobels fredspris?|1906|Han fikk den for å ha meklet mellom Russland og Japan.|3|Theodore Roosevelt
+I hvilket år fikk Knut Hamsun Nobelprisen i litteratur?|1920|Han fikk den for «Markens grøde».|3|Knut Hamsun
+I hvilket år fikk Fridtjof Nansen Nobels fredspris?|1922|Han fikk den for arbeidet med flyktninger etter første verdenskrig.|2|Fridtjof Nansen
+I hvilket år fikk Sigrid Undset Nobelprisen i litteratur?|1928|Hun fikk den særlig for skildringene av livet i middelalderen.|2|Sigrid Undset
+I hvilket år fikk Winston Churchill Nobelprisen i litteratur?|1953|Han skrev blant annet et stort verk om andre verdenskrig.|3|Winston Churchill
+I hvilket år fikk Ernest Hemingway Nobelprisen i litteratur?|1954|«Den gamle mannen og havet» kom to år før.|3|Ernest Hemingway
+I hvilket år fikk Martin Luther King Nobels fredspris?|1964|Han var 35 år og tok imot prisen i Oslo.|2|Martin Luther King
+I hvilket år fikk Mor Teresa Nobels fredspris?|1979|Hun ba om at festmiddagen ble avlyst og pengene gitt til de fattige.|2|Mor Teresa
+I hvilket år fikk Mikhail Gorbatsjov Nobels fredspris?|1990|Han ledet Sovjetunionen, som ble oppløst året etter.|2|Mikhail Gorbatsjov
+I hvilket år fikk Nelson Mandela Nobels fredspris?|1993|Han delte prisen med F.W. de Klerk. Året etter ble han president.|2|Nelson Mandela
+I hvilket år fikk Malala Nobels fredspris?|2014|Hun var 17 år og er den yngste som har fått en nobelpris.|1|Malala
