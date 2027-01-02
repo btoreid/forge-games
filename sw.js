@@ -1,5 +1,5 @@
 // Forgeduko service worker: offline cache. VERSION is set by tools/pwa.py.
-const VERSION = 'dd129e69fb';
+const VERSION = '54eb59a690';
 const CACHE = 'forgeduko-' + VERSION;
 const FILES = [
   './',
@@ -16,6 +16,8 @@ const FILES = [
   'icons/forge-games-512.png',
   'icons/forge-games-64.png',
   'icons/forge-games-apple-180.png',
+  'icons/forge-games-logo-lys.svg',
+  'icons/forge-games-logo.svg',
   'icons/forge-games-maskable-192.png',
   'icons/forge-games-maskable-512.png',
   'icons/forge-games.svg',
