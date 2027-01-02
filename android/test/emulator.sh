@@ -17,5 +17,10 @@ start 20; prov lokal http://localhost:8123/ hub
 kill $S; adb reverse --remove-all; start 10; prov uten-nett http://localhost:8123/ hub
 adb install -r /tmp/ekte.apk || exit 1; flagg https://games.forgeas.no
 start 20; prov ekte https://games.forgeas.no/ laast
+# QR-koden på TV-en: appen åpner lenken, både når den er åpen fra før og når den ikke er det
+L=https://games.forgeas.no/live/stue.html#; lenke() { adb shell am start -W -a android.intent.action.VIEW -c android.intent.category.BROWSABLE -d "'$L$1'" $P; sleep $2; }
+lenke ABCD 8; prov lenke-aapen ${L}ABCD lenke
+adb shell am force-stop com.android.chrome; adb shell am force-stop $P; lenke EFGH 15; prov lenke-lukket ${L}EFGH lenke
+adb shell dumpsys package $P | grep -A6 'Domain verification'
 adb logcat -d | grep -i 'twa\|trusted\|OriginVerif\|asset' | tail -25; adb logcat -d -s TWALauncherActivity TwaLauncher AndroidRuntime | tail -40
 exit $F

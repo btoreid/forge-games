@@ -136,7 +136,7 @@ const lysAv = u => { const a = P[u]?.a; return a && a.k === nk() && GA().pek ? {
 
 /* ---- Skjermen ---- */
 const boks = p => `<i class="bo" style="background:${farge(p)}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`, STJ = p => `<svg viewBox="0 0 64 64" class="${p ? 'p' : ''}" aria-hidden="true"><path d="${ESC.TEGN.stjerne[1]}"/></svg>`;
-const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/CrKey/.test(navigator.userAgent), LENKE = () => Bytt.lenke(G.code), KORT = () => new URL('./', location.href).href.replace(/^https?:\/\//, '');
+const PC = matchMedia('(any-hover:hover) and (any-pointer:fine)').matches && !/CrKey/.test(navigator.userAgent), LENKE = () => Bytt.lenke(G.code), KORT = () => Bytt.rot.replace(/^https?:\/\//, '');
 function knapper() {
   if (!PC) return; const k = $('#kn'), f = G.ph, b = (t, d, c = '') => `<button type="button" data-k="${d}" class="${c}">${t}</button>`, fok = document.activeElement?.dataset?.k; k.hidden = false;
   if (G.pause) MENY.pause([MENY.knapp('Fortsett', 'spill', 'data-k="pause"', 'pri'), G.t !== 'dor' && MENY.knapp('Hopp over', 'hopp', 'data-k="hopp"'), Bytt.tvHandling, MENY.knapp('Avslutt', 'ut', 'data-k="slutt"', 'av')]);
