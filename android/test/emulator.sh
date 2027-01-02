@@ -8,8 +8,8 @@ echo '_ --disable-fre --no-default-browser-check --no-first-run --disable-digita
 adb push /tmp/flagg /data/local/tmp/chrome-command-line; adb shell chmod 644 /data/local/tmp/chrome-command-line; adb shell am set-debug-app --persistent com.android.chrome
 adb shell dumpsys package com.android.chrome | grep -m1 versionName
 adb forward tcp:9222 localabstract:chrome_devtools_remote
-start() { adb shell am force-stop com.android.chrome; adb shell am force-stop $P; adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 > /dev/null; sleep $1; }
-prov() { node android/test/sjekk.js "$@" || F=1; adb exec-out screencap -p > "$UT/$1.png"; }
+start() { adb shell am force-stop com.android.chrome; adb shell am force-stop $P; adb shell monkey -p $P -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1; sleep $1; }
+prov() { timeout 60 node android/test/sjekk.js "$@" || F=1; timeout 20 adb exec-out screencap -p > "$UT/$1.png"; }
 python3 -m http.server 8123 --bind 127.0.0.1 > /dev/null 2>&1 & S=$!; adb reverse tcp:8123 tcp:8123
 adb install -r /tmp/lokal.apk || exit 1
 start 20; prov lokal http://localhost:8123/ hub
