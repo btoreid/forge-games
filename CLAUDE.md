@@ -19,6 +19,18 @@ Spillene er: TV-spillene i `SPILL` i `live/bytt.js` (TV-side og mobilside), solo
 - **Valg** er rader. Gult betyr «på» eller «start».
 - **Ferdig** står alene i sin egen bunnlinje.
 
+## Tekst til spilleren
+
+Bjørn 02.01.2027, om «Den som blir med først, styrer til … er med (samme Google-konto)»: «denne type tekst skal ikke være med på apper som dette, det er en instruks jeg har gitt deg, ikke noe du skal si videre».
+
+- Det Bjørn ber om, og hvordan løsningen virker bak, står i koden og i `README.md`, aldri på skjermen. Det gjelder TV, mobil og forside.
+- Skriv bare det spilleren trenger for å spille nå: hva de skal gjøre, hvem som styrer, og hva som gikk galt. Testen er: ville spilleren gjort noe annet uten setningen? Hvis nei, ta den bort.
+- Personverntekst som loven krever, og advarsler om data som kan gå tapt, skal stå.
+
+## Hvem som styrer TV-spillene
+
+Bjørn 02.01.2027: «den som har startet økten med sin konto, skal være admin, så fremst den selv ikke gir den fra seg». Regelen ligger i `sjefen` i `live/felles.js` og gjelder alle TV-spillene. Ikke lag egne regler i ett spill.
+
 ## Tekst om personvern og lagring
 
 Bjørn 01.01.2027: «vi bør dele minst mulig på personvernsiden, og vi bør si minst mulig om hvordan Google lagrer ting». Det gjelder alle steder brukeren leser: personvernsiden, «Dette lagres», «Be om tilgang», innloggingen, feedback og butikktekstene.

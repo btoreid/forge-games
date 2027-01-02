@@ -2015,7 +2015,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
       <span class="pic wtpic" id="picWater"></span>
       <span><h2>Forge<b>Water</b></h2><p>Hell til hvert rør har bare én farge.</p><span class="st" id="stWater"></span></span>
     </button>
-    <button type="button" class="tile" data-go="hundre" data-v="1.224" data-kat="quiz" data-live>
+    <button type="button" class="tile" data-go="hundre" data-v="1.225" data-kat="quiz" data-live>
       <span class="pic nhpic"><svg viewBox="0 0 100 78"><path d="M5 64a45 45 0 0 1 90 0v5H5z" fill="#3a3a3a"/><path d="M9 64a41 41 0 0 1 82 0z" fill="#161616"/><g stroke="#F5F5F2" stroke-width="2.4"><path d="M12.0 62.0L19.0 62.0"/><path d="M13.9 50.3L20.5 52.4"/><path d="M19.3 39.7L24.9 43.8"/><path d="M27.7 31.3L31.8 36.9"/><path d="M38.3 25.9L40.4 32.5"/><path d="M50.0 24.0L50.0 31.0"/><path d="M61.7 25.9L59.6 32.5"/><path d="M72.3 31.3L68.2 36.9"/><path d="M80.7 39.7L75.1 43.8"/><path d="M86.1 50.3L79.5 52.4"/><path d="M88.0 62.0L81.0 62.0"/></g><path d="M47 60L73 32 53 66z" fill="#F9A800"/><circle cx="50" cy="63" r="6" fill="#F9A800"/></svg></span>
       <span><h2>Forge<b>0-100</b></h2><p>Gjett et tall fra 0 til 100. Nærmest vinner.</p><span class="st" id="stHundre"></span></span>
     </button>
@@ -18325,7 +18325,7 @@ const putLog=()=>{try{localStorage.setItem(LKEY,JSON.stringify(LOG))}catch(e){}}
 // Bare den som er logget inn med Google på mobilen, føres med navn, likt som i TV-spillene. De andre telles som gjester. Eldre spill beholder navnene sine
 const MKEY='forge100.meg',ls1=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},inne=()=>ls1('forge.konto')?.u;
 const meg=()=>{const n=[ls1(MKEY),ls1('forge.live.navn')].filter(x=>typeof x==='string').map(x=>x.trim().toLowerCase());for(const x of n){const p=S.players.find(p=>p.name.trim().toLowerCase()===x);if(p)return p}};
-const hvemMeg=()=>inne()&&S.players.length&&!meg()?`<h2>Hvem av dere er du?</h2><p>Du er logget inn, så resultatet ditt kan lagres under «Tidligere spill». De andre blir bare talt.</p><div class="chips" role="group" aria-label="Hvem av dere er du?">${S.players.map(p=>`<button type="button" data-a="meg:${esc(p.name)}">${esc(p.name)}</button>`).join('')}</div>`:'';
+const hvemMeg=()=>inne()&&S.players.length&&!meg()?`<h2>Hvem av dere er du?</h2><p>Velg navnet ditt, så lagres resultatet under «Tidligere spill».</p><div class="chips" role="group" aria-label="Hvem av dere er du?">${S.players.map(p=>`<button type="button" data-a="meg:${esc(p.name)}">${esc(p.name)}</button>`).join('')}</div>`:'';
 function log(done,idx){const jeg=inne()&&meg();if(!jeg||!idx.length)return;const r=tally(idx),x=r.find(x=>x.p===jeg);if(x.m===idx.length)return;
   S.rid??='r'+Date.now().toString(36);const old=LOG.find(x=>x.id===S.rid),e={id:S.rid,t:old?.t||Date.now(),n:idx.length,of:S.qs.length,done,gj:r.length-1,p:[{name:jeg.name,t:x.t,m:x.m,b:x.b,k:place(r,x)}]};
   if(old){if(S.logdel===S.rid||old.gj==null)return;LOG[LOG.indexOf(old)]=e}else if(S.logdel!==S.rid)LOG.unshift(e);LOG.length=Math.min(LOG.length,500);putLog();save()}
@@ -18616,13 +18616,13 @@ let nr=0;const klon=q=>{const k=q.cloneNode(true),n='m'+nr++;k.removeAttribute('
   if(k.querySelector('[id]')){for(const e of k.querySelectorAll('[id]'))e.id=n+e.id;k.innerHTML=k.innerHTML.replace(/url\((&quot;|['"])?#/g,(m)=>m+n).replace(/href="#/g,m=>m+n)}return k};
 const mini=t=>{const m=document.createElement('span');m.className='tile mini';m.append(klon(t.querySelector('.pic')));return m},ORD=[...all.children];
 const iTv=[...all.querySelectorAll(':scope>.tile[data-live]')],lives=iTv.filter(t=>t.dataset.live&&!t.dataset.solo),tvk=document.createElement('div');
-tvk.className='tvk';tvk.hidden=true;tvk.innerHTML='<h3></h3><p></p><div class="tvb"></div><p class="sknfeil" role="status"></p><div class="minis" aria-hidden="true"></div>';
+tvk.className='tvk';tvk.hidden=true;tvk.innerHTML='<h3></h3><div class="tvb"></div><p class="sknfeil" role="status"></p><div class="minis" aria-hidden="true"></div>';
 for(const t of iTv){const m=document.createElement('span'),q=t.querySelector('.pic');m.className='tile mini';m.append(lives.includes(t)?q:klon(q));tvk.lastChild.append(m);if(lives.includes(t))t.remove()}
 {
-  const [h,p,kn,f]=tvk.children,touch=matchMedia('(any-pointer:coarse)').matches,kam=touch&&!!navigator.mediaDevices?.getUserMedia;
+  const [h,kn,f]=tvk.children,touch=matchMedia('(any-pointer:coarse)').matches,kam=touch&&!!navigator.mediaDevices?.getUserMedia;
   // the room this phone is in: every TV page keeps its room in forge.<game>.rom and removes it when the player leaves
   const rom=()=>['live','tusen','quiz','iqtest','rumble','escape','stue'].map(k=>{try{return JSON.parse(localStorage.getItem(`forge.${k}.rom`))}catch(e){return null}}).filter(r=>/^[A-Z]{4}$/.test(r?.R)&&Date.now()-r.t<108e5).sort((a,b)=>b.t-a.t)[0];
-  const tegn=()=>{const r=rom();tvk.classList.toggle('paa',!!r);f.textContent='';h.textContent=r?'Du er tilkoblet TV-en':'Spill sammen på TV';p.textContent=r?'Ingen trenger å koble til på nytt når dere bytter spill.':'Koble til én gang. Så velger dere spill, og bytter når dere vil.';
+  const tegn=()=>{const r=rom();tvk.classList.toggle('paa',!!r);f.textContent='';h.textContent=r?'Du er tilkoblet TV-en':'Spill sammen på TV';
     kn.innerHTML=r?`<button type="button" class="hov" data-inn="${r.R}">Tilbake til TV-spillet</button><button type="button" data-ny>Koble til en annen TV</button>`:touch?`<button type="button" class="hov" ${kam?'data-skann':'data-ny'}>Koble til TV-en</button>${kam?'<button type="button" data-ny>Skriv koden</button>':''}`:'<button type="button" class="hov" data-tv>Vis spillene på denne skjermen</button><button type="button" data-ny>Koble til med kode</button>'};
   kn.onclick=async e=>{const b=e.target.closest('button'),d=b?.dataset;if(!b)return;
     if(d.inn){location.href='live/stue.html#'+d.inn;return}if('tv'in d){location.href='live/stue-tv.html';return}

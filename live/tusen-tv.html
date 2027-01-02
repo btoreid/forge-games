@@ -119,7 +119,7 @@ function kommando(k, v) {
   if (['next', 'hopp', 'tom'].includes(k) && typeof v === 'string') { const [a, b, c] = v.split('|'); if (a !== qk() || b !== G.ph) return; v = c } // gjaldt et spørsmål som er forbi
   if (k === 'bytt') Bytt.til(v); else if (k === 'start' && (G.ph === 'lobby' || G.ph === 'end')) { if (!tomt()) Oppdater.start(G.code, start) } else if (k === 'next') neste(); else if (k === 'pause') { if (v === undefined || (v === '1') === !G.pause) pause() } else if (k === 'hopp') hopp(); else if (k === 'rett') rett(v);
   else if (k === 'tom' && G.qs[G.i]) { const t = v === '1' ? 1 : v === '-1' ? -1 : 0; if (t) tommel[q().q] = t; else delete tommel[q().q]; lagre(TK, tommel); send() }
-  else if (k === 'gi' && G.pl[v]) { G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
+  else if (k === 'gi' && G.pl[v]) { gitt(v); G.pl[v].nr = Math.min(...spillere().map(p => p.nr)) - 1; husk()[v] = G.pl[v].nr; styrer(); send(); gem(); vis() }
   else if (k === 'logg' && (G.ph === 'lobby' || G.ph === 'end')) LV.vis(v === undefined ? !LV.apen() : v === '1'), send();
   else if (k === 'lobby') lobby(); else if (k === 'lyd') { L.sett(v === '1'); knapper(); send() }
   else if (k === 'slutt' && G.ph !== 'lobby') { if (G.ph !== 'end') G.av = G.qs.length; if (G.ph === 'ask') { G.qs.length = G.i; for (const p of Object.values(G.pl)) { for (const l of [p.pt, p.sv, p.od]) if (l) l.length = Math.min(l.length, G.i); p.v = null } G.i = Math.max(0, G.i - 1) } else G.qs.length = G.i + 1; $('#pau').hidden = true; G.pause = 0; if (!G.qs.length) lobby(); else { G.ph = 'end'; vis(); send(); gem(); L.fx('seier') } }
@@ -156,7 +156,7 @@ function innkomst(d) {
   for (const [u, x] of Object.entries(P)) { const p = G.pl[u]; if (p && x.c && x.c.id > p.cid) { p.cid = x.c.id; if (u === G.master) kommando(x.c.k, x.c.v) } }
 }
 /* Den som kom først styrer. Er mobilen borte, overtar neste. */
-function styrer() { admin(); const l = spillere().sort((a, b) => a.nr - b.nr), m = (l.find(p => P[p.u] && N.tid() - P[p.u].t < 60000) || l.find(p => p.u === G.master) || l[0])?.u || ''; if (m === G.master) return false; G.master = m; hode(); return true }
+function styrer() { const l = spillere().sort((a, b) => a.nr - b.nr), m = sjefen(l); if (m === G.master) return false; G.master = m; hode(); return true }
 
 const boks = p => `<i class="bo" style="background:${COL[p.c % COL.length]}">${esc([...p.n][0] || '')}${bildeAv(p)}</i>`;
 /* Skiven går fra 0 til MAKSTALL. Med hele årstall viser den 200 år rundt svaret, og den som er utenfor, står helt i enden */
@@ -226,7 +226,7 @@ function vis() { knapper(); musikk();
   if (G.ph === 'lobby') {
     const c = qrcode(0, 'L'); c.addData(LENKE()); c.make(); const m = G.pl[G.master]; const mange = spillere().length + (regler(G.opt, G.opt.off, KATS.length).length > 4 ? 3 : 0) + (lite() ? 4 : 0) > 6, fl = `<div class="fl">${spillere().sort((a, b) => a.nr - b.nr).map(p => `<span>${boks(p)}${esc(p.n)}</span>`).join('')}</div>`; M.className = 'lob' + (mange ? ' mange' : ''); // mange spillere får en egen rad under koden
     M.innerHTML = `<div class="qr" aria-label="QR-kode">${c.createSvgTag({ scalable: true, margin: 5 })}</div><div>${Bytt.skann(new URL('./', location.href).href.replace(/^https?:\/\//, ''))}<div class="kode">${G.code}</div>
-<p>${styrtekst(m, PC)}</p><p class="ide">${IDE}</p>${PC ? '<p class="lite" id="lydtips" hidden>Klikk hvor som helst her for å få lyd.</p>' : ''}${MENY.regler(regler(G.opt, G.opt.off, KATS.length))}${lite() ? `<p class="lite">${lite()}</p>` : ''}${mange ? '</div>' + fl : fl + '</div>'}`; const lt = $('#lydtips'); if (lt) lt.hidden = false; passe(M); lydtips(); // plass til lydtipset også når det kommer etterpå
+${styrtekst(m)}<p class="ide">${IDE}</p>${PC ? '<p class="lite" id="lydtips" hidden>Klikk hvor som helst her for å få lyd.</p>' : ''}${MENY.regler(regler(G.opt, G.opt.off, KATS.length))}${lite() ? `<p class="lite">${lite()}</p>` : ''}${mange ? '</div>' + fl : fl + '</div>'}`; const lt = $('#lydtips'); if (lt) lt.hidden = false; passe(M); lydtips(); // plass til lydtipset også når det kommer etterpå
   } else if (G.ph === 'ask') {
     const pb = pbilde(q(), 'pers'); M.className = pb ? 'med' : ''; M.innerHTML = `${pb}<div class="sp"><div class="kat">${esc(q().c)}${HELAAR(q().y) ? ' · hele årstallet, fire siffer' : ''}</div><div class="q${q().q.length > 85 ? ' l' : ''}">${esc(q().q)}</div>${G.fri ? '' : '<div class="ur" id="ur"></div><div class="bar"><i id="ub"></i></div>'}<div class="fl svar" id="sv" style="justify-content:center"></div></div>`; klokke(); svart();
   } else if (G.ph === 'reveal') {

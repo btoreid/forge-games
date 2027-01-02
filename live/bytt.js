@@ -5,10 +5,12 @@
    Krever felles.js og meny.js. */
 'use strict';
 const Bytt = (() => {
-  const SPILL = { hundre: ['Forge0-100', 'tv.html', 'Gjett et tall fra 0 til 100'], tusen: ['Forge0-1000', 'tusen-tv.html', 'Gjett et tall fra 0 til 1000'], quiz: ['ForgeQuiz', 'quiz-tv.html', 'Fire svar, raskest får mest'], junior: ['ForgeJunior', 'quiz-tv.html?junior', 'Quiz for barn fra 5 til 10 år'], iqtest: ['ForgeIQ', 'iqtest-tv.html', 'IQ-oppgaver. Hvem er skarpest?'], rumble: ['ForgeRumble', 'rumble-tv.html', 'Dytt de andre ut i smelta'], escape: ['ForgeEscape', 'escape-tv.html', 'Kom dere ut av rommet sammen'] };
+  const SPILL = { hundre: ['Forge0-100', 'tv.html', 'Gjett et tall fra 0 til 100'], tusen: ['Forge0-1000', 'tusen-tv.html', 'Gjett et tall fra 0 til 1000'], quiz: ['ForgeQuiz', 'quiz-tv.html', 'Raskest riktig svar får mest'], junior: ['ForgeJunior', 'quiz-tv.html?junior', 'Quiz for barn fra 5 til 10 år'], iqtest: ['ForgeIQ', 'iqtest-tv.html', 'IQ-oppgaver og lurespørsmål'], rumble: ['ForgeRumble', 'rumble-tv.html', 'Dytt de andre ut i smelta'], escape: ['ForgeEscape', 'escape-tv.html', 'Kom dere ut av rommet'] };
   const BK = 'forge.live.skjerm', idAv = s => s.spill === 'quiz' ? s.jr ? 'junior' : 'quiz' : s.spill || 'hundre';
   let her = '', GK = '', borte = false, d;
-  const rader = (naa, valgt) => `<div class="sty" role="group" aria-label="Velg spill">${Object.entries(SPILL).filter(([i]) => i !== naa).map(([i, [n, , t]]) => `<button type="button" data-til="${i}"${valgt === undefined ? '' : ` aria-pressed="${i === valgt}"`}><span>${esc(n)}<small>${esc(t)}</small></span></button>`).join('')}</div>`;
+  /* Bildene lages fra rutene på forsiden av tools/pwa.py. Farget flate bak, så de ser like store ut */
+  const bilde = i => `<img src="../icons/${i === 'junior' ? 'junior.webp' : `spill-${i}.svg`}" alt="" decoding="sync">`;
+  const rader = (naa, valgt) => `<div class="sty" role="group" aria-label="Velg spill">${Object.entries(SPILL).filter(([i]) => i !== naa).map(([i, [n, , t]]) => `<button type="button" data-til="${i}"${valgt === undefined ? '' : ` aria-pressed="${i === valgt}"`}>${bilde(i)}<span>${esc(n)}<small>${esc(t)}</small></span></button>`).join('')}</div>`;
   /* Stripa under toppen på mobilen: du er tilkoblet. Etter et bytte sier den at ingen trenger å skanne på nytt. Under spillet er den bare en prikk ved navnet, så den ikke tar plass. */
   const FK = 'forge.byttet', ses = (k, v) => { try { return v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v) } catch (e) { return null } };
   /* Toppen på mobilen: telleren («2. av 4») skal aldri klippes til «2. a…». Spillnavnet krymper til den får plass. */
@@ -37,10 +39,12 @@ body:has(#nett:not([hidden])) #tilk i,body:has(#nett:not([hidden])).tkp header>b
     },
     handling: MENY.knapp('Bytt spill', 'bytt', 'data-x="bytt"'),
     navn: id => SPILL[id][0],
-    /* Alle spillene, til stua. laast = bare til å se på */
-    liste: (laast, valgt = '') => laast ? rader('').replace(/<button /g, '<button disabled ') : rader('', valgt),
+    /* Alle spillene, til mobilen i stua */
+    liste: (valgt = '') => rader('', valgt),
+    /* Alle spillene med store bilder, til TV-en. De deler bredden: én rad til og med åtte spill, så to. laast = bare til å se på */
+    ruter: laast => { const n = Object.keys(SPILL).length; return rader('').replace('class="sty"', `class="sty ruter${n > 8 ? ' to' : ''}" style="--k:${n > 8 ? Math.ceil(n / 2) : n}"`).replace(/<button /g, laast ? '<button disabled ' : '<button ') },
     rad: () => MENY.lenke('Bytt spill', '', 'data-x="bytt"'),
-    side: (S, valgt) => `<h1>Bytt spill</h1><p class="mute">Alle blir med videre. Ingen trenger å skanne koden på nytt.${['lobby', 'end'].includes(S.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(idAv(S), valgt)}<div class="nede"><button type="button" class="go" ${SPILL[valgt] ? `data-bytt="${valgt}"` : 'disabled'}>${SPILL[valgt] ? 'Bytt til ' + SPILL[valgt][0] : 'Velg et spill'}</button></div>`,
+    side: (S, valgt) => `<h1>Bytt spill</h1><p class="mute">Alle blir med videre.${['lobby', 'end'].includes(S.ph) ? '' : ' Runden dere holder på med, avsluttes uten resultat.'}</p>${rader(idAv(S), valgt)}<div class="nede"><button type="button" class="go" ${SPILL[valgt] ? `data-bytt="${valgt}"` : 'disabled'}>${SPILL[valgt] ? 'Bytt til ' + SPILL[valgt][0] : 'Velg et spill'}</button></div>`,
     /* ---- TV-en ---- */
     tv(id, nokkel) {
       her = id; GK = nokkel;

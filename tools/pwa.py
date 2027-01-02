@@ -58,6 +58,12 @@ felles = FELLES.search((root / 'live/meny.css').read_text(encoding='utf-8'))[0].
 assert len(FELLES.findall(html)) == 1, 'index.html mangler merkene FELLES START og FELLES SLUTT'
 html = FELLES.sub(lambda m: '/* FELLES START: kopi fra live/meny.css, laget av tools/pwa.py. Endre den der. */\n' + felles, html)
 
+# Bildene av TV-spillene i spillista (live/bytt.js). Kilden er rutene på forsiden, så bildet er det samme overalt
+for g in re.findall(r"(\w+): \['Forge", (root / 'live/bytt.js').read_text(encoding='utf-8')):
+    b = re.search(rf'data-go="{g}".*?<span class="pic[^"]*">(.*?)</span>\n', html, re.S)
+    assert b, f'{g} mangler rute med bilde i index.html'
+    if b[1].startswith('<svg'): (root / f'icons/spill-{g}.svg').write_text(b[1].replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ', 1) + '\n', encoding='utf-8')
+
 # Versjonsnummer under hvert spill
 import spillversjon
 html = spillversjon.oppdater(html)
