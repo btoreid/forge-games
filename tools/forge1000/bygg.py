@@ -55,7 +55,7 @@ dato = lambda s: (lambda d, m, y: f'{int(d)}. {MND[int(m) - 1]} {int(y)}')(*s.sp
 UTEN = {'Isaac Newton'}; DOD = {'Josef Stalin', 'Rembrandt', 'Osama bin Laden', 'Saddam Hussein', 'Louis Armstrong', 'George Washington'}; FODT = {'Roald Amundsen', 'Amelia Earhart'}
 TIDLIG = 1900  # før dette er årene vanskelige
 for l in [*les100('personer.txt'), *les('personaar.txt')]:
-    n, f, d = l.split('|'); navn, k = hvem(n); m = re.match(r'(.*?) \((.*)\)$', n); vis = (m[1] if m[2].startswith('regnet') else f'{m[1]}, {m[2]},') if m else n; vis = re.sub('^(Dronning|Prins|Prinsesse|Pave) ', lambda x: x[0].lower(), vis)
+    n, f, d = l.split('|'); navn, k = hvem(n); m = re.match(r'(.*?) \((.*)\)$', n); vis = (m[1] if m[2].startswith('regnet') else f'{m[1]}, {m[2]},') if m else n; vis = re.sub('^(Dronning|Kronprinsesse|Prins|Prinsesse|Pave) ', lambda x: x[0].lower(), vis)
     if navn not in BILDE or navn in UTEN or int(f[-4:]) < 1000: continue
     dode = d and navn not in FODT and (navn in DOD or zlib.crc32(navn.encode()) % 2); a = int((d if dode else f)[-4:])
     add('Kjente personer', 'dode' if dode else 'fodt', f'I hvilket år døde {vis}?'.replace(',?', '?') if dode else f'I hvilket år ble {vis} født?', a, (f'Født {dato(f)}' + (f', {"forsvant i " + d[-4:] if navn in FODT else "død " + dato(d)}' if d and navn not in DOD else '') if navn not in DOD else f'Død {dato(d)}') + '.', 3 if a < TIDLIG else 2 if d else 1, '', 1, k, BILDE[navn][0])

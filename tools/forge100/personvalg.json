@@ -13,7 +13,14 @@
 "fotograf": "Bergen Offentlige Bibliotek"
 },
 "Vidkun Quisling": {
-"bilde": "UI 198Fo30141702140013 Nasjonal Samling. Quisling taler i Colosseum. 1941-04-08 (NTBs krigsarkiv, Riksarkivet).jpg"
+"bilde": "UI 198Fo30141702140013 Nasjonal Samling. Quisling taler i Colosseum. 1941-04-08 (NTBs krigsarkiv, Riksarkivet).jpg",
+"utsnitt": [
+0.34,
+0.22,
+0.62,
+0.75
+],
+"fotograf": "NTB, Riksarkivet"
 },
 "Haakon 7.": {
 "bilde": "Haakon VII 1906 half figure oval Gustav Borgen.jpg"
@@ -49,7 +56,13 @@
 "fotograf": "ukjent fotograf, Ministry of Information"
 },
 "Jurij Gagarin": {
-"bilde": "Gagarin's press conference.jpg"
+"bilde": "Gagarin's press conference.jpg",
+"utsnitt": [
+0.15,
+0.2,
+0.9,
+0.9
+]
 },
 "Steve Jobs": {
 "fotograf": "Matt Yohe, bearbeidet av MetalGearLiquid"
@@ -115,7 +128,14 @@
 "utelat": "usikre rettigheter"
 },
 "Al Capone": {
-"bilde": "Al Capone in 1929.jpg"
+"bilde": "Al Capone in 1929.jpg",
+"utsnitt": [
+0.08,
+0,
+0.95,
+0.74
+],
+"fotograf": "FBI"
 },
 "Robert Falcon Scott": {
 "fotograf": "Herbert Ponting, Library of Congress",
@@ -210,13 +230,33 @@
 "bilde": "Olav V of Norway in Helsinki 1961 (JOKAUAS2 7868-3).tif"
 },
 "Kronprinsesse Märtha": {
-"bilde": "Norwegian Crownprince and Princess on official visit to Finland 1936 (9329A; JOKAHBL3B G08-4).tif"
+"bilde": "Norwegian Crownprince and Princess on official visit to Finland 1936 (9329A; JOKAHBL3B G08-4).tif",
+"utsnitt": [
+0.4,
+0.27,
+0.74,
+0.62
+],
+"fotograf": "Hugo Sundström, Museiverket (Finland)"
 },
 "Sonja Henie": {
-"bilde": "Sonja Henie - L0020 340bFo30141605020045.jpg"
+"bilde": "Sonja Henie - L0020 340bFo30141605020045.jpg",
+"utsnitt": [
+0.2,
+0.12,
+0.85,
+0.9
+],
+"fotograf": "Billedbladet NÅ, Riksarkivet"
 },
 "Alf Prøysen": {
-"bilde": "Rigmor Delphin Alf Prøysen med skrivemaskin 1964 3.jpg"
+"bilde": "Rigmor Delphin Alf Prøysen med skrivemaskin 1964 3.jpg",
+"utsnitt": [
+0.1,
+0.2,
+0.7,
+0.85
+]
 },
 "Alan Turing": {
 "utelat": "usikre rettigheter"
@@ -239,7 +279,14 @@
 "bilde": "Martin Luther King press conference 01269u edit.jpg"
 },
 "Mahatma Gandhi": {
-"bilde": "Gandhi, Marseille, 1931.jpg"
+"bilde": "Gandhi, Marseille, 1931.jpg",
+"utsnitt": [
+0.24,
+0.02,
+0.47,
+0.5
+],
+"fotograf": "ukjent fotograf"
 },
 "Josef Stalin": {
 "bilde": "Tehran Conference.tif",
@@ -263,7 +310,14 @@
 "fotograf": "Bain News Service, Library of Congress"
 },
 "Mao Zedong": {
-"bilde": "President Richard Nixon and Mao Zedong.jpg"
+"bilde": "President Richard Nixon and Mao Zedong.jpg",
+"utsnitt": [
+0.08,
+0.05,
+0.47,
+0.85
+],
+"fotograf": "Det hvite hus, National Archives"
 },
 "Che Guevara": {
 "utelat": "usikre rettigheter"
@@ -275,7 +329,13 @@
 "bilde": "Dag Hammerskjold, Bestanddeelnr 912-9459 (cropped).jpg"
 },
 "Astrid Lindgren": {
-"bilde": "AstridLindgrenRightLivelihoodAward.jpg"
+"bilde": "AstridLindgrenRightLivelihoodAward.jpg",
+"utsnitt": [
+0,
+0,
+0.52,
+0.8
+]
 },
 "Ernest Hemingway": {
 "bilde": "Ernest Hemingway Portrait 1918 - NARA - 192668.tif",
@@ -301,7 +361,8 @@
 "utelat": "usikre rettigheter"
 },
 "Johnny Cash": {
-"bilde": "Radio host Yitzhak Shimoni interviewing Mr. Johnny Cash (FL61603770).jpg"
+"bilde": "Radio host Yitzhak Shimoni interviewing Mr. Johnny Cash (FL61603770).jpg",
+"utelat": "ikke sikkert at mannen på bildet er Cash, det kan være radioverten"
 },
 "Frank Sinatra": {
 "bilde": "Frank Sinatra signing cement at Grauman's Chinese Theatre (Sinatra crop).jpg"
@@ -324,7 +385,13 @@
 "bilde": "George Michael 02 (cropped 3).jpg"
 },
 "Maria Callas": {
-"bilde": "Maria Callas bezoekt de Bovema studio, 1959 - 03.jpg"
+"bilde": "Maria Callas bezoekt de Bovema studio, 1959 - 03.jpg",
+"utsnitt": [
+0.2,
+0.2,
+0.55,
+0.75
+]
 },
 "James Dean": {
 "utelat": "usikre rettigheter"
@@ -333,7 +400,14 @@
 "bilde": "Alfred Hitchcock NYWTS.jpg"
 },
 "Ingrid Bergman": {
-"bilde": "Ingrid Bergman USA - Nordiska museet - NMAx.0012010.tif"
+"bilde": "Ingrid Bergman USA - Nordiska museet - NMAx.0012010.tif",
+"utsnitt": [
+0.15,
+0.12,
+0.85,
+0.92
+],
+"fotograf": "K.W. Gullers, Nordiska museet"
 },
 "Bruce Lee": {
 "utelat": "usikre rettigheter"
@@ -714,7 +788,9 @@
 ],
 "fotograf": "Harris & Ewing, Library of Congress"
 },
-"Michelangelo": {},
+"Michelangelo": {
+"fotograf": "tilskrevet Daniele da Volterra"
+},
 "Charles Darwin": {
 "kilde": "https://www.loc.gov/item/2004674431/",
 "utsnitt": [
@@ -931,7 +1007,9 @@
 ],
 "fotograf": "Bert Verhoeff, Anefo, Nationaal Archief"
 },
-"Gro Harlem Brundtland": {},
+"Gro Harlem Brundtland": {
+"fotograf": "Harry Wad"
+},
 "Kåre Willoch": {
 "kilde": "https://www.flickr.com/photos/zero_org/8202251553/",
 "utsnitt": [
@@ -986,5 +1064,64 @@
 0.68,
 0.62
 ]
+},
+"Kjell Aukrust": {
+"utsnitt": [
+0.15,
+0.02,
+0.72,
+0.85
+]
+},
+"Christian Michelsen": {
+"utsnitt": [
+0.05,
+0.04,
+0.93,
+0.74
+]
+},
+"Jeanne d'Arc": {
+"utsnitt": [
+0.1,
+0.05,
+1,
+0.7
+]
+},
+"Goethe": {
+"utsnitt": [
+0.15,
+0.03,
+0.95,
+0.8
+]
+},
+"Fjodor Dostojevskij": {
+"utsnitt": [
+0.1,
+0.1,
+0.95,
+0.95
+]
+},
+"Jane Austen": {
+"utsnitt": [
+0.1,
+0.1,
+0.9,
+0.85
+]
+},
+"Jules Verne": {
+"utsnitt": [
+0.05,
+0,
+1,
+0.9
+]
+},
+"Vladimir Putin": {
+"fotograf": "Kremlin.ru"
 }
 }
