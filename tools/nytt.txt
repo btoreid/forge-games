@@ -1,7 +1,8 @@
 # «Nytt»-lista bak versjonsnummeret øverst. Nyeste først: versjon|det spilleren merker, i én kort setning.
 # En versjon kan ha flere linjer. pwa.py stopper hvis versjonen i index.html mangler her, og lager live/nytt.js av de seks nyeste.
-1.215|Nytt appikon.
-1.215|Ryddet i utseendet: tekst som ble klippet eller lå oppå annet, i mange av spillene.
+1.216|Nytt appikon.
+1.216|Ryddet i utseendet: tekst som ble klippet eller lå oppå annet, i mange av spillene.
+1.215|Kortere personverntekst, og tilgang fra forgeas.no gjelder også i spillene.
 1.214|Er en invitasjon utløpt eller brukt opp, får du beskjed om det når du logger inn.
 1.213|Forge0-100 viser bilde av 25 flere personer i spørsmålene.
 1.212|Kortet bak bildet ditt er delt i tydelige grupper.

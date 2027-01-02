@@ -19,6 +19,15 @@ Spillene er: TV-spillene i `SPILL` i `live/bytt.js` (TV-side og mobilside), solo
 - **Valg** er rader. Gult betyr «på» eller «start».
 - **Ferdig** står alene i sin egen bunnlinje.
 
+## Tekst om personvern og lagring
+
+Bjørn 01.01.2027: «vi bør dele minst mulig på personvernsiden, og vi bør si minst mulig om hvordan Google lagrer ting». Det gjelder alle steder brukeren leser: personvernsiden, «Dette lagres», «Be om tilgang», innloggingen, feedback og butikktekstene.
+
+- Ta bare med det loven krever, og det brukeren må vite for ikke å miste data. Ingen tekniske detaljer om Google, database eller plassering.
+- Teksten skal være sann. Lagres noe nytt om folk, må `personvern.html` dekke det på begge språk.
+- Forge AS, org.nr. 837 386 292, post@forgeas.no er ansvarlig. Aldri en privatperson.
+- Nye eller endrede personverntekster legges ikke ut før Bjørn har godkjent dem.
+
 ## Før du legger ut
 
 `python3 tools/pwa.py --sw` kopierer knappene fra `live/meny.css` til `index.html`, for enspillerspillene skal virke uten nett. Endre dem bare i `live/meny.css`. Testene `deler`, `handling`, `ferdig` og `hjem` stopper en versjon som bryter reglene. Rett spillet, ikke testen.
