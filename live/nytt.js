@@ -1,7 +1,7 @@
 /* Lages av tools/pwa.py fra tools/nytt.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/nytt.js for hånd.
    Lastes sammen med siden, så UTGAVE er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
 'use strict';
-const UTGAVE = '1.222', NYTT = [["1.222", ["Knapp øverst på forsiden med de andre Forge-appene dine, for den som har mer enn én."]], ["1.221", ["Forge0-100 viser bilde av 69 flere personer i spørsmålene."]], ["1.220", ["ForgeCodeBreaker: lavere skilt på lokket, uten ikon, så radene får mer plass."]], ["1.219", ["Spillene på TV og mobil har den nye logostilen øverst."]], ["1.218", ["Ny logo, og ny innloggingsside med lys og mørk visning."]], ["1.217", ["Chrome spør ikke lenger om å oversette spillene på telefoner med et annet språk."]]];
+const UTGAVE = '1.223', NYTT = [["1.223", ["Forge0-1000: noen ganger gjetter dere hele årstallet, ofte med bilde av personen."]], ["1.222", ["Knapp øverst på forsiden med de andre Forge-appene dine, for den som har mer enn én."]], ["1.221", ["Forge0-100 viser bilde av 69 flere personer i spørsmålene."]], ["1.220", ["ForgeCodeBreaker: lavere skilt på lokket, uten ikon, så radene får mer plass."]], ["1.219", ["Spillene på TV og mobil har den nye logostilen øverst."]], ["1.218", ["Ny logo, og ny innloggingsside med lys og mørk visning."]]];
 (() => {
   const liste = NYTT.map(([v, l]) => `<section><h3>${v}</h3>${l.map(t => `<p>${t}</p>`).join('')}</section>`).join('');
   const hub = document.getElementById('verBtn');
