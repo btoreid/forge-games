@@ -3500,7 +3500,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
         <h3 id="kontoDinT">Kontoen din</h3>
         <div><label class="set" for="kontoTv" id="kontoTvRad"><span>Vis bildet mitt i TV-spill<small>De som er med, ser det på TV-en.</small></span><input type="checkbox" class="sw" id="kontoTv"></label>
         <button type="button" id="kontoHentB" hidden><span>Hent profilbildet fra Google</span></button>
-        <button type="button" class="slettk" id="kontoSlett">Slett kontoen og kopien</button></div>
+        <button type="button" class="slettk" id="kontoSlett">Slett kontoen</button></div>
       </section>
     </div>
     <p class="omsvar" id="kontoSvar" role="status"></p>
@@ -3512,7 +3512,7 @@ body:not([data-view=hundre])>#nh.brd{display:none}
         <li>Navn, bilde, svar og poeng i TV-spill. De andre som er med, ser dem</li>
         <li>Feedback du sender</li>
       </ul>
-      <p>Du kan slette kontoen og kopien når du vil. <a href="personvern.html">Les mer om personvern</a></p>
+      <p>Vi lover ikke at framgangen blir lagret. Du kan slette kontoen når du vil. <a href="personvern.html">Les mer om personvern</a></p>
     </div>
     <div class="row ferdig"><button type="button" id="kontoLukk">Lukk</button></div>
   </div>
@@ -18860,7 +18860,7 @@ async function tilbake(tekst){
   if(c.nonce!=inn.h||c.aud!=KLIENT)throw Error('nonce');
   const d=await post(`${ID}/v1/accounts:signInWithIdp?key=${API}`,{postBody:new URLSearchParams({id_token:t,providerId:'google.com',nonce:inn.n}).toString(),requestUri:location.origin,returnSecureToken:true,returnIdpCredential:false});
   const ny={u:d.localId,e:c.email||'',b:BILDE.test(c.picture)?c.picture:'',k:d.idToken,r:d.refreshToken,x:Date.now()+(d.expiresIn-120)*1000};
-  if(inn.hva=='slett'){if(!A||ny.u!=A.u)throw Error('feil konto');A=ny;await kall('DELETE');for(const n of['soknad','medlem'])await db('DELETE',n+'/'+A.u).catch(e=>{if(!e.nei)throw e});await db('PATCH','',forh()).catch(e=>{if(!e.nei)throw e});sett('forge.konto.sokt',null);await post(`${ID}/v1/accounts:delete?key=${API}`,{idToken:A.k});for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(null);return'Kontoen og kopien er slettet. Framgangen på denne telefonen er her fortsatt.'}
+  if(inn.hva=='slett'){if(!A||ny.u!=A.u)throw Error('feil konto');A=ny;await kall('DELETE');for(const n of['soknad','medlem'])await db('DELETE',n+'/'+A.u).catch(e=>{if(!e.nei)throw e});await db('PATCH','',forh()).catch(e=>{if(!e.nei)throw e});sett('forge.konto.sokt',null);await post(`${ID}/v1/accounts:delete?key=${API}`,{idToken:A.k});for(const k of[K.base,K.vent,K.endret])localStorage.removeItem(k);hvem(null);return'Kontoen er slettet. Framgangen på denne telefonen er her fortsatt.'}
   const b=les(K.base,null);
   if(b&&b.u!=ny.u){valg=ny;vis();return''}
   hvem(ny);return await synk(true);
@@ -18985,7 +18985,7 @@ function vis(){
 const feil=e=>{const m=e?.message||'';return m=='venter'?'Forespørselen om tilgang er sendt. Ta kontakt med administrator for å få den godkjent.':m=='avslag'?'Forespørselen om tilgang ble ikke godkjent. Framgangen er på telefonen som før.':m=='stengt ute'?'Denne kontoen har ikke lenger tilgang til å lagre. Framgangen er på telefonen som før.':m=='access_denied'?'Du ble ikke logget inn.':m=='slettet'?'Kopien er slettet fra en annen telefon, så du er logget ut. Framgangen er her fortsatt.':m=='ute'?'Du er logget ut. Logg inn på nytt.':m=='feil konto'?'Du valgte en annen konto. Ingenting er slettet.':!navigator.onLine||e instanceof TypeError?'Ingen kontakt med nettet. Framgangen er trygg på telefonen.':'Det gikk ikke. Prøv igjen om litt.'};
 const prov=async(t,f)=>{svar(t);try{const s=await f();if(s!=null)svar(s)}catch(e){vis();svar(feil(e))}};
 const sjekkStengt=()=>fetch(`${DB_()}/stengt.json${EMU?'?ns=forge':''}`).then(r=>r.json()).then(x=>{aapen=x!==true;portVis()}).catch(()=>{});
-const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen og kopien';if(!A){port=true;vis();sjekkStengt();return}ov.hidden=false;vis();eierSjekk()},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
+const aapne=()=>{svar('');$('kontoSlett').classList.remove('sikker');$('kontoSlett').textContent='Slett kontoen';if(!A){port=true;vis();sjekkStengt();return}ov.hidden=false;vis();eierSjekk()},lukk=()=>{if(valg){valg=null;vis()}ov.hidden=true};
 document.getElementById('verBtn').after($('kontoBtn'));$('kontoBtn').hidden=$('brukerBtn').hidden=false;$('kontoBtn').onclick=$('brukerBtn').onclick=aapne;$('omKopi').hidden=true;$('omSky').hidden=false;$('kontoLukk').onclick=lukk;ov.onclick=e=>{if(e.target==ov)lukk()};
 addEventListener('keydown',e=>{if(e.key=='Escape'&&!tilOv.hidden){e.stopImmediatePropagation();tilOv.hidden=true}else if(e.key=='Escape'&&!ov.hidden){e.stopImmediatePropagation();lukk()}},true);
 {const l=$('kontoLagres').cloneNode(true);l.removeAttribute('id');$('portLagres').replaceWith(l)} // what is stored, also before signing in
