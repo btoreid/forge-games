@@ -1,7 +1,7 @@
 /* Lages av tools/pwa.py fra tools/nytt.mal.js, tools/nytt.txt og «Versjon» i index.html. Endre ikke live/nytt.js for hånd.
    Lastes sammen med siden, så UTGAVE er versjonen siden faktisk kjører, også når det ligger en nyere ute. */
 'use strict';
-const UTGAVE = '1.220', NYTT = [["1.220", ["ForgeCodeBreaker: lavere skilt på lokket, uten ikon, så radene får mer plass."]], ["1.219", ["Spillene på TV og mobil har den nye logostilen øverst."]], ["1.218", ["Ny logo, og ny innloggingsside med lys og mørk visning."]], ["1.217", ["Chrome spør ikke lenger om å oversette spillene på telefoner med et annet språk."]], ["1.216", ["Nytt appikon.", "Ryddet i utseendet: tekst som ble klippet eller lå oppå annet, i mange av spillene."]], ["1.215", ["Kortere personverntekst, og tilgang fra forgeas.no gjelder også i spillene."]]];
+const UTGAVE = '1.221', NYTT = [["1.221", ["Forge0-100 viser bilde av 69 flere personer i spørsmålene."]], ["1.220", ["ForgeCodeBreaker: lavere skilt på lokket, uten ikon, så radene får mer plass."]], ["1.219", ["Spillene på TV og mobil har den nye logostilen øverst."]], ["1.218", ["Ny logo, og ny innloggingsside med lys og mørk visning."]], ["1.217", ["Chrome spør ikke lenger om å oversette spillene på telefoner med et annet språk."]], ["1.216", ["Nytt appikon.", "Ryddet i utseendet: tekst som ble klippet eller lå oppå annet, i mange av spillene."]]];
 (() => {
   const liste = NYTT.map(([v, l]) => `<section><h3>${v}</h3>${l.map(t => `<p>${t}</p>`).join('')}</section>`).join('');
   const hub = document.getElementById('verBtn');

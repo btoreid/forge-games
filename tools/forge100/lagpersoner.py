@@ -4,7 +4,8 @@ import json, pathlib, re, sys
 from PIL import Image, ImageOps
 H = pathlib.Path(__file__).parent; ROOT = H.parent.parent; INN = pathlib.Path(sys.argv[1]); UT = ROOT / 'live/personer'; UT.mkdir(exist_ok=True)
 funn = json.loads((INN / 'funn.json').read_text()); valg = json.loads((H / 'personvalg.json').read_text())
-LIS = {'Public domain': 'offentlig eie', 'No restrictions': 'ingen kjente begrensninger', 'Copyrighted free use': 'fri bruk', 'OGL 3': 'Open Government Licence 3.0'}
+K = INN / 'kilder.json'; kilder = json.loads(K.read_text()) if K.exists() else {}  # finnkilder.py: hentet rett fra arkivet
+LIS = {'Public domain': 'offentlig eie', 'No restrictions': 'ingen kjente begrensninger', 'No known restrictions': 'ingen kjente begrensninger', 'United States Government Work': 'laget av USAs myndigheter, offentlig eie', 'Copyrighted free use': 'fri bruk', 'OGL 3': 'Open Government Licence 3.0'}
 def fotograf(t):
     t = re.sub(r'\b(Unknown author|Unknown photographer|Unidentified photographer|Photographer unidentified|Anonymous|uncredited|Official photographer)\b.*', '', t, flags=re.I)
     t = re.sub(r' from [A-Z][^/;]*$', '', t)  # Flickr: «navn from sted»
@@ -12,6 +13,7 @@ def fotograf(t):
 ut = []; har = set()
 for n, f in funn.items():
     v = valg.get(n, {})
+    if v.get('kilde') and n in kilder: f = {**f, **kilder[n], 'fri': True}; v = {k: x for k, x in v.items() if k != 'utelat'}
     if 'utelat' in v or not f.get('fri') or not (INN / f['fil']).exists(): continue
     fil = f['q'] + ('' if not v.get('ny') else v['ny']); har.add(fil + '.webp')
     b = ImageOps.exif_transpose(Image.open(INN / f['fil'])); b = b.convert('RGBA'); g = Image.new('RGBA', b.size, 'white'); g.alpha_composite(b); b = g.convert('RGB')
