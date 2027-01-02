@@ -30,10 +30,10 @@ Ved konflikt når `main` flettes inn: behold begge linjene i `tools/nytt.txt`, �
 - **Flisa** på forsiden: `data-go="id"`, `data-kat="hjerne|kort|action"` (en eller flere), `data-barn` for barnespill. Uten dette havner spillet bare under Alle. Spilleren kan skru av kategorier på forsiden (`forgegames.skjulkat`). Et spill vises så lenge minst én av kategoriene er på.
 - **Lyd:** `forgeSound.play('legg')`. Lydene ligger i `forgeSound.kinds`. Bryteren kommer av seg selv på innstillingskort (`id` slutter på `SetOv`) med vibrasjonsbryter.
 - **Slik spiller du:** `forgeHelp.add('id',['lagringsnøkkel'],'Innledning.',['Punkt'])` før spillet lagrer noe, og `data-hjelp="id"` på innstillingskortet. Klokka skal stå når `forgeHelp.isOpen()`.
-- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen, og i sikkerhetskopien der innlogging ikke er mulig (`#omKopi`, i den installerte appen). Lagre aldri HTML.
+- **Lagring:** nøkler som begynner med `forge` (uten punktum rett etter) blir med på Google-kontoen. Lagre aldri HTML.
 - **Sluttkort:** `class="ov"`, knappen `<button type="button" data-home aria-label="Meny"></button>` først i raden (bare et hus, aldri tekst), og `forgeRandom('id', nivå)` for neste nivå.
 
-Tester: `hjem`, `enspiller`, `dag`, `kopi` og `forside`.
+Tester: `hjem`, `enspiller`, `dag` og `forside`.
 
 ## Menyer
 
