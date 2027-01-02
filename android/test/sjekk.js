@@ -6,6 +6,6 @@ const [navn, adr, skal] = process.argv.slice(2), vent = ms => new Promise(f => s
     const ws = new WebSocket(t.webSocketDebuggerUrl); await new Promise((a, b) => { ws.onopen = a; ws.onerror = () => b(Error('ws')); setTimeout(() => b(Error('ws svarer ikke')), 4000) });
     ws.send(JSON.stringify({ id: 1, method: 'Runtime.evaluate', params: { returnByValue: true, expression: `({vis:document.documentElement.classList.contains('laast')?'laast':document.body?.dataset.view,knapp:!!document.getElementById('kontoInn')?.offsetHeight,sw:!!navigator.serviceWorker?.controller,hele:screen.height-innerHeight<2,hoyde:innerHeight+'/'+screen.height,versjon:document.getElementById('verBtn')?.textContent})` } }));
     const r = await new Promise((f, b) => { ws.onmessage = e => f(JSON.parse(e.data).result.result.value); setTimeout(() => b(Error('siden svarer ikke')), 4000) }); ws.close(); sist = JSON.stringify(r);
-    if (r.vis == skal && r.hele && (skal == 'hub' || r.knapp)) { console.log('ja ', navn, sist); process.exit(0) }
+    if (r.vis == skal && r.sw && r.hele && (skal == 'hub' || r.knapp)) { console.log('ja ', navn, sist); process.exit(0) }
   } catch (e) { sist = e.message }
   console.log('NEI', navn, sist); process.exit(1) })();
